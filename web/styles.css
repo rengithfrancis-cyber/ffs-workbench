@@ -278,3 +278,6 @@ details.method-notes>p{margin:8px 0 0}
 .sample-item small{display:block;color:var(--muted,#6e6e73);font-size:11.5px}
 @media (max-width:1100px){.journey ol{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (max-width:720px){.journey ol{grid-template-columns:1fr 1fr}.journey-help{flex-direction:column;align-items:flex-start}}
+.sample-item b{font-weight:600}
+.sample-start{flex:0 0 auto;text-align:right;white-space:nowrap}
+.sample-start small{display:block;margin-bottom:2px}

@@ -42,6 +42,75 @@ TAB_OF = {'inputs': 'assessment', 'material': 'properties', 'stress_profiles': '
           'lbb': 'method', 'remaining_life': 'remaining', 'load_cases': 'assessment', 'pressure_reference': 'method', 'pressure_sif': 'method'}
 
 
+# Plain-language names for first-time users (0.94.0, owner request): the demo record's code stays as a reference tag.
+# Keyed by the demo record name (and crack depth where one record name has several sizes).
+FRIENDLY = {
+    ('CD1-1', 0.075): ('Shallow crack in a column shell seam', 'CD1-1',
+                       'A demethanizer column: a 0.075 in deep crack on the inside of the shell at 500 psi and −200 °F, toughness from the KIR lower-bound curve.'),
+    ('CD1-1', 0.1125): ('The same seam crack, 50 % deeper', 'CD1-1',
+                        'The column crack at 0.1125 in deep: compare with the shallow version to see how crack depth moves the result.'),
+    'CD1-1 recategorized as through-wall': ('The seam crack treated as through the wall', 'CD1-1',
+                                            'The column crack assessed as a through-wall crack, with a 10 % pressure upset as a second load case.'),
+    'AB1-1': ('Crack inside a nozzle barrel', 'AB1-1',
+              'The column’s 8 in nozzle barrel: an inside surface crack under the stress distribution from the source report.'),
+    'Example 9.5 · published benchmark': ('The textbook pressure-vessel crack', 'Example 9.5',
+                                          'The PTB-14 worked example: a 0.2 in deep, 3.2 in long crack in a 120 in diameter vessel at 275 psi. Start here.'),
+    'Example 9.5 with leak-before-break': ('Will it leak before it breaks?', 'Example 9.5',
+                                           'The textbook crack with the leak-before-break check: if it grew through the wall, would the leak be found first (9.5.2, Annex 9E)?'),
+    'Example 9.5 · remaining life (fatigue, 9.5.1)': ('How long can it stay in service?', 'Example 9.5',
+                                                      'The textbook crack growing by fatigue: how many pressure cycles until it reaches its limit (9.5.1, Annex 9F)?'),
+    'CC-1 semi-elliptical (Example 9.7)': ('Part-way-round crack on the outside of a pipe', 'Example 9.7',
+                                           'PTB-14 Example 9.7: a crack around part of a large pipe, loaded by pressure, axial stress and bending.'),
+    'CC-2 360° crack (Example 9.6)': ('Crack all the way round a pipe', 'Example 9.6',
+                                      'PTB-14 Example 9.6: a 360° crack on the outside of a large pipe under pressure.'),
+    'SP-1 semi-elliptical inside crack': ('Crack inside a spherical tank', 'SP-1',
+                                          'A surface crack on the inside of a 240 in sphere at 150 psi, with the weld residual stress from Annex 9D.'),
+    'SP-2 through-wall crack': ('Crack through the wall of a spherical tank', 'SP-2',
+                                'The sphere with a 5 in long crack through the full wall.'),
+    'PL-1 semi-elliptical surface crack': ('Surface crack in a flat plate', 'PL-1',
+                                           'A plate under membrane and bending stress with a 0.25 in deep surface crack at a weld.'),
+    'PL-2 through-wall crack': ('Crack right through a flat plate', 'PL-2',
+                                'The plate with a 3 in long crack through its thickness.'),
+    'EM-1 elliptical embedded crack in a plate': ('Hidden crack inside a plate', 'EM-1',
+                                                  'A crack buried in the plate wall, as found by ultrasonic inspection, not breaking either surface.'),
+    'EM-2 infinite-length embedded crack in a cylinder': ('Hidden crack running round a pipe wall', 'EM-2',
+                                                          'A crack buried in a cylinder wall that runs all the way round, under a stress distribution.'),
+    'NZ-1 corner crack, membrane stress with ktn': ('Crack at a nozzle corner (simple stress)', 'NZ-1',
+                                                    'A quarter-circle crack where a nozzle meets the shell, using the shell stress and the nozzle stress concentration.'),
+    'NZ-2 corner crack, cubic stress': ('Crack at a nozzle corner (stress from an analysis)', 'NZ-2',
+                                        'The same nozzle corner crack using a stress distribution from a finite-element analysis.'),
+    'BR-1 straight-front crack in a round bar': ('Crack in a round bar', 'BR-1',
+                                                 'A 2 in diameter bar under tension and bending with a straight-fronted crack.'),
+    'BR-2 crack at a bolt thread root': ('Crack at the root of a bolt thread', 'BR-2',
+                                         'A 1.5 in bolt under axial force and bending with a crack growing from a thread root.'),
+    'RG-1 crack at one fillet-weld toe': ('Crack beside a stiffening-ring weld', 'RG-1',
+                                          'A cylinder with an internal stiffening ring: a crack running round the shell at one ring weld.'),
+    'RG-2 cracks at both fillet-weld toes': ('Cracks beside both stiffening-ring welds', 'RG-2',
+                                             'The ring-stiffened cylinder cracked at the welds on both sides of the ring.'),
+    'FW-1 shallow toe crack (notch-amplified, 9D.11.1 residual)': ('Shallow crack at a welded support clip', 'FW-1',
+                                                                   'A crack at the toe of a fillet weld attaching a clip to a 1 in plate; the weld shape raises the stress at a shallow crack.'),
+    'FW-2 deep toe crack (plate-solution floor, 9D.11.1 residual)': ('Deep crack at a welded support clip', 'FW-2',
+                                                                     'The same weld with a 0.3 in deep crack, where the weld shape no longer matters.'),
+}
+PROJECTS = {'Demethanizer revalidation 2026': 'A real column: demethanizer revalidation',
+            'Example 9.5 benchmark': 'Start here: the textbook pressure vessel',
+            'Circumferential cracks · PTB-14 Examples 9.6 and 9.7': 'Textbook pipes: cracks around the circumference',
+            'Spherical vessel · illustrative sphere cracks': 'Spherical tanks', 'Flat plate · illustrative plate cracks': 'Flat plates',
+            'Embedded cracks · illustrative subsurface flaws': 'Hidden cracks inside the wall',
+            'Nozzle corner cracks · illustrative crack G': 'Nozzle corners', 'Round bars and bolts · illustrative cracks': 'Bars and bolts',
+            'Ring-stiffened cylinder · illustrative ring-toe cracks': 'Ring-stiffened cylinders',
+            'Fillet-weld tee joint · illustrative toe cracks': 'Welded attachments'}
+ORDER = ['Example 9.5', 'Example 9.6', 'Example 9.7', 'PL-1', 'PL-2', 'EM-1', 'SP-1', 'SP-2', 'EM-2', 'NZ-1', 'NZ-2', 'BR-1', 'BR-2',
+         'RG-1', 'RG-2', 'FW-1', 'FW-2', 'CD1-1', 'AB1-1']
+
+
+def friendly(record_name, depth):
+    for key in (record_name, (record_name.split(' ')[0], round(depth, 6) if depth is not None else None)):
+        if key in FRIENDLY:
+            return FRIENDLY[key]
+    raise SystemExit(f'No plain-language name for the demo record "{record_name}"; add it to FRIENDLY.')
+
+
 def startable(c):
     return c['status'] == 'available' and not (c['geometry'] == 'cylinder' and c['route'].get('orientation') == 'longitudinal'
                                                 and c['route'].get('surface') == 'outside')
@@ -183,17 +252,19 @@ def main():
         result = calculate(CalculationRequest.model_validate(new))
         project = projects.get((record.get('context') or {}).get('project_id')) or {'name': 'Samples', 'description': ''}
         si = new['inputs']['unit_system'] == 'SI'
-        samples.append({'id': f"sample-{len(samples) + 1:02d}", 'name': record['name'], 'project': project['name'],
+        title, code, summary = friendly(record['name'], record['request']['inputs']['depth'])
+        samples.append({'id': f"sample-{len(samples) + 1:02d}", 'name': title, 'code': code, 'summary': summary, 'record_name': record['name'],
+                        'project': PROJECTS.get(project['name'], project['name']), 'project_record': project['name'],
                         'project_description': project.get('description', ''), 'units': new['inputs']['unit_system'],
                         'declaration': decl, 'route': candidate['id'], 'route_title': candidate['title'], 'route_rank': rank,
                         'basis': (record.get('context') or {}).get('basis') or {}, 'request': new, 'values': entries(new, si),
                         'expected': {'lr': result['lr'], 'kr': [p['kr'] for p in result['fad']['points']], 'status': result['fad']['status']},
                         'source_record': {'lr': record['result']['lr'], 'kr': [p['kr'] for p in record['result']['fad']['points']]}})
-    names = [s['name'] for s in samples]
-    for s in samples:                       # the same record name at several crack sizes: name the size
-        if names.count(s['name']) > 1:
-            i = s['request']['inputs']
-            s['name'] += f" · a = {i['depth']:g} {'mm' if s['units'] == 'SI' else 'in'}"
+    rank = {code: i for i, code in enumerate(ORDER)}
+    first = ('The textbook pressure-vessel crack', 'Shallow crack in a column shell seam')    # each group opens on its simplest case
+    samples.sort(key=lambda x: (rank.get(x['code'], 99), x['name'] not in first, x['source_record']['lr']))
+    for n, x in enumerate(samples, 1):
+        x['id'] = f'sample-{n:02d}'
     OUT.write_text(json.dumps({'version': '1.0.0', 'note': 'Generated by scripts/build_samples.py from the demo workspace seed.',
                                'samples': samples}, indent=1, ensure_ascii=False) + '\n')
     print(f'{OUT.relative_to(ROOT)}: {len(samples)} samples')
