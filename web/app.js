@@ -1805,8 +1805,11 @@ function defaultDeclaration(){
     loading:state.example?.method==='KCSCLE2'&&!altCrack()?'polynomial':'pressure',joint:'none',attachment:null,shell:isNoz()?state.nozzle.shell:null};
 }
 async function fetchSolutionGuide(){
-  const d=state.solutionGuideDecl||(state.solutionGuideDecl=defaultDeclaration());
-  try{state.solutionGuide=await api('/api/solution-guide',{method:'POST',body:JSON.stringify(d)});}catch(e){state.solutionGuide={error:e.message,candidates:[]};}
+  const d=state.solutionGuideDecl||(state.solutionGuideDecl=defaultDeclaration()),key=JSON.stringify(d);
+  let g;try{g=await api('/api/solution-guide',{method:'POST',body:key});}catch(e){g={error:e.message,candidates:[]};}
+  // The declaration may have changed while this request was in flight: never show candidates for an earlier declaration.
+  if(JSON.stringify(state.solutionGuideDecl)!==key){await fetchSolutionGuide();return;}
+  state.solutionGuide=g;
   if(state.mode==='workspace'&&state.tab==='method')render();
 }
 function solutionGuideCard(){
