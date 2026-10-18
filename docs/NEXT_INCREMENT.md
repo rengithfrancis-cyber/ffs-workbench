@@ -4,7 +4,11 @@
 
 **Engineering decisions:** add each increment's interpretations and project choices to [the engineering decisions register](ENGINEERING_DECISIONS_REGISTER.md).
 
-**Current work — 0.96.0:** enterprise language — the screens and reports worded for engineering-firm users, with shared display rules and the Verification & administration area ([ENTERPRISE_LANGUAGE_0960_INCREMENT.md](ENTERPRISE_LANGUAGE_0960_INCREMENT.md), EDR-H33); GitHub pushes remain frozen by the owner (local commits only). Next: the AWS deployment once the owner provides account, region, domain and cost approval; then queued studies and single sign-on (0.97.0).
+**Next work package:** the owner accepted the enterprise direction on 18 October 2026. Use [ENTERPRISE_START.md](ENTERPRISE_START.md) for Claude's first bounded implementation tasks and the two-PE kickoff agenda. Record closure against the enterprise review finding IDs.
+
+**Enterprise scope update — 18 October 2026:** the owner confirmed engineering consultancies as the first SaaS customer segment and two PEs as design/validation partners. Follow [the revised objectives and packages E0–E6](ENTERPRISE_SAAS_OBJECTIVES.md) and [the readiness findings E-01–E-07](CODEX_ENTERPRISE_REVIEW_0960.md). Immediate priorities: report/evidence fidelity, protected reads and firm/project isolation, independent review semantics, and PE qualification of the pilot workflow. These gates precede confidential hosted pilots. Existing full A–F coverage, Claude implementation ownership and the GitHub-push hold remain in force.
+
+**Latest frozen implementation — 0.96.0:** enterprise language — the screens and reports worded for engineering-firm users, with shared display rules and the Verification & administration area ([ENTERPRISE_LANGUAGE_0960_INCREMENT.md](ENTERPRISE_LANGUAGE_0960_INCREMENT.md), EDR-H33). GitHub pushes remain frozen by the owner (local commits only). AWS deployment, queued studies and single sign-on remain planned work; sequence them under the enterprise access, engineering-qualification and operations gates above. Infrastructure creation still requires the previously recorded account, region, domain and cost decisions.
 
 **Previous — 0.95.0:** your own workflow — own assessment templates and the company checklist ([OWN_WORKFLOW_0950_INCREMENT.md](OWN_WORKFLOW_0950_INCREMENT.md), EDR-H32); GitHub pushes are frozen by the owner (local commits only). Next: the AWS deployment once the owner provides account, region, domain and cost approval; then queued studies and single sign-on (0.96.0).
 

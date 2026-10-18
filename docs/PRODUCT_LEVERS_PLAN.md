@@ -1,5 +1,7 @@
 # Product levers plan — from "not evaluated" prototype to a reviewable engineering tool
 
+**18 October 2026 enterprise update:** the owner expanded the product objective to SaaS for engineering consultancies, supported by two PEs. The [enterprise charter and E0–E6 delivery gates](ENTERPRISE_SAAS_OBJECTIVES.md) govern the next priorities. The sequence below is retained as delivery history and feature backlog; its next-version targets do not establish enterprise readiness or override the new access/isolation, report-integrity, engineering-qualification and operations gates. See [the 0.96.0 review](CODEX_ENTERPRISE_REVIEW_0960.md).
+
 Owner decision 2026-10-17: "let's make sure we have a plan to address all. Let's start building." This plan covers every lever
 identified in the levers assessment (engineering and product), in bounded increments, in the order that removes the most risk
 first. Each increment keeps the standing rules: immutable records, disposition `not_evaluated`, every choice in the decisions

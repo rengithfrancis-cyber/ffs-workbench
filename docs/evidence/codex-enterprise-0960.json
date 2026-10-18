@@ -1,0 +1,980 @@
+{
+  "reviewed_at_utc": "2026-10-18T22:54:54.103311+00:00",
+  "review_type": "Enterprise product/architecture/evidence review with focused in-process probes; not a full numerical qualification or security audit",
+  "baseline_commit": "fb02b2cb885ddcc28df37c123cf81315a58b68b2",
+  "application_version": "0.96.0",
+  "engine_version": "0.44.0",
+  "baseline_manifest": "docs/evidence/enterprise-0960.json",
+  "baseline_manifest_sha256": "8020cb5bd643233303558547073b4634fc377102a9b6d5262ded62b1c03bfcde",
+  "baseline_hash_checks": {
+    "working_tree_before_planning_edits": {
+      "checked": 583,
+      "mismatches": []
+    },
+    "frozen_snapshot": {
+      "checked": 583,
+      "mismatches": []
+    }
+  },
+  "source_pdf_hash_matches": true,
+  "coverage": {
+    "implementation": {
+      "not_implemented": 498,
+      "partial": 550,
+      "mapping_pending": 531,
+      "reference_only": 24,
+      "implemented_pending_review": 49
+    },
+    "qualification": {
+      "not_qualified": 1652
+    }
+  },
+  "edr_entry_count": 224,
+  "archived_results_inspected": {
+    "python": {
+      "run": 726,
+      "passed": 721,
+      "skipped": 5,
+      "errors": 0,
+      "failures": 0,
+      "log": ".work/verification/enterprise-0960/python-tests.log"
+    },
+    "javascript_passed": 62,
+    "contracts_passed": 9,
+    "browser_stats": {
+      "startTime": "2026-10-18T22:41:20.969Z",
+      "duration": 283398.607,
+      "expected": 141,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "browser_error_attachments": 141,
+    "empty_browser_error_attachments": 141,
+    "browser_errors": [],
+    "not_fresh_test_runs": true
+  },
+  "fresh_verification": {
+    "focused_report_tests": {
+      "run": 9,
+      "passed": 9,
+      "log": ".work/verification/codex-enterprise-0960/focused-report-tests.log"
+    },
+    "probes": {
+      "scope": "Targeted in-process review of frozen 0.96.0; synthetic data only; no live server/browser",
+      "anonymous_read_checks": {
+        "/api/projects": {
+          "http_status": 200,
+          "body_bytes": 287
+        },
+        "/api/users": {
+          "http_status": 200,
+          "body_bytes": 212
+        },
+        "/api/audit": {
+          "http_status": 200,
+          "body_bytes": 1069
+        },
+        "/api/assessments/<synthetic-id>": {
+          "http_status": 200,
+          "body_bytes": 27805
+        },
+        "/api/assessments/<synthetic-id>/engineering-report": {
+          "http_status": 200,
+          "body_bytes": 53868
+        }
+      },
+      "anonymous_write_status": 401,
+      "self_acceptance": {
+        "http_status": 201,
+        "flags_count": 5,
+        "dispositions": "accepted_as_is, no per-flag notes",
+        "prior_review_events": 0,
+        "same_user_saved_and_accepted": true
+      },
+      "report_note": {
+        "stored": "Probe note: source publication status unverified; pending independent review; PDF 123.",
+        "stored_in_review": true,
+        "verbatim_in_report": false,
+        "cleaned": "Probe note:; (see Verification);.",
+        "cleaned_note_present_in_report": true
+      }
+    },
+    "initial_execution_issues": [
+      ".venv lacks FastAPI; used existing installed python3 without installing dependencies",
+      "Initial tool-run test selector used wrong class name; three loader errors corrected; initial log preserved"
+    ]
+  },
+  "not_performed": [
+    "Full fresh regression or browser suite",
+    "Fresh printed-PDF visual inspection",
+    "Every equation/table or all 224 engineering decisions independently re-derived",
+    "Live PostgreSQL/Docker/Terraform/AWS checks",
+    "Remote GitHub CI inspection",
+    "Production/customer database access"
+  ],
+  "historical_increment_records": [
+    {
+      "version": "0.15.0",
+      "manifest": "docs/evidence/pressure-0150.json",
+      "manifest_sha256": "cef61f0f540c2750407526452f360f6a3585625501f1f8bb4c97e1d2db0255a8",
+      "scope": "Explicit full inside-pressure Eq. 9B.187 with required A0/A1 and selected paired 9C.5.10 reference stress; preserved original reproduction, case-bound manual data and archived equation evidence.",
+      "source_count": 123,
+      "snapshot": ".work/verification/pressure-0150/review-source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.15.0",
+      "manifest": "docs/evidence/claude-development-transfer.json",
+      "manifest_sha256": "cdc244d6264f69ff4cec1b98c5931d2e7ba6148aa2b77ef244ff3a885e56a581",
+      "scope": "Documentation-only, owner-authorized temporary transfer of end-to-end implementation from Codex to Claude.",
+      "source_count": 124,
+      "snapshot": null,
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.15.1",
+      "manifest": "docs/evidence/review-fixes-0151.json",
+      "manifest_sha256": "05aa51dae9aed711715e588833afd3821bf7721fa28d5345dd6098f6f3cd4c4f",
+      "scope": "Fixes for the 0.15.0 independent review findings F1-F3, S1-S2. No numerical change.",
+      "source_count": 125,
+      "snapshot": ".work/verification/review-fixes-0151/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.16.0",
+      "manifest": "docs/evidence/eligibility-0160.json",
+      "manifest_sha256": "72350912269cda6874d94b657a89c625fbe0e2ce6c79ed47c622a72b4b590fe3",
+      "scope": "Part 9 eligibility: 9.2.2(a)-(d) blocking declarations; literal 9.4.3.1 -> 9.2.2(e)(1) limits with Lmsd, non-blocking and not closable by review; source-recorded template context; inventory mapping of 9.2.2, 9.4.3.1 and 9B.267-280.",
+      "source_count": 131,
+      "snapshot": ".work/verification/eligibility-0160/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.17.0",
+      "manifest": "docs/evidence/heavy-wall-0170.json",
+      "manifest_sha256": "3eed3a7f36615c8c24b48b3e637f63fd0bdaeeec4d2f06e6d6bed982107753e7",
+      "scope": "Heavy-wall reference stress: Eq. 9C.124 with Table 9C.2 (internal crack) paired with full Eq. 9B.187 for 1 <= t/Ri <= 3, a/t >= 0.2; table transcribed and OCR-cross-checked; lookup evidence in records and reports.",
+      "source_count": 137,
+      "snapshot": ".work/verification/heavy-wall-0170/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.18.0",
+      "manifest": "docs/evidence/characterization-0180.json",
+      "manifest_sha256": "216e207a8f8eda6abe84f777e7eb61f6963ac9361cd27c7673702bf8ef53b965",
+      "scope": "Single surface-flaw characterization (9.3.6.2 Options 1/2 with Eqs. 9.1-9.4; 9.3.6.3 measured, oblique (Eqs. 9.6/9.7) and default (Eq. 9.5) depth; 9.3.6.6 recategorization guidance with Eq. 9.10); recorded with the calculation, register row, preview API, UI card and report section.",
+      "source_count": 143,
+      "snapshot": ".work/verification/characterization-0180/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.19.0",
+      "manifest": "docs/evidence/residual-9d-0190.json",
+      "manifest_sha256": "38c071b6c61a920e9ec33a70b6c5bfad0306c95e839bce4857fc2e33181ddc46",
+      "scope": "Annex 9D residual profiles for a longitudinal cylinder flaw: longitudinal seam (Eq. 9D.22) and girth weld (Eqs. 9D.14-9D.19), effective yield 9D.1/9D.2, uniform PWHT 9D.3/9D.4, attenuation 9D.20-9D.24, reference side 9D.2.6.",
+      "source_count": 149,
+      "snapshot": ".work/verification/residual-9d-0190/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.20.0",
+      "manifest": "docs/evidence/coa-0200.json",
+      "manifest_sha256": "0b68dcc58e64f2a77e7aaf48fb90623ce874711e892d5283bdaeaca19be3b36d",
+      "scope": "Annex 9E crack opening area for a through-wall longitudinal cylinder crack: Eqs. 9E.1 and 9E.5 with Tables 9E.1/9E.2 at both surfaces, plasticity factor 9E.32; stateless calculator tab and API; no LBB conclusion.",
+      "source_count": 155,
+      "snapshot": ".work/verification/coa-0200/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.21.0",
+      "manifest": "docs/evidence/master-curve-0210.json",
+      "manifest_sha256": "9057a3c71cf4af64da821b55861793be40eb8e8b420c6b2648bf72bff5ee0abf",
+      "scope": "Master Curve toughness (9F.4.3): KJc at cumulative probability Pf with L from Eq. 9F.83 (Eqs. 9F.84/9F.85), T0 supplied or by Option A (Eqs. 9F.54-9F.59), capped by the 9F.4.4.2 Option B upper shelf.",
+      "source_count": 161,
+      "snapshot": ".work/verification/master-curve-0210/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.22.0",
+      "manifest": "docs/evidence/master-curve-t0-0220.json",
+      "manifest_sha256": "0dac20597e99db9da9a1c931e69ef7fa17b91d806f3b72b40ae556805c2a9802",
+      "scope": "Master Curve T0 Options B-D (9F.4.3.2): single CVN result (Eqs. 9F.60-9F.73), known T28J/T20ft-lb (9F.74/9F.75) with Level 2 dT0, and lowest of three toughness tests (Eqs. 9F.76-9F.82); printed beta condition read as CV >= 28 J (20 ft-lb).",
+      "source_count": 164,
+      "snapshot": ".work/verification/master-curve-t0-0220/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.23.0",
+      "manifest": "docs/evidence/multiple-flaws-0230.json",
+      "manifest_sha256": "cb762e6a7579c3c32bcd5e41f79f14b9f56600a383aa5d82c79165e312a333ea",
+      "scope": "9.3.6.5 multiple surface flaws: coplanar alignment within 13 mm (0.5 in), overlap combination and the Figure 9.8(b) surface-flaw combination criterion; selected resulting flaw recorded in the characterization and reports.",
+      "source_count": 170,
+      "snapshot": ".work/verification/multiple-flaws-0230/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.24.0",
+      "manifest": "docs/evidence/crack-growth-0240.json",
+      "manifest_sha256": "75f9585d6106af80c57b0d88d690c0733c6b15dbd00e80b897a3225d6811b87e",
+      "scope": "Constant-amplitude fatigue crack growth (9F.5.2): Paris, threshold, modified Paris and Walker laws with Table 9F.4/9F.5 presets; engine-coupled Heun integration of a and c with FAD and solution-limit stops; stateless tab and API.",
+      "source_count": 175,
+      "snapshot": ".work/verification/crack-growth-0240/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.25.0",
+      "manifest": "docs/evidence/remaining-life-coa-0250.json",
+      "manifest_sha256": "f1d4f63805ff161bf8233de31bb88692e68507f9b917383ba09e0162b5be2c7b",
+      "scope": "9.5.1.2 STEP 6 numerical remaining-life comparison in growth results (Level 3 conditions listed as not evaluated) and circumferential through-wall COA (Eqs. 9E.10, 9E.14, 9E.19; Tables 9E.3/9E.4 with row groups identified as H0, H1, H5 by their c->0 limits).",
+      "source_count": 178,
+      "snapshot": ".work/verification/remaining-life-coa-0250/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.26.0",
+      "manifest": "docs/evidence/sphere-coa-0260.json",
+      "manifest_sha256": "fad4819a57527cb5e8cd0aa3cf0a94ee88afe8c1aebf42abb89cca52c07eb70a",
+      "scope": "Sphere meridional through-wall COA (9E.2.3): Eqs. 9E.22/9E.26 with Table 9E.5/9E.6 eighth-order polynomials, project limit lambda <= 8 (no range printed).",
+      "source_count": 181,
+      "snapshot": ".work/verification/sphere-coa-0260/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.27.0",
+      "manifest": "docs/evidence/infinite-crack-0270.json",
+      "manifest_sha256": "27345c05ec82ab3ca6dae52f1bde147cb0a92ece1dbe5cf22906646191a300d0",
+      "scope": "Infinite-length longitudinal surface crack under internal pressure (KCSCLL1/RCSCLL1): Eqs. 9B.176/9B.177 with Table 9B.10, reference stress 9C.64 (t/Ri < 1) or Eq. 9C.124 with Table 9C.1 (1 <= t/Ri <= 3), optional uniform residual stress, FAD point.",
+      "source_count": 188,
+      "snapshot": ".work/verification/infinite-crack-0270/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.28.0",
+      "manifest": "docs/evidence/infinite-crack-poly-0280.json",
+      "manifest_sha256": "b518e3ce4cfe7d6749991f3c90678fed9ba7c350f636115f354db34e221b12b3",
+      "scope": "KCSCLL2/RCSCLL2 infinite-length longitudinal crack with fourth-order polynomial primary stress and crack-face pressure (Eq. 9B.178), reference stress 9C.64 with Pm/Pb from Eqs. 9C.4/9C.5, uniform or polynomial residual stress. Increment chosen after a recorded web search.",
+      "source_count": 190,
+      "snapshot": ".work/verification/infinite-crack-poly-0280/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.29.0",
+      "manifest": "docs/evidence/infinite-engine-0290.json",
+      "manifest_sha256": "4a8aab74e75defe1daf16a622a59b131fc81f5f236708175caa357657ab9d200",
+      "scope": "Engine 0.16.0 crack_length = infinite for inside templates: KCSCLL1 (Eq. 9B.176) or KCSCLL2 (Eq. 9B.178) at the deepest point with the shared infinite-crack solver; register 0.11.0 infinite_length declaration and Level 2 length row; reports, comparison, studies and UI.",
+      "source_count": 195,
+      "snapshot": ".work/verification/infinite-engine-0290/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.30.0",
+      "manifest": "docs/evidence/load-spectrum-0300.json",
+      "manifest_sha256": "9bbd1d8cb71c160e3b29c7c6463e211638f008716b1e8e47afc4a0a9159472bb",
+      "scope": "Variable-amplitude fatigue growth with a repeated load block (9.5.1.1(e)), cycle-weighted linear summation without retardation; Annex 14C.3.1 rainflow counting endpoint and UI; depth-only growth for infinite-length cracks. Chosen after a recorded source check and web search.",
+      "source_count": 199,
+      "snapshot": ".work/verification/load-spectrum-0300/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.31.0",
+      "manifest": "docs/evidence/repair-weld-0310.json",
+      "manifest_sha256": "b920800b68864328cc1355a030a314c502d84c66eb909b7a4ceb548f7d7de125",
+      "scope": "Annex 9D.12 repair-weld residual stress (Eqs. 9D.64/9D.65, PDF 833 checked on the render) for an inside-surface longitudinal cylinder flaw at the repair: crack-face quartic fit with recorded deviation or uniform upper bound; attenuation by the original joint; engine 0.17.0.",
+      "source_count": 203,
+      "snapshot": ".work/verification/repair-weld-0310/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.32.0",
+      "manifest": "docs/evidence/repair-basis-0320.json",
+      "manifest_sha256": "bbbf50282a254c3189c58e1d19b37c40651f4b48eb22eb5171a3955d70c7417f",
+      "scope": "9D.12.1(a) original as-welded distribution modified by yield over the repair depth (max(original, yield)) for shallow repairs and flaws opposite the repair; generalized crack-face fit; engineering decisions register (EDR) created covering 0.15.1-0.32.0 and earlier recorded choices.",
+      "source_count": 207,
+      "snapshot": ".work/verification/repair-basis-0320/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.33.0",
+      "manifest": "docs/evidence/through-wall-0330.json",
+      "manifest_sha256": "b54f029cedcdf511901f7ae842bd0021e365b63b80324caa0b87c33ad42a052f",
+      "scope": "Stateless longitudinal through-wall crack calculator KCTCL/RCTCL (Eqs. 9B.157/9B.159-9B.161, Tables 9B.6/9B.7, Eq. 9C.47 with Mt 9C.8) with recategorized-flaw input; engine 0.19.0 characterization note text; decisions register page generator and republished register.",
+      "source_count": 215,
+      "snapshot": ".work/verification/through-wall-0330/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.34.0",
+      "manifest": "docs/evidence/lbb-0340.json",
+      "manifest_sha256": "dabaf7b82e87d797dbce67532f1a0fc614bd050eb9958275e1efc6c30a157c62",
+      "scope": "Stateless leak-before-break numerical steps (9.5.2) for a longitudinal cylinder crack: Eq. 9.21 LBB flaw, critical through-wall length on the FAD (KCTCL/RCTCL), leak area from Annex 9E.2.1 COA with plasticity at the through-wall Lr, optional detectable-area comparison; decisions register republished (79 entries).",
+      "source_count": 220,
+      "snapshot": ".work/verification/lbb-0340/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.35.0",
+      "manifest": "docs/evidence/circ-through-wall-0350.json",
+      "manifest_sha256": "b2f6ac607bb23b851853b7671621ce9be6447ffedc32f88ce1ac24cf2e07215a",
+      "scope": "Circumferential through-wall crack KCTCC1/2 with RCTCC1/2 (Eqs. 9B.162-9B.175, Tables 9B.8/9B.9, Eqs. 9C.51-9C.63, U 9C.99/9C.100 at a/t = 1) in the through-wall tab; circumferential leak-before-break with the 9E.2.2 COA; decisions register republished (88 entries).",
+      "source_count": 223,
+      "snapshot": ".work/verification/circ-through-wall-0350/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.36.0",
+      "manifest": "docs/evidence/through-wall-engine-0360.json",
+      "manifest_sha256": "9d29227839fde462e856720e3a76177709483088db431f033a980d07236c6db9",
+      "scope": "Engine 0.20.0 crack_type = through_wall (KCTCL/RCTCL for inside templates, inside/outside surfaces as base/edge) and optional lbb block in surface-flaw assessments with STEP 1 from the assessment FAD; register 0.12.0; reports, study report 1.0.12, comparison; decisions register republished (92 entries).",
+      "source_count": 229,
+      "snapshot": ".work/verification/through-wall-engine-0360/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.37.0",
+      "manifest": "docs/evidence/demo-0370.json",
+      "manifest_sha256": "27b3010b1373a9c2a52e1c4d7b5b734c2b37ba11c615bb363602157f43968d5e",
+      "scope": "Demo-ready product shell: Home dashboard; project rename/archive/restore/delete-if-empty with schema 4 project_archive and append-only project_events; grouped navigation; Development & verification area (/api/development: versions, roadmap tracker, verification history, decisions summary, reference library); Prototype status strip; empty-state actions; demo workspace seed and launcher; demo script; dropdown and chart polish.",
+      "source_count": 240,
+      "snapshot": ".work/verification/demo-0370/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.38.0",
+      "manifest": "docs/evidence/figures-report-0380.json",
+      "manifest_sha256": "7bc0a282bf9889d92d1a3c90e9b38609fe11d098a80db1a929df6e2061dd3b7d",
+      "scope": "Code-figure flaw schematics that follow the user's selections (Figures 9B.11/9B.12/9B.13/9B.15 conventions, crack to scale) on the assessment, through-wall and infinite tabs via /api/flaw-figure; engineering calculation report per saved run and project report (cover, contents, flaw sections with KCSCLE2 worked STEP 4-12 equations guarded by a 1e-6 reproduction check, FAD charts, numbered parametric-study pages) in the Demethanizer reference layout; demo seed reproduces the reference KIR lower-bound method with depth studies.",
+      "source_count": 246,
+      "snapshot": ".work/verification/figures-report-0380/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.39.0",
+      "manifest": "docs/evidence/component-report-0390.json",
+      "manifest_sha256": "19c2ba88eea5de379d738d026ef2cfeefff429619403c927c1aabaf4e87b2290",
+      "scope": "Worked STEP equations for every engine branch (KCSCLE1 example G0 and Eq. 9B.187, KCSCLE2, heavy-wall 9C.124, KCSCLL1/2, KCTCL) with a 1e-6 reproduction guard; optional engine component block: Annex 2C cylinder tmin/MAWP/membrane stress (2C.9-2C.23) and Part 3 screening, Level 1 (Options A/B) and Level 2 Method A MAT (Eqs. 3.1-3.9, Table 3.4, Figures 3.5/3.7), validated against PTB-14 Example 3.4 and the Demethanizer report; UI card and result card; report component and brittle fracture pages; server-side Letter pagination with page numbers in the contents, verified by print-overflow and PDF page-count checks; demo seed with component data.",
+      "source_count": 252,
+      "snapshot": ".work/verification/component-report-0390/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.40.0",
+      "manifest": "docs/evidence/profile-figure-0400.json",
+      "manifest_sha256": "744e88a1dcb84bbb24c3deccf6967e46e1aeab9314d42d8644de3c72badae18c",
+      "scope": "Single relevant code figure everywhere (Figures 9B.11/9B.12/9B.13/9B.15 conventions labelled with entered a, 2c, t, Ri; orientation and to-scale panels removed); primary stress profile builder (9B.2.2.2-9B.2.2.3): least-squares quartic from through-wall points or the Lam\u00e9 hoop stress, /api/primary-profile, recorded primary_profile basis re-derived by the engine with matches_inputs, report STEP 2 fit table.",
+      "source_count": 258,
+      "snapshot": ".work/verification/profile-figure-0400/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.40.1",
+      "manifest": "docs/evidence/figure-review-0401.json",
+      "manifest_sha256": "8b2ead80d5eac02f74598cc619d07aed380e0e3d43777c1b1c45cb7c91acdc2a",
+      "scope": "Figure review across all nine templates, infinite/through-wall/SI selections and both tool tabs: mapping and labels verified against the source report; three label-placement defects fixed (outside-surface 2c, ring Ri, outside infinite a); regression test.",
+      "source_count": 259,
+      "snapshot": ".work/verification/figure-review-0401/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.41.0",
+      "manifest": "docs/evidence/level1-0410.json",
+      "manifest_sha256": "24184b9b9736616a43881f6c9c354360a4df720bac1ade0a34584b9aaa0c2286",
+      "scope": "Level 1 assessment (9.4.2) as a tool: Figures 9.12-9.18/9.12M-9.18M screening curves extracted from PDF vector paths, Table 9.2/9.2M reference temperature, 9.2.2(e)(1) limits, /api/level1, UI tab with figure plot; PTB-14 Examples 9.1 and 9.2 reproduced. Part 9 gap analysis generated from the coverage inventory. EDR-D07 resolved (Tref -12.825 F from Table 9.2 interpolation reproduces 27,626.95).",
+      "source_count": 267,
+      "snapshot": ".work/verification/level1-0410/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.42.0",
+      "manifest": "docs/evidence/circ-surface-0420.json",
+      "manifest_sha256": "afc3686538a0dff0e85c4d8e12c913144abe8a9800dbe0d93af7bfb8472d6234",
+      "scope": "Circumferential surface cracks in cylinders as a tool: KCSCCL1/KCSCCL2 with RCSCCL1/RCSCCL2 (Table 9B.11) and KCSCCE1/KCSCCE2 with RCSCCE1/RCSCCE2 (Tables 9B.14/9B.15, deepest point and both tips), /api/circumferential-crack, UI tab with Figure 9B.14/9B.16 and FAD; PTB-14 Examples 9.6 and 9.7 reproduced. Register EDR-A17, A18, B13, C24-C28.",
+      "source_count": 275,
+      "snapshot": ".work/verification/circ-surface-0420/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.43.0",
+      "manifest": "docs/evidence/circ-engine-0430.json",
+      "manifest_sha256": "850637a6bf964ae1579f087bf5292a75297acf3d79326f149a2e9304c9ad50b3",
+      "scope": "Circumferential surface cracks (KCSCCE1/2, KCSCCL1/2 with RCSCC*) in saved assessments: request block circumferential, engine 0.23.0 branch with both surface tips evaluated, applicability register 0.13.0 (orientation, full_circumference shape, table-domain check), Method & coefficients orientation UI with unit conversion and code figure, calculation record section, engineering report worked equations for all four branches, comparison orientation, demo project with PTB-14 Examples 9.6/9.7 and a depth study. Register EDR-C29 to C31.",
+      "source_count": 281,
+      "snapshot": ".work/verification/circ-engine-0430/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.44.0",
+      "manifest": "docs/evidence/remaining-life-0440.json",
+      "manifest_sha256": "9c962d58026375fdd2dbf839245ef55555ed36eb378192dfa6622edbf02d13b2",
+      "scope": "9.5.1.2 remaining-life workflow (STEPs 1-7) as an optional saved-assessment block: fatigue, corrosion fatigue (environment constants, optional superimposed SCC term), SCC Eqs. 9F.171-9F.173 and HAC Eq. 9F.174; FAD at every grown size; life versus required period and margin; recorded data, environment, remediation, future conditions and monitoring; Remaining life tab, engineering report and calculation record sections; demo run. Register EDR-C32 to C35.",
+      "source_count": 287,
+      "snapshot": ".work/verification/remaining-life-0440/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.45.0",
+      "manifest": "docs/evidence/sphere-0450.json",
+      "manifest_sha256": "b294b20958b3dc6cf55a39b4636ffd1836735bc02da4dbd4be48bfa5216609c1",
+      "scope": "Cracks in spheres as a tool: KSTC/RSTC (Tables 9B.16/9B.17, per-row lambda limits), KSSCCL1/2 with RSSCCL1/2 (Table 9B.18) and KSSCCE1/2 with RSSCCE1/2 (Tables 9B.19/9B.20), inside or outside, sphere Mt (9C.15) and Ms (9C.18), Pm/Pb (9C.109/9C.110), FAD per point, /api/sphere-crack, Sphere crack tab, Figures 9B.21-9B.23. Pressure forms checked against the thick-sphere Lame stress. Register EDR-B14, C36-C39.",
+      "source_count": 296,
+      "snapshot": ".work/verification/sphere-0450/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.46.0",
+      "manifest": "docs/evidence/sphere-engine-0460.json",
+      "manifest_sha256": "cff5febaa3a2d8f7a0827479d570ce727bb5f54bfeba9b8454a3b10fe1bb732a",
+      "scope": "Sphere cracks (KSTC, KSSCCL1/2, KSSCCE1/2 with RSTC/RSSCC*) in saved assessments: request block sphere, engine 0.25.0 branch, applicability register 0.14.0 (component sphere, table-domain check), Component selector UI with unit conversion and code figure, calculation record section, engineering report worked equations for all six branches, comparison, remaining-life growth for sphere surface cracks, demo project. Register EDR-C40, C41.",
+      "source_count": 302,
+      "snapshot": ".work/verification/sphere-engine-0460/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.47.0",
+      "manifest": "docs/evidence/plate-0470.json",
+      "manifest_sha256": "66acd4f6ee91e02c128c1c124ca1ba772cc7c36d032e6204b87c942e34b9c46e",
+      "scope": "Cracks in flat plates as a tool: KPTC/RPTC, KPSCL1/RPSCL1 (Table 9B.2 equation form), KPSCE1 (Newman-Raju)/RPSCE1 and KPSCE2 (Table 9B.12 at t/Ri = 0 per 9B.3.5.2(h), fw)/RPSCE2 with restraint options, finite or infinite half-width, FAD, /api/plate-crack, Plate crack tab, Figures 9B.1/9B.2. Register EDR-B15, C42-C45.",
+      "source_count": 307,
+      "snapshot": ".work/verification/plate-0470/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.48.0",
+      "manifest": "docs/evidence/plate-engine-0480.json",
+      "manifest_sha256": "4b6c2b2264d8d89f3fd3ff6d5702aaa9d69286370e2f219bd5aca20115729064",
+      "scope": "Plate cracks (KPTC, KPSCL1, KPSCE1/2 with RPTC/RPSCL1/RPSCE1/2) in saved assessments: request block plate, engine 0.26.0 branch, applicability register 0.15.0 (component plate, domain check, shell-only rows omitted), Component selector UI, calculation record section, engineering report worked equations for all branches including Newman-Raju terms, comparison, remaining-life growth for plate surface cracks, demo project. Register EDR-C46, C47.",
+      "source_count": 313,
+      "snapshot": ".work/verification/plate-engine-0480/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.49.0",
+      "manifest": "docs/evidence/embedded-0490.json",
+      "manifest_sha256": "9c0c34b998e4c6427e15a291d37afb310271fbe317d35b0f628a1eb9ce5aa05d",
+      "scope": "Embedded cracks as a tool: KPECL (Table 9B.4), KPECE1 (Eqs. 9B.72-9B.89, Eq. 9B.86 sign per EDR-A19) and KPECE2 (Table 9B.5) with Eq. 9C.35 at points A, B and C, reversed field for d1/t > 0.5, plates and cylinders/spheres via the plate solution (KCECLL, KCECCL, KCECLE, KCECCE, KSECCL, KSECCE), /api/embedded-crack, Embedded crack tab, Figure 9B.3. Register EDR-A19, B16, C48-C51.",
+      "source_count": 320,
+      "snapshot": ".work/verification/embedded-0490/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.50.0",
+      "manifest": "docs/evidence/embedded-engine-0500.json",
+      "manifest_sha256": "222a3fcd5c53d58f10188d18984f35e44827d6c6353b75e8ab45254f7f1cbb85",
+      "scope": "Embedded cracks in saved assessments, reports and studies: optional embedded block (plate, cylinder, sphere; KPECL, KPECE1/2, KCECLL/KCECCL/KCECLE/KCECCE, KSECCL/KSECCE) with the template residual and secondary profiles, governing tip A/B as base and C as edge, applicability register 0.16.0 (crack_surface embedded, crack_shape elliptical), engineering report worked equations (Eq. 9C.35, Tables 9B.4/9B.5, KPECE1 factors), calculation record section, comparison label, Component selector option, demo project, engine-0260 fixture archive. Register EDR-C52.",
+      "source_count": 326,
+      "snapshot": ".work/verification/embedded-engine-0500/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.51.0",
+      "manifest": "docs/evidence/nozzle-0510.json",
+      "manifest_sha256": "219a23d2e6c104583f0f7daf2719fbdfbe9b6cd252cb7dda761d75ee9148e12c",
+      "scope": "Nozzle corner cracks as a tool: KNCC1 (Eqs. 9B.216-9B.223, bisector and wall-surface points, B by shell type) and KNCC2 (Eqs. 9B.224/9B.225, bisector) with RNCC1/RNCC2 (Eqs. 9C.111-9C.113, Pm basis per EDR-C55), /api/nozzle-crack, Nozzle crack tab, Figure 9B.27 (flaw figures 2.4.0), 9B.8.3 guide for cracks A-F. Register EDR-C53 to C56.",
+      "source_count": 331,
+      "snapshot": ".work/verification/nozzle-0510/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.52.0",
+      "manifest": "docs/evidence/nozzle-engine-0520.json",
+      "manifest_sha256": "5ad147fd09fe6129fb4f3e804f898a2d0c9025e0d243389aa15c5cd90d22f077",
+      "scope": "Nozzle corner cracks in saved assessments, reports and studies: optional nozzle block (KNCC1 bisector/surface, KNCC2 bisector) with uniform (KNCC1) or cubic (KNCC2, sigma_i = P_i/t^i) residual and secondary stresses, applicability register 0.17.0 (component nozzle, crack surface corner, crack shape quarter_circular; Lmsd row not met), engineering report worked equations (9C.111-9C.113, 9B.216-9B.224) with Figure 9B.27, calculation record section, comparison label, Component selector option, demo project, engine-0270 fixture archive. Register EDR-C57.",
+      "source_count": 337,
+      "snapshot": ".work/verification/nozzle-engine-0520/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.53.0",
+      "manifest": "docs/evidence/codex-status-review-0530.json",
+      "manifest_sha256": "88450d14fe5ed6fe7d8dde101e0454b6bf05860050e7b6a8716ee911408a6fb5",
+      "scope": "Independent read-only status review of frozen 0.53.0, with focused numerical/route review of nozzle and embedded integration and bar/bolt source spot-checks.",
+      "source_count": null,
+      "snapshot": null,
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.53.0",
+      "manifest": "docs/evidence/bar-0530.json",
+      "manifest_sha256": "98d6aa7169a7782ec8385a3eda83c87cc61c74627feca12c0b0a1960be5e6264",
+      "scope": "Round bars and bolts as a tool: KBSCL (Eqs. 9B.228-9B.233), KBSCS (9B.234-9B.239), KBSCC (9B.240-9B.245), KBSC (9B.246-9B.249, Rth per EDR-C58) with RBSCL (9C.116-9C.120) and RBSCS/RBSCC/RBSC (9C.121-9C.123), /api/bar-crack, Bar / bolt crack tab, Figures 9B.30-9B.32 (flaw figures 2.5.0). Register EDR-C58 to C60.",
+      "source_count": 342,
+      "snapshot": ".work/verification/bar-0530/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.54.0",
+      "manifest": "docs/evidence/bar-engine-0540.json",
+      "manifest_sha256": "7dd4a89e47e59ac5159899d9467a8102794b491fcbbee56d3301b6cabaf1c2a4",
+      "scope": "Round bars and bolts in saved assessments, reports and studies: optional bar block (KBSCL, KBSCS, KBSCC, KBSC; stresses or F and M) with the assessment thickness as the bar diameter and uniform residual/secondary stresses, applicability register 0.18.0 (component bar/bolt, crack shape straight_front/semi_circular; 9.2.2(e)(1) row requires review), engineering report worked equations (9C.116-9C.123, 9B.228-9B.249) with Figures 9B.30-9B.32, calculation record section, comparison label, Component selector option, demo project, engine-0280 fixture archive. Register EDR-C61.",
+      "source_count": 348,
+      "snapshot": ".work/verification/bar-engine-0540/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.54.1",
+      "manifest": "docs/evidence/review-fix-0541.json",
+      "manifest_sha256": "2250ee013cdb2796b0aebbe74192a5233226caac90192cdbaf0e1631b9df1e60",
+      "scope": "Fixes for docs/CODEX_STATUS_REVIEW_0530.md: F1 negative secondary SIF refused in the embedded, nozzle and bar calculators (EDR-C62, engine 0.29.1, calculators 1.0.1); F2 staleTool helper withdraws displayed tool results, status, FAD and figure on any input edit across all eleven tool tabs; F3 package/lock version and NEXT_INCREMENT current-work pointer. Fixture archive engine-0290.",
+      "source_count": 353,
+      "snapshot": ".work/verification/review-fix-0541/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.55.0",
+      "manifest": "docs/evidence/ring-0550.json",
+      "manifest_sha256": "f1def5e7c2bf447ac1eacf1646ee03f089d6bea11dc5ec47881ce75f69acc392",
+      "scope": "Ring-stiffened cylinders as a tool: KRCSCCL1/KRCSCCL2 (Eqs. 9B.226/9B.227) with Table 9B.21 transcribed (210 rows, EDR-B17), RRCSCCL1/2 via 9C.5.8.1 with Eqs. 9C.114/9C.115, /api/ring-crack, Ring-stiffened crack tab (shared stale-result handling), Figure 9B.28(a) (flaw figures 2.6.0). Register EDR-B17, C63 to C65. Package version follows the application.",
+      "source_count": 359,
+      "snapshot": ".work/verification/ring-0550/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.55.1",
+      "manifest": "docs/evidence/review-fix-0551.json",
+      "manifest_sha256": "b6895395f2767500c2f4e49f2bf359c96230c2965f8fdacd8f8c42c1060daff3",
+      "scope": "Follow-up R1 of docs/CODEX_REVIEW_0541.md: fatigue-growth and multiple-flaw typed fields call staleTool on input (selects keep change); regression added to tests/browser/tool-staleness.spec.cjs. No engine or calculator change.",
+      "source_count": 361,
+      "snapshot": ".work/verification/review-fix-0551/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.56.0",
+      "manifest": "docs/evidence/ring-engine-0560.json",
+      "manifest_sha256": "b6bcc2bf88d888417a86e03fb4afe1c43eb666a7c1c8f520dc79369d2bc9dd62",
+      "scope": "Ring-stiffened cylinders in saved assessments, reports and studies: optional ring block (KRCSCCL1/KRCSCCL2; assessment pressure in K = pMp sqrt(pi a); ring area and surface stresses) with uniform residual/secondary via the 360-degree crack G0, applicability register 0.19.0 (component ring_stiffened; crack-length and Lmsd rows not met), engineering report worked equations (Table 9B.21 corners, 9C.114/9C.115 with 9C.77-9C.84) and Figure 9B.28(a), calculation record section, comparison label, Component selector option, demo project, engine-0291 fixture archive. Register EDR-C66.",
+      "source_count": 367,
+      "snapshot": ".work/verification/ring-engine-0560/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.56.1",
+      "manifest": "docs/evidence/ux-review-0561.json",
+      "manifest_sha256": "5655b3c0d6149e60fb2b21671569fdf6f0d272164ba547855140ffd838919709",
+      "scope": "User-perspective demo walkthrough (owner request): 30 full-page screens of the seeded demo workspace inspected with zero console errors; figures, templates and labels confirmed. Fixes in web/app.js: U1 header subtitle and method-card title use a shared activeMethod() (was always the template method); U2 geometry-neutral lookup-note wording; U3 ring-tool derived defaults rounded to 1e-6; U4 sidebar draft status reads \"not evaluated\" (was \"partial solver\"). Regression: ring-engine.spec asserts the header method. Screens and capture scripts preserved under the work directory.",
+      "source_count": 369,
+      "snapshot": ".work/verification/ux-review-0561/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.57.0",
+      "manifest": "docs/evidence/fillet-0570.json",
+      "manifest_sha256": "c43678200a8e292e8d7519a48ea1c82a6f9d23ad0b4cf1b3a55e9eb112f67808",
+      "scope": "Cracks at fillet welds as a tool: KFWSCE1 (Eq. 9B.250 with Mkm/Mkb from Eqs. 9B.251-9B.260 and Table 9B.22 transcribed, EDR-B18; Mm/Mb from 9B.3.4.1) and RFWSCE1 via 9C.3.4.1 (EDR-C68), /api/fillet-crack, Fillet weld crack tab with shared stale-result handling, Figure 9B.33 (flaw figures 2.7.0). Register EDR-B18, C67 to C69.",
+      "source_count": 375,
+      "snapshot": ".work/verification/fillet-0570/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.58.0",
+      "manifest": "docs/evidence/fillet-engine-0580.json",
+      "manifest_sha256": "248ac58d06d3fef909a617f4f2e67fde3a1c4eae984105e339bab98ada406fc7",
+      "scope": "Fillet-weld cracks in saved assessments, reports and studies: optional fillet block (rw, alpha, L, W, sigma_m/sigma_b, pc, restraint) running KFWSCE1 with uniform residual/secondary via Mkm*Mm, applicability register 0.20.0 (component fillet_tee; Lmsd row not met), engineering report worked equations (Mk F1-F4, Eq. 9B.250, 9C.3.4.1) with Figure 9B.33, calculation record section, comparison label, Component selector option, demo project, engine-0300 fixture archive. Register EDR-C70.",
+      "source_count": 381,
+      "snapshot": ".work/verification/fillet-engine-0580/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.59.0",
+      "manifest": "docs/evidence/wf-0590.json",
+      "manifest_sha256": "a1fe05219be03867ab7b9c5ded626262845f8ddf0d2c5845558ebc5f77c3e319",
+      "scope": "The 9B.14 weight-function method (Eqs. 9B.261-9B.272, closed-form piecewise-linear integration, EDR-C71) and the eight arbitrary-stress solutions KPSCL2/KPSCE3/KCSCLL3/KCSCCL3/KCSCLE3/KCSCCE3/KSSCCL3/KSSCCE3 with their printed reference-stress pointers and Pm/Pb from Eqs. 9C.1/9C.2, /api/weight-function with the ...3 figure labels, Arbitrary stress tab with an editable stress-point table and shared stale-result handling. Identities exact; quartic oracles against the existing calculators; method-difference bounds recorded. Register EDR-C71 to C73.",
+      "source_count": 386,
+      "snapshot": ".work/verification/wf-0590/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.60.0",
+      "manifest": "docs/evidence/hole-0600.json",
+      "manifest_sha256": "af4c893faf72af71792d00b119a6a6c3256942cd9167b443958a83dc6500a296",
+      "scope": "Cracks at holes in plates: KPHTC1/KPHTC2 (through-wall edge cracks with the biaxiality ratio B, Eqs. 9B.97-9B.108), KPHSC1 (bore surface crack, membrane, Eqs. 9B.109-9B.120) and KPHSC2 (corner crack, membrane and bending, Eqs. 9B.121-9B.156) with the paired 9C.4 reference stresses (9C.27/9C.41/9C.42/9C.46 and 9C.43-9C.45), /api/hole-crack, Figures 9B.7-9B.10 (flaw figures 2.8.0) and a Plate with hole tool tab with per-kind fields and shared stale-result handling. Printed pointers 9B.116/9B.119 read as 9B.117/9B.120 (EDR-C75). Checked against the 1.12*Kt bore limits, the remote asymptotes, the Newman-Raju M1-M3 pedigree and hand-assembled equations. Register EDR-C74 to C76; inventory 1.46.0.",
+      "source_count": 391,
+      "snapshot": ".work/verification/hole-0600/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.61.0",
+      "manifest": "docs/evidence/ringvac-0610.json",
+      "manifest_sha256": "cde1e6142093f9a00ff43f17d8db7f13c12660be67e95d112e265e7e6920ca3e",
+      "scope": "External ring under partial or full vacuum (9B.9.1.2(f), Figure 9B.28(b)) as a ring-tool configuration: the internal-ring solution with p = |dp|, outside-surface residual G0 and the source conservatism statement (EDR-C77); the sleeve (9B.10/9C.10), clad (9B.13/9C.13) and general-tee (9B.12.2/9C.12.1.3) pointer clauses as guide tables on the Fillet weld and Arbitrary stress tabs, and the 9B.8.3 nozzle guide routed to the Arbitrary stress tab (EDR-C78); inventory 1.47.0 marks the six clauses guide-partial.",
+      "source_count": 393,
+      "snapshot": ".work/verification/ringvac-0610/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.62.0",
+      "manifest": "docs/evidence/corner-0620.json",
+      "manifest_sha256": "709a327144064f8d485366887adf10d78de23748fbd57c8eac53b192df0e676a",
+      "scope": "Annex 9D.10 residual profiles as assessment profile options: nozzle corner joints (Eq. 9D.28 perpendicular, Eq. 9D.36 parallel) with the set-in/set-on/reinforcing-pad attenuations (Eqs. 9D.29-9D.44, Ls from rs/ts), and piping branch connections (Eqs. 9D.45-9D.48, ferritic quartics re-expressed from the outside surface, austenitic uniform); exact quartics in the existing profile pipeline, reference-surface flip and unit conversion reused; PWHT by direction. Source read from rendered PDF 827-830. Register EDR-C79; inventory 1.48.0.",
+      "source_count": 395,
+      "snapshot": ".work/verification/corner-0620/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.63.0",
+      "manifest": "docs/evidence/level3-0630.json",
+      "manifest_sha256": "3e3a73e043d2db6dd7d63edc23b56b6b8cef4826f944f0f7937ba38cbb7dbb57",
+      "scope": "Level 3 (9.4.4) scope assessment: docs/LEVEL3_SCOPE.md records the five methods, what the workbench could implement and what is deferred or out of scope (EDR-C80). No result is labelled Level 3; Method B (material-specific FAD, Eqs. 9.19/9.20) is identified as the closed-form implementable option. Documentation and inventory (1.49.0) only; no behavioural change \u2014 the full suite re-run confirms it. This completes the gap-analysis work plan.",
+      "source_count": 397,
+      "snapshot": ".work/verification/level3-0630/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.64.0",
+      "manifest": "docs/evidence/tooltabs-0640.json",
+      "manifest_sha256": "36c048ee2e120a7e58a85b2f420782a0386bb1921f21185c07494832c78003a2",
+      "scope": "P1-7 grouped tool tabs: the 16 tool tabs split into four labelled categories (Screening & life, Cylinders, Plates & spheres, Attachments & general) in web/index.html using the existing group-label separators; tab identities, names and handlers unchanged; narrow widths keep the scrolling row with labels hidden. workflows.spec.cjs asserts the labels and the 16-tab count. Owner-deferred 0.56.1 walkthrough item, scheduled after the completed gap plan.",
+      "source_count": 399,
+      "snapshot": ".work/verification/tooltabs-0640/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.65.0",
+      "manifest": "docs/evidence/headerstatus-0650.json",
+      "manifest_sha256": "fc1c748d4febf14e99f83d14a93d0c1d0ef571b56ce0e506b3237b359a65e538",
+      "scope": "P1-3 header and status: a save-state chip beside the Save/Run buttons (DRAFT SAVED / UNSAVED EDITS / RESULT NOT SAVED / SAVED RUN), an explanatory tooltip on the disabled Export JSON button, and the source template named in the subtitle when a draft or run carries its own title. Frontend only; asserted through the draft-to-run transition in workflows.spec.cjs.",
+      "source_count": 401,
+      "snapshot": ".work/verification/headerstatus-0650/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.66.0",
+      "manifest": "docs/evidence/sidebar-0660.json",
+      "manifest_sha256": "fde7df7eee43b367adaa7eea4d64adc2f6e0d42d4309ff14d3f69d68dd64e3d6",
+      "scope": "P1-6 mobile sidebar: on phone widths (<=720px) the sidebar is a drawer behind a menu button (aria-expanded/controls wired; choosing a sidebar item closes it); a 721-768px tablet breakpoint narrows the fixed sidebar to 200px. workflows.spec.cjs sweeps 1440/1024/768/390px for overflow and asserts the drawer cycle. A first binding broke the node JS-unit document stub (getElementById/addEventListener) and was rewritten stub-safe before the recorded runs.",
+      "source_count": 403,
+      "snapshot": ".work/verification/sidebar-0660/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.67.0",
+      "manifest": "docs/evidence/applayout-0670.json",
+      "manifest_sha256": "0ce8e13a1eb9c7628e13861c6f5058d3377bef448f0bdf4fe045af173f1856dc",
+      "scope": "P1-2 applicability layout: check cards grouped Not satisfied / Requires review / Satisfied (satisfied collapsed behind its count; data-check/data-status contract unchanged), the satisfied count added to the summary line, and each engineering-evidence form collapsed behind its title and status chip (opens automatically once it has recorded content). Nothing removed; frontend only.",
+      "source_count": 405,
+      "snapshot": ".work/verification/applayout-0670/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.68.0",
+      "manifest": "docs/evidence/reviewfix-0680.json",
+      "manifest_sha256": "4c81804743da3c026041da918f58694460751ad3b934be30abb5e2ebc9c0cd69",
+      "scope": "Codex review (0.60.0-0.67.0) fixes: F1 hole reference-section ligament refusal at alpha >= 1 by Eq. 9C.46 (was ZeroDivisionError/HTTP 500, EDR-C81); F2 vacuum-ring reference stress takes sigma_mc = 0 per Eq. 9C.83 with |dp| entering K only (EDR-C77 corrected - the earlier squared-term sign-invariance rationale was wrong); Q1 one-crack hole solutions use n = 1 in the Eq. 9B.117 fw as printed (EDR-C82). Internal-pressure ring results and all infinite-width hole results unchanged; engine and saved-record formats unchanged.",
+      "source_count": 409,
+      "snapshot": ".work/verification/reviewfix-0680/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.69.0",
+      "manifest": "docs/evidence/formatting-0690.json",
+      "manifest_sha256": "f5ae8e511eac14f9019729a51bccf5c09893e872a591724220663d4344107f12",
+      "scope": "P1-1 part 1 (owner decision 2026-10-17): display-only number formatting and K-unit consistency. Four significant figures with exact-value titles on tool and workspace summaries; fmt no longer pads trailing zeros; every K/Kmat displayed in ksi\u221ain when the calculation unit is psi\u221ain; the workspace, upper-shelf and all 13 tool Kmat editors display/accept ksi\u221ain and convert to the stored/API psi\u221ain by an exact string decimal shift. No backend, API, record, report or export change; SI unchanged.",
+      "source_count": 412,
+      "snapshot": ".work/verification/formatting-0690/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.70.0",
+      "manifest": "docs/evidence/disclosure-0700.json",
+      "manifest_sha256": "24d386f8a3015672a317ed3760a384e0a047817ad1be39f0a8f32cb8de180be1",
+      "scope": "P1-1 part 2 / D3 (owner decision 2026-10-17): display-only method-notes disclosures. Twelve long tool basis introductions plus the COA and growth intros collapse behind a native 'Method notes & limitations' details element; a one-line method summary with the applicability caveat stays visible, along with every status chip, error banner, result note and applicability count. Disclosure bodies are the previous text verbatim; reports, records, API and backend unchanged.",
+      "source_count": 414,
+      "snapshot": ".work/verification/disclosure-0700/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.71.0",
+      "manifest": "docs/evidence/toolruns-0710.json",
+      "manifest_sha256": "dc082dfafdf959cdf3fc5cfd8ac8768ef5754966a6b6dc444e5baeb8c0b14bd9",
+      "scope": "P1-4 (owner decision 2026-10-17): immutable tool-run records. Every tool calculate response carries a canonical SHA-256 fingerprint; POST /api/tool-runs revalidates the exact request via the tool's own model, recalculates through the same endpoint function (registry of endpoint objects) and refuses a stale fingerprint; records are immutable (SQLite triggers, schema 5 additive migration), idempotent by retry key, project-linked (delete protection) and reopened/report/JSON-exported from the stored payload with no recalculation. UI: a save bar inside each of the 16 result cards (removed with stale results) and a Records > Tool runs tab with read-only reopen.",
+      "source_count": 420,
+      "snapshot": ".work/verification/toolruns-0710/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.72.0",
+      "manifest": "docs/evidence/materialfad-0720.json",
+      "manifest_sha256": "e9a888446014c4507fe88486451213527ced3e06678a779ce5402daec685cb3a",
+      "scope": "Level 3 Method B material-specific FAD as an explicit per-calculation backend option (owner decision 2026-10-17): fad_curve on CalculationRequest selects an Eqs. 9.19/9.20 envelope built from entered base/weld stress-strain data with provenance (HAZ refused; >=7 monotonic points from <=0.7 sigma_ys; curve yield must equal the assessment yield; engineering data to sigma_uts converted by Eqs. 2E.37/2E.38; true data accepted as total true strain only). epsilon_ref piecewise-linear, origin chord conservative, no extrapolation; cut-off min(assessment Lr_max, flow ratio Eq. 2E.9 per Fig 9.19 Note 2(e), coverage); Kr(0)=1 exactly; Level 2 interaction route kept; curve ordinates+fingerprint archived in the result. General Eq. 9.22 default unchanged; engine 0.32.0; inventory 1.50.0; current study fixtures regenerated (0.31.0 fixture archived).",
+      "source_count": 425,
+      "snapshot": ".work/verification/materialfad-0720/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.73.0",
+      "manifest": "docs/evidence/methodbui-0730.json",
+      "manifest_sha256": "68f9d212c30779708a6848fb9fdb45beaf5dfa19c1032da0af58a444b0dd01dd",
+      "scope": "Method B editor UI and plotting: a Method & coefficients card selects the material-specific FAD (base/weld only, provenance required, curve yield taken from the assessment yield automatically); the current-FAD chart plots the archived Eq. 9.19/9.20 ordinates (data-fad-curve tag, METHOD B CURVE chip, curve_reference note); drafts/runs/studies carry and restore the selection; the US-SI switch converts the entered curve. Engine 0.32.1: the 0.72.0 yield-equality check compared against the unit-normalized engine value and spuriously refused SI Method B requests; it now compares in the request's units. Current study fixtures regenerated; 0.32.0 fixture archived.",
+      "source_count": 429,
+      "snapshot": ".work/verification/methodbui-0730/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.73.1",
+      "manifest": "docs/evidence/n1fix-0731.json",
+      "manifest_sha256": "2ff85a096859f48b6f7e46bbdb31bec48cdcb5391b291dd9ab13fffc82f1cdc0",
+      "scope": "Codex review 0.55.1 finding N1 (relayed by the owner): the fatigue-growth 'Load block source' text input was coerced through Number(), producing NaN -> null and a GrowthSettings validation failure for ordinary text. The growth binding now preserves text by input type (anything not type=number stays text); numeric fields unchanged; the rainflow history textarea and the remaining-life data-rl-text fields were already correct. Browser regression types text into the block source and asserts the request and recorded result carry it verbatim.",
+      "source_count": 431,
+      "snapshot": ".work/verification/n1fix-0731/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.74.0",
+      "manifest": "docs/evidence/reportfix-0740.json",
+      "manifest_sha256": "cf0296f2b7b04a8993f405d122b1d49cff6ebebe8e73853ed84fca699cdf4a3e",
+      "scope": "Codex review 0.68.0-0.73.0 fixes. F1: engineering and project reports render a Level 3 Method B record's FAD from the archived Eq. 9.19/9.20 ordinates (clipped to the recorded effective cut-off), attribute Kr(max) to Eq. 9.19/9.20, and print the recorded material-curve basis (metal, data type, conversion, strengths, flow stress, Lr,max(material), cut-off composition, provenance, provider, fingerprint, notes, uncertainty limitation, entered-and-true stress-strain table); parametric-study figures draw the archived curve only when every case shares one fingerprint, otherwise no envelope. General records unchanged byte for byte. F2: tool-run report template 1.1.0 prints the complete stored request and result as structured tables with shortest-round-trip floats. No engine, record, fingerprint or UI change.",
+      "source_count": 433,
+      "snapshot": ".work/verification/reportfix-0740/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.75.0",
+      "manifest": "docs/evidence/reportdesign-0750.json",
+      "manifest_sha256": "38ac02904dcf6a4721d2fffbec2edda6cf2d4bf0ec9ef7b63dbaf001daf06ee7",
+      "scope": "Report visual redesign at the owner's request (presentation only): system-font typography led by San Francisco, near-black/grey palette with one blue accent and green/orange status words, flush-left ruled table titles instead of filled bands, borderless cover and hairline contents, matching chart palette (figures 2.11.0) across the engineering, project, tool-run and run/study reports. No equation, value, caption, disclaimer, record, API or pagination-rule change; glyph-width estimate raised 6.4 -> 6.6 px to stay conservative; step labels drop the trailing dots.",
+      "source_count": 435,
+      "snapshot": ".work/verification/reportdesign-0750/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.76.0",
+      "manifest": "docs/evidence/uitheme-0760.json",
+      "manifest_sha256": "8de42cf0a6bfc0849833f44b206f79d21ff860a2e47cf940a7370a7dfaf85127",
+      "scope": "Web UI theme matched to the 0.75.0 report design at the owner's request: colour-token remap of web/styles.css from the green theme to ink/grey/blue, San Francisco-first font stack, softer radii, on-screen FAD/schematic/Level 1/growth/study chart colours and favicon. Presentation only; no behaviour, API, engine or record change.",
+      "source_count": 437,
+      "snapshot": ".work/verification/uitheme-0760/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.77.0",
+      "manifest": "docs/evidence/residualbasis-0770.json",
+      "manifest_sha256": "fec25601c44ec0b7a575969c182d75653d54a2b3a3c7ebc1aceef6c951f7f2ac",
+      "scope": "Annex 9D residual stress at every welded joint (9D.11 tee joints, 9D.5.1 girth perpendicular by heat-input class, 9D.6.2 seam parallel, sphere 9D.7/9D.8 and storage-tank 9D.9 readings) with clause selection per crack geometry; the fillet-weld solution applies through-thickness profiles through equivalent membrane and bending with the weld-toe factors, the ring solution through G0-G4, nozzle corner cracks through a bisector mapping; engineering reports state the residual basis in STEP 2 and the toughness evidence (or a review flag) in STEP 4; demo FW runs re-seeded. Triggered by a PE review of the fillet-weld report; owner: go ahead and fix everything.",
+      "source_count": 441,
+      "snapshot": ".work/verification/residualbasis-0770/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.78.0",
+      "manifest": "docs/evidence/cutoff-0780.json",
+      "manifest_sha256": "7383019c097108cceadf5eb92bebf944908609507493a91939da7989111a4582",
+      "scope": "Engineering report follows 9.4.3.2 in order (STEP 1-12, STEP 5 flaw dimensions with inspection evidence, STEP 3 tensile strength and cut-off basis); Lr cut-off by Figure 9.19 note 2 (material class or flow stress from a recorded tensile strength) as a FAD option with records keeping their shape at defaults; heat-input class for 9D.5.1 from welding parameters (Eqs. 9D.5/9D.6); typical modulus defaults in the COA and LBB tools. Owner: why is step 2 before step 1? continue with what is open.",
+      "source_count": 445,
+      "snapshot": ".work/verification/cutoff-0780/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.79.0",
+      "manifest": "docs/evidence/polish-0790.json",
+      "manifest_sha256": "69dbb2cf9564761fa4e9e86bd0b758d8e30c367e3ebcaebba5ed0dc3177f8e70",
+      "scope": "Close-out of the open demo-readiness items: one-sentence numerical summaries on every tool result (P1-4); scripted engineering/project report audit across every crack type (P1-5); token-based dark theme with a sidebar control (P2-1); keyboard shortcuts and focus states (P2-2); getting-started card (P2-3); What's new tab from the README (P2-4); About dialog (P2-5); Table 9D.1 heat input by welding process for 9D.5.1. Owner: finish everything that is open.",
+      "source_count": 448,
+      "snapshot": ".work/verification/polish-0790/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.80.0",
+      "manifest": "docs/evidence/pereview-0800.json",
+      "manifest_sha256": "b6d49ea726d41efc192436138599aaeedfc7cc61b228953ab2e80b73c66b0d00",
+      "scope": "PE annotated review of the fillet-weld report: 9B.12.2 general-solution route for tee-junction fillet welds (junction declaration routed to the plate, cylinder, circumferential and sphere solutions with sigma(x) from the uncracked junction), 9F.4.4.2 Option A upper-shelf toughness from Charpy energy and 9F.4.12 Table 9F.2 austenitic toughness as material methods, explicit STEP 9 K_I^SR statement and STEP 10 constraint-selection statement in the engineering report; residual-stress and toughness-basis comments were addressed in 0.77.0.",
+      "source_count": 452,
+      "snapshot": ".work/verification/pereview-0800/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.81.0",
+      "manifest": "docs/evidence/reviewflags-0810.json",
+      "manifest_sha256": "0bbc507c3876d7650bc1155d9e90b450950f899e036556640177074dd31349ac",
+      "scope": "Product-levers plan phase A: review flags derived from the request and recorded basis on every saved run, draft and report; a uniform residual stress may carry its source; demo exemplar rule (every demo record has a basis for every STEP, enforced by a test); clause-completeness matrix generated from the demo workspace. Postmortem actions 1, 3 and 5.",
+      "source_count": 462,
+      "snapshot": ".work/verification/reviewflags-0810/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.82.0",
+      "manifest": "docs/evidence/reviews-0820.json",
+      "manifest_sha256": "53520d85d52305afd4f03d987e1f92b1a127801a41166c4b122867a7b8737eaa",
+      "scope": "Product-levers plan phase B: append-only engineering review events (submitted/reviewed/returned/accepted) with a named reviewer and dispositions per open review flag on saved runs, tool runs and studies (workspace schema 6); review marks in every report footer and a review band in the flaw section; review card in the app; register triage into interpretations, enforced limits, omissions and superseded entries.",
+      "source_count": 468,
+      "snapshot": ".work/verification/reviews-0820/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.83.0",
+      "manifest": "docs/evidence/comments-0830.json",
+      "manifest_sha256": "d86677505baacd8b2a9770a8de802b76901b0bdeb9e6e98a55b44410aea14dc5",
+      "scope": "Product-levers plan phase B: append-only threaded comments on saved runs, tool runs and studies (workspace schema 7), anchored to a Level 2 STEP or a named section, with replies and resolving comments; a Review Comments appendix in every report; a comments card in the app beside the review card. Records are never altered.",
+      "source_count": 473,
+      "snapshot": ".work/verification/comments-0830/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.84.0",
+      "manifest": "docs/evidence/identity-0840.json",
+      "manifest_sha256": "d6cfd21f839ba1d6bfa332eb8f5ea612484367f863a1975e56739ac574b8f5c5",
+      "scope": "Product-levers plan phase B (end): local accounts with roles (author, reviewer, approver), password sign-in with a session cookie, an open workspace until the first account and then sign-in for every change, role rules for review outcomes, account stamps on reviews and comments, an append-only audit log with a Development page, saved-by lines in reports, demo accounts (workspace schema 8).",
+      "source_count": 478,
+      "snapshot": ".work/verification/identity-0840/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.85.0",
+      "manifest": "docs/evidence/policy-0850.json",
+      "manifest_sha256": "5d32f327201c374a16b5d183b6511eb25d42fde720eac4bd68367577fd019acf",
+      "scope": "Product-levers plan phase C: a per-workspace policy document with an append-only history (schema 9) \u2014 required evidence fields, Annex 9D or sourced residual stress, Annex 9F or sourced toughness, Figure 9.19 cut-off classes, gates on saving with open flags, accepting with open comments and printing unaccepted reports, optional mandatory sign-in; policy results as kind 'policy' on the Basis and Applicability tabs and in the Engineering Review band; Development Policy tab; the demo workspace carries the exemplar policy.",
+      "source_count": 483,
+      "snapshot": ".work/verification/policy-0850/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.86.0",
+      "manifest": "docs/evidence/materials-0860.json",
+      "manifest_sha256": "c7a3ceb64132dd855b8b9907d42296481a839e91fe0a2ab57ae4bc6df4b61554",
+      "scope": "Product-levers plan phase D: materials library (schema 10) \u2014 Table 2E.7/2E.7M strength curves (27 groups, both unit systems, transcription unverified), library materials with specification minimums, Figure 9.19 class, modulus and provenance, weld procedures, append-only revisions; applying a material fills STEP 3 values at the assessment temperature and records a material reference on the run (engine 0.37.0) with edited values recorded; weld procedures fill the Annex 9D inputs; Development Materials tab; demo library entries.",
+      "source_count": 489,
+      "snapshot": ".work/verification/materials-0860/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.87.0",
+      "manifest": "docs/evidence/loadcases-0870.json",
+      "manifest_sha256": "8b5c88d5169dfbf4fef8706ddd7fdab6cb034d732b43dbefe95cec5bd5e0fa2e",
+      "scope": "Product-levers plan phase D: multiple load cases per assessment (engine 0.38.0) \u2014 each case re-runs the full solution with the same flaw, coefficients and material; governing case by FAD utilisation along the ray; blocked cases reported; Load Cases table after STEP 1 in the engineering report; per-case LBB evaluation; Assessment-tab card; demo through-wall record carries an upset case.",
+      "source_count": 493,
+      "snapshot": ".work/verification/loadcases-0870/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.88.0",
+      "manifest": "docs/evidence/solutionguide-0880.json",
+      "manifest_sha256": "749221382105b9d99d516fd781c752c903f7a0d40e88691683def85f9c67c62f",
+      "scope": "Product-levers plan phase D: guided solution selection (engine 0.39.0) \u2014 declaration to Annex 9B/9C candidates with inventory titles and clauses, statuses and the Annex 9D clause; KFWSCE1 and 9B.12.2 side by side; the chosen route checked against the run and recorded with its reason and every alternative; report band after STEP 3; Method-tab guide card; demo fillet records state their choice.",
+      "source_count": 498,
+      "snapshot": ".work/verification/solutionguide-0880/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.89.0",
+      "manifest": "docs/evidence/levers-0890.json",
+      "manifest_sha256": "60f3e7d58ba7501ea3bcbeb26e8ff8b15a1379ddf07bafab81bb2fab8c478402",
+      "scope": "Product-levers plan phase D: remaining Annex 9F/9D levers (engine 0.40.0) \u2014 Master Curve T0 adjustments for temper embrittlement (9F.4.7), hydrogen (9F.4.6.2), dynamic loading (9F.4.5.2) and crack arrest (9F.4.5.3); the 9D.4.2 user-quantified pressure-test reduction; the Figure 9.19 note 3 / 9C.2.5.2(b) redundancy cut-off; report rows, review flags and web inputs.",
+      "source_count": 503,
+      "snapshot": ".work/verification/levers-0890/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.90.0",
+      "manifest": "docs/evidence/level3-0900.json",
+      "manifest_sha256": "6e1835f90fd6cb8f2a99ac119addf39769617b562ceeb324bd1cbf533bce4fa3",
+      "scope": "Product-levers plan phase D, Level 3 part 1 (engine 0.41.0): the Level 3 record (method A/B/D, 9.4.4.2 uncertainty treatment with an optional saved study, 9.4.4.3 documentation; C and E out of scope) and Method D ductile tearing with Table 9F.3/9F.3M or supplied J-R curves and the Figure 9.20 outcomes; report bands and the Level 3 card.",
+      "source_count": 508,
+      "snapshot": ".work/verification/level3-0900/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.90.1",
+      "manifest": "docs/evidence/constraint9h-0901.json",
+      "manifest_sha256": "484fcaaa932bfb0ab07a2034855d1648f69ba672e0b9604a53433258a7b83764",
+      "scope": "Product-levers plan phase D, Level 3 part 2 (engine 0.42.0): Annex 9H constraint-modified Master Curve toughness for semi-elliptical surface flaws in plates and cylinders \u2014 Tables 9H.1\u20139H.5 with the suspect-cell guard, Eqs. 9H.1\u20139H.17, report band, review flag and web input.",
+      "source_count": 514,
+      "snapshot": ".work/verification/constraint9h-0901/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.91.0",
+      "manifest": "docs/evidence/pdfrerun-0910.json",
+      "manifest_sha256": "938cab73a73d0d0599c6c38e7e748ef778f15304cac098878acd36830fba052b",
+      "scope": "Product-levers plan phase E (part 1): server-side PDF of every report by headless Chromium print-to-PDF (same engine as Print, page for page), with the policy print gate; record re-run of saved runs, tool runs and studies on the current engine with key-quantity and leaf-by-leaf difference tables, nothing overwritten; web links. Engine unchanged (0.42.0).",
+      "source_count": 520,
+      "snapshot": ".work/verification/pdfrerun-0910/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.92.0",
+      "manifest": "docs/evidence/workbooks-0920.json",
+      "manifest_sha256": "8f7aef343926d1cd6baddb28bd2c03fede1434cb61adf15fdb36d22dcbfe3b96",
+      "scope": "Owner request (inserted before data and deployment): every option of the three owner workbooks mapped to a product route; new Annex 9F routes (ASME XI Tref from the exemption curve with the hydrogen rule, ASME VIII Div 1/2, critical J/CTOD, Upper Shelf Option B), the sub-size Charpy converter, the API 650 design-metal-temperature helper, the first-order-polynomial loading for KCTCL/KCTCC1/KSTC, and the nozzle positions, tee routes, elbow and plate-with-hole entries in the solution guide (engine 0.43.0).",
+      "source_count": 528,
+      "snapshot": ".work/verification/workbooks-0920/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.92.1",
+      "manifest": "docs/evidence/relevance-0921.json",
+      "manifest_sha256": "35fc672708797765a39f462fab51f2c08598675ff6af695e6053cf0b7d837a48",
+      "scope": "Owner request: Assessment inputs the selected route cannot use are greyed out with the reason (backend/ffs/relevance.py, proven by perturbation on every route incl. the published-example interaction), applied in place without re-rendering; the sub-size Charpy convention recorded as open owner decision EDR-D14. Engine unchanged (0.43.0).",
+      "source_count": 533,
+      "snapshot": ".work/verification/relevance-0921/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.93.0",
+      "manifest": "docs/evidence/datadeploy-0930.json",
+      "manifest_sha256": "9df57a334f4dde851a86e55fe57e89b2cffd807302958158557bf11325595ae9",
+      "scope": "Owner request: PostgreSQL workspace beside SQLite (same tables, byte-identical stored records, verified one-way SQLite copy), production container and Docker Compose stack with PostgreSQL 16, Caddy HTTPS, secure cookies, allowed hosts, readiness probe and backups, and GitHub Actions CI (Python on SQLite and PostgreSQL, JavaScript, contracts, browser, image smoke, GHCR publish on tags). Engine unchanged (0.43.0).",
+      "source_count": 551,
+      "snapshot": ".work/verification/datadeploy-0930/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.93.1",
+      "manifest": "docs/evidence/aws-0931.json",
+      "manifest_sha256": "02501f024127988519bfd68f8baa936c782149d82174139bca6d6676f34fcbbd",
+      "scope": "Owner decisions: private GitHub repository rengithfrancis-cyber/ffs-workbench (pushed) and AWS as the production cloud. Terraform in deploy/aws (VPC, ALB/ACM forwarding only the domain, ECS Fargate, ECR, RDS PostgreSQL 16 Multi-AZ with the password in Secrets Manager, CloudWatch logs and alarms, GitHub OIDC deploy role), FFS_DATABASE_PASSWORD and wildcard host behind the load balancer, migration from an https source into the application's own database, CI Terraform check and AWS deployment on version tags, PDF tests without Chrome's own sandbox on Ubuntu 24.04 runners. Engine unchanged (0.43.0).",
+      "source_count": 563,
+      "snapshot": ".work/verification/aws-0931/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.94.0",
+      "manifest": "docs/evidence/journey-0940.json",
+      "manifest_sha256": "f750cd57fabf499034b30109ced0da3ccc06e93ad06db663034cbb0c7690dad9",
+      "scope": "Owner requests: an easy first-time user journey. Assessments start from scratch (method families new-pressure/new-stress, no template), inputs a route does not use stay blank (two stand-in sets give identical results on every route; nozzle shell radius correction), a start dialog driven by the solution guide, a missing-input list, a step guide across the tabs with the Part 9 annexes (9B/9C, 9.3, 9.4.3, 9F, 9D, 9E/9F/9.5), results shown with next steps, unsaved work kept in the browser, and the 23 demo runs as sample projects recreated from a blank start. Engine 0.44.0.",
+      "source_count": 573,
+      "snapshot": ".work/verification/journey-0940/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.95.0",
+      "manifest": "docs/evidence/ownflow-0950.json",
+      "manifest_sha256": "89b76c90480fff835ebb2bb05e57cf43314189f130bdbe027db33d8216405dd3",
+      "scope": "Owner request: the user's own workflow \u2014 own assessment templates (route, methods, choices and the values of kept steps; others asked for each time; append-only revisions, retire) and a company checklist in the workspace policy (confirmations or required basis fields, before saving or before acceptance). Also: technical sample names; fixes for the materials-library re-render wiping typed input and for stale solution-guide candidates. Engine 0.44.0 unchanged.",
+      "source_count": 578,
+      "snapshot": ".work/verification/ownflow-0950/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    },
+    {
+      "version": "0.96.0",
+      "manifest": "docs/evidence/enterprise-0960.json",
+      "manifest_sha256": "8020cb5bd643233303558547073b4634fc377102a9b6d5262ded62b1c03bfcde",
+      "scope": "Owner request: present the product to engineering firms as an enterprise SaaS tool \u2014 screens and reports worded for engineering users through shared display rules (register IDs, PDF page numbers of one source copy, source-status caveats, development terms and internal provenance removed from what users see; records unchanged), the Verification & administration area, the standards page with a 'Before production use' list, and reworded report banners. Engine 0.44.0 unchanged; engineering report template 2.23.0.",
+      "source_count": 583,
+      "snapshot": ".work/verification/enterprise-0960/source",
+      "review_depth": "delivery record inventory; historical numerical verification not repeated"
+    }
+  ],
+  "planning_changes": {
+    "modified_existing_files": [
+      "README.md",
+      "docs/IMPLEMENTATION_PLAN.md",
+      "docs/NEXT_INCREMENT.md",
+      "docs/PRODUCT_LEVERS_PLAN.md"
+    ],
+    "new_documents": [
+      "docs/ENTERPRISE_SAAS_OBJECTIVES.md",
+      "docs/CODEX_ENTERPRISE_REVIEW_0960.md"
+    ],
+    "implementation_files_changed": [],
+    "original_frozen_manifest_modified": false,
+    "artifact_hashes": {
+      "README.md": "cf140c567eb102ed50858aeecfd16331aa9fb326d7b561f1c3a4e8c718967336",
+      "docs/IMPLEMENTATION_PLAN.md": "291edb66b0f07446cb17c2757aa0db9bc1f61ec5cbd8a19021ae6a5761e494c3",
+      "docs/NEXT_INCREMENT.md": "9f6e4c1944690028264acf1661cc52fd3c6d320d6ba31721c11327fc024d3813",
+      "docs/PRODUCT_LEVERS_PLAN.md": "172a17a51984bfa4e7718e834c6abc31ea8b4702b80260f46f537017e833394b",
+      "docs/ENTERPRISE_SAAS_OBJECTIVES.md": "aee873e6bfff3056c120f0661a88b294a02835858eb2fddcd6217de05077ce61",
+      "docs/CODEX_ENTERPRISE_REVIEW_0960.md": "b46c1ef455b12bf063289f3d2487e463d88a11d84c67ed62c28eefaa4cac653c",
+      ".work/verification/codex-enterprise-0960/probes.py": "17a62a28858e5e66dca8fc3f8ccec7633d704f2ff5d4b5b49ceacd835046925a",
+      ".work/verification/codex-enterprise-0960/probes.json": "9c544930e1daeb671afc69f20c61ad3e79ec50f44957a3970cae0cbf7ae887c0",
+      ".work/verification/codex-enterprise-0960/focused-report-tests.log": "efd2e49afff016f31e8a85805f1c03506c05cac099376b1bc625c454eaf9cc34"
+    }
+  }
+}
