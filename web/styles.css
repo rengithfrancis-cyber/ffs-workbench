@@ -281,3 +281,14 @@ details.method-notes>p{margin:8px 0 0}
 .sample-item b{font-weight:600}
 .sample-start{flex:0 0 auto;text-align:right;white-space:nowrap}
 .sample-start small{display:block;margin-bottom:2px}
+/* 0.95.0: own templates and the company checklist */
+.tpl-keep{border:1px solid var(--line,#e5e5ea);border-radius:10px;padding:8px 12px;margin:12px 0;display:grid;gap:4px}
+.template-row{display:flex;align-items:center;gap:6px}.template-row .recent-run{flex:1}
+.procedure-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.procedure-list li{display:flex;justify-content:space-between;gap:12px;border:1px solid var(--line,#e5e5ea);border-radius:10px;padding:8px 10px}
+.procedure-list li.done{border-color:var(--ok,#1f8a4c)}
+.procedure-list.compact li{padding:4px 8px}
+.procedure-confirm{display:flex;gap:6px;align-items:center}
+.procedure-add{margin-top:10px}
+.basis-template-action{margin:0 0 12px;justify-content:flex-end}
+.journey ol{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}

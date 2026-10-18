@@ -1,0 +1,89 @@
+"""A user's own assessment templates (0.95.0, EDR-H32): the route and set-up of an assessment saved for reuse, beside the published
+examples and the blank start. Kept steps keep every value; for the other steps the choices stay (methods, shapes, modes) and the
+numbers and sources are cleared, so the missing-input list asks for them each time. Stored as append-only library revisions."""
+import copy
+
+from .ffs.examples import ROUTES
+from .ffs.journey import step_of
+
+TEMPLATE_VERSION = '1.0.0'
+KIND = 'assessment_template'
+CLEARABLE = ('geometry', 'loads', 'material', 'residual')
+
+
+def clear_unkept(calculation, keep_steps):
+    """The calculation with the values of the steps not kept cleared: numbers to blank, texts to empty; choices kept."""
+    calc = copy.deepcopy(calculation)
+    clear = {s for s in CLEARABLE if s not in keep_steps}
+
+    def walk(node, path):
+        if isinstance(node, dict):
+            for k in list(node):
+                node[k] = walk(node[k], path + [k])
+            return node
+        if not path or path[0] in ('example_id', 'coefficients', 'applicability', 'solution_selection', 'fad'):
+            return node
+        if step_of(path) not in clear:
+            return node
+        if isinstance(node, bool):
+            return node
+        if isinstance(node, (int, float)):
+            return None
+        if isinstance(node, list):
+            return [None if isinstance(v, (int, float)) and not isinstance(v, bool) else v for v in node]
+        if isinstance(node, str) and path[-1] in ('source', 'stress_source', 'reference_source', 'applicability_note', 'yield_basis_note'):
+            return ''
+        return node
+    calc = walk(calc, [])
+    original = (calculation.get('inputs') or {}).get('primary_stress')
+    if original is not None and not any(original):      # all zero: not used by the route (pressure family); keep the zeros
+        calc['inputs']['primary_stress'] = list(original)
+    return calc
+
+
+def build(body, created_by=None):
+    """A template document from TemplateCreate (dict): validated route family, cleared values, the basis text if kept."""
+    calc = body['calculation']
+    if not isinstance(calc, dict) or calc.get('example_id') not in ROUTES:
+        raise ValueError('The template needs the calculation of an assessment (with its method family or template).')
+    if ROUTES[calc['example_id']].get('surface') == 'outside':
+        raise ValueError('An outside-surface report reproduction cannot be a template; start from its published example instead.')
+    calc = to_family(calc)
+    route, route_title = body.get('route') or '', body.get('route_title') or ''
+    if not route:
+        route, route_title = matching_route(body['declaration'], calc)
+    keep = list(dict.fromkeys(body.get('keep_steps') or []))
+    basis = {k: v for k, v in (body.get('basis') or {}).items() if k != 'procedure' and isinstance(v, str)} if 'basis' in keep else {}
+    for k in ('equipment_tag',):        # an equipment tag belongs to one assessment, never to a template
+        basis.pop(k, None)
+    return {'name': body['name'], 'description': body.get('description', ''), 'declaration': body['declaration'], 'route': route,
+            'route_title': route_title, 'keep_steps': keep, 'calculation': clear_unkept(calc, keep), 'basis': basis,
+            'template_version': TEMPLATE_VERSION}
+
+
+def to_family(calc):
+    """A template always starts from a method family: a published example's source coefficients and ξ are not carried over."""
+    ex = ROUTES[calc['example_id']]
+    if ex.get('generic'):
+        return calc
+    calc = copy.deepcopy(calc)
+    calc['example_id'] = 'new-stress' if ex['method'] == 'KCSCLE2' else 'new-pressure'
+    if (calc.get('coefficients') or {}).get('mode') == 'example':
+        calc['coefficients'] = {'mode': 'table_9b'}
+    if (calc.get('fad') or {}).get('interaction_mode') == 'published_example':
+        calc['fad']['interaction_mode'] = 'table_9_3'
+    return calc
+
+
+def matching_route(declaration, calc):
+    """The guide route for the declaration that the calculation follows ('' when none matches)."""
+    from .ffs.models import CalculationRequest
+    from .ffs.solution_guide import guide, route_of
+    try:
+        actual = route_of(CalculationRequest.model_validate(calc))
+    except Exception:  # noqa: BLE001 — an incomplete calculation cannot be matched; the start dialog then offers the guide's routes
+        return '', ''
+    for c in guide(declaration)['candidates']:
+        if c['status'] == 'available' and c['geometry'] == actual['geometry'] and all(actual.get(k) == v for k, v in c['route'].items()):
+            return c['id'], c['title']
+    return '', ''

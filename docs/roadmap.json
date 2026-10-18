@@ -451,9 +451,14 @@
      "versions": "0.94"
     },
     {
+     "status": "done",
+     "title": "Your own workflow: own templates and the company checklist",
+     "versions": "0.95"
+    },
+    {
      "status": "next",
      "title": "Queued studies and single sign-on",
-     "versions": "0.95"
+     "versions": "0.96"
     }
    ]
   },

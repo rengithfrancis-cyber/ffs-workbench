@@ -4,7 +4,9 @@
 
 **Engineering decisions:** add each increment's interpretations and project choices to [the engineering decisions register](ENGINEERING_DECISIONS_REGISTER.md).
 
-**Current work — 0.94.0:** the first-time user journey — new assessments from scratch (method families, blank unused inputs, start dialog, missing-input list, step guide) and the 23 sample projects recreated from a blank start ([FIRST_USER_JOURNEY_0940_INCREMENT.md](FIRST_USER_JOURNEY_0940_INCREMENT.md), EDR-H31). Next: the AWS deployment (waiting on the owner's account, region, domain and cost approval) and a Git release; then queued studies and single sign-on (0.95.0).
+**Current work — 0.95.0:** your own workflow — own assessment templates and the company checklist ([OWN_WORKFLOW_0950_INCREMENT.md](OWN_WORKFLOW_0950_INCREMENT.md), EDR-H32); GitHub pushes are frozen by the owner (local commits only). Next: the AWS deployment once the owner provides account, region, domain and cost approval; then queued studies and single sign-on (0.96.0).
+
+**Previous — 0.94.0:** the first-time user journey — new assessments from scratch (method families, blank unused inputs, start dialog, missing-input list, step guide) and the 23 sample projects recreated from a blank start ([FIRST_USER_JOURNEY_0940_INCREMENT.md](FIRST_USER_JOURNEY_0940_INCREMENT.md), EDR-H31). Next: the AWS deployment (waiting on the owner's account, region, domain and cost approval) and a Git release; then queued studies and single sign-on (0.95.0).
 
 **Previous — 0.93.1:** AWS deployment (owner decision): Terraform for ECS Fargate, RDS PostgreSQL, ALB/ACM, Secrets Manager, CloudWatch, and the GitHub OIDC deployment on version tags ([AWS_0931_INCREMENT.md](AWS_0931_INCREMENT.md), EDR-H29/H30). Repository: private rengithfrancis-cyber/ffs-workbench. Waiting on the owner: AWS account, region, domain and cost approval before the first apply. Next: queued studies and single sign-on.
 

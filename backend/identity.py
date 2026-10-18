@@ -10,7 +10,7 @@ ROLES = ('author', 'reviewer', 'approver')
 SESSION_COOKIE = 'ffs_session'
 SESSION_HOURS = 12
 IDENTITY_VERSION = '1.0.0'
-_MUTATION_PREFIXES = ('/api/studies', '/api/assessments', '/api/reviews/', '/api/comments/', '/api/tool-runs', '/api/projects',
+_MUTATION_PREFIXES = ('/api/templates', '/api/studies', '/api/assessments', '/api/reviews/', '/api/comments/', '/api/tool-runs', '/api/projects',
                       '/api/drafts', '/api/users', '/api/policy', '/api/library/')
 _EXEMPT = ('/api/studies/preview', '/api/auth/login', '/api/auth/logout', '/api/policy/check')
 _EXEMPT_SUFFIXES = ('/strength',)

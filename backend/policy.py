@@ -22,7 +22,8 @@ DEMO_POLICY = {'name': 'Demo exemplar policy', 'required_basis_fields': ['load_s
                'save_with_open_flags': 'block', 'accept_with_open_comments': 'block', 'print_unaccepted': 'mark', 'require_sign_in': True,
                'notes': 'Every saved record must be an exemplar: no STEP input without a recorded basis (postmortem action 1).'}
 FIELD_TITLES = {'equipment_tag': 'Equipment tag', 'component': 'Component', 'material': 'Material', 'author': 'Author', 'purpose': 'Purpose',
-                'load_source': 'Load evidence (STEP 1)', 'material_source': 'Material evidence (STEP 3/4)', 'inspection_source': 'Inspection evidence (STEP 5)'}
+                'load_source': 'Load evidence (STEP 1)', 'material_source': 'Material evidence (STEP 3/4)', 'inspection_source': 'Inspection evidence (STEP 5)',
+                'applicability_notes': 'Applicability checks and open questions'}
 
 
 def default_record():
@@ -36,9 +37,9 @@ def evaluate(policy, request, basis):
     codes = {f['code']: f for f in flags}
     checks = []
 
-    def add(rule, title, ok, reason, reference):
+    def add(rule, title, ok, reason, reference, gate='save'):
         checks.append({'id': f'policy_{rule}', 'title': title, 'status': 'satisfied' if ok else 'not_satisfied', 'reason': reason,
-                       'reference': reference, 'kind': 'policy', 'rule': rule})
+                       'reference': reference, 'kind': 'policy', 'rule': rule, 'gate': gate})
 
     for field in policy.get('required_basis_fields') or []:
         value = (basis.get(field) or '').strip() if isinstance(basis.get(field), str) else basis.get(field)
@@ -61,7 +62,30 @@ def evaluate(policy, request, basis):
         add('open_flags', 'No open review flag at save', not flags,
             'Every STEP input carries a recorded basis.' if not flags else 'Open review flags: ' + ', '.join(f'STEP {f["step"]} {f["code"]}' for f in flags),
             'Workspace policy · review flags (0.81.0)')
+    checks += procedure_checks(policy, basis)
     return checks
+
+
+def procedure_checks(policy, basis):
+    """0.95.0: the company checklist steps of the policy, each satisfied by a confirmation or by the basis field it names."""
+    out = []
+    confirmed = (basis or {}).get('procedure') or {}
+    for step in policy.get('procedure_steps') or []:
+        when = 'before acceptance' if step.get('gate') == 'accept' else 'before saving'
+        if step.get('kind') == 'basis_field':
+            field = step.get('basis_field')
+            value = (basis or {}).get(field)
+            ok = bool(value.strip() if isinstance(value, str) else value)
+            reason = (f'"{FIELD_TITLES.get(field, field)}" is recorded.' if ok
+                      else f'Company checklist: "{step["title"]}" needs "{FIELD_TITLES.get(field, field)}" on the basis {when}.')
+        else:
+            entry = confirmed.get(step['id'])
+            ok = bool(entry)
+            reason = (f'Confirmed by {entry["by"]} on {entry["at"][:10]}.' if ok else f'Company checklist: "{step["title"]}" is not confirmed ({when}).')
+        out.append({'id': f'procedure_{step["id"]}', 'title': step['title'], 'status': 'satisfied' if ok else 'not_satisfied', 'reason': reason,
+                    'reference': 'Company checklist · workspace policy', 'kind': 'procedure', 'rule': f'procedure_{step["id"]}',
+                    'gate': step.get('gate', 'save'), 'step': step['id'], 'detail': step.get('detail', '')})
+    return out
 
 
 def blocking(checks):
@@ -69,5 +93,11 @@ def blocking(checks):
 
 
 def refusal(policy, checks):
-    bad = blocking(checks)
+    bad = [c for c in blocking(checks) if c.get('gate', 'save') == 'save']
     return (f'Workspace policy "{policy.get("name")}" refuses this save: ' + ' '.join(c['reason'] for c in bad)) if bad else None
+
+
+def acceptance_refusal(policy, basis):
+    """0.95.0: the company checklist steps that must be done before a record is accepted."""
+    bad = [c for c in procedure_checks(policy, basis) if c['gate'] == 'accept' and c['status'] != 'satisfied']
+    return (f'Workspace policy "{policy.get("name")}" does not accept this record yet: ' + ' '.join(c['reason'] for c in bad)) if bad else None

@@ -25,7 +25,7 @@ from .comments import summary as comment_summary, threads as comment_threads
 from .materials import LIBRARY_VERSION, TABLE_2E7, groups as material_groups, provenance_text, strength_2e7
 from .pdf import PDF_VERSION, PdfUnavailable, find_browser, html_to_pdf
 from .rerun import RERUN_VERSION, compare as rerun_compare, rerun_html, summary_rows as rerun_summary
-from .policy import BASIS_FIELDS, DEFAULT_POLICY, OPTIONS as POLICY_OPTIONS, POLICY_VERSION, blocking as policy_blocking, default_record as default_policy_record, evaluate as evaluate_policy, refusal as policy_refusal
+from .policy import acceptance_refusal, BASIS_FIELDS, DEFAULT_POLICY, OPTIONS as POLICY_OPTIONS, POLICY_VERSION, blocking as policy_blocking, default_record as default_policy_record, evaluate as evaluate_policy, refusal as policy_refusal
 from .identity import IDENTITY_VERSION, ROLES as ACCOUNT_ROLES, SESSION_COOKIE, SESSION_HOURS, hash_password, is_mutation, may_manage_accounts, may_review, new_token, public, session_expiry, token_hash, verify_password
 from .ffs.models import SolutionDeclaration, CircumferentialRequest, SphereRequest, PlateRequest, EmbeddedRequest, NozzleRequest, BarRequest, RingRequest, FilletRequest, WeightFunctionRequest, HoleRequest, Level1Request, PrimaryProfileRequest, CalculationRequest, CharacterizationPreview, CrackGrowthRequest, CrackOpeningAreaRequest, InfiniteCrackRequest, MultipleFlawPreview, RainflowRequest, SaveRequest, ThroughWallRequest, LbbRequest
 from .ffs.source_registry import GOVERNING_SOURCE
@@ -41,12 +41,13 @@ from .saved_studies import ARCHIVE_VERSION, SaveStudyRequest, save_study
 from .tool_runs import SaveToolRunRequest, TOOL_RUN_VERSION, save_tool_run, with_fingerprint
 from .tool_report import TOOL_REPORT_VERSION, tool_run_report
 from .db import is_postgres_url, with_password
+from .templates import KIND as TEMPLATE_KIND, build as build_template
 from .storage import SCHEMA_VERSION, RecordNotFound, RevisionConflict, Store
 from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_study
-from .workspace_models import CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate
+from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.94.0'
+APP_VERSION = '0.95.0'
 
 
 def development_versions():
@@ -392,6 +393,33 @@ def create_app(db_path=None):
         audit(http, 'library_weld_procedure_revised', 'weld_procedure', item_id, revision=item['revision'])
         return item
 
+    # ---- own assessment templates (0.95.0, EDR-H32)
+    @app.get('/api/templates')
+    def assessment_templates(include_retired: bool = False):
+        return store.library_items(TEMPLATE_KIND, include_retired)
+
+    @app.post('/api/templates', status_code=201)
+    def create_assessment_template(body: TemplateCreate, http: Request):
+        try:
+            doc = build_template(body.model_dump())
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        item = store.add_library_item(TEMPLATE_KIND, doc, created_by=library_actor(http))
+        audit(http, 'template_created', TEMPLATE_KIND, item['id'], name=body.name)
+        return item
+
+    @app.get('/api/templates/{item_id}')
+    def assessment_template(item_id: str):
+        return {**store.library_item(TEMPLATE_KIND, item_id), 'revisions': store.library_revisions(TEMPLATE_KIND, item_id)}
+
+    @app.post('/api/templates/{item_id}/retire')
+    def retire_assessment_template(item_id: str, http: Request):
+        current = store.library_item(TEMPLATE_KIND, item_id)
+        payload = {k: v for k, v in current.items() if k not in ('id', 'kind', 'revision', 'created_at', 'created_by', 'retired')}
+        item = store.add_library_item(TEMPLATE_KIND, payload, created_by=library_actor(http), item_id=item_id, retired=True)
+        audit(http, 'template_retired', TEMPLATE_KIND, item_id, revision=item['revision'])
+        return item
+
     @app.post('/api/library/weld-procedures/{item_id}/retire')
     def retire_weld_procedure(item_id: str, http: Request):
         current = store.library_item('weld_procedure', item_id)
@@ -571,6 +599,10 @@ def create_app(db_path=None):
         if actor and not may_review(actor['role'], request.state):
             raise HTTPException(403, f'A {actor["role"]} cannot record the outcome "{request.state}"; only an approver accepts, reviewers and approvers review or return.')
         flags = flags_for_record(record_type, record_id)
+        if request.state == 'accepted' and record_type == 'assessment':
+            message = acceptance_refusal(current_policy()['policy'], (load(record_id).get('context') or {}).get('basis') or {})
+            if message:
+                raise HTTPException(422, message)
         if request.state == 'accepted' and current_policy()['policy'].get('accept_with_open_comments') == 'block':
             open_threads = comment_summary(store.comments(record_type, record_id))['open']
             if open_threads:

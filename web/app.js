@@ -952,11 +952,12 @@ function renderHome() {
   <div class="home-metrics">${[['Projects',totals.projects],['Assessments',totals.drafts],['Saved runs',totals.runs],['Saved studies',totals.studies]].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>
   <div class="home-grid"><section><div class="section-head"><h2>Projects</h2>${archived?`<label class="inline-check"><input type="checkbox" id="show-archived" ${state.showArchived?'checked':''}> Show archived (${archived})</label>`:''}</div>
     ${projects.length?`<div class="project-cards">${projects.map(card).join('')}</div>`:`<div class="card empty-result" id="home-empty"><h3>Start with a project</h3><p>Projects group the assessments, saved runs and studies for one piece of equipment or one study. Create one, or open an example template to see a worked assessment.</p><button type="button" class="button primary" id="home-empty-project">+ New project</button></div>`}</section>
-    <aside class="column-stack"><div class="card"><div class="card-head"><h2>Recent runs</h2><small>${state.runs.length} saved</small></div>${recent.length?`<div class="recent-list">${recent.map(r=>`<button type="button" class="recent-run" data-home-run="${r.id}"><span>${esc(r.name)}<small>${esc(projectName(r.project_id)||'No project')} · ${esc(new Date(r.created_at).toLocaleString())}</small></span><span aria-hidden="true">›</span></button>`).join('')}</div>`:'<div class="card-body plain-note">Saved runs appear here.</div>'}</div>
+    <aside class="column-stack">${templatesCard()}<div class="card"><div class="card-head"><h2>Recent runs</h2><small>${state.runs.length} saved</small></div>${recent.length?`<div class="recent-list">${recent.map(r=>`<button type="button" class="recent-run" data-home-run="${r.id}"><span>${esc(r.name)}<small>${esc(projectName(r.project_id)||'No project')} · ${esc(new Date(r.created_at).toLocaleString())}</small></span><span aria-hidden="true">›</span></button>`).join('')}</div>`:'<div class="card-body plain-note">Saved runs appear here.</div>'}</div>
     <div class="card"><div class="card-head"><h2>Published examples</h2><small>${state.catalog.examples.length} source cases · reproduce the source</small></div><div class="card-body template-chips">${state.catalog.examples.map(e=>`<button type="button" class="template-chip" data-home-example="${e.id}">${esc(e.name)}<small>${esc(e.component)}</small></button>`).join('')}</div></div></aside></div>${sampleGallery()}`;
   $('#home-new-project').onclick=()=>openProjectDialog();
   $('#home-new-assessment').onclick=()=>openStartDialog();
   $('#home').querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>startSample(b.dataset.sample));
+  bindTemplatesCard($('#home'));
   $('#home').querySelectorAll('[data-new-assessment]').forEach(b=>b.onclick=()=>openStartDialog(b.dataset.newAssessment));
   if($('#resume-pending'))$('#resume-pending').onclick=()=>resumePending();
   if($('#discard-pending'))$('#discard-pending').onclick=()=>{if(window.confirm('Discard the unsaved new assessment kept in this browser?')){clearPending();renderHome();}};
@@ -1006,24 +1007,44 @@ async function loadPolicy(){try{state.policy=await api('/api/policy');}catch(e){
 function policyView(){
   if(!state.policy){loadPolicy();return '<div class="card empty-result">Loading the workspace policy…</div>';}
   const p=state.policy,me=state.session&&state.session.user,mayEdit=me?me.role==='approver':state.session.mode!=='accounts';
-  const d=state.policyDraft||(state.policyDraft={...p.policy,required_basis_fields:[...(p.policy.required_basis_fields||[])]});
+  const d=state.policyDraft||(state.policyDraft={...p.policy,required_basis_fields:[...(p.policy.required_basis_fields||[])],procedure_steps:clone(p.policy.procedure_steps||[])});
   const fieldTitle={equipment_tag:'Equipment tag',component:'Component',material:'Material',author:'Author',purpose:'Purpose',load_source:'Load evidence',material_source:'Material evidence',inspection_source:'Inspection evidence'};
   const rows=Object.entries(POLICY_LABEL).map(([k,[label,values]])=>`<tr><th>${esc(label)}</th><td>${mayEdit?`<select data-policy="${k}">${p.options[k].map(v=>`<option value="${v}" ${d[k]===v?'selected':''}>${esc(values[v]||v)}</option>`).join('')}</select>`:esc(values[p.policy[k]]||p.policy[k])}</td></tr>`).join('');
   const fields=`<tr><th>Required evidence on the basis</th><td>${p.basis_fields.map(f=>mayEdit?`<label class="check-inline"><input type="checkbox" data-policy-field="${f}" ${d.required_basis_fields.includes(f)?'checked':''}> ${esc(fieldTitle[f]||f)}</label>`:(p.policy.required_basis_fields.includes(f)?`<span class="chip">${esc(fieldTitle[f]||f)}</span> `:'')).join(' ')||'<span class="muted">none</span>'}</td></tr>`;
   const signin=`<tr><th>Sign-in required for every change</th><td>${mayEdit?`<label class="check-inline"><input type="checkbox" data-policy="require_sign_in" ${d.require_sign_in?'checked':''}> required even before the first account exists</label>`:(p.policy.require_sign_in?'Yes':'No — an open workspace is allowed until the first account exists')}</td></tr>`;
   return `<div class="card" id="dev-policy"><div class="card-head"><h2>Workspace policy</h2><span class="chip ${p.source==='default'?'amber':''}">${p.source==='default'?'DEFAULT':'REVISION '+p.sequence}</span></div><div class="card-body">
     <p class="plain-note">${p.source==='default'?'No policy has been set: nothing is required, records with open flags save and print with marks. ':`In force since ${esc(String(p.created_at).slice(0,16).replace('T',' '))} UTC, set by ${esc(p.created_by||'')}. ${p.revisions} revision${p.revisions===1?'':'s'}, kept as an append-only history. `}Policy results appear on the Basis and Applicability tabs before a save and in every engineering report; a refused save or acceptance names the rule.${mayEdit?'':' Only an approver changes the policy.'}</p>
-    <div class="scroll-table basis-form"><table class="trace-table policy-table"><tbody><tr><th>Policy name</th><td>${mayEdit?`<input id="policy-name" maxlength="120" value="${esc(d.name)}">`:esc(p.policy.name)}</td></tr>${fields}${rows}${signin}<tr><th>Notes</th><td>${mayEdit?`<textarea id="policy-notes" rows="2" maxlength="4000">${esc(d.notes||'')}</textarea>`:esc(p.policy.notes||'—')}</td></tr></tbody></table></div>
+    <div class="scroll-table basis-form"><table class="trace-table policy-table"><tbody><tr><th>Policy name</th><td>${mayEdit?`<input id="policy-name" maxlength="120" value="${esc(d.name)}">`:esc(p.policy.name)}</td></tr>${fields}${rows}${signin}${procedureEditor(d,mayEdit)}<tr><th>Notes</th><td>${mayEdit?`<textarea id="policy-notes" rows="2" maxlength="4000">${esc(d.notes||'')}</textarea>`:esc(p.policy.notes||'—')}</td></tr></tbody></table></div>
     ${mayEdit?`<div class="method-actions"><button type="button" class="button primary" id="policy-save">Save as revision ${p.sequence+1}</button><button type="button" class="button" id="policy-demo">Load the demo exemplar policy</button><span id="policy-error" class="field-help"></span></div>`:''}</div></div>`;
+}
+const PROCEDURE_FIELDS=[['inspection_source','Inspection and flaw sizing evidence'],['material_source','Material / toughness evidence'],['load_source','Loading evidence'],['purpose','Assessment purpose'],['applicability_notes','Applicability checks and open questions'],['material','Material designation'],['equipment_tag','Equipment tag'],['component','Component description'],['author','Prepared by']];
+function procedureEditor(d,mayEdit){
+  const steps=d.procedure_steps||[];
+  const row=s=>`<li><b>${esc(s.title)}</b> <small>${s.kind==='basis_field'?'requires '+esc((PROCEDURE_FIELDS.find(f=>f[0]===s.basis_field)||[0,s.basis_field])[1]):'a confirmation'} · ${s.gate==='accept'?'before acceptance':'before saving'}</small>${s.detail?`<br><small>${esc(s.detail)}</small>`:''}${mayEdit?` <button type="button" class="link-button" data-proc-remove="${esc(s.id)}">remove</button>`:''}</li>`;
+  return `<tr><th>Company checklist<br><small class="muted">steps shown on every assessment</small></th><td>${steps.length?`<ul class="procedure-list compact">${steps.map(row).join('')}</ul>`:'<span class="muted">none</span>'}
+    ${mayEdit?`<div class="procedure-add field-grid"><div class="wide"><label for="proc-title">New step</label><input id="proc-title" maxlength="120" placeholder="e.g. Material certificate checked"></div>
+      <div><label for="proc-kind">Satisfied by</label><select id="proc-kind"><option value="confirm">A confirmation (who and when are recorded)</option><option value="basis_field">A basis field being recorded</option></select></div>
+      <div><label for="proc-field">Basis field</label><select id="proc-field">${PROCEDURE_FIELDS.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')}</select></div>
+      <div><label for="proc-gate">Required</label><select id="proc-gate"><option value="save">Before saving a run</option><option value="accept">Before acceptance</option></select></div>
+      <div class="wide"><label for="proc-detail">Guidance for the engineer (optional)</label><input id="proc-detail" maxlength="2000"></div>
+      <div><button type="button" class="button" id="proc-add">Add step</button></div></div>`:''}</td></tr>`;
 }
 function bindPolicyActions(){
   const d=state.policyDraft;if(!d)return;
+  if($('#proc-add'))$('#proc-add').onclick=()=>{
+    const title=$('#proc-title').value.trim();if(!title){$('#proc-title').focus();return;}
+    let id=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,36)||'step';const base=id;let n=2;while((d.procedure_steps||[]).some(x=>x.id===id))id=`${base}-${n++}`;
+    const kind=$('#proc-kind').value;
+    d.procedure_steps=[...(d.procedure_steps||[]),{id,title,detail:$('#proc-detail').value.trim(),kind,...(kind==='basis_field'?{basis_field:$('#proc-field').value}:{}),gate:$('#proc-gate').value}];
+    renderDevelopment();
+  };
+  document.querySelectorAll('[data-proc-remove]').forEach(b=>b.onclick=()=>{d.procedure_steps=(d.procedure_steps||[]).filter(x=>x.id!==b.dataset.procRemove);renderDevelopment();});
   document.querySelectorAll('select[data-policy]').forEach(el=>el.onchange=()=>{d[el.dataset.policy]=el.value;});
   const rs=document.querySelector('input[data-policy="require_sign_in"]');if(rs)rs.onchange=()=>{d.require_sign_in=rs.checked;};
   document.querySelectorAll('[data-policy-field]').forEach(el=>el.onchange=()=>{const f=el.dataset.policyField;d.required_basis_fields=el.checked?[...new Set([...d.required_basis_fields,f])]:d.required_basis_fields.filter(x=>x!==f);});
   if($('#policy-name'))$('#policy-name').oninput=e=>{d.name=e.target.value;};if($('#policy-notes'))$('#policy-notes').oninput=e=>{d.notes=e.target.value;};
   if($('#policy-demo'))$('#policy-demo').onclick=()=>{state.policyDraft={name:'Demo exemplar policy',required_basis_fields:['load_source','material_source','inspection_source'],residual_at_welds:'sourced_or_annex_9d',toughness:'annex_9f_or_sourced',cutoff_basis:'figure_9_19_only',save_with_open_flags:'block',accept_with_open_comments:'block',print_unaccepted:'mark',require_sign_in:true,notes:'Every saved record must be an exemplar: no STEP input without a recorded basis.'};renderDevelopment();};
-  if($('#policy-save'))$('#policy-save').onclick=async()=>{try{await api('/api/policy',{method:'PUT',body:JSON.stringify(d)});state.policy=null;state.policyDraft=null;state.policyChecks=null;status('Policy saved');await refreshWorkspace();renderDevelopment();}catch(e){$('#policy-error').textContent=e.message;}};
+  if($('#policy-save'))$('#policy-save').onclick=async()=>{try{await api('/api/policy',{method:'PUT',body:JSON.stringify(d)});state.policy=null;state.policyDraft=null;state.policyChecks=null;status('Policy saved');await refreshWorkspace();await loadPolicy();renderDevelopment();}catch(e){$('#policy-error').textContent=e.message;}};
 }
 function materialsView(){
   const L=state.library;if(!L){loadLibrary();return '<div class="card empty-result">Loading the materials library…</div>';}
@@ -1147,7 +1168,7 @@ const basisFields=[['equipment_tag','Equipment tag',120],['component','Component
 function basisView() {
   if(!state.draft&&!state.snapshot?.context)return `<div id="review-flags"></div>${state.snapshot?.id?`<div id="review-card" data-type="assessment" data-id="${esc(state.snapshot.id)}"></div><div id="comments-card" data-type="assessment" data-id="${esc(state.snapshot.id)}"></div>`:''}`+'<div class="card empty-result" id="basis-empty"><h3>Record the assessment basis</h3><p>Create an assessment from the current inputs to record the equipment, evidence and assessment basis in a project. Each save preserves a revision, and every run is stored with the revision it used.</p><button type="button" class="button primary" id="basis-create">+ Copy these inputs into an assessment</button></div>';
   const readonly=!state.draft&&!state.pending;
-  return `<div id="review-flags"></div>${readonly&&state.snapshot?.id?`<div id="review-card" data-type="assessment" data-id="${esc(state.snapshot.id)}"></div><div id="comments-card" data-type="assessment" data-id="${esc(state.snapshot.id)}"></div>`:''}<div class="basis-grid"><div class="card"><div class="card-head"><h2>Assessment basis</h2><span class="chip">${readonly?'SAVED RUN RECORD':'DRAFT EVIDENCE'}</span></div><form id="basis-form" class="card-body basis-form"><p class="plain-note">Record the evidence supporting these inputs. These notes do not establish code applicability or constitute a completed engineering review.</p><div class="field-grid"><div class="wide"><label for="basis-title">Assessment title</label><input id="basis-title" name="title" maxlength="120" value="${esc(state.title)}" ${readonly?'readonly':''} required></div>${basisFields.map(([key,label,limit])=>`<div class="${limit===4000?'wide':''}"><label for="basis-${key}">${label}</label>${limit===4000?`<textarea id="basis-${key}" name="${key}" rows="3" maxlength="${limit}" ${readonly?'readonly':''}>${esc(state.basis[key]||'')}</textarea>`:`<input id="basis-${key}" name="${key}" maxlength="${limit}" value="${esc(state.basis[key]||'')}" ${readonly?'readonly':''}>`}</div>`).join('')}</div></form></div><div class="card"><div class="card-head"><h2>${readonly?'Saved provenance':'Revision history'}</h2><span class="chip">${readonly?'IMMUTABLE':state.revisions.length+' REVISIONS'}</span></div>${readonly?`<div class="card-body plain-note">Project: ${esc(state.snapshot.context.project_name)}<br>Draft revision: ${state.snapshot.context.draft_revision}<p>Changes to the draft cannot alter this saved run.</p></div>`:state.revisions.map(r=>`<div class="revision-row"><div><strong>Revision ${r.revision} · ${esc(r.title)}</strong><p>${esc(new Date(r.updated_at).toLocaleString())}</p></div>${r.revision!==state.draft.revision?`<button class="button" type="button" data-revision="${r.revision}">Use as new revision</button>`:'<span class="chip">CURRENT</span>'}</div>`).join('')}</div></div>`;
+  return `${procedureCard()}<div class="method-actions basis-template-action"><button type="button" class="button" id="save-template">Save as template…</button></div><div id="review-flags"></div>${readonly&&state.snapshot?.id?`<div id="review-card" data-type="assessment" data-id="${esc(state.snapshot.id)}"></div><div id="comments-card" data-type="assessment" data-id="${esc(state.snapshot.id)}"></div>`:''}<div class="basis-grid"><div class="card"><div class="card-head"><h2>Assessment basis</h2><span class="chip">${readonly?'SAVED RUN RECORD':'DRAFT EVIDENCE'}</span></div><form id="basis-form" class="card-body basis-form"><p class="plain-note">Record the evidence supporting these inputs. These notes do not establish code applicability or constitute a completed engineering review.</p><div class="field-grid"><div class="wide"><label for="basis-title">Assessment title</label><input id="basis-title" name="title" maxlength="120" value="${esc(state.title)}" ${readonly?'readonly':''} required></div>${basisFields.map(([key,label,limit])=>`<div class="${limit===4000?'wide':''}"><label for="basis-${key}">${label}</label>${limit===4000?`<textarea id="basis-${key}" name="${key}" rows="3" maxlength="${limit}" ${readonly?'readonly':''}>${esc(state.basis[key]||'')}</textarea>`:`<input id="basis-${key}" name="${key}" maxlength="${limit}" value="${esc(state.basis[key]||'')}" ${readonly?'readonly':''}>`}</div>`).join('')}</div></form></div><div class="card"><div class="card-head"><h2>${readonly?'Saved provenance':'Revision history'}</h2><span class="chip">${readonly?'IMMUTABLE':state.revisions.length+' REVISIONS'}</span></div>${readonly?`<div class="card-body plain-note">Project: ${esc(state.snapshot.context.project_name)}<br>Draft revision: ${state.snapshot.context.draft_revision}<p>Changes to the draft cannot alter this saved run.</p></div>`:state.revisions.map(r=>`<div class="revision-row"><div><strong>Revision ${r.revision} · ${esc(r.title)}</strong><p>${esc(new Date(r.updated_at).toLocaleString())}</p></div>${r.revision!==state.draft.revision?`<button class="button" type="button" data-revision="${r.revision}">Use as new revision</button>`:'<span class="chip">CURRENT</span>'}</div>`).join('')}</div></div>`;
 }
 const REVIEW_STATE_LABEL={unreviewed:'Unreviewed',submitted:'Submitted for review',reviewed:'Reviewed, not accepted',returned:'Returned for changes',accepted:'Accepted'};
 function renderIdentity() {
@@ -1239,17 +1260,22 @@ async function refreshReviewFlags() {
   const host=$('#review-flags');if(!host)return;
   if(!state.example){host.innerHTML='';return;}
   if(!state.snapshot&&state.inputCheck&&!state.inputCheck.complete){host.innerHTML='';return;}   // flags need a complete request
+  const seq=state.flagsSeq=(state.flagsSeq||0)+1;
   try{
     const basis=state.snapshot?.context?.basis||state.basis||{};
     const payload=JSON.stringify({calculation:state.snapshot?.request||requestPayload(),basis});
     const [r,pc]=await Promise.all([api('/api/review-flags',{method:'POST',body:payload}),api('/api/policy/check',{method:'POST',body:payload})]);
+    // Overlapping refreshes: only the latest one, for the card still on the page, may write it.
+    if(seq!==state.flagsSeq||!host.isConnected)return;
     const flags=r.review_flags||[];state.policyChecks=pc;
     const policyHtml=pc.checks.length?`<h3 class="section-title">Workspace policy · ${esc(pc.policy_name)}</h3><ul class="flag-list policy-list">${pc.checks.map(c=>`<li class="${c.status}"><b>${c.status==='satisfied'?'✓':'✗'} ${esc(c.title)}</b>${c.status==='satisfied'?'':' <span class="chip red">BLOCKS SAVE</span>'}<br>${esc(c.reason)}</li>`).join('')}</ul>`:`<p class="plain-note">Workspace policy "${esc(pc.policy_name)}": no requirements in force.</p>`;
     host.innerHTML=`<div class="card" id="review-flags-card"><div class="card-head"><h2>Review flags</h2><span class="chip ${flags.length?'amber':''}">${flags.length?flags.length+' OPEN':'NONE'}</span></div><div class="card-body">${flags.length?`<p class="plain-note">Each flag names a STEP input without a recorded basis. A demo or deliverable record should carry none.</p><ul class="flag-list">${flags.map(f=>`<li><b>STEP ${f.step} · ${esc(f.title)}</b><br>${esc(f.detail)}</li>`).join('')}</ul>`:'<p class="plain-note">Every STEP input of this calculation carries a recorded basis.</p>'}${policyHtml}</div></div>`;
     const screen=$('#screening-results');if(screen)screen.outerHTML=screeningResults();
-  }catch(e){host.innerHTML='';}
+  }catch(e){if(seq===state.flagsSeq&&host.isConnected)host.innerHTML='';}
 }
 function bindBasis() {
+  if($('#save-template'))$('#save-template').onclick=()=>openTemplateDialog();
+  if($('#procedure-card'))bindProcedureCard();
   if($('#review-flags'))refreshReviewFlags();
   if($('#basis-create'))$('#basis-create').onclick=()=>showDraftDialog(state.draft?.project_id);
   const form=$('#basis-form');if(!form)return;
@@ -1328,10 +1354,11 @@ function declarationFields(d,prefix){
 // An outside-surface longitudinal cylinder crack exists only as the Demethanizer report reproduction (no general coordinate basis).
 const reproductionOnly=c=>c.geometry==='cylinder'&&c.route?.orientation==='longitudinal'&&c.route?.surface==='outside';
 const startable=c=>c.status==='available'&&!reproductionOnly(c);
-function openStartDialog(projectId){
+function openStartDialog(projectId,templateId){
   if(state.pending&&!mayLeave())return;
-  state.start={project_id:projectId||state.draft?.project_id||state.projects[0]?.id||'__new',new_project:'',title:'',units:state.inputs?.unit_system||'US',
-               decl:clone(NEW_DECLARATION),guide:null,chosen:null};
+  const t=templateId&&templateById(templateId);
+  state.start={project_id:projectId||state.draft?.project_id||state.projects[0]?.id||'__new',new_project:'',title:'',units:t?t.calculation.inputs.unit_system:state.inputs?.unit_system||'US',
+               decl:t?clone(t.declaration):clone(NEW_DECLARATION),guide:null,chosen:t?.route||null,template:t?t.id:null};
   renderStart();$('#start-dialog').showModal();fetchStartGuide();
 }
 async function fetchStartGuide(){
@@ -1373,9 +1400,10 @@ function renderStart(){
       ${s.project_id==='__new'?`<div><label for="start-new-project">New project name</label><input id="start-new-project" maxlength="120" value="${esc(s.new_project)}" autocomplete="off"></div>`:''}
       <div><label for="start-units">Units</label><select id="start-units"><option value="US" ${s.units==='US'?'selected':''}>US customary (in, psi, °F)</option><option value="SI" ${s.units==='SI'?'selected':''}>SI (mm, MPa, °C)</option></select></div>
       <div class="wide"><label for="start-title-input">Assessment title</label><input id="start-title-input" maxlength="120" value="${esc(s.title)}" placeholder="e.g. FW-1 toe crack at the support clip" autocomplete="off"></div></div>
-    <h3 class="section-title"><span class="section-number">2</span>Describe the flaw</h3>${declarationFields(s.decl,'ns')}
+    ${(state.templates||[]).length?`<h3 class="section-title"><span class="section-number">2</span>Start from</h3><div class="field-grid"><div class="wide"><select id="start-from"><option value="" ${s.template?'':'selected'}>A description of the flaw (blank start)</option>${state.templates.map(t=>`<option value="${t.id}" ${s.template===t.id?'selected':''}>Your template: ${esc(t.name)}</option>`).join('')}</select>${s.template?`<p class="field-help">${esc(templateById(s.template)?.description||'')} The template sets the flaw description, the route, the methods and the kept values; the units are the template's.</p>`:''}</div></div>`:''}
+    <h3 class="section-title"><span class="section-number">${(state.templates||[]).length?3:2}</span>Describe the flaw</h3>${declarationFields(s.decl,'ns')}
     ${s.loadingNote?`<p class="field-help warn" id="start-loading-note">${esc(s.loadingNote)}</p>`:''}
-    <h3 class="section-title"><span class="section-number">3</span>Choose the solution</h3><div class="start-candidates" role="radiogroup" aria-label="Solution">${list}</div>
+    <h3 class="section-title"><span class="section-number">${(state.templates||[]).length?4:3}</span>Choose the solution</h3><div class="start-candidates" role="radiogroup" aria-label="Solution">${list}</div>
     ${g&&!cands.some(startable)&&cands.length?'<p class="field-help warn">None of these solutions can be started for this description; change the crack, surface or loading above.</p>':''}
     ${g&&g.residual?`<p class="field-help"><b>Weld residual stress:</b> ${esc(g.residual.text)}</p>`:''}
     <div class="dialog-actions"><button type="button" class="button" id="start-cancel">Cancel</button><button type="submit" class="button primary" id="start-submit" ${startReady()?'':'disabled'}>Start assessment</button></div>`;
@@ -1386,6 +1414,8 @@ function renderStart(){
   if($('#start-new-project'))$('#start-new-project').oninput=e=>{s.new_project=e.target.value;ready();};
   $('#start-title-input').oninput=e=>{s.title=e.target.value;ready();};
   $('#start-units').onchange=e=>{s.units=e.target.value;};
+  if(s.template)$('#start-units').disabled=true;
+  if($('#start-from'))$('#start-from').onchange=e=>{const t=templateById(e.target.value);s.template=t?t.id:null;if(t){s.decl=clone(t.declaration);s.chosen=t.route||null;s.units=t.calculation.inputs.unit_system;}else{s.decl=clone(NEW_DECLARATION);s.chosen=null;}s.guide=null;renderStart();fetchStartGuide();};
   f.querySelectorAll('[name="start-route"]').forEach(r=>r.onchange=()=>{s.chosen=r.value;ready();});
   $('#start-cancel').onclick=()=>$('#start-dialog').close();
   f.onsubmit=e=>{e.preventDefault();if(startReady())perform(startNewAssessment);};
@@ -1446,6 +1476,7 @@ async function startNewAssessment(){
   state.solutionSelection={declaration:clone(s.decl),chosen:c.id,reason:c.id===first?.id
     ?'Recommended by the solution guide for the declared component, crack, orientation, surface and loading.'
     :'Chosen from the routes the solution guide offers for the declared component, crack, orientation, surface and loading.'};
+  if(s.template&&templateById(s.template)){const t=templateById(s.template);applyTemplate(t);state.routeTitle=t.route_title||c.title;}
   Object.assign(state.applicability.declarations,{assessment_level:'level_2',...routeDeclarations()});
   state.tab='assessment';render();savePending();
   status(`New assessment · ${c.title} · enter the inputs listed at the top, then Run & save result`);
@@ -1519,7 +1550,12 @@ function bindNextSteps(){
 }
 // ---- 0.94.0: the guided journey. A step guide on every assessment started from scratch (the Part 9 steps with their annexes, each
 // with what is still missing), and the sample projects: every demo record to recreate from a blank start, with the values for each step.
-function journeySteps(){return state.journey?.steps||[];}
+function journeySteps(){
+  const steps=state.journey?.steps||[];
+  if(!procedureSteps().length)return steps;
+  const company={id:'company',title:'Company checklist',annex:'Workspace policy',tab:'basis',help:`Steps your company requires: ${procedureSteps().map(s=>s.title).join(' · ')}.`};
+  return [...steps.slice(0,-2),company,...steps.slice(-2)];   // before Run and save, so save-gated steps are done first
+}
 function sampleById(id){return (state.journey?.samples||[]).find(s=>s.id===id);}
 function stepStatus(){
   const items=state.inputCheck?.items||[],out={};
@@ -1528,6 +1564,7 @@ function stepStatus(){
   for(const id of ['geometry','loads','material','residual'])if(out[id])out[id].done=!!state.inputCheck&&!out[id].missing.length;
   if(out.loads&&zeroLoadNote()){out.loads.done=false;out.loads.warn=true;}   // loads default to 0: not done until one is entered
   if(out.run)out.run.done=!!state.snapshot;
+  if(out.company){const p=procedureStatus();out.company.done=p.steps.every(p.isDone);out.company.missing=p.steps.filter(x=>!p.isDone(x)).map(x=>({label:x.title,tab:'basis',loc:[]}));}
   if(out.extras)out.extras.done=false;
   return out;
 }
@@ -1552,6 +1589,7 @@ function goToStep(id){
   if(field){field.scrollIntoView({block:'center'});field.focus();}
   else if(id==='solution'){const d=$('#guide-details');if(d){d.open=true;d.scrollIntoView({block:'start'});}}
   else if(id==='extras'){const n=$('#next-steps');if(n)n.scrollIntoView({block:'start'});}
+  else if(id==='company'){const n=$('#procedure-card');if(n)n.scrollIntoView({block:'start'});}
 }
 function bindJourney(){
   document.querySelectorAll('#journey [data-step]').forEach(b=>b.onclick=()=>goToStep(b.dataset.step));
@@ -1622,6 +1660,77 @@ function bindSamplePanel(){
   if($('#sample-fill'))$('#sample-fill').onclick=e=>fillSampleStep(e.target.dataset.fillStep);
   if($('#sample-fill-basis'))$('#sample-fill-basis').onclick=()=>{const s=sampleById(state.sample);Object.assign(state.basis,clone(s.basis||{}));invalidate();savePending();render();};
   if($('#sample-leave'))$('#sample-leave').onclick=()=>{state.sample=null;render();};
+}
+// ---- 0.95.0: the user's own workflow (EDR-H32). Own assessment templates (save the route and set-up of an assessment; start a new
+// one from it) and the company checklist from the workspace policy (confirmations and required basis fields, shown as a step).
+async function loadTemplates(){try{state.templates=await api('/api/templates');}catch(e){state.templates=[];}}
+function templateById(id){return (state.templates||[]).find(t=>t.id===id);}
+const TEMPLATE_STEPS=[['geometry','Geometry and flaw size'],['loads','Loads'],['material','Material and toughness'],['residual','Weld residual stress'],['basis','Basis wording (purpose and evidence text)']];
+function openTemplateDialog(){
+  const host=$('#template-dialog');if(!host)return;
+  const keep=new Set(['material','residual','basis']);
+  host.innerHTML=`<form id="template-form" novalidate><div class="eyebrow">YOUR TEMPLATES</div><h2>Save this assessment as a template</h2>
+    <p class="plain-note">The template keeps the solution route, the methods and the choices of this assessment. For each step below, keep its values too, or leave them to be entered on every new assessment (they then appear in the missing-input list).</p>
+    <label for="tpl-name">Template name</label><input id="tpl-name" maxlength="120" value="${esc((state.routeTitle||activeMethod())+(state.basis.material?` · ${state.basis.material}`:''))}" autocomplete="off">
+    <label for="tpl-description">Description (when to use it)</label><textarea id="tpl-description" rows="2" maxlength="4000"></textarea>
+    <fieldset class="tpl-keep"><legend>Keep the values of</legend>${TEMPLATE_STEPS.map(([k,l])=>`<label class="check-inline"><input type="checkbox" data-keep="${k}" ${keep.has(k)?'checked':''}> ${esc(l)}</label>`).join('')}</fieldset>
+    <p class="field-help">The equipment tag and the company checklist confirmations are never kept.</p><p id="tpl-error" class="field-help warn"></p>
+    <div class="dialog-actions"><button type="button" class="button" id="tpl-cancel">Cancel</button><button type="submit" class="button primary" id="tpl-submit">Save template</button></div></form>`;
+  $('#tpl-cancel').onclick=()=>host.close();
+  $('#template-form').onsubmit=async e=>{
+    e.preventDefault();
+    const keep_steps=[...document.querySelectorAll('[data-keep]')].filter(x=>x.checked).map(x=>x.dataset.keep);
+    const calculation=state.snapshot&&!state.draft&&!state.pending?state.snapshot.request:requestPayload();
+    const body={name:$('#tpl-name').value.trim(),description:$('#tpl-description').value.trim(),declaration:state.solutionSelection?.declaration||state.solutionGuideDecl||defaultDeclaration(),
+      route:routeUnchanged()&&state.solutionSelection?.chosen||'',route_title:routeUnchanged()&&state.solutionSelection?.chosen?state.routeTitle||'':'',calculation,keep_steps,basis:clone(state.basis||{})};
+    try{const t=await api('/api/templates',{method:'POST',body:JSON.stringify(body)});host.close();await loadTemplates();status(`Template saved: ${t.name}`);}
+    catch(err){$('#tpl-error').textContent=err.message;}
+  };
+  host.showModal();
+}
+// Starting from a template: the start dialog takes its flaw description and route; the form opens with the kept values.
+function applyTemplate(t){
+  const calc=clone(t.calculation);
+  state.example=exampleById(calc.example_id);state.inputs=clone(calc.inputs);
+  loadOptions(calc);
+  state.coefficients=clone(calc.coefficients||{mode:'table_9b'});
+  state.basis={...clone(t.basis||{}),author:state.session?.user?.display_name||t.basis?.author||''};
+  state.solutionRouteKey=routeKeyFromState();
+  if(t.route)state.solutionSelection={declaration:clone(t.declaration),chosen:t.route,reason:`From the template "${t.name}" (route chosen when the template was made).`};
+  state.relevance=null;state.relevanceKey=null;state.inputCheck=null;state.inputCheckKey=null;
+}
+function templatesCard(){
+  const list=state.templates||[];
+  return `<div class="card" id="templates-card"><div class="card-head"><h2>Your templates</h2><small>${list.length} saved</small></div>${list.length?`<div class="recent-list">${list.map(t=>`<div class="template-row"><button type="button" class="recent-run" data-template-start="${t.id}"><span>${esc(t.name)}<small>${esc(t.route_title||'')}${t.description?' · '+esc(t.description):''}</small></span><span aria-hidden="true">Start ›</span></button><button type="button" class="link-button" data-template-retire="${t.id}" title="Retire this template (kept in its history)">Retire</button></div>`).join('')}</div>`:'<div class="card-body plain-note">Save any assessment as a template from its Basis &amp; revisions tab; it then starts new assessments with your route, methods and wording.</div>'}</div>`;
+}
+function bindTemplatesCard(root){
+  root.querySelectorAll('[data-template-start]').forEach(b=>b.onclick=()=>openStartDialog(null,b.dataset.templateStart));
+  root.querySelectorAll('[data-template-retire]').forEach(b=>b.onclick=async()=>{const t=templateById(b.dataset.templateRetire);if(!t||!window.confirm(`Retire the template "${t.name}"? It stays in the history and no longer appears here.`))return;
+    try{await api(`/api/templates/${t.id}/retire`,{method:'POST'});await loadTemplates();renderHome();status('Template retired');}catch(e){showError(e);}});
+}
+// ---- company checklist
+function procedureSteps(){return state.policy?.policy?.procedure_steps||[];}
+function procedureStatus(){
+  const b=state.basis||{},done=s=>s.kind==='basis_field'?!!String(b[s.basis_field]||'').trim():!!(b.procedure||{})[s.id];
+  const steps=procedureSteps();return {steps,done:steps.filter(done).length,isDone:done};
+}
+function procedureCard(){
+  const {steps,isDone}=procedureStatus();if(!steps.length||!(state.draft||state.pending||state.snapshot))return '';
+  const readonly=!state.draft&&!state.pending,conf=(state.basis||{}).procedure||{};
+  const fieldTitle={equipment_tag:'Equipment tag',component:'Component description',material:'Material designation',author:'Prepared by',purpose:'Assessment purpose',load_source:'Loading evidence',material_source:'Material / toughness evidence',inspection_source:'Inspection and flaw sizing evidence',applicability_notes:'Applicability checks and open questions'};
+  return `<div class="card" id="procedure-card"><div class="card-head"><h2>Company checklist</h2><span class="chip ${steps.every(isDone)?'':'amber'}">${steps.filter(isDone).length} OF ${steps.length} DONE</span></div><div class="card-body">
+    <p class="plain-note">Required by the workspace policy "${esc(state.policy.policy.name)}". Steps marked <i>before saving</i> block Run &amp; save; steps marked <i>before acceptance</i> block an approver's acceptance.</p>
+    <ul class="procedure-list">${steps.map(s=>{const ok=isDone(s),c=conf[s.id];return `<li class="${ok?'done':''}"><div><b>${ok?'✓':'○'} ${esc(s.title)}</b> <small>${s.gate==='accept'?'before acceptance':'before saving'}</small>${s.detail?`<p class="field-help">${esc(s.detail)}</p>`:''}
+      ${s.kind==='basis_field'?`<p class="field-help">${ok?'Recorded':'Record'} in the basis: ${esc(fieldTitle[s.basis_field]||s.basis_field)}.</p>`:c?`<p class="field-help">Confirmed by ${esc(c.by)} · ${esc(String(c.at).slice(0,16).replace('T',' '))}${c.note?` · ${esc(c.note)}`:''}</p>`:''}</div>
+      ${s.kind==='confirm'&&!readonly?(c?`<button type="button" class="link-button" data-unconfirm="${s.id}">Undo</button>`:`<div class="procedure-confirm"><input data-confirm-note="${s.id}" maxlength="2000" placeholder="Note (optional)"><button type="button" class="button" data-confirm="${s.id}">Confirm</button></div>`):''}</li>`;}).join('')}</ul></div></div>`;
+}
+function bindProcedureCard(){
+  document.querySelectorAll('[data-confirm]').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.confirm,note=(document.querySelector(`[data-confirm-note="${id}"]`)?.value||'').trim();
+    state.basis.procedure={...(state.basis.procedure||{}),[id]:{by:state.session?.user?.display_name||state.basis.author||'Open workspace user',at:new Date().toISOString(),note}};
+    invalidate();savePending();render();
+  });
+  document.querySelectorAll('[data-unconfirm]').forEach(b=>b.onclick=()=>{const p={...(state.basis.procedure||{})};delete p[b.dataset.unconfirm];state.basis.procedure=p;invalidate();savePending();render();});
 }
 function showDraftDialog(projectId) {
   if(!state.projects.length){$('#project-dialog').showModal();return;}
@@ -1771,7 +1880,9 @@ function profileEditor(kind) {
   const choices=kind==='residual'?[['uniform','Supplied uniform stress'],['polynomial','Imported fourth-order polynomial'],['weld_9_5','Example 9.5 · as-welded longitudinal seam'],['annex_9d','Annex 9D · weld residual distribution']]:[['none','No secondary stress'],['polynomial','Imported fourth-order polynomial']];
   return `<section class="form-section"><h3 class="section-title">${kind==='residual'?'Residual':'Secondary'} stress</h3><label for="${kind}-mode">Profile method</label><select id="${kind}-mode" data-profile-mode="${kind}">${choices.map(([v,label])=>`<option value="${v}" ${outsideExample()&&!['uniform','none'].includes(v)?'disabled':''} ${p.mode===v?'selected':''}>${esc(label)}</option>`).join('')}</select>${p.mode==='uniform'?`<p class="field-help">Uses the uniform residual-stress value on the Assessment tab. At a weld, 9.3.4.3(c) expects an Annex 9D distribution; a uniform value needs its basis recorded or the run carries a review flag.</p>${kind==='residual'?`<div class="field-grid">${propertyText('source','Basis of the uniform value (test data, source report, remote from welds)',p.source,kind)}</div>`:''}`:p.mode==='none'?'<p class="field-help">Secondary stress intensity is zero.</p>':p.mode==='polynomial'?`<p class="field-help">σ(x) = Σ σi (x/t)ⁱ, x = 0 at the inside surface. Enter stresses normal to the crack plane. No crack-face pressure is added to this profile. Nonuniform profiles require KCSCLE2 or full Eq. 9B.187 with both A0/A1 rows. The original G0-only pressure mode supports uniform profiles.</p><div class="profile-coefficients">${p.coefficients.map((v,i)=>`<div><label for="${kind}-sigma-${i}">σ${i} (${u.stress})</label><input id="${kind}-sigma-${i}" data-profile="${kind}" data-index="${i}" type="number" step="any" value="${esc(v??'')}"></div>`).join('')}</div><div class="field-grid">${propertyText('source','Profile source and coordinate evidence',p.source,kind)}</div>`:p.mode==='annex_9d'?annex9dEditor(p,kind,u):`<p class="field-help">Selected 9D.6 example branch: full-penetration longitudinal seam, parallel flaw, no PWHT. Uniform through-thickness maximum 1.230 × (weld yield + 10,000 psi), attenuated linearly over distance/w = 1…2 only. Supply the weld yield basis separately from assessment-temperature yield.</p><div class="field-grid">${propertyNumber('weld_yield_strength','Weld yield basis',p.weld_yield_strength,u.stress,kind)}${propertyNumber('weld_width','Weld width, w',p.weld_width,u.length,kind)}${propertyNumber('distance','Flaw distance from weld centerline',p.distance,u.length,kind)}${propertyText('source','Weld/property source',p.source,kind)}${propertyText('applicability_note','Weld condition and applicability evidence',p.applicability_note,kind)}</div>`}</section>`;
 }
-async function loadLibrary(){try{const [materials,procedures,groups]=await Promise.all([api('/api/library/materials'),api('/api/library/weld-procedures'),api('/api/library/groups')]);state.library={materials,procedures,groups};}catch(e){state.library={materials:[],procedures:[],groups:{groups:[]},error:e.message};}if(state.mode==='dev'&&state.devTab==='materials')renderDevelopment();else if(state.mode==='workspace'&&state.tab==='properties')render();}
+async function loadLibrary(){try{const [materials,procedures,groups]=await Promise.all([api('/api/library/materials'),api('/api/library/weld-procedures'),api('/api/library/groups')]);state.library={materials,procedures,groups};}catch(e){state.library={materials:[],procedures:[],groups:{groups:[]},error:e.message};}if(state.mode==='dev'&&state.devTab==='materials')renderDevelopment();else if(state.mode==='workspace'&&state.tab==='properties'){
+  // Replace only the library card: a full render here would wipe whatever the user is typing on Material & stress.
+  const card=$('#library-card');if(card){card.outerHTML=libraryCard();bindLibraryCard();}}}
 function libraryCard(){
   const L=state.library,ref=state.materialReference,u=units();
   if(!L){loadLibrary();return '<div class="card" id="library-card"><div class="card-body plain-note">Loading the materials library…</div></div>';}
@@ -3272,6 +3383,7 @@ window.addEventListener('beforeunload',event=>{if(state.dirty){event.preventDefa
 try {
   state.catalog=await api('/api/catalog');
   try{state.journey=await api('/api/journey');}catch(e){state.journey=null;}
+  await Promise.all([loadTemplates(),loadPolicy()]);
   await refreshWorkspace();
   renderNav();setMode('home');renderHome();status('Ready · choose a project, an assessment or an example');
 } catch(error) {showError(error);status('Local service unavailable');}

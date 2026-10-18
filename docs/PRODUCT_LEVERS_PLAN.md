@@ -44,7 +44,8 @@ register, full verification and a frozen manifest. Versions are targets; an incr
 | 0.92.0 | Owner workbook options | **Delivered** ([WORKBOOK_OPTIONS_0920_INCREMENT.md](WORKBOOK_OPTIONS_0920_INCREMENT.md)): inserted at the owner's request; every option of the three workbooks maps to a product route ([WORKBOOK_OPTION_COVERAGE.md](WORKBOOK_OPTION_COVERAGE.md)). |
 | 0.93.0 | Data and deployment | **Delivered** ([DATA_DEPLOYMENT_0930_INCREMENT.md](DATA_DEPLOYMENT_0930_INCREMENT.md), [DEPLOYMENT.md](DEPLOYMENT.md)): PostgreSQL workspace with a verified SQLite copy, production container and Compose stack with HTTPS, backup and restore, GitHub Actions CI. Queued studies and SSO moved to 0.94.0. **0.93.1:** AWS (owner decision) — Terraform in deploy/aws and deployment from CI ([AWS_0931_INCREMENT.md](AWS_0931_INCREMENT.md)). |
 | 0.94.0 | First-time user journey | **Delivered** ([FIRST_USER_JOURNEY_0940_INCREMENT.md](FIRST_USER_JOURNEY_0940_INCREMENT.md)), inserted at the owner's request before the AWS deployment: assessments from scratch, the step guide, the 23 sample projects. |
-| 0.95.0 | Queued studies and SSO | Background execution of large studies; single sign-on on top of the local identity (provider to be chosen by the owner). |
+| 0.95.0 | Your own workflow | **Delivered** ([OWN_WORKFLOW_0950_INCREMENT.md](OWN_WORKFLOW_0950_INCREMENT.md)), owner request: own assessment templates and the company checklist. |
+| 0.96.0 | Queued studies and SSO | Background execution of large studies; single sign-on on top of the local identity (provider to be chosen by the owner). |
 
 ## Decisions the owner keeps
 

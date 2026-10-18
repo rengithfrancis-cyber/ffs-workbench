@@ -1,9 +1,9 @@
 """Workspace documents are versioned independently from calculation inputs."""
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator, model_serializer
 
-from .ffs.models import CalculationRequest
+from .ffs.models import CalculationRequest, SolutionDeclaration
 
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
 Text = Annotated[str, StringConstraints(strip_whitespace=True, max_length=4000)]
@@ -19,6 +19,14 @@ class ProjectUpdate(ProjectCreate):
     """Rename or re-describe a project; saved runs, drafts and studies are not changed."""
 
 
+class ProcedureConfirmation(BaseModel):
+    """0.95.0: a company checklist step confirmed on an assessment (who, when, an optional note)."""
+    model_config = ConfigDict(extra="forbid")
+    by: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
+    at: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=40)]
+    note: Annotated[str, StringConstraints(strip_whitespace=True, max_length=2000)] = ''
+
+
 class AssessmentBasis(BaseModel):
     model_config = ConfigDict(extra="forbid")
     equipment_tag: str = Field(default="", max_length=120)
@@ -30,6 +38,15 @@ class AssessmentBasis(BaseModel):
     material_source: Text = ""
     inspection_source: Text = ""
     applicability_notes: Text = ""
+    procedure: dict[Annotated[str, StringConstraints(pattern=r'^[a-z0-9_-]{1,40}$')], ProcedureConfirmation] = Field(default_factory=dict, max_length=30)
+
+    @model_serializer(mode='wrap')
+    def _without_empty_procedure(self, handler):
+        # Bases without company checklist confirmations keep their earlier shape.
+        data = handler(self)
+        if not data.get('procedure'):
+            data.pop('procedure', None)
+        return data
 
 
 class DraftContent(BaseModel):
@@ -160,6 +177,50 @@ class PolicyDocument(BaseModel):
     print_unaccepted: Literal['mark', 'block'] = 'mark'
     require_sign_in: bool = False
     notes: Annotated[str, StringConstraints(strip_whitespace=True, max_length=4000)] = ''
+    procedure_steps: list['ProcedureStep'] = Field(default_factory=list, max_length=30)
+
+    @field_validator('procedure_steps')
+    @classmethod
+    def _distinct_step_ids(cls, steps):
+        ids = [s.id for s in steps]
+        if len(set(ids)) != len(ids):
+            raise ValueError('Each company checklist step needs its own id.')
+        return steps
+
+
+BasisField = Literal['equipment_tag', 'component', 'material', 'author', 'purpose', 'load_source', 'material_source', 'inspection_source',
+                     'applicability_notes']
+
+
+class ProcedureStep(BaseModel):
+    """0.95.0: a company checklist step: a confirmation, or a basis field that must be recorded, before saving or before acceptance."""
+    model_config = ConfigDict(extra='forbid')
+    id: Annotated[str, StringConstraints(pattern=r'^[a-z0-9_-]{1,40}$')]
+    title: Name
+    detail: Text = ''
+    kind: Literal['confirm', 'basis_field'] = 'confirm'
+    basis_field: BasisField | None = None
+    gate: Literal['save', 'accept'] = 'save'
+
+    @field_validator('basis_field')
+    @classmethod
+    def _field_for_kind(cls, value, info):
+        if info.data.get('kind') == 'basis_field' and value is None:
+            raise ValueError('A basis-field step names the basis field it requires.')
+        return value
+
+
+class TemplateCreate(BaseModel):
+    """0.95.0: a user's own assessment template — the route and set-up of an assessment, with the values of the kept steps."""
+    model_config = ConfigDict(extra='forbid')
+    name: Name
+    description: Text = ''
+    declaration: SolutionDeclaration
+    route: Annotated[str, StringConstraints(max_length=80)] = ''
+    route_title: Annotated[str, StringConstraints(max_length=300)] = ''
+    calculation: dict
+    keep_steps: list[Literal['geometry', 'loads', 'material', 'residual', 'basis']] = Field(default_factory=lambda: ['material', 'residual', 'basis'])
+    basis: dict = Field(default_factory=dict)
 
 
 class LoginRequest(BaseModel):
@@ -194,3 +255,6 @@ class CommentCreate(BaseModel):
     anchor_label: Annotated[str, StringConstraints(strip_whitespace=True, max_length=120)] | None = None
     parent_id: str | None = None
     resolves: str | None = None
+
+
+PolicyDocument.model_rebuild()
