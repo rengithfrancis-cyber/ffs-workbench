@@ -1,0 +1,14 @@
+*
+!requirements.txt
+!backend/
+!backend/**
+!web/
+!web/**
+!scripts/migrate_sqlite_to_postgres.py
+!README.md
+!docs/evidence/
+!docs/evidence/**
+!docs/ENGINEERING_DECISIONS_REGISTER.md
+!docs/roadmap.json
+**/__pycache__
+**/*.pyc

@@ -1,0 +1,65 @@
+# FFS Workbench production stack (0.93.0, docs/DEPLOYMENT.md): PostgreSQL, the application, and Caddy for HTTPS.
+#   cp deploy/.env.example deploy/.env   # then set FFS_DOMAIN, POSTGRES_PASSWORD, ACME_EMAIL
+#   docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+name: ffs-workbench
+
+services:
+  db:
+    image: postgres:16.4-bookworm
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ffs
+      POSTGRES_USER: ffs
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ffs -d ffs"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [backend]
+
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: ffs-workbench:${FFS_IMAGE_TAG:-local}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      FFS_DATABASE_URL: postgresql://ffs:${POSTGRES_PASSWORD}@db:5432/ffs
+      FFS_ALLOWED_HOSTS: ${FFS_DOMAIN:?set FFS_DOMAIN in deploy/.env}
+      FFS_COOKIE_SECURE: "1"
+      FFS_WORKSPACE_NAME: ${FFS_WORKSPACE_NAME:-FFS Workbench}
+      FFS_WORKERS: ${FFS_WORKERS:-2}
+    networks: [backend, frontend]
+    # No published port: only Caddy reaches the application.
+
+  proxy:
+    image: caddy:2.8.4
+    restart: unless-stopped
+    depends_on: [app]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      FFS_DOMAIN: ${FFS_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in deploy/.env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [frontend]
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:
+
+networks:
+  backend:
+    internal: true
+  frontend:

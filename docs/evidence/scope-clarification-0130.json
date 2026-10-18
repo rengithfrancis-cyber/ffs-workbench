@@ -1,0 +1,21 @@
+{
+  "captured_at_utc": "2026-10-16T01:30:04.352851+00:00",
+  "scope": "Owner-reaffirmed complete Part 9 / Annexes 9A\u20139F product coverage; documentation only.",
+  "base_manifest": "docs/evidence/governing-0130.json",
+  "base_manifest_sha256": "b3f96f81ae51d75866c7c01a222274f5162436f632aa392052710876f8bf2ec8",
+  "source_snapshot": ".work/verification/scope-clarification-0130/review-source",
+  "source_hash_overrides": {
+    "README.md": "1650d1738c31c1662b5343db17f22351d55076900d2c476db90817a2233afe7b",
+    "docs/IMPLEMENTATION_PLAN.md": "52157fcf409dabcc2b125205bb8c700c329b7cc91b12a8b27b8df2ead0b49dcf",
+    "docs/CLAUDE_REVIEW_0130_HANDOFF.md": "797a2e5670bfe1c51f83e30382006b0897772d953aad7508ee099b34b2be07aa"
+  },
+  "previous_source_hashes": {
+    "README.md": "15fe3848e85fcebf990d36ab1054fa016e1e9bc8f86d978c8270c6f602cc4358",
+    "docs/IMPLEMENTATION_PLAN.md": "455f0fb79f7b73dfa0e571606f22b6fd9ea1e1c44baf1204e0335f7bfc68cbd6",
+    "docs/CLAUDE_REVIEW_0130_HANDOFF.md": "15b4f7b489db42ed90c316adfeddfb38e2eaff2599b35b75e3be9275fb75b70d"
+  },
+  "unchanged_source_files_verified": 99,
+  "runtime_data_tests_unchanged": true,
+  "test_execution": "Not repeated for documentation-only clarification; original test evidence retained.",
+  "product_completion": "Every in-scope method/domain and required dependency inventoried, implemented, validated and qualified. Examples and manual table entry do not establish complete coverage."
+}

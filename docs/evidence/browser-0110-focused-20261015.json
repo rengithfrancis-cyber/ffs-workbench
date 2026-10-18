@@ -1,0 +1,75 @@
+{
+  "recorded_at_utc": "2026-10-15T16:32:19.873387+00:00",
+  "application_version": "0.11.0",
+  "engine_version": "0.6.0",
+  "study_report_template": "1.0.1",
+  "command": "bash scripts/verify-browser.sh --grep 'manual study data completes|invalid or cancelled case data'",
+  "browser_stats": {
+    "startTime": "2026-10-15T16:29:27.282Z",
+    "duration": 5807.534,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "empty_browser_error_logs": 2,
+  "global_errors": [],
+  "source_hash_match_count": 86,
+  "source_manifest": "docs/evidence/study-data-0110-f1.json",
+  "independent_review": "docs/CLAUDE_REVIEW_0110.md#7-f1-follow-up-focused-verification",
+  "review_sha256": "b21ce2e61bf0396e3a2e40fdfb0a2360431f8205b636aed69e9ff63e22a4cebf",
+  "original_review_sections_preserved": true,
+  "verification_scope": "Focused post-fix verification of two scenarios; not a new full 51-test execution.",
+  "previous_full_browser_record": "docs/evidence/browser-0110-20261015.json",
+  "browser_check": "F1 follow-up and identified visual-evidence gaps closed for the tested source snapshot.",
+  "resolved_items": [
+    "F1: coefficient errors fully visible at 1440px and 390px; repeated \u03be error visible at 390px",
+    "Desktop dialog heading, case identity and full-precision geometry visually confirmed",
+    "Manual-data report: all 19 pages reviewed independently, including coefficient/\u03be provenance and bindings"
+  ],
+  "visual_review_attribution": "Claude inspected the screenshots and all 19 report pages. Codex verified run data, source hashes and artifact presence; no additional visual inspection claimed.",
+  "manual_report_cross_check": "Claude independently recalculated from the same synthetic inputs; printed results match to nine significant figures. The test asserts exact archive round-trip, but does not attach archived JSON.",
+  "synthetic_case_envelope": "outside_envelope is expected for the supplied software-fixture values; this does not establish engineering table validity.",
+  "cosmetic_note": "Exact float tails retained; reviewer requested no change.",
+  "archive": ".work/verification/browser-0110-focused-20261015T162927Z",
+  "artifact_hashes": {
+    ".work/verification/browser-0110-focused-20261015T162927Z/study-data-0110-f1.json": "977e0cdf31027f8814d6f45f43135e7a1df53cc6fbd1e68f96296c352122fb7c",
+    ".work/verification/browser-0110-focused-20261015T162927Z/CLAUDE_REVIEW_0110_FOLLOWUP.md": "319843fe2e89526807a3c2ecc1f6152642c9af1b4bad798112b79c755b9666f0",
+    ".work/verification/browser-0110-focused-20261015T162927Z/CLAUDE_REVIEW_0110.md": "b21ce2e61bf0396e3a2e40fdfb0a2360431f8205b636aed69e9ff63e22a4cebf",
+    ".work/verification/browser-0110-focused-20261015T162927Z/playwright-report/index.html": "c28d8718f871af804c494511cc7e0f630ca6f9409645d5d45a03e5f1216f28d9",
+    ".work/verification/browser-0110-focused-20261015T162927Z/playwright-report/data/a1184b6a9504c2197cf0fcf658cd36744cc667de.png": "a05157f3fe3dc71dbe96758170edb9529971f4e02a374b2db0822c51a16a22d5",
+    ".work/verification/browser-0110-focused-20261015T162927Z/playwright-report/data/6c92b99e57180e6e3c93e153f056316fbfa529a5.png": "08bf3d631e8bb8a24b790af29aeaaa94b6b3e9c47bd837b91e02a438092cb4da",
+    ".work/verification/browser-0110-focused-20261015T162927Z/playwright-report/data/d7211a02e638a711ff81185c5687da924939e3ae.png": "c657081a07a4a8f336cd84b62858c58e0826769aef0a0434d9f4d358a9cce80b",
+    ".work/verification/browser-0110-focused-20261015T162927Z/playwright-report/data/00fdeea880f5501a3db41d8ad0cfb524c249b244.png": "c7ac6e86bb5f67ec480d76ebd9d70020aae94f0865cf71e4cdfd41a0a65a1b5e",
+    ".work/verification/browser-0110-focused-20261015T162927Z/playwright-report/data/b23a436f0d9762cd5f89052305387684606e9712.png": "854d447a2998987b7e9dd55890434db6fc982fdd72b3614c8417f87f0aa27088",
+    ".work/verification/browser-0110-focused-20261015T162927Z/playwright-report/data/63710adbd056fb670f3f285609f438a88c0d947e.pdf": "db85e879730899bdf43d8de3aa8a501c5fbf1ed90306bbd9b74d2f6f5d74620d",
+    ".work/verification/browser-0110-focused-20261015T162927Z/test-results/.last-run.json": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+    ".work/verification/browser-0110-focused-20261015T162927Z/test-results/results.json": "b3aeb37ece3e2b6dc1680876176d737dea41153b59c4e79a3e297bd6d73b80d7",
+    ".work/verification/browser-0110-focused-20261015T162927Z/test-results/study-data-manual-study-da-70eb2-s-exact-rows-and-\u03be-bindings/manual-study-report.pdf": "db85e879730899bdf43d8de3aa8a501c5fbf1ed90306bbd9b74d2f6f5d74620d"
+  },
+  "test_titles": [
+    "manual study data completes a depth case and archives exact rows and \u03be bindings",
+    "invalid or cancelled case data leaves inputs intact and partial \u03be stays incomplete"
+  ],
+  "verified_attachment_names": [
+    "printed-manual-study-report",
+    "study-data-coefficient-error-1440",
+    "study-data-coefficient-error-390",
+    "study-data-desktop-top",
+    "study-data-desktop-xi",
+    "study-data-narrow-error"
+  ],
+  "normal_database_sha256": "145fd02e9668e50f16c16d86caa99f867d3bc9a0289b91b8f550f1a98bcbcfe5",
+  "engineering_acceptance": "not established",
+  "full_part_9_applicability": "not established",
+  "closure_documentation": {
+    "changed_files": {
+      "README.md": "57229ee8037e0828743e61740fef2adb521c5b74d0651a3e82a065475a98636d",
+      "docs/BROWSER_VERIFICATION.md": "b40f7206e6b6f1806931ee72d5374a17b981fcede237a2e778b20089f9ba4f16",
+      "docs/CLAUDE_REVIEW_0110_FOLLOWUP.md": "a79abbbd5c15db9f635131a4c245083fffe043dd78a917584e430f39880e6b47",
+      "docs/STUDY_DATA_INCREMENT.md": "936ac629b9b3232d502de0c7c1b30b442f6b2b7b99aad4a9e5e14742d26b36a6"
+    },
+    "implementation_files_changed": [],
+    "note": "Documentation status updated after verifying all 86 tested source hashes; original source manifest and review snapshot retained. No tests rerun for this documentation-only closure."
+  }
+}

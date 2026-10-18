@@ -1,0 +1,22 @@
+# HTTPS in front of the application (certificates from Let's Encrypt for FFS_DOMAIN, renewed automatically).
+{
+	email {$ACME_EMAIL}
+}
+
+{$FFS_DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 10MB
+	}
+	reverse_proxy app:8787 {
+		health_uri /api/ready
+		# The application only answers its own host name (FFS_ALLOWED_HOSTS).
+		health_headers {
+			Host {$FFS_DOMAIN}
+		}
+	}
+	header {
+		-Server
+	}
+	log
+}

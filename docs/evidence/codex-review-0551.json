@@ -1,0 +1,42 @@
+{
+  "captured_at_utc": "2026-10-17T06:37:20.968973+00:00",
+  "reviewer": "Codex",
+  "implementation_owner": "Claude",
+  "target": "docs/evidence/review-fix-0551.json",
+  "target_sha256": "b6895395f2767500c2f4e49f2bf359c96230c2965f8fdacd8f8c42c1060daff3",
+  "source_count": 361,
+  "frozen_hashes_verified_before_and_after": true,
+  "scope": "Focused independent review of immediate-invalidation follow-up R1; preceding ring-stiffened calculator increment not reviewed.",
+  "R1": "Closed: typed growth/flaw fields invalidate on input with no rerender; selects retain change events.",
+  "new_finding": {
+    "id": "N1",
+    "severity": "low",
+    "pre_existing": true,
+    "file": "web/app.js:272",
+    "summary": "Load block source text is passed through Number, yielding NaN and serialized null; GrowthSettings rejects null."
+  },
+  "checks": {
+    "actual_frozen_handler_execution": true,
+    "javascript_syntax": true,
+    "recorded_browser_passed": 108,
+    "recorded_empty_error_logs": 108,
+    "new_live_browser_run": false,
+    "full_python_js_contract_rerun": false,
+    "numerical_files_unchanged_from_0550": 68,
+    "author_recorded_checks": {
+      "python": 522,
+      "javascript": 59,
+      "contracts": 9
+    }
+  },
+  "artifact_hashes": {
+    ".work/verification/codex-review-0551/app.js": "f37b2e1454d3260740a94e09d8b2623823ad65102a710f88e67340638a32e471",
+    ".work/verification/codex-review-0551/block-source-schema.json": "2145954a7f33a087f9bd8aaaa8e086d57e36421fe7ac5f8e2dc79d2d857921fd",
+    ".work/verification/codex-review-0551/browser-check.json": "48a7ff4512b594752b21e62c260bd131cd6e0f54acdf29b1d69642cd030fca4b",
+    ".work/verification/codex-review-0551/event-check.json": "56f625cb2718a89f46e350b82a895f2828d252e575066d81457f89de4ed70fe2",
+    ".work/verification/codex-review-0551/event-check.mjs": "56818528d865875248d94514857658c3fa9d83143606460df8aab3ee2dc5d6ed",
+    ".work/verification/codex-review-0551/manifest.json": "af4caef2cae1248761e6dc2282db792c0b8ce56bf8ddc3e67c747d74c8ba3ad5",
+    ".work/verification/codex-review-0551/recorded-browser-results.json": "f761b9ff6c45fc529d1892c5f0d92208fa320b0000ed600d52e004f050851c73",
+    ".work/verification/codex-review-0551/spec.cjs": "ebf80a3eb7b13a7eb314c00f6f177876c034f9ef4e2efc9d8e6b1a4fb210e17f"
+  }
+}

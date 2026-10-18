@@ -1,0 +1,191 @@
+{
+  "name": "Example 9.5 explicit trial cases",
+  "cases": [
+    {
+      "id": "baseline",
+      "label": "Published baseline",
+      "calculation": {
+        "example_id": "sample-9-5",
+        "inputs": {
+          "unit_system": "US",
+          "inside_radius": 60.0,
+          "thickness": 1.0,
+          "depth": 0.2,
+          "half_length": 1.6,
+          "pressure": 275.0,
+          "primary_stress": [
+            16500.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "residual_stress": 29520.0,
+          "yield_strength": 38000.0,
+          "toughness": 53523.1,
+          "temperature": 50.0
+        },
+        "coefficients": {
+          "mode": "example"
+        },
+        "fad": {
+          "base_constraint": "plane_strain",
+          "edge_constraint": "plane_stress",
+          "lr_max": 1.0,
+          "interaction_mode": "published_example",
+          "base": null,
+          "edge": null
+        },
+        "pressure_reference": "automatic",
+        "material": {
+          "mode": "supplied"
+        },
+        "stress_profiles": {
+          "residual": {
+            "mode": "uniform"
+          },
+          "secondary": {
+            "mode": "none"
+          }
+        },
+        "applicability": {
+          "declarations": {
+            "assessment_level": "unknown",
+            "component": "unknown",
+            "crack_surface": "unknown",
+            "orientation": "unknown",
+            "crack_shape": "unknown",
+            "stress_coordinate": "unknown",
+            "material_family": "unknown",
+            "weld_condition": "unknown"
+          },
+          "reviews": {}
+        }
+      }
+    },
+    {
+      "id": "pressure-280",
+      "label": "Pressure 280 psi; new interaction input needed",
+      "calculation": {
+        "example_id": "sample-9-5",
+        "inputs": {
+          "unit_system": "US",
+          "inside_radius": 60.0,
+          "thickness": 1.0,
+          "depth": 0.2,
+          "half_length": 1.6,
+          "pressure": 280.0,
+          "primary_stress": [
+            16500.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "residual_stress": 29520.0,
+          "yield_strength": 38000.0,
+          "toughness": 53523.1,
+          "temperature": 50.0
+        },
+        "coefficients": {
+          "mode": "example"
+        },
+        "fad": {
+          "base_constraint": "plane_strain",
+          "edge_constraint": "plane_stress",
+          "lr_max": 1.0,
+          "interaction_mode": "published_example",
+          "base": null,
+          "edge": null
+        },
+        "pressure_reference": "automatic",
+        "material": {
+          "mode": "supplied"
+        },
+        "stress_profiles": {
+          "residual": {
+            "mode": "uniform"
+          },
+          "secondary": {
+            "mode": "none"
+          }
+        },
+        "applicability": {
+          "declarations": {
+            "assessment_level": "unknown",
+            "component": "unknown",
+            "crack_surface": "unknown",
+            "orientation": "unknown",
+            "crack_shape": "unknown",
+            "stress_coordinate": "unknown",
+            "material_family": "unknown",
+            "weld_condition": "unknown"
+          },
+          "reviews": {}
+        }
+      }
+    },
+    {
+      "id": "depth-021",
+      "label": "Depth 0.21 in; new geometry coefficients needed",
+      "calculation": {
+        "example_id": "sample-9-5",
+        "inputs": {
+          "unit_system": "US",
+          "inside_radius": 60.0,
+          "thickness": 1.0,
+          "depth": 0.21,
+          "half_length": 1.6,
+          "pressure": 275.0,
+          "primary_stress": [
+            16500.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "residual_stress": 29520.0,
+          "yield_strength": 38000.0,
+          "toughness": 53523.1,
+          "temperature": 50.0
+        },
+        "coefficients": {
+          "mode": "example"
+        },
+        "fad": {
+          "base_constraint": "plane_strain",
+          "edge_constraint": "plane_stress",
+          "lr_max": 1.0,
+          "interaction_mode": "published_example",
+          "base": null,
+          "edge": null
+        },
+        "pressure_reference": "automatic",
+        "material": {
+          "mode": "supplied"
+        },
+        "stress_profiles": {
+          "residual": {
+            "mode": "uniform"
+          },
+          "secondary": {
+            "mode": "none"
+          }
+        },
+        "applicability": {
+          "declarations": {
+            "assessment_level": "unknown",
+            "component": "unknown",
+            "crack_surface": "unknown",
+            "orientation": "unknown",
+            "crack_shape": "unknown",
+            "stress_coordinate": "unknown",
+            "material_family": "unknown",
+            "weld_condition": "unknown"
+          },
+          "reviews": {}
+        }
+      }
+    }
+  ]
+}

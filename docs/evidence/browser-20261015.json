@@ -1,0 +1,223 @@
+{
+  "run_started_utc": "2026-10-15T05:45:47.746Z",
+  "playwright_version": "1.56.1",
+  "stats": {
+    "startTime": "2026-10-15T05:45:47.746Z",
+    "duration": 20510.216,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "report_sha256": "52c1cb094bd9ff753da596a32928b20f5c81cdfc4f84b1131f785d31196c7d51",
+  "archive_directory": ".work/verification/browser-20261015T054547Z",
+  "tests": [
+    {
+      "title": "published example sample-9-5 renders calculated points",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T054547Z/01-final-page.png",
+          "sha256": "40e8af012fdf99cdab3d59c6f233100ed8ec342cca7e6f941e0cc188915f925d"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T054547Z/01-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T054547Z/01-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "published example demethanizer-cd1-1 renders calculated points",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T054547Z/02-final-page.png",
+          "sha256": "7eb7f5171270c033dcb8a9ddfb2d3f6841016eaaa44c46c460895e6cfa70a35c"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T054547Z/02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T054547Z/02-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "published example demethanizer-ab1-1 renders calculated points",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T054547Z/03-final-page.png",
+          "sha256": "8a11c10e699125e2ed5fb668d9729007c46fec74b48a1cbde7ece7efcb44b63c"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T054547Z/03-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T054547Z/03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "Example 9.5 derived properties and US/SI preserve the physics and clear stale results",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T054547Z/04-final-page.png",
+          "sha256": "4f505255e10c88502c61a75ca48acbd9c3d8d9bb169141182b97a19ff50e55fc"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T054547Z/04-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T054547Z/04-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "applicability evidence is bound, becomes stale, and cannot close the source requirement",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T054547Z/05-final-page.png",
+          "sha256": "f38eafa1f59b39ae322c7f7b955bc32d541b05818a7e2cabf4948b4606e6b671"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T054547Z/05-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T054547Z/05-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "manual coefficients and interaction bindings work and reject changed geometry",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T054547Z/06-final-page.png",
+          "sha256": "17aa73d964b5a378e3ad79b7c33a8b9a40b0ac78dffb6430c5a220b221d4e500"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T054547Z/06-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T054547Z/06-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "project revisions, immutable runs, reports, JSON export and comparison",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "printed-report",
+          "path": ".work/verification/browser-20261015T054547Z/07-printed-report.pdf",
+          "sha256": "4e930917893a3a39792b7062bcd058394aa04804b94c784f473017755ad5393f"
+        },
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T054547Z/07-final-page.png",
+          "sha256": "faaf8762451f00acd655f8a87d2603aa7cee2fbf39ddbbc53e179809641028a8"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T054547Z/07-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T054547Z/07-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "saved snapshots survive an actual server process restart",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T054547Z/08-final-page.png",
+          "sha256": "71e2755692f099f08615ed394743aaaed6566b6a455c2f4ab0c6a4851afbd5ff"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T054547Z/08-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T054547Z/08-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "desktop and narrow layouts keep controls reachable and tables scrollable",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T054547Z/09-final-page.png",
+          "sha256": "b75cdba8013ef9032ec25f36413329e8bcb7e7a3d281c975258fc3d27a6fa232"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T054547Z/09-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T054547Z/09-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "visual_review": {
+    "screenshots_inspected": [
+      "01-final-page.png",
+      "09-final-page.png"
+    ],
+    "printed_report_pages_inspected": 10,
+    "renderer": "macOS PDFKit",
+    "findings": [
+      "Applicability columns are too narrow in the baseline PDF.",
+      "Numerical values wrap in the baseline interaction table."
+    ],
+    "follow_up": "Report HTML has been revised; fresh Chromium PDF review and remaining screenshot review are pending."
+  }
+}

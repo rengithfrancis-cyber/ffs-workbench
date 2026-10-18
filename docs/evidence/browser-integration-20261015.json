@@ -1,0 +1,84 @@
+{
+  "application_version": "0.6.0",
+  "run_started_utc": "2026-10-15T06:20:23.930Z",
+  "playwright_version": "1.56.1",
+  "stats": {
+    "startTime": "2026-10-15T06:20:23.930Z",
+    "duration": 5895.67,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "report_sha256": "da24abcb3dc43ca39011caef1edc7754da3c54036c93efc5b7a473fe62c21b4f",
+  "archive_directory": ".work/verification/browser-20261015T062023Z",
+  "tests": [
+    {
+      "title": "changed pressure needs \u03be, changed depth is blocked, blank values are refused",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T062023Z/01-final-page.png",
+          "sha256": "749c3515c143b1424c3a6c76cc3cccb55458a729b54a0d8f0715c1e420bdb6f0"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T062023Z/01-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T062023Z/01-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "project revisions, immutable runs, reports, JSON export and comparison",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "printed-report",
+          "path": ".work/verification/browser-20261015T062023Z/02-printed-report.pdf",
+          "sha256": "1c077ae9b1dccff3885145384d67aa7e76e2efdbd7b3325d30862091a9b57c44"
+        },
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T062023Z/02-final-page.png",
+          "sha256": "ae413cafda7c1d5e5b378b33c8f47a730f50f4d8cc90ad8894eeeb39daeede46"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T062023Z/02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T062023Z/02-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "source_hashes": {
+    "web/app.js": "15c3c9ae42a7d7934f97781c90df50c1502a823aba5c5f0da4a97cc4910a6b47",
+    "web/studies.mjs": "dfd445f94ad78bf11b8cd05e260e63f2ef60e2e9078f1f7f42a49b2228e60c48",
+    "web/index.html": "59c23b0ae6123c4372720deade847f1abc8539a3cc13ded60370e77d33387832",
+    "backend/reports.py": "da0503a7ec649e6d3375f25065151dcac0c2bb140d0fba2308f46d76aa1fb2a3"
+  },
+  "visual_review": {
+    "reviewer": "Codex",
+    "renderer": "macOS PDFKit",
+    "total_pdf_pages": 10,
+    "pages_inspected": [
+      5,
+      6,
+      9
+    ],
+    "reference_temperature": "51 \u00b0F",
+    "assessment_temperature": "60 \u00b0F",
+    "numerical_wrapping": "No broken numerical values in inspected interaction/trace tables",
+    "integration_follow_up": "complete for implemented preview scope; full governing applicability remains open"
+  }
+}

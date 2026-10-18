@@ -1,0 +1,198 @@
+# Scenario studies and shared implementation plan
+
+**Active ownership:** Claude is the temporary single development owner by explicit owner request. Follow [the development handoff](CLAUDE_DEVELOPMENT_HANDOFF.md); it supersedes review-only and older split-work assignments. Codex resumes only on an explicit owner handback.
+
+**Engineering decisions:** add each increment's interpretations and project choices to [the engineering decisions register](ENGINEERING_DECISIONS_REGISTER.md).
+
+**Current work — 0.93.0:** PostgreSQL workspace beside SQLite with a verified copy, the production container and Compose stack with HTTPS and backups, and GitHub Actions CI ([DATA_DEPLOYMENT_0930_INCREMENT.md](DATA_DEPLOYMENT_0930_INCREMENT.md), [DEPLOYMENT.md](DEPLOYMENT.md), EDR-H28–H30). Waiting on the owner: the GitHub repository (account, private recommended) and the first push; the host for production. Next: queued studies and single sign-on.
+
+**Previous — 0.92.1:** inputs the selected route cannot use are greyed out with the reason, proven by perturbation on every route ([INPUT_RELEVANCE_0921_INCREMENT.md](INPUT_RELEVANCE_0921_INCREMENT.md), EDR-H27); the sub-size Charpy convention is an open owner decision (EDR-D14).
+
+**Previous — 0.92.0:** the owner's three workbooks — every option mapped to a product route, with the missing Annex 9F toughness routes, the first-order-polynomial loading, the nozzle positions and tee routes in the guide, and the sub-size and design-temperature helpers ([WORKBOOK_OPTIONS_0920_INCREMENT.md](WORKBOOK_OPTIONS_0920_INCREMENT.md), [WORKBOOK_OPTION_COVERAGE.md](WORKBOOK_OPTION_COVERAGE.md), EDR-C103/D13/H26). Next: 0.93.0 data and deployment (owner decisions on PostgreSQL, target, SSO and queued studies pending).
+
+**Previous — 0.91.0:** server-side PDF for every report (headless Chromium, same engine as Print) and the record re-run with a difference table ([PDF_RERUN_0910_INCREMENT.md](PDF_RERUN_0910_INCREMENT.md), EDR-H24/H25). Next: 0.92.0 data and deployment (PostgreSQL option, backup and restore, deployment recipe, queued studies, SSO).
+
+**Previous — 0.90.1:** Annex 9H constraint-modified Master Curve toughness for surface flaws (engine 0.42.0) ([CONSTRAINT_9H_0901_INCREMENT.md](CONSTRAINT_9H_0901_INCREMENT.md), EDR-B21/C102). Phase D of the product-levers plan is complete. Next: phase E platform — 0.91.0 server-side PDF and record re-run with a difference table, then 0.92.0 data and deployment — per [PRODUCT_LEVERS_PLAN.md](PRODUCT_LEVERS_PLAN.md).
+
+**Previous — 0.90.0:** Level 3 — Method D ductile tearing with Table 9F.3 J-R curves and the Level 3 record (method, 9.4.4.2 uncertainty, 9.4.4.3 documentation; C and E out of scope) ([LEVEL3_0900_INCREMENT.md](LEVEL3_0900_INCREMENT.md), EDR-B20/C101/F05). Next: 0.90.1 Annex 9H constraint-modified toughness.
+
+**Previous — 0.89.0:** remaining Annex 9F/9D levers (engine 0.40.0) — Master Curve T0 shifts for dynamic, arrest, hydrogen and temper embrittlement; the 9D.4.2 pressure-test factor; the Figure 9.19 note 3 cut-off ([LEVERS_0890_INCREMENT.md](LEVERS_0890_INCREMENT.md), EDR-D12/E05/C100). Next: 0.90.0 Level 3 (phase D of [PRODUCT_LEVERS_PLAN.md](PRODUCT_LEVERS_PLAN.md)).
+
+**Previous — 0.88.0:** guided solution selection (engine 0.39.0) — declaration → Annex 9B/9C candidates and the Annex 9D clause, KFWSCE1 and 9B.12.2 side by side, the choice and its alternatives recorded on the run ([SOLUTION_GUIDE_0880_INCREMENT.md](SOLUTION_GUIDE_0880_INCREMENT.md), EDR-C99). Next: 0.89.0 remaining Annex 9F/9D levers (phase D of [PRODUCT_LEVERS_PLAN.md](PRODUCT_LEVERS_PLAN.md)).
+
+**Previous — 0.87.0:** multiple load cases (engine 0.38.0) — each case re-runs the solution, the governing case is reported with a table of all cases and per-case LBB ([LOAD_CASES_0870_INCREMENT.md](LOAD_CASES_0870_INCREMENT.md), EDR-C98). Next: 0.88.0 guided solution selection (phase D of [PRODUCT_LEVERS_PLAN.md](PRODUCT_LEVERS_PLAN.md)).
+
+**Previous — 0.86.0:** materials library (schema 10, engine 0.37.0) — materials with Table 2E.7 strength curves and specification minimums, weld procedures, provenance, append-only revisions, the material reference recorded on a run ([MATERIALS_0860_INCREMENT.md](MATERIALS_0860_INCREMENT.md), EDR-B19/D11/H23). Next: 0.87.0 multiple load cases per assessment (phase D of [PRODUCT_LEVERS_PLAN.md](PRODUCT_LEVERS_PLAN.md)).
+
+**Previous — 0.85.0:** organisation policy layer (schema 9) — a per-workspace policy with an append-only history that gates saving, accepting and printing and may require sign-in ([POLICY_0850_INCREMENT.md](POLICY_0850_INCREMENT.md), EDR-H22). Next: phase D of [PRODUCT_LEVERS_PLAN.md](PRODUCT_LEVERS_PLAN.md), 0.86.0 materials library.
+
+**Previous — 0.84.0:** local identity and audit log (schema 8) — accounts with roles, password sign-in, every change stamped and logged, role rules for reviews ([IDENTITY_0840_INCREMENT.md](IDENTITY_0840_INCREMENT.md), EDR-H21). Next: 0.85.0 organisation policy layer (phase C of [PRODUCT_LEVERS_PLAN.md](PRODUCT_LEVERS_PLAN.md)).
+
+**Previous — 0.83.0:** comments on records (schema 7) — threaded, anchored to a STEP or section, printed as a report appendix ([REVIEW_COMMENTS_0830_INCREMENT.md](REVIEW_COMMENTS_0830_INCREMENT.md), EDR-H20). Next: 0.84.0 local identity with roles, login and an audit log; then phase C of the plan.
+
+**Previous — 0.82.0:** engineering review events and sign-off (schema 6) with report marks, and the register triage ([REVIEW_WORKFLOW_0820_INCREMENT.md](REVIEW_WORKFLOW_0820_INCREMENT.md), [EDR_TRIAGE.md](EDR_TRIAGE.md), EDR-H19). Next: 0.83.0 comments on records, 0.84.0 local identity and audit log.
+
+**Previous — 0.81.0:** first increment of the product-levers plan ([PRODUCT_LEVERS_PLAN.md](PRODUCT_LEVERS_PLAN.md)) — review flags on every record, the demo exemplar rule and the clause-completeness matrix ([REVIEW_FLAGS_0810_INCREMENT.md](REVIEW_FLAGS_0810_INCREMENT.md), EDR-C97/H18). Next: 0.81.x register triage, then 0.82.0 review states and sign-off.
+
+**Previous — 0.80.0:** the PE's annotated review of the fillet-weld report — 9B.12.2 general solution route for tee-junction fillet welds, 9F.4.4.2 Option A and Table 9F.2 toughness estimates, explicit STEP 9 K<sub>I</sub><sup>SR</sup> and STEP 10 constraint statements ([PE_REVIEW_0800_INCREMENT.md](PE_REVIEW_0800_INCREMENT.md), EDR-C94–C96, H17).
+
+**Previous — 0.79.0:** the open demo-readiness items closed — tool result summaries (P1-4), the per-crack-type report audit (P1-5), dark theme, shortcuts, onboarding card, What's new, About (P2-1 to P2-5) — plus Table 9D.1 heat input by process ([POLISH_0790_INCREMENT.md](POLISH_0790_INCREMENT.md), EDR-C93/H16). Open by decision only: outside-surface templates with Annex 9D (datum to be stated), Figure 9.19 note 3, the product name, the Codex review of 0.74.0–0.79.0.
+
+**Previous — 0.78.0:** the report walks 9.4.3.2 in order (STEP 1 → 12, with STEP 5 flaw dimensions and STEP 3 tensile strength), the Lr cut-off basis of Figure 9.19 note 2 (material class or flow stress), heat input from welding parameters for 9D.5.1, and typical modulus defaults in the COA/LBB tools ([CUTOFF_STEPS_0780_INCREMENT.md](CUTOFF_STEPS_0780_INCREMENT.md), EDR-C91/C92/H15). Open: tool result summary sentences, per-crack-type report audit, P2.
+
+**Previous — 0.77.0:** Annex 9D residual stress for every crack geometry (tee joints 9D.11, girth ⊥ 9D.5.1, seam ∥ 9D.6.2, spheres 9D.7/9D.8, tanks 9D.9) with per-geometry clause selection, the fillet-weld membrane/bending reduction and the ring G0–G4 path, and report provenance for residual stress (STEP 2) and toughness (STEP 4) — triggered by a PE's review of the fillet-weld report ([REVIEW_RESIDUAL_TOUGHNESS_BASIS.md](REVIEW_RESIDUAL_TOUGHNESS_BASIS.md), [RESIDUAL_BASIS_0770_INCREMENT.md](RESIDUAL_BASIS_0770_INCREMENT.md), EDR-C87–C90, H14). Open: outside-surface templates still uniform-only; STEP 3 tensile strength; heat input as a class.
+
+**Previous — 0.76.0:** the web application adopts the report palette and typography (owner: "sure" to matching the UI) — colour-token remap of the stylesheet, charts and favicon; presentation only (see [UI_THEME_0760_INCREMENT.md](UI_THEME_0760_INCREMENT.md)).
+
+**Previous — 0.75.0:** report visual redesign at the owner's request — system-font typography, near-black/grey palette with one blue accent, ruled table titles, matching chart palette across the engineering, project, tool-run and run/study reports; presentation only (see [REPORT_DESIGN_0750_INCREMENT.md](REPORT_DESIGN_0750_INCREMENT.md), EDR-H13). Open items unchanged: P1-4 follow-ups, remaining P1-5 polish, P2, EDR review backlog (179 entries).
+
+**Previous — 0.74.0:** fixes for [the Codex review of 0.68.0–0.73.0](CODEX_REVIEW_0680_0730.md): F1 — Method B records print their own FAD (archived Eq. 9.19/9.20 ordinates, Eq. 9.19 attribution, recorded-basis table; study figures follow the cases' curves) and F2 — tool-run reports print the complete stored request and result with unrounded values (see [REPORT_FIX_0740_INCREMENT.md](REPORT_FIX_0740_INCREMENT.md), EDR-C86/H12). **Method B is now end to end through engineering reporting.** Open: P1-4 follow-ups (tool defaults, summary sentences), remaining P1-5 report polish, P2 items, and the independent-review backlog (178 EDR entries).
+
+**Previous — 0.73.1:** fix for the relayed [Codex review of 0.55.1](CODEX_REVIEW_0551.md) finding N1 — growth block-source text preserved by input type (see [REVIEW_FIX_0731_INCREMENT.md](REVIEW_FIX_0731_INCREMENT.md)).
+
+**Previous — 0.73.0:** the Method B editor UI and archived-ordinate FAD plotting (engine 0.32.1 SI fix; see [METHODB_UI_INCREMENT.md](METHODB_UI_INCREMENT.md)). **All three owner-decided streams of 2026-10-17 are delivered** (P1-1 formatting/disclosures, P1-4 tool-run records, Level 3 Method B). Open: Method B in the printed report (queued with P1-5), small P1-4 follow-ups (tool defaults, summary sentences), P2 items, and the independent-review backlog (176 EDR entries with Codex's triage priorities).
+
+**Previous — 0.72.0:** Level 3 Method B material-specific FAD as a per-calculation backend option (Eqs. 9.19/9.20, engine 0.32.0; see [LEVEL3B_INCREMENT.md](LEVEL3B_INCREMENT.md), EDR-C85). **Next: the Method B editor UI** (Method & coefficients curve editor, FAD chart from archived ordinates, report/studies surfacing), then the small P1-4 follow-ups (tool defaults, summary sentences). The independent-review backlog stands at 176 EDR entries.
+
+**Previous — 0.71.0:** P1-4 per the owner's decision: immutable, versioned tool-run records with project linkage, server-verified saves (same-endpoint recalculation + fingerprint check), idempotent retries, a Records › Tool runs tab, printable report and exact-JSON export; reopening never recalculates (see [TOOLRUNS_INCREMENT.md](TOOLRUNS_INCREMENT.md), EDR-H11, SQLite schema 5). **Next, by owner order: Level 3 Method B** (material-specific FAD option; the existing curve stays the default). The independent-review backlog stands at 175 EDR entries.
+
+**Previous — 0.70.0:** P1-1 part 2 per decision D3: the long method introductions collapse behind keyboard-accessible "Method notes & limitations" disclosures with a one-line summary and the applicability caveat always visible (see [DISCLOSURE_INCREMENT.md](DISCLOSURE_INCREMENT.md), EDR-C84). **P1-1 is complete.** Remaining, in the owner's order: P1-4 immutable tool-run records, then Level 3 Method B. The independent-review backlog stands at 174 EDR entries.
+
+**Previous — 0.69.0:** P1-1 part 1 per the owner's 2026-10-17 decision: display-only number formatting (four significant figures with exact-value titles; no padded zeros) and K/Kmat unit consistency (US pages display ksi√in everywhere; the Kmat editors accept ksi√in and convert to the stored/API psi√in by an exact decimal shift). See [FORMATTING_INCREMENT.md](FORMATTING_INCREMENT.md) and EDR-C83. **Remaining, in the owner's order:** P1-1 part 2 (D3 long-paragraph disclosures), P1-4 immutable tool-run records, Level 3 Method B material-specific FAD. 
+
+**Previous — 0.68.0:** fixes for [the Codex review of 0.60.0–0.67.0](CODEX_REVIEW_0600_0670.md): F1 (hole reference-section ligament refusal, was HTTP 500), F2 (vacuum-ring reference stress takes σmc = 0 per Eq. 9C.83) and Q1 (one-crack fw uses n = 1 per the Eq. 9B.117 instruction). See [REVIEWFIX_0680_INCREMENT.md](REVIEWFIX_0680_INCREMENT.md) and EDR-C77/C81/C82.
+
+**Previous — 0.67.0:** P1-2, the applicability layout (see [APPLICABILITY_LAYOUT_INCREMENT.md](APPLICABILITY_LAYOUT_INCREMENT.md)). Also: 0.66.0 sidebar drawer, 0.65.0 header/status, 0.64.0 grouped tool tabs; the Level 3 (9.4.4) scope assessment — see [LEVEL3_SCOPE.md](LEVEL3_SCOPE.md) and EDR-C80. **The "finish the gap first" plan is complete** (a planning milestone, not full Annex A–F coverage).
+
+**Previous — 0.58.0:** fillet-weld cracks in saved assessments and reports. See [the fillet engine increment](FILLET_ENGINE_INCREMENT.md).
+
+**Previous — 0.57.0:** cracks at fillet welds as a tool (KFWSCE1). See [the fillet increment](FILLET_INCREMENT.md).
+
+**Previous — 0.56.1:** user-perspective demo walkthrough and UI fixes (header method, wording, ring defaults, sidebar label). See [the walkthrough](UX_REVIEW_0561_INCREMENT.md).
+
+**Previous — 0.56.0:** ring-stiffened cylinders in saved assessments and reports. See [the ring engine increment](RING_ENGINE_INCREMENT.md).
+
+**Previous — 0.55.1:** follow-up R1 from [the Codex review of 0.54.1](CODEX_REVIEW_0541.md): typed growth and multiple-flaw fields invalidate while typing. See [the fix](REVIEW_FIX_0551_INCREMENT.md).
+
+**Previous — 0.55.0:** ring-stiffened cylinders as a tool. See [the ring increment](RING_INCREMENT.md).
+
+**Previous — 0.54.1:** fixes for the Codex status review of 0.53.0 (tensile branch for secondary stress; stale tool results; release metadata). See [the fix increment](REVIEW_FIX_0541_INCREMENT.md) and [the review](CODEX_STATUS_REVIEW_0530.md). Increments 0.38.0–0.54.0 (reports, figures, Level 1, circumferential, remaining life, sphere, plate, embedded, nozzle and bar/bolt cracks) are listed in the [README](../README.md); the order of remaining work is in [the gap analysis](PART9_GAP_ANALYSIS.md). P1 items remain in [DEMO_READINESS_TODO.md](DEMO_READINESS_TODO.md).
+
+**Previous — 0.37.0:** demo-ready product shell. See [the demo-ready increment](DEMO_READY_INCREMENT.md) and [the demo script](DEMO_SCRIPT.md).
+
+**Previous — 0.36.0:** through-wall crack and leak-before-break in the main assessment (engine 0.20.0). See [the engine through-wall/LBB increment](THROUGH_WALL_ENGINE_INCREMENT.md).
+
+**Previous — 0.35.0:** circumferential through-wall cracks and circumferential LBB. See [the circumferential through-wall increment](CIRC_THROUGH_WALL_INCREMENT.md).
+
+**Previous — 0.34.0:** leak-before-break numerical steps (9.5.2). See [the LBB increment](LBB_INCREMENT.md).
+
+**Previous — 0.33.0:** longitudinal through-wall crack calculator (KCTCL/RCTCL). See [the through-wall increment](THROUGH_WALL_INCREMENT.md).
+
+**Previous — 0.32.0:** shallow repairs and flaws opposite a repair (9D.12.1(a), engine 0.18.0). See [the repair basis increment](REPAIR_BASIS_INCREMENT.md).
+
+**Previous — 0.31.0:** Annex 9D.12 repair-weld residual profiles (engine 0.17.0). See [the repair weld increment](REPAIR_WELD_INCREMENT.md).
+
+**Previous — 0.30.0:** variable-amplitude fatigue growth with Annex 14C rainflow counting. See [the load spectrum increment](LOAD_SPECTRUM_INCREMENT.md).
+
+**Previous — 0.29.0:** infinite-length crack selectable in the assessment engine (engine 0.16.0). See [the engine integration increment](INFINITE_ENGINE_INCREMENT.md).
+
+**Previous — 0.28.0:** KCSCLL2/RCSCLL2 polynomial stress for the infinite-length crack. See [the polynomial increment](INFINITE_CRACK_POLYNOMIAL_INCREMENT.md).
+
+**Previous — 0.27.0:** infinite-length longitudinal crack calculator (KCSCLL1/RCSCLL1). See [the infinite crack increment](INFINITE_CRACK_INCREMENT.md).
+
+**Previous — 0.24.0:** fatigue crack growth calculator (9F.5.2). See [the crack growth increment](CRACK_GROWTH_INCREMENT.md).
+
+**Previous — 0.23.0:** multiple surface flaws (9.3.6.5). See [the multiple-flaw increment](MULTIPLE_FLAWS_INCREMENT.md).
+
+**Previous — 0.22.0:** Master Curve T0 Options B–D. See [the T0 increment](MASTER_CURVE_T0_INCREMENT.md).
+
+**Previous — 0.21.0:** Master Curve toughness (9F.4.3). See [the Master Curve increment](MASTER_CURVE_INCREMENT.md).
+
+**Previous — 0.20.0:** Annex 9E crack opening area calculator. See [the 9E increment](COA_9E_INCREMENT.md).
+
+**Previous — 0.19.0:** Annex 9D cylinder weld residual profiles. See [the 9D increment](RESIDUAL_9D_INCREMENT.md).
+
+**Previous — 0.18.0:** single surface-flaw characterization (9.3.6). See [the characterization increment](CHARACTERIZATION_INCREMENT.md).
+
+**Previous — 0.17.0:** heavy-wall reference stress (Eq. 9C.124 / Table 9C.2) for full inside pressure, 1 ≤ t/Ri ≤ 3. See [the heavy-wall increment](HEAVY_WALL_INCREMENT.md). Next: flaw characterization (9.3.6).
+
+**Previous — 0.16.0:** Part 9 eligibility screening (9.2.2(a)–(d), literal 9.4.3.1 limits with Lmsd). See [the eligibility increment](ELIGIBILITY_INCREMENT.md). Next: flaw characterization (9.3.6) and the heavy-wall 9C.14 / Table 9C.2 reference method.
+
+**Previous — 0.15.1:** full selected inside-pressure Eq. 9B.187 and paired reference stress (0.15.0) passed independent review; Claude fixed its three low-severity UI findings in 0.15.1. **234 Python, 56 JavaScript, nine frontend/API checks and 70/70 browser tests pass.** See [the increment](PRESSURE_SOLUTION_INCREMENT.md), [review handoff](CLAUDE_REVIEW_0150_HANDOFF.md) and [full A–F plan](IMPLEMENTATION_PLAN.md#source-driven-execution--application-0130-onward). Next: controlled eligibility/characterization rules and wider paired 9B/9C methods, including heavy-wall alternatives. The historical study plan below is retained as evidence.
+
+**Historical plan:** This document records the completed 0.6.0 preview increment. Its split-work ownership table is historical. The current and future working agreement is **Codex implementation with Claude independent review**, as recorded in [AGENTS.md](../AGENTS.md).
+
+The next increment adds bounded studies for the existing 2021 Part 9 cylinder methods. An engineer can compare explicitly entered operating conditions or flaw dimensions, see which cases need new coefficients or interaction inputs, and export the exact study inputs and results. Each case uses the existing calculation engine. A study does not interpolate missing engineering data, locate a maximum acceptable flaw, predict remaining life, or establish equipment acceptance.
+
+## Verified starting point
+
+The initial nine-test baseline and Claude's subsequent 16-test study run both passed with zero skipped, flaky or unexpected results. Their archived evidence is indexed in `docs/evidence/browser-20261015.json` and `docs/evidence/browser-studies-20261015.json`. The numerical engine remains 0.4.0. Governing-source applicability is still unresolved; browser success does not close that engineering gate.
+
+## Work ownership in the shared folder
+
+| Package | Owner | Files | Completion evidence |
+|---|---|---|---|
+| Study calculation contract and service | Codex | `backend/studies.py`, `backend/app.py`, `tests/test_studies.py`, `docs/STUDY_API.md`, `docs/fixtures/study-preview-*.json` | Bounded requests, independent case execution, complete/incomplete/blocked outcomes, deterministic provenance, no database writes; tests pass |
+| Printed report readability | Codex | `backend/reports.py` | Keep numbers on one line; split wide coefficient/interaction tables; preserve archived content and escaping; inspect newly generated PDF at integration |
+| Study interface | Claude | `web/app.js`, `web/index.html`, `web/styles.css`, new `web/studies.mjs`, new `tests/test_study_options.mjs`, new `tests/browser/studies.spec.cjs`, `docs/CLAUDE_COMPLETION.md` | Named case editor, current-input capture, explicit single-variable cases, results, manual-data recovery, JSON export, stale-result handling, responsive controls |
+| Integration and release record | Codex after Claude finishes | Shared docs, version metadata, regression fixes agreed with Claude | Existing Python/JS/browser checks plus study-specific checks; review evidence; versioned release note |
+
+Claude's start instructions are in [CLAUDE_HANDOFF.md](CLAUDE_HANDOFF.md). The contract is in [STUDY_API.md](STUDY_API.md). Neither contributor edits the other's owned files while that package is active. Propose any needed contract change in the completion note before changing it. Do not reformat unrelated files, replace the package lock, reset the workspace, or touch engineering records in `data/`.
+
+## Delivery sequence
+
+1. Freeze the preview contract and implement the backend with meaningful numerical/API tests. Keep each scenario's coefficient geometry and manual ξ bindings intact so the engine can reject stale data.
+2. Implement the Studies view against that contract. Capture cases as independent full input snapshots; changes in the normal editor must not silently rewrite them.
+3. Integrate and inspect study results in Chromium. Confirm existing assessment, project, revision, report, export and comparison workflows still pass. A changed pressure may need new ξ; changed depth may need new geometry coefficients. Show these as case-specific work to complete.
+4. Add immutable saved studies and project linkage as a separate increment after preview behavior is reviewed. Preview and JSON export are the persistence boundary for this increment; a preview must not appear as a saved engineering record.
+5. Expand the Demethanizer source/case inventory, then implement additional reviewed method branches. Source extraction can proceed independently, but equations, stress coordinates and applicability require source evidence before enabling new calculations.
+6. Add the production organization/access model, PostgreSQL migrations and deployment verification after the method and data contracts stabilize. Cloud resources are not part of this local increment.
+
+## Acceptance criteria
+
+- Two to 25 explicitly named cases, unique IDs, one example/method family per study; every case carries a complete `CalculationRequest`.
+- No automatic rebinding of coefficients, ξ or engineering reviews when generating cases. No substituted or invented table values.
+- A valid case matches a standalone `/api/calculate` result exactly. One blocked case does not hide valid cases.
+- Missing ξ or an omitted FAD request is incomplete. A known numerical envelope failure stays visible even if another input is missing. All blocked/incomplete cases prevent an overall within-envelope summary.
+- Highest observed Lr and Kr are described separately. Neither is described as the governing engineering case or a safe operating limit.
+- Reproducible inputs, per-case engine fingerprints, study fingerprint and original units are included in export. Input edits invalidate the displayed study result.
+- Calculations remain `disposition: not_evaluated`, with the existing applicability evidence retained.
+
+## Current status
+
+Codex backend and Claude interface packages are integrated as application 0.6.0. The full suite passes 121 Python tests and 17 JavaScript tests. Study contract remains 0.1.0 and numerical engine remains 0.4.0. No numerical-engine equations or stored records changed.
+
+Claude's 16-test Chromium run passed and included the revised report tables. After the final inline-temperature and client-validation fixes, both affected browser scenarios passed again and Codex visually verified the updated report pages. The application 0.6.0 integration follow-up is complete, as recorded in [INTEGRATION_REVIEW.md](INTEGRATION_REVIEW.md). Full governing applicability remains open. The original ownership table records contributions to the completed packages; Codex now owns all implementation and the integration record.
+
+The saved-study package is integrated in application 0.7.0 development preview under [SAVED_STUDIES_PLAN.md](SAVED_STUDIES_PLAN.md). Codex reviewed Claude's earlier contribution and added integration fixes with passing Python/JavaScript regressions. The corrected official browser run passed all 27 scenarios; the 0.7.0 release browser check is closed with archived evidence in [SAVED_STUDIES_INTEGRATION_REVIEW.md](SAVED_STUDIES_INTEGRATION_REVIEW.md). Claude's future role is independent review. This preview-increment document remains the record of the completed 0.6.0 work.
+
+
+## Subsequent engineering increment — 0.8.0
+
+Delivery step 5 has started: CD2-1 and AB2-1 are implemented in the existing inside-surface branch, bringing Demethanizer numerical coverage to four of eight cases. See [DEMETHANIZER_INCREMENT.md](DEMETHANIZER_INCREMENT.md) for checked source pages, intermediate targets, rounding issues and remaining outside-surface work. Codex owns implementation; Claude reviews completed work. The official 0.8.0 desktop run passed 32/32 and its browser check is closed for the tested implementation. Claude completed independent review; the documentation correction, unchanged conservative ξ behavior and post-run cosmetic sidebar cleanup are recorded in [the resolution](DEMETHANIZER_INCREMENT.md#review-findings-resolved). The earlier 0.7.0 evidence remains archived.
+
+
+## Outside report increment — application 0.9.0 / engine 0.6.0
+
+All eight Demethanizer original cases now have numerical reproductions. The four outside cases use separate Table 9B.13 rows, zero crack-face pressure and source-specific ξ; the nozzle outside cases include 9500 psi uniform residual stress. Their physical stress-coordinate origin remains unverified, so geometry and primary polynomial stay fixed even with manual coefficients, and arbitrary secondary/residual profiles are blocked. The new source gate cannot be closed by declarations or review notes. This bounded contract is documented in [OUTSIDE_SURFACE_INCREMENT.md](OUTSIDE_SURFACE_INCREMENT.md); it does not complete DEM-01 or general Part 9 applicability.
+
+Application 0.9.0, engine 0.6.0 and applicability register 0.2.0 identify the new dataset, loading basis and source gate. Manual rows explicitly bind their surface; old unspecified rows default to inside. Study/archive contracts and SQLite schema 3 are unchanged. Current fixtures were regenerated in an isolated database, and 0.4.0/0.5.0 archives remain unchanged on reopening.
+
+The reviewed build passed **162 Python tests, 33 JavaScript tests and 42/42 desktop browser scenarios**. Claude completed source/code review and all-page inspection of both printed reports without finding confirmed numerical, integration or scope-limit defects. Codex verified and archived the full run, with 42 empty browser-error logs; the browser check is closed for the tested implementation. After the presentation fixes, six report/archive checks and JavaScript syntax passed, followed by a **3/3 focused browser run** with clean error logs and verified print/390px layouts. Only the outside diagram at 1440px remains visually unchecked; inspect it during the next normal full run. The focused result is not a full post-fix 42-test run. Its [separate evidence index](evidence/browser-090-focused-20261015.json) preserves that distinction. See [the review resolution](OUTSIDE_SURFACE_INCREMENT.md#review-findings-resolved) and [browser evidence](evidence/browser-090-20261015.json). All original 72 source hashes and the PDF matched before follow-up edits. Earlier browser archives are preserved. Codex owns implementation and Claude reviews; Codex used isolated in-process checks without launching a browser/server or accessing the normal engineering database.
+
+Next: resolve outside physical coordinate/bending conventions and governing solution domains, then support changed outside geometry/profiles and depth studies with valid coefficients/ξ at every point. General tables, engineering applicability, remaining 9A–9F methods and cloud production work remain open.
+
+
+## Saved-study report increment — application 0.10.0
+
+Saved studies now have a read-only printable report with archived provenance, summary, per-case inputs/results and manual-data evidence. Blocked and incomplete cases remain explicit. The report endpoint matches cases by ID, preserves original units and older engine archives, and never recalculates or writes records. Existing assessment-report HTML remains byte-for-byte identical across all nine current templates after shared rendering code was extracted. Outside study-help wording now correctly describes context-only pressure and fixed geometry; the engine restrictions were already enforced and are unchanged.
+
+Engine 0.6.0, applicability register 0.2.0, study/archive contracts, SQLite schema 3 and existing fixtures are unchanged. **174 Python and 34 JavaScript tests pass**, syntax checks pass, and **45 browser scenarios collect**. Live 0.10.0 execution and new-report print review remain pending; earlier 0.9.0 browser records are preserved. The new outside scenario captures the still-unreviewed desktop diagram using the normal test route.
+
+See [STUDY_REPORTS_INCREMENT.md](STUDY_REPORTS_INCREMENT.md), [the evidence manifest](evidence/study-reports-0100.json) and [Claude's review handoff](CLAUDE_REVIEW_0100_HANDOFF.md). This is a REP-01 reporting increment, not new engineering-method coverage. Outside FEA coordinates, reference-temperature basis, discontinuity applicability, governing tables/domains, DEM-01/02 completion and broader Annexes 9A–9F remain open. Codex implements end to end; Claude reviews completed work.
+
+## Automatic coefficients and complete source inventory — application 0.14.0
+
+The [A–F coverage inventory](COVERAGE_INVENTORY.md) now enumerates 1,652 source identifiers and tracks remaining work across all required areas. [Automatic Tables 9B.12/9B.13](CYLINDER_TABLES_INCREMENT.md) support changing inside geometry within implemented limits, with saved corner/source provenance. Existing example numbers and older archives are unchanged. The reviewed build passed 65/65 browser tests and independent all-cell coefficient checks. The inventory/layout fixes passed 222 Python and 55 JavaScript tests and a full post-fix 65/65 browser run, closing F1–F3 and lookup spacing. The [review handoff](CLAUDE_REVIEW_0140_HANDOFF.md) records that closure and a later print-only heading adjustment to inspect at the next normal report run. Both full browser runs are preserved; engineering approval remains open.
+
+Next implementation: full Eq. 9B.187 pressure loading as an explicit method, preserving the original approximation; pair it with complete selected 9C branch/domain review. Continue equation and applicability mapping against the inventory, followed by additional 9B/9C families, 9D, 9E and 9F packages. Outside FEA coordinates remain an independent blocker for changed outside geometry. No full A–F engineering completion is claimed.

@@ -1,0 +1,16 @@
+{
+  "name": "ffs-workbench-browser-tests",
+  "version": "0.93.0",
+  "private": true,
+  "description": "Browser verification for the local FFS Workbench",
+  "scripts": {
+    "test:unit": "node --test tests/test_property_options.mjs tests/test_display_format.mjs tests/test_study_options.mjs tests/test_saved_study_state.mjs tests/test_browser_errors.mjs tests/test_study_data.mjs tests/test_study_plots.mjs",
+    "test:study-data-api": "node scripts/verify-study-data.mjs",
+    "test:browser": "playwright test",
+    "test:browser:list": "playwright test --list",
+    "test:browser:report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1"
+  }
+}

@@ -1,0 +1,1459 @@
+{
+ "id": "api-579-2021-table-9c.2",
+ "version": "1.0.0",
+ "table": "9C.2",
+ "title": "Reference Stress Geometry Factor \u2013 Semi-Elliptical Axial Surface Crack in a Cylinder",
+ "source": {
+  "id": "api-579-2021-user-copy",
+  "filename": "API 579-ASME-FFS-1_2021.pdf",
+  "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
+  "edition_label": "December 2021",
+  "pdf_pages": [
+   806,
+   810
+  ],
+  "printed_pages": [
+   "9C-34",
+   "9C-38"
+  ],
+  "clause": "9C.14 (PDF 799\u2013800); Eq. 9C.124",
+  "publication_status": "unverified",
+  "publication_note": "Supplied PDF carries FOR ASME COMMITTEE USE ONLY. Owner confirmed publication status is unknown.",
+  "errata_status": "not_verified"
+ },
+ "quantity": "F_ref, dimensionless; sigma_ref = F_ref * p (Eq. 9C.124). F_ref includes crack-face pressure for an inside crack and zero crack-face pressure for an outside crack (9C.14.1).",
+ "domain": "1 <= t/Ri <= 3 (9C.14 heading); tabulated 0.03125 <= a/c <= 2 and 0.2 <= a/t <= 0.8. No extrapolation.",
+ "axis_order": [
+  "t_over_ri",
+  "a_over_c",
+  "a_over_t"
+ ],
+ "axes": [
+  [
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0
+  ],
+  [
+   0.03125,
+   0.0625,
+   0.125,
+   0.25,
+   0.5,
+   1.0,
+   2.0
+  ],
+  [
+   0.2,
+   0.4,
+   0.6,
+   0.8
+  ]
+ ],
+ "interpolation": "Trilinear interpolation over adjacent nodes; the source gives no interpolation rule for Table 9C.2. Linear order is a project choice pending engineering approval.",
+ "verification": "text_layer_transcription_ocr_crosschecked_independent_review_pending",
+ "nodes": [
+  {
+   "ratios": [
+    1.0,
+    0.03125,
+    0.2
+   ],
+   "internal": 1.514,
+   "external": 1.554,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    0.03125,
+    0.4
+   ],
+   "internal": 1.885,
+   "external": 1.916,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    0.03125,
+    0.6
+   ],
+   "internal": 2.806,
+   "external": 2.654,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    0.03125,
+    0.8
+   ],
+   "internal": 5.76,
+   "external": 4.9,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    0.0625,
+    0.2
+   ],
+   "internal": 1.499,
+   "external": 1.545,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    0.0625,
+    0.4
+   ],
+   "internal": 1.805,
+   "external": 1.903,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    0.0625,
+    0.6
+   ],
+   "internal": 2.703,
+   "external": 2.628,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    0.0625,
+    0.8
+   ],
+   "internal": 5.595,
+   "external": 4.772,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    0.125,
+    0.2
+   ],
+   "internal": 1.383,
+   "external": 1.539,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    0.125,
+    0.4
+   ],
+   "internal": 1.7,
+   "external": 1.846,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    0.125,
+    0.6
+   ],
+   "internal": 2.4,
+   "external": 2.503,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    0.125,
+    0.8
+   ],
+   "internal": 5.096,
+   "external": 4.335,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    0.25,
+    0.2
+   ],
+   "internal": 1.271,
+   "external": 1.517,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    0.25,
+    0.4
+   ],
+   "internal": 1.49,
+   "external": 1.715,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    0.25,
+    0.6
+   ],
+   "internal": 1.953,
+   "external": 2.188,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    0.25,
+    0.8
+   ],
+   "internal": 3.853,
+   "external": 3.362,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    0.5,
+    0.2
+   ],
+   "internal": 1.226,
+   "external": 1.475,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    0.5,
+    0.4
+   ],
+   "internal": 1.327,
+   "external": 1.61,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    0.5,
+    0.6
+   ],
+   "internal": 1.569,
+   "external": 1.861,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    0.5,
+    0.8
+   ],
+   "internal": 2.322,
+   "external": 2.376,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    1.0,
+    0.2
+   ],
+   "internal": 1.208,
+   "external": 1.435,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    1.0,
+    0.4
+   ],
+   "internal": 1.264,
+   "external": 1.502,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    1.0,
+    0.6
+   ],
+   "internal": 1.375,
+   "external": 1.624,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    1.0,
+    0.8
+   ],
+   "internal": 1.651,
+   "external": 1.813,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    2.0,
+    0.2
+   ],
+   "internal": 1.213,
+   "external": 1.443,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    2.0,
+    0.4
+   ],
+   "internal": 1.247,
+   "external": 1.465,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    2.0,
+    0.6
+   ],
+   "internal": 1.337,
+   "external": 1.51,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.0,
+    2.0,
+    0.8
+   ],
+   "internal": 1.433,
+   "external": 1.577,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.5,
+    0.03125,
+    0.2
+   ],
+   "internal": 1.022,
+   "external": 1.229,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.5,
+    0.03125,
+    0.4
+   ],
+   "internal": 1.395,
+   "external": 1.44,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.5,
+    0.03125,
+    0.6
+   ],
+   "internal": 2.089,
+   "external": 1.929,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.5,
+    0.03125,
+    0.8
+   ],
+   "internal": 4.393,
+   "external": 3.473,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.5,
+    0.0625,
+    0.2
+   ],
+   "internal": 1.027,
+   "external": 1.23,
+   "pdf_page": 806
+  },
+  {
+   "ratios": [
+    1.5,
+    0.0625,
+    0.4
+   ],
+   "internal": 1.34,
+   "external": 1.437,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    0.0625,
+    0.6
+   ],
+   "internal": 2.038,
+   "external": 1.919,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    0.0625,
+    0.8
+   ],
+   "internal": 4.314,
+   "external": 3.409,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    0.125,
+    0.2
+   ],
+   "internal": 0.971,
+   "external": 1.239,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    0.125,
+    0.4
+   ],
+   "internal": 1.223,
+   "external": 1.414,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    0.125,
+    0.6
+   ],
+   "internal": 1.875,
+   "external": 1.86,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    0.125,
+    0.8
+   ],
+   "internal": 3.99,
+   "external": 3.179,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    0.25,
+    0.2
+   ],
+   "internal": 0.927,
+   "external": 1.23,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    0.25,
+    0.4
+   ],
+   "internal": 1.09,
+   "external": 1.343,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    0.25,
+    0.6
+   ],
+   "internal": 1.497,
+   "external": 1.695,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    0.25,
+    0.8
+   ],
+   "internal": 3.161,
+   "external": 2.656,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    0.5,
+    0.2
+   ],
+   "internal": 0.921,
+   "external": 1.201,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    0.5,
+    0.4
+   ],
+   "internal": 0.978,
+   "external": 1.285,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    0.5,
+    0.6
+   ],
+   "internal": 1.179,
+   "external": 1.47,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    0.5,
+    0.8
+   ],
+   "internal": 1.911,
+   "external": 1.919,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    1.0,
+    0.2
+   ],
+   "internal": 0.921,
+   "external": 1.181,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    1.0,
+    0.4
+   ],
+   "internal": 0.929,
+   "external": 1.217,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    1.0,
+    0.6
+   ],
+   "internal": 1.022,
+   "external": 1.304,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    1.0,
+    0.8
+   ],
+   "internal": 1.316,
+   "external": 1.49,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    2.0,
+    0.2
+   ],
+   "internal": 0.92,
+   "external": 1.177,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    2.0,
+    0.4
+   ],
+   "internal": 0.938,
+   "external": 1.193,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    2.0,
+    0.6
+   ],
+   "internal": 1.012,
+   "external": 1.231,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    1.5,
+    2.0,
+    0.8
+   ],
+   "internal": 1.101,
+   "external": 1.309,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    2.0,
+    0.03125,
+    0.2
+   ],
+   "internal": 0.827,
+   "external": 1.099,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    2.0,
+    0.03125,
+    0.4
+   ],
+   "internal": 1.136,
+   "external": 1.214,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    2.0,
+    0.03125,
+    0.6
+   ],
+   "internal": 1.736,
+   "external": 1.562,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    2.0,
+    0.03125,
+    0.8
+   ],
+   "internal": 3.707,
+   "external": 2.71,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    2.0,
+    0.0625,
+    0.2
+   ],
+   "internal": 0.825,
+   "external": 1.1,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    2.0,
+    0.0625,
+    0.4
+   ],
+   "internal": 1.093,
+   "external": 1.22,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    2.0,
+    0.0625,
+    0.6
+   ],
+   "internal": 1.721,
+   "external": 1.557,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    2.0,
+    0.0625,
+    0.8
+   ],
+   "internal": 3.631,
+   "external": 2.667,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    2.0,
+    0.125,
+    0.2
+   ],
+   "internal": 0.807,
+   "external": 1.1,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    2.0,
+    0.125,
+    0.4
+   ],
+   "internal": 0.991,
+   "external": 1.211,
+   "pdf_page": 807
+  },
+  {
+   "ratios": [
+    2.0,
+    0.125,
+    0.6
+   ],
+   "internal": 1.61,
+   "external": 1.531,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.0,
+    0.125,
+    0.8
+   ],
+   "internal": 3.379,
+   "external": 2.527,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.0,
+    0.25,
+    0.2
+   ],
+   "internal": 0.807,
+   "external": 1.101,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.0,
+    0.25,
+    0.4
+   ],
+   "internal": 0.889,
+   "external": 1.172,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.0,
+    0.25,
+    0.6
+   ],
+   "internal": 1.303,
+   "external": 1.429,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.0,
+    0.25,
+    0.8
+   ],
+   "internal": 2.73,
+   "external": 2.2,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.0,
+    0.5,
+    0.2
+   ],
+   "internal": 0.792,
+   "external": 1.087,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.0,
+    0.5,
+    0.4
+   ],
+   "internal": 0.814,
+   "external": 1.146,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.0,
+    0.5,
+    0.6
+   ],
+   "internal": 0.999,
+   "external": 1.268,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.0,
+    0.5,
+    0.8
+   ],
+   "internal": 1.663,
+   "external": 1.669,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.0,
+    1.0,
+    0.2
+   ],
+   "internal": 0.814,
+   "external": 1.07,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.0,
+    1.0,
+    0.4
+   ],
+   "internal": 0.814,
+   "external": 1.1,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.0,
+    1.0,
+    0.6
+   ],
+   "internal": 0.841,
+   "external": 1.154,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.0,
+    1.0,
+    0.8
+   ],
+   "internal": 1.133,
+   "external": 1.332,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.0,
+    2.0,
+    0.2
+   ],
+   "internal": 0.798,
+   "external": 1.062,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.0,
+    2.0,
+    0.4
+   ],
+   "internal": 0.814,
+   "external": 1.074,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.0,
+    2.0,
+    0.6
+   ],
+   "internal": 0.848,
+   "external": 1.105,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.0,
+    2.0,
+    0.8
+   ],
+   "internal": 0.933,
+   "external": 1.196,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.5,
+    0.03125,
+    0.2
+   ],
+   "internal": 0.752,
+   "external": 1.028,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.5,
+    0.03125,
+    0.4
+   ],
+   "internal": 0.979,
+   "external": 1.106,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.5,
+    0.03125,
+    0.6
+   ],
+   "internal": 1.543,
+   "external": 1.343,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.5,
+    0.03125,
+    0.8
+   ],
+   "internal": 3.257,
+   "external": 2.239,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.5,
+    0.0625,
+    0.2
+   ],
+   "internal": 0.752,
+   "external": 1.027,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.5,
+    0.0625,
+    0.4
+   ],
+   "internal": 0.947,
+   "external": 1.11,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.5,
+    0.0625,
+    0.6
+   ],
+   "internal": 1.526,
+   "external": 1.342,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.5,
+    0.0625,
+    0.8
+   ],
+   "internal": 3.191,
+   "external": 2.208,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.5,
+    0.125,
+    0.2
+   ],
+   "internal": 0.779,
+   "external": 1.023,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.5,
+    0.125,
+    0.4
+   ],
+   "internal": 0.873,
+   "external": 1.104,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.5,
+    0.125,
+    0.6
+   ],
+   "internal": 1.419,
+   "external": 1.322,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.5,
+    0.125,
+    0.8
+   ],
+   "internal": 2.977,
+   "external": 2.109,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.5,
+    0.25,
+    0.2
+   ],
+   "internal": 0.779,
+   "external": 1.025,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.5,
+    0.25,
+    0.4
+   ],
+   "internal": 0.765,
+   "external": 1.076,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.5,
+    0.25,
+    0.6
+   ],
+   "internal": 1.162,
+   "external": 1.261,
+   "pdf_page": 808
+  },
+  {
+   "ratios": [
+    2.5,
+    0.25,
+    0.8
+   ],
+   "internal": 2.432,
+   "external": 1.888,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    2.5,
+    0.5,
+    0.2
+   ],
+   "internal": 0.752,
+   "external": 1.017,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    2.5,
+    0.5,
+    0.4
+   ],
+   "internal": 0.765,
+   "external": 1.061,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    2.5,
+    0.5,
+    0.6
+   ],
+   "internal": 0.898,
+   "external": 1.15,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    2.5,
+    0.5,
+    0.8
+   ],
+   "internal": 1.49,
+   "external": 1.525,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    2.5,
+    1.0,
+    0.2
+   ],
+   "internal": 0.752,
+   "external": 1.005,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    2.5,
+    1.0,
+    0.4
+   ],
+   "internal": 0.772,
+   "external": 1.028,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    2.5,
+    1.0,
+    0.6
+   ],
+   "internal": 0.752,
+   "external": 1.071,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    2.5,
+    1.0,
+    0.8
+   ],
+   "internal": 1.01,
+   "external": 1.237,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    2.5,
+    2.0,
+    0.2
+   ],
+   "internal": 0.759,
+   "external": 0.997,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    2.5,
+    2.0,
+    0.4
+   ],
+   "internal": 0.772,
+   "external": 1.006,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    2.5,
+    2.0,
+    0.6
+   ],
+   "internal": 0.746,
+   "external": 1.027,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    2.5,
+    2.0,
+    0.8
+   ],
+   "internal": 0.765,
+   "external": 1.124,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    0.03125,
+    0.2
+   ],
+   "internal": 0.759,
+   "external": 0.98,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    0.03125,
+    0.4
+   ],
+   "internal": 0.882,
+   "external": 1.043,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    0.03125,
+    0.6
+   ],
+   "internal": 1.408,
+   "external": 1.201,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    0.03125,
+    0.8
+   ],
+   "internal": 2.943,
+   "external": 1.921,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    0.0625,
+    0.2
+   ],
+   "internal": 0.728,
+   "external": 0.979,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    0.0625,
+    0.4
+   ],
+   "internal": 0.86,
+   "external": 1.045,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    0.0625,
+    0.6
+   ],
+   "internal": 1.38,
+   "external": 1.203,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    0.0625,
+    0.8
+   ],
+   "internal": 2.879,
+   "external": 1.898,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    0.125,
+    0.2
+   ],
+   "internal": 0.752,
+   "external": 0.974,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    0.125,
+    0.4
+   ],
+   "internal": 0.796,
+   "external": 1.04,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    0.125,
+    0.6
+   ],
+   "internal": 1.278,
+   "external": 1.19,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    0.125,
+    0.8
+   ],
+   "internal": 2.689,
+   "external": 1.825,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    0.25,
+    0.2
+   ],
+   "internal": 0.752,
+   "external": 0.971,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    0.25,
+    0.4
+   ],
+   "internal": 0.74,
+   "external": 1.019,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    0.25,
+    0.6
+   ],
+   "internal": 1.053,
+   "external": 1.145,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    0.25,
+    0.8
+   ],
+   "internal": 2.21,
+   "external": 1.667,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    0.5,
+    0.2
+   ],
+   "internal": 0.728,
+   "external": 0.969,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    0.5,
+    0.4
+   ],
+   "internal": 0.74,
+   "external": 1.006,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    0.5,
+    0.6
+   ],
+   "internal": 0.823,
+   "external": 1.072,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    0.5,
+    0.8
+   ],
+   "internal": 1.371,
+   "external": 1.403,
+   "pdf_page": 809
+  },
+  {
+   "ratios": [
+    3.0,
+    1.0,
+    0.2
+   ],
+   "internal": 0.728,
+   "external": 0.961,
+   "pdf_page": 810
+  },
+  {
+   "ratios": [
+    3.0,
+    1.0,
+    0.4
+   ],
+   "internal": 0.74,
+   "external": 0.98,
+   "pdf_page": 810
+  },
+  {
+   "ratios": [
+    3.0,
+    1.0,
+    0.6
+   ],
+   "internal": 0.716,
+   "external": 1.016,
+   "pdf_page": 810
+  },
+  {
+   "ratios": [
+    3.0,
+    1.0,
+    0.8
+   ],
+   "internal": 0.894,
+   "external": 1.18,
+   "pdf_page": 810
+  },
+  {
+   "ratios": [
+    3.0,
+    2.0,
+    0.2
+   ],
+   "internal": 0.734,
+   "external": 0.955,
+   "pdf_page": 810
+  },
+  {
+   "ratios": [
+    3.0,
+    2.0,
+    0.4
+   ],
+   "internal": 0.74,
+   "external": 0.963,
+   "pdf_page": 810
+  },
+  {
+   "ratios": [
+    3.0,
+    2.0,
+    0.6
+   ],
+   "internal": 0.711,
+   "external": 0.976,
+   "pdf_page": 810
+  },
+  {
+   "ratios": [
+    3.0,
+    2.0,
+    0.8
+   ],
+   "internal": 0.711,
+   "external": 1.072,
+   "pdf_page": 810
+  }
+ ]
+}

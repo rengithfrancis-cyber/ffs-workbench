@@ -1,0 +1,95 @@
+{
+  "application_version": "0.8.0",
+  "engine_version": "0.5.0",
+  "recorded_at": "2026-10-15T07:33:47.508584+00:00",
+  "source": {
+    "path": "Demethanizer_Model-low-bound-indexing-method.pdf",
+    "sha256": "c68a71e5ef2e0762bdaa971a305f1292480ec2e004cb6d3dc10405569e04189c",
+    "visually_checked_pdf_pages": [
+      38,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89
+    ]
+  },
+  "checks": {
+    "python_tests_passed": 147,
+    "javascript_tests_passed": 33,
+    "changed_javascript_syntax": "passed",
+    "browser_tests_collected": 32,
+    "browser_execution_080": "not_run",
+    "independent_review": "pending",
+    "engineering_acceptance": "not_established"
+  },
+  "check_provenance": "Counts recorded from successful tool executions in this implementation turn; source snapshots and calculation records generated afterwards. Python verification used temporary databases; browser collection launched no server or browser.",
+  "previous_browser_report": {
+    "path": "test-results/results.json",
+    "sha256": "1d6316d9cc6316a298beb85d435dad717f6efbfffbd59eaaaaf755852181fbfc",
+    "stats": {
+      "startTime": "2026-10-15T07:15:58.302Z",
+      "duration": 44131.007,
+      "expected": 27,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "version": "0.7.0"
+  },
+  "calculation_records": {
+    "demethanizer-cd2-1": {
+      "path": ".work/verification/demethanizer-080-20261015/demethanizer-cd2-1.json",
+      "sha256": "fa52f9fac488be320373eeee8e63ed72e10d56a0cc75d695b12d30d7200935dd",
+      "input_hash": "3eb3dbfea408924babf4d4ce179493c689d79995ceb3ba2b5cf2319c77664a73"
+    },
+    "demethanizer-ab2-1": {
+      "path": ".work/verification/demethanizer-080-20261015/demethanizer-ab2-1.json",
+      "sha256": "51c63c52624d3a18953bb66b8deadd8d08d5f0bf520806f4d46f575565ae1310",
+      "input_hash": "ba98d7213acb891b2341eec1176b3392cb75309b5f3342901398c927235d119b"
+    }
+  },
+  "review_source_sha256": {
+    "backend/ffs/examples.py": "ddcb67bd8dc2dc7036026be83d5749d15e274ede13950e41680accfb6f123d05",
+    "backend/ffs/fad.py": "ca84cde4421004c160ec40777c932663ae35cf602e52e6726474ac8fe6ee58e5",
+    "backend/ffs/models.py": "f949a675b9fb9c456ac2120219ccdc6a3ee851302d486e0b760053c296baf286",
+    "backend/ffs/__init__.py": "09cd72d9481f6ed3fb48a8d15352085ee5b6c9fe1c8e9fc56fa6fea5fc004664",
+    "backend/app.py": "e9e89d01ab72969ef3b2b2f865cf5391cfaa20dd0da0fcb7e2af11fb4f74c232",
+    "web/app.js": "728f2cc74f7be20bbb0508162ff84666bbb68b1494487b547d3fadfc16898eaf",
+    "web/property-options.mjs": "b3c4424b75f42442f04bd65f01499effdb3ef82712d9dd7f9f849eea43ad47df",
+    "web/index.html": "055f532f8cd5892cc6555190a50716dda39abdf04459b32bd90006ebe3109b37",
+    "tests/test_demethanizer.py": "05c4ff9a5e0998ddf020ecdceefd7f896299fd04c8300460b27df77ad57af90b",
+    "tests/test_api.py": "a39ecbcc9cb7cee78dd83c78bc2cc0af3d8925e9327a6bc464ffc8f4a06af6fa",
+    "tests/test_property_options.mjs": "e6eba09b4d0586fbd6bed226924d5cf97d5cc456c5f128b70ba54bac3b1387cf",
+    "tests/browser/workflows.spec.cjs": "5c1985b879d92c13f9ee038958f1b3dd8eaae2c330fa68dc09f2512a91091d3e",
+    "package.json": "9712f4273dbdf1b9dc40a71dbdb0e6aedefc6cb86237e6261368f799ece8e961",
+    "package-lock.json": "d17c591b7792177cde18344855b4c76d63b1ac044695843ee4226ace9e89e4bc",
+    "README.md": "2b9336bb90a95f223df906d8bfa793d7679ddb52b36f5c11e70688d85faf3539",
+    "docs/DEMETHANIZER_INCREMENT.md": "348b223b03751a303e80dcd2e80c5d9bf40a2b5730f5fc3f6793a57aa215d194",
+    "docs/CLAUDE_REVIEW_080_HANDOFF.md": "aa8d45e6cc811874074070a1c585d94a43dd68dd2064b047a98817cf5a67474e",
+    "docs/VALIDATION.md": "f5edafea747d9c35af8270184a91e15dfac79dd3dd83d3b94147987b46a40dea",
+    "docs/IMPLEMENTATION_PLAN.md": "b1b03ce0ad67bbafc26d91fabe6d54cf157ba5a169e4d0fcf483f1fbe87b440f",
+    "docs/BROWSER_VERIFICATION.md": "66d68e532ed67c60f8ccdeafaea63d7a2eaf589cd2d6b5882815b0ca8a2e50fc",
+    "docs/SOURCE_REVIEW.md": "b7ae3e80899a69ce2e2805dabc84f3be29010a1eebc78a8b23b952c53e9573c8",
+    "docs/MATERIAL_STRESS_METHODS.md": "5a4eef62f8be633d6e1eaa50b43e058868f884b5a98463267bab51b3a7f6d868",
+    "docs/NEXT_INCREMENT.md": "ece672833ecbfe2dadb6d579fec1e5a7c6411b8ba1aceedcd55e0045630257ef"
+  },
+  "precision_notes": "See docs/DEMETHANIZER_INCREMENT.md; CD2-1 edge Kr is computed as 0.371349592, not replaced with the printed 0.3714.",
+  "subsequent_review": {
+    "evidence": "docs/evidence/browser-080-20261015.json",
+    "review_note": "docs/CLAUDE_REVIEW_080.md",
+    "browser_tests_passed": 32,
+    "browser_check": "closed for tested implementation",
+    "resolution": "docs/DEMETHANIZER_INCREMENT.md#review-findings-resolved",
+    "note": "Original checks and source hashes above record the pre-run implementation state. See subsequent evidence for the completed review and post-run cosmetic edit."
+  }
+}

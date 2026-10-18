@@ -1,0 +1,103 @@
+{
+  "captured_at_utc": "2026-10-17T14:09:06.417727+00:00",
+  "reviewer": "Codex",
+  "implementation_owner": "Claude",
+  "scope": "Focused independent review of 0.60-0.67 at frozen 0.67 plus recommendations for P1-1/D3, P1-4 and material-specific FAD.",
+  "target": "docs/evidence/applayout-0670.json",
+  "target_sha256": "0ce8e13a1eb9c7628e13861c6f5058d3377bef448f0bdf4fe045af173f1856dc",
+  "source_count": 405,
+  "frozen_hashes_verified_before_and_after": true,
+  "preceding_frozen_snapshots_verified": [
+    "hole-0600",
+    "ringvac-0610",
+    "corner-0620",
+    "level3-0630",
+    "tooltabs-0640",
+    "headerstatus-0650",
+    "sidebar-0660",
+    "applayout-0670"
+  ],
+  "initial_root_divergence": [
+    "docs/ENGINEERING_DECISIONS_REGISTER.md"
+  ],
+  "isolated_source": "/private/tmp/ffs-codex-review-0670-6ecbcty6/source",
+  "checks": {
+    "python_passed": 562,
+    "javascript_passed": 59,
+    "api_contracts_passed": 9,
+    "recorded_browser_passed": 114,
+    "recorded_empty_error_logs": 114,
+    "new_live_browser_run": false,
+    "source_pdf_pages_rendered_and_visually_inspected": [
+      473,
+      539,
+      540,
+      541,
+      542,
+      543,
+      544,
+      545,
+      559,
+      784,
+      785,
+      789,
+      827,
+      828,
+      829,
+      830
+    ]
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "summary": "Hole corner-crack alpha=1 returns HTTP 500 instead of an explicit unsupported/reference-ligament refusal."
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "summary": "External vacuum ring uses the internal-pressure hoop term in reference stress; squared-term rationale is not sign-invariant and conflicts with Eq. 9C.83."
+    }
+  ],
+  "engineering_question": {
+    "id": "Q1",
+    "summary": "Reconcile n=1 instruction in finite-width Eq. 9B.117 with the two-crack baseline used before the one-crack multiplier."
+  },
+  "policy_recommendations": "Proposed reviewer recommendations only, not owner engineering approval or a change of implementation ownership.",
+  "limits": [
+    "Focused source/code review, not complete engineering qualification of every equation/domain.",
+    "No fresh browser or generated-report PDF visual run.",
+    "EDR triage is not engineering acceptance; source publication/corrections remain unresolved."
+  ],
+  "artifact_hashes": {
+    ".work/verification/codex-review-0670/browser-check.json": "6baa53398a4ed42f3b4beee0aa67cf7b2292e9db2dd64782f29ecf06a1bd4737",
+    ".work/verification/codex-review-0670/contracts.log": "b3aebab443fcdd952d13550a76a58dd3a0530ee55bfc0651edf1dcb494bb5405",
+    ".work/verification/codex-review-0670/javascript-tests.log": "6ce7b0501a2e7977908a302d42befe860ebd52ce07ac5090bb013e46b9f5e11f",
+    ".work/verification/codex-review-0670/manifest.json": "b111b8a9889b8bfa40eb11140f0f12ff1f7cf03d46dfb4079074cf0da6538cc4",
+    ".work/verification/codex-review-0670/probe.py": "d192a07e9e74a760836e11d7e04b422f44c266ada6b863a846f16ce347374acb",
+    ".work/verification/codex-review-0670/probes.json": "319e5f0b2039ad46582c59af315adeef834a2b4ea56eecda6f1a99d39713d479",
+    ".work/verification/codex-review-0670/python-tests.log": "abf5391085dedc19bde91f1c318106ba3fad14fb458ce152c066a5688a245c79",
+    ".work/verification/codex-review-0670/recorded-browser-results.json": "8eab0118eaff5ffc8e30b9a3ad079d370f8092f24b9737adfe01b79a7e7fc7d7",
+    ".work/verification/codex-review-0670/render-source.log": "48da8e624476f9520269f655cb25f30ee20c9dcf5f33ab6bf7b6da9ad47a6ce6",
+    ".work/verification/codex-review-0670/render-source.swift": "429c339a20c4138d4aab20cfb05b8aa1f4ce0e2cee47a54e61e953735c84f13d",
+    ".work/verification/codex-review-0670/source-page-473.png": "5e7a23c5ef12f7d8730eba5bd22b28a60487d89dd3b6fc7d33432061f2f59985",
+    ".work/verification/codex-review-0670/source-page-539.png": "e43975864e5bed1c862064b5790e7f783bc7e957923eb9e44a8f56dd653e241b",
+    ".work/verification/codex-review-0670/source-page-540.png": "ee77109dcbbe5dac1d25e3a18cf0ad9a991af76d1297246a55dfab2a8ec2e5d5",
+    ".work/verification/codex-review-0670/source-page-541.png": "5e3e18d2f7abc6a9bde3103a34fb3abdac8d752f13ff4d13292f34fdfac12d77",
+    ".work/verification/codex-review-0670/source-page-542.png": "e41262ade6bf14eff89bb868eba2b2b96690cbf077c20d5c2ec001621d1a3fd0",
+    ".work/verification/codex-review-0670/source-page-543.png": "d3232518704757db9653ecb813dd6f56b78e22aea841ceedc2d19f81ea0f19e1",
+    ".work/verification/codex-review-0670/source-page-544.png": "75452edb881095199db5eac736ebb1e30ac7ad751c7640137ce1fbb18bc35ee1",
+    ".work/verification/codex-review-0670/source-page-545.png": "8567e536960288d011bfa22167e1862cbc7f403b286b284841741452d5945335",
+    ".work/verification/codex-review-0670/source-page-559.png": "9f93eede6849dd17635437202bf015d219a91a5b055847bc9c04575dfedffbc1",
+    ".work/verification/codex-review-0670/source-page-784.png": "b1dfddf640a67429e43860c77085aa0c3476a5b77adcc3c5064d5fa699832d05",
+    ".work/verification/codex-review-0670/source-page-785.png": "6f50700504474d6482d0f56f808dfc8339786028a287e85a0c15a91607de124a",
+    ".work/verification/codex-review-0670/source-page-789.png": "c7534f4427583550c6e1f876a21ec2d26456dd92a950b1157a1faeffb55ef044",
+    ".work/verification/codex-review-0670/source-page-827.png": "aa3935ee80c44446c62d9526d1635c5e9282bf71a88254c408726334ccaefc78",
+    ".work/verification/codex-review-0670/source-page-828.png": "36db0e7e8659c351294bf57ede2cdff77540674d1a8836e736f8cbace0575f28",
+    ".work/verification/codex-review-0670/source-page-829.png": "b22998e5791a68f23c9dcf0d55d86b6132c9999b84df74f42278219bc9b544e0",
+    ".work/verification/codex-review-0670/source-page-830.png": "b5151a1ec7c36645235e02532d52494ae5c42c6414b8f1ad436a0d25382a2296",
+    ".work/verification/codex-review-0670/source-probes.json": "84884f07ea9999cdea35834f170201cea3ce7dd7dd297749fcad83d18ea8e1ac",
+    ".work/verification/codex-review-0670/source-probes.py": "6522f9e01023f56cb7a3306ea760234a5b69ff6f317fee1210010c870635f440",
+    ".work/verification/codex-review-0670/write-review.py": "202aab585bbd6711190cb57adf5a170af7d8d248a956edd97e60e6e8104b3af9"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "reviewed_at_utc": "2026-10-17T16:14:51.821059+00:00",
+  "application_version": "0.73.0",
+  "engine_version": "0.32.1",
+  "review_type": "Independent read-only correctness and integration review; not engineering acceptance",
+  "implementation_owner": "Claude",
+  "reviewer": "Codex",
+  "manifests": [
+    "docs/evidence/reviewfix-0680.json",
+    "docs/evidence/formatting-0690.json",
+    "docs/evidence/disclosure-0700.json",
+    "docs/evidence/toolruns-0710.json",
+    "docs/evidence/materialfad-0720.json",
+    "docs/evidence/methodbui-0730.json"
+  ],
+  "snapshot_verification": {
+    "reviewfix-0680": {
+      "files": 409,
+      "mismatches": []
+    },
+    "formatting-0690": {
+      "files": 412,
+      "mismatches": []
+    },
+    "disclosure-0700": {
+      "files": 414,
+      "mismatches": []
+    },
+    "toolruns-0710": {
+      "files": 420,
+      "mismatches": []
+    },
+    "materialfad-0720": {
+      "files": 425,
+      "mismatches": []
+    },
+    "methodbui-0730": {
+      "files": 429,
+      "mismatches": []
+    },
+    "working_tree_differences": []
+  },
+  "post_review_working_tree_differences": [
+    "README.md",
+    "backend/app.py",
+    "docs/ENGINEERING_DECISIONS_REGISTER.md",
+    "docs/NEXT_INCREMENT.md",
+    "package-lock.json",
+    "package.json",
+    "tests/browser/crack-growth.spec.cjs",
+    "web/app.js"
+  ],
+  "source_pdf_sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
+  "source_pdf_pages_visually_inspected": [
+    150,
+    152,
+    473,
+    515
+  ],
+  "independent_checks": {
+    "python": 583,
+    "javascript": 62,
+    "frontend_api_contracts": 9,
+    "material_math": {
+      "independent_samples": 2000,
+      "max_absolute_ordinate_error": 2.220446049250313e-14,
+      "engine_us_limit": 0.8392486725446353,
+      "engine_si_limit": 0.8392486725446353,
+      "engine_si_status": "outside_envelope"
+    },
+    "probes": ".work/verification/codex-review-0730/probe-results.json"
+  },
+  "browser": {
+    "independently_rerun": false,
+    "reason": "Review execution restrictions: no live browser/server or alternate route. Archived results inspected only.",
+    "stats": {
+      "startTime": "2026-10-17T15:39:14.756Z",
+      "duration": 188949.74300000002,
+      "expected": 116,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "results": 116,
+    "empty_browser_error_logs": 116,
+    "nonempty_logs": [],
+    "runner_errors": []
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "title": "Method B engineering report draws and labels the general FAD",
+      "files": [
+        "backend/engineering_report.py:526",
+        "backend/engineering_report.py:531",
+        "backend/figures.py:771"
+      ]
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "title": "Saved-tool printable report omits structured requests and results",
+      "files": [
+        "backend/tool_report.py:24",
+        "backend/tool_report.py:62"
+      ]
+    }
+  ],
+  "artifacts": ".work/verification/codex-review-0730",
+  "isolated_source": "/private/tmp/ffs-codex-review-0730-_n_djow2/source",
+  "limitations": [
+    "No new live browser run or printed-PDF layout review.",
+    "No exhaustive review of all 176 EDR entries.",
+    "No full Part 9 applicability or engineering acceptance determination."
+  ],
+  "concurrent_work": "Working tree advanced to 0.73.1 during review; checks and findings apply only to the isolated frozen 0.73.0 source. Report modules unchanged at post-check."
+}

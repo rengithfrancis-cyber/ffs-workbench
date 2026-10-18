@@ -1,0 +1,31 @@
+const {test,expect,openExample,runCurrent,tab}=require('./fixtures.cjs');
+
+test('primary stress profile is built from Lamé or from points, applied to σ0–σ4 and recorded with the run',async({page})=>{
+  await openExample(page,'demethanizer-cd1-1');
+  await tab(page,'Method & coefficients');await page.locator('#coefficient-mode').selectOption('table_9b');
+  await tab(page,'Assessment');
+  await expect(page.locator('#profile-basis')).toContainText('entered directly');
+  await page.locator('#profile-open').click();
+  await page.locator('#profile-method').selectOption('lame');
+  await page.locator('#profile-source').fill('Elastic Lamé at design pressure');
+  await page.locator('#profile-build').click();
+  await expect(page.locator('#profile-result')).toContainText('Membrane check');
+  await expect(page.locator('svg.profile-fit')).toHaveCount(1);
+  await page.locator('#profile-apply').click();
+  await expect(page.locator('#profile-basis')).toContainText('Lamé hoop stress');
+  expect(Number(await page.locator('#stress_0').inputValue())).toBeCloseTo(23187.27,1);
+  const lame=await runCurrent(page);
+  expect(lame.primary_profile.method).toBe('lame');expect(lame.primary_profile.matches_inputs).toBe(true);
+  await page.locator('#profile-open').click();
+  await page.locator('#profile-points').fill('0 33000\n0.2 31800\n0.4 30700\n0.6 29700\n0.8 28800\n1.0 28000');
+  await page.locator('#profile-build').click();
+  await expect(page.locator('#profile-result')).toContainText('6 points');
+  await page.locator('#profile-apply').click();
+  const fitted=await runCurrent(page);
+  expect(fitted.primary_profile.method).toBe('points');expect(fitted.primary_profile.matches_inputs).toBe(true);
+  await page.locator('#stress_1').fill('-15000');
+  await expect(page.locator('#profile-basis')).toContainText('cleared');
+  const edited=await runCurrent(page);expect(edited.primary_profile).toBeUndefined();
+  await page.locator('#profile-open').click();await page.locator('#profile-points').fill('0 1\n1 2');await page.locator('#profile-build').click();
+  await expect(page.locator('#profile-error')).toContainText('5');
+});

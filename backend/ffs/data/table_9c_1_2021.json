@@ -1,0 +1,224 @@
+{
+ "id": "api-579-2021-table-9c.1",
+ "version": "1.0.0",
+ "table": "9C.1",
+ "title": "Reference Stress Geometry Factor \u2013 Infinite Length Axial Crack in a Cylinder",
+ "source": {
+  "id": "api-579-2021-user-copy",
+  "filename": "API 579-ASME-FFS-1_2021.pdf",
+  "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
+  "pdf_pages": [
+   805,
+   805
+  ],
+  "printed_pages": [
+   "9C-33"
+  ],
+  "clause": "9C.14 (PDF 799-800); Eq. 9C.124",
+  "publication_status": "unverified",
+  "errata_status": "not_verified"
+ },
+ "axis_order": [
+  "t_over_ri",
+  "a_over_t"
+ ],
+ "axes": [
+  [
+   1,
+   1.5,
+   2,
+   2.5,
+   3
+  ],
+  [
+   0.2,
+   0.4,
+   0.6,
+   0.8
+  ]
+ ],
+ "interpolation": "Bilinear interpolation over adjacent nodes; project choice pending approval.",
+ "verification": "text_layer_transcription_checked_against_render_independent_review_pending",
+ "nodes": [
+  {
+   "ratios": [
+    1.0,
+    0.2
+   ],
+   "internal": 1.461,
+   "external": 1.588,
+   "pdf_page": 805
+  },
+  {
+   "ratios": [
+    1.0,
+    0.4
+   ],
+   "internal": 1.915,
+   "external": 1.951,
+   "pdf_page": 805
+  },
+  {
+   "ratios": [
+    1.0,
+    0.6
+   ],
+   "internal": 2.916,
+   "external": 2.746,
+   "pdf_page": 805
+  },
+  {
+   "ratios": [
+    1.0,
+    0.8
+   ],
+   "internal": 5.941,
+   "external": 5.096,
+   "pdf_page": 805
+  },
+  {
+   "ratios": [
+    1.5,
+    0.2
+   ],
+   "internal": 1.087,
+   "external": 1.284,
+   "pdf_page": 805
+  },
+  {
+   "ratios": [
+    1.5,
+    0.4
+   ],
+   "internal": 1.425,
+   "external": 1.465,
+   "pdf_page": 805
+  },
+  {
+   "ratios": [
+    1.5,
+    0.6
+   ],
+   "internal": 2.193,
+   "external": 1.978,
+   "pdf_page": 805
+  },
+  {
+   "ratios": [
+    1.5,
+    0.8
+   ],
+   "internal": 4.578,
+   "external": 3.588,
+   "pdf_page": 805
+  },
+  {
+   "ratios": [
+    2.0,
+    0.2
+   ],
+   "internal": 0.789,
+   "external": 1.158,
+   "pdf_page": 805
+  },
+  {
+   "ratios": [
+    2.0,
+    0.4
+   ],
+   "internal": 1.182,
+   "external": 1.249,
+   "pdf_page": 805
+  },
+  {
+   "ratios": [
+    2.0,
+    0.6
+   ],
+   "internal": 1.823,
+   "external": 1.589,
+   "pdf_page": 805
+  },
+  {
+   "ratios": [
+    2.0,
+    0.8
+   ],
+   "internal": 3.847,
+   "external": 2.766,
+   "pdf_page": 805
+  },
+  {
+   "ratios": [
+    2.5,
+    0.2
+   ],
+   "internal": 0.694,
+   "external": 1.082,
+   "pdf_page": 805
+  },
+  {
+   "ratios": [
+    2.5,
+    0.4
+   ],
+   "internal": 1.034,
+   "external": 1.144,
+   "pdf_page": 805
+  },
+  {
+   "ratios": [
+    2.5,
+    0.6
+   ],
+   "internal": 1.6,
+   "external": 1.36,
+   "pdf_page": 805
+  },
+  {
+   "ratios": [
+    2.5,
+    0.8
+   ],
+   "internal": 3.394,
+   "external": 2.273,
+   "pdf_page": 805
+  },
+  {
+   "ratios": [
+    3.0,
+    0.2
+   ],
+   "internal": 0.631,
+   "external": 1.027,
+   "pdf_page": 805
+  },
+  {
+   "ratios": [
+    3.0,
+    0.4
+   ],
+   "internal": 0.931,
+   "external": 1.074,
+   "pdf_page": 805
+  },
+  {
+   "ratios": [
+    3.0,
+    0.6
+   ],
+   "internal": 1.462,
+   "external": 1.218,
+   "pdf_page": 805
+  },
+  {
+   "ratios": [
+    3.0,
+    0.8
+   ],
+   "internal": 3.074,
+   "external": 1.933,
+   "pdf_page": 805
+  }
+ ]
+}

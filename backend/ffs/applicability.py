@@ -1,0 +1,656 @@
+"""Versioned, conservative screening for the implemented cylinder branches.
+
+This register is not a complete transcription of the governing standard. Its
+unresolved source gate cannot be satisfied by a client declaration or review.
+"""
+import hashlib
+import json
+import math
+
+from . import EDITION, ENGINE_VERSION, STANDARD
+from .characterization import evaluate_request as characterization_record
+from .coefficients import resolve_coefficients
+from .examples import EXAMPLES
+from .infinite_crack import infinite_spec, solve, validate_infinite_selection
+from .through_wall import influence as through_wall_influence
+from .through_wall_engine import validate_through_wall_selection
+from . import circumferential as circumferential_solution
+from .circumferential_engine import spec as circumferential_spec, validate_circumferential_selection
+from . import sphere as sphere_solution
+from .sphere_engine import spec as sphere_spec, validate_sphere_selection
+from . import plate as plate_solution
+from .plate_engine import spec as plate_spec, validate_plate_selection
+from . import embedded as embedded_solution
+from .embedded_engine import spec as embedded_spec, validate_embedded_selection
+from . import nozzle as nozzle_solution
+from .nozzle_engine import spec as nozzle_spec, validate_nozzle_selection
+from . import bar as bar_solution
+from .bar_engine import spec as bar_spec, validate_bar_selection
+from . import ring as ring_solution
+from .ring_engine import spec as ring_spec, validate_ring_selection
+from . import fillet as fillet_solution
+from .fillet_engine import spec as fillet_spec, validate_fillet_selection
+from .properties import resolve_properties
+from .units import to_us
+from .source_registry import GOVERNING_SOURCE
+
+REGISTER_VERSION = '0.20.0'
+DECLARATION_FIELDS = [
+    {'id': 'assessment_level', 'title': 'Assessment level', 'supported': 'level_2',
+     'choices': [('unknown', 'Not established'), ('level_2', 'Level 2'), ('other', 'Other level')]},
+    {'id': 'component', 'title': 'Component geometry', 'supported': 'cylinder',
+     'choices': [('unknown', 'Not established'), ('cylinder', 'Cylinder'), ('sphere', 'Sphere'), ('plate', 'Flat plate'), ('nozzle', 'Nozzle (inside corner)'), ('bar', 'Round bar'), ('bolt', 'Bolt'), ('ring_stiffened', 'Ring-stiffened cylinder'), ('fillet_tee', 'Fillet-welded tee joint'), ('other', 'Other geometry')]},
+    {'id': 'crack_surface', 'title': 'Crack surface', 'supported_by_example': True,
+     'choices': [('unknown', 'Not established'), ('inside', 'Inside surface'), ('outside', 'Outside surface'), ('through_wall', 'Through wall'), ('embedded', 'Embedded'), ('corner', 'Inside corner (nozzle)')]},
+    {'id': 'orientation', 'title': 'Crack orientation', 'supported': 'longitudinal',
+     'choices': [('unknown', 'Not established'), ('longitudinal', 'Longitudinal'), ('circumferential', 'Circumferential'), ('other', 'Other orientation')]},
+    {'id': 'crack_shape', 'title': 'Crack shape', 'supported': 'semi_elliptical',
+     'note': 'Infinite-length mode requires infinite_length (KCSCLL1/KCSCLL2); through-wall mode requires through_wall (KCTCL); '
+             'a 360° circumferential crack requires full_circumference (KCSCCL1/KCSCCL2).',
+     'choices': [('unknown', 'Not established'), ('semi_elliptical', 'Semi-elliptical'), ('infinite_length', 'Infinite length (long axial)'),
+                 ('full_circumference', '360° (full circumference)'), ('elliptical', 'Elliptical (embedded)'), ('quarter_circular', 'Quarter-circular (corner)'), ('straight_front', 'Straight front (bar)'), ('semi_circular', 'Semi-circular (bar)'), ('through_wall', 'Through-wall'), ('other', 'Other shape')]},
+    {'id': 'stress_coordinate', 'title': 'Imported stress coordinate', 'supported_by_example': True,
+     'choices': [('unknown', 'Not established'), ('inside_x_over_t', 'Inside origin, x/t'),
+                 ('source_report_polynomial', 'Reported polynomial only · physical origin unverified'), ('other', 'Other coordinate')]},
+    {'id': 'material_family', 'title': 'Material family for indexed or Master Curve toughness', 'supported': 'ferritic',
+     'choices': [('unknown', 'Not established'), ('ferritic', 'Ferritic'), ('other', 'Other material')]},
+    {'id': 'weld_condition', 'title': 'Weld condition for Example 9.5 residual method', 'supported': 'as_welded_longitudinal_parallel',
+     'choices': [('unknown', 'Not established'), ('as_welded_longitudinal_parallel', 'No PWHT; full-penetration longitudinal seam; parallel flaw'), ('pwht', 'PWHT'), ('other', 'Other weld condition')]},
+    {'id': 'design_basis', 'supported': 'part_2_2_2_3', 'title': 'Original design criteria · 9.2.2(a)', 'group': 'part_9_eligibility',
+     'choices': [('unknown', 'Not established'), ('part_2_2_2_3', 'Per Part 2, 2.2.3'), ('other', 'Not per Part 2, 2.2.3')]},
+    {'id': 'creep_range', 'supported': 'below_creep_range', 'title': 'Creep range · 9.2.2(b)', 'group': 'part_9_eligibility',
+     'choices': [('unknown', 'Not established'), ('below_creep_range', 'Below the creep range (Part 4, 4.2.3)'), ('in_creep_range', 'Operating in the creep range')]},
+    {'id': 'dynamic_loading', 'supported': 'not_significant', 'title': 'Dynamic loading · 9.2.2(c)', 'group': 'part_9_eligibility',
+     'choices': [('unknown', 'Not established'), ('not_significant', 'Not significant'), ('significant', 'Significant (earthquake, impact, water hammer …)')]},
+    {'id': 'crack_growth', 'supported': 'no_growth_expected', 'title': 'Crack growth in service · 9.2.2(d)', 'group': 'part_9_eligibility',
+     'choices': [('unknown', 'Not established'), ('no_growth_expected', 'No growth expected'), ('growth_expected', 'Growth expected in service')]},
+]
+# 9.2.2(a)-(d), supplied 2021 PDF 457: explicit conditions for both Level 1 and Level 2.
+# A declared failure blocks calculation; the application does not verify the evidence.
+PART9_CONDITIONS = [
+    ('design_basis', 'Original design criteria', 'part_2_2_2_3', '9.2.2(a)',
+     'The Level 1 and Level 2 procedures apply only if the original design criteria were in accordance with Part 2, 2.2.3.'),
+    ('creep_range', 'Not operating in the creep range', 'below_creep_range', '9.2.2(b)',
+     'The Level 1 and Level 2 procedures do not apply to components operating in the creep range (Part 4, 4.2.3).'),
+    ('dynamic_loading', 'Dynamic loading effects not significant', 'not_significant', '9.2.2(c)',
+     'The Level 1 and Level 2 procedures do not apply where dynamic loading effects are significant.'),
+    ('crack_growth', 'No crack growth in service', 'no_growth_expected', '9.2.2(d)',
+     'A flaw expected to grow should be evaluated with a Level 3 Assessment and a remaining-life evaluation (9.5); neither is implemented.'),
+]
+# Numerical declaration rendered separately from the choice lists (input length unit).
+NUMERIC_DECLARATIONS = [
+    {'id': 'discontinuity_distance', 'title': 'Distance to nearest major structural discontinuity, Lmsd',
+     'group': 'part_9_eligibility', 'quantity': 'length', 'reference': '9.2.2(e)(1)(v), PDF 457'}]
+CROSS_REFERENCE_NOTE = (
+    '9.4.3.1 (PDF 469) states that the Level 2 Assessment applies to components and loading conditions satisfying 9.2.2(e)(1), '
+    'which 9.2.2(e) introduces as Level 1 limits (PDF 457). Read literally, Level 2 is limited to these geometries. That reading '
+    'conflicts with Level 2 solution domains (for example Table 9B.12 to t/Ri = 3) and with the supplied Demethanizer Level 2 '
+    'assessments (t > 1.5 in, Lmsd = 0); PTB-14:2023 Example 9.5 checks the limits only as Level 1 conditions. The interpretation '
+    'is unresolved: the literal check is reported, cannot be closed by a review, and does not block numerical calculation.')
+CROSS_REFERENCE_SOURCE = 'Supplied 2021 9.4.3.1 (PDF 469) → 9.2.2(e)(1) (PDF 457); literal reading, interpretation unresolved'
+REVIEW_RULES = [
+    {'id': 'inspection', 'title': 'Inspection, flaw sizing and thickness basis',
+     'reference': 'Supplied 2021 Part 9, 9.3.6–9.3.7; full mapping and publication status under review',
+     'requirement': 'Record inspection method, sizing uncertainty, assessment thickness and treatment of corrosion allowances.'},
+    {'id': 'flaw_interaction', 'title': 'Flaw interaction and characterization',
+     'reference': 'Supplied 2021 Part 9, 9.3.6; full characterization mapping under review',
+     'requirement': 'Review nearby flaws, interaction/grouping and the represented semi-elliptical dimensions.'},
+    {'id': 'discontinuities', 'title': 'Structural discontinuities',
+     'reference': 'Supplied 2021, 9.2.2(e)(1)(v) (PDF 457) and 9.4.3.1 (PDF 469); Lmsd distance checked separately',
+     'requirement': 'Establish whether the selected cylinder solution represents the flaw location and any nearby nozzle, junction or other discontinuity. The recorded Lmsd distance check does not establish this.'},
+    {'id': 'load_classification', 'title': 'Loading and stress-coordinate evidence',
+     'reference': 'PTB-14:2023 p. 9-16; Demethanizer printed pp. 18–22',
+     'requirement': 'Review load cases, primary/secondary/residual classification, polynomial origin and crack-face pressure. The pressure branch uses pressure as its primary load.'},
+    {'id': 'material_basis', 'title': 'Strength and toughness applicability',
+     'reference': '9F.4.2 as reproduced in PTB-14:2023 p. 9-17; full conditions pending',
+     'requirement': 'Record material condition, temperature-dependent strength evidence, toughness/curve choice, Tref and any required upper-shelf limit.'},
+    {'id': 'coefficient_evidence', 'title': 'Coefficient and interaction data review',
+     'reference': 'Supplied 2021 Tables 9B.12 / 9B.13 / 9.3; table transcription and independent review are separate',
+     'requirement': 'Independently check coefficient provenance, geometry/domain, interpolation and the base/edge interaction lookups.'},
+    {'id': 'reference_stress', 'title': 'Reference-stress branch and FAD choices',
+     'reference': 'Supplied 2021 9C.2.3, 9C.5.10–11, 9C.14; PDF 776–778, 785, 790, 799–800',
+     'requirement': 'Review net-section/collapse branch, rectangular-area correction, bending treatment, shell versus heavy-wall method, crack-tip constraints and the FAD cut-off. Full 9B.187 mode uses 9C.85 with Pb = p/2 for t/Ri < 1 and Eq. 9C.124 / Table 9C.2 (interpolated F_ref) for 1 ≤ t/Ri ≤ 3; the change of method at t/Ri = 1 is discontinuous.'},
+    {'id': 'service_conditions', 'title': 'Service conditions and assessment interval',
+     'reference': 'Supplied 2021, 9.2.3 and 9.5; 9.2.2(a)-(d) are separate declarations; referenced dependencies under review',
+     'requirement': 'Review temperature regime, damage mechanism, operating envelope, crack-growth requirements and intended assessment interval, including the evidence behind the 9.2.2(a)-(d) declarations.'},
+    {'id': 'independent_review', 'title': 'Independent engineering review',
+     'reference': 'Project release requirement; not an authenticated approval signature',
+     'requirement': 'Record the independent reviewer and the calculation/evidence package reviewed. This record does not confer equipment acceptance.'},
+]
+
+
+def default_option_keys(request):
+    """Request options left at their defaults are omitted from records, so earlier payload shapes are unchanged."""
+    keys = set()
+    if request.crack_length == 'finite':
+        keys.add('crack_length')
+    if request.crack_type == 'surface':
+        keys.add('crack_type')
+    if request.lbb is None:
+        keys.add('lbb')
+    if request.fad_curve is None:
+        keys.add('fad_curve')
+    if request.component is None:
+        keys.add('component')
+    if getattr(request, 'tee_junction', None) is None:
+        keys.add('tee_junction')
+    if getattr(request, 'material_reference', None) is None:
+        keys.add('material_reference')
+    if getattr(request, 'load_cases', None) is None:
+        keys.add('load_cases')
+    if getattr(request, 'solution_selection', None) is None:
+        keys.add('solution_selection')
+    if getattr(request, 'ductile_tearing', None) is None:
+        keys.add('ductile_tearing')
+    if getattr(request, 'level3', None) is None:
+        keys.add('level3')
+    if request.primary_profile is None:
+        keys.add('primary_profile')
+    if request.circumferential is None:
+        keys.add('circumferential')
+    if request.remaining_life is None:
+        keys.add('remaining_life')
+    if request.sphere is None:
+        keys.add('sphere')
+    if request.plate is None:
+        keys.add('plate')
+    if request.embedded is None:
+        keys.add('embedded')
+    if request.nozzle is None:
+        keys.add('nozzle')
+    if request.bar is None:
+        keys.add('bar')
+    if request.ring is None:
+        keys.add('ring')
+    if request.fillet is None:
+        keys.add('fillet')
+    return keys
+
+
+def scope_fingerprint(request):
+    # Exact input snapshot, deliberately conservative. Even a unit-system change
+    # requires reconfirmation; reviews themselves are excluded to avoid cycles.
+    payload = request.model_dump(exclude={'applicability'} | default_option_keys(request))
+    payload['declarations'] = request.applicability.declarations.model_dump()
+    payload['register_version'] = REGISTER_VERSION
+    payload['engine_version'] = ENGINE_VERSION
+    payload['standard'] = STANDARD
+    payload['edition'] = EDITION
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, allow_nan=False).encode()).hexdigest()
+
+
+def evaluate_applicability(request, result=None):
+    example = EXAMPLES[request.example_id]
+    scope = scope_fingerprint(request)
+    rows = []
+
+    def add(key, title, status, reason, reference, kind='automatic', **extra):
+        rows.append({'id': key, 'title': title, 'status': status, 'reason': reason,
+                     'reference': reference, 'kind': kind, **extra})
+
+    declarations = request.applicability.declarations
+    circ = request.circumferential
+    sph = request.sphere
+    plt = request.plate
+    emb = request.embedded
+    noz = request.nozzle
+    bar = request.bar
+    rng = request.ring
+    fwj = request.fillet
+    requirements = [('assessment_level', 'Assessment level', 'level_2'),
+                    ('component', 'Component geometry', 'fillet_tee' if fwj else 'ring_stiffened' if rng else ('bolt' if bar.shape == 'bolt' else 'bar') if bar else 'nozzle' if noz else emb.component if emb else 'plate' if plt else 'sphere' if sph else 'cylinder'),
+                    ('crack_surface', 'Crack surface', circ.surface if circ else 'through_wall' if request.crack_type == 'through_wall' else example['surface']),
+                    ('orientation', 'Crack orientation', 'circumferential' if circ else 'longitudinal'),
+                    ('crack_shape', 'Crack shape', ('full_circumference' if circ.shape == '360' else 'semi_elliptical') if circ else
+                     'through_wall' if request.crack_type == 'through_wall' else
+                     'infinite_length' if request.crack_length == 'infinite' else 'semi_elliptical')]
+    if sph:
+        tw = sph.shape == 'through_wall'
+        requirements = [r for r in requirements if r[0] not in ('crack_surface', 'orientation', 'crack_shape')]
+        requirements += [('crack_surface', 'Crack surface', 'through_wall' if tw else sph.surface),
+                         ('crack_shape', 'Crack shape', 'through_wall' if tw else 'full_circumference' if sph.shape == '360' else 'semi_elliptical')]
+        if not tw:
+            requirements.append(('orientation', 'Crack orientation', 'circumferential'))
+    if emb:
+        requirements = [r for r in requirements if r[0] not in ('crack_surface', 'orientation', 'crack_shape')]
+        requirements += [('crack_surface', 'Crack surface', 'embedded'), ('crack_shape', 'Crack shape', 'infinite_length' if emb.shape == 'infinite' else 'elliptical')]
+        if emb.component != 'plate':
+            requirements.append(('orientation', 'Crack orientation', 'circumferential' if emb.component == 'sphere' else emb.orientation))
+    if fwj:
+        requirements = [r for r in requirements if r[0] not in ('crack_surface', 'orientation', 'crack_shape')]
+        requirements.append(('crack_shape', 'Crack shape', 'semi_elliptical'))
+    if rng:
+        requirements = [r for r in requirements if r[0] not in ('crack_surface', 'orientation', 'crack_shape')]
+        requirements += [('crack_surface', 'Crack surface', 'inside'), ('orientation', 'Crack orientation', 'circumferential'),
+                         ('crack_shape', 'Crack shape', 'full_circumference')]
+    if bar:
+        # The bolt solution covers semi-circular and straight-front cracks, so no crack shape is required for a bolt (EDR-C61).
+        requirements = [r for r in requirements if r[0] not in ('crack_surface', 'orientation', 'crack_shape')]
+        requirements.append(('crack_surface', 'Crack surface', 'outside'))
+        if bar.shape != 'bolt':
+            requirements.append(('crack_shape', 'Crack shape', {'360': 'full_circumference', 'straight': 'straight_front', 'semi_circular': 'semi_circular'}[bar.shape]))
+    if noz:
+        requirements = [r for r in requirements if r[0] not in ('crack_surface', 'orientation', 'crack_shape')]
+        requirements += [('crack_surface', 'Crack surface', 'corner'), ('crack_shape', 'Crack shape', 'quarter_circular')]
+    if plt:
+        requirements = [r for r in requirements if r[0] not in ('crack_surface', 'orientation', 'crack_shape')]
+        requirements.append(('crack_shape', 'Crack shape', {'through_wall': 'through_wall', 'infinite': 'infinite_length', 'semi_elliptical': 'semi_elliptical'}[plt.shape]))
+        if plt.shape == 'through_wall':
+            requirements.append(('crack_surface', 'Crack surface', 'through_wall'))
+    if (example['method'] == 'KCSCLE2' and circ is None and sph is None and plt is None and emb is None and noz is None and bar is None and rng is None and fwj is None) or any(getattr(request.stress_profiles, k).mode == 'polynomial' for k in ('residual', 'secondary')):
+        requirements.append(('stress_coordinate', 'Stress coordinate', example['stress_coordinate']))
+    if request.material.mode in ('indexed_curve', 'master_curve'):
+        requirements.append(('material_family', 'Ferritic material family for the toughness curve', 'ferritic'))
+    if request.stress_profiles.residual.mode == 'weld_9_5':
+        requirements.append(('weld_condition', 'Selected weld configuration', 'as_welded_longitudinal_parallel'))
+    for field, title, expected in requirements:
+        value = getattr(declarations, field)
+        status = 'requires_review' if value == 'unknown' else 'satisfied' if value == expected else 'not_satisfied'
+        reason = ('No condition has been declared.' if value == 'unknown' else
+                  f"Declared {value.replace('_', ' ')}; the implemented branch requires {expected.replace('_', ' ')}.")
+        add('scope_'+field, title, status, reason, 'Implemented solution scope; declaration is user supplied.', 'declaration')
+
+    for field, title, expected, clause, consequence in PART9_CONDITIONS:
+        value = getattr(declarations, field)
+        if value == 'unknown':
+            status, reason = 'requires_review', f'Not declared. {clause} applies to both Level 1 and Level 2.'
+        elif value == expected:
+            status, reason = 'satisfied', 'Declared satisfied by the user; the application does not verify the supporting evidence.'
+        else:
+            status, reason = 'not_satisfied', 'Declared not satisfied. '+consequence
+        add('part9_'+field, title, status, reason, f'Supplied 2021 Part 9, {clause} (PDF 457); declaration is user supplied', 'declaration')
+    level2 = level2_cross_reference(request)
+    for row in level2['rows']:
+        add(*row, kind='source_interpretation')
+
+    try:
+        record = characterization_record(request)
+        if record is None:
+            status, reason = 'requires_review', ('No 9.3.6 characterization is recorded; the entered a and c are used as the '
+                                                 'assessment dimensions without a recorded derivation.')
+        elif not record['matches_inputs']:
+            status, reason = 'requires_review', (f"The recorded characterization gives a = {record['depth']:.6g} and c = "
+                                                 f"{record['half_length']:.6g} {record['unit']}, which differ from the entered "
+                                                 'dimensions. The entered dimensions are used; reapply or remove the characterization.')
+        elif not record['applicable']:
+            status, reason = 'not_satisfied', 'The characterized flaw is outside the implemented surface-flaw solutions: '+record['notes'][-1]
+        else:
+            status, reason = 'satisfied', ('Entered a and c follow the recorded characterization ('+', '.join(record['clauses'])+
+                                           '). Measured values and the inspection basis are user supplied.')
+    except ValueError as exc:
+        status, reason = 'not_satisfied', 'Characterization inputs are invalid: '+str(exc)
+    add('characterization', 'Flaw characterization · 9.3.6', status, reason,
+        'Supplied 2021 Part 9, 9.3.6.2, 9.3.6.3 and 9.3.6.6 (PDF 462–466); multiple and branched flaws not implemented')
+
+    if example['surface'] == 'outside' and circ is None and sph is None and plt is None and emb is None:
+        add('outside_coordinate_source', 'Outside-surface physical stress coordinates', 'requires_review',
+            'Only the original report geometry and primary polynomial substitutions are reproduced. '
+            'No coordinate transformation is performed. The physical origin, bending sign and general '
+            'outside-surface solution domain require governing-source verification; user declarations cannot close this gate.',
+            example['source'], 'source_requirement')
+
+    infinite = request.crack_length == 'infinite'
+    if fwj is not None:
+        add('geometry', 'Implemented fillet-weld crack geometry bounds', 'satisfied',
+            'The check below enforces a/t ≤ 0.8, a/c ≤ 1, 0.01 ≤ rw/t ≤ 0.07, 30° ≤ α ≤ 60° and 0.16 ≤ L/t ≤ 4 without extrapolation; full assessment eligibility remains open.',
+            'Supplied 2021 9B.12.1 and Table 9B.22 (PDF 563–564, 748)')
+        try:
+            validate_fillet_selection(request, example)
+            values = to_us(request.inputs)
+            resolve_properties(request, values, example['method'])
+            solved = fillet_solution.fillet(fillet_spec(request, values))
+            add('coefficient_binding', 'Fillet-weld solution (KFWSCE1) and domain', 'satisfied',
+                f"{solved['solution']}, a/t = {solved['a_over_t']:.6g}, a/c = {solved['a_over_c']:.6g}, rw/t = {solved['rw_over_t']:.6g}, "
+                f"L/t = {solved['l_over_t']:.6g}. Independent review remains.",
+                'Supplied 2021 Eqs. 9B.250–9B.260 with Table 9B.22 and 9C.3.4.1')
+        except (ValueError, OverflowError, ZeroDivisionError) as exc:
+            add('coefficient_binding', 'Fillet-weld solution and domain', 'not_satisfied', str(exc), 'Supplied 2021 9B.12.1 and 9C.12.1')
+    elif rng is not None:
+        add('geometry', 'Implemented ring-stiffened crack geometry bounds', 'satisfied',
+            'The check below enforces 0.2 ≤ a/t ≤ 0.8, 1 ≤ Ar/t² ≤ 32 and the Ri/t 10–300 table clamp without extrapolation; full assessment eligibility remains open.',
+            'Supplied 2021 9B.9.1/9B.9.2 and Table 9B.21 (PDF 559–560, 741–747)')
+        try:
+            validate_ring_selection(request, example)
+            values = to_us(request.inputs)
+            resolve_properties(request, values, example['method'])
+            solved = ring_solution.ring(ring_spec(request, values))
+            add('coefficient_binding', f"Ring-stiffened solution ({solved['solution'].split(' / ')[0]}) and domain", 'satisfied',
+                f"{solved['solution']}, Ri/t = {solved['ri_over_t']:.6g} (table entry {solved['table_lookup']['ri_over_t_used']:g}), "
+                f"Ar/t² = {solved['ar_over_t2']:.6g}, a/t = {solved['a_over_t']:.6g}. Independent review remains.",
+                'Supplied 2021 Table 9B.21 and Eqs. 9C.114/9C.115 with 9C.5.8.1')
+        except (ValueError, OverflowError, ZeroDivisionError) as exc:
+            add('coefficient_binding', 'Ring-stiffened solution and domain', 'not_satisfied', str(exc), 'Supplied 2021 9B.9 and 9C.9')
+    elif bar is not None:
+        add('geometry', 'Implemented bar and bolt crack geometry bounds', 'satisfied',
+            'The check below enforces the printed ζ limits of 9B.11.1–9B.11.4 (KBSCL ζ < 1; KBSCS 0.0625–0.625; KBSCC ≤ 0.6; KBSC 0.004–0.5) and ω > 0 for RBSCS; full assessment eligibility remains open.',
+            'Supplied 2021 9B.11 and 9C.11 (PDF 560–562, 797–799)')
+        try:
+            validate_bar_selection(request, example)
+            values = to_us(request.inputs)
+            resolve_properties(request, values, example['method'])
+            solved = bar_solution.bar(bar_spec(request, values))
+            add('coefficient_binding', f"Bar or bolt solution ({solved['solution'].split(' / ')[0]}) and domain", 'satisfied',
+                f"{solved['solution']}, ζ = {solved['points'][0]['factors']['zeta']:.6g}, a/R = {solved['a_over_r']:.6g}. Independent review remains.",
+                'Supplied 2021 Eqs. 9B.228–9B.249 and 9C.116–9C.123')
+        except (ValueError, OverflowError, ZeroDivisionError) as exc:
+            add('coefficient_binding', 'Bar or bolt solution and domain', 'not_satisfied', str(exc), 'Supplied 2021 9B.11 and 9C.11')
+    elif noz is not None:
+        add('geometry', 'Implemented nozzle corner-crack geometry bounds', 'satisfied',
+            'The check below enforces a < min(t, tn), tn < dn, ktn ≥ 1 and, for KNCC2, a/t and a/tn ≤ 0.5 (9B.8.2.2(b)); full assessment eligibility remains open.',
+            'Supplied 2021 9B.8.1/9B.8.2, 9C.8.1/9C.8.2 (PDF 557–558, 796)')
+        try:
+            validate_nozzle_selection(request, example)
+            values = to_us(request.inputs)
+            resolve_properties(request, values, example['method'])
+            solved = nozzle_solution.nozzle(nozzle_spec(request, values))
+            add('coefficient_binding', f"Nozzle corner-crack solution ({solved['solution'].split(' / ')[0]}) and domain", 'satisfied',
+                f"{solved['solution']}, a/t = {solved['a_over_t']:.6g}, a/tn = {solved['a_over_tn']:.6g}. Independent review remains.",
+                'Supplied 2021 Eqs. 9B.216–9B.224 and 9C.111–9C.113')
+        except (ValueError, OverflowError, ZeroDivisionError) as exc:
+            add('coefficient_binding', 'Nozzle corner-crack solution and domain', 'not_satisfied', str(exc), 'Supplied 2021 9B.8 and 9C.8')
+    elif emb is not None:
+        add('geometry', 'Implemented embedded crack geometry bounds', 'satisfied',
+            'The check below enforces 0.1 ≤ d1/t ≤ 0.9, the crack inside the wall, the table ranges (a/d1, a/c), the KPECE1 ligament limits, '
+            'c/W < 1 and Ri/t ≥ 5 for shells without extrapolation; full assessment eligibility remains open.',
+            'Supplied 2021 9B.3.7–9B.3.9, 9C.3.7–9C.3.9 (PDF 536–539, 783)')
+        try:
+            validate_embedded_selection(request, example)
+            values = to_us(request.inputs)
+            resolve_properties(request, values, example['method'])
+            solved = embedded_solution.embedded(embedded_spec(request, values))
+            add('coefficient_binding', f'Embedded-crack solution ({solved["plate_solution"]}) and domain', 'satisfied',
+                f"{solved['solution']}, d1/t = {solved['d1_over_t']:.6g}, a/t = {solved['a_over_t']:.6g}"
+                + (f", a/c = {solved['a_over_c']:.6g}" if solved['a_over_c'] is not None else '') + '. Independent review remains.',
+                'Supplied 2021 Tables 9B.4/9B.5 and Eqs. 9B.72–9B.89')
+        except (ValueError, OverflowError, ZeroDivisionError) as exc:
+            add('coefficient_binding', 'Embedded-crack solution and domain', 'not_satisfied', str(exc), 'Supplied 2021 9B.3.7–9B.3.9 and 9C.3.7–9C.3.9')
+    elif plt is not None:
+        name = {'through_wall': 'KPTC closed form', 'infinite': 'Table 9B.2 equation form', 'semi_elliptical': 'Newman–Raju / Table 9B.12 at t/Ri = 0'}[plt.shape]
+        add('geometry', 'Implemented plate crack geometry bounds', 'satisfied',
+            'The check below enforces a/t ≤ 0.8, the a/c range, c/W < 1 and the finite-width factor domain without extrapolation; '
+            'full assessment eligibility remains open.', 'Supplied 2021 9B.3.1–9B.3.5, 9C.3.1–9C.3.5 (PDF 528–533, 781–782)')
+        try:
+            validate_plate_selection(request, example)
+            values = to_us(request.inputs)
+            resolve_properties(request, values, example['method'])
+            solved = plate_solution.plate(plate_spec(request, values))
+            add('coefficient_binding', f'Plate solution ({name}) and domain', 'satisfied',
+                f"{solved['solution']}" + (f", a/t = {solved['a_over_t']:.6g}" if solved['a_over_t'] is not None else '')
+                + (f", a/c = {solved['a_over_c']:.6g}" if solved['a_over_c'] is not None else '')
+                + (f", c/W = {solved['c_over_w']:.6g}" if solved['c_over_w'] is not None else ', infinite width')
+                + '. Independent review remains.', f'Supplied 2021 {name}')
+        except (ValueError, OverflowError, ZeroDivisionError) as exc:
+            add('coefficient_binding', f'Plate solution ({name}) and domain', 'not_satisfied', str(exc), 'Supplied 2021 9B.3 and the paired 9C.3 solution')
+    elif sph is not None:
+        tables = 'Tables 9B.16/9B.17' if sph.shape == 'through_wall' else 'Table 9B.18' if sph.shape == '360' else ('Table 9B.19' if sph.surface == 'inside' else 'Table 9B.20')
+        add('geometry', 'Implemented sphere crack geometry bounds', 'satisfied',
+            'The check below enforces the table t/Ri, a/t and a/c ranges, the unprinted blocks, the KSTC λ project limits and the Mt range '
+            'without extrapolation; full assessment eligibility remains open.', 'Supplied 2021 9B.6.1–9B.6.6, 9C.6.1–9C.6.6 (PDF 554–556, 794–795)')
+        try:
+            validate_sphere_selection(request, example)
+            values = to_us(request.inputs)
+            resolve_properties(request, values, example['method'])
+            solved = sphere_solution.sphere(sphere_spec(request, values))
+            add('coefficient_binding', f'{tables} influence coefficients and domain', 'satisfied',
+                f"{solved['solution']} at t/Ri = {solved['t_over_ri']:.6g}"
+                + (f", a/t = {solved['a_over_t']:.6g}" if solved['a_over_t'] is not None else '')
+                + (f", a/c = {solved['a_over_c']:.6g}" if solved['a_over_c'] is not None else '')
+                + '. Transcription and interpolation remain pending independent review.', f'Supplied 2021 {tables}')
+        except (ValueError, OverflowError, ZeroDivisionError) as exc:
+            add('coefficient_binding', f'{tables} influence coefficients and domain', 'not_satisfied', str(exc),
+                f'Supplied 2021 {tables} and the paired 9C.6 solution')
+    elif circ is not None:
+        tables = 'Table 9B.11' if circ.shape == '360' else ('Table 9B.14' if circ.surface == 'inside' else 'Table 9B.15')
+        add('geometry', 'Implemented circumferential crack geometry bounds', 'satisfied',
+            'Input schema checks 0 < a < t and a/c ≤ 1. The check below enforces 0 < a/t ≤ 0.8, the table t/Ri and a/c ranges, the '
+            '">360°" table entries and the reference-stress Ri/t limits without extrapolation; full assessment eligibility remains open.',
+            'Supplied 2021 9B.5.7.2, 9B.5.14.2, 9C.5.7, 9C.5.13 (PDF 548–553, 788–792)')
+        try:
+            validate_circumferential_selection(request, example)
+            values = to_us(request.inputs)
+            resolve_properties(request, values, example['method'])
+            solved = circumferential_solution.circumferential(circumferential_spec(request, values))
+            add('coefficient_binding', f'{tables} influence coefficients and domain', 'satisfied',
+                f"{solved['solution']} at t/Ri = {solved['t_over_ri']:.6g}, a/t = {solved['a_over_t']:.6g}"
+                + (f", a/c = {solved['a_over_c']:.6g}" if solved['a_over_c'] is not None else '')
+                + '. Transcription and interpolation remain pending independent review.',
+                f'Supplied 2021 {tables}')
+        except (ValueError, OverflowError, ZeroDivisionError) as exc:
+            add('coefficient_binding', f'{tables} influence coefficients and domain', 'not_satisfied', str(exc),
+                f'Supplied 2021 {tables} and the paired 9C solution')
+    elif request.crack_type == 'through_wall':
+        add('geometry', 'Implemented through-wall crack geometry bounds', 'satisfied',
+            'Tables 9B.6/9B.7 cover 0.01 ≤ t/Ri ≤ 1 without extrapolation; the λ ≤ 9 project limit applies (checked below). The entered '
+            'depth a is not used; full assessment eligibility remains open.', 'Supplied 2021 PDF 545–546, 591–592, 9B.5.1')
+        try:
+            validate_through_wall_selection(request, example)
+            v = to_us(request.inputs)
+            lam = 1.818*v['half_length']/math.sqrt(v['inside_radius']*v['thickness'])
+            for surface in ('inside', 'outside'):
+                through_wall_influence(surface, v['thickness']/v['inside_radius'], lam)
+            add('coefficient_binding', 'Tables 9B.6/9B.7 influence coefficients and domain', 'satisfied',
+                f"G0, G1, Gp interpolated at t/Ri = {v['thickness']/v['inside_radius']:.6g}, λ = {lam:.6g}. Transcription and interpolation "
+                'remain pending independent review.', 'Supplied 2021 Tables 9B.6/9B.7 (PDF 591–592)')
+        except (ValueError, OverflowError, ZeroDivisionError) as exc:
+            add('coefficient_binding', 'Tables 9B.6/9B.7 influence coefficients and domain', 'not_satisfied', str(exc),
+                'Supplied 2021 9B.5.1 and Tables 9B.6/9B.7')
+    elif infinite:
+        add('geometry', 'Implemented infinite-length crack geometry bounds', 'satisfied',
+            'Input schema checks 0 < a < t. The Table 9B.10 check below enforces 0 < a/t ≤ 0.8 and 0.001 ≤ t/Ri ≤ 3 without '
+            'extrapolation (9B.5.4.2(c)). The entered half-length c is not used; full assessment eligibility remains open.',
+            'Supplied 2021 PDF 548, 9B.5.4.2(c), inherited by 9B.5.5.2(a)')
+        try:
+            validate_infinite_selection(request, example)
+            solved = solve(infinite_spec(example, to_us(request.inputs)))
+            add('coefficient_binding', 'Table 9B.10 influence coefficients and domain', 'satisfied',
+                f"G0–G4 interpolated from Table 9B.10 at t/Ri = {solved['t_over_ri']:.6g}, a/t = {solved['a_over_t']:.6g}. "
+                'Transcription and interpolation remain pending independent review.',
+                'Supplied 2021 Table 9B.10 (PDF 595–596)')
+        except (ValueError, OverflowError, ZeroDivisionError) as exc:
+            add('coefficient_binding', 'Table 9B.10 influence coefficients and domain', 'not_satisfied', str(exc),
+                'Supplied 2021 9B.5.4.2 and Table 9B.10')
+    else:
+        add('geometry', 'Implemented surface-flaw geometry bounds', 'satisfied',
+            'Input schema checks 0 < a < t and 0 < a/c ≤ 1. The coefficient-provider check below also enforces '
+            'a/t ≤ 0.8, a/c ≥ 0.03125 and t/Ri ≤ 3; full assessment eligibility remains open.',
+            'Supplied 2021 PDF 550, 9B.5.10.2(d)-(e), inherited by 9B.5.11.2(a)')
+        try:
+            values = to_us(request.inputs)
+            resolved = resolve_coefficients(request, example, values)
+            add('coefficient_binding', 'Coefficient binding and endpoint checks', 'satisfied',
+                'The provider matches the selected method and geometry; endpoint G0/G1 are finite and positive. Independent data review remains separate.',
+                resolved.provenance['source'] if request.coefficients.mode == 'table_9b' else example['coefficient_source'])
+        except (ValueError, OverflowError, ZeroDivisionError) as exc:
+            add('coefficient_binding', 'Coefficient binding and endpoint checks', 'not_satisfied', str(exc),
+                'Selected coefficient-provider contract')
+    try:
+        resolve_properties(request, to_us(request.inputs), example['method'])
+        add('property_inputs', 'Material/profile numerical prerequisites', 'satisfied',
+            'Selected provider inputs are numerically valid. This does not verify material or weld eligibility.',
+            'Selected provider limits; MATERIAL_STRESS_METHODS.md')
+    except (ValueError, OverflowError, ZeroDivisionError) as exc:
+        add('property_inputs', 'Material/profile numerical prerequisites', 'not_satisfied', str(exc),
+            'Selected provider limits')
+
+    tee = getattr(request, 'tee_junction', None)
+    if tee is not None:
+        add('tee_junction_general_solution', '9B.12.2 general solution at a tee-junction fillet weld', 'requires_review',
+            f'The {tee.junction.replace("_", " ")} tee-junction route of 9B.12.2 is declared: the stress distribution normal to the crack '
+            'plane must come from the uncracked junction including the fillet-weld geometry (Figure 9B.33(b)), and the result is '
+            'conservative only while the crack does not significantly reduce the junction stiffness. Both are user statements: '
+            f'"{tee.stress_basis}"' + (f'; stiffness: "{tee.stiffness_note}"' if tee.stiffness_note else '; stiffness not addressed') + '.',
+            'Supplied 2021 Annex 9B, 9B.12.2 (PDF 565)')
+    residual = request.stress_profiles.residual
+    if residual.mode == 'annex_9d' and residual.weld == 'repair':
+        add('residual_profile_basis', 'Annex 9D residual profile basis', 'requires_review',
+            ('Selected 9D.12.1 repair-weld profile (Eqs. 9D.64/9D.65). That the flaw lies in the repair on the side of its last pass and that '
+             'the repair is deep enough to dominate the through-thickness distribution (no depth criterion is printed) are user statements. '
+             if (residual.repair_basis or 'repair_dominant') == 'repair_dominant' else
+             'Selected 9D.12.1(a) original as-welded distribution modified by yield over the repair depth (shallow repair or flaw opposite the '
+             'repair). The original joint and its reference side are user statements; "modified by yield" is read as max(original, σys_r) over '
+             'the repair depth (project interpretation). ')+
+            'The repair depth tw, the yield basis and the distance from the weld are user statements. The fourth-order fit over the crack face '
+            '(or the uniform maximum) is a project choice. Profiles apply remote from geometric discontinuities (9D.12.1(a)).',
+            'Supplied 2021 Annex 9D, 9D.2, 9D.3.3 and 9D.12 (PDF 821–823, 833)')
+    elif residual.mode == 'annex_9d':
+        clause = '9D.4.1' if residual.condition == 'pwht_uniform' else ('9D.6.1' if residual.weld == 'longitudinal_seam' else '9D.5.2')
+        add('residual_profile_basis', 'Annex 9D residual profile basis', 'requires_review',
+            f'Selected {clause} profile. The weld type and that the flaw lies at it, the reference side (opposite the widest groove or last '
+            'pass, 9D.2.6), the yield basis, the distance from the weld and, for PWHT, that uniform PWHT per the original construction '
+            'code is established (9D.4.1(b)) are user statements. Profiles apply remote from geometric discontinuities to ferritic and '
+            'stainless weldments (9D.2.3); pressure-test reductions (9D.4.2) are not applied.',
+            'Supplied 2021 Annex 9D, 9D.2–9D.6 (PDF 821–826)')
+
+    for rule in REVIEW_RULES:
+        review = request.applicability.reviews.get(rule['id'])
+        status, reason = 'requires_review', 'No completed review recorded.'
+        stale = bool(review and review.bound_scope and review.bound_scope != scope)
+        if review and review.status == 'not_satisfied':
+            status, reason = 'not_satisfied', 'Recorded review identifies an unresolved condition.'
+            if stale:
+                reason += ' It refers to earlier inputs and must be reassessed.'
+        elif review and review.status == 'satisfied':
+            if not review.reviewer.strip() or not review.evidence.strip():
+                reason = 'A reviewer name and supporting evidence are required.'
+            elif review.bound_scope != scope:
+                reason = 'Review is stale or unbound. Recheck it against the current inputs and declarations.'
+            else:
+                status, reason = 'satisfied', 'User-recorded review is bound to these inputs; identity and evidence are not independently verified by the application.'
+        add(rule['id'], rule['title'], status, reason, rule['reference'], 'engineering_review',
+            requirement=rule['requirement'], evidence=review.evidence if review else '',
+            reviewer=review.reviewer if review else '', bound_scope=review.bound_scope if review else None, stale=stale)
+
+    add('governing_source', 'Governing clauses and complete method domain', 'requires_review',
+        'The supplied December 2021 PDF is registered, but its FOR ASME COMMITTEE USE ONLY footer leaves publication status unverified. '
+        'Applicable corrections, the interpretation of the 9.4.3.1 cross-reference to 9.2.2(e)(1), complete clause mapping and independent engineering review remain open. User attestations cannot close this source requirement.',
+        'API 579-1 / ASME FFS-1:2021, Part 9 and dependencies; supplied source registered, qualification pending',
+        'source_requirement', source_record=dict(GOVERNING_SOURCE))
+    fad = result.get('fad') if result else None
+    if result is None:
+        status, reason = 'requires_review', 'Run the calculation to check the numerical FAD prerequisites.'
+    elif fad is None or not fad['complete']:
+        status, reason = 'requires_review', 'Current numerical FAD is disabled or has missing interaction inputs.'
+    elif fad['status'] != 'within_envelope':
+        status, reason = 'not_satisfied', 'The calculated point is outside the selected numerical envelope/cut-off.'
+    else:
+        status, reason = 'satisfied', 'All calculated points lie within the selected numerical envelope. This alone does not establish equipment acceptance.'
+    add('numerical_fad', 'Numerical FAD completion and envelope', status, reason,
+        'Selected Eq. 9.22 / cut-off workflow reproduced from PTB-14:2023 p. 9-21', 'result_check')
+    counts = {state: sum(r['status'] == state for r in rows) for state in ('satisfied', 'not_satisfied', 'requires_review')}
+    blocking = [r['id'] for r in rows if r['status'] == 'not_satisfied' and r['kind'] not in ('result_check', 'source_interpretation')]
+    part9 = [r['status'] for r in rows if r['id'].startswith('part9_')]
+    return {'register_version': REGISTER_VERSION, 'scope_fingerprint': scope,
+            'status': 'not_satisfied' if counts['not_satisfied'] else 'requires_review',
+            'calculation_allowed': not blocking, 'blocking_checks': blocking,
+            'assessment_complete': False, 'disposition': 'not_evaluated',
+            'counts': counts, 'checks': rows,
+            'level_2_eligibility': {
+                'part_9_2_2_a_to_d': summary_state(part9),
+                'literal_9_4_3_1_cross_reference': level2['state'],
+                'interpretation': 'unresolved', 'note': CROSS_REFERENCE_NOTE},
+            'scope': 'Selected cylinder screening register. Full governing applicability and final FFS acceptance remain unestablished.'}
+
+
+def summary_state(statuses):
+    if 'not_satisfied' in statuses:
+        return 'not_met'
+    return 'met' if statuses and all(x == 'satisfied' for x in statuses) else 'incomplete'
+
+
+def level2_cross_reference(request):
+    """9.2.2(e)(1)(ii)-(v) limits, as cross-referenced by 9.4.3.1 (literal reading).
+
+    Limits use the source value for the request's unit system: 38 mm / 1.5 in and
+    200 mm / 8 in, as printed. (e)(1)(i) and the orientation part of (v) are the
+    component and orientation declarations; Level 1 depth limits in (iv) do not apply.
+    """
+    v = request.inputs
+    si = v.unit_system == 'SI'
+    unit = 'mm' if si else 'in'
+    r, t, c = v.inside_radius, v.thickness, v.half_length
+    thickness_limit, length_limit = (38.0, 200.0) if si else (1.5, 8.0)
+    rows, states = [], []
+
+    def check(key, title, met, detail):
+        status = 'satisfied' if met else 'not_satisfied'
+        reason = (f'{detail} Meets the literal cross-referenced limit.' if met else
+                  f'{detail} Does not meet the limit under the literal reading; see the Level 2 cross-reference note '
+                  '(interpretation unresolved, non-blocking, not closable by review).')
+        rows.append(('level2_'+key, title, status, reason, CROSS_REFERENCE_SOURCE))
+        states.append(status)
+
+    if request.ring is not None:
+        # A cylinder, so R/t and thickness apply; the 360° crack and the ring attachment fail the literal crack-length and Lmsd rows (EDR-C66).
+        check('radius_thickness', 'Radius-to-thickness ratio · 9.2.2(e)(1)(ii)', r/t >= 5,
+              f'R/t = {r/t:.6g} (R inside radius, t current thickness); limit R/t ≥ 5.')
+        check('wall_thickness', 'Wall thickness at the flaw · 9.2.2(e)(1)(iii)', t < thickness_limit, f't = {t:.6g} {unit}; limit t < {thickness_limit:g} {unit}.')
+        check('crack_length', 'Crack length · 9.2.2(e)(1)(iv)', False, f'360° crack at the ring toe (full circumference); limit 2c ≤ {length_limit:g} {unit}.')
+        check('discontinuity_distance', 'Distance to major structural discontinuity · 9.2.2(e)(1)(v)', False,
+              'The crack is at the fillet weld of a ring stiffener, a major structural discontinuity (Lmsd = 0).')
+        return {'rows': rows, 'state': summary_state(states)}
+    if request.bar is not None:
+        # The 9.2.2(e)(1) limits (R/t, wall thickness, crack length, Lmsd) are written for shells and plates (EDR-C61).
+        rows.append(('level2_bar_scope', 'Level 2 limits of 9.2.2(e)(1) for a round bar or bolt', 'requires_review',
+                     'The cross-referenced limits address pressure-boundary shells and plates; their meaning for a bar or bolt is not established.',
+                     CROSS_REFERENCE_SOURCE))
+        states.append('requires_review')
+        return {'rows': rows, 'state': summary_state(states)}
+    if request.nozzle is not None:
+        # A nozzle corner is itself a major structural discontinuity; the crack length row does not apply to a corner crack (EDR-C57).
+        if request.nozzle.shell != 'plate':
+            check('radius_thickness', 'Radius-to-thickness ratio · 9.2.2(e)(1)(ii)', r/t >= 5,
+                  f'R/t = {r/t:.6g} (R shell inside radius, t shell thickness); limit R/t ≥ 5.')
+        check('wall_thickness', 'Wall thickness at the flaw · 9.2.2(e)(1)(iii)', t < thickness_limit, f't = {t:.6g} {unit}; limit t < {thickness_limit:g} {unit}.')
+        check('discontinuity_distance', 'Distance to major structural discontinuity · 9.2.2(e)(1)(v)', False,
+              'The crack is at a nozzle corner, a major structural discontinuity (Lmsd = 0).')
+        return {'rows': rows, 'state': summary_state(states)}
+    if request.fillet is not None:
+        # Plate-like rows plus the attachment: a fillet-welded tee is itself a structural discontinuity (EDR-C70).
+        check('wall_thickness', 'Wall thickness at the flaw · 9.2.2(e)(1)(iii)', t < thickness_limit, f't = {t:.6g} {unit}; limit t < {thickness_limit:g} {unit}.')
+        check('crack_length', 'Crack length · 9.2.2(e)(1)(iv)', 2*c <= length_limit, f'2c = {2*c:.6g} {unit}; limit 2c ≤ {length_limit:g} {unit}.')
+        check('discontinuity_distance', 'Distance to major structural discontinuity · 9.2.2(e)(1)(v)', False,
+              'The crack is at the weld toe of a fillet-welded attachment, a major structural discontinuity (Lmsd = 0).')
+        return {'rows': rows, 'state': summary_state(states)}
+    plate_like = request.plate is not None or (request.embedded is not None and request.embedded.component == 'plate')
+    infinite_embedded = request.embedded is not None and request.embedded.shape == 'infinite'
+    if plate_like:
+        infinite = (request.plate is not None and request.plate.shape == 'infinite') or infinite_embedded
+        check('wall_thickness', 'Wall thickness at the flaw · 9.2.2(e)(1)(iii)', t < thickness_limit, f't = {t:.6g} {unit}; limit t < {thickness_limit:g} {unit}.')
+        if infinite:
+            check('crack_length', 'Crack length · 9.2.2(e)(1)(iv)', False, f'Infinite-length crack (2c unbounded); limit 2c ≤ {length_limit:g} {unit}.')
+        else:
+            check('crack_length', 'Crack length · 9.2.2(e)(1)(iv)', 2*c <= length_limit, f'2c = {2*c:.6g} {unit}; limit 2c ≤ {length_limit:g} {unit}.')
+        return {'rows': rows, 'state': summary_state(states)}
+    check('radius_thickness', 'Radius-to-thickness ratio · 9.2.2(e)(1)(ii)', r/t >= 5,
+          f'R/t = {r/t:.6g} (R inside radius, t current thickness); limit R/t ≥ 5.')
+    check('wall_thickness', 'Wall thickness at the flaw · 9.2.2(e)(1)(iii)', t < thickness_limit,
+          f't = {t:.6g} {unit}; limit t < {thickness_limit:g} {unit}.')
+    if request.crack_length == 'infinite' or infinite_embedded:
+        check('crack_length', 'Crack length · 9.2.2(e)(1)(iv)', False,
+              f'Infinite-length crack (2c unbounded); limit 2c ≤ {length_limit:g} {unit}.')
+    elif (request.circumferential is not None and request.circumferential.shape == '360') or (request.sphere is not None and request.sphere.shape == '360'):
+        check('crack_length', 'Crack length · 9.2.2(e)(1)(iv)', False,
+              f'360° circumferential crack (full circumference); limit 2c ≤ {length_limit:g} {unit}.')
+    else:
+        check('crack_length', 'Crack length · 9.2.2(e)(1)(iv)', 2*c <= length_limit,
+              f'2c = {2*c:.6g} {unit}; limit 2c ≤ {length_limit:g} {unit}.')
+    distance = request.applicability.declarations.discontinuity_distance
+    required = 1.8*math.sqrt(2*r*t)
+    if distance is None:
+        rows.append(('level2_discontinuity_distance', 'Distance to major structural discontinuity · 9.2.2(e)(1)(v)',
+                     'requires_review', f'Lmsd not recorded. Limit Lmsd ≥ 1.8√(Dt) = {required:.6g} {unit} with D = 2R.',
+                     CROSS_REFERENCE_SOURCE))
+        states.append('requires_review')
+    else:
+        check('discontinuity_distance', 'Distance to major structural discontinuity · 9.2.2(e)(1)(v)', distance >= required,
+              f'Lmsd = {distance:.6g} {unit}; limit Lmsd ≥ 1.8√(Dt) = {required:.6g} {unit} with D = 2R.')
+    return {'rows': rows, 'state': summary_state(states)}
+
+
+def enforce_declared_scope(request):
+    screening = evaluate_applicability(request)
+    # Existing numerical provider validators retain their precise errors/classes.
+    blockers = [r for r in screening['checks'] if r['status'] == 'not_satisfied'
+                and r['kind'] in ('declaration', 'engineering_review')]
+    if blockers:
+        raise ValueError('Applicability check not satisfied: '+ '; '.join(f"{r['title']}: {r['reason']}" for r in blockers))

@@ -1,0 +1,181 @@
+# Continuous integration (0.93.0, docs/DEPLOYMENT.md#continuous-integration). Every push and pull request runs the same checks
+# as a local release freeze: Python on SQLite and on PostgreSQL, the JavaScript units, the frontend/API contracts, the browser
+# suite, and a production-image smoke test. A version tag (v*) also publishes the image to GitHub Container Registry.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHON_VERSION: '3.11'
+  NODE_VERSION: '20'
+
+jobs:
+  python-sqlite:
+    name: Python tests (SQLite)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Unit and API tests
+        env:
+          FFS_DB_PATH: ${{ runner.temp }}/ci.sqlite
+        run: python -m unittest discover -s tests -p 'test_*.py'
+
+  python-postgres:
+    name: Python tests (PostgreSQL)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16.4-bookworm
+        env:
+          POSTGRES_USER: ffs
+          POSTGRES_PASSWORD: ffs
+          POSTGRES_DB: ffs_test
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U ffs -d ffs_test" --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Whole suite against PostgreSQL, plus the PostgreSQL-only tests
+        env:
+          FFS_DB_PATH: ${{ runner.temp }}/ci.sqlite
+          FFS_TEST_DATABASE_URL: postgresql://ffs:ffs@localhost:5432/ffs_test
+        run: python scripts/run_tests_postgres.py
+
+  javascript:
+    name: JavaScript units and API contracts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: pip install -r requirements-dev.txt
+      - run: npm ci
+      - run: npm run test:unit
+      - run: npm run test:study-data-api
+
+  browser:
+    name: Browser tests (Playwright)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - run: pip install -r requirements-dev.txt
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: bash scripts/verify-browser.sh
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+
+  image:
+    name: Production image smoke test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: ffs-workbench:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Start PostgreSQL and the application
+        run: |
+          docker network create ffs
+          docker run -d --name db --network ffs -e POSTGRES_USER=ffs -e POSTGRES_PASSWORD=ffs -e POSTGRES_DB=ffs postgres:16.4-bookworm
+          for i in $(seq 1 30); do docker exec db pg_isready -U ffs -d ffs && break; sleep 2; done
+          docker run -d --name app --network ffs -p 8787:8787 -e FFS_DATABASE_URL=postgresql://ffs:ffs@db:5432/ffs ffs-workbench:ci
+      - name: Readiness, PostgreSQL, PDF and a saved record
+        run: |
+          for i in $(seq 1 30); do curl -fsS http://localhost:8787/api/ready && break; sleep 2; done
+          curl -fsS http://localhost:8787/api/health | tee health.json
+          python3 -c "import json; h=json.load(open('health.json')); assert h['database']=='postgres' and h['mode']=='production', h"
+          curl -fsS http://localhost:8787/api/pdf/status | python3 -c "import json,sys; s=json.load(sys.stdin); assert s['available'], s"
+          id=$(curl -fsS -X POST -H 'Content-Type: application/json' -d '{"name":"CI smoke"}' http://localhost:8787/api/projects | python3 -c "import json,sys; print(json.load(sys.stdin)['id'])")
+          curl -fsS -o report.pdf "http://localhost:8787/api/projects/$id/report.pdf"
+          head -c 4 report.pdf | grep -q '%PDF'
+          docker exec app id -u | grep -qx 10001
+      - name: Container logs
+        if: always()
+        run: docker logs app
+
+  publish:
+    name: Publish image
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [python-sqlite, python-postgres, javascript, browser, image]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=raw,value=latest
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha

@@ -1,0 +1,377 @@
+{
+  "run_started_utc": "2026-10-15T06:06:02.970Z",
+  "playwright_version": "1.56.1",
+  "stats": {
+    "startTime": "2026-10-15T06:06:02.970Z",
+    "duration": 25498.21,
+    "expected": 16,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "report_sha256": "1f2061a34c44025ed2839f2eaa17a5b51db3f3d27dd3a187cc9062ecf88ec574",
+  "archive_directory": ".work/verification/browser-20261015T060602Z",
+  "tests": [
+    {
+      "title": "complete numerical cases match standalone calculations",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T060602Z/01-final-page.png",
+          "sha256": "a951bc785ec9b19e7f36233a8e6ff16ee02c668d389ca93f12de6882f6749017"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T060602Z/01-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T060602Z/01-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "changed pressure needs \u03be, changed depth is blocked, blank values are refused",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T060602Z/02-final-page.png",
+          "sha256": "27043b7bee69b9c8dca7e13f0b85988c58d53a7f59377d176c44c17da4d8d7e8"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T060602Z/02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T060602Z/02-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "manual coefficients stay bound to their geometry in depth cases",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T060602Z/03-final-page.png",
+          "sha256": "6256e101fff374392a5bad5a3ef6f57e9a09d77c14234a514939626408a7e8e1"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T060602Z/03-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T060602Z/03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "opening a case leaves it unchanged until explicit replacement keeps its ID",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T060602Z/04-final-page.png",
+          "sha256": "712feb6f2f5df518a320556359c9f75cd1b4b7f87a350d847bc2cd5917a4b895"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T060602Z/04-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T060602Z/04-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "edits clear results, disable export and orphan a late response",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T060602Z/05-final-page.png",
+          "sha256": "c74cc2505d7b9bc74c594751904d8ee2d077ac17c9fc37749d49ff050e589a28"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T060602Z/05-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T060602Z/05-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "exported JSON is the unsaved preview with snapshots and fingerprints",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T060602Z/06-final-page.png",
+          "sha256": "ba0d32aaa37960e47661440264b171c7b937b3ce0952f3ce26ea029aae22ed28"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T060602Z/06-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T060602Z/06-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "study controls stay reachable and the case table scrolls at narrow widths",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T060602Z/07-final-page.png",
+          "sha256": "a313e7f42ab909362c53c9e9b41baf117b7eb334d5bbbefbf27ea533d5885d20"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T060602Z/07-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T060602Z/07-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "published example sample-9-5 renders calculated points",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T060602Z/08-final-page.png",
+          "sha256": "fa0740b34269577cda606c5eef11b97b3c87729d979757877039fa0d74bf2a6e"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T060602Z/08-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T060602Z/08-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "published example demethanizer-cd1-1 renders calculated points",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T060602Z/09-final-page.png",
+          "sha256": "65cab589f75407392e20ed1643d4db045bc9d7288628c04334f218c2ebaab92b"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T060602Z/09-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T060602Z/09-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "published example demethanizer-ab1-1 renders calculated points",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T060602Z/10-final-page.png",
+          "sha256": "6619b45527f6662353e5ecbb5cc8a0ab33e3b8195705f0f327173a2ed1c3be1b"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T060602Z/10-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T060602Z/10-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "Example 9.5 derived properties and US/SI preserve the physics and clear stale results",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T060602Z/11-final-page.png",
+          "sha256": "fbc33b83040353077b3388ab31496206eed6262e5cd75ba5b00c36d49744bd4e"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T060602Z/11-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T060602Z/11-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "applicability evidence is bound, becomes stale, and cannot close the source requirement",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T060602Z/12-final-page.png",
+          "sha256": "c27c079ea188226d7ed417fe60efaf21ba22ee7c6480f7d30cad80127fbd6974"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T060602Z/12-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T060602Z/12-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "manual coefficients and interaction bindings work and reject changed geometry",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T060602Z/13-final-page.png",
+          "sha256": "46cc498062024e449394cff73415ac678dab747eef10f878634c637e92b489a7"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T060602Z/13-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T060602Z/13-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "project revisions, immutable runs, reports, JSON export and comparison",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "printed-report",
+          "path": ".work/verification/browser-20261015T060602Z/14-printed-report.pdf",
+          "sha256": "a464df511bb400926783b58243c7dbd76df8e8f7992884f520537cd4217efb8b"
+        },
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T060602Z/14-final-page.png",
+          "sha256": "0b31304da4ecb4db394086af785e59d0d36275b1324e902828d56cfec96c5c12"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T060602Z/14-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T060602Z/14-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "saved snapshots survive an actual server process restart",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T060602Z/15-final-page.png",
+          "sha256": "64d41a07a815b4562f31602da47c8b3458b6c22ab65613c6daed7b3b612246cf"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T060602Z/15-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T060602Z/15-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "desktop and narrow layouts keep controls reachable and tables scrollable",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-20261015T060602Z/16-final-page.png",
+          "sha256": "b75cdba8013ef9032ec25f36413329e8bcb7e7a3d281c975258fc3d27a6fa232"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-20261015T060602Z/16-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-20261015T060602Z/16-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "visual_review": {
+    "reviewer": "Claude, reported in docs/CLAUDE_COMPLETION.md",
+    "printed_report_pages_inspected": 10,
+    "findings": [
+      "Numerical line wrapping resolved.",
+      "Reference temperature needs an explicit unit beside its value."
+    ],
+    "integration_follow_up": "Codex report-unit and client-validation edits postdate this run.",
+    "codex_screenshots_inspected": [
+      "01-final-page.png",
+      "07-final-page.png"
+    ]
+  },
+  "reviewed_source_hashes_before_integration": {
+    "web/app.js": "c632b77fc1a7773405614ed0b343e62e40793f0f00e1a54a9cb125fa9099611d",
+    "web/studies.mjs": "4b20bac5d06a273455e9de2b1c9c71a8bdf4eee48e89f209ad32ee07a0a028b3",
+    "web/styles.css": "91b0ea357c9625408ab6de4f87bf314b37ac626a261c09062746efa714248b62",
+    "web/index.html": "bea3a231cf1ac286a67779b9d3fac2a64cd8b8c63226478a3cf7344c410f1774",
+    "backend/reports.py": "415ac7a6e88ffd6725c8fb91f86ea5ec52d4bb346373a19c46c20cca6245422f"
+  }
+}

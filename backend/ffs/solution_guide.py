@@ -1,0 +1,322 @@
+"""Guided solution selection (0.88.0, EDR-C99): from a declaration of the component, joint, crack, orientation, extent, surface
+and loading to the Annex 9B stress intensity solutions (with their Annex 9C reference stress pairs) and the Annex 9D residual
+stress clause. The guide lists every candidate with its status; the user chooses and the record states the alternatives.
+Solution titles and clauses come from the coverage inventory, not from this module."""
+from .coverage import _inventory
+from .examples import EXAMPLES
+
+GUIDE_VERSION = '1.1.0'
+LOADINGS = ('pressure', 'membrane_bending', 'polynomial', 'force_moment')
+
+
+def _solutions():
+    return {e['source_id']: e for e in _inventory()['entries'] if e['kind'] == 'solution'}
+
+
+def solution_info(code):
+    e = _solutions().get(code)
+    if not e:
+        return {'code': code, 'title': code, 'clause': None, 'reference_stress': None, 'pdf_pages': []}
+    pair = _solutions().get(e.get('paired_solution') or '')
+    return {'code': code, 'title': e['title'], 'clause': e['parent_clause'], 'pdf_pages': e['pdf_pages'],
+            'reference_stress': {'code': pair['source_id'], 'clause': pair['parent_clause']} if pair else None}
+
+
+# 0.92.0: where each listed solution lives in this product, for the 9B.8.3 nozzle positions and the 9B.12.2 tee junctions.
+TOOL_ONLY = {
+    'KPSCE3': 'weight-function tool (9B.14, plate semi-elliptical)', 'KPSCL2': 'weight-function tool (9B.14, plate infinite)',
+    'KCSCLL3': 'weight-function tool (9B.14)', 'KCSCLE3': 'weight-function tool (9B.14)', 'KCSCCL3': 'weight-function tool (9B.14)',
+    'KCSCCE3': 'weight-function tool (9B.14)', 'KSSCCL3': 'weight-function tool (9B.14)', 'KSSCCE3': 'weight-function tool (9B.14)',
+    'KCTCC1': 'through-wall crack tool (circumferential)', 'KCTCC2': 'through-wall crack tool (circumferential, net-section force and moment)',
+    'KPHTC1': 'plate-with-hole tool', 'KPHTC2': 'plate-with-hole tool', 'KPHSC1': 'plate-with-hole tool', 'KPHSC2': 'plate-with-hole tool'}
+ASSESSMENT_ROUTES = {
+    'KPTC': ('plate', {'shape': 'through_wall'}, {'membrane_bending': {'loading': 'membrane_bending'}}),
+    'KPECL': ('embedded', {'component': 'plate', 'shape': 'infinite'}, {'polynomial': {'loading': 'polynomial'}}),
+    'KPECE2': ('embedded', {'component': 'plate', 'shape': 'elliptical'}, {'polynomial': {'loading': 'polynomial'}}),
+    'KCTCL': ('cylinder', {'orientation': 'longitudinal', 'crack_type': 'through_wall'}, {'pressure': {}, 'membrane_bending': {}}),
+    'KCECLL': ('embedded', {'component': 'cylinder', 'orientation': 'longitudinal', 'shape': 'infinite'}, {'polynomial': {'loading': 'polynomial'}}),
+    'KCECLE': ('embedded', {'component': 'cylinder', 'orientation': 'longitudinal', 'shape': 'elliptical'}, {'polynomial': {'loading': 'polynomial'}}),
+    'KCECCL': ('embedded', {'component': 'cylinder', 'orientation': 'circumferential', 'shape': 'infinite'}, {'polynomial': {'loading': 'polynomial'}}),
+    'KCECCE': ('embedded', {'component': 'cylinder', 'orientation': 'circumferential', 'shape': 'elliptical'}, {'polynomial': {'loading': 'polynomial'}}),
+    'KSTC': ('sphere', {'shape': 'through_wall'}, {'pressure': {'loading': 'pressure'}, 'membrane_bending': {'loading': 'membrane_bending'}}),
+    'KSECCL': ('embedded', {'component': 'sphere', 'shape': 'infinite'}, {'polynomial': {'loading': 'polynomial'}}),
+    'KSECCE': ('embedded', {'component': 'sphere', 'shape': 'elliptical'}, {'polynomial': {'loading': 'polynomial'}}),
+    'KNCC1': ('nozzle', {}, {'pressure': {'loading': 'membrane'}, 'membrane_bending': {'loading': 'membrane'}}),
+    'KNCC2': ('nozzle', {}, {'polynomial': {'loading': 'cubic'}})}
+CRACK_OF = {'KPTC': 'through_wall', 'KCTCL': 'through_wall', 'KCTCC1': 'through_wall', 'KCTCC2': 'through_wall', 'KSTC': 'through_wall',
+            'KPECL': 'embedded', 'KPECE2': 'embedded', 'KCECLL': 'embedded', 'KCECLE': 'embedded', 'KCECCL': 'embedded', 'KCECCE': 'embedded',
+            'KSECCL': 'embedded', 'KSECCE': 'embedded', 'KNCC1': 'corner', 'KNCC2': 'corner'}
+NOZZLE_POSITIONS = {   # 9B.8.3 (PDF 559), Figure 9B.26
+    'A': ('Crack A in the nozzle neck or branch, circumferential', ['KCTCC1', 'KCTCC2', 'KCSCCL3', 'KCSCCE3', 'KCECCL', 'KCECCE']),
+    'B': ('Crack B in the nozzle neck or branch, longitudinal', ['KCTCL', 'KCSCLL3', 'KCSCLE3', 'KCECLL', 'KCECLE']),
+    'D_F': ('Cracks D and F in the shell or run pipe', ['KPTC', 'KPSCE3', 'KPECL', 'KPECE2']),
+    'C_E': ('Cracks E and C in the shell or run pipe', ['KPTC', 'KPSCE3', 'KPECL', 'KPECE2']),
+    'G': ('Crack G at the nozzle corner', ['KNCC1', 'KNCC2'])}
+
+
+def listed_candidates(prefix, title, codes, d, *, tee=None):
+    """Candidates for a source list of solutions (9B.8.3 nozzle positions, 9B.12.2 tee junctions): assessment routes where the product
+    runs the solution in a saved assessment, tool-only where a calculator tool runs it."""
+    out = []
+    want = d['crack']
+    for code in codes:
+        crack = CRACK_OF.get(code, 'surface')
+        if want != crack and not (want == 'corner' and crack == 'corner'):
+            continue
+        if code in ASSESSMENT_ROUTES:
+            geom, route, loads = ASSESSMENT_ROUTES[code]
+            route = {**route, 'tee_junction': tee}
+            if geom == 'nozzle' and d.get('shell'):
+                route['shell'] = d['shell']
+            out.append(_c(f'{prefix}_{code.lower()}', f'{title} · {code}', geom, route, {k: ([code], v) for k, v in loads.items()},
+                          note='Listed for this location by the source; σ(x) normal to the crack plane for the uncracked component (9B.8.3/9B.12.2).'))
+        else:
+            out.append(_c(f'{prefix}_{code.lower()}', f'{title} · {code}', 'tool', {}, {}, status='tool_only', listed=[code],
+                          note=f'Listed for this location by the source; available in the {TOOL_ONLY.get(code, "calculator tools")}, not as an assessment route.'))
+    return out
+
+
+def _c(cid, title, geometry, route, by_loading, *, note='', status='available', listed=None):
+    """A candidate: `route` is what the request must carry; `by_loading` maps each supported declared loading to the solution
+    code(s) and the route additions for that loading."""
+    return {'id': cid, 'title': title, 'geometry': geometry, 'route': route, 'by_loading': by_loading, 'note': note, 'status': status,
+            'listed': listed or []}
+
+
+def candidates_for(d):
+    """Candidate routes for a declaration dict (see SolutionDeclaration)."""
+    comp, crack, orient, extent, surface = d['component'], d['crack'], d.get('orientation') or 'longitudinal', d.get('extent') or 'finite', d.get('surface') or 'inside'
+    out = []
+    if comp == 'cylinder':
+        if crack == 'surface' and orient == 'longitudinal':
+            length = 'infinite' if extent == 'full' else 'finite'
+            p, q = ('KCSCLL1', 'KCSCLL2') if length == 'infinite' else ('KCSCLE1', 'KCSCLE2')
+            out.append(_c('cyl_long_surface', f'Cylinder, longitudinal surface crack, {"infinite length" if length == "infinite" else "semi-elliptical"}', 'cylinder',
+                          {'orientation': 'longitudinal', 'crack_type': 'surface', 'crack_length': length, 'surface': surface, 'tee_junction': None},
+                          {'pressure': ([p], {'template_method': 'KCSCLE1'}), 'polynomial': ([q], {'template_method': 'KCSCLE2'})},
+                          note='The solution follows the template: a pressure template (KCSCLE1 family) or a polynomial template (KCSCLE2 family) '
+                               f'for the {surface} surface; open the matching template to change it.'))
+            out.append(_c('cyl_long_surface_arbitrary', 'Cylinder, longitudinal surface crack, arbitrary stress (weight function)', 'cylinder', {}, {},
+                          status='not_implemented', listed=['KCSCLL3' if extent == 'full' else 'KCSCLE3'],
+                          note='Arbitrary-stress solution: not an assessment route here; the 9B.14 weight-function tool computes K for a stress profile.'))
+        elif crack == 'surface' and orient == 'circumferential':
+            shape = '360' if extent == 'full' else 'semi_elliptical'
+            p, q = ('KCSCCL1', 'KCSCCL2') if shape == '360' else ('KCSCCE1', 'KCSCCE2')
+            out.append(_c('cyl_circ_surface', f'Cylinder, circumferential surface crack, {"360°" if shape == "360" else "semi-elliptical"}', 'cylinder',
+                          {'orientation': 'circumferential', 'crack_type': 'surface', 'shape': shape, 'surface': surface, 'tee_junction': None},
+                          {'pressure': ([p], {'loading': 'pressure'}), 'polynomial': ([q], {'loading': 'polynomial'})}))
+            out.append(_c('cyl_circ_surface_arbitrary', 'Cylinder, circumferential surface crack, arbitrary stress (weight function)', 'cylinder', {}, {},
+                          status='not_implemented', listed=['KCSCCL3' if shape == '360' else 'KCSCCE3'],
+                          note='Arbitrary-stress solution: not an assessment route here; the 9B.14 weight-function tool computes K for a stress profile.'))
+        elif crack == 'through_wall' and orient == 'longitudinal':
+            out.append(_c('cyl_long_through', 'Cylinder, longitudinal through-wall crack', 'cylinder',
+                          {'orientation': 'longitudinal', 'crack_type': 'through_wall', 'tee_junction': None},
+                          {'pressure': (['KCTCL'], {}), 'membrane_bending': (['KCTCL'], {})}))
+        elif crack == 'through_wall':
+            out.append(_c('cyl_circ_through', 'Cylinder, circumferential through-wall crack', 'cylinder', {}, {}, status='tool_only', listed=['KCTCC1', 'KCTCC2'],
+                          note='Available in the through-wall crack tool (Tools), not as an assessment route.'))
+        elif crack == 'embedded':
+            shape = 'infinite' if extent == 'full' else 'elliptical'
+            code = {('longitudinal', 'elliptical'): 'KCECLE', ('longitudinal', 'infinite'): 'KCECLL', ('circumferential', 'elliptical'): 'KCECCE',
+                    ('circumferential', 'infinite'): 'KCECCL'}[(orient, shape)]
+            out.append(_c('cyl_embedded', f'Cylinder, embedded {orient} crack, {"infinite length / 360°" if shape == "infinite" else "elliptical"}', 'embedded',
+                          {'component': 'cylinder', 'orientation': orient, 'shape': shape, 'tee_junction': None}, {'polynomial': ([code], {'loading': 'polynomial'})}))
+    elif comp == 'sphere':
+        if crack == 'surface':
+            shape = '360' if extent == 'full' else 'semi_elliptical'
+            p, q = ('KSSCCL1', 'KSSCCL2') if shape == '360' else ('KSSCCE1', 'KSSCCE2')
+            out.append(_c('sph_surface', f'Sphere, surface crack, {"360°" if shape == "360" else "semi-elliptical"}', 'sphere',
+                          {'shape': shape, 'surface': surface, 'tee_junction': None}, {'pressure': ([p], {'loading': 'pressure'}), 'polynomial': ([q], {'loading': 'polynomial'})}))
+            out.append(_c('sph_surface_arbitrary', 'Sphere, surface crack, arbitrary stress (weight function)', 'sphere', {}, {}, status='not_implemented',
+                          listed=['KSSCCL3' if shape == '360' else 'KSSCCE3'], note='Arbitrary-stress solution: not an assessment route here.'))
+        elif crack == 'through_wall':
+            out.append(_c('sph_through', 'Sphere, through-wall crack', 'sphere', {'shape': 'through_wall', 'tee_junction': None},
+                          {'pressure': (['KSTC'], {'loading': 'pressure'}), 'membrane_bending': (['KSTC'], {'loading': 'membrane_bending'})}))
+        elif crack == 'embedded':
+            shape = 'infinite' if extent == 'full' else 'elliptical'
+            out.append(_c('sph_embedded', f'Sphere, embedded crack, {"360°" if shape == "infinite" else "elliptical"}', 'embedded',
+                          {'component': 'sphere', 'shape': shape, 'tee_junction': None}, {'polynomial': (['KSECCL' if shape == 'infinite' else 'KSECCE'], {'loading': 'polynomial'})}))
+    elif comp == 'plate':
+        if crack == 'surface' and extent == 'full':
+            out.append(_c('plt_surface_infinite', 'Flat plate, surface crack, infinite length', 'plate', {'shape': 'infinite', 'tee_junction': None},
+                          {'polynomial': (['KPSCL1'], {'loading': 'polynomial'})}))
+        elif crack == 'surface':
+            out.append(_c('plt_surface', 'Flat plate, semi-elliptical surface crack', 'plate', {'shape': 'semi_elliptical', 'tee_junction': None},
+                          {'membrane_bending': (['KPSCE1'], {'loading': 'membrane_bending'}), 'polynomial': (['KPSCE2'], {'loading': 'polynomial'})}))
+            out.append(_c('plt_surface_arbitrary', 'Flat plate, surface crack, arbitrary stress (weight function)', 'plate', {}, {}, status='not_implemented',
+                          listed=['KPSCE3'], note='Arbitrary-stress solution: not an assessment route here; the 9B.14 weight-function tool covers it.'))
+        elif crack == 'through_wall':
+            out.append(_c('plt_through', 'Flat plate, through-wall crack', 'plate', {'shape': 'through_wall', 'tee_junction': None},
+                          {'membrane_bending': (['KPTC'], {'loading': 'membrane_bending'})}))
+        elif crack == 'embedded':
+            if extent == 'full':
+                out.append(_c('plt_embedded', 'Flat plate, embedded crack, infinite length', 'embedded', {'component': 'plate', 'shape': 'infinite', 'tee_junction': None},
+                              {'polynomial': (['KPECL'], {'loading': 'polynomial'})}))
+            else:
+                out.append(_c('plt_embedded', 'Flat plate, embedded elliptical crack', 'embedded', {'component': 'plate', 'shape': 'elliptical', 'tee_junction': None},
+                              {'membrane_bending': (['KPECE1'], {'loading': 'membrane_bending'}), 'polynomial': (['KPECE2'], {'loading': 'polynomial'})}))
+    elif comp == 'elbow':
+        out.append(_c('elbow_general', 'Elbow or pipe bend · 9B.7 general solution', 'cylinder', {}, {}, status='not_implemented', listed=[],
+                      note='9B.7: use the cylinder solutions with the stress at the crack location from the bend geometry and loads (net-section '
+                           'forces, moments and pressure); declare the component as a cylinder with that stress. No elbow-specific solution is built in.'))
+    elif comp == 'plate_with_hole':
+        for code, t in (('KPHTC1', 'single edge through-wall'), ('KPHTC2', 'double edge through-wall'), ('KPHSC1', 'surface crack in the bore'), ('KPHSC2', 'corner crack')):
+            out.append(_c(f'hole_{code.lower()}', f'Plate with a hole · {t}', 'tool', {}, {}, status='tool_only', listed=[code],
+                          note='9B.4: available in the plate-with-hole tool, not as an assessment route.'))
+    elif comp == 'nozzle' and d.get('nozzle_position', 'G') != 'G':
+        title, codes = NOZZLE_POSITIONS[d['nozzle_position']]
+        out += listed_candidates('nozzle_' + d['nozzle_position'].lower(), title, codes, d)
+    elif comp == 'nozzle' and crack == 'corner':
+        shell = d.get('shell') or 'cylinder'
+        out.append(_c('nozzle_corner', f'Nozzle corner crack in a {shell}', 'nozzle', {'shell': shell, 'tee_junction': None},
+                      {'pressure': (['KNCC1'], {'loading': 'membrane'}), 'membrane_bending': (['KNCC1'], {'loading': 'membrane'}),
+                       'polynomial': (['KNCC2'], {'loading': 'cubic'})}))
+    elif comp in ('bar', 'bolt') and crack == 'surface':
+        if comp == 'bolt':
+            out.append(_c('bolt', 'Bolt, thread-root surface crack', 'bar', {'shape': 'bolt', 'tee_junction': None},
+                          {'membrane_bending': (['KBSC'], {'loading': 'stress'}), 'force_moment': (['KBSC'], {'loading': 'force_moment'})}))
+        elif extent == 'full':
+            out.append(_c('bar_360', 'Round bar, 360° surface crack', 'bar', {'shape': '360', 'tee_junction': None},
+                          {'membrane_bending': (['KBSCL'], {'loading': 'stress'}), 'force_moment': (['KBSCL'], {'loading': 'force_moment'})}))
+        else:
+            for shape, code, t in (('straight', 'KBSCS', 'straight-front'), ('semi_circular', 'KBSCC', 'semi-circular')):
+                out.append(_c(f'bar_{shape}', f'Round bar, {t} surface crack', 'bar', {'shape': shape, 'tee_junction': None},
+                              {'membrane_bending': ([code], {'loading': 'stress'}), 'force_moment': ([code], {'loading': 'force_moment'})}))
+    elif comp == 'ring_stiffened_cylinder' and crack == 'surface':
+        for cracks, code, t in (('one', 'KRCSCCL1', 'at the toe of one fillet weld'), ('both', 'KRCSCCL2', 'at the toes of both fillet welds')):
+            out.append(_c(f'ring_{cracks}', f'Ring-stiffened cylinder, 360° surface crack {t}', 'ring', {'cracks': cracks, 'tee_junction': None},
+                          {'pressure': ([code], {}), 'membrane_bending': ([code], {})}))
+    elif comp == 'fillet_tee_joint' and crack in ('through_wall', 'embedded'):
+        from .engine import TEE_JUNCTION_SOLUTIONS
+        att = d.get('attachment') or 'flat_plate'
+        clause, codes = TEE_JUNCTION_SOLUTIONS[att]
+        out += listed_candidates('tee', f'Tee junction ({att.replace("_", " ")}), {clause} general solution', codes, d, tee=att)
+    elif comp == 'fillet_tee_joint' and crack == 'surface':
+        out.append(_c('fillet_kfwsce1', 'Fillet-weld tee joint, toe crack, Table 9B.22 Mk factors (9B.12.1)', 'fillet', {'tee_junction': None},
+                      {'membrane_bending': (['KFWSCE1'], {}), 'pressure': (['KFWSCE1'], {})},
+                      note='Membrane and bending stress in the main plate with the weld-toe magnification Mk; restraint per Table 9B.22.'))
+        att = d.get('attachment') or 'flat_plate'
+        component_route = {'flat_plate': ('plate', {'shape': 'semi_elliptical'}, 'KPSCE2'),
+                           'longitudinal_cylinder': ('cylinder', {'orientation': 'longitudinal', 'crack_type': 'surface', 'crack_length': 'finite', 'template_method': 'KCSCLE2'}, 'KCSCLE2'),
+                           'circumferential_cylinder': ('cylinder', {'orientation': 'circumferential', 'crack_type': 'surface', 'shape': 'semi_elliptical'}, 'KCSCCE2'),
+                           'sphere': ('sphere', {'shape': 'semi_elliptical'}, 'KSSCCE2')}[att]
+        geom, route, code = component_route
+        out.append(_c('fillet_general', f'Fillet-weld tee joint, 9B.12.2 general solution ({att.replace("_", " ")})', geom, {**route, 'tee_junction': att},
+                      {ld: ([code], {'loading': 'polynomial'} if geom != 'cylinder' or route.get('orientation') == 'circumferential' else {})
+                       for ld in ('pressure', 'membrane_bending', 'polynomial')},   # σ(x) of the junction is always entered as a polynomial
+                      note='σ(x) normal to the crack plane for the uncracked junction including the fillet geometry (Figure 9B.33(b)), fitted as a '
+                           'fourth-order polynomial; conservative while the crack does not reduce the junction stiffness significantly.'))
+    return out
+
+
+def residual_clause(d):
+    """The Annex 9D clause for the declared joint, or the no-weld statement (9.3.4.3)."""
+    joint, comp, orient, crack = d.get('joint') or 'none', d['component'], d.get('orientation') or 'longitudinal', d['crack']
+    if joint == 'none':
+        return {'clause': None, 'settings': None, 'text': 'No weld at the flaw: residual stress is zero or a sourced uniform value with its basis (9.3.4.3); '
+                                                          'a zero value at a weld carries a review flag.'}
+    if comp in ('bar', 'bolt'):
+        return {'clause': None, 'settings': None, 'refused': True, 'text': 'Annex 9D gives no residual stress distribution for bars and bolts; enter a sourced uniform value.'}
+    if joint == 'tee_fillet':
+        return {'clause': '9D.11', 'settings': {'weld': 'tee_joint'}, 'text': '9D.11 tee joint: main plate 9D.11.1 (Eqs. 9D.49–9D.59) or stay plate 9D.11.2 (Eqs. 9D.60–9D.63).'}
+    if joint in ('nozzle_corner', 'branch_connection'):
+        weld = 'corner_joint' if joint == 'nozzle_corner' else 'branch_connection'
+        return {'clause': '9D.10', 'settings': {'weld': weld}, 'text': f'9D.10 {"corner joint" if weld == "corner_joint" else "piping branch connection"}; '
+                                                                       'mapped onto the corner-crack bisector (EDR-C89).'}
+    if joint == 'repair':
+        if crack == 'embedded':
+            return {'clause': None, 'settings': None, 'refused': True, 'text': 'The 9D.12 repair profile is a surface-crack representation; an embedded crack needs a full-thickness butt-weld profile.'}
+        return {'clause': '9D.12', 'settings': {'weld': 'repair'}, 'text': '9D.12 repair weld.'}
+    shell = 'sphere' if comp == 'sphere' else 'cylinder'
+    if comp == 'sphere':
+        clause = '9D.7' if joint == 'circumferential_girth' else '9D.8'
+        return {'clause': clause, 'settings': {'weld': joint, 'shell': 'sphere'}, 'text': f'{clause} sphere {"circumferential" if clause == "9D.7" else "meridional"} weld.'}
+    if comp == 'plate':
+        return {'clause': '9D.9 → 9D.6', 'settings': {'weld': joint, 'shell': 'storage_tank'},
+                'text': 'Butt weld in a plate or tank course: 9D.9 refers to the seam distributions of 9D.6 (select shell = storage tank).'}
+    seam = joint == 'longitudinal_seam'
+    perpendicular = (seam and orient == 'longitudinal') or (not seam and orient == 'circumferential')
+    clause = {(True, True): '9D.6.1', (True, False): '9D.6.2', (False, True): '9D.5.1', (False, False): '9D.5.2'}[(seam, perpendicular)]
+    extra = ' (heat input class or I·V·u needed, Eqs. 9D.5–9D.9)' if clause == '9D.5.1' else ''
+    return {'clause': clause, 'settings': {'weld': joint, 'shell': shell, 'direction': 'perpendicular' if perpendicular else 'parallel'},
+            'text': f'{clause}: {"seam" if seam else "girth"} weld, stress {"perpendicular" if perpendicular else "parallel"} to the weld{extra}.'}
+
+
+def guide(d):
+    """Candidates with status, solutions (inventory titles and clauses) and the full route for the declared loading."""
+    loading = d.get('loading') or 'pressure'
+    rows = []
+    for c in candidates_for(d):
+        row = {'id': c['id'], 'title': c['title'], 'geometry': c['geometry'], 'note': c['note'], 'status': c['status']}
+        if c['status'] == 'available':
+            if loading in c['by_loading']:
+                codes, extra = c['by_loading'][loading]
+                row['route'] = {**c['route'], **extra}
+                row['solutions'] = [solution_info(x) for x in codes]
+            else:
+                row['status'] = 'loading_not_supported'
+                row['supported_loadings'] = sorted(c['by_loading'])
+                row['solutions'] = [solution_info(x) for x in sorted({x for codes, _ in c['by_loading'].values() for x in codes})]
+                row['note'] = (row['note'] + ' ' if row['note'] else '') + f'Declared loading {loading.replace("_", " ")} is not offered; supported: ' + \
+                    ', '.join(x.replace('_', ' ') for x in sorted(c['by_loading'])) + '.'
+        else:
+            row['solutions'] = [solution_info(x) for x in c['listed']]
+        rows.append(row)
+    available = [r for r in rows if r['status'] == 'available']
+    side_by_side = d['component'] == 'fillet_tee_joint'
+    return {'declaration': d, 'candidates': rows, 'available': [r['id'] for r in available], 'residual': residual_clause(d),
+            'side_by_side': side_by_side, 'guide_version': GUIDE_VERSION,
+            'comparison': ('Two routes apply to a fillet-weld toe crack: KFWSCE1 with the Table 9B.22 weld-toe magnification (membrane and bending stress '
+                           'in the main plate) and the 9B.12.2 general solution with σ(x) of the uncracked junction. The user chooses; the record lists both.')
+            if side_by_side else None,
+            'empty_reason': None if rows else 'No Annex 9B solution in this product matches the declaration; check the component and crack type.'}
+
+
+def route_of(request):
+    """The route a request actually takes, in the guide's terms."""
+    r = {'tee_junction': request.tee_junction.junction if request.tee_junction else None}
+    for geom in ('fillet', 'ring', 'bar', 'nozzle', 'embedded', 'plate', 'sphere'):
+        block = getattr(request, geom)
+        if block is not None:
+            r['geometry'] = geom
+            r.update({k: getattr(block, k) for k in ('shape', 'loading', 'component', 'orientation', 'shell', 'surface', 'cracks') if hasattr(block, k)})
+            return r
+    r['geometry'] = 'cylinder'
+    if request.circumferential is not None:
+        c = request.circumferential
+        r.update(orientation='circumferential', crack_type='surface', shape=c.shape, surface=c.surface, loading=c.loading)
+    else:
+        ex = EXAMPLES[request.example_id]
+        r.update(orientation='longitudinal', crack_type=request.crack_type, crack_length=request.crack_length, surface=ex['surface'], template_method=ex['method'])
+    return r
+
+
+def selection_record(request, result):
+    """Check the chosen candidate against the request and record it with every alternative (refuses a mismatch)."""
+    sel = request.solution_selection
+    g = guide(sel.declaration.model_dump())
+    chosen = next((c for c in g['candidates'] if c['id'] == sel.chosen), None)
+    if chosen is None:
+        raise ValueError(f'The chosen solution route "{sel.chosen}" is not a candidate for the recorded declaration; candidates: '
+                         + ', '.join(c['id'] for c in g['candidates']) + '.')
+    if chosen['status'] != 'available':
+        raise ValueError(f'The chosen route "{sel.chosen}" is {chosen["status"].replace("_", " ")}: {chosen["note"]}')
+    actual = route_of(request)
+    mismatch = {k: (v, actual.get(k)) for k, v in chosen['route'].items() if actual.get(k) != v}
+    if chosen['geometry'] != actual['geometry']:
+        mismatch['geometry'] = (chosen['geometry'], actual['geometry'])
+    if mismatch:
+        raise ValueError(f'The calculation does not follow the chosen route "{chosen["title"]}": '
+                         + '; '.join(f'{k} {want!r} expected, {got!r} entered' for k, (want, got) in mismatch.items()) + '. Apply the route again.')
+    used = result.get('method')
+    expected = [s['code'] for s in chosen['solutions']]
+    residual = g['residual']
+    profile = request.stress_profiles.residual if request.stress_profiles else None
+    residual_match = None
+    if residual.get('settings') and profile is not None and getattr(profile, 'mode', None) == 'annex_9d':
+        residual_match = all(getattr(profile, k, None) == v for k, v in residual['settings'].items())
+    return {'declaration': sel.declaration.model_dump(), 'chosen': {'id': chosen['id'], 'title': chosen['title'], 'solutions': chosen['solutions']},
+            'solution_used': used, 'solution_consistent': used in expected, 'reason': sel.reason,
+            'alternatives': [{'id': c['id'], 'title': c['title'], 'status': c['status'], 'solutions': [s['code'] for s in c['solutions']], 'note': c['note']}
+                             for c in g['candidates'] if c['id'] != chosen['id']],
+            'residual': residual, 'residual_matches': residual_match, 'comparison': g['comparison'], 'guide_version': GUIDE_VERSION}

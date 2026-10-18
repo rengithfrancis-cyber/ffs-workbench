@@ -1,0 +1,19 @@
+.venv/
+.work/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/*.sqlite*
+node_modules/
+.DS_Store
+# Reference publications and the owner's source workbooks stay on the development machine
+# (docs/workbook_option_map.json records what the app takes from the workbooks).
+*.pdf
+*.pptx
+*.xlsx
+
+playwright-report/
+test-results/
+.claude/
+deploy/.env
+deploy/backups/

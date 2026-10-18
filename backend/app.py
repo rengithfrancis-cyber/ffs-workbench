@@ -1,0 +1,1126 @@
+import os
+from pathlib import Path
+from typing import Literal
+
+from fastapi import FastAPI, HTTPException, Query, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+
+from .ffs import ENGINE_VERSION
+from .ffs.engine import calculate, fad_ordinate
+from .ffs.examples import ANNEXES, demethanizer_inventory, list_examples
+from .ffs.characterization import characterize
+from .ffs.coa import crack_opening_area
+from .ffs.infinite_crack import infinite_crack
+from .ffs.crack_growth import PRESETS as GROWTH_PRESETS, crack_growth
+from .ffs.rainflow import rainflow
+from .ffs.through_wall import through_wall
+from .ffs.lbb import lbb
+from .ffs.multiple_flaws import evaluate_flaw_group
+from .review_flags import review_flags
+from .reviews import DISPOSITIONS, RECORD_TYPES, ROLES, STATES, unreviewed, validate_review
+from .comments import summary as comment_summary, threads as comment_threads
+from .materials import LIBRARY_VERSION, TABLE_2E7, groups as material_groups, provenance_text, strength_2e7
+from .pdf import PDF_VERSION, PdfUnavailable, find_browser, html_to_pdf
+from .rerun import RERUN_VERSION, compare as rerun_compare, rerun_html, summary_rows as rerun_summary
+from .policy import BASIS_FIELDS, DEFAULT_POLICY, OPTIONS as POLICY_OPTIONS, POLICY_VERSION, blocking as policy_blocking, default_record as default_policy_record, evaluate as evaluate_policy, refusal as policy_refusal
+from .identity import IDENTITY_VERSION, ROLES as ACCOUNT_ROLES, SESSION_COOKIE, SESSION_HOURS, hash_password, is_mutation, may_manage_accounts, may_review, new_token, public, session_expiry, token_hash, verify_password
+from .ffs.models import SolutionDeclaration, CircumferentialRequest, SphereRequest, PlateRequest, EmbeddedRequest, NozzleRequest, BarRequest, RingRequest, FilletRequest, WeightFunctionRequest, HoleRequest, Level1Request, PrimaryProfileRequest, CalculationRequest, CharacterizationPreview, CrackGrowthRequest, CrackOpeningAreaRequest, InfiniteCrackRequest, MultipleFlawPreview, RainflowRequest, SaveRequest, ThroughWallRequest, LbbRequest
+from .ffs.source_registry import GOVERNING_SOURCE
+from .ffs.coverage import coverage_summary, coverage_page, coverage_export
+from .ffs.applicability import DECLARATION_FIELDS, NUMERIC_DECLARATIONS, REGISTER_VERSION, REVIEW_RULES, evaluate_applicability
+from .comparison import compare_runs
+from .development import development_summary
+from .engineering_report import ENGINEERING_REPORT_VERSION, render_engineering_report, render_project_report
+from .figures import BASE_COLOR, FIGURE_VERSION, fad_chart, figure_payload, selection as figure_selection
+from .reports import render_report
+from .study_reports import render_study_report
+from .saved_studies import ARCHIVE_VERSION, SaveStudyRequest, save_study
+from .tool_runs import SaveToolRunRequest, TOOL_RUN_VERSION, save_tool_run, with_fingerprint
+from .tool_report import TOOL_REPORT_VERSION, tool_run_report
+from .db import is_postgres_url
+from .storage import SCHEMA_VERSION, RecordNotFound, RevisionConflict, Store
+from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_study
+from .workspace_models import CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate
+
+ROOT = Path(__file__).resolve().parents[1]
+APP_VERSION = '0.93.0'
+
+
+def development_versions():
+    from .ffs import coa, crack_growth as growth, infinite_crack as infinite, lbb as lbb_module, rainflow as rainflow_module, through_wall as tw
+    from .storage import SCHEMA_VERSION
+    from .study_reports import STUDY_REPORT_VERSION
+    return {'application': APP_VERSION, 'engine': ENGINE_VERSION, 'applicability_register': REGISTER_VERSION,
+            'study_report_template': STUDY_REPORT_VERSION, 'engineering_report_template': ENGINEERING_REPORT_VERSION, 'flaw_figures': FIGURE_VERSION, 'primary_profile_builder': '1.0.0', 'level1_screening': '1.0.0', 'circumferential_crack_calculator': '1.0.0', 'sphere_crack_calculator': '1.0.0', 'plate_crack_calculator': '1.0.0', 'embedded_crack_calculator': '1.0.1', 'nozzle_crack_calculator': '1.0.1', 'bar_crack_calculator': '1.0.1', 'ring_crack_calculator': '1.3.0', 'fillet_crack_calculator': '1.1.0', 'weight_function_calculator': '1.0.0', 'hole_crack_calculator': '1.1.0', 'remaining_life_workflow': '1.0.0', 'study': STUDY_VERSION, 'archive': ARCHIVE_VERSION, 'sqlite_schema': SCHEMA_VERSION, 'tool_run_record': TOOL_RUN_VERSION, 'tool_report_template': TOOL_REPORT_VERSION, 'material_fad_provider': '1.0.0',
+            'coa_calculator': coa.COA_VERSION, 'crack_growth_calculator': growth.GROWTH_VERSION, 'rainflow_counter': rainflow_module.RAINFLOW_VERSION,
+            'infinite_crack_calculator': infinite.CALCULATOR_VERSION, 'through_wall_calculator': tw.CALCULATOR_VERSION, 'lbb_calculator': lbb_module.LBB_VERSION,
+            'governing_source': dict(GOVERNING_SOURCE)}
+REPORT_HEADERS = {
+    'Content-Security-Policy': "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
+    'X-Content-Type-Options': 'nosniff',
+}
+
+
+LOCAL_HOSTS = ["localhost", "127.0.0.1", "[::1]", "testserver"]
+
+
+def deployment_settings():
+    """0.93.0 (EDR-H28): deployment configuration from the environment. Unset, the app is the local single-user workbench."""
+    hosts = [h.strip() for h in os.environ.get('FFS_ALLOWED_HOSTS', '').split(',') if h.strip()]
+    url = os.environ.get('FFS_DATABASE_URL')
+    if url and not is_postgres_url(url):
+        # Never fall back to a SQLite file named after a mistyped URL.
+        raise RuntimeError('FFS_DATABASE_URL must be a postgres:// or postgresql:// URL; unset it to use the SQLite file in FFS_DB_PATH.')
+    return {'database': os.environ.get('FFS_DATABASE_URL') or os.environ.get('FFS_DB_PATH', ROOT / 'data' / 'workbench.sqlite'),
+            'schema': os.environ.get('FFS_DATABASE_SCHEMA') or None, 'allowed_hosts': LOCAL_HOSTS + hosts,
+            'secure_cookies': os.environ.get('FFS_COOKIE_SECURE') == '1', 'mode': os.environ.get('FFS_MODE', 'local-development')}
+
+
+def create_app(db_path=None):
+    settings = deployment_settings()
+    app = FastAPI(title="FFS Workbench", version=APP_VERSION)
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings['allowed_hosts'])
+    store = Store(db_path or settings['database'], schema=None if db_path else settings['schema'])
+
+    @app.middleware('http')
+    async def security_headers(http: Request, call_next):
+        response = await call_next(http)
+        response.headers.setdefault('X-Content-Type-Options', 'nosniff')
+        response.headers.setdefault('Referrer-Policy', 'same-origin')
+        if settings['secure_cookies']:
+            response.headers.setdefault('Strict-Transport-Security', 'max-age=31536000')
+        return response
+
+    @app.middleware('http')
+    async def identity(http: Request, call_next):
+        # 0.84.0: resolve the signed-in user from the session cookie; once the workspace has accounts, changes need a user.
+        token = http.cookies.get(SESSION_COOKIE)
+        http.state.actor = store.session_user(token_hash(token)) if token else None
+        if http.state.actor is None and is_mutation(http.method, http.url.path):
+            if store.has_users():
+                return JSONResponse(status_code=401, content={'detail': 'Sign in to change the workspace.'}, headers={'Cache-Control': 'no-store'})
+            if current_policy()['policy'].get('require_sign_in') and not (http.method == 'POST' and http.url.path == '/api/users'):
+                return JSONResponse(status_code=401, content={'detail': 'The workspace policy requires sign-in; create the first account (an approver) to continue.'},
+                                    headers={'Cache-Control': 'no-store'})
+        return await call_next(http)
+
+    def actor_of(http):
+        return getattr(http.state, 'actor', None)
+
+    def current_policy():
+        return store.policy() or default_policy_record()
+
+    def policy_checks(request_dict, basis):
+        rec = current_policy()
+        checks = evaluate_policy(rec['policy'], request_dict, basis)
+        return {'policy_name': rec['policy']['name'], 'sequence': rec['sequence'], 'checks': checks, 'blocking': [c['id'] for c in policy_blocking(checks)]}
+
+    def check_level3_study(request_dict):
+        # 9.4.4.2 (0.90.0): a Level 3 record that names a saved study must name one in this workspace.
+        study_id = ((request_dict or {}).get('level3') or {}).get('study_id')
+        if study_id:
+            try:
+                store.study(study_id)
+            except RecordNotFound as exc:
+                raise HTTPException(422, f'The Level 3 uncertainty study "{study_id}" is not a saved study in this workspace (9.4.4.2).') from exc
+
+    def refuse_if_policy_blocks(request_dict, basis):
+        check_level3_study(request_dict)
+        rec = current_policy()
+        message = policy_refusal(rec['policy'], evaluate_policy(rec['policy'], request_dict, basis))
+        if message:
+            raise HTTPException(422, message)
+
+    def report_policy(record_type, record_id, review):
+        """Policy block for a report: refuse printing when the policy blocks unaccepted reports and the record is not accepted."""
+        rec = current_policy()
+        if rec['policy'].get('print_unaccepted') == 'block' and (review or {}).get('state') != 'accepted':
+            raise HTTPException(409, f'Workspace policy "{rec["policy"]["name"]}" does not print a report before the record is accepted; '
+                                     f'the {record_type.replace("_", " ")} is {(review or {}).get("state", "unreviewed")}.')
+        return rec
+
+    def audit(http, action, record_type=None, record_id=None, **detail):
+        return store.audit(actor_of(http), action, record_type, record_id, detail)
+
+    def set_session(response, user):
+        token = new_token()
+        store.create_session(user['id'], token_hash(token), session_expiry())
+        response.set_cookie(SESSION_COOKIE, token, httponly=True, samesite='strict', max_age=SESSION_HOURS*3600, path='/',
+                            secure=settings['secure_cookies'])
+
+    @app.exception_handler(RecordNotFound)
+    async def missing_record(_request, exc):
+        return JSONResponse(status_code=404, content={'detail': str(exc)})
+
+    @app.exception_handler(RevisionConflict)
+    async def revision_conflict(_request, exc):
+        return JSONResponse(status_code=409, content={'detail': str(exc)})
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_error(_request, exc):
+        # Do not serialize nonfinite raw input values back into JSON errors.
+        return JSONResponse(status_code=422, content={"detail": [
+            {"loc": error["loc"], "msg": error["msg"], "type": error["type"]}
+            for error in exc.errors()
+        ]})
+
+    @app.get("/api/health")
+    def health():
+        return {"status": "ok", "version": APP_VERSION, "engine_version": ENGINE_VERSION, "mode": settings['mode'], "database": store.dialect}
+
+    @app.get('/api/ready')
+    def ready():
+        """Readiness for a load balancer or orchestrator: 200 only when the database answers."""
+        try:
+            store.ping()
+        except Exception:  # noqa: BLE001 — any database failure means not ready
+            return JSONResponse(status_code=503, content={'status': 'unavailable', 'database': store.dialect}, headers={'Cache-Control': 'no-store'})
+        return JSONResponse({'status': 'ready', 'database': store.dialect, 'schema_version': SCHEMA_VERSION}, headers={'Cache-Control': 'no-store'})
+
+    @app.get('/api/auth/session')
+    def session_info(http: Request):
+        return {'mode': 'accounts' if store.has_users() else 'open', 'user': public(actor_of(http)), 'roles': list(ACCOUNT_ROLES),
+                'identity_version': IDENTITY_VERSION, 'require_sign_in': bool(current_policy()['policy'].get('require_sign_in'))}
+
+    @app.post('/api/auth/login')
+    def login(body: LoginRequest, response: Response):
+        user = store.user(username=body.username)
+        if not user or user.get('disabled_at') or not verify_password(user['password_hash'], body.password):
+            store.audit(None, 'login_failed', detail={'username': body.username})
+            raise HTTPException(401, 'Unknown user or wrong password.')
+        set_session(response, user)
+        store.audit(user, 'login')
+        return public(user)
+
+    @app.post('/api/auth/logout')
+    def logout(http: Request, response: Response):
+        token = http.cookies.get(SESSION_COOKIE)
+        if token:
+            store.revoke_session(token_hash(token))
+        if actor_of(http):
+            audit(http, 'logout')
+        response.delete_cookie(SESSION_COOKIE, path='/')
+        return {'user': None}
+
+    @app.get('/api/users')
+    def users():
+        return store.users()
+
+    @app.post('/api/users', status_code=201)
+    def create_user(body: UserCreate, http: Request):
+        actor = actor_of(http)
+        if store.has_users():
+            if not actor or not may_manage_accounts(actor['role']):
+                raise HTTPException(403, 'Only an approver can create accounts.')
+        elif body.role != 'approver':
+            raise HTTPException(422, 'The first account of a workspace must be an approver.')
+        try:
+            user = store.create_user(body.username, body.display_name, body.role, hash_password(body.password), created_by=actor['id'] if actor else None)
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from exc
+        audit(http, 'user_created', 'user', user['id'], username=user['username'], role=user['role'])
+        return public(user)
+
+    @app.post('/api/users/{user_id}/disable')
+    def disable_user(user_id: str, http: Request):
+        actor = actor_of(http)
+        if not actor or not may_manage_accounts(actor['role']):
+            raise HTTPException(403, 'Only an approver can disable accounts.')
+        if actor['id'] == user_id:
+            raise HTTPException(422, 'You cannot disable your own account.')
+        user = store.disable_user(user_id)
+        if user is None:
+            raise HTTPException(404, 'Account not found.')
+        audit(http, 'user_disabled', 'user', user_id, username=user['username'])
+        return public(user)
+
+    @app.post('/api/users/{user_id}/password')
+    def change_password(user_id: str, body: PasswordChange, http: Request):
+        actor = actor_of(http)
+        user = store.user(user_id=user_id)
+        if user is None:
+            raise HTTPException(404, 'Account not found.')
+        if actor and actor['id'] == user_id:
+            if not body.current_password or not verify_password(user['password_hash'], body.current_password):
+                raise HTTPException(403, 'The current password is wrong.')
+        elif not actor or not may_manage_accounts(actor['role']):
+            raise HTTPException(403, 'Only an approver can reset another account\'s password.')
+        store.set_password(user_id, hash_password(body.password))
+        audit(http, 'password_changed', 'user', user_id, username=user['username'], by_self=bool(actor and actor['id'] == user_id))
+        return {'ok': True}
+
+    @app.get('/api/audit')
+    def audit_log(limit: int = Query(default=100, ge=1, le=500), offset: int = Query(default=0, ge=0),
+                  record_type: str | None = None, record_id: str | None = None):
+        return store.audit_log(limit, offset, record_type, record_id)
+
+    @app.get('/api/policy')
+    def policy_info():
+        rec = current_policy()
+        return {**rec, 'options': {k: list(v) for k, v in POLICY_OPTIONS.items()}, 'basis_fields': list(BASIS_FIELDS), 'default': dict(DEFAULT_POLICY),
+                'revisions': len(store.policy_history()), 'policy_version': POLICY_VERSION}
+
+    @app.get('/api/policy/history')
+    def policy_history():
+        return store.policy_history()
+
+    @app.put('/api/policy')
+    def set_policy(body: PolicyDocument, http: Request):
+        actor = actor_of(http)
+        if store.has_users() and (not actor or not may_manage_accounts(actor['role'])):
+            raise HTTPException(403, 'Only an approver can change the workspace policy.')
+        rec = store.set_policy(body.model_dump(), created_by=actor['display_name'] if actor else 'open workspace')
+        audit(http, 'policy_updated', 'policy', rec['id'], sequence=rec['sequence'], name=body.name)
+        return rec
+
+    @app.post('/api/policy/check')
+    def policy_check(request: ReviewFlagsRequest):
+        calc = CalculationRequest.model_validate(request.calculation)
+        return policy_checks(calc.model_dump(), request.basis or {})
+
+    # ---- guided solution selection (0.88.0)
+    @app.post('/api/solution-guide')
+    def solution_guide(declaration: SolutionDeclaration):
+        from .ffs.solution_guide import guide
+        return guide(declaration.model_dump())
+
+    # ---- materials library (0.86.0)
+    @app.get('/api/library/groups')
+    def library_groups():
+        return {'groups': material_groups(), 'equation': TABLE_2E7['equation'], 'transcription': TABLE_2E7['transcription'],
+                'temperature_range_note': TABLE_2E7['temperature_range_note'], 'library_version': LIBRARY_VERSION}
+
+    def library_actor(http):
+        actor = actor_of(http)
+        return actor['display_name'] if actor else 'open workspace'
+
+    def validate_material(body):
+        if body.material_group is not None and body.material_group not in {g['key'] for g in material_groups()}:
+            raise HTTPException(422, f'Unknown Table 2E.7 material group: {body.material_group}.')
+        if body.material_group is None and body.yield_rt is None:
+            raise HTTPException(422, 'A material needs a Table 2E.7 group or a specification minimum yield strength.')
+
+    @app.get('/api/library/materials')
+    def library_materials(include_retired: bool = False):
+        return store.library_items('material', include_retired)
+
+    @app.post('/api/library/materials', status_code=201)
+    def create_material(body: MaterialCreate, http: Request):
+        validate_material(body)
+        item = store.add_library_item('material', body.model_dump(), created_by=library_actor(http))
+        audit(http, 'library_material_created', 'material', item['id'], name=body.name)
+        return item
+
+    @app.get('/api/library/materials/{item_id}')
+    def library_material(item_id: str):
+        return {**store.library_item('material', item_id), 'revisions': store.library_revisions('material', item_id)}
+
+    @app.post('/api/library/materials/{item_id}', status_code=201)
+    def revise_material(item_id: str, body: MaterialCreate, http: Request):
+        validate_material(body)
+        item = store.add_library_item('material', body.model_dump(), created_by=library_actor(http), item_id=item_id)
+        audit(http, 'library_material_revised', 'material', item_id, revision=item['revision'])
+        return item
+
+    @app.post('/api/library/materials/{item_id}/retire')
+    def retire_material(item_id: str, http: Request):
+        current = store.library_item('material', item_id)
+        payload = {k: v for k, v in current.items() if k not in ('id', 'kind', 'revision', 'created_at', 'created_by', 'retired')}
+        item = store.add_library_item('material', payload, created_by=library_actor(http), item_id=item_id, retired=True)
+        audit(http, 'library_material_retired', 'material', item_id, revision=item['revision'])
+        return item
+
+    @app.post('/api/library/materials/{item_id}/strength')
+    def material_strength(item_id: str, query: StrengthQuery, revision: int | None = None):
+        """The library material's yield, tensile (and modulus) at a temperature in the request's unit system, with provenance text."""
+        m = store.library_item('material', item_id, revision)
+        convert = 1.0 if m['unit_system'] == query.unit_system else (6.894757 if query.unit_system == 'SI' else 1/6.894757)   # psi <-> MPa (US: psi, SI: MPa)
+        y_rt = m['yield_rt']*convert if m.get('yield_rt') else None
+        u_rt = m['tensile_rt']*convert if m.get('tensile_rt') else None
+        strength = None
+        if m.get('material_group'):
+            try:
+                strength = strength_2e7(m['material_group'], query.temperature, query.unit_system, y_rt, u_rt)
+            except ValueError as exc:
+                raise HTTPException(422, str(exc)) from exc
+            yield_t, tensile_t = strength['yield_strength'], strength['tensile_strength']
+        else:
+            yield_t, tensile_t = y_rt, u_rt
+        if yield_t is None:
+            raise HTTPException(422, 'The material records no yield strength.')
+        provenance = provenance_text(m, strength)
+        if not strength:
+            provenance += ' · specification minimums at room temperature applied without temperature correction (no Table 2E.7 group)'
+        return {'library_id': m['id'], 'revision': m['revision'], 'name': m['name'], 'specification': m.get('specification') or '',
+                'material_group': m.get('material_group'), 'material_class': m.get('material_class') or 'unknown',
+                'temperature': query.temperature, 'unit_system': query.unit_system, 'yield_strength': yield_t, 'tensile_strength': tensile_t,
+                'modulus': m['modulus']*convert if m.get('modulus') else None, 'provenance': provenance, 'table_2e7': strength}
+
+    @app.get('/api/library/weld-procedures')
+    def library_weld_procedures(include_retired: bool = False):
+        return store.library_items('weld_procedure', include_retired)
+
+    @app.post('/api/library/weld-procedures', status_code=201)
+    def create_weld_procedure(body: WeldProcedureCreate, http: Request):
+        item = store.add_library_item('weld_procedure', body.model_dump(), created_by=library_actor(http))
+        audit(http, 'library_weld_procedure_created', 'weld_procedure', item['id'], name=body.name)
+        return item
+
+    @app.get('/api/library/weld-procedures/{item_id}')
+    def library_weld_procedure(item_id: str):
+        return {**store.library_item('weld_procedure', item_id), 'revisions': store.library_revisions('weld_procedure', item_id)}
+
+    @app.post('/api/library/weld-procedures/{item_id}', status_code=201)
+    def revise_weld_procedure(item_id: str, body: WeldProcedureCreate, http: Request):
+        item = store.add_library_item('weld_procedure', body.model_dump(), created_by=library_actor(http), item_id=item_id)
+        audit(http, 'library_weld_procedure_revised', 'weld_procedure', item_id, revision=item['revision'])
+        return item
+
+    @app.post('/api/library/weld-procedures/{item_id}/retire')
+    def retire_weld_procedure(item_id: str, http: Request):
+        current = store.library_item('weld_procedure', item_id)
+        payload = {k: v for k, v in current.items() if k not in ('id', 'kind', 'revision', 'created_at', 'created_by', 'retired')}
+        item = store.add_library_item('weld_procedure', payload, created_by=library_actor(http), item_id=item_id, retired=True)
+        audit(http, 'library_weld_procedure_retired', 'weld_procedure', item_id, revision=item['revision'])
+        return item
+
+    @app.get("/api/catalog")
+    def catalog():
+        return {"examples": list_examples(), "annexes": ANNEXES,
+                "governing_source": dict(GOVERNING_SOURCE),
+                "coverage": coverage_summary(),
+                "demethanizer_cases": demethanizer_inventory(),
+                "study_options": {"version": STUDY_VERSION, "min_cases": MIN_CASES, "max_cases": MAX_CASES,
+                                  "archive_version": ARCHIVE_VERSION},
+                "applicability_register": {"version": REGISTER_VERSION, "reviews": REVIEW_RULES, "declarations": DECLARATION_FIELDS, "numeric_declarations": NUMERIC_DECLARATIONS},
+                "reference_curve": [[i/100, fad_ordinate(i/100)] for i in range(101)]}
+
+    @app.get('/api/coverage')
+    def list_coverage(area: Literal['9','9A','9B','9C','9D','9E','9F'] | None = None,
+                      kind: Literal['clause','equation','table','figure','solution'] | None = None,
+                      offset: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=200)):
+        return coverage_page(area, kind, offset, limit)
+
+    @app.get('/api/coverage/export')
+    def export_coverage():
+        return JSONResponse(coverage_export(), headers={'Content-Disposition': 'attachment; filename="part9-af-coverage-2021.json"'})
+
+    @app.post('/api/applicability')
+    def applicability(request: CalculationRequest):
+        return evaluate_applicability(request)
+
+    @app.post('/api/crack-opening-area')
+    def coa(request: CrackOpeningAreaRequest):
+        # Stateless Annex 9E calculator; nothing is stored. Leak rate and LBB are not evaluated.
+        try:
+            return with_fingerprint('coa', {**crack_opening_area(request, request.unit_system), 'request': request.model_dump(),
+                    'disposition': 'not_evaluated'})
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @app.post('/api/infinite-crack')
+    def infinite(request: InfiniteCrackRequest):
+        # Stateless KCSCLL1/RCSCLL1 calculation; nothing is stored and no disposition is issued.
+        try:
+            return with_fingerprint('infinite', {**infinite_crack(request), 'request': request.model_dump()})
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @app.get('/api/crack-growth/presets')
+    def growth_presets():
+        return GROWTH_PRESETS
+
+    @app.post('/api/crack-growth')
+    def growth(request: CrackGrowthRequest):
+        # Stateless fatigue growth run; nothing is stored and no remaining-life acceptance is concluded.
+        try:
+            return with_fingerprint('growth', crack_growth(request))
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @app.post('/api/through-wall')
+    def through_wall_crack(request: ThroughWallRequest):
+        # Stateless KCTCL/RCTCL calculation; nothing is stored and no FFS disposition is concluded.
+        try:
+            return with_fingerprint('through_wall', {**through_wall(request), 'request': request.model_dump()})
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @app.post('/api/leak-before-break')
+    def leak_before_break(request: LbbRequest):
+        # Stateless 9.5.2 numerical steps; STEP 1, leak rate, detectability and the 9.5.2.2 limitations are not evaluated.
+        try:
+            return with_fingerprint('lbb', {**lbb(request), 'request': request.model_dump()})
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @app.post('/api/rainflow')
+    def rainflow_count(request: RainflowRequest):
+        # Annex 14C.3.1 rainflow counting of a uniaxial history; stateless.
+        try:
+            return rainflow(request.values)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @app.post('/api/multiple-flaws')
+    def multiple_flaws(request: MultipleFlawPreview):
+        # Read-only 9.3.6.5 grouping preview; nothing is stored.
+        return evaluate_flaw_group(request.flaws, request.unit_system)
+
+    @app.post('/api/characterization')
+    def characterization(request: CharacterizationPreview):
+        # Read-only preview of 9.3.6 dimensions; nothing is stored or calculated.
+        try:
+            return characterize(request.characterization, request.thickness, 'mm' if request.unit_system == 'SI' else 'in')
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @app.post('/api/studies/preview')
+    def study_preview(request: StudyRequest):
+        return preview_study(request)
+
+    @app.post('/api/studies', status_code=201, responses={200: {'description': 'Identical save retry'}})
+    def archive_study(request: SaveStudyRequest, response: Response, http: Request):
+        record, created = save_study(store, request)
+        response.status_code = 201 if created else 200
+        if created:
+            audit(http, 'study_saved', 'study', record['id'], name=(record.get('preview') or {}).get('name') or record.get('name'))
+        return record
+
+    @app.get('/api/studies')
+    def saved_studies(project_id: str | None = Query(default=None, min_length=1, max_length=100),
+                      limit: int = Query(default=50, ge=1, le=100), offset: int = Query(default=0, ge=0)):
+        return store.studies(project_id, limit, offset)
+
+    @app.get('/api/studies/{study_id}')
+    def saved_study(study_id: str):
+        return store.study(study_id)
+
+    @app.get('/api/studies/{study_id}/report', response_class=HTMLResponse)
+    def saved_study_report(study_id: str):
+        record = store.study(study_id)
+        report_policy('study', study_id, store.current_review('study', study_id))
+        try:
+            return HTMLResponse(render_study_report(record, review=store.current_review('study', study_id), comments=store.comments('study', study_id), saved_by=store.saved_by('study', study_id)), headers=REPORT_HEADERS)
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from exc
+
+    @app.post("/api/calculate")
+    def run(request: CalculationRequest):
+        try:
+            return calculate(request)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        except OverflowError as exc:
+            raise HTTPException(422, "Inputs exceed the supported numerical range.") from exc
+
+    @app.post("/api/assessments", status_code=201)
+    def save(request: SaveRequest, http: Request):
+        calc_request = CalculationRequest.model_validate(request.model_dump(exclude={'name'}))
+        refuse_if_policy_blocks(calc_request.model_dump(), {})
+        saved = store.save(request.name, calc_request.model_dump(), run(calc_request))
+        audit(http, 'run_saved', 'assessment', saved['id'], name=request.name)
+        return saved
+
+    @app.get("/api/assessments")
+    def history():
+        rows = store.list()
+        for row in rows:
+            record = store.get(row['id'])
+            row['review_flags'] = review_flags(record.get('request') or {}, (record.get('context') or {}).get('basis') or {}) if record else []
+            current = store.current_review('assessment', row['id'])
+            row['review_state'] = current['state'] if current else 'unreviewed'
+        return rows
+
+    def flags_for_record(record_type, record_id):
+        if record_type == 'assessment':
+            record = store.get(record_id)
+            return review_flags(record.get('request') or {}, (record.get('context') or {}).get('basis') or {}) if record else []
+        return []   # tool runs and studies carry no STEP flags yet (0.81.0 scope)
+
+    @app.get('/api/reviews/{record_type}/{record_id}')
+    def reviews_for(record_type: str, record_id: str):
+        if record_type not in RECORD_TYPES or not store.record_exists(record_type, record_id):
+            raise HTTPException(404, 'Record not found.')
+        history = store.reviews(record_type, record_id)
+        current = history[-1] if history else unreviewed()
+        return {'record_type': record_type, 'record_id': record_id, 'current': current, 'history': history,
+                'open_flags': flags_for_record(record_type, record_id), 'states': list(STATES), 'dispositions': list(DISPOSITIONS), 'roles': list(ROLES)}
+
+    @app.post('/api/reviews/{record_type}/{record_id}', status_code=201)
+    def add_review(record_type: str, record_id: str, request: ReviewCreate, http: Request):
+        if record_type not in RECORD_TYPES or not store.record_exists(record_type, record_id):
+            raise HTTPException(404, 'Record not found.')
+        actor = actor_of(http)
+        if actor and not may_review(actor['role'], request.state):
+            raise HTTPException(403, f'A {actor["role"]} cannot record the outcome "{request.state}"; only an approver accepts, reviewers and approvers review or return.')
+        flags = flags_for_record(record_type, record_id)
+        if request.state == 'accepted' and current_policy()['policy'].get('accept_with_open_comments') == 'block':
+            open_threads = comment_summary(store.comments(record_type, record_id))['open']
+            if open_threads:
+                raise HTTPException(422, f'Workspace policy "{current_policy()["policy"]["name"]}" does not accept a record with open comment threads ({open_threads} open); resolve them first.')
+        try:
+            dispositions = validate_review(request.state, [d.model_dump() for d in request.dispositions], flags)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        payload = {'state': request.state, 'reviewer_name': actor['display_name'] if actor else request.reviewer_name,
+                   'reviewer_role': actor['role'] if actor else request.reviewer_role, 'notes': request.notes,
+                   'dispositions': dispositions, 'open_flags': [f['code'] for f in flags], 'review_version': '1.0.0'}
+        if actor:
+            payload['user_id'] = actor['id']
+        review = store.add_review(record_type, record_id, payload)
+        audit(http, 'review_added', record_type, record_id, state=request.state)
+        return review
+
+    @app.get('/api/comments/{record_type}/{record_id}')
+    def comments_for(record_type: str, record_id: str):
+        if record_type not in RECORD_TYPES or not store.record_exists(record_type, record_id):
+            raise HTTPException(404, 'Record not found.')
+        comments = store.comments(record_type, record_id)
+        return {'record_type': record_type, 'record_id': record_id, 'comments': comments, 'threads': comment_threads(comments),
+                'summary': comment_summary(comments), 'roles': list(ROLES)}
+
+    @app.post('/api/comments/{record_type}/{record_id}', status_code=201)
+    def add_comment(record_type: str, record_id: str, request: CommentCreate, http: Request):
+        if record_type not in RECORD_TYPES or not store.record_exists(record_type, record_id):
+            raise HTTPException(404, 'Record not found.')
+        if request.parent_id and request.resolves:
+            raise HTTPException(422, 'A comment either replies to a parent or resolves a thread, not both.')
+        actor = actor_of(http)
+        payload = {**request.model_dump(), 'comment_version': '1.0.0'}
+        if actor:
+            payload.update(author_name=actor['display_name'], author_role=actor['role'], user_id=actor['id'])
+        try:
+            comment = store.add_comment(record_type, record_id, payload)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        audit(http, 'comment_added', record_type, record_id, anchor_step=request.anchor_step, sequence=comment['sequence'])
+        return comment
+
+    @app.get("/api/assessments/{assessment_id}")
+    def load(assessment_id: str):
+        result = store.get(assessment_id)
+        if result is None:
+            raise HTTPException(404, "Assessment not found.")
+        return result
+
+    @app.get("/api/assessments/{assessment_id}/review-flags")
+    def load_review_flags(assessment_id: str):
+        record = store.get(assessment_id)
+        if record is None:
+            raise HTTPException(404, "Assessment not found.")
+        return {'id': assessment_id, 'review_flags': review_flags(record.get('request') or {}, (record.get('context') or {}).get('basis') or {})}
+
+    @app.post('/api/review-flags')
+    def review_flags_for(request: ReviewFlagsRequest):
+        calc = CalculationRequest.model_validate(request.calculation)
+        return {'review_flags': review_flags(calc.model_dump(), request.basis or {}), 'record_version': '1.0.0'}
+
+    @app.get('/api/assessments/{assessment_id}/report', response_class=HTMLResponse)
+    def report(assessment_id: str):
+        report_policy('assessment', assessment_id, store.current_review('assessment', assessment_id))
+        return HTMLResponse(render_report(load(assessment_id), review=store.current_review('assessment', assessment_id), comments=store.comments('assessment', assessment_id), saved_by=store.saved_by('assessment', assessment_id)), headers=REPORT_HEADERS)
+
+    @app.get('/api/assessments/{assessment_id}/engineering-report', response_class=HTMLResponse)
+    def engineering_report(assessment_id: str):
+        record = load(assessment_id)
+        review = store.current_review('assessment', assessment_id)
+        rec = report_policy('assessment', assessment_id, review)
+        policy = {**policy_checks(record.get('request') or {}, (record.get('context') or {}).get('basis') or {}), 'print_unaccepted': rec['policy']['print_unaccepted']}
+        return HTMLResponse(render_engineering_report(record, review=review, history=store.reviews('assessment', assessment_id), comments=store.comments('assessment', assessment_id),
+                                                      saved_by=store.saved_by('assessment', assessment_id), policy=policy), headers=REPORT_HEADERS)
+
+    @app.post('/api/circumferential-crack')
+    def circumferential_crack(request: CircumferentialRequest):
+        from .ffs.circumferential import circumferential
+        try:
+            result = circumferential(request)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        names = {'deepest': ('Deepest', 'square', '#3b78b5'), 'tip_0': ('Tip φ = 0', 'triangle', '#9bc23c'), 'tip_pi': ('Tip φ = π', 'cross', '#c46a3a')}
+        result['fad_svg'] = fad_chart([{'label': names[p['position']][0], 'marker': names[p['position']][1], 'color': names[p['position']][2],
+                                        'points': [(result['lr'], p['fad']['kr'], None)]} for p in result['points']],
+                                      lr_max=result['lr_max'], title='Circumferential crack FAD')
+        figure = figure_payload(figure_selection(method=result['solution'].split(' ')[0], orientation='circumferential',
+                                                 crack_length='infinite' if request.shape == '360' else 'finite', surface=request.surface,
+                                                 inside_radius=request.inside_radius, thickness=request.thickness, depth=request.depth,
+                                                 half_length=request.half_length, unit='mm' if request.unit_system == 'SI' else 'in'))
+        result['figure'] = {k: figure[k] for k in ('svg', 'caption', 'figure_figure', 'figure_pdf_page', 'solution', 'reference_solution')}
+        return with_fingerprint('circumferential', result)
+
+    @app.post('/api/sphere-crack')
+    def sphere_crack(request: SphereRequest):
+        from .ffs.sphere import sphere
+        try:
+            result = sphere(request)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        names = {'deepest': ('Deepest', 'square', '#3b78b5'), 'surface': ('Surface point', 'triangle', '#9bc23c'),
+                 'inside_surface': ('Inside surface', 'square', '#3b78b5'), 'outside_surface': ('Outside surface', 'triangle', '#9bc23c')}
+        result['fad_svg'] = fad_chart([{'label': names[p['position']][0], 'marker': names[p['position']][1], 'color': names[p['position']][2],
+                                        'points': [(result['lr'], p['fad']['kr'], None)]} for p in result['points']],
+                                      lr_max=result['lr_max'], title='Sphere crack FAD')
+        figure = figure_payload(figure_selection(method=result['solution'].split(' ')[0], component='sphere',
+                                                 crack_type='through_wall' if request.shape == 'through_wall' else 'surface',
+                                                 crack_length='infinite' if request.shape == '360' else 'finite', surface=request.surface,
+                                                 inside_radius=request.inside_radius, thickness=request.thickness,
+                                                 depth=None if request.shape == 'through_wall' else request.depth,
+                                                 half_length=None if request.shape == '360' else request.half_length,
+                                                 unit='mm' if request.unit_system == 'SI' else 'in'))
+        result['figure'] = {k: figure[k] for k in ('svg', 'caption', 'figure_figure', 'figure_pdf_page', 'solution', 'reference_solution')}
+        return with_fingerprint('sphere', result)
+
+    @app.post('/api/plate-crack')
+    def plate_crack(request: PlateRequest):
+        from .ffs.plate import plate
+        try:
+            result = plate(request)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        names = {'deepest': ('Deepest', 'square', '#3b78b5'), 'surface': ('Surface point', 'triangle', '#9bc23c'), 'tip': ('Crack tip', 'square', '#3b78b5')}
+        result['fad_svg'] = fad_chart([{'label': names[p['position']][0], 'marker': names[p['position']][1], 'color': names[p['position']][2],
+                                        'points': [(result['lr'], p['fad']['kr'], None)]} for p in result['points']],
+                                      lr_max=result['lr_max'], title='Plate crack FAD')
+        figure = figure_payload(figure_selection(method=result['solution'].split(' ')[0], component='plate',
+                                                 crack_type='through_wall' if request.shape == 'through_wall' else 'surface',
+                                                 crack_length='infinite' if request.shape == 'infinite' else 'finite', surface='outside',
+                                                 inside_radius=request.half_width, thickness=request.thickness,
+                                                 depth=None if request.shape == 'through_wall' else request.depth,
+                                                 half_length=None if request.shape == 'infinite' else request.half_length,
+                                                 unit='mm' if request.unit_system == 'SI' else 'in'))
+        result['figure'] = {k: figure[k] for k in ('svg', 'caption', 'figure_figure', 'figure_pdf_page', 'solution', 'reference_solution')}
+        return with_fingerprint('plate', result)
+
+    @app.post('/api/embedded-crack')
+    def embedded_crack(request: EmbeddedRequest):
+        from .ffs.embedded import embedded
+        try:
+            result = embedded(request)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        names = {'A': ('Point A', 'square', '#3b78b5'), 'B': ('Point B', 'triangle', '#9bc23c'), 'C': ('Point C (end)', 'cross', '#c46a3a')}
+        result['fad_svg'] = fad_chart([{'label': names[p['position']][0], 'marker': names[p['position']][1], 'color': names[p['position']][2],
+                                        'points': [(result['lr'], p['fad']['kr'], None)]} for p in result['points']],
+                                      lr_max=result['lr_max'], title='Embedded crack FAD')
+        figure = figure_payload(figure_selection(method=result['solution'].split(' ')[0], component='embedded', orientation=request.orientation,
+                                                 crack_length='infinite' if request.shape == 'infinite' else 'finite',
+                                                 inside_radius=request.d1, thickness=request.thickness, depth=request.depth,
+                                                 half_length=request.half_length, unit='mm' if request.unit_system == 'SI' else 'in'))
+        result['figure'] = {k: figure[k] for k in ('svg', 'caption', 'figure_figure', 'figure_pdf_page', 'solution', 'reference_solution')}
+        return with_fingerprint('embedded', result)
+
+    @app.post('/api/nozzle-crack')
+    def nozzle_crack(request: NozzleRequest):
+        from .ffs.nozzle import nozzle
+        try:
+            result = nozzle(request)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        names = {'bisector': ('Bisector (φ = π/4)', 'square', '#3b78b5'), 'surface': ('Wall surfaces (φ = 0, π/2)', 'triangle', '#9bc23c')}
+        result['fad_svg'] = fad_chart([{'label': names[p['position']][0], 'marker': names[p['position']][1], 'color': names[p['position']][2],
+                                        'points': [(result['lr'], p['fad']['kr'], None)]} for p in result['points']],
+                                      lr_max=result['lr_max'], title='Nozzle corner crack FAD')
+        figure = figure_payload(figure_selection(method=result['solution'].split(' ')[0], component='nozzle', inside_radius=request.nozzle_diameter,
+                                                 thickness=request.thickness, depth=request.depth, nozzle_thickness=request.nozzle_thickness,
+                                                 unit='mm' if request.unit_system == 'SI' else 'in'))
+        result['figure'] = {k: figure[k] for k in ('svg', 'caption', 'figure_figure', 'figure_pdf_page', 'solution', 'reference_solution')}
+        return with_fingerprint('nozzle', result)
+
+    @app.post('/api/bar-crack')
+    def bar_crack(request: BarRequest):
+        from .ffs.bar import bar
+        try:
+            result = bar(request)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        result['fad_svg'] = fad_chart([{'label': 'Deepest point', 'marker': 'square', 'color': BASE_COLOR,
+                                        'points': [(result['lr'], result['points'][0]['fad']['kr'], None)]}], lr_max=result['lr_max'], title='Bar or bolt crack FAD')
+        figure = figure_payload(figure_selection(method=result['solution'].split(' ')[0], component='bar', inside_radius=request.radius, depth=request.depth,
+                                                 unit='mm' if request.unit_system == 'SI' else 'in'))
+        result['figure'] = {k: figure[k] for k in ('svg', 'caption', 'figure_figure', 'figure_pdf_page', 'solution', 'reference_solution')}
+        return with_fingerprint('bar', result)
+
+    @app.post('/api/ring-crack')
+    def ring_crack(request: RingRequest):
+        from .ffs.ring import ring
+        try:
+            result = ring(request)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        result['fad_svg'] = fad_chart([{'label': 'Crack front', 'marker': 'square', 'color': BASE_COLOR,
+                                        'points': [(result['lr'], result['points'][0]['fad']['kr'], None)]}], lr_max=result['lr_max'], title='Ring-stiffened cylinder crack FAD')
+        figure = figure_payload(figure_selection(method=result['solution'].split(' ')[0], component='ring', inside_radius=request.inside_radius,
+                                                 surface='outside' if request.configuration == 'external_vacuum' else 'inside',
+                                                 thickness=request.thickness, depth=request.depth, unit='mm' if request.unit_system == 'SI' else 'in'))
+        result['figure'] = {k: figure[k] for k in ('svg', 'caption', 'figure_figure', 'figure_pdf_page', 'solution', 'reference_solution')}
+        return with_fingerprint('ring', result)
+
+    @app.post('/api/fillet-crack')
+    def fillet_crack(request: FilletRequest):
+        from .ffs.fillet import fillet
+        try:
+            result = fillet(request)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        names = {'deepest': ('Deepest point (source B)', 'square', '#3b78b5'), 'surface': ('Surface point (source A)', 'triangle', '#9bc23c')}
+        result['fad_svg'] = fad_chart([{'label': names[p['position']][0], 'marker': names[p['position']][1], 'color': names[p['position']][2],
+                                        'points': [(result['lr'], p['fad']['kr'], None)]} for p in result['points']],
+                                      lr_max=result['lr_max'], title='Fillet-weld crack FAD')
+        figure = figure_payload(figure_selection(method='KFWSCE1', component='fillet', inside_radius=request.half_width, thickness=request.thickness,
+                                                 depth=request.depth, half_length=request.half_length, nozzle_thickness=request.weld_toe_radius,
+                                                 unit='mm' if request.unit_system == 'SI' else 'in'))
+        result['figure'] = {k: figure[k] for k in ('svg', 'caption', 'figure_figure', 'figure_pdf_page', 'solution', 'reference_solution')}
+        return with_fingerprint('fillet', result)
+
+    @app.post('/api/weight-function')
+    def weight_function_crack(request: WeightFunctionRequest):
+        from .ffs.weight_function import weight_function, FAMILIES
+        try:
+            result = weight_function(request)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        names = {'deepest': ('Deepest point', 'square', '#3b78b5'), 'surface': ('Surface point', 'triangle', '#9bc23c')}
+        result['fad_svg'] = fad_chart([{'label': names[p['position']][0], 'marker': names[p['position']][1], 'color': names[p['position']][2],
+                                        'points': [(result['lr'], p['fad']['kr'], None)]} for p in result['points']],
+                                      lr_max=result['lr_max'], title='Weight-function FAD')
+        paired = {'plate_infinite': dict(method='KPSCL1', component='plate', crack_length='infinite'),
+                  'plate_semi': dict(method='KPSCE2', component='plate'),
+                  'cyl_long_infinite': dict(method='KCSCLE2', crack_length='infinite'),
+                  'cyl_long_semi': dict(method='KCSCLE2'),
+                  'cyl_circ_360': dict(method='KCSCCL2', orientation='circumferential', crack_length='infinite'),
+                  'cyl_circ_semi': dict(method='KCSCCE2', orientation='circumferential'),
+                  'sphere_360': dict(method='KSSCCL2', component='sphere', crack_length='infinite'),
+                  'sphere_semi': dict(method='KSSCCE2', component='sphere')}[request.family]
+        sel = figure_selection(surface=request.surface, inside_radius=request.inside_radius if request.family != 'plate_semi' else request.half_width,
+                               thickness=request.thickness, depth=request.depth, half_length=request.half_length,
+                               unit='mm' if request.unit_system == 'SI' else 'in', **paired)
+        method, rmethod, clause = FAMILIES[request.family]
+        kc, rc = clause.split(' / ')
+        sel.update(solution=method, solution_clause=kc, reference_solution=rmethod, reference_clause=rc,
+                   loading='through-wall arbitrary stress distribution (9B.14 weight function)')
+        figure = figure_payload(sel)
+        result['figure'] = {k: figure[k] for k in ('svg', 'caption', 'figure_figure', 'figure_pdf_page', 'solution', 'reference_solution')}
+        return with_fingerprint('weight_function', result)
+
+    @app.post('/api/hole-crack')
+    def hole_crack(request: HoleRequest):
+        from .ffs.hole import hole
+        try:
+            result = hole(request)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        names = {'tip': ('Crack tip', 'square', '#3b78b5'), 'deepest': ('Deepest point', 'square', '#3b78b5'),
+                 'surface': ('Surface point', 'triangle', '#9bc23c')}
+        result['fad_svg'] = fad_chart([{'label': names[p['position']][0], 'marker': names[p['position']][1], 'color': names[p['position']][2],
+                                        'points': [(result['lr'], p['fad']['kr'], None)]} for p in result['points']],
+                                      lr_max=result['lr_max'], title='Plate-with-hole crack FAD')
+        figure = figure_payload(figure_selection(method=result['solution'].split(' ')[0], component='hole', inside_radius=request.hole_radius,
+                                                 thickness=request.thickness, depth=request.depth, half_length=request.half_length,
+                                                 unit='mm' if request.unit_system == 'SI' else 'in'))
+        result['figure'] = {k: figure[k] for k in ('svg', 'caption', 'figure_figure', 'figure_pdf_page', 'solution', 'reference_solution')}
+        return with_fingerprint('hole', result)
+
+    @app.post('/api/level1')
+    def level1_screening(request: Level1Request):
+        from .ffs.level1 import level1
+        try:
+            return with_fingerprint('level1', level1(request))
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+
+    # ---- Immutable tool-run records (P1-4, owner decision 2026-10-17; schema 5, tool_runs.py) ----
+    # The registry reuses the endpoint functions above verbatim: a save revalidates the exact request
+    # through the same pydantic model, recalculates through the same code path, and refuses a stale
+    # preview fingerprint. Reopening never recalculates.
+    tool_registry = {
+        'coa': {'model': CrackOpeningAreaRequest, 'endpoint': coa, 'name': 'Crack opening area · Annex 9E', 'versions': ['coa_calculator']},
+        'infinite': {'model': InfiniteCrackRequest, 'endpoint': infinite, 'name': 'Infinite crack · KCSCLL1/2', 'versions': ['infinite_crack_calculator']},
+        'growth': {'model': CrackGrowthRequest, 'endpoint': growth, 'name': 'Fatigue growth · 9F.5', 'versions': ['crack_growth_calculator', 'rainflow_counter']},
+        'through_wall': {'model': ThroughWallRequest, 'endpoint': through_wall_crack, 'name': 'Through-wall cracks · KCTCL/KCTCC', 'versions': ['through_wall_calculator']},
+        'lbb': {'model': LbbRequest, 'endpoint': leak_before_break, 'name': 'Leak-before-break · 9.5.2', 'versions': ['lbb_calculator', 'through_wall_calculator', 'coa_calculator']},
+        'circumferential': {'model': CircumferentialRequest, 'endpoint': circumferential_crack, 'name': 'Circumferential crack · KCSCCL/KCSCCE', 'versions': ['circumferential_crack_calculator']},
+        'sphere': {'model': SphereRequest, 'endpoint': sphere_crack, 'name': 'Sphere crack · KSTC/KSSCC', 'versions': ['sphere_crack_calculator']},
+        'plate': {'model': PlateRequest, 'endpoint': plate_crack, 'name': 'Plate crack · KPTC/KPSCL/KPSCE', 'versions': ['plate_crack_calculator']},
+        'embedded': {'model': EmbeddedRequest, 'endpoint': embedded_crack, 'name': 'Embedded crack · KPECL/KPECE', 'versions': ['embedded_crack_calculator']},
+        'nozzle': {'model': NozzleRequest, 'endpoint': nozzle_crack, 'name': 'Nozzle corner crack · KNCC', 'versions': ['nozzle_crack_calculator']},
+        'bar': {'model': BarRequest, 'endpoint': bar_crack, 'name': 'Bar / bolt crack · KBSC', 'versions': ['bar_crack_calculator']},
+        'ring': {'model': RingRequest, 'endpoint': ring_crack, 'name': 'Ring-stiffened crack · KRCSCCL', 'versions': ['ring_crack_calculator']},
+        'fillet': {'model': FilletRequest, 'endpoint': fillet_crack, 'name': 'Fillet weld crack · KFWSCE1', 'versions': ['fillet_crack_calculator']},
+        'weight_function': {'model': WeightFunctionRequest, 'endpoint': weight_function_crack, 'name': 'Arbitrary stress · 9B.14', 'versions': ['weight_function_calculator']},
+        'hole': {'model': HoleRequest, 'endpoint': hole_crack, 'name': 'Plate with hole · KPHTC/KPHSC', 'versions': ['hole_crack_calculator']},
+        'level1': {'model': Level1Request, 'endpoint': level1_screening, 'name': 'Level 1 screening · 9.4.2', 'versions': ['level1_screening']},
+    }
+
+    @app.post('/api/tool-runs', status_code=201, responses={200: {'description': 'Identical save retry'}})
+    def archive_tool_run(request: SaveToolRunRequest, response: Response, http: Request):
+        try:
+            record, created = save_tool_run(store, tool_registry, request,
+                                            app_version=APP_VERSION, versions=development_versions())
+        except ValueError as exc:  # unknown tool or a request the tool's own model refuses
+            raise HTTPException(422, str(exc)) from exc
+        response.status_code = 201 if created else 200
+        if created:
+            audit(http, 'tool_run_saved', 'tool_run', record['id'], tool=record.get('tool'), title=record.get('title'))
+        return record
+
+    @app.get('/api/tool-runs')
+    def saved_tool_runs(project_id: str | None = Query(default=None, min_length=1, max_length=100),
+                        limit: int = Query(default=50, ge=1, le=100), offset: int = Query(default=0, ge=0)):
+        return store.tool_runs(project_id, limit, offset)
+
+    @app.get('/api/tool-runs/{run_id}')
+    def saved_tool_run(run_id: str):
+        # The stored record verbatim: no recalculation on reopen (P1-4).
+        return store.tool_run(run_id)
+
+    @app.get('/api/tool-runs/{run_id}/report', response_class=HTMLResponse)
+    def saved_tool_run_report(run_id: str):
+        report_policy('tool_run', run_id, store.current_review('tool_run', run_id))
+        return HTMLResponse(tool_run_report(store.tool_run(run_id), review=store.current_review('tool_run', run_id), comments=store.comments('tool_run', run_id), saved_by=store.saved_by('tool_run', run_id)), headers=REPORT_HEADERS)
+
+    @app.post('/api/primary-profile')
+    def primary_profile(request: PrimaryProfileRequest):
+        from .ffs import primary_profile as builder
+        try:
+            if request.method == 'lame':
+                if request.pressure is None or request.inside_radius is None or request.thickness is None:
+                    raise ValueError('The Lamé profile needs the pressure, inside radius and thickness.')
+                return builder.from_lame(request.pressure, request.inside_radius, request.thickness)
+            if not request.points:
+                raise ValueError('Paste the through-wall stress points (x, σ), one per line.')
+            return builder.from_points([tuple(p) for p in request.points], request.thickness, request.x_basis)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @app.post('/api/flaw-figure')
+    def flaw_figure(request: FlawFigureRequest):
+        return figure_payload(figure_selection(**request.model_dump()))
+
+    @app.post('/api/compare')
+    def compare(request: CompareRequest):
+        if len(set(request.assessment_ids)) != len(request.assessment_ids):
+            raise HTTPException(422, 'Choose distinct saved runs to compare.')
+        try:
+            return compare_runs([load(assessment_id) for assessment_id in request.assessment_ids])
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    @app.get('/api/workspace')
+    def workspace():
+        return {'name': os.environ.get('FFS_WORKSPACE_NAME', 'Local workspace'), 'demo': os.environ.get('FFS_WORKSPACE_DEMO') == '1',
+                'database': store.label, 'database_kind': store.dialect, 'application_version': APP_VERSION, 'accounts': store.has_users(),
+                'policy': {'name': current_policy()['policy']['name'], 'sequence': current_policy()['sequence']}}
+
+    @app.get('/api/development')
+    def development():
+        catalog_data = catalog()
+        return development_summary(development_versions(), catalog_data.get('coverage'))
+
+    @app.get('/api/projects')
+    def projects(include_archived: bool = False):
+        return store.projects(include_archived)
+
+    @app.post('/api/projects', status_code=201)
+    def create_project(request: ProjectCreate, http: Request):
+        project = store.create_project(request.model_dump())
+        audit(http, 'project_created', 'project', project['id'], name=project['name'])
+        return project
+
+    @app.patch('/api/projects/{project_id}')
+    def update_project(project_id: str, request: ProjectUpdate, http: Request):
+        project = store.update_project(project_id, request.model_dump())
+        audit(http, 'project_updated', 'project', project_id, name=project['name'])
+        return project
+
+    @app.post('/api/projects/{project_id}/archive')
+    def archive_project(project_id: str, http: Request):
+        project = store.archive_project(project_id, True)
+        audit(http, 'project_archived', 'project', project_id)
+        return project
+
+    @app.post('/api/projects/{project_id}/restore')
+    def restore_project(project_id: str, http: Request):
+        project = store.archive_project(project_id, False)
+        audit(http, 'project_restored', 'project', project_id)
+        return project
+
+    @app.delete('/api/projects/{project_id}')
+    def delete_project(project_id: str, http: Request):
+        # Permanent delete only for an empty project; otherwise 409 and the records are kept.
+        result = store.delete_project(project_id)
+        audit(http, 'project_deleted', 'project', project_id)
+        return result
+
+    @app.get('/api/projects/{project_id}/report', response_class=HTMLResponse)
+    def project_report(project_id: str):
+        project = store.project(project_id)
+        summaries = store.studies(project_id, 100, 0)['items']
+        studies = [store.study(item['id']) for item in reversed(summaries)]
+        try:
+            runs = store.project_runs(project_id)
+            for r in runs:
+                report_policy('assessment', r['id'], store.current_review('assessment', r['id']))
+            html = render_project_report(project, runs, studies, versions=development_versions(), reviews={r['id']: store.current_review('assessment', r['id']) for r in runs},
+                                         comments={r['id']: store.comments('assessment', r['id']) for r in runs})
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from exc
+        return HTMLResponse(html, headers=REPORT_HEADERS)
+
+    @app.get('/api/projects/{project_id}/events')
+    def project_events(project_id: str):
+        store.project(project_id)
+        return store.project_events(project_id)
+
+    @app.get('/api/drafts')
+    def drafts(project_id: str | None = None):
+        return store.drafts(project_id)
+
+    @app.post('/api/drafts', status_code=201)
+    def create_draft(request: DraftCreate, http: Request):
+        draft = store.create_draft(request.project_id, request.model_dump(exclude={'project_id'}))
+        audit(http, 'draft_created', 'draft', draft['id'], project_id=request.project_id, title=draft.get('title'))
+        return draft
+
+    @app.get('/api/drafts/{draft_id}')
+    def draft(draft_id: str):
+        return store.draft(draft_id)
+
+    @app.put('/api/drafts/{draft_id}')
+    def update_draft(draft_id: str, request: DraftUpdate, http: Request):
+        draft = store.update_draft(draft_id, request.expected_revision, request.model_dump(exclude={'expected_revision'}))
+        audit(http, 'draft_updated', 'draft', draft_id, revision=draft.get('revision'))
+        return draft
+
+    @app.get('/api/drafts/{draft_id}/revisions')
+    def revisions(draft_id: str):
+        return store.revisions(draft_id)
+
+    @app.get('/api/drafts/{draft_id}/revisions/{revision}')
+    def revision(draft_id: str, revision: int):
+        return store.draft(draft_id, revision)
+
+    @app.post('/api/drafts/{draft_id}/runs', status_code=201)
+    def run_draft(draft_id: str, request: RunDraft, http: Request):
+        saved_draft = store.draft(draft_id)
+        if saved_draft['revision'] != request.expected_revision:
+            raise RevisionConflict('This draft changed in another session. Reload it before running.')
+        refuse_if_policy_blocks(saved_draft['calculation'], saved_draft.get('basis') or {})
+        result = run(CalculationRequest.model_validate(saved_draft['calculation']))
+        saved = store.save_draft_run(draft_id, request.expected_revision, result)
+        audit(http, 'run_saved', 'assessment', saved['id'], draft_id=draft_id, revision=request.expected_revision)
+        return saved
+
+    @app.post('/api/input-relevance')
+    def input_relevance_endpoint(request: dict):
+        """0.93.0: which Assessment inputs the selected route uses; accepts the request as entered (may be incomplete)."""
+        from .ffs.relevance import input_relevance
+        return input_relevance(request)
+
+    # ---- Charpy sub-size conversion (0.92.0, 9F.2.2(b))
+    from pydantic import BaseModel as _BM, ConfigDict as _CD, Field as _F
+
+    class CharpySubsizeRequest(_BM):
+        model_config = _CD(extra='forbid')
+        unit_system: Literal['US', 'SI']
+        cv_ss: float = _F(gt=0, allow_inf_nan=False)
+        tt_ss: float = _F(allow_inf_nan=False)
+        t_ss: float = _F(gt=0, allow_inf_nan=False)
+
+    @app.post('/api/charpy-subsize')
+    def charpy_subsize(body: CharpySubsizeRequest):
+        from .ffs.toughness_9f import subsize_charpy
+        try:
+            return subsize_charpy(body.cv_ss, body.tt_ss, body.t_ss, body.unit_system == 'SI')
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    # ---- server-side PDF and record re-run (0.91.0)
+    from datetime import datetime as _dt, timezone as _tz
+    from pydantic import ValidationError as _ValidationError
+
+    def pdf_of(html_response, filename):
+        try:
+            data = html_to_pdf(html_response.body.decode('utf-8'))
+        except PdfUnavailable as exc:
+            raise HTTPException(503, str(exc)) from exc
+        return Response(content=data, media_type='application/pdf',
+                        headers={'Content-Disposition': f'inline; filename="{filename}"', 'X-Content-Type-Options': 'nosniff'})
+
+    def safe_name(text_value):
+        return ''.join(ch if ch.isalnum() or ch in '-_. ' else '_' for ch in (text_value or 'report'))[:80].strip() or 'report'
+
+    @app.get('/api/pdf/status')
+    def pdf_status():
+        browser = find_browser()
+        return {'available': browser is not None, 'renderer': 'headless Chromium print-to-PDF' if browser else None, 'pdf_version': PDF_VERSION}
+
+    @app.get('/api/assessments/{assessment_id}/engineering-report.pdf')
+    def engineering_report_pdf(assessment_id: str):
+        return pdf_of(engineering_report(assessment_id), safe_name(load(assessment_id)['name']) + ' - engineering report.pdf')
+
+    @app.get('/api/assessments/{assessment_id}/report.pdf')
+    def report_pdf(assessment_id: str):
+        return pdf_of(report(assessment_id), safe_name(load(assessment_id)['name']) + ' - calculation record.pdf')
+
+    @app.get('/api/tool-runs/{run_id}/report.pdf')
+    def tool_run_report_pdf(run_id: str):
+        return pdf_of(saved_tool_run_report(run_id), safe_name(store.tool_run(run_id).get('title')) + '.pdf')
+
+    @app.get('/api/studies/{study_id}/report.pdf')
+    def study_report_pdf(study_id: str):
+        return pdf_of(saved_study_report(study_id), safe_name(store.study(study_id)['preview']['name']) + ' - study.pdf')
+
+    @app.get('/api/projects/{project_id}/report.pdf')
+    def project_report_pdf(project_id: str):
+        return pdf_of(project_report(project_id), safe_name(store.project(project_id)['name']) + ' - engineering report.pdf')
+
+    def rerun_record(record_type, record_id):
+        if record_type not in RECORD_TYPES or not store.record_exists(record_type, record_id):
+            raise HTTPException(404, 'Record not found.')
+        out = {'record_type': record_type, 'record_id': record_id, 'rerun_at': _dt.now(_tz.utc).isoformat(), 'rerun_version': RERUN_VERSION,
+               'current_versions': f'application {APP_VERSION}, engine {ENGINE_VERSION}', 'overwritten': False}
+        try:
+            if record_type == 'assessment':
+                rec = store.get(record_id); stored = rec['result']; out['name'] = rec['name']
+                out['stored_versions'] = f'engine {stored.get("engine_version")}'
+                current = calculate(CalculationRequest.model_validate(rec['request']))
+            elif record_type == 'tool_run':
+                rec = store.tool_run(record_id); stored = rec['result']; out['name'] = rec.get('title') or rec['tool']
+                out['stored_versions'] = f'application {rec.get("app_version")}, ' + ', '.join(f'{k} {v}' for k, v in (rec.get('calculator_versions') or {}).items())
+                entry = tool_registry[rec['tool']]
+                current = entry['endpoint'](entry['model'].model_validate(rec['request']))
+            else:
+                rec = store.study(record_id); stored = rec['preview']; out['name'] = stored['name']
+                out['stored_versions'] = f'engine {stored.get("engine_version")}, study {stored.get("study_version")}'
+                current = preview_study(StudyRequest.model_validate(stored['request']))
+        except (ValueError, _ValidationError, HTTPException, OverflowError) as exc:
+            detail = exc.detail if isinstance(exc, HTTPException) else str(exc)
+            out.update(rerunnable=False, refusal=f'The stored request is not accepted by the current engine: {str(detail)[:600]}')
+            out.setdefault('name', record_id); out.setdefault('stored_versions', '')
+            return out
+        out.update(rerunnable=True, refusal=None, summary=rerun_summary(record_type, stored, current), difference=rerun_compare(stored, current))
+        return out
+
+    @app.get('/api/rerun/{record_type}/{record_id}')
+    def rerun(record_type: str, record_id: str):
+        return rerun_record(record_type, record_id)
+
+    @app.get('/api/rerun/{record_type}/{record_id}/report', response_class=HTMLResponse)
+    def rerun_report(record_type: str, record_id: str):
+        return HTMLResponse(rerun_html(rerun_record(record_type, record_id)), headers=REPORT_HEADERS)
+
+    @app.get('/api/rerun/{record_type}/{record_id}/report.pdf')
+    def rerun_report_pdf(record_type: str, record_id: str):
+        rec = rerun_record(record_type, record_id)
+        return pdf_of(HTMLResponse(rerun_html(rec)), safe_name(rec['name']) + ' - re-run.pdf')
+
+    app.mount("/", StaticFiles(directory=ROOT / "web", html=True), name="web")
+    return app
+
+
+app = create_app()
+

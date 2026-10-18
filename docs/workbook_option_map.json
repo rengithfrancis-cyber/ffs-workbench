@@ -1,0 +1,1584 @@
+{
+ "version": "1.0.0",
+ "workbooks": [
+  "Annex 9B - Stress Intensity FactorV5.0.xlsx (Key sheet)",
+  "Annex 9F - Materials Kmat.xlsx",
+  "HydroLongitudinalSeam.xlsx"
+ ],
+ "counts": {
+  "9B": {
+   "available": 94,
+   "guide only": 1
+  },
+  "9F": {
+   "available": 13
+  },
+  "Hydro": {
+   "available": 10
+  }
+ },
+ "options": [
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-1",
+   "component": "Plate",
+   "section": "9B.3.1",
+   "solution": "KPTC",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "NA",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "status": "available",
+   "route": "saved assessment and plate tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-2",
+   "component": "Plate",
+   "section": "9B.3.2",
+   "solution": "KPSCL1",
+   "position": "",
+   "crack": "Surface Crack",
+   "orientation": "Infinite Length",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and plate tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-3",
+   "component": "Plate",
+   "section": "9B.3.3",
+   "solution": "KPSCL2",
+   "position": "",
+   "crack": "Surface Crack",
+   "orientation": "Infinite Length",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "status": "available",
+   "route": "weight-function tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-4",
+   "component": "Plate",
+   "section": "9B.3.4",
+   "solution": "KPSCE1",
+   "position": "",
+   "crack": "Surface Crack",
+   "orientation": "Semi-Elliptical Shape",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "status": "available",
+   "route": "saved assessment and plate tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-5",
+   "component": "Plate",
+   "section": "9B.3.5",
+   "solution": "KPSCE2",
+   "position": "",
+   "crack": "Surface Crack",
+   "orientation": "Semi-Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and plate tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-6",
+   "component": "Plate",
+   "section": "9B.3.6",
+   "solution": "KPSCE3",
+   "position": "",
+   "crack": "Surface Crack",
+   "orientation": "Semi-Elliptical Shape",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "status": "available",
+   "route": "weight-function tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-7",
+   "component": "Plate",
+   "section": "9B.3.7",
+   "solution": "KPECL",
+   "position": "PointA/PointB",
+   "crack": "Embedded Crack",
+   "orientation": "Infinite Length",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-8",
+   "component": "Plate",
+   "section": "9B.3.8",
+   "solution": "KPECE1",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Elliptical Shape",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-9",
+   "component": "Plate",
+   "section": "9B.3.9",
+   "solution": "KPECE2",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-10",
+   "component": "Plate with A Hole",
+   "section": "9B.4.1",
+   "solution": "KPHTC1",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "Single Edge",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "status": "available",
+   "route": "hole tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-11",
+   "component": "Plate with A Hole",
+   "section": "9B.4.2",
+   "solution": "KPHTC2",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "Double Edge",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "status": "available",
+   "route": "hole tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-12",
+   "component": "Plate with A Hole",
+   "section": "9B.4.3",
+   "solution": "KPHSC1",
+   "position": "",
+   "crack": "Surface Crack",
+   "orientation": "Semi-Elliptical Shape",
+   "loading": "Membrane Stress",
+   "status": "available",
+   "route": "hole tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-13",
+   "component": "Plate with A Hole",
+   "section": "9B.4.4",
+   "solution": "KPHSC2",
+   "position": "",
+   "crack": "Corner Crack",
+   "orientation": "Semi-Elliptical Shape",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "status": "available",
+   "route": "hole tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-1",
+   "component": "Cylinder",
+   "section": "9B.5.1",
+   "solution": "KCTCL",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "Longitudinal Direction",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "status": "available",
+   "route": "saved assessment and through-wall tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-2",
+   "component": "Cylinder",
+   "section": "9B.5.1",
+   "solution": "KCTCL",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "Longitudinal Direction",
+   "loading": "Through-Wall 1st Order Polynomial Stress Distribution",
+   "status": "available (0.92.0)",
+   "route": "saved assessment and through-wall tool",
+   "notes": [
+    "σ0 + σ1·x/t entry, converted to σm = σ0 + σ1/2, σb = −σ1/2 (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-3",
+   "component": "Cylinder",
+   "section": "9B.5.1",
+   "solution": "KCTCL",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "Longitudinal Direction",
+   "loading": "Through-Wall Internal pressure only",
+   "status": "available",
+   "route": "saved assessment and through-wall tool",
+   "notes": [
+    "pressure loading"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-4",
+   "component": "Cylinder",
+   "section": "9B.5.2",
+   "solution": "KCTCC1",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "Circumferential Direction",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "status": "available",
+   "route": "through-wall tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-5",
+   "component": "Cylinder",
+   "section": "9B.5.2",
+   "solution": "KCTCC1",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "Circumferential Direction",
+   "loading": "Through-Wall 1st Order Polynomial Stress Distribution",
+   "status": "available (0.92.0)",
+   "route": "through-wall tool",
+   "notes": [
+    "σ0 + σ1·x/t entry, converted to σm = σ0 + σ1/2, σb = −σ1/2 (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-6",
+   "component": "Cylinder",
+   "section": "9B.5.2",
+   "solution": "KCTCC1",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "Circumferential Direction",
+   "loading": "Internal Pressure only",
+   "status": "available",
+   "route": "through-wall tool",
+   "notes": [
+    "pressure loading (axial force and moment zero)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-7",
+   "component": "Cylinder",
+   "section": "9B.5.3",
+   "solution": "KCTCC2",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "Circumferential Direction",
+   "loading": "Pressure with a Net Section Axial Force and Bending Moment",
+   "status": "available",
+   "route": "through-wall tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-8",
+   "component": "Cylinder",
+   "section": "9B.5.3",
+   "solution": "KCTCC2",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "Circumferential Direction",
+   "loading": "Internal Pressure Plus Net Section Bending Only",
+   "status": "available",
+   "route": "through-wall tool",
+   "notes": [
+    "pressure with the axial force set to zero"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-9",
+   "component": "Cylinder",
+   "section": "9B.5.4",
+   "solution": "KCSCLL1",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Longitudinal Direction, Infinite Length",
+   "loading": "Internal Pressure (Lame Stress Distribution)",
+   "status": "available",
+   "route": "saved assessment and infinite tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-10",
+   "component": "Cylinder",
+   "section": "9B.5.5",
+   "solution": "KCSCLL2",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Longitudinal Direction, Infinite Length",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and infinite tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-11",
+   "component": "Cylinder",
+   "section": "9B.5.6",
+   "solution": "KCSCLL3",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Longitudinal Direction, Infinite Length",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "status": "available",
+   "route": "weight-function tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-12",
+   "component": "Cylinder",
+   "section": "9B.5.7",
+   "solution": "KCSCCL1",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Circumferential Direction, 360⁰",
+   "loading": "Pressure with Net Section Axial Force and Bending Moment",
+   "status": "available",
+   "route": "saved assessment and circumferential tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-13",
+   "component": "Cylinder",
+   "section": "9B.5.8",
+   "solution": "KCSCCL2",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Circumferential Direction, 360⁰",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution & Net Section Bending Moments",
+   "status": "available",
+   "route": "saved assessment and circumferential tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-14",
+   "component": "Cylinder",
+   "section": "9B.5.9",
+   "solution": "KCSCCL3",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Circumferential Direction, 360⁰",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "status": "available",
+   "route": "weight-function tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-15",
+   "component": "Cylinder",
+   "section": "9B.5.10",
+   "solution": "KCSCLE1",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Longitudinal Direction, Semi-Elliptical Shape",
+   "loading": "Internal Pressure (Lame Stress Distribution)",
+   "status": "available",
+   "route": "saved assessment",
+   "notes": [
+    "Outside surface: the outside templates use KCSCLE2 with the hoop polynomial (EDR-C datum note)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-16",
+   "component": "Cylinder",
+   "section": "9B.5.11",
+   "solution": "KCSCLE2",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Longitudinal Direction, Semi-Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-17",
+   "component": "Cylinder",
+   "section": "9B5.12",
+   "solution": "KCSCLE3",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Longitudinal Direction, Semi-Elliptical Shape",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "status": "available",
+   "route": "weight-function tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-18",
+   "component": "Cylinder",
+   "section": "9B.5.13",
+   "solution": "KCSCCE1",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Circumferential Direction, Semi-Elliptical Shape",
+   "loading": "Internal Pressure (Lame Stress Distribution) with Net Section Axial Force",
+   "status": "available",
+   "route": "saved assessment and circumferential tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-19",
+   "component": "Cylinder",
+   "section": "9B.5.14",
+   "solution": "KCSCCE2",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Circumferential Direction, Semi-Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution with Net Section Bending Moment",
+   "status": "available",
+   "route": "saved assessment and circumferential tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-20",
+   "component": "Cylinder",
+   "section": "9B.5.15",
+   "solution": "KCSCCE3",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Circumferential Direction, Semi-Elliptical Shape",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "status": "available",
+   "route": "weight-function tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-21",
+   "component": "Cylinder",
+   "section": "9B.5.16",
+   "solution": "KCECLL",
+   "position": "PointA/PointB",
+   "crack": "Embedded Crack",
+   "orientation": "Longitudinal Direction, Infinite Length",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-22",
+   "component": "Cylinder",
+   "section": "9B.5.17",
+   "solution": "KCECCL",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Circumferential Direction, 360⁰",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-23",
+   "component": "Cylinder",
+   "section": "9B.5.18",
+   "solution": "KCECLE",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Longitudinal Direction, Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-24",
+   "component": "Cylinder",
+   "section": "9B.5.19",
+   "solution": "KCECCE",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Circumferential Direction, Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Sph-1",
+   "component": "Sphere",
+   "section": "9B.6.1",
+   "solution": "KSTC",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "NA",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "status": "available",
+   "route": "saved assessment and sphere tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Sph-2",
+   "component": "Sphere",
+   "section": "9B.6.1",
+   "solution": "KSTC",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "NA",
+   "loading": "Through-Wall 1st Order Polynomial Stress Distribution",
+   "status": "available (0.92.0)",
+   "route": "saved assessment and sphere tool",
+   "notes": [
+    "σ0 + σ1·x/t entry, converted to σm = σ0 + σ1/2, σb = −σ1/2 (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Sph-3",
+   "component": "Sphere",
+   "section": "9B.6.1",
+   "solution": "KSTC",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "NA",
+   "loading": "Through-Wall Internal pressure only",
+   "status": "available",
+   "route": "saved assessment and sphere tool",
+   "notes": [
+    "pressure loading"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Sph-4",
+   "component": "Sphere",
+   "section": "9B.6.2",
+   "solution": "KSSCCL1",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Circumferential Direction, 360⁰",
+   "loading": "Internal Pressure (Lame Stress Distribution)",
+   "status": "available",
+   "route": "saved assessment and sphere tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Sph-5",
+   "component": "Sphere",
+   "section": "9B.6.3",
+   "solution": "KSSCCL2",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Circumferential Direction, 360⁰",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and sphere tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Sph-6",
+   "component": "Sphere",
+   "section": "9B.6.4",
+   "solution": "KSSCCL3",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Circumferential Direction, 360⁰",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "status": "available",
+   "route": "weight-function tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Sph-7",
+   "component": "Sphere",
+   "section": "9B.6.5",
+   "solution": "KSSCCE1",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Circumferential Direction, Semi-Elliptical Shape",
+   "loading": "Internal Pressure (Lame Stress Distribution)",
+   "status": "available",
+   "route": "saved assessment and sphere tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Sph-8",
+   "component": "Sphere",
+   "section": "9B.6.6",
+   "solution": "KSSCCE2",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Circumferential Direction, Semi-Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and sphere tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Sph-9",
+   "component": "Sphere",
+   "section": "9B.6.7",
+   "solution": "KSSCCE3",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Circumferential Direction, Semi-Elliptical Shape",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "status": "available",
+   "route": "weight-function tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Sph-10",
+   "component": "Sphere",
+   "section": "9B.6.8",
+   "solution": "KSECCL",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Circumferential Direction, 360⁰",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Sph-11",
+   "component": "Sphere",
+   "section": "9B.6.9",
+   "solution": "KSECCE",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Circumferential Direction, Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Elb-1",
+   "component": "Elbow and Pipe Bend",
+   "section": "9B.7",
+   "solution": "",
+   "position": "",
+   "crack": "NA",
+   "orientation": "General Solution",
+   "loading": "NA",
+   "status": "guide only",
+   "route": "Solution guide: elbow → 9B.7 general method (cylinder solutions with the bend stress); no elbow-specific solution",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Noz-1",
+   "component": "Nozzle or Piping Tee",
+   "section": "9B.8.1",
+   "solution": "KNCC1",
+   "position": "Spherical/Cylinder/Plates",
+   "crack": "Corner Crack",
+   "orientation": "Radial Direction, Quarter-Circular Shape",
+   "loading": "Membrane Stress",
+   "status": "available",
+   "route": "saved assessment and nozzle tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Noz-2",
+   "component": "Nozzle or Piping Tee",
+   "section": "9B.8.2",
+   "solution": "KNCC2",
+   "position": "",
+   "crack": "Corner Crack",
+   "orientation": "Radial Direction, Quarter-Circular Shape",
+   "loading": "Cubic Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and nozzle tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Noz-3",
+   "component": "Nozzle or Piping Tee",
+   "section": "9B.8.3",
+   "solution": "NA",
+   "position": "",
+   "crack": "Surface Crack",
+   "orientation": "General Solution",
+   "loading": "See Discussion in Paragraph 9B.8.",
+   "status": "available (0.92.0 guide)",
+   "route": "Solution guide: nozzle crack positions A–G (9B.8.3) list the solutions to use",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-4",
+   "component": "Nozzle Crack A",
+   "section": "9B.5.2",
+   "solution": "KCTCC1",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "Circumferential Direction",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "status": "available",
+   "route": "through-wall tool",
+   "notes": [
+    "Solution guide: nozzle position A (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-14",
+   "component": "Nozzle Crack A",
+   "section": "9B.5.9",
+   "solution": "KCSCCL3",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Circumferential Direction, 360⁰",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "status": "available",
+   "route": "weight-function tool",
+   "notes": [
+    "Solution guide: nozzle position A (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-20",
+   "component": "Nozzle Crack A",
+   "section": "9B.5.15",
+   "solution": "KCSCCE3",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Circumferential Direction, Semi-Elliptical Shape",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "status": "available",
+   "route": "weight-function tool",
+   "notes": [
+    "Solution guide: nozzle position A (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-22",
+   "component": "Nozzle Crack A",
+   "section": "9B.5.17",
+   "solution": "KCECCL",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Circumferential Direction, 360⁰",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": [
+    "Solution guide: nozzle position A (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-24",
+   "component": "Nozzle Crack A",
+   "section": "9B.5.19",
+   "solution": "KCECCE",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Circumferential Direction, Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": [
+    "Solution guide: nozzle position A (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-1",
+   "component": "Nozzle Crack B",
+   "section": "9B.5.1",
+   "solution": "KCTCL",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "Longitudinal Direction",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "status": "available",
+   "route": "saved assessment and through-wall tool",
+   "notes": [
+    "Solution guide: nozzle position B (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-11",
+   "component": "Nozzle Crack B",
+   "section": "9B.5.6",
+   "solution": "KCSCLL3",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Longitudinal Direction, Infinite Length",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "status": "available",
+   "route": "weight-function tool",
+   "notes": [
+    "Solution guide: nozzle position B (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-17",
+   "component": "Nozzle Crack B",
+   "section": "9B.5.12",
+   "solution": "KCSCLE3",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Longitudinal Direction, Semi-Elliptical Shape",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "status": "available",
+   "route": "weight-function tool",
+   "notes": [
+    "Solution guide: nozzle position B (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-21",
+   "component": "Nozzle Crack B",
+   "section": "9B.5.16",
+   "solution": "KCECLL",
+   "position": "PointA/PointB",
+   "crack": "Embedded Crack",
+   "orientation": "Longitudinal Direction, Infinite Length",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": [
+    "Solution guide: nozzle position B (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-23",
+   "component": "Nozzle Crack B",
+   "section": "9B.5.18",
+   "solution": "KCECLE",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Longitudinal Direction, Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": [
+    "Solution guide: nozzle position B (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-1",
+   "component": "Nozzle Crack D & F",
+   "section": "9B.3.1",
+   "solution": "KPTC",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "Na",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "status": "available",
+   "route": "saved assessment and plate tool",
+   "notes": [
+    "Solution guide: nozzle position D_F (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-6",
+   "component": "Nozzle Crack D & F",
+   "section": "9B.3.6",
+   "solution": "KPSCE3",
+   "position": "",
+   "crack": "Surface Crack",
+   "orientation": "Semi-Elliptical Shape",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "status": "available",
+   "route": "weight-function tool",
+   "notes": [
+    "Solution guide: nozzle position D_F (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-7",
+   "component": "Nozzle Crack D & F",
+   "section": "9B.3.7",
+   "solution": "KPECL",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Infinite Length",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": [
+    "Solution guide: nozzle position D_F (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-9",
+   "component": "Nozzle Crack D & F",
+   "section": "9B.3.9",
+   "solution": "KPECE2",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": [
+    "Solution guide: nozzle position D_F (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-1",
+   "component": "Nozzle Crack E & C",
+   "section": "9B.3.1",
+   "solution": "KPTC",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "NA",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "status": "available",
+   "route": "saved assessment and plate tool",
+   "notes": [
+    "Solution guide: nozzle position C_E (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-6",
+   "component": "Nozzle Crack E & C",
+   "section": "9B.3.6",
+   "solution": "KPSCE3",
+   "position": "",
+   "crack": "Surface Crack",
+   "orientation": "Semi-Elliptical Shape",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "status": "available",
+   "route": "weight-function tool",
+   "notes": [
+    "Solution guide: nozzle position C_E (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-7",
+   "component": "Nozzle Crack E & C",
+   "section": "9B.3.7",
+   "solution": "KPECL",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Infinite Length",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": [
+    "Solution guide: nozzle position C_E (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-9",
+   "component": "Nozzle Crack E & C",
+   "section": "9B.3.9",
+   "solution": "KPECE2",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": [
+    "Solution guide: nozzle position C_E (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Noz-1",
+   "component": "Nozzle Crack G",
+   "section": "9B.8.1",
+   "solution": "KNCC1",
+   "position": "",
+   "crack": "Corner Crack",
+   "orientation": "Radial Direction, Quarter-Circular Shape",
+   "loading": "Membrane Stress",
+   "status": "available",
+   "route": "saved assessment and nozzle tool",
+   "notes": [
+    "Solution guide: nozzle position G (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Noz-2",
+   "component": "Nozzle Crack G",
+   "section": "9B.8.2",
+   "solution": "KNCC2",
+   "position": "",
+   "crack": "Corner Crack",
+   "orientation": "Radial Direction, Quarter-Circular Shape",
+   "loading": "Cubic Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and nozzle tool",
+   "notes": [
+    "Solution guide: nozzle position G (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-1",
+   "component": "Tee Flat Plate",
+   "section": "9B.3.1",
+   "solution": "KPTC",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "NA",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "status": "available",
+   "route": "saved assessment and plate tool",
+   "notes": [
+    "Solution guide: tee junction flat plate (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-6",
+   "component": "Tee Flat Plate",
+   "section": "9B.3.6",
+   "solution": "KPSCE3",
+   "position": "",
+   "crack": "Surface Crack",
+   "orientation": "Semi-Elliptical Shape",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "status": "available",
+   "route": "weight-function tool",
+   "notes": [
+    "Solution guide: tee junction flat plate (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-7",
+   "component": "Tee Flat Plate",
+   "section": "9B.3.7",
+   "solution": "KPECL",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Infinite Length",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": [
+    "Solution guide: tee junction flat plate (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Plate-9",
+   "component": "Tee Flat Plate",
+   "section": "9B.3.9",
+   "solution": "KPECE2",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": [
+    "Solution guide: tee junction flat plate (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-1",
+   "component": "Tee Longitudinal Cylinders",
+   "section": "9B.5.1",
+   "solution": "KCTCL",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "Longitudinal Direction",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "status": "available",
+   "route": "saved assessment and through-wall tool",
+   "notes": [
+    "Solution guide: tee junction longitudinal cylinder (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-11",
+   "component": "Tee Longitudinal Cylinders",
+   "section": "9B.5.6",
+   "solution": "KCSCLL3",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Longitudinal Direction, Infinite Length",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "status": "available",
+   "route": "weight-function tool",
+   "notes": [
+    "Solution guide: tee junction longitudinal cylinder (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-17",
+   "component": "Tee Longitudinal Cylinders",
+   "section": "9B.5.12",
+   "solution": "KCSCLE3",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Longitudinal Direction, Semi-Elliptical Shape",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "status": "available",
+   "route": "weight-function tool",
+   "notes": [
+    "Solution guide: tee junction longitudinal cylinder (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-21",
+   "component": "Tee Longitudinal Cylinders",
+   "section": "9B.5.16",
+   "solution": "KCECLL",
+   "position": "PointA/PointB",
+   "crack": "Embedded Crack",
+   "orientation": "Longitudinal Direction, Infinite Length",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": [
+    "Solution guide: tee junction longitudinal cylinder (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-23",
+   "component": "Tee Longitudinal Cylinders",
+   "section": "9B.5.18",
+   "solution": "KCECLE",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Longitudinal Direction, Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": [
+    "Solution guide: tee junction longitudinal cylinder (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-4",
+   "component": "Tee Circumferential Cylinders",
+   "section": "9B.5.2",
+   "solution": "KCTCC1",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "Circumferential Direction",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "status": "available",
+   "route": "through-wall tool",
+   "notes": [
+    "Solution guide: tee junction circumferential cylinder (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-7",
+   "component": "Tee Circumferential Cylinders",
+   "section": "9B.5.3",
+   "solution": "KCTCC2",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "Circumferential Direction",
+   "loading": "Pressure with a Net Section Axial Force and Bending Moment",
+   "status": "available",
+   "route": "through-wall tool",
+   "notes": [
+    "Solution guide: tee junction circumferential cylinder (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-14",
+   "component": "Tee Circumferential Cylinders",
+   "section": "9B.5.9",
+   "solution": "KCSCCL3",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Circumferential Direction, 360⁰",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "status": "available",
+   "route": "weight-function tool",
+   "notes": [
+    "Solution guide: tee junction circumferential cylinder (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-20",
+   "component": "Tee Circumferential Cylinders",
+   "section": "9B.5.15",
+   "solution": "KCSCCE3",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Circumferential Direction, Semi-Elliptical Shape",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "status": "available",
+   "route": "weight-function tool",
+   "notes": [
+    "Solution guide: tee junction circumferential cylinder (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-22",
+   "component": "Tee Circumferential Cylinders",
+   "section": "9B.5.17",
+   "solution": "KCECCL",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Circumferential Direction, 360⁰",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": [
+    "Solution guide: tee junction circumferential cylinder (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Cyl-24",
+   "component": "Tee Circumferential Cylinders",
+   "section": "9B.5.19",
+   "solution": "KCECCE",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Circumferential Direction, Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": [
+    "Solution guide: tee junction circumferential cylinder (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Sph-1",
+   "component": "Tee Circumferential Spheres",
+   "section": "9B.6.1",
+   "solution": "KSTC",
+   "position": "",
+   "crack": "Through-Wall Crack",
+   "orientation": "NA",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "status": "available",
+   "route": "saved assessment and sphere tool",
+   "notes": [
+    "Solution guide: tee junction sphere (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Sph-6",
+   "component": "Tee Circumferential Spheres",
+   "section": "9B.6.4",
+   "solution": "KSSCCL3",
+   "position": "Inside/Outside",
+   "crack": "Surface Crack",
+   "orientation": "Circumferential Direction, 360⁰",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "status": "available",
+   "route": "weight-function tool",
+   "notes": [
+    "Solution guide: tee junction sphere (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Sph-10",
+   "component": "Tee Circumferential Spheres",
+   "section": "9B.6.8",
+   "solution": "KSECCL",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Circumferential Direction, 360⁰",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": [
+    "Solution guide: tee junction sphere (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Sph-11",
+   "component": "Tee Circumferential Spheres",
+   "section": "9B.6.9",
+   "solution": "KSECCE",
+   "position": "",
+   "crack": "Embedded Crack",
+   "orientation": "Circumferential Direction, Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "status": "available",
+   "route": "saved assessment and embedded tool",
+   "notes": [
+    "Solution guide: tee junction sphere (0.92.0)"
+   ]
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-RSCyl-1",
+   "component": "Ring-Stiffened Cylinder",
+   "section": "9B.9.1",
+   "solution": "KRCSCCL1",
+   "position": "",
+   "crack": "Surface Crack",
+   "orientation": "Toe of One Fillet Weld, Circumferential Direction, 360⁰",
+   "loading": "Pressure (Membrane and Bending Stress)",
+   "status": "available",
+   "route": "saved assessment and ring tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-RSCyl-2",
+   "component": "Ring-Stiffened Cylinder",
+   "section": "9B.9.2",
+   "solution": "KRCSCCL2",
+   "position": "",
+   "crack": "Surface Crack",
+   "orientation": "Toe of Both Fillet Welds, Circumferential Direction, 360⁰",
+   "loading": "Pressure (Membrane and Bending Stress)",
+   "status": "available",
+   "route": "saved assessment and ring tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Fillet-1",
+   "component": "Cracks at Fillet Welds",
+   "section": "9B.12.1",
+   "solution": "KFWSCE1",
+   "position": "",
+   "crack": "Surface Crack",
+   "orientation": "Infinite Length",
+   "loading": "NA",
+   "status": "available",
+   "route": "saved assessment and fillet tool",
+   "notes": []
+  },
+  {
+   "workbook": "9B",
+   "identifier": "KI-Fillet-2",
+   "component": "Cracks at Fillet Welds",
+   "section": "9B.12.2",
+   "solution": "NA",
+   "position": "",
+   "crack": "Tee Junction",
+   "orientation": "General Solution",
+   "loading": "NA",
+   "status": "available",
+   "route": "Assessment: 9B.12.2 tee-junction general solution (0.80.0) and the guide side-by-side (0.88.0)",
+   "notes": []
+  },
+  {
+   "workbook": "9F",
+   "option": "Master Curve Toughness · Option A (no CVN data)",
+   "status": "available",
+   "route": "Material: Master Curve, T0 basis Option A (9F.54–9F.59)"
+  },
+  {
+   "workbook": "9F",
+   "option": "Master Curve Toughness · Option B (1 or 2 CVN values > 10 ft-lb)",
+   "status": "available",
+   "route": "Material: Master Curve, T0 basis Option B (9F.60–9F.75)"
+  },
+  {
+   "workbook": "9F",
+   "option": "Master Curve Toughness · Option C (T20ft-lb known)",
+   "status": "available",
+   "route": "Material: Master Curve, T0 basis Option C (9F.74/9F.75)"
+  },
+  {
+   "workbook": "9F",
+   "option": "Master Curve Toughness · Option D (critical J, CTOD or K tests)",
+   "status": "available",
+   "route": "Material: Master Curve, T0 basis Option D (9F.76–9F.82)"
+  },
+  {
+   "workbook": "9F",
+   "option": "ASME Section XI lower bound · exemption curve, TDMT, Cv, hydrogen → KIC or KIR",
+   "status": "available (0.92.0)",
+   "route": "Material: Indexed ferritic curve, Tref from the exemption curve and Charpy energy (9F.22–9F.29), hydrogen yes/unknown → KIR"
+  },
+  {
+   "workbook": "9F",
+   "option": "ASME VIII-1 & 2 lower bound · exemption curve, TDMT, KId?",
+   "status": "available (0.92.0)",
+   "route": "Material: ASME VIII Div 1/2 exemption-curve toughness, KIC or KId (9F.40–9F.43)"
+  },
+  {
+   "workbook": "9F",
+   "option": "Charpy Energy · upper shelf Option A (Cv-US, E, ν)",
+   "status": "available",
+   "route": "Material: Upper shelf, Option A (9F.86–9F.90)"
+  },
+  {
+   "workbook": "9F",
+   "option": "Charpy Energy · upper shelf Option B",
+   "status": "available (0.92.0)",
+   "route": "Material: Upper shelf, Option B (9F.91/9F.92)"
+  },
+  {
+   "workbook": "9F",
+   "option": "Stainless Steel · Types 304, 308, 309, 316, 321, 347",
+   "status": "available",
+   "route": "Material: Austenitic stainless, Table 9F.2 (9F.4.12)"
+  },
+  {
+   "workbook": "9F",
+   "option": "Specified · specify the fracture toughness",
+   "status": "available",
+   "route": "Material: Supplied Kmat (with toughness evidence)"
+  },
+  {
+   "workbook": "9F",
+   "option": "Critical J · toughness from critical J",
+   "status": "available (0.92.0)",
+   "route": "Material: Test result, critical J (9F.76)"
+  },
+  {
+   "workbook": "9F",
+   "option": "CTOD · toughness from crack tip opening displacement",
+   "status": "available (0.92.0)",
+   "route": "Material: Test result, CTOD with m (9F.77/9F.78)"
+  },
+  {
+   "workbook": "9F",
+   "option": "Charpy subsize · CV-SS, TTss, tss → CV-Std, TTstd",
+   "status": "available (0.92.0) with an open source question",
+   "route": "Material tab: Charpy and temperature helpers (9F.1–9F.4 as printed; the workbook uses the inverse energy ratio and the opposite shift sign — EDR-D13)"
+  },
+  {
+   "workbook": "Hydro",
+   "option": "Step 1 · tfloor, tshell, D, H, Tlocal, TDMT = Tlocal + 15 °F, W",
+   "status": "available (0.92.0 helper for TDMT)",
+   "route": "Assessment inputs; Material tab helper sets T = Tlocal + 15 °F (API 650); W is the plate half-width / free-edge distance"
+  },
+  {
+   "workbook": "Hydro",
+   "option": "Step 2 · plate location Main Plate / Stay Plate / Shell Plate",
+   "status": "available",
+   "route": "Annex 9D: tee joint main plate 9D.11.1, stay plate 9D.11.2, or the seam 9D.6.1 (shell = storage tank)"
+  },
+  {
+   "workbook": "Hydro",
+   "option": "Step 2 · Pm, Pb from FEA, residual Prm/Prb, crack-face pressure",
+   "status": "available",
+   "route": "Plate options σm/σb and pc; residual from Annex 9D (membrane/bending reduction for KPSCE1)"
+  },
+  {
+   "workbook": "Hydro",
+   "option": "Step 3 · σys, σut, E",
+   "status": "available",
+   "route": "Yield input, tensile strength with the flow-stress cut-off, modulus where a method needs it"
+  },
+  {
+   "workbook": "Hydro",
+   "option": "Step 4 · toughness data available? Yes / No",
+   "status": "available",
+   "route": "Yes → Supplied Kmat; No → Indexed curve with Tref from the exemption curve (0.92.0)"
+  },
+  {
+   "workbook": "Hydro",
+   "option": "Step 4 · exemption curve A–D, hydrogen Yes / No / Unknown, Cv = 15 ft-lb",
+   "status": "available (0.92.0)",
+   "route": "Indexed curve: Tref by 9F.29 (Cv default 15 ft-lb carbon steel); hydrogen yes/unknown → KIR"
+  },
+  {
+   "workbook": "Hydro",
+   "option": "Step 5 · crack type Through wall / Surface crack, 2c, a",
+   "status": "available",
+   "route": "Flat plate through-wall (KPTC) or semi-elliptical (KPSCE1); cylinder templates"
+  },
+  {
+   "workbook": "Hydro",
+   "option": "Step 6 · reference stress RCSCCE1, RPSCE1, RCSCLE1",
+   "status": "available",
+   "route": "Annex 9C pairs of the selected solutions"
+  },
+  {
+   "workbook": "Hydro",
+   "option": "Steps 8–9 · KCSCCE1, KPSCE1, KCSCLE1 with KISR; φ 0/90; inside/outside",
+   "status": "available",
+   "route": "Selected solutions; surface (φ = 0) and deepest (φ = 90°) points; inside or outside surface"
+  },
+  {
+   "workbook": "Hydro",
+   "option": "Step 10 · plane strain / plane stress",
+   "status": "available",
+   "route": "FAD constraint per position"
+  }
+ ]
+}

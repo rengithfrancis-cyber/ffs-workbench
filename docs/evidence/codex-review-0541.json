@@ -1,0 +1,54 @@
+{
+  "captured_at_utc": "2026-10-17T06:19:04.871671+00:00",
+  "reviewer": "Codex",
+  "implementation_owner": "Claude",
+  "scope": "Independent follow-up of F1-F3 against frozen 0.54.1; no implementation changes.",
+  "target": "docs/evidence/review-fix-0541.json",
+  "target_sha256": "2250ee013cdb2796b0aebbe74192a5233226caac90192cdbaf0e1631b9df1e60",
+  "source_count": 353,
+  "source_hashes_verified_before_and_after": true,
+  "isolated_source": "/private/tmp/ffs-codex-review-0541-du_rpdcm/source",
+  "checks": {
+    "python_passed": 516,
+    "javascript_passed": 59,
+    "frontend_api_contracts_passed": 9,
+    "app_js_syntax_passed": true,
+    "recorded_browser_passed": 106,
+    "recorded_browser_empty_error_logs": 106,
+    "new_live_browser_run": false,
+    "exact_original_negative_secondary_request_http": 422,
+    "original_positive_case_edge_kr": 1.0098320238052976,
+    "engine_0290_archive_fixture_exact": true
+  },
+  "conclusions": {
+    "F1": "Closed: new guards refuse negative secondary contributions before interaction; signed valid profiles retained.",
+    "F2": "Original five reviewed tools fixed. Broader immediate-invalidation claim remains incomplete for growth scalar and multiple-flaw inputs using change events.",
+    "F3": "Closed: package/lockfile and current plan now identify 0.54.1."
+  },
+  "new_followup": {
+    "id": "R1",
+    "severity": "low",
+    "files": [
+      "web/app.js:199",
+      "web/app.js:270"
+    ],
+    "summary": "Numeric edits in fatigue-growth scalar inputs and multiple-flaw rows retain old result until change/blur; no input handler is installed."
+  },
+  "limits": [
+    "Focused fix review, not complete review of 0.54.0 bar integration or entire A-F scope.",
+    "Browser evidence inspected, not rerun. No new screen/PDF visual inspection.",
+    "Published external register artifact not inspected; engineering interpretations remain open."
+  ],
+  "artifact_hashes": {
+    ".work/verification/codex-review-0541/browser-verification.json": "044ab17e7f4430bfb8f795e639eb2a91f25ff4634075fba839690f505dfd560c",
+    ".work/verification/codex-review-0541/contracts.log": "cafa5883183fb751194484cae848ceba26c153cf1eb102735fd6b5de6d653cb8",
+    ".work/verification/codex-review-0541/event-probe.json": "807632d1ea454de39d6f811219a621e24a27bfe2f7eef5158e4e1534f4f44025",
+    ".work/verification/codex-review-0541/event-probe.mjs": "2fd5eb5c6ac829c522ef4f6f9fbf8854e6c579c7890641df9a21c7c280aaf42c",
+    ".work/verification/codex-review-0541/javascript-tests.log": "67265a89bf31db6752c76ff4670c2d24f5ab83e6d43e89d7d0d7c93b5c611c34",
+    ".work/verification/codex-review-0541/manifest.json": "c7e53e92d881a3bad6df68c16e791e13d53855aa71988a1c5b025b3d8f278ed4",
+    ".work/verification/codex-review-0541/python-tests.log": "2b95c983d88db4c6a042e94be9052a8bc4caa87d32d1ee408ed50c7a7368dc83",
+    ".work/verification/codex-review-0541/recheck.py": "6f1abb1206bfeda7550a6a9e6f5e48fc7f6962f8e0f8b5fe19b983572b2f9598",
+    ".work/verification/codex-review-0541/recorded-browser-results.json": "2c739b4aa9247a6fad54f808b9453d10985f8c681e216667977d3804b1ff4ba0",
+    ".work/verification/codex-review-0541/reproduction-check.json": "f3388ef4c80d23374f305a856384aea31af0fa529827c2cd23deac8250ed3998"
+  }
+}

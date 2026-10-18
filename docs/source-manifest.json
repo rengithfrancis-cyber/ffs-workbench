@@ -1,0 +1,35 @@
+[
+  {
+    "filename": "API_579-2_ASME_PTB-14_2023.pdf",
+    "page_or_slide_count": 664,
+    "sha256": "4fc450d2214038a00f3bffd9477a77598911cbb87d48df60e6d100676fed9d63",
+    "bytes": 16323044
+  },
+  {
+    "filename": "Demethanizer_Model-low-bound-indexing-method.pdf",
+    "page_or_slide_count": 101,
+    "sha256": "c68a71e5ef2e0762bdaa971a305f1292480ec2e004cb6d3dc10405569e04189c",
+    "bytes": 1007404
+  },
+  {
+    "filename": "FFSpro User's Manual.pdf",
+    "page_or_slide_count": 156,
+    "sha256": "d27a89704dee03f95488d3f388a2a7da35441eed799bc0d41d10ef314a3e23b0",
+    "bytes": 49155765
+  },
+  {
+    "filename": "Sample.pptx",
+    "page_or_slide_count": 6,
+    "sha256": "a9b1adb50ebf73d3123c0bb5ae4a26196d2c7b7f3faa65b1c28aaa265b247b88",
+    "bytes": 639832
+  },
+  {
+    "filename": "API 579-ASME-FFS-1_2021.pdf",
+    "page_or_slide_count": 1478,
+    "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
+    "bytes": 37755195,
+    "edition_label": "December 2021",
+    "publication_status": "unverified",
+    "qualification_note": "FOR ASME COMMITTEE USE ONLY footer; owner confirmed publication status unknown on 2026-10-15. Errata inventory and independent procedure review pending."
+  }
+]

@@ -1,0 +1,34 @@
+const {test,expect,openExample,runCurrent,tab,saveSnapshot}=require('./fixtures.cjs');
+
+test('Lr cut-off basis (Figure 9.19 note 2): material class and flow stress set the cut-off, the record keeps its shape, the report shows STEPs in order',async({page,context},testInfo)=>{
+  await openExample(page);
+  await tab(page,'Method & coefficients');
+  await page.locator('#coefficient-mode').selectOption('table_9b');await page.locator('#interaction-mode').selectOption('table_9_3');
+  await page.locator('#pressure-sif').selectOption('equation_9b_187');
+  const entered=await runCurrent(page);
+  expect(entered.fad.lr_max).toBe(1);expect(entered.fad.lr_max_basis).toBe('entered');
+  await tab(page,'Method & coefficients');
+  await page.locator('#lr-max-basis').selectOption('c_mn');
+  await expect(page.locator('#lr-max')).toBeDisabled();
+  await page.locator('#cutoff-source').fill('SA-516-70 plate, C-Mn steel per the mill certificate');
+  const cmn=await runCurrent(page);
+  expect(cmn.fad.lr_max).toBeCloseTo(1.25,9);expect(cmn.fad.cutoff_basis).toContain('Figure 9.19 note 2');
+  await tab(page,'Method & coefficients');
+  await page.locator('#lr-max-basis').selectOption('flow_stress');
+  await page.locator('#tensile-strength').fill('70000');
+  const flow=await runCurrent(page);
+  expect(flow.fad.lr_max).toBeCloseTo((38000+70000)/(2*38000),9);expect(flow.fad.tensile_strength).toBe(70000);
+  await testInfo.attach('cutoff-flow-stress',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
+  const saved=await saveSnapshot(page,'Flow-stress cut-off');
+  expect(saved.request.fad.lr_max_basis).toBe('flow_stress');expect(saved.request.fad.tensile_strength).toBe(70000);
+  const [report]=await Promise.all([context.waitForEvent('page'),page.locator('#engineering-report').click()]);
+  const body=report.locator('body');
+  await expect(body).toContainText('Tensile strength at assessment temperature');
+  await expect(body).toContainText('Cut-off basis (STEP 12.1, Figure 9.19 note 2)');
+  await expect(body).toContainText('Crack-Like Flaw Dimensions');
+  const steps=await report.locator('p.step').allInnerTexts();
+  expect(steps.map(s=>Number((s.match(/\d+/)||[])[0]))).toEqual([1,2,3,4,5,6,7,8,9,10,11,12]);
+  await report.close();
+  await page.setViewportSize({width:390,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+});

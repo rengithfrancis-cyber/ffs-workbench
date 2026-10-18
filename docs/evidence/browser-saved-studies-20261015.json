@@ -1,0 +1,554 @@
+{
+  "application_version": "0.6.0",
+  "run_started_utc": "2026-10-15T06:45:43.726Z",
+  "stats": {
+    "startTime": "2026-10-15T06:45:43.726Z",
+    "duration": 40199.092000000004,
+    "expected": 24,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "global_errors": [],
+  "archive_directory": ".work/verification/browser-saved-studies-20261015T064543Z",
+  "tests": [
+    {
+      "title": "a saved preview reopens after reload with identical results and no calculation",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/01-01-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/01-02-final-page.png",
+          "sha256": "7af1697ba7c780eed133101d7025f2dd84791395b2da09306ff077167c412af7"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/01-03-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/01-04-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "standalone and project records filter and paginate without touching the working study",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/02-01-final-page.png",
+          "sha256": "a6fc82a07b1d08ca4d6db6e1de3e39528fdd1904984be227eb52d318d2de567b"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/02-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/02-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "incomplete and blocked cases stay visible; an editable copy saves a new linked record",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/03-01-final-page.png",
+          "sha256": "37b2417b1787fdbe2012f524ad18218bf7d8fd00188d672360b9807eaf249c75"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/03-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/03-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "failed saves keep work, retries reuse the key, and a late save cannot relabel newer inputs",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/04-01-final-page.png",
+          "sha256": "188abbc0dda3df78c2c910f89392df88eeb6a18b5a967e9782b789ca13ab1903"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/04-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/04-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "an editable copy asks before replacing unsaved work, and opening a record keeps it",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/05-01-final-page.png",
+          "sha256": "256ae677f0996acc4f475a21720e21a4f09d06745f5d7a37b995106aa56681ad"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/05-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/05-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "saved study JSON is the exact GET record",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/06-01-final-page.png",
+          "sha256": "95682ba4bb5e1fe8ca7ac6ea11e7ff3febe592a9f60b0d9e8458d2ef3d184a9a"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/06-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/06-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "saved studies survive an actual server restart",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/07-01-final-page.png",
+          "sha256": "a215f4aa1cfa167b8abb65b3f72572f9d1d1b6532322235bbbe876a5894896d5"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/07-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/07-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "saved-study controls stay reachable without page overflow",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/08-01-final-page.png",
+          "sha256": "4ffe22a56295437d6e66b2bcf0f1d9f7ad5b54257f1d5cfe3a87594e055a3e11"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/08-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/08-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "complete numerical cases match standalone calculations",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/09-01-final-page.png",
+          "sha256": "dc7c2ab792c122a2c48dd40cbe1d1950fd75dc586efd4b22c678806c1540041f"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/09-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/09-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "changed pressure needs \u03be, changed depth is blocked, blank values are refused",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/10-01-final-page.png",
+          "sha256": "f38b0c7a62e15028d588e8a58ce8bcfc6fc7bfebddb1637cab3f5f9b9c6b375a"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/10-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/10-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "manual coefficients stay bound to their geometry in depth cases",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/11-01-final-page.png",
+          "sha256": "1eaab1cce4ff6c25437a9fb2a60ab27ffc2a74389a969a51aeb268b31de6196e"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/11-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/11-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "opening a case leaves it unchanged until explicit replacement keeps its ID",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/12-01-final-page.png",
+          "sha256": "507f75913f72fe3c38654f26cbc65bb5fc52bae91ba999e6dd641da33472815f"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/12-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/12-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "edits clear results, disable export and orphan a late response",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/13-01-final-page.png",
+          "sha256": "de22b6c78f9e8a331b055127d5ce147a397e06ef5828304104f246c94536b44c"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/13-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/13-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "exported JSON is the unsaved preview with snapshots and fingerprints",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/14-01-final-page.png",
+          "sha256": "d0cb284300674588d17469834b07c718ecb7cce923cb88474fa2cea932191a17"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/14-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/14-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "study controls stay reachable and the case table scrolls at narrow widths",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/15-01-final-page.png",
+          "sha256": "7624dc4096ad152a3c702135143bbde20be73a6dbfce7a9239107c1bb5069164"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/15-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/15-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "published example sample-9-5 renders calculated points",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/16-01-final-page.png",
+          "sha256": "5353b9570c01521ac91a4c40122f619e9192959512249db41bbd6f45eb742bb8"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/16-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/16-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "published example demethanizer-cd1-1 renders calculated points",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/17-01-final-page.png",
+          "sha256": "abcd2dd32d9b07d4230cfc9a7906563231bc2a72c0884a47b1880e29f1c0d59e"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/17-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/17-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "published example demethanizer-ab1-1 renders calculated points",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/18-01-final-page.png",
+          "sha256": "121692efc6f925069bcc152adb348cce6d47fbe5675fdee32be96f721812fb95"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/18-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/18-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "Example 9.5 derived properties and US/SI preserve the physics and clear stale results",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/19-01-final-page.png",
+          "sha256": "7a64e60bb3f52069ffdde27079f45a41421fa477bd3e6e02b95a7e9bfa617a0f"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/19-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/19-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "applicability evidence is bound, becomes stale, and cannot close the source requirement",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/20-01-final-page.png",
+          "sha256": "265638afd8b274c8215670961b26c8726afe5c086c5623fab9aed7bcd225cb1a"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/20-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/20-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "manual coefficients and interaction bindings work and reject changed geometry",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/21-01-final-page.png",
+          "sha256": "d6d2e0a37bdcbff0d62a99114edd84b13c43cbd5f6598b79aff29b6b6503ff1a"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/21-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/21-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "project revisions, immutable runs, reports, JSON export and comparison",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "printed-report",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/22-01-printed-report.pdf",
+          "sha256": "8320f8264a0496c00d2d3114794a4c5faa27d01523955804e9deabaad4ff16c4"
+        },
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/22-02-final-page.png",
+          "sha256": "41fb647394d344bbbc9e925017b6c2b67015c627a8b5f72e32f0c82385818da5"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/22-03-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/22-04-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "saved snapshots survive an actual server process restart",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/23-01-final-page.png",
+          "sha256": "2594338281b5b7659fd12103a57bc33cdc1a4e7bad810b8b5d883fc01bd23982"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/23-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/23-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "title": "desktop and narrow layouts keep controls reachable and tables scrollable",
+      "status": "expected",
+      "attachments": [
+        {
+          "name": "final-page",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/24-01-final-page.png",
+          "sha256": "b75cdba8013ef9032ec25f36413329e8bcb7e7a3d281c975258fc3d27a6fa232"
+        },
+        {
+          "name": "browser-errors",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/24-02-browser-errors.json",
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+        },
+        {
+          "name": "server-log",
+          "path": ".work/verification/browser-saved-studies-20261015T064543Z/24-03-server-log.txt",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "source_hashes_at_review": {
+    "web/app.js": "8c6f539f924097b52a7d18f865c995542eaff2784c5141feef3c08feb99ec768",
+    "web/studies.mjs": "7241a0971c378509d2eb2c82f7e0ba0c9192b18e0a4cd4795fcc591e835600d6",
+    "web/index.html": "59c23b0ae6123c4372720deade847f1abc8539a3cc13ded60370e77d33387832",
+    "web/styles.css": "514fad9af815368ddccd7e9cdb5788c0a59744f36a00d9df51155768a2822ee9",
+    "backend/app.py": "f728cbee2c40b0b5d41fe6de322a45aece8703dfa61ae39701df73630d7b948f",
+    "backend/storage.py": "9f5f963960c6fad6d9ae3f11b8e8566823b4b5400710e1cfc3a4917d2842330c",
+    "backend/saved_studies.py": "2391589797c1b21bfbc23a0e01a9bb1d19cff5a91fcc1b0ecde54cefe926fa23",
+    "backend/reports.py": "da0503a7ec649e6d3375f25065151dcac0c2bb140d0fba2308f46d76aa1fb2a3",
+    "tests/browser/saved-studies.spec.cjs": "9d8c48c8ebec0d602e7f46c616cc71f1fe3b81df758ae07fd9ad3596a3c4e988",
+    "tests/browser/fixtures.cjs": "629727ba051dc2382900d16123943577f059e4138e47af783740b77d67e03702",
+    "tests/test_study_options.mjs": "6b77190fd95db4bd8f6ba3cda2b157021c60dde73f5988ce0e46bfcd502eefdf",
+    "package.json": "efdd7faedb041fcedb287fbfa117342e4f3f5d2cd4245e73f2e7e4f792ec3a7f"
+  },
+  "report_sha256": "fec6ca3d6a960f1f287c82b05501dbae6eeb05e42e91e572a16c0d6940932421",
+  "verification_boundary": "Desktop run reported by Claude; Codex verified saved report and empty browser-error attachments. Source hashes are files present at review, not independently captured at run time. Subsequent fixes require affected desktop browser checks.",
+  "visual_review": {
+    "reviewer": "Codex",
+    "screenshots_inspected": [
+      "01-02-final-page.png",
+      "08-01-final-page.png"
+    ],
+    "observations": "Desktop and 390px saved-record metadata, action controls, original-preview notes and case states readable; narrow tables remain in scrolling containers. Screenshots predate integration fixes."
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "recorded_at_utc": "2026-10-15T14:43:12.760141+00:00",
+  "application_version": "0.9.0",
+  "engine_version": "0.6.0",
+  "applicability_register_version": "0.2.0",
+  "scope": "Focused desktop verification after S1-S3 presentation fixes; documentation-only integration of evidence.",
+  "previous_full_run": {
+    "index": "docs/evidence/browser-090-20261015.json",
+    "sha256": "f5173822c68bfddb3bc8a49a17fffd77f348c28cbc48dfda322c53a4c9b75c57",
+    "passed": 42,
+    "start_time": "2026-10-15T14:22:14.887Z",
+    "predates_presentation_fixes": true,
+    "unchanged": true
+  },
+  "focused_run": {
+    "command": "bash scripts/verify-browser.sh --grep 'outside reproduction enforces|outside saved report|project revisions'",
+    "stats": {
+      "startTime": "2026-10-15T14:35:50.065Z",
+      "duration": 7631.749,
+      "expected": 3,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "global_errors": [],
+    "per_test_errors": 0,
+    "retries": 0,
+    "empty_browser_error_logs": 3,
+    "full_post_fix_suite": false,
+    "status": "passed"
+  },
+  "source_verification": {
+    "matched_files": 72,
+    "reference": "docs/evidence/browser-090-20261015.json:followup.post_fix_source_hashes",
+    "source_pdf_sha256": "c68a71e5ef2e0762bdaa971a305f1292480ec2e004cb6d3dc10405569e04189c",
+    "timing": "Codex artifact review before documentation update; not an independent execution-time hash capture.",
+    "source_hashes": {
+      "AGENTS.md": "5eb3b4938516af44205262607f1ed66091ec834af420b1347cd946429fa258b6",
+      "CLAUDE.md": "fe5c5ebfc8e16dd4be48b13c576e430e01ad09ca6adcad81766046ed08b76b0e",
+      "README.md": "7213fa2991914df7fa4720047fc81befadd8fcd54c67c67d342f259184f682ba",
+      "backend/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "backend/app.py": "2668cd67ec0f57365767d5c40559ca435cffe2bf9ec41605dd624258151cfdbc",
+      "backend/comparison.py": "363b3a51b95c131e09819adbf56bb7a910f96e271dee0fb1e0af8303cb6a9a15",
+      "backend/ffs/__init__.py": "7fa003a7dd78337e05fc5eb3dc43fa6b6d6b5acae5dacc8499184f11a8083af2",
+      "backend/ffs/applicability.py": "460d9685ecb04a679dc64ccb06ba9f37ca3f37b5ddc20ea027ea733da268effa",
+      "backend/ffs/coefficients.py": "43f5197cbf6f956c2b64e86fa1b3d2243f2e1422bf9220ac017d282ab60622be",
+      "backend/ffs/engine.py": "d429f0fad6cfd845f364bb1d1f1b2c5dbcb950c7900abf8fe0a0dd1b9b697219",
+      "backend/ffs/examples.py": "d8441a8c63595fd28a0bf7b95b86bc7a39456bf5fcf7be9a2a17dac4a04ab07c",
+      "backend/ffs/fad.py": "16102099d642453756bcedef3c527d4720e877c6363e3d754c7fb2c1bcb4ebbd",
+      "backend/ffs/interpolation.py": "255ffb8a66a98233a8775d25371f559939a4d39fda7a69bf750d4ff3e20f9b52",
+      "backend/ffs/models.py": "dd71b70a3fcb7941f09a69ed4816bf835726d525081887831850c8b59b3a0671",
+      "backend/ffs/outside_examples.py": "b8edfbe44170f775dbfb45b9fd8aa7cb1b6ec7c88c792fe21929e871c0f4592a",
+      "backend/ffs/properties.py": "5a912fe84a963a00b99773c34fa1ab7319451729c648e57af929c98cbc360ad2",
+      "backend/ffs/units.py": "4d38867885b00dccd3e09d358eaad03d7a802524f9dbbd968670fb9c0671be5e",
+      "backend/reports.py": "1b63d22a5e492f440c4a932dfa07b34634959ff0b50edde9b1418e82e83a41a1",
+      "backend/saved_studies.py": "2391589797c1b21bfbc23a0e01a9bb1d19cff5a91fcc1b0ecde54cefe926fa23",
+      "backend/storage.py": "9f5f963960c6fad6d9ae3f11b8e8566823b4b5400710e1cfc3a4917d2842330c",
+      "backend/studies.py": "f970117ae5f3671b9234e79eecc82def085f7182a1b9846935bb816aa7d95ff8",
+      "backend/workspace_models.py": "016fed0848f98cdb3a4da87e155a8c13518a1a47e195f6677674af086d63cf4e",
+      "docs/APPLICABILITY_REGISTER.md": "9dfa1906ef0d8fda8e58675b99f9e38e38f76054280d7d2e084bb7b4eb00e861",
+      "docs/BROWSER_VERIFICATION.md": "bf6a4911949f33cb5d3057282106d96fe3843174510a0d997e2ec04a3c7e98cb",
+      "docs/CLAUDE_REVIEW_090_HANDOFF.md": "953ee92fb41f0f9a7170ea239dfb811e9ccfbc0447943f2c51de3af54ef6081f",
+      "docs/DEMETHANIZER_INCREMENT.md": "9720d1f337a6240d2638ca7e8a43d3788c9a8ebba39475b0419c9e3e5d53833f",
+      "docs/IMPLEMENTATION_PLAN.md": "b0b77501996480b27a8102434f41926e4a3fd3cfbfc759dc226e054a1318308b",
+      "docs/MANUAL_COEFFICIENTS.md": "da820c4d80265bbcddb4b6d146fdda958cd21d139f800d173606e5b077debe28",
+      "docs/MATERIAL_STRESS_METHODS.md": "3c8e6f62464a6dda417739dd5527abf3a8c6a346908cae07d09c0984a613cc85",
+      "docs/NEXT_INCREMENT.md": "8f079afd181eb94abbab5c81e867329340c22be67a801417fab43cc6329290af",
+      "docs/OUTSIDE_SURFACE_INCREMENT.md": "e8b87605f096704d636a43bfec5cea60e9036bacbda766ed4124425bb3403dfc",
+      "docs/VALIDATION.md": "6d433a7bdfd89c8d8e0ad220dfd9a927ff47acebd1f5d1d8053f122ba84f1330",
+      "docs/fixtures/engine-040-saved-study-response.json": "e046b660391cda12ec106064eb7c6808ef07dc653b1e460c806e998a2a82a4e6",
+      "docs/fixtures/engine-050-saved-study-response.json": "33e783bbf865d069ac5787b8ca3526e099100e380dd086e14966484b7196681c",
+      "docs/fixtures/saved-study-list-response.json": "7161e3909d411def181cb9e1b1d17f969c1bfb344007f3d9307baab9dd2c453e",
+      "docs/fixtures/saved-study-request.json": "90714425e99c4738e96d28a84fd0aeb2fc801ebca0f9f2ae50f516afa2d71d00",
+      "docs/fixtures/saved-study-response.json": "672e2365063c05f00fd4946614c06791c5c56e3276f7af3fbb09ae58eabdcb19",
+      "docs/fixtures/study-preview-request.json": "20b512206800f72805c8c74ac6dfd5b785b8eaa1c671039d51b6e0e307f6f20c",
+      "docs/fixtures/study-preview-response.json": "9144eeac6c0a4b6416844cff84d6c4add6fd8b290f98f828d9460d697aa6aab6",
+      "package-lock.json": "e0742ba5caee9d19fd5e4ca559efbe74c4b5969d5b9035e2cc3689f9abb2b132",
+      "package.json": "dcd3a5f972e7395385bbb6e7e5b05805ce9c465424f5bdc41435051cc684b1f8",
+      "playwright.config.cjs": "56440ccdcd519cbcae234e361f0dce0756358f6df1e4a9d59b49f5a97c0c6d51",
+      "requirements-dev.txt": "2d79ac2d57aa687d2e792d33033f638e5eae755167b80c09ffd239868c7475d6",
+      "requirements.txt": "5b67d188c9e4c22c1bf5281a764287d3e12304808c9a429378a7f2262d628e87",
+      "scripts/browser_test_server.py": "4c54f09ae4243bdf2a16bfd8f6782eb685c298447ed369f28660a4e42d63b1e3",
+      "scripts/dev.sh": "b521e7d5219bbf2aaf6caa3b85ae47f475c7b3fc092fa1f5825ddb5ab171f72c",
+      "scripts/verify-browser.sh": "8eb32a4d209b635e5b968a1bd3b838352e257233b058ab4df8cc54f6bec12ddc",
+      "tests/browser/fixtures.cjs": "d50a1d7aa93ae95a74f0066215b432bed3a1256839ef6dd304e8762a698ff9d6",
+      "tests/browser/outside.spec.cjs": "b5a38a84a929baf66af468ed211bba43894592b1cd1870388bddfbf3d65b5b90",
+      "tests/browser/saved-studies.spec.cjs": "fcc8e11006ad310b3181de4b14510d27fb6bd29e27a0d7bd921efa010497149e",
+      "tests/browser/studies.spec.cjs": "e3076a607cccbb4822e57daf90407072db772748a3f306dd98e5a0ecf0ff172b",
+      "tests/browser/workflows.spec.cjs": "cd6e73100f454d11c861bda1b432b51cd0e2eeeb992fe5258048b660a90ae95f",
+      "tests/test_api.py": "ddfa6bb3d41d095c8ffed780bf32d5fe18085c5d2107ee3781d7773215a0ab9f",
+      "tests/test_applicability.py": "962a3db7be90827d524e93dcbbebbdb6e53afffd88bd76be73ae2b7c8000eb32",
+      "tests/test_browser_errors.mjs": "5c172faced6f83f636369cb32cd2e44b17b0dac49af416e85a9148c5fa66d5eb",
+      "tests/test_demethanizer.py": "32733765d7d6e149799526fc2bd54c9bcc7009653538e4a81590bb923def17c3",
+      "tests/test_engine.py": "4bbf8acd5fb0d9b049adffee68a905d135f11ad6f3e9086ba1e781191341e3b1",
+      "tests/test_manual_fad.py": "0affe1263bd741057e56d0fe2c6849866fe5894d8a47b665ca58656efd99d845",
+      "tests/test_outside_demethanizer.py": "e20d1207ca0e114748c6b747644fe48b3461fda6038040c9387f888b7a89a6a5",
+      "tests/test_properties.py": "10eae8339c2034efa3174cb206f158e6d021c4879e0aea065b8bb94c8211e680",
+      "tests/test_property_options.mjs": "5f62e01f7e8f8ff802836e332c75ea798e8bbf32eb9ef1fea949599f14f2715f",
+      "tests/test_saved_studies.py": "5b013cf06b53b7a002a3aa1ea05cdce61fa20660abb673d75065819f0d475288",
+      "tests/test_saved_study_state.mjs": "3f522e4a80b422fc9e9a2ec62466fcb3c60fe7ad793c1ccd942f27daa3e8d14e",
+      "tests/test_studies.py": "dd31e95618091d3ed8d06dcfc9b66a5ef3eab3b7243fe2b414b00b9d5337745b",
+      "tests/test_study_options.mjs": "6b77190fd95db4bd8f6ba3cda2b157021c60dde73f5988ce0e46bfcd502eefdf",
+      "tests/test_workspace.py": "832e92b7d341dd410e7d9bc00f9ced035162a0a0c0fef03d2002dbab240d8867",
+      "web/app.js": "f13b6b00113a48008a00d66397322c1c9561eb15c7095fa7ce69367bd11de46e",
+      "web/favicon.svg": "b483fa748d9e9a10ff918f4ccedfd7db26d9370601ec74e847896fa563df705a",
+      "web/index.html": "30f37a7a3397838a4d3d242d8860df7e8beaef95349fc91b76891e09fde9885d",
+      "web/property-options.mjs": "96ebbe5c1ad471ad8913de329a5309987363d2e5119903a984fd92bba5358bda",
+      "web/studies.mjs": "7241a0971c378509d2eb2c82f7e0ba0c9192b18e0a4cd4795fcc591e835600d6",
+      "web/styles.css": "0fae3d16bc5f0545308534d353b597c997f4408c62fc39273bd7a9f3f5acb707"
+    }
+  },
+  "archive": {
+    "directory": ".work/verification/browser-090-focused-20261015T143550Z",
+    "index": ".work/verification/browser-090-focused-20261015T143550Z/archive-index.json",
+    "index_sha256": "34d39c088e28b022ab9d7f52ef1333437afb9495541a77ee467b5b77940a41ba",
+    "results_json_sha256": "3cf307f04478703b116d6ebf8a81780dba3f1d578edf5256112d5e9c3bd63712",
+    "contents": "Full JSON/HTML reports; decoded three screenshots, two PDFs and three empty browser-error logs; updated Claude note; PDF renders."
+  },
+  "review_note": {
+    "path": "docs/CLAUDE_REVIEW_090.md",
+    "sha256": "fd88d464aa38b4752289d03a16e4a08313772a9b21b8ce817850bb43a4eddf81",
+    "changes": "Reviewer appended focused-run findings and corrected/marked nozzle Lmsd. Codex did not edit the note. Original copy retained in full-run archive.",
+    "diff": ".work/verification/browser-090-focused-20261015T143550Z/review-note-update.diff",
+    "diff_sha256": "c5a92b006d3690707dc1f8bd1b907092a9235ad7dbdc8ba392a96c7415c9edfe"
+  },
+  "visual_verification": {
+    "S1": {
+      "status": "resolved",
+      "reviewer": "Claude: all 11 inside-report and 9 outside-report pages; Codex: repaired unit cells on inside page 10 and outside page 8.",
+      "text_comparison": "Claude reports only repaired unit line, one footnote line break and record IDs/timestamps differ from original reports; no numerical/wording change."
+    },
+    "S2": {
+      "status": "resolved at 390px; 1440px outside diagram unverified",
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "screenshot": "attachments/01/final-page.png"
+    },
+    "S3": {
+      "status": "resolved at 390px",
+      "reviewers": [
+        "Claude",
+        "Codex"
+      ],
+      "screenshot": "attachments/01/final-page.png",
+      "horizontal_overflow": "Existing focused browser assertion passed."
+    },
+    "desktop_evidence_gap": "The 1440px final screenshots show an archived study and the inside Example 9.5 assessment. Neither shows the outside schematic.",
+    "remaining_check": "Inspect published example demethanizer-cd1-2 screenshot at desktop width during next normal full browser run. No immediate rerun requested.",
+    "agent_browser_execution": "None; rendered only existing PDF artifacts and inspected saved screenshots."
+  },
+  "documentation_update": {
+    "changed_files": {
+      "README.md": {
+        "before": "7213fa2991914df7fa4720047fc81befadd8fcd54c67c67d342f259184f682ba",
+        "after": "7c6a80ae3406975c4917818749b516ef39f42d278db8c93a16ac98f939654266"
+      },
+      "docs/BROWSER_VERIFICATION.md": {
+        "before": "bf6a4911949f33cb5d3057282106d96fe3843174510a0d997e2ec04a3c7e98cb",
+        "after": "1a81c963f627b1c44f9dfb6ac9a5bfc6461c3d5d2387a89797a20871bbb88064"
+      },
+      "docs/CLAUDE_REVIEW_090_HANDOFF.md": {
+        "before": "953ee92fb41f0f9a7170ea239dfb811e9ccfbc0447943f2c51de3af54ef6081f",
+        "after": "39bf6b500d4d6dd49976fe3c24f8d1213f0a499d5afc76f8749d1c97741cbd5f"
+      },
+      "docs/IMPLEMENTATION_PLAN.md": {
+        "before": "b0b77501996480b27a8102434f41926e4a3fd3cfbfc759dc226e054a1318308b",
+        "after": "b01d5b3d2f12ccc3d27ccaeb6682a13a25566e2246e24d15c652ea9979255318"
+      },
+      "docs/NEXT_INCREMENT.md": {
+        "before": "8f079afd181eb94abbab5c81e867329340c22be67a801417fab43cc6329290af",
+        "after": "270d4348097bb1b5a96cbc91e8b9282eeceadcb3a5d4a694846ab4675ebcbcbd"
+      },
+      "docs/OUTSIDE_SURFACE_INCREMENT.md": {
+        "before": "e8b87605f096704d636a43bfec5cea60e9036bacbda766ed4124425bb3403dfc",
+        "after": "df6f2d986c54e880f0beb5e9cada7f497c5d80238cd8cc4ee41589353b0bd958"
+      },
+      "docs/VALIDATION.md": {
+        "before": "6d433a7bdfd89c8d8e0ad220dfd9a927ff47acebd1f5d1d8053f122ba84f1330",
+        "after": "b01b5b0602cc7f664ab394995f8843bcd7ca5a1e4504c650b05e8d2cf8ae5137"
+      }
+    },
+    "runtime_tests_fixtures_dependencies_versions": "unchanged",
+    "tests_rerun": "not needed for documentation-only update",
+    "source_snapshot": ".work/verification/browser-090-focused-20261015T143550Z/record-update"
+  },
+  "engineering_acceptance": "not_established",
+  "full_part_9_applicability": "not_established",
+  "engineering_questions": "Outside FEA stress-coordinate origin/bending conventions, material/reference-temperature basis and discontinuity applicability remain open. Outside-case restrictions unchanged."
+}

@@ -1,0 +1,34 @@
+const {test,expect,openExample,runCurrent,tab,saveSnapshot}=require('./fixtures.cjs');
+
+test('infinite-length crack runs through the assessment engine, saves, reports and restores',async({page,context},testInfo)=>{
+  await openExample(page);await tab(page,'Method & coefficients');
+  await page.locator('#crack-length').selectOption('infinite');
+  await expect(page.locator('#crack-length-note')).toContainText('Table 9B.10');
+  await expect(page.locator('#coefficient-mode')).toBeDisabled();
+  await expect(page.locator('#pressure-sif')).toHaveCount(0);
+  await expect(page.locator('#edge-constraint')).toHaveCount(0);
+  await page.locator('#interaction-mode').selectOption('table_9_3');
+  const result=await runCurrent(page);
+  expect(result.method).toBe('KCSCLL1');expect(result.points).toHaveLength(1);
+  expect(result.points[0].kp).toBeCloseTo(18.118243,5);expect(result.fad.points[0].kr).toBeCloseTo(1.075679,5);
+  await expect(page.getByRole('heading',{name:'Stress intensity solution · KCSCLL1'})).toBeVisible();
+  await tab(page,'Assessment');
+  await expect(page.locator('.results-row')).toContainText('Deepest point');
+  await expect(page.locator('#depth')).not.toHaveAttribute('readonly',/.*/);
+  await expect(page.locator('label[for="half_length"]')).toContainText('unused');
+  await testInfo.attach('infinite-engine',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
+  const saved=await saveSnapshot(page,'Infinite-length Example 9.5');
+  expect(saved.request.crack_length).toBe('infinite');
+  const [report]=await Promise.all([context.waitForEvent('page'),page.locator('#report').click()]);
+  await expect(report.locator('body')).toContainText('Infinite-length solution influence coefficients');
+  await expect(report.locator('body')).toContainText('Half length (stored, unused by active method)');
+  await report.close();
+  await tab(page,'Method & coefficients');await page.locator('#crack-length').selectOption('finite');
+  await expect(page.locator('#coefficient-mode')).toBeEnabled();
+  await page.reload();await expect(page.locator('#home')).toBeVisible();
+  await page.locator(`[data-snapshot="${saved.id}"]`).click();
+  await tab(page,'Method & coefficients');
+  await expect(page.locator('#crack-length')).toHaveValue('infinite');
+  await page.setViewportSize({width:390,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+});

@@ -1,0 +1,42 @@
+{
+  "items": [
+    {
+      "id": "a35f557f-252c-4162-997b-6ec658526b8b",
+      "name": "Example 9.5 explicit trial cases",
+      "created_at": "2026-10-18T15:08:43.705501+00:00",
+      "project_id": null,
+      "project_name": null,
+      "source_study_id": null,
+      "study_hash": "9c07ff63a40d2da86900a57e94e17f267148d21cd638ee49a7137610bce85854",
+      "study_version": "0.1.0",
+      "engine_version": "0.43.0",
+      "standard": "API 579-1 / ASME FFS-1",
+      "edition": "2021",
+      "summary": {
+        "total_cases": 3,
+        "counts": {
+          "calculated": 1,
+          "incomplete": 1,
+          "blocked": 1
+        },
+        "numerical_complete": false,
+        "envelope_status": "incomplete",
+        "max_lr": {
+          "case_id": "pressure-280",
+          "label": "Pressure 280 psi; new interaction input needed",
+          "value": 0.4535514084529347
+        },
+        "max_kr": {
+          "case_id": "baseline",
+          "label": "Published baseline",
+          "position": "base",
+          "value": 0.8893887087279022
+        }
+      },
+      "example_id": "sample-9-5"
+    }
+  ],
+  "total": 1,
+  "limit": 50,
+  "offset": 0
+}

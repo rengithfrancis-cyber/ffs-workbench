@@ -1,0 +1,482 @@
+{
+ "updated": "2026-10-18",
+ "note": "Maintained with each increment. Status values: done, in_progress, next, open. Engineering acceptance is not claimed for any item.",
+ "phases": [
+  {
+   "title": "Foundation",
+   "status": "done",
+   "items": [
+    {
+     "title": "Projects, versioned drafts, immutable runs, printable reports, run comparison",
+     "status": "done",
+     "versions": "0.1–0.9"
+    },
+    {
+     "title": "Scenario studies with plots, saved studies and study reports",
+     "status": "done",
+     "versions": "0.10–0.14"
+    },
+    {
+     "title": "Nine source templates: Example 9.5 and eight Demethanizer cases",
+     "status": "done",
+     "versions": "0.8–0.9"
+    }
+   ]
+  },
+  {
+   "title": "Source data and numerical tables",
+   "status": "done",
+   "items": [
+    {
+     "title": "Tables 9B.12/9B.13 cylinder coefficients and Table 9.3 interaction factors",
+     "status": "done",
+     "versions": "0.12–0.14"
+    },
+    {
+     "title": "Heavy-wall Table 9C.2, infinite-length Tables 9B.10/9C.1, through-wall Tables 9B.6–9B.9",
+     "status": "done",
+     "versions": "0.17, 0.27, 0.33, 0.35"
+    },
+    {
+     "title": "Annex 9E COA Tables 9E.1–9E.6; growth Tables 9F.4/9F.5",
+     "status": "done",
+     "versions": "0.20–0.26"
+    },
+    {
+     "title": "Source publication status and independent transcription review",
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "title": "Level 2 assessment chain",
+   "status": "in_progress",
+   "items": [
+    {
+     "title": "Full Eq. 9B.187 pressure solution and paired reference stresses",
+     "status": "done",
+     "versions": "0.15"
+    },
+    {
+     "title": "Part 9 eligibility declarations and literal Level 2 checks",
+     "status": "done",
+     "versions": "0.16"
+    },
+    {
+     "title": "Flaw characterization (9.3.6) and multiple-flaw interaction (9.3.6.5)",
+     "status": "done",
+     "versions": "0.18, 0.23"
+    },
+    {
+     "title": "Toughness: indexed KIC/KIR, Master Curve with T0 options A–D",
+     "status": "done",
+     "versions": "0.21–0.22"
+    },
+    {
+     "title": "Residual stress: Annex 9D seam, girth and repair welds",
+     "status": "done",
+     "versions": "0.19, 0.31–0.32"
+    },
+    {
+     "title": "Independent engineering validation of the chain",
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "title": "Annex 9A–9F coverage",
+   "status": "in_progress",
+   "items": [
+    {
+     "title": "Infinite-length cracks (KCSCLL1/2) in the engine",
+     "status": "done",
+     "versions": "0.27–0.29"
+    },
+    {
+     "title": "Through-wall cracks: longitudinal (engine) and circumferential (calculator)",
+     "status": "done",
+     "versions": "0.33, 0.35–0.36"
+    },
+    {
+     "title": "Crack opening area (9E) and leak-before-break (9.5.2), including in assessments",
+     "status": "done",
+     "versions": "0.20–0.26, 0.34–0.36"
+    },
+    {
+     "title": "Fatigue growth with variable amplitude and rainflow counting",
+     "status": "done",
+     "versions": "0.24–0.25, 0.30"
+    },
+    {
+     "title": "Circumferential cracks in the engine; through-wall growth; multiple load cases",
+     "status": "next"
+    },
+    {
+     "title": "Other 9B/9C geometries (spheres, plates, nozzles), leak-rate models",
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "title": "Demo readiness",
+   "status": "done",
+   "items": [
+    {
+     "title": "Project rename, archive, restore and delete-if-empty",
+     "status": "done",
+     "versions": "0.37"
+    },
+    {
+     "title": "Home dashboard, grouped navigation, Development area",
+     "status": "done",
+     "versions": "0.37"
+    },
+    {
+     "title": "Demo workspace seed and launcher; demo script",
+     "status": "done",
+     "versions": "0.37"
+    },
+    {
+     "title": "Dropdown styling and stress-chart sizing",
+     "status": "done",
+     "versions": "0.37"
+    },
+    {
+     "title": "Code-figure flaw schematics that follow the selections; engineering report and project report (Demethanizer layout)",
+     "status": "done",
+     "versions": "0.38"
+    },
+    {
+     "title": "Worked equations for every branch; Annex 2C component and Part 3 brittle fracture pages; paginated report with page numbers",
+     "status": "done",
+     "versions": "0.39"
+    },
+    {
+     "title": "Single relevant code figure everywhere; primary stress profile builder (points or Lamé, 9B.2.2.3)",
+     "status": "done",
+     "versions": "0.40"
+    },
+    {
+     "title": "Level 1 screening (9.4.2, Figures 9.12–9.18, Table 9.2); Part 9 gap analysis",
+     "status": "done",
+     "versions": "0.41"
+    },
+    {
+     "title": "Circumferential surface cracks in cylinders (KCSCCL1/2, KCSCCE1/2, RCSCC*; Tables 9B.11/9B.14/9B.15) as a tool",
+     "status": "done",
+     "versions": "0.42"
+    },
+    {
+     "title": "Circumferential cracks in saved assessments, engineering report and studies",
+     "status": "done",
+     "versions": "0.43"
+    },
+    {
+     "title": "Remaining-life workflow (9.5.1.2 STEPs 1–7): fatigue, corrosion fatigue, SCC and HAC in saved assessments and reports",
+     "status": "done",
+     "versions": "0.44"
+    },
+    {
+     "title": "Cracks in spheres as a tool: KSTC, KSSCCL1/2, KSSCCE1/2 with RSTC/RSSCC* (Tables 9B.16–9B.20)",
+     "status": "done",
+     "versions": "0.45"
+    },
+    {
+     "title": "Sphere cracks in saved assessments, engineering report and studies",
+     "status": "done",
+     "versions": "0.46"
+    },
+    {
+     "title": "Cracks in flat plates as a tool: KPTC, KPSCL1, KPSCE1/2 with RPTC/RPSCL1/RPSCE1/2",
+     "status": "done",
+     "versions": "0.47"
+    },
+    {
+     "title": "Plate cracks in saved assessments, engineering report and studies",
+     "status": "done",
+     "versions": "0.48"
+    },
+    {
+     "title": "Embedded cracks as a tool: KPECL, KPECE1/2 and the cylinder/sphere embedded identifiers (Tables 9B.4/9B.5, Eq. 9C.35)",
+     "status": "done",
+     "versions": "0.49"
+    },
+    {
+     "title": "Embedded cracks in saved assessments, engineering report and studies",
+     "status": "done",
+     "versions": "0.50"
+    },
+    {
+     "title": "Nozzle corner cracks as a tool: KNCC1/KNCC2 with RNCC1/RNCC2 (Figure 9B.27) and the 9B.8.3 guide for cracks A-F",
+     "status": "done",
+     "versions": "0.51"
+    },
+    {
+     "title": "Nozzle corner cracks in saved assessments, engineering report and studies",
+     "status": "done",
+     "versions": "0.52"
+    },
+    {
+     "title": "Round bars and bolts as a tool: KBSCL, KBSCS, KBSCC, KBSC with RBSCL/RBSCS/RBSCC/RBSC (Figures 9B.30-9B.32)",
+     "status": "done",
+     "versions": "0.53"
+    },
+    {
+     "title": "Round bars and bolts in saved assessments, engineering report and studies",
+     "status": "done",
+     "versions": "0.54"
+    },
+    {
+     "title": "Ring-stiffened cylinders as a tool: KRCSCCL1/2 with Table 9B.21 and RRCSCCL1/2 (Figure 9B.28)",
+     "status": "done",
+     "versions": "0.55"
+    },
+    {
+     "title": "Ring-stiffened cylinders in saved assessments, engineering report and studies",
+     "status": "done",
+     "versions": "0.56"
+    },
+    {
+     "title": "Cracks at fillet welds as a tool: KFWSCE1/RFWSCE1 with Table 9B.22 (Figure 9B.33)",
+     "status": "done",
+     "versions": "0.57"
+    },
+    {
+     "title": "Fillet-weld cracks in saved assessments, engineering report and studies",
+     "status": "done",
+     "versions": "0.58"
+    },
+    {
+     "title": "The 9B.14 weight-function method and the eight arbitrary-stress ...3 solutions as a tool",
+     "status": "done",
+     "versions": "0.59"
+    },
+    {
+     "status": "done",
+     "title": "Cracks at holes in plates as a tool: KPHTC1/2 and KPHSC1/2 with the 9C.4 reference stresses (Figures 9B.7–9B.10)",
+     "versions": "0.60"
+    },
+    {
+     "status": "done",
+     "title": "External ring under vacuum (9B.9.1.2(f)) as a ring-tool configuration; sleeve/clad/tee pointer-clause guide tables",
+     "versions": "0.61"
+    },
+    {
+     "status": "done",
+     "title": "Annex 9D.10 corner-joint and piping-branch residual profiles (Eqs. 9D.28-9D.48) as assessment profile options",
+     "versions": "0.62"
+    },
+    {
+     "status": "done",
+     "title": "Level 3 (9.4.4) scope assessment recorded: Method B identified as the implementable option, C/D/E deferred with reasons",
+     "versions": "0.63"
+    },
+    {
+     "status": "done",
+     "title": "P1-7: the 16 tool tabs grouped into four labelled categories",
+     "versions": "0.64"
+    },
+    {
+     "status": "done",
+     "title": "P1-3: save-state chip, Export JSON tooltip, template named in the subtitle",
+     "versions": "0.65"
+    },
+    {
+     "status": "done",
+     "title": "P1-6: phone sidebar drawer behind a menu button; 768 px tablet breakpoint",
+     "versions": "0.66"
+    },
+    {
+     "status": "done",
+     "title": "P1-2: applicability checks grouped by status (satisfied collapsed); evidence forms collapsed behind status chips",
+     "versions": "0.67"
+    },
+    {
+     "status": "done",
+     "title": "Codex review 0.60–0.67 fixes: hole ligament refusal, vacuum-ring σmc = 0, one-crack fw convention",
+     "versions": "0.68"
+    },
+    {
+     "status": "done",
+     "title": "P1-1: four-significant-figure displays with exact tooltips, one K unit per page; method-notes disclosures (D3)",
+     "versions": "0.69–0.70"
+    },
+    {
+     "status": "done",
+     "title": "P1-4: immutable, server-verified tool-run records for all 16 tools with report and exact JSON",
+     "versions": "0.71"
+    },
+    {
+     "status": "done",
+     "title": "Level 3 Method B material-specific FAD: backend option, editor UI, archived-ordinate chart, printed reports",
+     "versions": "0.72–0.74"
+    },
+    {
+     "status": "done",
+     "title": "Review fixes: growth block-source text (Codex 0.55.1 N1); Method B in reports and complete tool-run reports (Codex 0.68–0.73 F1/F2)",
+     "versions": "0.73.1, 0.74"
+    },
+    {
+     "status": "done",
+     "title": "Report visual redesign: system typography, near-black/grey palette with one accent, ruled titles, matching charts (owner request)",
+     "versions": "0.75"
+    },
+    {
+     "status": "done",
+     "title": "Web UI theme matched to the reports: palette, typography, charts, favicon (owner request)",
+     "versions": "0.76"
+    },
+    {
+     "status": "done",
+     "title": "Annex 9D residual stress at every joint (tee joints, girth ⊥, seam ∥, spheres, tanks), clause selection per geometry, fillet membrane/bending and ring G0–G4 paths; STEP 2 / STEP 4 provenance in reports (PE finding)",
+     "versions": "0.77"
+    },
+    {
+     "status": "done",
+     "title": "Report STEP order 1–12 (STEP 5 flaw dimensions, STEP 3 tensile strength); Lr cut-off by Figure 9.19 note 2; heat input from welding parameters; typical modulus defaults",
+     "versions": "0.78"
+    },
+    {
+     "status": "done",
+     "title": "Tool result summaries (P1-4), report audit per crack type (P1-5), dark theme, shortcuts, onboarding, What's new, About (P2-1–P2-5); Table 9D.1 heat input by process",
+     "versions": "0.79"
+    },
+    {
+     "status": "done",
+     "title": "PE review of the fillet-weld report: 9B.12.2 tee-junction route, upper-shelf Charpy and Table 9F.2 toughness, explicit STEP 9/10 statements",
+     "versions": "0.80"
+    },
+    {
+     "status": "next",
+     "title": "Owner decisions: product name; outside-surface templates with Annex 9D once the datum is stated; Codex review of 0.74.0–0.79.0",
+     "versions": null
+    }
+   ]
+  },
+  {
+   "title": "Review and engineering acceptance",
+   "status": "open",
+   "items": [
+    {
+     "title": "Independent review of every increment (0.15.1 onward)",
+     "status": "open"
+    },
+    {
+     "title": "Verification of all engineering decisions register entries",
+     "status": "open"
+    },
+    {
+     "title": "Confirmation of the governing edition, publication status and errata",
+     "status": "open"
+    }
+   ]
+  },
+  {
+   "title": "Product levers (docs/PRODUCT_LEVERS_PLAN.md)",
+   "status": "in_progress",
+   "items": [
+    {
+     "status": "done",
+     "title": "Review flags on every record, demo exemplar rule (no flagged demo record) and the clause-completeness matrix",
+     "versions": "0.81"
+    },
+    {
+     "status": "done",
+     "title": "Register triage: interpretation vs omission; omissions carry a flag, a version and an owner decision",
+     "versions": null
+    },
+    {
+     "status": "done",
+     "title": "Review states and sign-off per record with flag dispositions; UNREVIEWED mark on unaccepted reports",
+     "versions": "0.82"
+    },
+    {
+     "status": "done",
+     "title": "Comments on records, anchored to report steps, printed as an appendix",
+     "versions": "0.83"
+    },
+    {
+     "status": "done",
+     "title": "Local identity with roles, login and an audit log",
+     "versions": "0.84"
+    },
+    {
+     "status": "done",
+     "title": "Organisation policy layer (required evidence, allowed residual and toughness routes, save/print gates)",
+     "versions": "0.85"
+    },
+    {
+     "status": "done",
+     "title": "Materials and weld-procedure library (Annex 2E and specification values with provenance)",
+     "versions": "0.86"
+    },
+    {
+     "status": "done",
+     "title": "Multiple load cases per assessment with the governing case reported",
+     "versions": "0.87"
+    },
+    {
+     "status": "done",
+     "title": "Guided solution selection from the declarations",
+     "versions": "0.88"
+    },
+    {
+     "status": "done",
+     "title": "Remaining Annex 9F/9D levers: 9F.4.5, 9F.4.6/9F.4.7, 9D.4.2, Figure 9.19 note 3",
+     "versions": "0.89"
+    },
+    {
+     "status": "done",
+     "title": "Level 3: 9.4.4.2 sensitivity, Annex 9H, Method D scoping",
+     "versions": "0.90"
+    },
+    {
+     "status": "done",
+     "title": "Server-side PDF and record re-run with a difference table",
+     "versions": "0.91"
+    },
+    {
+     "status": "done",
+     "title": "Owner workbook options: Annex 9F toughness routes, 9B loading variants, nozzle positions and tee routes in the guide",
+     "versions": "0.92"
+    },
+    {
+     "status": "done",
+     "title": "PostgreSQL, deployment recipe, backup/restore, GitHub CI",
+     "versions": "0.93"
+    },
+    {
+     "status": "next",
+     "title": "Queued studies and single sign-on",
+     "versions": "0.94"
+    }
+   ]
+  },
+  {
+   "title": "Production platform",
+   "status": "open",
+   "items": [
+    {
+     "title": "PostgreSQL workspace and verified SQLite copy",
+     "status": "done"
+    },
+    {
+     "title": "Deployment recipe, backup/restore, CI",
+     "status": "done"
+    },
+    {
+     "title": "Identity: local accounts, roles, audit log, review workflow",
+     "status": "done"
+    },
+    {
+     "title": "Organization access: single sign-on",
+     "status": "open"
+    },
+    {
+     "title": "Queued studies",
+     "status": "open"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+const {test,expect,openExample,runCurrent,tab,saveSnapshot}=require('./fixtures.cjs');
+
+test('through-wall crack and leak-before-break run in the main assessment, save and report',async({page,context},testInfo)=>{
+  await openExample(page);await tab(page,'Method & coefficients');
+  await page.locator('#crack-type').selectOption('through_wall');
+  await expect(page.locator('#crack-type-note')).toContainText('Eq. 9B.159');
+  await expect(page.locator('#crack-length')).toHaveCount(0);await expect(page.locator('#pressure-sif')).toHaveCount(0);
+  await expect(page.locator('#coefficient-mode')).toBeDisabled();
+  await expect(page.locator('label[for="base-constraint"]')).toContainText('Inside-surface');
+  await page.locator('#interaction-mode').selectOption('table_9_3');
+  const tw=await runCurrent(page);
+  expect(tw.method).toBe('KCTCL');expect(tw.points.map(p=>p.location)).toEqual(['inside_surface','outside_surface']);
+  await tab(page,'Assessment');
+  await expect(page.locator('.results-row')).toContainText('inside surface');
+  await expect(page.locator('#depth')).not.toHaveAttribute('readonly',/.*/);
+  const saved=await saveSnapshot(page,'Through-wall Example 9.5');expect(saved.request.crack_type).toBe('through_wall');
+  const [report]=await Promise.all([context.waitForEvent('page'),page.locator('#report').click()]);
+  await expect(report.locator('body')).toContainText('Through-wall crack influence coefficients');await report.close();
+  await tab(page,'Method & coefficients');
+  await page.locator('#crack-type').selectOption('surface');
+  await page.locator('#lbb-enabled').check();
+  await expect(page.locator('#interaction-mode')).toHaveValue('table_9_3');
+  await page.locator('#lbb-opt-modulus').fill('29000000');await page.locator('#lbb-opt-detectable_area').fill('0.001');
+  const surface=await runCurrent(page);
+  expect(surface.lbb.steps.step_1.status).toBe(surface.fad.status);
+  expect(surface.lbb.lbb_flaw.half_length).toBe(2.6);expect(surface.lbb.steps.step_2.status).toBe('determined');
+  await tab(page,'Assessment');
+  await expect(page.locator('#lbb-card')).toContainText('STEP 2');
+  await testInfo.attach('through-wall-engine',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
+  await page.reload();await expect(page.locator('#home')).toBeVisible();
+  await page.locator(`[data-snapshot="${saved.id}"]`).click();
+  await tab(page,'Method & coefficients');await expect(page.locator('#crack-type')).toHaveValue('through_wall');
+  await page.setViewportSize({width:390,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+});

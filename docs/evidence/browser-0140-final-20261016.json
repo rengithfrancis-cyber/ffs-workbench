@@ -1,0 +1,2037 @@
+{
+  "application_version": "0.14.0",
+  "engine_version": "0.8.0",
+  "stats": {
+    "startTime": "2026-10-16T02:36:16.773Z",
+    "duration": 101775.654,
+    "expected": 65,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "global_errors": [],
+  "tests": [
+    {
+      "title": "automatic cylinder coefficients follow inside geometry and preserve US SI results",
+      "status": "passed",
+      "duration_ms": 2045,
+      "start_time": "2026-10-16T02:36:17.081Z"
+    },
+    {
+      "title": "outside automatic table stays surface bound with fixed geometry and zero crack face pressure",
+      "status": "passed",
+      "duration_ms": 1402,
+      "start_time": "2026-10-16T02:36:19.873Z"
+    },
+    {
+      "title": "automatic coefficient depth study archives corners and prints without recalculating",
+      "status": "passed",
+      "duration_ms": 1761,
+      "start_time": "2026-10-16T02:36:21.285Z"
+    },
+    {
+      "title": "automatic coefficients cannot reuse published xi and source mode remains explicit",
+      "status": "passed",
+      "duration_ms": 1252,
+      "start_time": "2026-10-16T02:36:23.055Z"
+    },
+    {
+      "title": "complete A F inventory lists all solution identifiers and downloads the source backlog",
+      "status": "passed",
+      "duration_ms": 1477,
+      "start_time": "2026-10-16T02:36:24.316Z"
+    },
+    {
+      "title": "indexed toughness uses the recorded default cap and retains explicit overrides",
+      "status": "passed",
+      "duration_ms": 1256,
+      "start_time": "2026-10-16T02:36:25.809Z"
+    },
+    {
+      "title": "automatic Table 9.3 is explicit, traceable, unit equivalent and handles zero primary stress",
+      "status": "passed",
+      "duration_ms": 1657,
+      "start_time": "2026-10-16T02:36:27.074Z"
+    },
+    {
+      "title": "automatic study saves lookup corners and prints archived provenance without recalculation",
+      "status": "passed",
+      "duration_ms": 1799,
+      "start_time": "2026-10-16T02:36:28.743Z"
+    },
+    {
+      "title": "new interaction mode preserves outside restrictions and enforces source geometry bounds",
+      "status": "passed",
+      "duration_ms": 2064,
+      "start_time": "2026-10-16T02:36:30.550Z"
+    },
+    {
+      "title": "outside reproduction enforces fixed source inputs and surface-specific methods",
+      "status": "passed",
+      "duration_ms": 1867,
+      "start_time": "2026-10-16T02:36:32.637Z"
+    },
+    {
+      "title": "outside saved report and study retain the reported basis after reopening",
+      "status": "passed",
+      "duration_ms": 2169,
+      "start_time": "2026-10-16T02:36:34.513Z"
+    },
+    {
+      "title": "a saved preview reopens after reload with identical results and no calculation",
+      "status": "passed",
+      "duration_ms": 1655,
+      "start_time": "2026-10-16T02:36:36.698Z"
+    },
+    {
+      "title": "standalone and project records filter and paginate without touching the working study",
+      "status": "passed",
+      "duration_ms": 2208,
+      "start_time": "2026-10-16T02:36:38.820Z"
+    },
+    {
+      "title": "incomplete and blocked cases stay visible; an editable copy saves a new linked record",
+      "status": "passed",
+      "duration_ms": 1999,
+      "start_time": "2026-10-16T02:36:41.042Z"
+    },
+    {
+      "title": "changing the save destination preserves the preview and requires a new archive",
+      "status": "passed",
+      "duration_ms": 1361,
+      "start_time": "2026-10-16T02:36:46.433Z"
+    },
+    {
+      "title": "delayed opens cannot replace newer edits or reopen a closed saved view",
+      "status": "passed",
+      "duration_ms": 1660,
+      "start_time": "2026-10-16T02:36:47.800Z"
+    },
+    {
+      "title": "an editable copy asks before replacing unsaved work, and opening a record keeps it",
+      "status": "passed",
+      "duration_ms": 1353,
+      "start_time": "2026-10-16T02:36:49.468Z"
+    },
+    {
+      "title": "saved study JSON is the exact GET record",
+      "status": "passed",
+      "duration_ms": 1254,
+      "start_time": "2026-10-16T02:36:50.829Z"
+    },
+    {
+      "title": "saved studies survive an actual server restart",
+      "status": "passed",
+      "duration_ms": 2006,
+      "start_time": "2026-10-16T02:36:52.092Z"
+    },
+    {
+      "title": "saved-study controls stay reachable without page overflow",
+      "status": "passed",
+      "duration_ms": 1356,
+      "start_time": "2026-10-16T02:36:54.107Z"
+    },
+    {
+      "title": "failed saves keep work, retries reuse the key, and a late save cannot relabel newer inputs",
+      "status": "passed",
+      "duration_ms": 1915,
+      "start_time": "2026-10-16T02:36:43.052Z"
+    },
+    {
+      "title": "lost save acknowledgement retries the committed archive without a duplicate",
+      "status": "passed",
+      "duration_ms": 1448,
+      "start_time": "2026-10-16T02:36:44.976Z"
+    },
+    {
+      "title": "complete numerical cases match standalone calculations",
+      "status": "passed",
+      "duration_ms": 1354,
+      "start_time": "2026-10-16T02:36:55.480Z"
+    },
+    {
+      "title": "changed pressure needs \u03be, changed depth is blocked, blank values are refused",
+      "status": "passed",
+      "duration_ms": 1758,
+      "start_time": "2026-10-16T02:36:56.842Z"
+    },
+    {
+      "title": "manual coefficients stay bound to their geometry in depth cases",
+      "status": "passed",
+      "duration_ms": 1390,
+      "start_time": "2026-10-16T02:36:58.608Z"
+    },
+    {
+      "title": "opening a case leaves it unchanged until explicit replacement keeps its ID",
+      "status": "passed",
+      "duration_ms": 1705,
+      "start_time": "2026-10-16T02:37:00.006Z"
+    },
+    {
+      "title": "edits clear results, disable export and orphan a late response",
+      "status": "passed",
+      "duration_ms": 1672,
+      "start_time": "2026-10-16T02:37:01.719Z"
+    },
+    {
+      "title": "exported JSON is the unsaved preview with snapshots and fingerprints",
+      "status": "passed",
+      "duration_ms": 1461,
+      "start_time": "2026-10-16T02:37:03.399Z"
+    },
+    {
+      "title": "study controls stay reachable and the case table scrolls at narrow widths",
+      "status": "passed",
+      "duration_ms": 1249,
+      "start_time": "2026-10-16T02:37:04.869Z"
+    },
+    {
+      "title": "manual study data completes a depth case and archives exact rows and \u03be bindings",
+      "status": "passed",
+      "duration_ms": 2172,
+      "start_time": "2026-10-16T02:37:06.135Z"
+    },
+    {
+      "title": "manual \u03be on an editable copy preserves its archive and the assessment editor",
+      "status": "passed",
+      "duration_ms": 1987,
+      "start_time": "2026-10-16T02:37:08.315Z"
+    },
+    {
+      "title": "invalid or cancelled case data leaves inputs intact and partial \u03be stays incomplete",
+      "status": "passed",
+      "duration_ms": 2145,
+      "start_time": "2026-10-16T02:37:10.309Z"
+    },
+    {
+      "title": "outside study coefficients retain their own surface and cannot unlock changed geometry",
+      "status": "passed",
+      "duration_ms": 1475,
+      "start_time": "2026-10-16T02:37:12.462Z"
+    },
+    {
+      "title": "applying case rows during a delayed preview discards the obsolete response",
+      "status": "passed",
+      "duration_ms": 1162,
+      "start_time": "2026-10-16T02:37:13.944Z"
+    },
+    {
+      "title": "a delayed save cannot mark newer manual data as saved",
+      "status": "passed",
+      "duration_ms": 1253,
+      "start_time": "2026-10-16T02:37:15.113Z"
+    },
+    {
+      "title": "study plots preserve calculated, incomplete and blocked cases and clear with edited inputs",
+      "status": "passed",
+      "duration_ms": 1362,
+      "start_time": "2026-10-16T02:37:16.383Z"
+    },
+    {
+      "title": "plot inspection and units leave current preview, export and save identity unchanged",
+      "status": "passed",
+      "duration_ms": 1252,
+      "start_time": "2026-10-16T02:37:17.753Z"
+    },
+    {
+      "title": "saved plots convert mixed input units without recalculation or archive changes",
+      "status": "passed",
+      "duration_ms": 1049,
+      "start_time": "2026-10-16T02:37:19.011Z"
+    },
+    {
+      "title": "partial outside-envelope results show recorded cut-offs and no invented missing-tip values",
+      "status": "passed",
+      "duration_ms": 1152,
+      "start_time": "2026-10-16T02:37:20.068Z"
+    },
+    {
+      "title": "twenty-five plotted cases remain inspectable at narrow widths with literal labels",
+      "status": "passed",
+      "duration_ms": 1360,
+      "start_time": "2026-10-16T02:37:21.228Z"
+    },
+    {
+      "title": "saved study report preserves mixed case evidence without recalculating",
+      "status": "passed",
+      "duration_ms": 1685,
+      "start_time": "2026-10-16T02:37:22.605Z"
+    },
+    {
+      "title": "outside study report preserves zero face pressure and fixed-geometry explanations",
+      "status": "passed",
+      "duration_ms": 1759,
+      "start_time": "2026-10-16T02:37:24.300Z"
+    },
+    {
+      "title": "study report stays tied to its saved record while an editable copy changes",
+      "status": "passed",
+      "duration_ms": 1955,
+      "start_time": "2026-10-16T02:37:26.069Z"
+    },
+    {
+      "title": "published example sample-9-5 renders calculated points",
+      "status": "passed",
+      "duration_ms": 1049,
+      "start_time": "2026-10-16T02:37:28.037Z"
+    },
+    {
+      "title": "published example demethanizer-cd1-1 renders calculated points",
+      "status": "passed",
+      "duration_ms": 961,
+      "start_time": "2026-10-16T02:37:29.094Z"
+    },
+    {
+      "title": "published example demethanizer-ab1-1 renders calculated points",
+      "status": "passed",
+      "duration_ms": 1041,
+      "start_time": "2026-10-16T02:37:30.064Z"
+    },
+    {
+      "title": "published example demethanizer-cd2-1 renders calculated points",
+      "status": "passed",
+      "duration_ms": 1048,
+      "start_time": "2026-10-16T02:37:31.111Z"
+    },
+    {
+      "title": "published example demethanizer-ab2-1 renders calculated points",
+      "status": "passed",
+      "duration_ms": 1047,
+      "start_time": "2026-10-16T02:37:32.164Z"
+    },
+    {
+      "title": "published example demethanizer-cd1-2 renders calculated points",
+      "status": "passed",
+      "duration_ms": 1212,
+      "start_time": "2026-10-16T02:37:33.217Z"
+    },
+    {
+      "title": "published example demethanizer-cd2-2 renders calculated points",
+      "status": "passed",
+      "duration_ms": 1142,
+      "start_time": "2026-10-16T02:37:34.437Z"
+    },
+    {
+      "title": "published example demethanizer-ab1-2 renders calculated points",
+      "status": "passed",
+      "duration_ms": 1051,
+      "start_time": "2026-10-16T02:37:35.587Z"
+    },
+    {
+      "title": "published example demethanizer-ab2-2 renders calculated points",
+      "status": "passed",
+      "duration_ms": 1065,
+      "start_time": "2026-10-16T02:37:36.646Z"
+    },
+    {
+      "title": "demethanizer-cd2-1 property preset uses its source and preserves US/SI results",
+      "status": "passed",
+      "duration_ms": 1264,
+      "start_time": "2026-10-16T02:37:37.719Z"
+    },
+    {
+      "title": "demethanizer-ab2-1 property preset uses its source and preserves US/SI results",
+      "status": "passed",
+      "duration_ms": 1396,
+      "start_time": "2026-10-16T02:37:38.993Z"
+    },
+    {
+      "title": "demethanizer-cd1-2 property preset uses its source and preserves US/SI results",
+      "status": "passed",
+      "duration_ms": 1367,
+      "start_time": "2026-10-16T02:37:40.399Z"
+    },
+    {
+      "title": "demethanizer-cd2-2 property preset uses its source and preserves US/SI results",
+      "status": "passed",
+      "duration_ms": 1373,
+      "start_time": "2026-10-16T02:37:41.774Z"
+    },
+    {
+      "title": "demethanizer-ab1-2 property preset uses its source and preserves US/SI results",
+      "status": "passed",
+      "duration_ms": 1383,
+      "start_time": "2026-10-16T02:37:43.154Z"
+    },
+    {
+      "title": "demethanizer-ab2-2 property preset uses its source and preserves US/SI results",
+      "status": "passed",
+      "duration_ms": 1268,
+      "start_time": "2026-10-16T02:37:44.546Z"
+    },
+    {
+      "title": "Demethanizer coverage lists eight cases with bounded outside reproductions",
+      "status": "passed",
+      "duration_ms": 1154,
+      "start_time": "2026-10-16T02:37:45.822Z"
+    },
+    {
+      "title": "Example 9.5 derived properties and US/SI preserve the physics and clear stale results",
+      "status": "passed",
+      "duration_ms": 1373,
+      "start_time": "2026-10-16T02:37:46.984Z"
+    },
+    {
+      "title": "applicability evidence is bound, becomes stale, and cannot close the source requirement",
+      "status": "passed",
+      "duration_ms": 1665,
+      "start_time": "2026-10-16T02:37:48.368Z"
+    },
+    {
+      "title": "manual coefficients and interaction bindings work and reject changed geometry",
+      "status": "passed",
+      "duration_ms": 1852,
+      "start_time": "2026-10-16T02:37:50.045Z"
+    },
+    {
+      "title": "project revisions, immutable runs, reports, JSON export and comparison",
+      "status": "passed",
+      "duration_ms": 2359,
+      "start_time": "2026-10-16T02:37:51.904Z"
+    },
+    {
+      "title": "saved snapshots survive an actual server process restart",
+      "status": "passed",
+      "duration_ms": 2332,
+      "start_time": "2026-10-16T02:37:54.274Z"
+    },
+    {
+      "title": "desktop and narrow layouts keep controls reachable and tables scrollable",
+      "status": "passed",
+      "duration_ms": 1667,
+      "start_time": "2026-10-16T02:37:56.616Z"
+    }
+  ],
+  "empty_browser_error_logs": 65,
+  "archive": ".work/verification/browser-0140-final-20261016T023616Z",
+  "tested_source_manifest": "docs/evidence/coefficients-0140-review-fixes.json",
+  "tested_source_hashes": {
+    "AGENTS.md": "5eb3b4938516af44205262607f1ed66091ec834af420b1347cd946429fa258b6",
+    "CLAUDE.md": "fe5c5ebfc8e16dd4be48b13c576e430e01ad09ca6adcad81766046ed08b76b0e",
+    "README.md": "d696975dd190bab6626a7bc6e85d34ddead6943db5dd86afaff6a28368ba763e",
+    "backend/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "backend/app.py": "67f7f3114030a421635123c2612f329d823642bfbdddee8215840b4b4793d9fe",
+    "backend/comparison.py": "363b3a51b95c131e09819adbf56bb7a910f96e271dee0fb1e0af8303cb6a9a15",
+    "backend/ffs/__init__.py": "6aa83a261bfa5ed036a17e7bf91f22d01d684e01b80409b224f590967aab6d9a",
+    "backend/ffs/applicability.py": "905c821f8b07dabe508beb0fc58e0b85e7d0a0d907aeccbb10906ae022023e62",
+    "backend/ffs/coefficients.py": "4cae5009f897d0f9adea3ccf2721d8b6b529567b86c8aa104d60f692f7a857d2",
+    "backend/ffs/coverage.py": "ada6df82b91d392d58181e632bae778b1a8d0ef44f527160231bc26dd76ca2c9",
+    "backend/ffs/cylinder_tables.py": "b78b04c6e160499adba94aaac3c99caa2979c274119bc51263dddb84471dafac",
+    "backend/ffs/data/coverage_2021.json": "ee65cc782892337c22e08f951eb3c57118d4b858d24e3c9a97373b5aa3f6b2c1",
+    "backend/ffs/data/table_9_3_2021.json": "9c7fa236ef33fc82e5d8c132c29df4980dcc8d90d4e2092c91d9414d7233ac54",
+    "backend/ffs/data/table_9b_12_2021.json": "0bf08caaa113854f49d8349e6fbebfee029383d4114e8ddc2aa9397a5b1a4b4c",
+    "backend/ffs/data/table_9b_13_2021.json": "7c2fca347e119f7918f3d0483ba759a7a325cc8ff0f0b0a3e5152de217f59088",
+    "backend/ffs/engine.py": "f520709adbcd504911c06489dd7f67170b0618a27de77656794a595677d735ca",
+    "backend/ffs/examples.py": "ba047915960be77b1dfd34f20e1173c2801013eb4ec2eadd91b459ea967f2ee0",
+    "backend/ffs/fad.py": "3a4b81cfc75b3aa34c5434e09124cd079bdb3ac928a96ea049fa75a3ecc3671a",
+    "backend/ffs/interaction_table.py": "ecba5f44159bb4dfa00d2a2ab3be4a1b05e2fcf7d3ab06a0a1eb4d2b1401f2be",
+    "backend/ffs/interpolation.py": "255ffb8a66a98233a8775d25371f559939a4d39fda7a69bf750d4ff3e20f9b52",
+    "backend/ffs/models.py": "e06b4a363c5fe3c897fb81e74097d1acd43cf095689bd3b608903cd82d6bb073",
+    "backend/ffs/outside_examples.py": "b8edfbe44170f775dbfb45b9fd8aa7cb1b6ec7c88c792fe21929e871c0f4592a",
+    "backend/ffs/properties.py": "ca7d5332488a943bd6255e5066ed5d758e047692cd386c01a38c39aa22696f8f",
+    "backend/ffs/source_registry.py": "0011aabc15ea90f2e9a720f4764f9f066913384e66f07f83bcd2787f670a746f",
+    "backend/ffs/units.py": "4d38867885b00dccd3e09d358eaad03d7a802524f9dbbd968670fb9c0671be5e",
+    "backend/reports.py": "90ecbbf398da2ab517cac54f191acc280655c9da681c089395ac87d66c829279",
+    "backend/saved_studies.py": "2391589797c1b21bfbc23a0e01a9bb1d19cff5a91fcc1b0ecde54cefe926fa23",
+    "backend/storage.py": "9f5f963960c6fad6d9ae3f11b8e8566823b4b5400710e1cfc3a4917d2842330c",
+    "backend/studies.py": "f970117ae5f3671b9234e79eecc82def085f7182a1b9846935bb816aa7d95ff8",
+    "backend/study_reports.py": "02832f7bb8d54a87ce14f1e11ba939f4954a2787bf4489c094433a42e5abe5d4",
+    "backend/workspace_models.py": "016fed0848f98cdb3a4da87e155a8c13518a1a47e195f6677674af086d63cf4e",
+    "docs/APPLICABILITY_REGISTER.md": "0d323b7876f9d82d8d295a1d131d599e662e3ecc025f49c5fc4a27e650832242",
+    "docs/BROWSER_VERIFICATION.md": "b826d0c5bb608f95822c1c7a7452c370da66313dc1dae04aa9dc1fe7e6455182",
+    "docs/CLAUDE_REVIEW_0100_HANDOFF.md": "9174d52741385200a2127c26aa5c83f85dd20b2e2f9375e6a0b5b3c44ab17548",
+    "docs/CLAUDE_REVIEW_0110_FOLLOWUP.md": "a79abbbd5c15db9f635131a4c245083fffe043dd78a917584e430f39880e6b47",
+    "docs/CLAUDE_REVIEW_0110_HANDOFF.md": "652b74e09e4644405069aa3020d65597b21f00954b0e391b20db8218709decb6",
+    "docs/CLAUDE_REVIEW_0120_HANDOFF.md": "eb0034ec4c85ae87b2c1d45cf11bbdaad4e263b42a029dd456b3302110ab0eff",
+    "docs/CLAUDE_REVIEW_0130_HANDOFF.md": "fc27dfd56b134e3db54ca83cb7c849efe7e969c80f768ff15d19d373b84e5683",
+    "docs/CLAUDE_REVIEW_0140_HANDOFF.md": "799768a2dec57b0d1d90ae0746c211c5270a0ba7c0bf592874a219d5722eb8ee",
+    "docs/CLAUDE_REVIEW_090_HANDOFF.md": "39bf6b500d4d6dd49976fe3c24f8d1213f0a499d5afc76f8749d1c97741cbd5f",
+    "docs/COVERAGE_INVENTORY.md": "36541610fc63ccff4605a226f8641bd3b45400ad3f167bb67dc9ee7cd26db4a8",
+    "docs/CYLINDER_TABLES_INCREMENT.md": "709be6c764ebeefe464293331ae9f19459a6c7a455f55a545e2cfc4daa8ad610",
+    "docs/DEMETHANIZER_INCREMENT.md": "9720d1f337a6240d2638ca7e8a43d3788c9a8ebba39475b0419c9e3e5d53833f",
+    "docs/GOVERNING_SOURCE_INCREMENT.md": "24a7862e00166191effdbd0f34ab95823f5746c3ee50d5af487504e4df008d1b",
+    "docs/IMPLEMENTATION_PLAN.md": "dca6adc4fc04e6ef23c54c35eba3c62cc04b559f20f61a6d7fb1fdc10b69d3f1",
+    "docs/MANUAL_COEFFICIENTS.md": "4d180b071cbc94d4019cb72ac8d27bf92ef3d78254363180e7580acbdeb6d17d",
+    "docs/MATERIAL_STRESS_METHODS.md": "c3dd272d1edf68d72542a1153f6894601522fd9dcffd90c565d860c183726fbe",
+    "docs/NEXT_INCREMENT.md": "bfe8fa4dfa85435429b118bc475f4eda2b694d7993d324eb581efe410b566cbc",
+    "docs/OUTSIDE_SURFACE_INCREMENT.md": "df6f2d986c54e880f0beb5e9cada7f497c5d80238cd8cc4ee41589353b0bd958",
+    "docs/SAVED_STUDY_API.md": "75777054b547c6d9479ceb2d4f0c608566905dc864e47ad2c0bd6780a8991470",
+    "docs/SOURCE_ACQUISITION.md": "e910fa111d012430e0d0c5dc356317f4c64750fd008bf87a44daf46852a48f27",
+    "docs/SOURCE_REVIEW.md": "473cb1c512096d399e7629785f5592ca34efc0d4d17e61e2cb9a7a599efb5972",
+    "docs/STUDY_API.md": "af58e528bdb639abeeee4e620a7473abf3bcccd7ca69c69a1527ba3d3d78f7bf",
+    "docs/STUDY_DATA_INCREMENT.md": "936ac629b9b3232d502de0c7c1b30b442f6b2b7b99aad4a9e5e14742d26b36a6",
+    "docs/STUDY_PLOTS_INCREMENT.md": "9a4193b8a56cfbc294dad9374cea5f8932cb30136e3c048d9d211b4ff1dbaf77",
+    "docs/STUDY_REPORTS_INCREMENT.md": "569a451af24fc0a78d148794215d9d3aca0c800b8335e9bee8a1f1a7ce2c9814",
+    "docs/VALIDATION.md": "22c8a7a2e17801320567942048a39011215adf8b68b84f3d407dd9d12e99d71c",
+    "docs/fixtures/engine-040-saved-study-response.json": "e046b660391cda12ec106064eb7c6808ef07dc653b1e460c806e998a2a82a4e6",
+    "docs/fixtures/engine-050-saved-study-response.json": "33e783bbf865d069ac5787b8ca3526e099100e380dd086e14966484b7196681c",
+    "docs/fixtures/engine-060-saved-study-response.json": "672e2365063c05f00fd4946614c06791c5c56e3276f7af3fbb09ae58eabdcb19",
+    "docs/fixtures/engine-070-saved-study-response.json": "246bec84a59d8583febdcd4bba8c8a4e323818bfc664a882fb63795009dddd86",
+    "docs/fixtures/saved-study-list-response.json": "4c2de88ca010f6e6db5a1ad112f31a4af6c542bb76327a60ee97a4ba51cdbace",
+    "docs/fixtures/saved-study-request.json": "bdd3acc811ce57c2686b0f933f8208188d7b1779e5acaf9f6fcfc90d71cae928",
+    "docs/fixtures/saved-study-response.json": "f7bb2acbbb7b6e92109ae549d29678b33395fa3637c9f2ebb0792d3f331b177d",
+    "docs/fixtures/study-preview-request.json": "20b512206800f72805c8c74ac6dfd5b785b8eaa1c671039d51b6e0e307f6f20c",
+    "docs/fixtures/study-preview-response.json": "0344bad518570d209351841fde3c22a23f13edaf4bf7ba5b761fae078900af1c",
+    "docs/source-manifest.json": "cf327808b21e1ec6081192c8015bcb4592059100c319d55c38ffe9e010161725",
+    "package-lock.json": "c6cca32ccd993b98b83f5cebf5292e45a3665818c9d7f89f1076f382edcbf7dc",
+    "package.json": "2fed9d1e57e76ecbab2a9a05932c4352cd05a3634f8e30e700f5bcd98261a65d",
+    "playwright.config.cjs": "56440ccdcd519cbcae234e361f0dce0756358f6df1e4a9d59b49f5a97c0c6d51",
+    "requirements-dev.txt": "2d79ac2d57aa687d2e792d33033f638e5eae755167b80c09ffd239868c7475d6",
+    "requirements.txt": "5b67d188c9e4c22c1bf5281a764287d3e12304808c9a429378a7f2262d628e87",
+    "scripts/browser_test_server.py": "4c54f09ae4243bdf2a16bfd8f6782eb685c298447ed369f28660a4e42d63b1e3",
+    "scripts/build_coverage_inventory.py": "fcf90ef81aca0b0f0c6fb9a85ea6bf9e08136917f14837de5a32426d4443be7e",
+    "scripts/dev.sh": "b521e7d5219bbf2aaf6caa3b85ae47f475c7b3fc092fa1f5825ddb5ab171f72c",
+    "scripts/extract_cylinder_words.swift": "51db92f5c101aa2e802372f18d2dc28616d1b5c096c65376564ea154bafba626",
+    "scripts/verify-browser.sh": "8eb32a4d209b635e5b968a1bd3b838352e257233b058ab4df8cc54f6bec12ddc",
+    "scripts/verify-study-data.mjs": "71fe67eeafd46b61e22dfceb554b5fe563ea86fbde02c30e76860d621d4215c8",
+    "scripts/verify_cylinder_transcription.py": "d5a68bfa9fdb56bda351a38d7ad8f6688b8ba865a3de19dc7a4286211ed30596",
+    "tests/browser/cylinder-tables.spec.cjs": "e1f862d74cfd468e75781e005d0f5972b3ee99a0fc8b628848792ebecebb052a",
+    "tests/browser/fixtures.cjs": "d50a1d7aa93ae95a74f0066215b432bed3a1256839ef6dd304e8762a698ff9d6",
+    "tests/browser/interaction-table.spec.cjs": "40ff0276bba74b3ae7e6c23f110cc98b247dba6e97268cc0d7c0039ef0bb740d",
+    "tests/browser/outside.spec.cjs": "b5a38a84a929baf66af468ed211bba43894592b1cd1870388bddfbf3d65b5b90",
+    "tests/browser/saved-studies.spec.cjs": "fcc8e11006ad310b3181de4b14510d27fb6bd29e27a0d7bd921efa010497149e",
+    "tests/browser/studies.spec.cjs": "2e653abefb2a4c5c5e145d87171baf811a5f70dc1c4021c5ebb0695408b3c987",
+    "tests/browser/study-data.spec.cjs": "9e8974b9e68876a04b46442aa60aae285630a3b50c1f94456aaa17bb99f1fa0f",
+    "tests/browser/study-plots.spec.cjs": "70c569de9954d842df7334fc1943323562639868dbe2c29c6457aac836fd933f",
+    "tests/browser/study-reports.spec.cjs": "6d24d74ccf822c7ed2061d407686e926f5ab78808fe68e48dad786e778fd07b7",
+    "tests/browser/workflows.spec.cjs": "cd6e73100f454d11c861bda1b432b51cd0e2eeeb992fe5258048b660a90ae95f",
+    "tests/test_api.py": "3a2442bcb04bf803cf58c8f43f5959e99c7e28efb997cae3fb86b8da01459de5",
+    "tests/test_applicability.py": "962a3db7be90827d524e93dcbbebbdb6e53afffd88bd76be73ae2b7c8000eb32",
+    "tests/test_browser_errors.mjs": "5c172faced6f83f636369cb32cd2e44b17b0dac49af416e85a9148c5fa66d5eb",
+    "tests/test_coverage.py": "540100589a59ff39e227d7a27ef8d10bf2ac90cc5bf6f4fd20256faa514e3e17",
+    "tests/test_cylinder_tables.py": "15192790c65658f7a0ea4f39670c37008fee213ebd1c222bb722efb87941886a",
+    "tests/test_demethanizer.py": "32733765d7d6e149799526fc2bd54c9bcc7009653538e4a81590bb923def17c3",
+    "tests/test_engine.py": "4bbf8acd5fb0d9b049adffee68a905d135f11ad6f3e9086ba1e781191341e3b1",
+    "tests/test_interaction_table.py": "737f2b5a08050ef540b571f2c3abe2c6a5e10b960065299cb299bd86fba1dea4",
+    "tests/test_manual_fad.py": "0affe1263bd741057e56d0fe2c6849866fe5894d8a47b665ca58656efd99d845",
+    "tests/test_outside_demethanizer.py": "e20d1207ca0e114748c6b747644fe48b3461fda6038040c9387f888b7a89a6a5",
+    "tests/test_properties.py": "88e2e4087397199758d9b7a5f7165e7aec4a7c9c3f50e9a01af9278f87ac9211",
+    "tests/test_property_options.mjs": "5f62e01f7e8f8ff802836e332c75ea798e8bbf32eb9ef1fea949599f14f2715f",
+    "tests/test_saved_studies.py": "5b013cf06b53b7a002a3aa1ea05cdce61fa20660abb673d75065819f0d475288",
+    "tests/test_saved_study_state.mjs": "3f522e4a80b422fc9e9a2ec62466fcb3c60fe7ad793c1ccd942f27daa3e8d14e",
+    "tests/test_studies.py": "dd31e95618091d3ed8d06dcfc9b66a5ef3eab3b7243fe2b414b00b9d5337745b",
+    "tests/test_study_data.mjs": "2715e08c53aa674c8777f54a7ffa07817b83889769a5a1e95b309b11dffddccb",
+    "tests/test_study_options.mjs": "bf12684628283243cddbbef3643facf83c0403df05163641a7b55c9178789a6c",
+    "tests/test_study_plots.mjs": "8664239b10b28235a802796b60d61340f43631123577be02f2fa120ae7c12fde",
+    "tests/test_study_reports.py": "80d4f53379ac33f41949855552b7d1d678d9f1ff3e30d81bfae288e5a81d675d",
+    "tests/test_workspace.py": "6c4af391ee1fbfc983d17de1f61e06cfe6595c07f21192c57ad6afcd44c53625",
+    "web/app.js": "7638cdfbc1b935b908e20eff7aae7c49e9ead270a06c0c79fe01557ebe7377f8",
+    "web/favicon.svg": "b483fa748d9e9a10ff918f4ccedfd7db26d9370601ec74e847896fa563df705a",
+    "web/index.html": "12f3ce8eacf4fc6ca5d1a6bb3802c90e91d140e51d400ba99ce9201ac7fd0e55",
+    "web/property-options.mjs": "96ebbe5c1ad471ad8913de329a5309987363d2e5119903a984fd92bba5358bda",
+    "web/studies.mjs": "4f5e10f868ca0e78080d2de890f785070d182bf511657c49a4e38234ff29ea1d",
+    "web/study-data.mjs": "75304d41a268fee0a0a0b2decadabac3245fc367b60f6471a83925371fa52bcf",
+    "web/study-plots.mjs": "122fcc02b1bb57f4dde5badf7a2bbabe8c3c1a91b01fc07ba0e325d467ce9af2",
+    "web/styles.css": "428bfa5859e46d2d4bc70d358e856aa45234fdfdcfefc51e9a98e0f99d6d420a"
+  },
+  "all_tested_source_hashes_verified": true,
+  "source_pdf_sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
+  "normal_database_sha256": "145fd02e9668e50f16c16d86caa99f867d3bc9a0289b91b8f550f1a98bcbcfe5",
+  "review": "docs/CLAUDE_REVIEW_0140.md",
+  "review_sha256": "ba6553e7e46d3bc7e02b547dbad82b4be2c5ecaab930d300d06ba8afe74ceedf",
+  "artifacts": [
+    {
+      "test": "automatic cylinder coefficients follow inside geometry and preserve US SI results",
+      "name": "cylinder-lookup-desktop",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/01-cylinder-lookup-desktop.png",
+      "sha256": "5351a6140eba5f85fe4f0cb79ea44f6acfc15ce97b0e0fccddb30220751b1583"
+    },
+    {
+      "test": "automatic cylinder coefficients follow inside geometry and preserve US SI results",
+      "name": "cylinder-lookup-narrow",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/01-cylinder-lookup-narrow.png",
+      "sha256": "169c705f244926269453384e1ce7ce9807f6eb5787a89b6735e47bfb0ac32402"
+    },
+    {
+      "test": "automatic cylinder coefficients follow inside geometry and preserve US SI results",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/01-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "automatic cylinder coefficients follow inside geometry and preserve US SI results",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/01-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "outside automatic table stays surface bound with fixed geometry and zero crack face pressure",
+      "name": "outside-cylinder-lookup",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/02-outside-cylinder-lookup.png",
+      "sha256": "3bc5a58eef6ff488908d46250f9d931ebebb8d287ee816fd5df2e7dd19a3a205"
+    },
+    {
+      "test": "outside automatic table stays surface bound with fixed geometry and zero crack face pressure",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/02-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "outside automatic table stays surface bound with fixed geometry and zero crack face pressure",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/02-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "automatic coefficient depth study archives corners and prints without recalculating",
+      "name": "printed-cylinder-coefficients-study-report",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/03-printed-cylinder-coefficients-study-report.pdf",
+      "sha256": "1d463df80cce6a04e7062cad34e0f56ba14b7f78b652edea50cba1e3a696a6ca"
+    },
+    {
+      "test": "automatic coefficient depth study archives corners and prints without recalculating",
+      "name": "cylinder-coefficients-study-archive",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/03-cylinder-coefficients-study-archive.json",
+      "sha256": "d30996468955fd957f884e58f80d4cf3f7ff21f3cdc30d9e43708f2e865c15b5"
+    },
+    {
+      "test": "automatic coefficient depth study archives corners and prints without recalculating",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/03-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "automatic coefficient depth study archives corners and prints without recalculating",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/03-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "automatic coefficients cannot reuse published xi and source mode remains explicit",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/04-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "automatic coefficients cannot reuse published xi and source mode remains explicit",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/04-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "complete A F inventory lists all solution identifiers and downloads the source backlog",
+      "name": "af-inventory-desktop",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/05-af-inventory-desktop.png",
+      "sha256": "7d426896f2edd79454b7d482625d1a1c63cda7a9b2557203e0b95b65034cbdc1"
+    },
+    {
+      "test": "complete A F inventory lists all solution identifiers and downloads the source backlog",
+      "name": "af-inventory-narrow",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/05-af-inventory-narrow.png",
+      "sha256": "de3063298da7ee59674e981295d3bd4ef89509e112d32cf3e58a40f2f2c7e92a"
+    },
+    {
+      "test": "complete A F inventory lists all solution identifiers and downloads the source backlog",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/05-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "complete A F inventory lists all solution identifiers and downloads the source backlog",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/05-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "indexed toughness uses the recorded default cap and retains explicit overrides",
+      "name": "indexed-default-cap",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/06-indexed-default-cap.png",
+      "sha256": "f277d504aaf94f8b5c10538ca8559c2d743655447df7d91b5c30b46f8113bafd"
+    },
+    {
+      "test": "indexed toughness uses the recorded default cap and retains explicit overrides",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/06-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "indexed toughness uses the recorded default cap and retains explicit overrides",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/06-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "automatic Table 9.3 is explicit, traceable, unit equivalent and handles zero primary stress",
+      "name": "registered-source-library",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/07-registered-source-library.png",
+      "sha256": "7d426896f2edd79454b7d482625d1a1c63cda7a9b2557203e0b95b65034cbdc1"
+    },
+    {
+      "test": "automatic Table 9.3 is explicit, traceable, unit equivalent and handles zero primary stress",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/07-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "automatic Table 9.3 is explicit, traceable, unit equivalent and handles zero primary stress",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/07-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "automatic study saves lookup corners and prints archived provenance without recalculation",
+      "name": "printed-automatic-study-report",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/08-printed-automatic-study-report.pdf",
+      "sha256": "80db37c5600724b2f742b46e47388ebd760347c9aea2835db2a20b46f1929d89"
+    },
+    {
+      "test": "automatic study saves lookup corners and prints archived provenance without recalculation",
+      "name": "automatic-study-archive",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/08-automatic-study-archive.json",
+      "sha256": "94aed5b5075899c517f7acf79a1b1cfee56da9e2e6b020f9e75fc3a8e8295e11"
+    },
+    {
+      "test": "automatic study saves lookup corners and prints archived provenance without recalculation",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/08-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "automatic study saves lookup corners and prints archived provenance without recalculation",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/08-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "new interaction mode preserves outside restrictions and enforces source geometry bounds",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/09-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "new interaction mode preserves outside restrictions and enforces source geometry bounds",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/09-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "outside reproduction enforces fixed source inputs and surface-specific methods",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/10-final-page.png",
+      "sha256": "194c36b4130d8b25f21dc36e6c3cbd325bb61429e1f982e0f25d0bec536cccd7"
+    },
+    {
+      "test": "outside reproduction enforces fixed source inputs and surface-specific methods",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/10-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "outside reproduction enforces fixed source inputs and surface-specific methods",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/10-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "outside saved report and study retain the reported basis after reopening",
+      "name": "printed-outside-report",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/11-printed-outside-report.pdf",
+      "sha256": "2ebac3fc2b1b151a07a263eeda504b06607444517f174240b44a1c4ef20a58c1"
+    },
+    {
+      "test": "outside saved report and study retain the reported basis after reopening",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/11-final-page.png",
+      "sha256": "4734cfde35ea999e30f1c2775b72038c5a58e2b9f7d10d965bd129b6b4ea680a"
+    },
+    {
+      "test": "outside saved report and study retain the reported basis after reopening",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/11-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "outside saved report and study retain the reported basis after reopening",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/11-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "a saved preview reopens after reload with identical results and no calculation",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/12-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "a saved preview reopens after reload with identical results and no calculation",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/12-final-page.png",
+      "sha256": "eea5cc95c7e2f5d780576babec8504d3f94ea76b6c8f0d159ca8a0f4c23f547e"
+    },
+    {
+      "test": "a saved preview reopens after reload with identical results and no calculation",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/12-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "a saved preview reopens after reload with identical results and no calculation",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/12-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "standalone and project records filter and paginate without touching the working study",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/13-final-page.png",
+      "sha256": "1df7ba0c7ce16bf1d29dae1928ec9766e23877587aa49030395ca61b17f57e02"
+    },
+    {
+      "test": "standalone and project records filter and paginate without touching the working study",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/13-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "standalone and project records filter and paginate without touching the working study",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/13-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "incomplete and blocked cases stay visible; an editable copy saves a new linked record",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/14-final-page.png",
+      "sha256": "f6c31528894e6b50cba614a0f9f794d85753dedd9c506d11f27b5fde4e11a574"
+    },
+    {
+      "test": "incomplete and blocked cases stay visible; an editable copy saves a new linked record",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/14-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "incomplete and blocked cases stay visible; an editable copy saves a new linked record",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/14-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "changing the save destination preserves the preview and requires a new archive",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/15-final-page.png",
+      "sha256": "94aced470161635d1b44c2f23511f02af06afd3e663474353e4611825e3cf341"
+    },
+    {
+      "test": "changing the save destination preserves the preview and requires a new archive",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/15-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "changing the save destination preserves the preview and requires a new archive",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/15-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "delayed opens cannot replace newer edits or reopen a closed saved view",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/16-final-page.png",
+      "sha256": "4b108ed0fe2de99667d4fd16dcec4ab9d51429e08aea64be9bf8cb54a60e74f2"
+    },
+    {
+      "test": "delayed opens cannot replace newer edits or reopen a closed saved view",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/16-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "delayed opens cannot replace newer edits or reopen a closed saved view",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/16-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "an editable copy asks before replacing unsaved work, and opening a record keeps it",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/17-final-page.png",
+      "sha256": "0095636f3b8c7960266297bcde2af98e88550629705002c8ad37bcd2ba6a5dcb"
+    },
+    {
+      "test": "an editable copy asks before replacing unsaved work, and opening a record keeps it",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/17-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "an editable copy asks before replacing unsaved work, and opening a record keeps it",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/17-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "saved study JSON is the exact GET record",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/18-final-page.png",
+      "sha256": "157326baef582ac4ad55f0a8ab286f76920371f921ac216bdea9061ddf2eb77d"
+    },
+    {
+      "test": "saved study JSON is the exact GET record",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/18-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "saved study JSON is the exact GET record",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/18-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "saved studies survive an actual server restart",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/19-final-page.png",
+      "sha256": "806d0a8d64f6a8d40b81ab02998b06d30150592a934a29682acbb1c04a0c629f"
+    },
+    {
+      "test": "saved studies survive an actual server restart",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/19-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "saved studies survive an actual server restart",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/19-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "saved-study controls stay reachable without page overflow",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/20-final-page.png",
+      "sha256": "480c06c7734bac048f6e6840eb99dc3e4b09db9db5ff56add791334d0bc5545d"
+    },
+    {
+      "test": "saved-study controls stay reachable without page overflow",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/20-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "saved-study controls stay reachable without page overflow",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/20-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "failed saves keep work, retries reuse the key, and a late save cannot relabel newer inputs",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/21-final-page.png",
+      "sha256": "1868f74e93e2c8a741b75d5035c9cd9d9915b6e42cf595e1dbfba10d029aa8e0"
+    },
+    {
+      "test": "failed saves keep work, retries reuse the key, and a late save cannot relabel newer inputs",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/21-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "failed saves keep work, retries reuse the key, and a late save cannot relabel newer inputs",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/21-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "lost save acknowledgement retries the committed archive without a duplicate",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/22-final-page.png",
+      "sha256": "9edc88e1196dec5ed70e66cf924d4dee7eb02a7bffe2359fce38e37d01774ff1"
+    },
+    {
+      "test": "lost save acknowledgement retries the committed archive without a duplicate",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/22-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "lost save acknowledgement retries the committed archive without a duplicate",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/22-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "complete numerical cases match standalone calculations",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/23-final-page.png",
+      "sha256": "aacd1777d5d079941471317d985aafc730ebd45fff176c1187d1d305524dfe43"
+    },
+    {
+      "test": "complete numerical cases match standalone calculations",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/23-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "complete numerical cases match standalone calculations",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/23-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "changed pressure needs \u03be, changed depth is blocked, blank values are refused",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/24-final-page.png",
+      "sha256": "2edd3c0c21159294daf1cd70ad115772f7b3123a0747959beaf56fb64358ea1f"
+    },
+    {
+      "test": "changed pressure needs \u03be, changed depth is blocked, blank values are refused",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/24-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "changed pressure needs \u03be, changed depth is blocked, blank values are refused",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/24-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "manual coefficients stay bound to their geometry in depth cases",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/25-final-page.png",
+      "sha256": "9e122923d3fea30ebf6cefb4648be4e7a791e9e6d3f4349891d583bed3288d2d"
+    },
+    {
+      "test": "manual coefficients stay bound to their geometry in depth cases",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/25-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "manual coefficients stay bound to their geometry in depth cases",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/25-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "opening a case leaves it unchanged until explicit replacement keeps its ID",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/26-final-page.png",
+      "sha256": "74d9f50c7f53135410ee513af5fddddf6aa7f07e0f0b1e1c775f798586c13e37"
+    },
+    {
+      "test": "opening a case leaves it unchanged until explicit replacement keeps its ID",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/26-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "opening a case leaves it unchanged until explicit replacement keeps its ID",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/26-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "edits clear results, disable export and orphan a late response",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/27-final-page.png",
+      "sha256": "684bbdad79272f88410b20ad04683ef7e0081c03188d5c3aa98f77020709b72a"
+    },
+    {
+      "test": "edits clear results, disable export and orphan a late response",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/27-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "edits clear results, disable export and orphan a late response",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/27-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "exported JSON is the unsaved preview with snapshots and fingerprints",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/28-final-page.png",
+      "sha256": "3f930ecebb5651f4e02de7f88fc5315195544991f034b36a2ce08d103c2ab79c"
+    },
+    {
+      "test": "exported JSON is the unsaved preview with snapshots and fingerprints",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/28-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "exported JSON is the unsaved preview with snapshots and fingerprints",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/28-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "study controls stay reachable and the case table scrolls at narrow widths",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/29-final-page.png",
+      "sha256": "f81cfdc6d1c7b65a116dcd7f59fba78e7941fc5ff096e7b692e87d314f229958"
+    },
+    {
+      "test": "study controls stay reachable and the case table scrolls at narrow widths",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/29-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "study controls stay reachable and the case table scrolls at narrow widths",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/29-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "manual study data completes a depth case and archives exact rows and \u03be bindings",
+      "name": "study-data-desktop-top",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/30-study-data-desktop-top.png",
+      "sha256": "4e7803cb50052a857298656591d564f9e6846df8e8156139b453aead90ec2332"
+    },
+    {
+      "test": "manual study data completes a depth case and archives exact rows and \u03be bindings",
+      "name": "study-data-desktop-xi",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/30-study-data-desktop-xi.png",
+      "sha256": "987d946f851ada7552874dbec63614491facdf91be12ec1b32027eed932a9852"
+    },
+    {
+      "test": "manual study data completes a depth case and archives exact rows and \u03be bindings",
+      "name": "printed-manual-study-report",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/30-printed-manual-study-report.pdf",
+      "sha256": "78558c41481769f4f3f39ddf9e959715d9909633fb13303ad74200d3417d2c13"
+    },
+    {
+      "test": "manual study data completes a depth case and archives exact rows and \u03be bindings",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/30-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "manual study data completes a depth case and archives exact rows and \u03be bindings",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/30-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "manual \u03be on an editable copy preserves its archive and the assessment editor",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/31-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "manual \u03be on an editable copy preserves its archive and the assessment editor",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/31-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "invalid or cancelled case data leaves inputs intact and partial \u03be stays incomplete",
+      "name": "study-data-coefficient-error-1440",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/32-study-data-coefficient-error-1440.png",
+      "sha256": "46dd608684139575c17908531955f36ba9ff753455e38fb7447980c3af7a71ab"
+    },
+    {
+      "test": "invalid or cancelled case data leaves inputs intact and partial \u03be stays incomplete",
+      "name": "study-data-coefficient-error-390",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/32-study-data-coefficient-error-390.png",
+      "sha256": "ccb0e5d093bbd33b2c2855ef4408f6bba5a60b7956345c211745d6cf00cd0cf4"
+    },
+    {
+      "test": "invalid or cancelled case data leaves inputs intact and partial \u03be stays incomplete",
+      "name": "study-data-narrow-error",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/32-study-data-narrow-error.png",
+      "sha256": "28f2f8a6049262bd999b2db21ae4de11ab035c1e377d29b42bc3f098f0c6412b"
+    },
+    {
+      "test": "invalid or cancelled case data leaves inputs intact and partial \u03be stays incomplete",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/32-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "invalid or cancelled case data leaves inputs intact and partial \u03be stays incomplete",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/32-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "outside study coefficients retain their own surface and cannot unlock changed geometry",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/33-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "outside study coefficients retain their own surface and cannot unlock changed geometry",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/33-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "applying case rows during a delayed preview discards the obsolete response",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/34-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "applying case rows during a delayed preview discards the obsolete response",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/34-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "a delayed save cannot mark newer manual data as saved",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/35-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "a delayed save cannot mark newer manual data as saved",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/35-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "study plots preserve calculated, incomplete and blocked cases and clear with edited inputs",
+      "name": "study-plots-mixed-desktop",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/36-study-plots-mixed-desktop.png",
+      "sha256": "25535d0495b5ead0eb8c8959a03918338de5f4f216d6949f23681729be7e3e68"
+    },
+    {
+      "test": "study plots preserve calculated, incomplete and blocked cases and clear with edited inputs",
+      "name": "study-plots-wide-columns",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/36-study-plots-wide-columns.png",
+      "sha256": "3b0711c535a50a0e4da83d29fd5f1263079a97b2d445a5b9e0d34e1576298767"
+    },
+    {
+      "test": "study plots preserve calculated, incomplete and blocked cases and clear with edited inputs",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/36-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "study plots preserve calculated, incomplete and blocked cases and clear with edited inputs",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/36-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "plot inspection and units leave current preview, export and save identity unchanged",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/37-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "plot inspection and units leave current preview, export and save identity unchanged",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/37-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "saved plots convert mixed input units without recalculation or archive changes",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/38-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "saved plots convert mixed input units without recalculation or archive changes",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/38-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "partial outside-envelope results show recorded cut-offs and no invented missing-tip values",
+      "name": "study-plots-partial-outside-envelope",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/39-study-plots-partial-outside-envelope.png",
+      "sha256": "5468ec3db3325da32afb8009834eba25374e482469290fdd153b0a8765733d01"
+    },
+    {
+      "test": "partial outside-envelope results show recorded cut-offs and no invented missing-tip values",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/39-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "partial outside-envelope results show recorded cut-offs and no invented missing-tip values",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/39-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "twenty-five plotted cases remain inspectable at narrow widths with literal labels",
+      "name": "study-plots-narrow-25-cases",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/40-study-plots-narrow-25-cases.png",
+      "sha256": "d925bc53c8737c0d1cbecc7913f344afec6ccfe5f9125729a5bb4fa28d909cdf"
+    },
+    {
+      "test": "twenty-five plotted cases remain inspectable at narrow widths with literal labels",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/40-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "twenty-five plotted cases remain inspectable at narrow widths with literal labels",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/40-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "saved study report preserves mixed case evidence without recalculating",
+      "name": "printed-saved-study-report",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/41-printed-saved-study-report.pdf",
+      "sha256": "521be4c196416f530afcd004714911019b3eddb35ff36f941be3f70d5053e3ae"
+    },
+    {
+      "test": "saved study report preserves mixed case evidence without recalculating",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/41-final-page.png",
+      "sha256": "72e04b6fdfa4dd113a54d344066eb4c85b6fc99db7ca17be7455645b990314f8"
+    },
+    {
+      "test": "saved study report preserves mixed case evidence without recalculating",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/41-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "saved study report preserves mixed case evidence without recalculating",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/41-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "outside study report preserves zero face pressure and fixed-geometry explanations",
+      "name": "outside-desktop",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/42-outside-desktop.png",
+      "sha256": "c82a1982ef8d6ab9b1701309cba90ec8af097b09240c04df652bb15062338a98"
+    },
+    {
+      "test": "outside study report preserves zero face pressure and fixed-geometry explanations",
+      "name": "printed-outside-study-report",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/42-printed-outside-study-report.pdf",
+      "sha256": "ea0b0701a9c9d3a85a0996a386397aa8513985ae625fcc2b1f9eba5a711b729c"
+    },
+    {
+      "test": "outside study report preserves zero face pressure and fixed-geometry explanations",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/42-final-page.png",
+      "sha256": "0ca94a96c6957f473f43e292a335fc735d6954289a920545afbc385a50ad8a9a"
+    },
+    {
+      "test": "outside study report preserves zero face pressure and fixed-geometry explanations",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/42-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "outside study report preserves zero face pressure and fixed-geometry explanations",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/42-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "study report stays tied to its saved record while an editable copy changes",
+      "name": "narrow-study-report",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/43-narrow-study-report.png",
+      "sha256": "84b6e9e58f667798f39f1390aaa6f03e30a275ce734ee9b852597a5556418a62"
+    },
+    {
+      "test": "study report stays tied to its saved record while an editable copy changes",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/43-final-page.png",
+      "sha256": "eca5606319565861a0aaa3625477a54d75371fd3f839c2c7a7756516cb773be2"
+    },
+    {
+      "test": "study report stays tied to its saved record while an editable copy changes",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/43-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "study report stays tied to its saved record while an editable copy changes",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/43-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "published example sample-9-5 renders calculated points",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/44-final-page.png",
+      "sha256": "4f70eeeaf7b3ebdbca23b79df8ef4b7b5053b01b4832151e93d99543f2f2d4b8"
+    },
+    {
+      "test": "published example sample-9-5 renders calculated points",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/44-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "published example sample-9-5 renders calculated points",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/44-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "published example demethanizer-cd1-1 renders calculated points",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/45-final-page.png",
+      "sha256": "3989b98ea50e6c96b8fb3a83568347310f2a91505e03328a578bb30dc13cc590"
+    },
+    {
+      "test": "published example demethanizer-cd1-1 renders calculated points",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/45-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "published example demethanizer-cd1-1 renders calculated points",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/45-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "published example demethanizer-ab1-1 renders calculated points",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/46-final-page.png",
+      "sha256": "02fa24a24c192678a236e921459dc71e845df651b4c19579b687331b16f0d776"
+    },
+    {
+      "test": "published example demethanizer-ab1-1 renders calculated points",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/46-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "published example demethanizer-ab1-1 renders calculated points",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/46-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "published example demethanizer-cd2-1 renders calculated points",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/47-final-page.png",
+      "sha256": "33036ef01fee4567880e494e248f3eb1ed4ebcd17516d2d9533026d899f0522d"
+    },
+    {
+      "test": "published example demethanizer-cd2-1 renders calculated points",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/47-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "published example demethanizer-cd2-1 renders calculated points",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/47-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "published example demethanizer-ab2-1 renders calculated points",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/48-final-page.png",
+      "sha256": "b72f1bfba16bfaf0c37231800c8ba9501b175708fa895adadf680b1eca246d9c"
+    },
+    {
+      "test": "published example demethanizer-ab2-1 renders calculated points",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/48-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "published example demethanizer-ab2-1 renders calculated points",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/48-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "published example demethanizer-cd1-2 renders calculated points",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/49-final-page.png",
+      "sha256": "c82a1982ef8d6ab9b1701309cba90ec8af097b09240c04df652bb15062338a98"
+    },
+    {
+      "test": "published example demethanizer-cd1-2 renders calculated points",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/49-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "published example demethanizer-cd1-2 renders calculated points",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/49-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "published example demethanizer-cd2-2 renders calculated points",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/50-final-page.png",
+      "sha256": "397ea26ecd735f14f844382f9c8dd58ec4e78f72fbb50fb06dbe1f84a8a004a2"
+    },
+    {
+      "test": "published example demethanizer-cd2-2 renders calculated points",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/50-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "published example demethanizer-cd2-2 renders calculated points",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/50-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "published example demethanizer-ab1-2 renders calculated points",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/51-final-page.png",
+      "sha256": "5013acd9ff075a16333c27227563c8d33fa25b098a3dd1ca8de60497c96ac630"
+    },
+    {
+      "test": "published example demethanizer-ab1-2 renders calculated points",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/51-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "published example demethanizer-ab1-2 renders calculated points",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/51-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "published example demethanizer-ab2-2 renders calculated points",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/52-final-page.png",
+      "sha256": "c5a7c51b85087e4b2000b66bf00b7380a1f9c7c6c0c2cba91366f20d8bbbeb20"
+    },
+    {
+      "test": "published example demethanizer-ab2-2 renders calculated points",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/52-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "published example demethanizer-ab2-2 renders calculated points",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/52-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "demethanizer-cd2-1 property preset uses its source and preserves US/SI results",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/53-final-page.png",
+      "sha256": "de0c19a8c105ed28d7a7384c8aaf09334160779e2577a12d15d2e20fbf05f0e4"
+    },
+    {
+      "test": "demethanizer-cd2-1 property preset uses its source and preserves US/SI results",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/53-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "demethanizer-cd2-1 property preset uses its source and preserves US/SI results",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/53-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "demethanizer-ab2-1 property preset uses its source and preserves US/SI results",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/54-final-page.png",
+      "sha256": "eb48f80afb135aca881e5808bb3592d51e65010a1d2986942ca3b67dedb8ab22"
+    },
+    {
+      "test": "demethanizer-ab2-1 property preset uses its source and preserves US/SI results",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/54-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "demethanizer-ab2-1 property preset uses its source and preserves US/SI results",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/54-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "demethanizer-cd1-2 property preset uses its source and preserves US/SI results",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/55-final-page.png",
+      "sha256": "16ef33b614edf0231df44a4638fc41f9b3d6cc1f423354273b1c7c05faae8d5c"
+    },
+    {
+      "test": "demethanizer-cd1-2 property preset uses its source and preserves US/SI results",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/55-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "demethanizer-cd1-2 property preset uses its source and preserves US/SI results",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/55-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "demethanizer-cd2-2 property preset uses its source and preserves US/SI results",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/56-final-page.png",
+      "sha256": "182ccfabf2cbc0c8692f82f31dfcb3b5bce36c0e695a642849127a3573d80fe9"
+    },
+    {
+      "test": "demethanizer-cd2-2 property preset uses its source and preserves US/SI results",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/56-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "demethanizer-cd2-2 property preset uses its source and preserves US/SI results",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/56-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "demethanizer-ab1-2 property preset uses its source and preserves US/SI results",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/57-final-page.png",
+      "sha256": "7c00a5f174c13cdbd588e32b6a4df95db8aefda5cefc10c2a58bbe211b54703f"
+    },
+    {
+      "test": "demethanizer-ab1-2 property preset uses its source and preserves US/SI results",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/57-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "demethanizer-ab1-2 property preset uses its source and preserves US/SI results",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/57-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "demethanizer-ab2-2 property preset uses its source and preserves US/SI results",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/58-final-page.png",
+      "sha256": "6e0c359dfc63512a7e38a01cc9433d296e59f7f81817598aaede4487825cd30e"
+    },
+    {
+      "test": "demethanizer-ab2-2 property preset uses its source and preserves US/SI results",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/58-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "demethanizer-ab2-2 property preset uses its source and preserves US/SI results",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/58-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "Demethanizer coverage lists eight cases with bounded outside reproductions",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/59-final-page.png",
+      "sha256": "ce4b32906e3e0f70c0d8d03cbcaac86c6575932fe3232e7822de5884593e1fd6"
+    },
+    {
+      "test": "Demethanizer coverage lists eight cases with bounded outside reproductions",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/59-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "Demethanizer coverage lists eight cases with bounded outside reproductions",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/59-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "Example 9.5 derived properties and US/SI preserve the physics and clear stale results",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/60-final-page.png",
+      "sha256": "9dbf31da4743faca606e7df65090bfac7a6e32a158f490405ad644e1eb0fe4e2"
+    },
+    {
+      "test": "Example 9.5 derived properties and US/SI preserve the physics and clear stale results",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/60-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "Example 9.5 derived properties and US/SI preserve the physics and clear stale results",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/60-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "applicability evidence is bound, becomes stale, and cannot close the source requirement",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/61-final-page.png",
+      "sha256": "62814bf596ac4a099ed5e04babc9c256873deeabae25d6526103855c62da203b"
+    },
+    {
+      "test": "applicability evidence is bound, becomes stale, and cannot close the source requirement",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/61-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "applicability evidence is bound, becomes stale, and cannot close the source requirement",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/61-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "manual coefficients and interaction bindings work and reject changed geometry",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/62-final-page.png",
+      "sha256": "21a3e2c73e586395278892be17521a52c7ef9747118405646b24d662d4f4ef5a"
+    },
+    {
+      "test": "manual coefficients and interaction bindings work and reject changed geometry",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/62-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "manual coefficients and interaction bindings work and reject changed geometry",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/62-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "project revisions, immutable runs, reports, JSON export and comparison",
+      "name": "printed-report",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/63-printed-report.pdf",
+      "sha256": "ae064eeddfe678e54ed5a3ecd2c9d068dc425cc4f2c23812e20df525aa2d00e7"
+    },
+    {
+      "test": "project revisions, immutable runs, reports, JSON export and comparison",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/63-final-page.png",
+      "sha256": "e1c69fb1dac956f2ab8c50582729949d53d43e6f47546ed5125df6d805859f29"
+    },
+    {
+      "test": "project revisions, immutable runs, reports, JSON export and comparison",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/63-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "project revisions, immutable runs, reports, JSON export and comparison",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/63-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "saved snapshots survive an actual server process restart",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/64-final-page.png",
+      "sha256": "f0e55c72812f85238113bc253c96db8eb659890009e77f18799698c15af7ca0a"
+    },
+    {
+      "test": "saved snapshots survive an actual server process restart",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/64-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "saved snapshots survive an actual server process restart",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/64-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "test": "desktop and narrow layouts keep controls reachable and tables scrollable",
+      "name": "final-page",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/65-final-page.png",
+      "sha256": "761626dbeb33e70cd9260d4d6cde0544c3c64a18abe1d89227dbab04250d8f6c"
+    },
+    {
+      "test": "desktop and narrow layouts keep controls reachable and tables scrollable",
+      "name": "browser-errors",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/65-browser-errors.json",
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "test": "desktop and narrow layouts keep controls reachable and tables scrollable",
+      "name": "server-log",
+      "file": ".work/verification/browser-0140-final-20261016T023616Z/attachments/65-server-log.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "archive_hashes": {
+    ".work/verification/browser-0140-final-20261016T023616Z/implementation-manifest.json": "c7fe5b80fd92b46e2cbee2af78e737d51ef0a8dfab13d5d95fb35caf7bcde349",
+    ".work/verification/browser-0140-final-20261016T023616Z/review.md": "ba6553e7e46d3bc7e02b547dbad82b4be2c5ecaab930d300d06ba8afe74ceedf",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/index.html": "fa6827a7f160d127252cf22710f915552a33cc06011f096e14c43b319164d792",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/c5244c57942f7c97d108f4abca27aaf95b5e891a.png": "84b6e9e58f667798f39f1390aaa6f03e30a275ce734ee9b852597a5556418a62",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/5560e89e42b0efaf3ab2fafb22483ef222810446.png": "28f2f8a6049262bd999b2db21ae4de11ab035c1e377d29b42bc3f098f0c6412b",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/44cc84799eb9fce7f4e5bd543fe95ac38b9ea4e3.png": "62814bf596ac4a099ed5e04babc9c256873deeabae25d6526103855c62da203b",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/a8ebd9525337ce13e42b6ae1fd7866424bbf13c5.png": "aacd1777d5d079941471317d985aafc730ebd45fff176c1187d1d305524dfe43",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/86fc95197df97cc86ba2176611d93072f49ea70b.png": "3bc5a58eef6ff488908d46250f9d931ebebb8d287ee816fd5df2e7dd19a3a205",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/e191672e2fa22d69578503ccca149ced24e22cc8.png": "02fa24a24c192678a236e921459dc71e845df651b4c19579b687331b16f0d776",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/3d98545e61114456f099edf5cd15c1581fdad1db.png": "1868f74e93e2c8a741b75d5035c9cd9d9915b6e42cf595e1dbfba10d029aa8e0",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/868098ba59f2b06bffead709f48c8c30d71f514b.png": "46dd608684139575c17908531955f36ba9ff753455e38fb7447980c3af7a71ab",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/6b42bf6782d38600e107bc8dbcedc6b6829de21f.png": "182ccfabf2cbc0c8692f82f31dfcb3b5bce36c0e695a642849127a3573d80fe9",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/4a052eecca5a8e9ed09fb92793e0e4df46c90551.png": "ccb0e5d093bbd33b2c2855ef4408f6bba5a60b7956345c211745d6cf00cd0cf4",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/8036a52bbe7cb8345325ec84b35ff29456313108.png": "4734cfde35ea999e30f1c2775b72038c5a58e2b9f7d10d965bd129b6b4ea680a",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/e50b4977b81266ed4c94645b970c63c96b19fc75.pdf": "1d463df80cce6a04e7062cad34e0f56ba14b7f78b652edea50cba1e3a696a6ca",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/3d32b55e991708d64d5313c6d52efc2ca8ce7204.png": "d925bc53c8737c0d1cbecc7913f344afec6ccfe5f9125729a5bb4fa28d909cdf",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/0f47745a4b874e3129ce6e0b1c61fe3338aaab84.png": "c82a1982ef8d6ab9b1701309cba90ec8af097b09240c04df652bb15062338a98",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/5aa0faf21af73c7af3a0c80c40d71882cae5402d.png": "480c06c7734bac048f6e6840eb99dc3e4b09db9db5ff56add791334d0bc5545d",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/cfabedbecb106379a817f3ff2b59ab90f97073e2.png": "987d946f851ada7552874dbec63614491facdf91be12ec1b32027eed932a9852",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/642c62bdf4899ec88e99e3c999c3b26d3fd06865.png": "5013acd9ff075a16333c27227563c8d33fa25b098a3dd1ca8de60497c96ac630",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/5dccbec8e1d80303b6dff99ab71d84d1bdef8fbb.png": "5468ec3db3325da32afb8009834eba25374e482469290fdd153b0a8765733d01",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/efb9800429ad496308fc91a299898f1457fb3427.png": "16ef33b614edf0231df44a4638fc41f9b3d6cc1f423354273b1c7c05faae8d5c",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/d2a94b6ff04ce95b0c5b0ff9dd8123139e5a9bb8.png": "25535d0495b5ead0eb8c8959a03918338de5f4f216d6949f23681729be7e3e68",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/a7ad6fa82409090a904f33ec469ac8845d7e5be4.png": "72e04b6fdfa4dd113a54d344066eb4c85b6fc99db7ca17be7455645b990314f8",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/e54dbaebe5b484cf78eaf9e310eacba9cf5b53c6.png": "ce4b32906e3e0f70c0d8d03cbcaac86c6575932fe3232e7822de5884593e1fd6",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/f8508ed7353a37fd6f42a257b25be30b9cdc6d6a.png": "74d9f50c7f53135410ee513af5fddddf6aa7f07e0f0b1e1c775f798586c13e37",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/947aa7e3b4e7355391e022b2569826c9dbf3911a.pdf": "78558c41481769f4f3f39ddf9e959715d9909633fb13303ad74200d3417d2c13",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/22afffe4b0207a2a212033d97cfe9da0643449dc.png": "f81cfdc6d1c7b65a116dcd7f59fba78e7941fc5ff096e7b692e87d314f229958",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/5ad2174fd5772ab25f99424a80505d64b567d0ca.pdf": "80db37c5600724b2f742b46e47388ebd760347c9aea2835db2a20b46f1929d89",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/c314ba83547171804f63a0759f62e635594372ec.pdf": "521be4c196416f530afcd004714911019b3eddb35ff36f941be3f70d5053e3ae",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/ef4bc234ce5d4df6936c5aa2dd365a82af8287a8.png": "0ca94a96c6957f473f43e292a335fc735d6954289a920545afbc385a50ad8a9a",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/b834d9b5e8203c97e5e8121a541bb0e916d4ba09.png": "f277d504aaf94f8b5c10538ca8559c2d743655447df7d91b5c30b46f8113bafd",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/6e2112125d470ea703280393921b43e51b3e1a22.png": "f0e55c72812f85238113bc253c96db8eb659890009e77f18799698c15af7ca0a",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/5b0ccadc0fe9bb1734f492958927b3abdbd41bbf.png": "5351a6140eba5f85fe4f0cb79ea44f6acfc15ce97b0e0fccddb30220751b1583",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/0d7e622d19167cca50055931e662095aa5623f85.png": "7d426896f2edd79454b7d482625d1a1c63cda7a9b2557203e0b95b65034cbdc1",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/60fb8aecba50145f240e73716b1ed85c9911ddfd.png": "0095636f3b8c7960266297bcde2af98e88550629705002c8ad37bcd2ba6a5dcb",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/73cb65e4b737581f1d6204147d6017c1157b9b96.png": "194c36b4130d8b25f21dc36e6c3cbd325bb61429e1f982e0f25d0bec536cccd7",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/61c4b13ddb41cb893b8ab665e31da2e2bf5bbb9a.png": "3989b98ea50e6c96b8fb3a83568347310f2a91505e03328a578bb30dc13cc590",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/d4e5ae0d6673384f7e2cd4e1ad49658ab9fc3235.png": "4e7803cb50052a857298656591d564f9e6846df8e8156139b453aead90ec2332",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/fcc0d2f6854838f561b29f3be7717e102bee79e4.png": "de0c19a8c105ed28d7a7384c8aaf09334160779e2577a12d15d2e20fbf05f0e4",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/83e9033bba44ffb910ea15d0fc80e228f7b30ed7.png": "4b108ed0fe2de99667d4fd16dcec4ab9d51429e08aea64be9bf8cb54a60e74f2",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/34760811c501537df73106f8bb307ada3155462e.png": "2edd3c0c21159294daf1cd70ad115772f7b3123a0747959beaf56fb64358ea1f",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/3aa7bd9287866e3c6d8d3762beb4924972de77db.png": "806d0a8d64f6a8d40b81ab02998b06d30150592a934a29682acbb1c04a0c629f",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/0a335cab693e6adb48037d3e0d437b461cf93456.png": "f6c31528894e6b50cba614a0f9f794d85753dedd9c506d11f27b5fde4e11a574",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/7144a740c2be1cde114110a978af39a9a8e93cc1.png": "6e0c359dfc63512a7e38a01cc9433d296e59f7f81817598aaede4487825cd30e",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/18440b2fca508462c8296ec4afcfb8079270fa9a.png": "33036ef01fee4567880e494e248f3eb1ed4ebcd17516d2d9533026d899f0522d",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/1bfb5eb82d23bde29dca3a508e978be7e476f291.png": "684bbdad79272f88410b20ad04683ef7e0081c03188d5c3aa98f77020709b72a",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/329cec2ad944750c114e0532575ba5a60f14bae8.pdf": "2ebac3fc2b1b151a07a263eeda504b06607444517f174240b44a1c4ef20a58c1",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/b22c5053d3ee484bb061441185a8b205eb82c2e8.png": "94aced470161635d1b44c2f23511f02af06afd3e663474353e4611825e3cf341",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/1f68c945aef4e9956e1242a273669dad345be172.png": "de3063298da7ee59674e981295d3bd4ef89509e112d32cf3e58a40f2f2c7e92a",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/000ed8a543e2424d869f333ff1ec85d54b0387b6.png": "7c00a5f174c13cdbd588e32b6a4df95db8aefda5cefc10c2a58bbe211b54703f",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/1b94b0ddb8194764ea6853f30dc20d423c999236.pdf": "ae064eeddfe678e54ed5a3ecd2c9d068dc425cc4f2c23812e20df525aa2d00e7",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/2c604204ffa00b0ecf3ad52b5f18ef21add5a855.png": "157326baef582ac4ad55f0a8ab286f76920371f921ac216bdea9061ddf2eb77d",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/619136271816ce6f19e771664160cccab96e0a56.png": "761626dbeb33e70cd9260d4d6cde0544c3c64a18abe1d89227dbab04250d8f6c",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/24b3dc0114d011e1cc5fdbe5a65691b52028f9b1.png": "3b0711c535a50a0e4da83d29fd5f1263079a97b2d445a5b9e0d34e1576298767",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/9fff8c09170186ec8972a08ae3869bf617c8ee40.png": "397ea26ecd735f14f844382f9c8dd58ec4e78f72fbb50fb06dbe1f84a8a004a2",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/7eeb8c97457872e9eb19e1cb57bbeea24759e32b.pdf": "ea0b0701a9c9d3a85a0996a386397aa8513985ae625fcc2b1f9eba5a711b729c",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/c97a0a4e70bc7790b4176b8e7f36a4a85f222104.png": "21a3e2c73e586395278892be17521a52c7ef9747118405646b24d662d4f4ef5a",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/f1f280bee2fac1bbf7f2f04846b09f2941357b99.png": "9e122923d3fea30ebf6cefb4648be4e7a791e9e6d3f4349891d583bed3288d2d",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/305156b4cbe253b64b472a8e1999cb5ae2eb582b.png": "9dbf31da4743faca606e7df65090bfac7a6e32a158f490405ad644e1eb0fe4e2",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/73ac5ae1850701571e37765bae56979b0b608b53.png": "eb48f80afb135aca881e5808bb3592d51e65010a1d2986942ca3b67dedb8ab22",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/073dacc796a48a02245758585e445eaf1b6ee0f7.png": "3f930ecebb5651f4e02de7f88fc5315195544991f034b36a2ce08d103c2ab79c",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/cf9447ee2501ef87374017fbaf4e5e664a80aa30.png": "eea5cc95c7e2f5d780576babec8504d3f94ea76b6c8f0d159ca8a0f4c23f547e",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/13e2fdcdb71710d252ee92020c9d7b7f74a9ef25.png": "b72f1bfba16bfaf0c37231800c8ba9501b175708fa895adadf680b1eca246d9c",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/eb97922f548df496997115157107bc50fd0f7dfa.png": "9edc88e1196dec5ed70e66cf924d4dee7eb02a7bffe2359fce38e37d01774ff1",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/60aee942f708b97d60bed55bee297c5c1d3d444b.png": "169c705f244926269453384e1ce7ce9807f6eb5787a89b6735e47bfb0ac32402",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/2af16196aa06dae95f70beece400a938023f037f.png": "4f70eeeaf7b3ebdbca23b79df8ef4b7b5053b01b4832151e93d99543f2f2d4b8",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/8c57a202db3dac998e40e7d620a194b7e76e88ac.png": "1df7ba0c7ce16bf1d29dae1928ec9766e23877587aa49030395ca61b17f57e02",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/826b1f673448ada6a88dfdf11f7ae11ed3f68945.png": "c5a7c51b85087e4b2000b66bf00b7380a1f9c7c6c0c2cba91366f20d8bbbeb20",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/cf8496d888ecf04404c76ee96f097d0290df6467.png": "e1c69fb1dac956f2ab8c50582729949d53d43e6f47546ed5125df6d805859f29",
+    ".work/verification/browser-0140-final-20261016T023616Z/playwright-report/data/bd17d8ddad04dc80834034df6c8679c7461c1e5a.png": "eca5606319565861a0aaa3625477a54d75371fd3f839c2c7a7756516cb773be2",
+    ".work/verification/browser-0140-final-20261016T023616Z/test-results/.last-run.json": "91d1c43004802cd49950d78eb11c8fa7d05da8ffffe219a8b13b2f561bc00903",
+    ".work/verification/browser-0140-final-20261016T023616Z/test-results/results.json": "ae5b131f8de4659d74af80bd06afe021c591484b4f213f8ab2cb64ee2da4736c",
+    ".work/verification/browser-0140-final-20261016T023616Z/test-results/interaction-table-automati-d6273-nance-without-recalculation/automatic-study-report.pdf": "80db37c5600724b2f742b46e47388ebd760347c9aea2835db2a20b46f1929d89",
+    ".work/verification/browser-0140-final-20261016T023616Z/test-results/study-reports-saved-study--50e21-dence-without-recalculating/saved-study-report.pdf": "521be4c196416f530afcd004714911019b3eddb35ff36f941be3f70d5053e3ae",
+    ".work/verification/browser-0140-final-20261016T023616Z/test-results/study-reports-outside-stud-fa545-fixed-geometry-explanations/outside-study-report.pdf": "ea0b0701a9c9d3a85a0996a386397aa8513985ae625fcc2b1f9eba5a711b729c",
+    ".work/verification/browser-0140-final-20261016T023616Z/test-results/workflows-project-revision-4d98d--JSON-export-and-comparison/calculation-report.pdf": "ae064eeddfe678e54ed5a3ecd2c9d068dc425cc4f2c23812e20df525aa2d00e7",
+    ".work/verification/browser-0140-final-20261016T023616Z/test-results/outside-outside-saved-repo-4775a-orted-basis-after-reopening/outside-report.pdf": "2ebac3fc2b1b151a07a263eeda504b06607444517f174240b44a1c4ef20a58c1",
+    ".work/verification/browser-0140-final-20261016T023616Z/test-results/study-data-manual-study-da-70eb2-s-exact-rows-and-\u03be-bindings/manual-study-report.pdf": "78558c41481769f4f3f39ddf9e959715d9909633fb13303ad74200d3417d2c13",
+    ".work/verification/browser-0140-final-20261016T023616Z/test-results/cylinder-tables-automatic--7fe08-rints-without-recalculating/cylinder-coefficients-study-report.pdf": "1d463df80cce6a04e7062cad34e0f56ba14b7f78b652edea50cba1e3a696a6ca",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/08-automatic-study-archive.json": "94aed5b5075899c517f7acf79a1b1cfee56da9e2e6b020f9e75fc3a8e8295e11",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/06-indexed-default-cap.png": "f277d504aaf94f8b5c10538ca8559c2d743655447df7d91b5c30b46f8113bafd",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/14-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/44-final-page.png": "4f70eeeaf7b3ebdbca23b79df8ef4b7b5053b01b4832151e93d99543f2f2d4b8",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/55-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/40-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/51-final-page.png": "5013acd9ff075a16333c27227563c8d33fa25b098a3dd1ca8de60497c96ac630",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/32-study-data-narrow-error.png": "28f2f8a6049262bd999b2db21ae4de11ab035c1e377d29b42bc3f098f0c6412b",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/45-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/31-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/20-final-page.png": "480c06c7734bac048f6e6840eb99dc3e4b09db9db5ff56add791334d0bc5545d",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/24-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/15-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/39-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/28-final-page.png": "3f930ecebb5651f4e02de7f88fc5315195544991f034b36a2ce08d103c2ab79c",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/44-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/32-study-data-coefficient-error-390.png": "ccb0e5d093bbd33b2c2855ef4408f6bba5a60b7956345c211745d6cf00cd0cf4",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/48-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/59-final-page.png": "ce4b32906e3e0f70c0d8d03cbcaac86c6575932fe3232e7822de5884593e1fd6",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/56-final-page.png": "182ccfabf2cbc0c8692f82f31dfcb3b5bce36c0e695a642849127a3573d80fe9",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/47-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/52-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/43-final-page.png": "eca5606319565861a0aaa3625477a54d75371fd3f839c2c7a7756516cb773be2",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/23-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/27-final-page.png": "684bbdad79272f88410b20ad04683ef7e0081c03188d5c3aa98f77020709b72a",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/36-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/47-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/16-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/30-study-data-desktop-xi.png": "987d946f851ada7552874dbec63614491facdf91be12ec1b32027eed932a9852",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/46-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/17-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/42-outside-desktop.png": "c82a1982ef8d6ab9b1701309cba90ec8af097b09240c04df652bb15062338a98",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/59-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/08-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/39-study-plots-partial-outside-envelope.png": "5468ec3db3325da32afb8009834eba25374e482469290fdd153b0a8765733d01",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/40-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/11-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/58-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/07-registered-source-library.png": "7d426896f2edd79454b7d482625d1a1c63cda7a9b2557203e0b95b65034cbdc1",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/09-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/53-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/42-final-page.png": "0ca94a96c6957f473f43e292a335fc735d6954289a920545afbc385a50ad8a9a",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/57-final-page.png": "7c00a5f174c13cdbd588e32b6a4df95db8aefda5cefc10c2a58bbe211b54703f",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/46-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/41-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/10-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/26-final-page.png": "74d9f50c7f53135410ee513af5fddddf6aa7f07e0f0b1e1c775f798586c13e37",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/37-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/22-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/13-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/42-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/32-study-data-coefficient-error-1440.png": "46dd608684139575c17908531955f36ba9ff753455e38fb7447980c3af7a71ab",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/38-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/29-final-page.png": "f81cfdc6d1c7b65a116dcd7f59fba78e7941fc5ff096e7b692e87d314f229958",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/03-cylinder-coefficients-study-archive.json": "d30996468955fd957f884e58f80d4cf3f7ff21f3cdc30d9e43708f2e865c15b5",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/49-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/58-final-page.png": "6e0c359dfc63512a7e38a01cc9433d296e59f7f81817598aaede4487825cd30e",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/12-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/41-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/50-final-page.png": "397ea26ecd735f14f844382f9c8dd58ec4e78f72fbb50fb06dbe1f84a8a004a2",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/45-final-page.png": "3989b98ea50e6c96b8fb3a83568347310f2a91505e03328a578bb30dc13cc590",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/54-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/43-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/42-printed-outside-study-report.pdf": "ea0b0701a9c9d3a85a0996a386397aa8513985ae625fcc2b1f9eba5a711b729c",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/36-study-plots-wide-columns.png": "3b0711c535a50a0e4da83d29fd5f1263079a97b2d445a5b9e0d34e1576298767",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/25-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/30-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/21-final-page.png": "1868f74e93e2c8a741b75d5035c9cd9d9915b6e42cf595e1dbfba10d029aa8e0",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/57-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/06-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/56-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/07-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/27-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/32-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/23-final-page.png": "aacd1777d5d079941471317d985aafc730ebd45fff176c1187d1d305524dfe43",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/43-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/52-final-page.png": "c5a7c51b85087e4b2000b66bf00b7380a1f9c7c6c0c2cba91366f20d8bbbeb20",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/47-final-page.png": "33036ef01fee4567880e494e248f3eb1ed4ebcd17516d2d9533026d899f0522d",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/56-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/59-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/48-final-page.png": "b72f1bfba16bfaf0c37231800c8ba9501b175708fa895adadf680b1eca246d9c",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/04-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/55-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/28-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/24-final-page.png": "2edd3c0c21159294daf1cd70ad115772f7b3123a0747959beaf56fb64358ea1f",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/35-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/20-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/51-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/55-final-page.png": "16ef33b614edf0231df44a4638fc41f9b3d6cc1f423354273b1c7c05faae8d5c",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/44-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/05-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/54-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/01-cylinder-lookup-narrow.png": "169c705f244926269453384e1ce7ce9807f6eb5787a89b6735e47bfb0ac32402",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/21-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/25-final-page.png": "9e122923d3fea30ebf6cefb4648be4e7a791e9e6d3f4349891d583bed3288d2d",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/34-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/03-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/52-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/36-study-plots-mixed-desktop.png": "25535d0495b5ead0eb8c8959a03918338de5f4f216d6949f23681729be7e3e68",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/54-final-page.png": "eb48f80afb135aca881e5808bb3592d51e65010a1d2986942ca3b67dedb8ab22",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/45-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/50-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/41-final-page.png": "72e04b6fdfa4dd113a54d344066eb4c85b6fc99db7ca17be7455645b990314f8",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/58-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/49-final-page.png": "c82a1982ef8d6ab9b1701309cba90ec8af097b09240c04df652bb15062338a98",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/30-printed-manual-study-report.pdf": "78558c41481769f4f3f39ddf9e959715d9909633fb13303ad74200d3417d2c13",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/29-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/02-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/53-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/33-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/22-final-page.png": "9edc88e1196dec5ed70e66cf924d4dee7eb02a7bffe2359fce38e37d01774ff1",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/26-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/50-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/01-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/46-final-page.png": "02fa24a24c192678a236e921459dc71e845df651b4c19579b687331b16f0d776",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/57-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/42-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/53-final-page.png": "de0c19a8c105ed28d7a7384c8aaf09334160779e2577a12d15d2e20fbf05f0e4",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/49-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/18-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/51-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/30-study-data-desktop-top.png": "4e7803cb50052a857298656591d564f9e6846df8e8156139b453aead90ec2332",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/08-printed-automatic-study-report.pdf": "80db37c5600724b2f742b46e47388ebd760347c9aea2835db2a20b46f1929d89",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/48-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/19-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/61-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/30-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/07-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/16-final-page.png": "4b108ed0fe2de99667d4fd16dcec4ab9d51429e08aea64be9bf8cb54a60e74f2",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/12-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/63-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/29-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/05-af-inventory-narrow.png": "de3063298da7ee59674e981295d3bd4ef89509e112d32cf3e58a40f2f2c7e92a",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/60-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/31-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/28-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/15-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/11-final-page.png": "4734cfde35ea999e30f1c2775b72038c5a58e2b9f7d10d965bd129b6b4ea680a",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/60-final-page.png": "9dbf31da4743faca606e7df65090bfac7a6e32a158f490405ad644e1eb0fe4e2",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/64-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/32-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/63-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/40-study-plots-narrow-25-cases.png": "d925bc53c8737c0d1cbecc7913f344afec6ccfe5f9125729a5bb4fa28d909cdf",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/33-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/62-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/19-final-page.png": "806d0a8d64f6a8d40b81ab02998b06d30150592a934a29682acbb1c04a0c629f",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/08-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/18-final-page.png": "157326baef582ac4ad55f0a8ab286f76920371f921ac216bdea9061ddf2eb77d",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/09-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/35-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/64-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/10-final-page.png": "194c36b4130d8b25f21dc36e6c3cbd325bb61429e1f982e0f25d0bec536cccd7",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/01-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/14-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/63-printed-report.pdf": "ae064eeddfe678e54ed5a3ecd2c9d068dc425cc4f2c23812e20df525aa2d00e7",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/34-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/65-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/65-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/61-final-page.png": "62814bf596ac4a099ed5e04babc9c256873deeabae25d6526103855c62da203b",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/37-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/03-printed-cylinder-coefficients-study-report.pdf": "1d463df80cce6a04e7062cad34e0f56ba14b7f78b652edea50cba1e3a696a6ca",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/13-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/06-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/17-final-page.png": "0095636f3b8c7960266297bcde2af98e88550629705002c8ad37bcd2ba6a5dcb",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/05-af-inventory-desktop.png": "7d426896f2edd79454b7d482625d1a1c63cda7a9b2557203e0b95b65034cbdc1",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/36-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/62-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/19-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/22-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/23-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/64-final-page.png": "f0e55c72812f85238113bc253c96db8eb659890009e77f18799698c15af7ca0a",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/60-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/02-outside-cylinder-lookup.png": "3bc5a58eef6ff488908d46250f9d931ebebb8d287ee816fd5df2e7dd19a3a205",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/11-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/04-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/15-final-page.png": "94aced470161635d1b44c2f23511f02af06afd3e663474353e4611825e3cf341",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/39-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/20-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/63-final-page.png": "e1c69fb1dac956f2ab8c50582729949d53d43e6f47546ed5125df6d805859f29",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/38-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/21-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/12-final-page.png": "eea5cc95c7e2f5d780576babec8504d3f94ea76b6c8f0d159ca8a0f4c23f547e",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/03-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/16-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/62-final-page.png": "21a3e2c73e586395278892be17521a52c7ef9747118405646b24d662d4f4ef5a",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/17-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/13-final-page.png": "1df7ba0c7ce16bf1d29dae1928ec9766e23877587aa49030395ca61b17f57e02",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/02-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/27-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/26-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/43-narrow-study-report.png": "84b6e9e58f667798f39f1390aaa6f03e30a275ce734ee9b852597a5556418a62",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/61-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/65-final-page.png": "761626dbeb33e70cd9260d4d6cde0544c3c64a18abe1d89227dbab04250d8f6c",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/25-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/05-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/14-final-page.png": "f6c31528894e6b50cba614a0f9f794d85753dedd9c506d11f27b5fde4e11a574",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/10-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/41-printed-saved-study-report.pdf": "521be4c196416f530afcd004714911019b3eddb35ff36f941be3f70d5053e3ae",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/11-printed-outside-report.pdf": "2ebac3fc2b1b151a07a263eeda504b06607444517f174240b44a1c4ef20a58c1",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/24-browser-errors.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/18-server-log.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/verification/browser-0140-final-20261016T023616Z/attachments/01-cylinder-lookup-desktop.png": "5351a6140eba5f85fe4f0cb79ea44f6acfc15ce97b0e0fccddb30220751b1583"
+  },
+  "scope_note": "Successful full post-fix run qualifies the 117-file review-fix snapshot and closes F1\u2013F3 and lookup-table spacing. The subsequent cosmetic print-heading rule needs visual inspection in a later normal report run; engineering acceptance remains open."
+}

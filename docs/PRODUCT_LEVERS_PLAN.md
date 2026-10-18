@@ -1,0 +1,58 @@
+# Product levers plan — from "not evaluated" prototype to a reviewable engineering tool
+
+Owner decision 2026-10-17: "let's make sure we have a plan to address all. Let's start building." This plan covers every lever
+identified in the levers assessment (engineering and product), in bounded increments, in the order that removes the most risk
+first. Each increment keeps the standing rules: immutable records, disposition `not_evaluated`, every choice in the decisions
+register, full verification and a frozen manifest. Versions are targets; an increment may split if it grows.
+
+## Phase A — gates that would have caught the PE's findings
+
+| Version | Increment | Delivers | Acceptance |
+|---|---|---|---|
+| **0.81.0** | **Review flags, demo exemplar rule, clause-completeness matrix** | A single `review_flags(record)` function (residual basis, toughness evidence, inspection evidence, load evidence, cut-off basis, tee-junction stiffness, applicability not satisfied) exposed on every saved run, drafts and study cases through the API and shown as a chip in the app and a row in the report summary; a uniform residual stress may carry its source; every demo seed completed so that no demo record carries a flag, enforced by a test; `docs/CLAUSE_COMPLETENESS.md` generated from the demo workspace: for every shipped solution, where each of STEPs 1–12 takes its value from and which Annex route served it. | Test suite fails if any demo report carries a flag; matrix regenerable by script. |
+| 0.81.x | Register triage | Every register entry tagged *interpretation* or *omission*; omissions carry a report flag, a roadmap version and an owner-decision line. | Register page shows the tag; `DEMO_READINESS_TODO.md` decision list is the only decision list. |
+
+## Phase B — review workflow and identity
+
+| Version | Increment | Delivers |
+|---|---|---|
+| 0.82.0 | Review states and sign-off | Schema 6: `reviews` on runs, tool runs and studies with states *submitted → reviewed → returned → accepted*, reviewer name and role, notes, and a disposition per flag (*accepted as is*, *justified*, *needs change*) with text. Reports print the review state, the reviewer and the dispositions; an unaccepted report carries an UNREVIEWED mark on every page. Records stay immutable; reviews are append-only. |
+| 0.83.0 | Comments on records | **Delivered** ([REVIEW_COMMENTS_0830_INCREMENT.md](REVIEW_COMMENTS_0830_INCREMENT.md)). Threaded comments anchored to a record and optionally to a report step or section; replies and a resolving comment close a thread; printed as a report appendix; `GET /api/comments/{type}/{id}` returns the JSON. The PE's PDF mark-up moves into the product. |
+| 0.84.0 | Local identity and audit log | **Delivered** ([IDENTITY_0840_INCREMENT.md](IDENTITY_0840_INCREMENT.md)). Local accounts with roles (author, reviewer, approver), password sign-in with a session cookie; an open workspace until the first account, then every create, save, review and comment needs a signed-in user and is stamped with the account; role rules for review outcomes; an append-only audit log table and page. SSO comes with the platform phase. |
+
+## Phase C — policy layer
+
+| Version | Increment | Delivers |
+|---|---|---|
+| 0.85.0 | Organisation policy | **Delivered** ([POLICY_0850_INCREMENT.md](POLICY_0850_INCREMENT.md)); the default cut-off basis and constraints stay user inputs (the policy restricts the cut-off to Figure 9.19 classes instead of setting a default). A policy document (per workspace, editable by an approver): required evidence fields, residual stress at welds must be Annex 9D or a sourced value, toughness must be an Annex 9F route or sourced data, default cut-off basis and constraints, and whether a record with open flags may be saved or printed as accepted. Policy results appear as a `policy` kind in applicability. The demo exemplar rule becomes the default policy of the demo workspace. |
+
+## Phase D — engineering completeness
+
+| Version | Increment | Delivers |
+|---|---|---|
+| 0.86.0 | Materials library | **Delivered** ([MATERIALS_0860_INCREMENT.md](MATERIALS_0860_INCREMENT.md)): Table 2E.7 / 2E.7M curves (WRC Bulletin 541) plus specification minimums and a constant modulus with provenance; the heat-input class comes from the weld procedure's process (Table 9D.1) or its current, voltage and travel speed. Specifications with yield, tensile and modulus by temperature (Annex 2E tables and the specification minimums), weld-procedure records (process, heat input, PWHT) with provenance; feeds yield, tensile, E, the residual yield and the heat-input class; every value stays editable and recorded. |
+| 0.87.0 | Multiple load cases | **Delivered** ([LOAD_CASES_0870_INCREMENT.md](LOAD_CASES_0870_INCREMENT.md)); studies keep their own case lists (a study varies one record, load cases vary the loads of one record). A list of load cases per assessment (pressure, temperature, primary and secondary stresses, residual condition); each case runs; the governing case is reported with a table of all cases; studies and the report follow. |
+| 0.88.0 | Guided solution selection | **Delivered** ([SOLUTION_GUIDE_0880_INCREMENT.md](SOLUTION_GUIDE_0880_INCREMENT.md)); the declaration is its own small form on the Method tab rather than the applicability declarations, and a mismatch between the chosen route and the run is refused. From the declarations (component, joint, surface, shape, orientation, loading) to the list of applicable Annex 9B/9C solutions and Annex 9D clauses, with the 9B.12.2 and KFWSCE1 routes side by side; the user still chooses, the record states the alternatives. |
+| 0.89.0 | Remaining Annex 9F/9D levers | **Delivered** ([LEVERS_0890_INCREMENT.md](LEVERS_0890_INCREMENT.md)); the 9F.4.6/9F.4.7 adjustments are the printed hydrogen and temper-embrittlement correlations rather than free factors, and 9F.4.8 (electroslag welds) remains. 9F.4.5 dynamic and crack-arrest toughness from the Master Curve shift; 9F.4.6/9F.4.7 degradation adjustments as explicit inputs; 9D.4.2 pressure-test reduction as a quantified user factor; Figure 9.19 note 3 as a justified factor. |
+| 0.90.0 | Level 3 | **Delivered in two parts:** 0.90.0 Method D and the Level 3 record ([LEVEL3_0900_INCREMENT.md](LEVEL3_0900_INCREMENT.md)); 0.90.1 the Annex 9H constraint adjustment. The 9.4.4.2 requirement is met by recording the approach and linking a saved study; no probabilistic engine is built. 9.4.4.2 sensitivity study over the existing studies; Annex 9H constraint adjustment; Method D ductile tearing with Table 9F.3 J-R curves scoped; Methods C and E recorded as out of scope with reasons. |
+
+## Phase E — platform
+
+| Version | Increment | Delivers |
+|---|---|---|
+| 0.91.0 | Server-side PDF and record re-run | **Delivered** ([PDF_RERUN_0910_INCREMENT.md](PDF_RERUN_0910_INCREMENT.md)); the PDF needs a Chromium-based browser on the server (found automatically or set by FFS_PDF_BROWSER). PDF generation on the server for every report (same renderer as print); re-run any record on the current engine with a difference table (nothing overwritten). |
+| 0.92.0 | Owner workbook options | **Delivered** ([WORKBOOK_OPTIONS_0920_INCREMENT.md](WORKBOOK_OPTIONS_0920_INCREMENT.md)): inserted at the owner's request; every option of the three workbooks maps to a product route ([WORKBOOK_OPTION_COVERAGE.md](WORKBOOK_OPTION_COVERAGE.md)). |
+| 0.93.0 | Data and deployment | **Delivered** ([DATA_DEPLOYMENT_0930_INCREMENT.md](DATA_DEPLOYMENT_0930_INCREMENT.md), [DEPLOYMENT.md](DEPLOYMENT.md)): PostgreSQL workspace with a verified SQLite copy, production container and Compose stack with HTTPS, backup and restore, GitHub Actions CI. Queued studies and SSO moved to 0.94.0. |
+| 0.94.0 | Queued studies and SSO | Background execution of large studies; single sign-on on top of the local identity (provider to be chosen by the owner). |
+
+## Decisions the owner keeps
+
+
+**Open since 2026-10-18:** the GitHub repository (account, visibility) and the production host (EDR-H29/H30); the SSO provider. The sub-size Charpy convention (EDR-D14) — printed Eqs. 9F.1–9F.4, the Kmat workbook's convention, or printed energy with a positive shift.
+Product name; the datum of the outside-surface templates; Figure 9.19 note 3 factors; review cadence (one PE read per
+geometry before any demo); the Codex review of 0.74.0 onward.
+
+## Tracking
+
+The roadmap gains a phase "Product levers" with these items; each increment adds its register entries and its evidence
+manifest; this document is updated when an increment ships or splits.

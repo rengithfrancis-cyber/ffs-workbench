@@ -1,0 +1,277 @@
+# API 579-1/ASME FFS-1:2021 Part 9 – coverage and gap analysis
+
+Generated from coverage inventory **1.69.0** (application 0.93.0, engine 0.43.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
+
+**Short answer: the workbench does not cover all of Part 9.** It implements a source-checked Level 2 path for longitudinal cracks in cylinders, circumferential surface cracks in cylinders (KCSCCE1/2, KCSCCL1/2, as a tool and in saved assessments), the 9.5.1 remaining-life steps, cracks in spheres (tool and saved assessments), cracks in flat plates (tool and saved assessments), embedded cracks in plates, cylinders and spheres (tool and saved assessments), nozzle corner cracks (tool and saved assessments), round bars and bolts (tool and saved assessments), ring-stiffened cylinders (tool and saved assessments), fillet-weld tee-joint cracks (tool and saved assessments), the eight 9B.14 weight-function arbitrary-stress solutions (tool), cracks at holes in plates (tool), the external ring under vacuum and the sleeve/clad/tee pointer-clause guides, the Level 1 screening procedure, and selected Annex 9D/9E/9F methods. No assessment method is qualified: every implemented item is pending independent review, and the disposition is always "not evaluated".
+
+## Status meanings
+
+| Status | Meaning |
+|---|---|
+| Implemented, review pending | Code reproduces the source item and its tests; independent review not done. |
+| Partial | Part of the item is implemented; the remainder is listed. |
+| Mapping pending | Usually an equation inside an implemented method whose individual code/evidence link has not been recorded; not a confirmed gap, not a confirmed implementation. |
+| Not implemented | No implementation. |
+| Reference only | Nomenclature, references or technical basis; nothing to implement. |
+
+## Summary by area
+
+| Area | PDF pages | Items | Implemented, review pending | Partial | Mapping pending | Not implemented | Reference only |
+|---|---|---|---|---|---|---|---|
+| Part 9 body | 455–520 | 157 | 17 | 36 | 14 | 88 | 2 |
+| Annex 9A – Technical basis and validation | 521–524 | 2 | 0 | 0 | 0 | 0 | 2 |
+| Annex 9B – Stress intensity factor solutions | 525–772 | 600 | 20 | 164 | 263 | 150 | 3 |
+| Annex 9C – Reference stress solutions | 773–818 | 379 | 2 | 151 | 93 | 131 | 2 |
+| Annex 9D – Weld residual stress | 819–858 | 153 | 0 | 80 | 27 | 35 | 11 |
+| Annex 9E – Crack opening areas | 859–870 | 60 | 6 | 43 | 0 | 9 | 2 |
+| Annex 9F – Material properties and crack growth | 871–936 | 301 | 4 | 76 | 134 | 85 | 2 |
+| **All** | | **1652** | **49** | **550** | **531** | **498** | **24** |
+
+## Part 9 body: procedures
+
+| Clause | Title | Status | What is implemented / what remains |
+|---|---|---|---|
+| 9.1 | General | Not implemented | No implementation. |
+| 9.2 | Applicability and Limitations of the Procedure | Partial (in sub-items) | Implemented in part: 9.2.2. The rest has no implementation. |
+| 9.2.1 | Overview | Not implemented | No implementation. |
+| 9.2.2 | Applicability of the Level 1 and Level 2 Assessment Procedures | Partial | 9.2.2(a)-(d) are blocking user declarations for Level 2; (e)(1)(ii)-(v) geometry limits are checked literally through 9.4.3.1. The Level 1 tool (backend/ffs/level1.py) checks (e)(1)-(3) numerically where the inputs allow (R/t, t, 2c, Lmsd, S, SMYS, SMTS) and records the rest as declarations; evidence verification remains. |
+| 9.2.3 | Applicability of the Level 3 Assessment Procedure | Not implemented | No implementation. |
+| 9.2.4 | Assessment Procedures for Notches in Groove-Like Flaws | Not implemented | No implementation. |
+| 9.3 | Data Requirements | Partial (in sub-items) | Implemented in part: 9.3.6, 9.3.6.2, 9.3.6.3, 9.3.6.5, 9.3.6.6. The rest has no implementation. |
+| 9.3.1 | General | Not implemented | No implementation. |
+| 9.3.2 | Original Equipment Design Data | Not implemented | No implementation. |
+| 9.3.3 | Maintenance and Operating History | Not implemented | No implementation. |
+| 9.3.4 | Required Data/Measurements for an FFS Assessment – Loads and Stresses | Not implemented | No implementation. |
+| 9.3.5 | Required Data/Measurements for an FFS Assessment – Material Properties | Not implemented | No implementation. |
+| 9.3.6 | Required Data/Measurements for an FFS Assessment – Flaw Characterization | Partial | Single surface flaw: length (9.3.6.2), depth (9.3.6.3) and deep-flaw recategorization guidance (9.3.6.6). Multiple-flaw interaction, branched networks and embedded flaws remain. |
+| 9.3.6.2 | Characterization of Flaw Length | Partial | Option 1 and Option 2 (Eqs. 9.1-9.4) for a single flaw; branched-network rectangle remains a user step. |
+| 9.3.6.3 | Characterization of Flaw Depth | Partial | Measured, oblique (Eqs. 9.6/9.7) and default surface depth (Eq. 9.5); through-wall default is identified but its solutions are not implemented. |
+| 9.3.6.5 | Characterization of Multiple Flaws | Partial | Surface flaws: coplanar alignment within 13 mm (0.5 in), overlap combination and the Figure 9.8(b) surface-flaw criterion; subsurface/clad criteria and SIF-based alternatives remain. |
+| 9.3.6.6 | Recategorization of Flaws | Partial | Identifies through-wall depth and a/t > 0.8 recategorization with Eq. 9.10 length; embedded-flaw rules, interpolation option and through-wall solutions remain. |
+| 9.3.7 | Recommendation for Inspection Technique and Sizing Requirements | Not implemented | No implementation. |
+| 9.4 | Assessment Techniques and Acceptance Criteria | Partial (in sub-items) | Implemented in part: 9.4.2, 9.4.2.1, 9.4.2.2, 9.4.3, 9.4.3.1, 9.4.3.2, 9.4.4, 9.4.4.1, 9.4.4.2, 9.4.4.3. The rest has no implementation. |
+| 9.4.1 | Overview | Not implemented | No implementation. |
+| 9.4.2 | Level 1 Assessment | Partial | Level 1 screening (STEPs 3-7) as a stateless tool: figure, 1/4-t or 1-t curve and A/B/C material curve selection, Table 9.2 reference temperature and the permissible length from Figures 9.12-9.18; STEPs 1-2 (load cases, CET, characterization) are user inputs; 9.4.2.3 (Level 2 as Level 1) and 9.4.2.4 actions are guidance. |
+| 9.4.2.1 | The Level 1 Assessment is applicable to components that satisfy the limitations in paragraph 9.2.2(e)(1). | Partial | The 9.2.2(e)(1) limits are checked or declared and reported; failures are shown with the screening result. |
+| 9.4.2.2 | The following procedure can be used to determine the acceptability of a crack-like flaw using a Level 1 | Partial | STEPs 3-7 implemented numerically; validated against PTB-14 Examples 9.1 and 9.2. |
+| 9.4.3 | Level 2 Assessment | Partial | Selected Level 2 positive-driving-force chain; full eligibility, assessment criteria and engineering conclusion remain. |
+| 9.4.3.1 | The Level 2 Assessment is applicable to components and loading conditions that satisfy the conditions | Partial | Literal cross-reference to the 9.2.2(e)(1) geometry limits is checked and reported. Its interpretation for Level 2 is unresolved; failures are non-blocking and cannot be closed by review. |
+| 9.4.3.2 | The following procedure can be used to determine the acceptability of a crack-like flaw using a Level 2 | Partial | Selected positive-driving-force calculation steps only; complete assessment procedure and acceptance remain. |
+| 9.4.4 | Level 3 Assessment | Partial | Level 3 record: method A, B or D, uncertainty treatment and documentation; C and E out of scope. |
+| 9.4.4.1 | The Level 3 Assessment procedure provides the best estimate of the structural integrity of a component | Partial | Methods A and B (material-specific FAD, Eqs. 9.19/9.20) and Method D (ductile tearing with a J-R curve, Figure 9.20 outcomes) are recorded per calculation; Method C (Annex 9G FE FAD) and Method E (other procedures) are out of scope (EDR-C101). |
+| 9.4.4.2 | For each Method, a sensitivity analysis, partial safety factors or a probabilistic analysis shall be used in | Partial | The uncertainty treatment (sensitivity analysis, partial safety factors or probabilistic) is recorded with its reference and an optional saved study of the workspace; the product does not perform the probabilistic analysis (EDR-F05). |
+| 9.4.4.3 | It is the responsibility of the Engineer to meet all limitations and requirements imposed by the selected | Partial | The documentation reference is recorded; the Engineer remains responsible for the limitations of the selected method. |
+| 9.5 | Remaining Life Assessment | Partial (in sub-items) | Implemented in part: 9.5.1.1, 9.5.1.2, 9.5.2, 9.5.2.1, 9.5.2.2, 9.5.2.3, 9.5.2.4, 9.5.2.5, 9.5.2.7. The rest has no implementation. |
+| 9.5.1 | Subcritical Crack Growth | Partial (in sub-items) | Implemented in part: 9.5.1.1, 9.5.1.2. The rest has no implementation. |
+| 9.5.1.1 | Overview | Partial | (e) numerical growth for a repeated block of representative service loading, with blocks from Annex 14C.3.1 rainflow counting (backend/ffs/rainflow.py); linear summation without retardation. (a)-(d), (f)-(h) are engineering guidance not evaluated by the software. |
+| 9.5.1.2 | Evaluation and Analysis Procedures for Components with Growing Cracks | Partial | STEPS 1-7 as a saved-assessment workflow (engine 0.24.0): STEP 1 uses the Level 2 numerical FAD at the initial size, STEP 2/3/6(2)/7 inputs are recorded, STEPS 4-6 grow longitudinal and circumferential surface cracks for fatigue, corrosion fatigue, SCC and HAC with the FAD at every size and the life comparison with margin. The Level 3 assessment (9.4.4) and the STEP 6(2)-(5) conditions are not evaluated. |
+| 9.5.2 | Leak-Before-Break Analysis | Partial | Leak-before-break numerical steps for longitudinal and circumferential cylinder cracks (stateless) and in the engine for inside surface-flaw assessments (STEP 1 = the assessment FAD): Eq. 9.21 flaw, STEP 2 critical length, STEP 3 leak area; leak rate, detectability and 9.5.2.2 limitations are not evaluated. |
+| 9.5.2.1 | Overview | Partial | Recategorize as through-wall and evaluate with the KCTCL/RCTCL FAD (9.4.3 numerical check only). |
+| 9.5.2.2 | Limitations of LBB | Partial | Limitations (a)-(d) listed with each result as conditions not evaluated. |
+| 9.5.2.3 | LBB Procedure | Partial | STEPS 2-3 calculated for the entered load case; STEP 1 via the main assessment; STEP 4 only an optional comparison with a user-supplied detectable leak area. |
+| 9.5.2.4 | Flaw Dimensions for LBB | Partial | Eq. 9.21: 2c_LBB = 2c + 2t. |
+| 9.5.2.5 | Leak Area Calculations for LBB Analysis | Partial | Leak area from the Annex 9E.2.1 COA (smaller surface value) with the 9E.2.4 plasticity correction at the through-wall Lr. |
+| 9.5.2.7 | Analysis of Critical Leak Length (CLL) of Through-Wall Cracks | Partial | Critical length of the through-wall crack on the FAD (scan and bisection, lambda <= 9); acceptance against monitoring and detection is not evaluated. |
+| 9.6 | Remediation | Not implemented | No implementation. |
+| 9.6.1 | Objectives of Remediation | Not implemented | No implementation. |
+| 9.6.2 | Remediation Methods | Not implemented | No implementation. |
+| 9.7 | In-Service Monitoring | Not implemented | No implementation. |
+| 9.7.1 | Monitoring of Subcritical Crack Growth | Not implemented | No implementation. |
+| 9.7.2 | Validation of Monitoring Method | Not implemented | No implementation. |
+| 9.8 | Documentation | Partial | Immutable runs and reports exist; full clause/evidence and authenticated engineering workflow remain. |
+| 9.8.1 | General | Not implemented | No implementation. |
+| 9.8.2 | Assessment Procedure | Partial | Records selected inputs, methods, results and provenance; complete assessment documentation remains. |
+| 9.8.3 | Remediation Methods | Not implemented | No implementation. |
+| 9.8.4 | In-Service Monitoring | Not implemented | No implementation. |
+| 9.9 | Nomenclature | Reference only | Link technical basis, symbols and references to the procedures that use them; validate their use. |
+| 9.10 | References | Reference only | Link technical basis, symbols and references to the procedures that use them; validate their use. |
+| 9.11 | Tables | Not implemented | No implementation. |
+| 9.12 | Figures | Not implemented | No implementation. |
+
+## Stress intensity (9B) and reference stress (9C) solutions
+
+Each crack geometry needs a K solution (9B) and its paired reference-stress solution (9C).
+
+| Geometry | Solution (9B) | Title | K status | Paired 9C | 9C status |
+|---|---|---|---|---|---|
+| Cylinders | KCECCE | Cylinder – Embedded Crack, Circumferential Direction – Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RCECCE | Partial |
+| Cylinders | KCECCL | Cylinder – Embedded Crack, Circumferential Direction – 360 Degrees, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RCECCL | Partial |
+| Cylinders | KCECLE | Cylinder – Embedded Crack, Longitudinal Direction – Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RCECLE | Partial |
+| Cylinders | KCECLL | Cylinder – Embedded Crack, Longitudinal Direction – Infinite Length, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RCECLL | Partial |
+| Cylinders | KCSCCE1 | Cylinder – Surface Crack, Circumferential Direction – Semi-Elliptical Shape, Internal Pressure and Net-Section Axial Force | Partial | RCSCCE1 | Partial |
+| Cylinders | KCSCCE2 | Cylinder – Surface Crack, Circumferential Direction – Semi-Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution with a Net Section Bending Stress | Partial | RCSCCE2 | Partial |
+| Cylinders | KCSCCE3 | Cylinder – Surface Crack, Circumferential Direction – Semi-Elliptical Shape, Through-Wall Arbitrary Stress Distribution | Partial | RCSCCE3 | Partial |
+| Cylinders | KCSCCL1 | Cylinder – Surface Crack, Circumferential Direction – 360 Degrees, Pressure with A Net Section Axial Force and Bending Moment | Partial | RCSCCL1 | Partial |
+| Cylinders | KCSCCL2 | Cylinder – Surface Crack, Circumferential Direction – 360 Degrees, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RCSCCL2 | Partial |
+| Cylinders | KCSCCL3 | Cylinder – Surface Crack, Circumferential Direction – 360 Degrees, Through-Wall Arbitrary Stress Distribution | Partial | RCSCCL3 | Partial |
+| Cylinders | KCSCLE1 | Cylinder – Surface Crack, Longitudinal Direction – Semi-Elliptical Shape, Internal Pressure | Partial | RCSCLE1 | Partial |
+| Cylinders | KCSCLE2 | Cylinder – Surface Crack, Longitudinal Direction – Semi-Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RCSCLE2 | Partial |
+| Cylinders | KCSCLE3 | Cylinder – Surface Crack, Longitudinal Direction – Semi-Elliptical Shape, Through-Wall Arbitrary Stress Distribution | Partial | RCSCLE3 | Partial |
+| Cylinders | KCSCLL1 | Cylinder – Surface Crack, Longitudinal Direction – Infinite Length, Internal Pressure | Partial | RCSCLL1 | Partial |
+| Cylinders | KCSCLL2 | Cylinder – Surface Crack, Longitudinal Direction – Infinite Length, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RCSCLL2 | Partial |
+| Cylinders | KCSCLL3 | Cylinder – Surface Crack, Longitudinal Direction – Infinite Length, Through-Wall Arbitrary Stress Distribution | Partial | RCSCLL3 | Partial |
+| Cylinders | KCTCC1 | Cylinder – Through-Wall Crack, Circumferential Direction, Through-Wall Membrane and Bending Stress | Partial | RCTCC1 | Partial |
+| Cylinders | KCTCC2 | Cylinder – Through-Wall Crack, Circumferential Direction, Pressure with Net Section Axial Force and Bending Moment | Partial | RCTCC2 | Partial |
+| Cylinders | KCTCL | Cylinder – Through-Wall Crack, Longitudinal Direction, Through-Wall Membrane and Bending Stress | Partial | RCTCL | Partial |
+| Plates | KPECE1 | Plate – Embedded Crack, Elliptical Shape, Through-Wall Membrane and Bending Stress | Partial | RPECE1 | Partial |
+| Plates | KPECE2 | Plate – Embedded Crack, Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RPECE2 | Partial |
+| Plates | KPECL | Plate – Embedded Crack, Infinite Length, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RPECL | Partial |
+| Plates | KPSCE1 | Plate – Surface Crack, Semi-Elliptical Shape, Through-wall Membrane and Bending Stress | Partial | RPSCE1 | Partial |
+| Plates | KPSCE2 | Plate – Surface Cracks, Semi-Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RPSCE2 | Partial |
+| Plates | KPSCE3 | Plate – Surface Crack, Semi-Elliptical Shape, Through-Wall Arbitrary Stress Distribution | Partial | RPSCE3 | Partial |
+| Plates | KPSCL1 | Plate – Surface Crack, Infinite Length, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RPSCL1 | Partial |
+| Plates | KPSCL2 | Plate – Surface Crack, Infinite Length, Through-Wall Arbitrary Stress Distribution | Partial | RPSCL2 | Partial |
+| Plates | KPTC | KPTC Plate – Through-Wall Crack, Through-Wall Membrane and Bending Stress | Partial | RPTC | Partial |
+| Spheres | KSECCE | Sphere – Embedded Crack, Circumferential Direction – Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RSECCE | Partial |
+| Spheres | KSECCL | Sphere – Embedded Crack, Circumferential Direction – 360 Degrees, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RSECCL | Partial |
+| Spheres | KSSCCE1 | Sphere – Surface Crack, Circumferential Direction – Semi-Elliptical Shape, Internal Pressure | Partial | RSSCCE1 | Partial |
+| Spheres | KSSCCE2 | Sphere – Surface Crack, Circumferential Direction – Semi-Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RSSCCE2 | Partial |
+| Spheres | KSSCCE3 | Sphere – Surface Crack, Circumferential Direction – Semi-Elliptical Shape, Through-Wall Arbitrary Stress Distribution | Partial | RSSCCE3 | Partial |
+| Spheres | KSSCCL1 | Sphere – Surface Crack, Circumferential Direction – 360 Degrees, Internal Pressure | Partial | RSSCCL1 | Partial |
+| Spheres | KSSCCL2 | Sphere – Surface Crack, Circumferential Direction – 360 Degrees, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RSSCCL2 | Partial |
+| Spheres | KSSCCL3 | Sphere – Surface Crack, Circumferential Direction – 360 Degrees, Through-Wall Arbitrary Stress Distribution | Partial | RSSCCL3 | Partial |
+| Spheres | KSTC | Sphere – Through-Wall Crack, Through-Wall Membrane and Bending Stress | Partial | RSTC | Partial |
+| Plates with holes | KPHSC1 | Plate with Hole – Surface Crack in Hole, Semi-Elliptical Shape, Through-Wall Membrane Stress | Partial | RPHSC1 | Partial |
+| Plates with holes | KPHSC2 | Plate with Hole, Corner Crack, Semi-Elliptical Shape, Through-Wall Membrane and Bending | Partial | RPHSC2 | Partial |
+| Plates with holes | KPHTC1 | Plate with Hole – Through-Wall Single Edge Crack, Through-Wall Membrane and Bending Stress | Partial | RPHTC1 | Partial |
+| Plates with holes | KPHTC2 | Plate with Hole – Through-Wall Double Edge Crack, Through-Wall Membrane and Bending Stress | Partial | RPHTC2 | Partial |
+| Round bars and bolts | KBSC | Bolt, Surface Crack, Semi-Circular or Straight Front Shape, Membrane and Bending Stress | Partial | RBSC | Partial |
+| Round bars and bolts | KBSCC | Round Bar, Surface Crack, Semi-Circular, Through-Wall Membrane and Bending Stress | Partial | RBSCC | Partial |
+| Round bars and bolts | KBSCL | Round Bar, Surface Crack – 360 Degrees, Through-Wall Membrane and Bending Stress | Partial | RBSCL | Partial |
+| Round bars and bolts | KBSCS | Round Bar – Surface Crack, Straight Front, Through-Wall Membrane and Bending Stress | Partial | RBSCS | Partial |
+| Nozzles and branch connections | KNCC | Nozzle – Corner Crack, Radial Direction, Quarter-Circular Shape, Cubic Polynomial Stress at the Corner | Reference only | — | — |
+| Nozzles and branch connections | KNCC1 | Nozzle – Corner Crack, Radial Direction, Quarter-Circular Shape, Membrane Stress at the Corner | Partial | RNCC1 | Partial |
+| Nozzles and branch connections | KNCC2 | Nozzle – Corner Crack, Radial Direction, Quarter-Circular Shape, Cubic Polynomial Stress at the Corner | Partial | RNCC2 | Partial |
+| Ring-stiffened cylinders | KRCSCCL1 | Ring-Stiffened Cylinder – Surface Crack at the Toe of One Fillet Weld, Circumferential Direction – 360 Degrees, Pressure Loading | Partial | RRCSCCL1 | Partial |
+| Ring-stiffened cylinders | KRCSCCL2 | Ring-Stiffened Cylinder – Surface Crack at the Toe of Both Fillet Welds, Circumferential Direction – 360 Degrees, Pressure Loading | Partial | RRCSCCL2 | Partial |
+| Fillet welds | KFWSCE1 | Cracks at Fillet Welds – Surface Crack at a Tee Joint, Semi-Elliptical Shape, Through-Wall Membrane and Bending Stress | Partial | RFWSCE1 | Partial |
+
+51 of 51 K solutions are implemented in part; all others are not implemented.
+
+## Tables and figures
+
+| Area | Item | Title | Status |
+|---|---|---|---|
+| 9 | Figure 9.19 | . | Not implemented |
+| 9 | Table 9.1 | Data Required for the Assessment of a Crack-Like Flaw | Not implemented |
+| 9 | Table 9.2 | Reference Temperature for Use in a Level 1 Assessment | Implemented, review pending |
+| 9 | Table 9.2M | Reference Temperature for Use in a Level 1 Assessment | Implemented, review pending |
+| 9 | Table 9.3 | Plasticity Interaction Factor – Parameter 𝛏𝛏 as a Function of 𝐋𝐋𝐫𝐫 | Implemented, review pending |
+| 9 | Figure 9.1 | Nomenclature and Idealized Shapes of Crack-Like Flaws | Not implemented |
+| 9 | Figure 9.2 | Procedure for Defining an Effective Flaw Length on a Principal Stress Plane | Not implemented |
+| 9 | Figure 9.3 | Equivalent Mode I Crack Length as a Function of 𝜶𝜶 and the Stress Biaxiality Ratio | Not implemented |
+| 9 | Figure 9.4 | Procedure for Defining the Effective Depth of a Flaw that is Oriented at an Oblique Angle | Not implemented |
+| 9 | Figure 9.5 | Equivalent Mode I Crack Depth as a Function of the θ Angle. | Not implemented |
+| 9 | Figure 9.6 | Procedure for Treating Branched Cracking | Not implemented |
+| 9 | Figure 9.7 | Treatment of Multiple Crack-Like Flaws | Not implemented |
+| 9 | Figure 9.8 | (a) – Flaw Alignment and Combination Criteria – Alignment Criteria for Parallel Planar Flaws | Not implemented |
+| 9 | Figure 9.9 | Flaw Dimensions after Recategorization | Not implemented |
+| 9 | Figure 9.10 | Overview of the Assessment Procedures to Evaluate a Component | Not implemented |
+| 9 | Figure 9.11 | Overview of the Level 2 Assessment Procedure for a Non-Growing Crack-Like Flaw | Not implemented |
+| 9 | Figure 9.12 | Level 1 Assessment – Flat Plate | Implemented, review pending |
+| 9 | Figure 9.12M | Level 1 Assessment – Flat Plate | Implemented, review pending |
+| 9 | Figure 9.13 | Level 1 Assessment – Cylinder, Longitudinal Joint, Crack-Like Flaw Parallel to the Joint | Implemented, review pending |
+| 9 | Figure 9.13M | Level 1 Assessment – Cylinder, Longitudinal Joint, Crack-Like Flaw Parallel to the Joint | Implemented, review pending |
+| 9 | Figure 9.14 | Level 1 Assessment – Cylinder, Longitudinal Joint, Crack-Like Flaw | Implemented, review pending |
+| 9 | Figure 9.14M | Level 1 Assessment – Cylinder, Longitudinal Joint, Crack-Like Flaw | Implemented, review pending |
+| 9 | Figure 9.15 | Level 1 Assessment – Cylinder, Circumferential Joint, Crack-Like Flaw Parallel to the Joint | Implemented, review pending |
+| 9 | Figure 9.15M | Level 1 Assessment – Cylinder, Circumferential Joint, Crack-Like Flaw | Implemented, review pending |
+| 9 | Figure 9.16 | Level 1 Assessment – Cylinder, Circumferential Joint, Crack-Like Flaw | Implemented, review pending |
+| 9 | Figure 9.16M | Level 1 Assessment – Cylinder, Circumferential Joint, Crack-Like Flaw | Implemented, review pending |
+| 9 | Figure 9.17 | Level 1 Assessment – Sphere, Circumferential Joint, Crack-Like Flaw Parallel to the Joint | Implemented, review pending |
+| 9 | Figure 9.17M | Level 1 Assessment – Sphere, Circumferential Joint, Crack-Like Flaw Parallel to the Joint | Implemented, review pending |
+| 9 | Figure 9.18 | Level 1 Assessment – Sphere, Circumferential Joint, Crack-Like Flaw | Implemented, review pending |
+| 9 | Figure 9.18M | Level 1 Assessment – Sphere, Circumferential Joint, Crack-Like Flaw | Implemented, review pending |
+| 9 | Figure 9.20 | Ductile Tearing Analysis | Not implemented |
+| 9 | Figure 9.21 | Overview of the Assessment Procedures to Evaluate Growing Crack-Like Flaws | Not implemented |
+| 9 | Figure 9.22 | Methodology for Crack Growth Analysis | Not implemented |
+| 9 | Figure 9.23 | Leak-Before-Break for Flaws at or Near a Stress Concentration | Not implemented |
+| 9B | Table 9B.2 | Influence Coefficients for an Infinite Length Surface Crack in a Plate (1) | Implemented, review pending |
+| 9B | Table 9B.4 | Influence Coefficients for an Embedded Crack of Infinite Length in a Plate | Implemented, review pending |
+| 9B | Table 9B.5 | Influence Coefficients for an Embedded Crack of Finite Length in a Plate | Implemented, review pending |
+| 9B | Table 9B.6 | Influence Coefficients for a Longitudinal Through-Wall Crack | Implemented, review pending |
+| 9B | Table 9B.7 | Influence Coefficients for a Longitudinal Through-Wall Crack | Implemented, review pending |
+| 9B | Table 9B.8 | Influence Coefficients for a Circumferential Through Wall Crack | Implemented, review pending |
+| 9B | Table 9B.9 | Influence Coefficients for a Circumferential Through Wall Crack | Implemented, review pending |
+| 9B | Table 9B.10 | Influence Coefficients for a Longitudinal Infinite Length Surface Crack | Implemented, review pending |
+| 9B | Table 9B.11 | Influence Coefficients for a Circumferential 360° Surface Crack in a Cylindrical Shell | Implemented, review pending |
+| 9B | Table 9B.12 | Influence Coefficients for a Longitudinal Semi-Elliptical Surface Crack | Implemented, review pending |
+| 9B | Table 9B.13 | Influence Coefficients for a Longitudinal Semi-Elliptical Surface Crack | Implemented, review pending |
+| 9B | Table 9B.14 | Influence Coefficients for a Circumferential Semi-Elliptical Surface Crack | Implemented, review pending |
+| 9B | Table 9B.15 | Influence Coefficients for a Circumferential Semi-Elliptical Surface Crack | Implemented, review pending |
+| 9B | Table 9B.16 | Influence Coefficients for a Circumferential Through Wall Crack | Implemented, review pending |
+| 9B | Table 9B.17 | Influence Coefficients for a Circumferential Through Wall Crack | Implemented, review pending |
+| 9B | Table 9B.18 | Influence Coefficients for a Circumferential 360° Surface Crack in a Spherical Shell | Implemented, review pending |
+| 9B | Table 9B.19 | Influence Coefficients for a Circumferential Semi-Elliptical Surface Crack | Implemented, review pending |
+| 9B | Table 9B.20 | Influence Coefficients for a Circumferential Semi-Elliptical Surface Crack | Implemented, review pending |
+| 9B | Table 9B.21 | Coefficients for One and Two Cracks at the Toe of a Fillet Weld of a Ring | Implemented, review pending |
+| 9B | Table 9B.22 | Parameters for Mk-Factors – Surface Crack at Tee Joint, Semi-Elliptical Shape, | Implemented, review pending |
+| 9C | Table 9C.1 | Reference Stress Geometry Factor – Infinite Length Axial Crack in a Cylinder | Implemented, review pending |
+| 9C | Table 9C.2 | Reference Stress Geometry Factor – Semi-Elliptical Axial Surface Crack in a Cylinder | Implemented, review pending |
+| 9D | Table 9D.1 | Heat Input Based on Welding Process | Partial |
+| 9D | Table 9D.1M | Heat Input Based on Welding Process | Partial |
+| 9E | Table 9E.1 | Fitting Coefficients for Non-Dimensional COA for a Through-Wall Axial Crack | Implemented, review pending |
+| 9E | Table 9E.2 | Fitting Coefficients for Non-Dimensional COA for a Through-Wall Axial Crack | Implemented, review pending |
+| 9E | Table 9E.3 | Fitting Coefficients for Non-Dimensional COA for a Through-Wall Circumferential | Implemented, review pending |
+| 9E | Table 9E.4 | Fitting Coefficients for Non-Dimensional COA for a Through-Wall Circumferential Crack | Implemented, review pending |
+| 9E | Table 9E.5 | Fitting Coefficients for Non-Dimensional COA for a Through-Wall Meridional Crack | Implemented, review pending |
+| 9E | Table 9E.6 | Fitting Coefficients for Non-Dimensional COA for a Through-Wall Meridional Crack | Implemented, review pending |
+| 9F | Table 9F.2 | 𝑱𝑱𝒄𝒄 (1) and 𝒅𝒅𝑱𝑱 𝒅𝒅𝒅𝒅 | Partial |
+| 9F | Table 9F.2M | 𝑱𝑱𝒄𝒄 (1) and 𝒅𝒅𝑱𝑱 𝒅𝒅𝒅𝒅 | Partial |
+| 9F | Table 9F.4 | Constants for Paris Crack Growth Equations from Barsom – Upper Bound Data | Implemented, review pending |
+| 9F | Table 9F.4M | Constants for Paris Crack Growth Equations from Barsom – Upper Bound Data | Implemented, review pending |
+| 9F | Table 9F.5 | Constants for Crack Growth Equations for Welded Joints (see reference [24]) | Implemented, review pending |
+| 9F | Table 9F.5M | Constants for Crack Growth Equations for Welded Joints (see reference [24]) | Implemented, review pending |
+
+Annex tables and figures not listed above: 9B not implemented 35, 9C not implemented 3, 9D not implemented 16, 9F not implemented 23.
+
+## Annexes 9D, 9E and 9F by clause
+
+| Clause | Title | Status | Remaining |
+|---|---|---|---|
+| 9D.1 | General | Not implemented | No implementation. |
+| 9D.2 | Applicability and Limitations | Partial (in sub-items) | Implemented in part: 9D.2.6. The rest has no implementation. |
+| 9D.3 | Data Requirements and Definition of Variables | Partial (in sub-items) | Implemented in part: 9D.3.3. The rest has no implementation. |
+| 9D.4 | Residual Stress Distribution Modifying Factors | Partial (in sub-items) | Implemented in part: 9D.4.1, 9D.4.2. The rest has no implementation. |
+| 9D.5 | Full Penetration Circumferential Welds in Piping & Pressure Vessel Cylindrical Shells | Partial | Girth-weld distributions perpendicular (9D.5.1, by heat input class) and parallel (9D.5.2) to the weld with their attenuations; heat input is a user class, not computed from Eqs. 9D.5/9D.6. |
+| 9D.6 | Full Penetration Longitudinal Welds in Piping & Pressure Vessel Cylindrical Shells | Partial | Seam distributions perpendicular (9D.6.1) and parallel (9D.6.2) to the weld with their attenuations. |
+| 9D.7 | Full Penetration Circumferential Welds in Spheres and Pressure Vessel Heads | Partial | Spheres and heads, circumferential weld: 9D.7.1 uses the 9D.5.1 equations (attenuation with rc as the entered mean radius), 9D.7.2 the 9D.5.2 equations; selected by shell = sphere. Position of the weld within the head (rc) is a user statement. |
+| 9D.10 | Full Penetration Welds at Corner Joints (Nozzles or Piping Branch Connections) | Partial | Corner joints at nozzles: Eq. 9D.28 (perpendicular) / 9D.36 (parallel) with the set-in, set-on and reinforcing-pad attenuations (EDR-C79). |
+| 9D.8 | Full Penetration Meridional (Seam) Welds in Spheres and Pressure Vessel Heads | Partial | Spheres and heads, meridional seam: 9D.8.1 uses the 9D.6.1 equations and 9D.8.2 the 9D.6.2 equations; selected by shell = sphere. |
+| 9D.9 | Full Penetration Welds in Storage Tanks | Partial | Storage tanks: the 9D.6 seam distributions for vertical and horizontal course welds (shell = storage tank); the tank must be modelled as a cylinder or plate crack. |
+| 9D.11 | Full Penetration and Fillet Welds at a Tee Joint | Partial | Tee joints: main plate (9D.11.1) and stay plate (9D.11.2) distributions with the 9D.58/9D.59 attenuation; applied to fillet-weld toe cracks (through equivalent membrane and bending, EDR-C87), ring-stiffener toe cracks (G0-G4, EDR-C88), plate and plate-embedded cracks. |
+| 9D.12 | Repair Welds | Partial | Repair welds for a longitudinal inside-surface cylinder flaw: Eqs. 9D.64/9D.65 when the repair dominates, or the original seam/girth profile modified by yield over the repair depth (shallow repair or flaw opposite, project reading max(original, yield)); attenuation by the original joint; other components remain. |
+| 9D.13 | Welding Simulation-Based Stress Distributions | Not implemented | No implementation. |
+| 9D.14 | Nomenclature | Reference only | Link technical basis, symbols and references to the procedures that use them; validate their use. |
+| 9D.15 | References | Reference only | Link technical basis, symbols and references to the procedures that use them; validate their use. |
+| 9D.16 | Tables | Not implemented | No implementation. |
+| 9D.17 | Figures | Not implemented | No implementation. |
+| 9E.1 | Introduction | Not implemented | No implementation. |
+| 9F.1 | General | Not implemented | No implementation. |
+| 9F.2 | Charpy V-Notch Impact Energy | Partial (in sub-items) | Implemented in part: 9F.2.2, 9F.2.4, 9F.2.4.2, 9F.2.4.3. The rest has no implementation. |
+| 9F.3 | Fracture Toughness | Partial (in sub-items) | Implemented in part: 9F.3.5. The rest has no implementation. |
+| 9F.4 | Fracture Toughness Estimation for an FFS Assessment | Partial (in sub-items) | Implemented in part: 9F.4.12, 9F.4.2, 9F.4.2.1, 9F.4.2.2, 9F.4.3, 9F.4.3.2, 9F.4.3.3, 9F.4.4, 9F.4.4.2, 9F.4.5, 9F.4.5.2, 9F.4.5.3 …. The rest has no implementation. |
+| 9F.5 | Material Data for Crack Growth Calculations | Partial (in sub-items) | Implemented in part: 9F.5.1.2, 9F.5.1.3, 9F.5.1.4, 9F.5.2.2, 9F.5.2.3, 9F.5.2.4, 9F.5.3.5, 9F.5.3.6, 9F.5.5. The rest has no implementation. |
+| 9F.6 | Nomenclature | Reference only | Link technical basis, symbols and references to the procedures that use them; validate their use. |
+| 9F.7 | References | Reference only | Link technical basis, symbols and references to the procedures that use them; validate their use. |
+| 9F.8 | Tables | Not implemented | No implementation. |
+| 9F.9 | Figures | Not implemented | No implementation. |
+
+## Largest gaps and recommended order
+
+1. **Cylinder circumferential surface cracks**: KCSCCE1/2 and KCSCCL1/2 are in the tool (0.42.0) and saved assessments/reports (0.43.0); KCSCCE3/KCSCCL3 are in the 9B.14 tool since 0.59.0; remaining are the 9C.14 heavy-wall reference stress and the girth-weld residual profile for a circumferential flaw.
+2. **Remaining-life workflow (9.5.1)**: STEPs 1–7 are in saved assessments since 0.44.0 (fatigue, corrosion fatigue, SCC, HAC); remaining are the Level 3 assessment, 9.5.1.3 (VIII-3 KD-4) and the other 9F.5.2 laws.
+3. **Spheres**: KSTC, KSSCCL1/2 and KSSCCE1/2 are in the tool (0.45.0) and saved assessments/reports (0.46.0); KSSCCL3/KSSCCE3 are in the 9B.14 tool since 0.59.0; remaining are the 9D.7/9D.8 residual profiles. **Flat plates**: KPTC, KPSCL1 and KPSCE1/2 are in the tool (0.47.0) and saved assessments/reports (0.48.0); KPSCL2/KPSCE3 are in the 9B.14 tool since 0.59.0; remaining are the Table 9B.3 fits.
+4. **Embedded cracks**: KPECL, KPECE1/2 and the cylinder/sphere embedded identifiers are in the tool (0.49.0) and saved assessments/reports (0.50.0); remaining are remaining-life growth with surface recategorization (9.3.6.6) and a source check of the Eq. 9B.86 sign (EDR-A19).
+5. **Nozzles**: KNCC1/KNCC2 with RNCC1/RNCC2 (corner crack G) are in the tool (0.51.0) and saved assessments/reports (0.52.0), with a 9B.8.3 guide mapping cracks A–F to the implemented cylinder/plate solutions. **Round bars and bolts**: KBSCL, KBSCS, KBSCC and KBSC with RBSCL/RBSCS/RBSCC/RBSC are in the tool (0.53.0) and saved assessments/reports (0.54.0). **Ring-stiffened cylinders**: KRCSCCL1/2 with Table 9B.21 are in the tool (0.55.0) and saved assessments/reports (0.56.0) (internal ring, internal pressure). **Fillet welds**: KFWSCE1/RFWSCE1 (Table 9B.22) are in the tool (0.57.0) and saved assessments/reports (0.58.0). **Plates with holes**: KPHTC1/2 and KPHSC1/2 with the 9C.4 reference stresses are in the tool (0.60.0). The external ring under vacuum (9B.9.1.2(f)) is a ring-tool configuration and the pointer clauses (sleeves 9B.10/9C.10, clad 9B.13/9C.13, general tees 9B.12.2/9C.12.1.3) are served by guide tables mapping them to the implemented tabs (0.61.0, EDR-C77/C78). The Annex 9D.10 corner-joint and branch-connection residual profiles are Annex 9D options in saved assessments (0.62.0, EDR-C79). The Level 3 scope is assessed and recorded in docs/LEVEL3_SCOPE.md (0.63.0, EDR-C80): Method B (material-specific FAD) is the recommended next Level 3 increment if wanted; C/D/E are out of scope or deferred.
+6. **Level 3** (9.4.4): scoped in docs/LEVEL3_SCOPE.md (EDR-C80). Method B material-specific FAD is closed-form and implementable; Method D tearing follows it; C (Annex 9G) and E (external procedures) are out of scope.
+7. **Annex 9D** residual stress for the remaining joint types (circumferential and fillet welds in the tee sense of 9D.11, spheres 9D.7/9D.8 profiles in assessments, repairs beyond 9D.12); the 9D.10 corner joints and branch connections are in (0.62.0).
+8. **Remediation (9.6), in-service monitoring (9.7)** and the data requirements of 9.3 as guided workflows and report sections.
+9. **Leak rate and leak detection** for leak-before-break (needs Annex 9A references not in the source set).
+
+## Known inventory reconciliation items
+
+- The inventory does not roll parent clauses up (for example 9.5.1 and 9F.5 are "not implemented" while their sub-clauses are partial); this page shows such parents as "Partial (in sub-items)" and names the implemented sub-items.
+- "Mapping pending" equations inside implemented methods (for example 9B.5.11 and 9C.5.11) are implemented by the engine but not individually linked; they are counted separately from confirmed gaps.
+- Part 3 (brittle fracture) and Annex 2C used by the component pages are outside this Part 9 inventory.
+
