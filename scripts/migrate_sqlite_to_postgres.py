@@ -10,6 +10,7 @@ difference. Identity counters continue after the copied rows.
 import argparse
 import hashlib
 import json
+import os
 import sqlite3
 import sys
 from pathlib import Path
@@ -17,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from backend.db import is_postgres_url, redact  # noqa: E402
+from backend.db import is_postgres_url, redact, with_password  # noqa: E402
 from backend.storage import SCHEMA_VERSION, Store  # noqa: E402
 
 # Parents before children, so every foreign key resolves as rows arrive; rowid order keeps a study's source ahead of its copy.
@@ -38,7 +39,20 @@ def source_rows(src, table):
     return columns, src.execute(f'SELECT {", ".join(columns)} FROM {table} ORDER BY rowid').fetchall()
 
 
+def fetch(url, directory):
+    """An https URL (e.g. `aws s3 presign`) downloaded to a temporary file, for a copy run inside the cloud (0.93.1)."""
+    import urllib.request
+    path = Path(directory)/'source.sqlite'
+    with urllib.request.urlopen(url, timeout=300) as response, path.open('wb') as out:
+        out.write(response.read())
+    return path
+
+
 def migrate(source, target, schema=None):
+    if str(source).startswith('https://'):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            return migrate(fetch(str(source), directory), target, schema)
     source = Path(source)
     if not source.is_file():
         raise SystemExit(f'Source workspace not found: {source}')
@@ -82,12 +96,19 @@ def migrate(source, target, schema=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    parser.add_argument('--source', required=True, help='SQLite workspace file (opened read-only)')
-    parser.add_argument('--target', required=True, help='PostgreSQL URL of an empty workspace')
+    parser.add_argument('--source', required=True, help='SQLite workspace file (opened read-only), or an https URL to download it from')
+    parser.add_argument('--target', required=True, help="PostgreSQL URL of an empty workspace, or 'environment' for the application's own "
+                        "FFS_DATABASE_URL (with FFS_DATABASE_PASSWORD), e.g. inside the production task")
     parser.add_argument('--schema', help='PostgreSQL schema for the tables (default: the database default)')
     args = parser.parse_args()
-    report = migrate(args.source, args.target, args.schema)
+    target = args.target
+    if target == 'environment':
+        target = os.environ.get('FFS_DATABASE_URL', '')
+        if os.environ.get('FFS_DATABASE_PASSWORD') and target:
+            target = with_password(target, os.environ['FFS_DATABASE_PASSWORD'])
+    report = migrate(args.source, target, args.schema or os.environ.get('FFS_DATABASE_SCHEMA'))
     report['target'] = redact(report['target'])
+    report['source'] = report['source'] if not args.source.startswith('https://') else args.source.split('?', 1)[0]
     print(json.dumps(report, indent=1))
     print(f"Copied {sum(t['rows'] for t in report['tables'].values())} rows in {len(report['tables'])} tables; verified.", file=sys.stderr)
 

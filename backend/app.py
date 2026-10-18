@@ -40,13 +40,13 @@ from .study_reports import render_study_report
 from .saved_studies import ARCHIVE_VERSION, SaveStudyRequest, save_study
 from .tool_runs import SaveToolRunRequest, TOOL_RUN_VERSION, save_tool_run, with_fingerprint
 from .tool_report import TOOL_REPORT_VERSION, tool_run_report
-from .db import is_postgres_url
+from .db import is_postgres_url, with_password
 from .storage import SCHEMA_VERSION, RecordNotFound, RevisionConflict, Store
 from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_study
 from .workspace_models import CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.93.0'
+APP_VERSION = '0.93.1'
 
 
 def development_versions():
@@ -74,8 +74,13 @@ def deployment_settings():
     if url and not is_postgres_url(url):
         # Never fall back to a SQLite file named after a mistyped URL.
         raise RuntimeError('FFS_DATABASE_URL must be a postgres:// or postgresql:// URL; unset it to use the SQLite file in FFS_DB_PATH.')
-    return {'database': os.environ.get('FFS_DATABASE_URL') or os.environ.get('FFS_DB_PATH', ROOT / 'data' / 'workbench.sqlite'),
-            'schema': os.environ.get('FFS_DATABASE_SCHEMA') or None, 'allowed_hosts': LOCAL_HOSTS + hosts,
+    password = os.environ.get('FFS_DATABASE_PASSWORD')
+    if url and password:
+        url = with_password(url, password)   # 0.93.1: the password arrives separately (AWS Secrets Manager)
+    # '*' leaves host checking to the load balancer in front (AWS: the listener forwards only the configured domain).
+    allowed = ['*'] if '*' in hosts else LOCAL_HOSTS + hosts
+    return {'database': url or os.environ.get('FFS_DB_PATH', ROOT / 'data' / 'workbench.sqlite'),
+            'schema': os.environ.get('FFS_DATABASE_SCHEMA') or None, 'allowed_hosts': allowed,
             'secure_cookies': os.environ.get('FFS_COOKIE_SECURE') == '1', 'mode': os.environ.get('FFS_MODE', 'local-development')}
 
 

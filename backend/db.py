@@ -24,6 +24,16 @@ def redact(url):
     return f'{scheme}://{creds.split(":", 1)[0]}@{host}' if at else url
 
 
+def with_password(url, password):
+    """Insert a separately supplied password into a URL that names only the user (0.93.1; AWS Secrets Manager)."""
+    from urllib.parse import quote
+    scheme, _, rest = url.partition('://')
+    user, at, host = rest.partition('@')
+    if not at or ':' in user:
+        raise RuntimeError('With FFS_DATABASE_PASSWORD, FFS_DATABASE_URL must name the user without a password (postgresql://user@host/db).')
+    return f'{scheme}://{user}:{quote(password, safe="")}@{host}'
+
+
 class Row:
     """A result row readable by position and by column name, and convertible with dict() — the sqlite3.Row contract."""
     __slots__ = ('_names', '_values')

@@ -42,13 +42,13 @@ register, full verification and a frozen manifest. Versions are targets; an incr
 |---|---|---|
 | 0.91.0 | Server-side PDF and record re-run | **Delivered** ([PDF_RERUN_0910_INCREMENT.md](PDF_RERUN_0910_INCREMENT.md)); the PDF needs a Chromium-based browser on the server (found automatically or set by FFS_PDF_BROWSER). PDF generation on the server for every report (same renderer as print); re-run any record on the current engine with a difference table (nothing overwritten). |
 | 0.92.0 | Owner workbook options | **Delivered** ([WORKBOOK_OPTIONS_0920_INCREMENT.md](WORKBOOK_OPTIONS_0920_INCREMENT.md)): inserted at the owner's request; every option of the three workbooks maps to a product route ([WORKBOOK_OPTION_COVERAGE.md](WORKBOOK_OPTION_COVERAGE.md)). |
-| 0.93.0 | Data and deployment | **Delivered** ([DATA_DEPLOYMENT_0930_INCREMENT.md](DATA_DEPLOYMENT_0930_INCREMENT.md), [DEPLOYMENT.md](DEPLOYMENT.md)): PostgreSQL workspace with a verified SQLite copy, production container and Compose stack with HTTPS, backup and restore, GitHub Actions CI. Queued studies and SSO moved to 0.94.0. |
+| 0.93.0 | Data and deployment | **Delivered** ([DATA_DEPLOYMENT_0930_INCREMENT.md](DATA_DEPLOYMENT_0930_INCREMENT.md), [DEPLOYMENT.md](DEPLOYMENT.md)): PostgreSQL workspace with a verified SQLite copy, production container and Compose stack with HTTPS, backup and restore, GitHub Actions CI. Queued studies and SSO moved to 0.94.0. **0.93.1:** AWS (owner decision) — Terraform in deploy/aws and deployment from CI ([AWS_0931_INCREMENT.md](AWS_0931_INCREMENT.md)). |
 | 0.94.0 | Queued studies and SSO | Background execution of large studies; single sign-on on top of the local identity (provider to be chosen by the owner). |
 
 ## Decisions the owner keeps
 
 
-**Open since 2026-10-18:** the GitHub repository (account, visibility) and the production host (EDR-H29/H30); the SSO provider. The sub-size Charpy convention (EDR-D14) — printed Eqs. 9F.1–9F.4, the Kmat workbook's convention, or printed energy with a positive shift.
+**Open since 2026-10-18:** the AWS account, region, domain and cost approval for the first apply (EDR-H29); the SSO provider (on AWS, e.g. Microsoft Entra ID or Okta via OIDC). The sub-size Charpy convention (EDR-D14) — printed Eqs. 9F.1–9F.4, the Kmat workbook's convention, or printed energy with a positive shift.
 Product name; the datum of the outside-surface templates; Figure 9.19 note 3 factors; review cadence (one PE read per
 geometry before any demo); the Codex review of 0.74.0 onward.
 

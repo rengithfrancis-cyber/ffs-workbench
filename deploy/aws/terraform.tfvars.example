@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars (ignored by git) and fill in.
+region          = "us-east-1"
+domain_name     = "ffs.example.com"
+route53_zone_id = "Z0123456789ABCDEFGHIJ" # or leave empty and set certificate_arn
+# certificate_arn = "arn:aws:acm:us-east-1:123456789012:certificate/..."
+alarm_email     = "admin@example.com"
+# create_github_oidc_provider = false   # if the account already trusts GitHub Actions

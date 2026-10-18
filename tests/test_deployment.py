@@ -8,7 +8,7 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from backend.app import create_app, deployment_settings
-from backend.db import Row, is_postgres_url, redact
+from backend.db import Row, is_postgres_url, redact, with_password
 from workspace_db import POSTGRES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,10 +38,30 @@ class DeploymentTests(unittest.TestCase):
                 deployment_settings()
         self.assertFalse(self.path.exists())
 
+    def test_password_from_its_own_variable_and_wildcard_host(self):
+        env = {'FFS_DATABASE_URL': 'postgresql://ffs@db.example.internal:5432/ffs?sslmode=require', 'FFS_DATABASE_PASSWORD': 'p@ss:w/rd%', 'FFS_ALLOWED_HOSTS': '*'}
+        with patch.dict(os.environ, env):
+            settings = deployment_settings()
+        self.assertEqual(settings['database'], 'postgresql://ffs:p%40ss%3Aw%2Frd%25@db.example.internal:5432/ffs?sslmode=require')
+        self.assertEqual(settings['allowed_hosts'], ['*'])
+        with patch.dict(os.environ, {**env, 'FFS_DATABASE_URL': 'postgresql://ffs:old@db/ffs'}), self.assertRaisesRegex(RuntimeError, 'without a password'):
+            deployment_settings()
+        with patch.dict(os.environ, {'FFS_ALLOWED_HOSTS': '*'}):
+            client = TestClient(create_app(self.path), base_url='http://10.0.1.23:8787')
+        self.assertEqual(client.get('/api/ready').status_code, 200)
+
+    def test_migration_downloads_an_https_source(self):
+        import io, runpy
+        fetch = runpy.run_path(str(ROOT/'scripts/migrate_sqlite_to_postgres.py'))['fetch']
+        with patch('urllib.request.urlopen', return_value=io.BytesIO(b'SQLite format 3\x00 body')) as opened:
+            path = fetch('https://bucket.s3.amazonaws.com/w.sqlite?X-Amz-Signature=x', self.tmp.name)
+        self.assertEqual(path.read_bytes(), b'SQLite format 3\x00 body'); self.assertEqual(opened.call_args.kwargs['timeout'], 300)
+
     def test_url_helpers(self):
         self.assertTrue(is_postgres_url('postgres://h/db')); self.assertTrue(is_postgres_url('postgresql://h/db'))
         self.assertFalse(is_postgres_url('/tmp/postgresql://x')); self.assertFalse(is_postgres_url(Path('a.sqlite')))
         self.assertEqual(redact('postgresql://ffs:secret@db:5432/ffs'), 'postgresql://ffs@db:5432/ffs')
+        self.assertEqual(with_password('postgresql://u@h/d', 'a b'), 'postgresql://u:a%20b@h/d')
         self.assertEqual(redact('postgresql:///ffs?host=/run/pg'), 'postgresql:///ffs?host=/run/pg')
         row = Row(['a', 'b'], (1, 'x'))
         self.assertEqual((row[0], row['b'], dict(row), tuple(row), len(row)), (1, 'x', {'a': 1, 'b': 'x'}, (1, 'x'), 2))

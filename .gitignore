@@ -17,3 +17,6 @@ test-results/
 .claude/
 deploy/.env
 deploy/backups/
+deploy/aws/.terraform/
+deploy/aws/*.tfstate*
+deploy/aws/terraform.tfvars

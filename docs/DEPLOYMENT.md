@@ -1,6 +1,7 @@
-# Deployment — PostgreSQL, production container and CI
+# Deployment — PostgreSQL, production container, AWS and CI
 
-Application 0.93.0. The application runs in two configurations from the same code:
+Application 0.93.1. **Production target chosen by the owner (2026-10-18): AWS** ([§ AWS](#aws)); the Docker Compose stack
+remains for a single Linux host or a test environment. The application runs in two configurations from the same code:
 
 | | Local workbench (default) | Production |
 |---|---|---|
@@ -16,9 +17,10 @@ Both databases hold identical tables, columns and stored text (EDR-H28); the sam
 | Variable | Meaning |
 |---|---|
 | `FFS_DATABASE_URL` | `postgresql://user:password@host:5432/database`. When set it is used instead of `FFS_DB_PATH`; a value that is not a PostgreSQL URL stops the application at start (it never falls back to a file). |
+| `FFS_DATABASE_PASSWORD` | Optional: the password, inserted into a `FFS_DATABASE_URL` that names only the user (AWS injects it from Secrets Manager). |
 | `FFS_DATABASE_SCHEMA` | Optional PostgreSQL schema for the tables (default: the database default, `public`). |
 | `FFS_DB_PATH` | SQLite workspace file when no URL is set. |
-| `FFS_ALLOWED_HOSTS` | Comma-separated host names the application answers (in addition to localhost). |
+| `FFS_ALLOWED_HOSTS` | Comma-separated host names the application answers (in addition to localhost); `*` when a load balancer in front already admits only your domain (AWS). |
 | `FFS_COOKIE_SECURE` | `1` behind HTTPS: Secure cookie and HSTS. |
 | `FFS_MODE` | Shown by `/api/health` (`production` in the image). |
 | `FFS_WORKERS`, `FFS_PORT` | Image only: server processes (default 2) and port (8787). |
@@ -27,7 +29,7 @@ Both databases hold identical tables, columns and stored text (EDR-H28); the sam
 
 `GET /api/health` reports version, mode and database kind; `GET /api/ready` answers 200 only when the database answers a query (503 otherwise) and is the probe for load balancers and orchestrators.
 
-## Production stack (Docker Compose)
+## Single host (Docker Compose)
 
 `deploy/docker-compose.yml` runs PostgreSQL 16, the application image and Caddy, which obtains and renews the HTTPS certificate
 for your domain. Only Caddy publishes ports (80, 443); the database is on an internal network.
@@ -45,11 +47,82 @@ To run a published image instead of building, set `FFS_IMAGE_TAG` and replace `b
 **Upgrades.** Back up, then `docker compose ... up -d --build` (or a new image tag). The application creates its schema on first
 start and refuses a database whose schema is newer than it supports; it never alters stored records.
 
+## AWS
+
+`deploy/aws/` is Terraform for the production environment (EDR-H29):
+
+| Part | AWS service |
+|---|---|
+| Network | A VPC across two availability zones: public subnets for the load balancer only; private subnets for the tasks and the database; one NAT gateway |
+| HTTPS | Application Load Balancer with an ACM certificate (TLS 1.2/1.3), HTTP redirected to HTTPS; only `domain_name` is forwarded, any other host gets 404 |
+| Application | ECS Fargate service (2 tasks by default, CPU auto-scaling to 4; 1 vCPU / 2 GB each), image in ECR (immutable tags, scanned on push), rolling deployments that roll back automatically when the new tasks fail `/api/ready` |
+| Database | RDS PostgreSQL 16: private, encrypted, TLS required, Multi-AZ (default), 14 days of automated backups with point-in-time restore, deletion protection, final snapshot |
+| Secrets | The database password is generated and held by RDS in Secrets Manager and reaches the tasks only as `FFS_DATABASE_PASSWORD`; nothing secret is in Terraform, the image or GitHub |
+| Operations | Logs in CloudWatch (90 days), alarms for unhealthy tasks, server errors, database CPU and free storage (email via SNS) |
+| Deployment | GitHub Actions assumes an AWS role through OIDC (no stored keys); only version tags of this repository may deploy, and the role can only push this image and update this service |
+
+Rough monthly cost at the defaults (us-east-1, on-demand, before free tier or savings plans): Fargate 2 tasks ≈ $72, RDS
+db.t4g.small Multi-AZ ≈ $55 plus storage, load balancer ≈ $20, NAT gateway ≈ $35, logs/secrets/ECR a few dollars — **about $190
+a month**; single-AZ database (`db_multi_az = false`) saves about $27. Check the AWS pricing calculator for your region.
+
+### First deployment
+
+What you need: an AWS account, an administrator (or equivalent) profile for the AWS CLI, Terraform 1.6 or later, a domain name
+(ideally a Route 53 hosted zone; otherwise an issued ACM certificate in the same region), and Docker to push the first image.
+
+1. `cd deploy/aws && cp terraform.tfvars.example terraform.tfvars` and set `region`, `domain_name`, `route53_zone_id` (or
+   `certificate_arn`) and `alarm_email`. Optionally configure the S3 state backend in `versions.tf` first.
+2. Create the image repository first: `terraform init && terraform apply -target=aws_ecr_repository.app`.
+3. Push the first image (tag = the version in `image_tag`):
+   ```bash
+   aws ecr get-login-password --region <region> | docker login --username AWS --password-stdin <account>.dkr.ecr.<region>.amazonaws.com
+   docker build --platform linux/amd64 -t <ecr_repository_url>:0.93.1 . && docker push <ecr_repository_url>:0.93.1
+   ```
+4. `terraform apply` (about 15 minutes; RDS Multi-AZ is the slowest part). Without Route 53, point your DNS at the
+   `load_balancer_dns_name` output.
+5. Open `https://<domain_name>`, create the first account (an approver) and set the workspace policy.
+6. Enable automatic deployments: copy the `github_variables` output into the repository's Actions **variables** (Settings →
+   Secrets and variables → Actions → Variables). From then on, `git tag v0.93.2 && git push origin v0.93.2` runs every check and,
+   if all pass, builds the image, pushes it to ECR and rolls it out.
+
+### Moving the local workspace to AWS
+
+Optional — the local workspace holds one test project. Upload the file to a private S3 bucket, then run the copy once as a task
+inside the VPC with a short-lived download link:
+
+```bash
+aws s3 cp data/workbench.sqlite s3://<bucket>/workbench.sqlite
+url=$(aws s3 presign s3://<bucket>/workbench.sqlite --expires-in 900)
+aws ecs run-task --cluster <cluster> --task-definition <task_definition> --launch-type FARGATE \
+  --network-configuration "awsvpcConfiguration={subnets=[<private subnets>],securityGroups=[<security_group>]}" \
+  --overrides '{"containerOverrides":[{"name":"app","command":["python","scripts/migrate_sqlite_to_postgres.py","--source","'"$url"'","--target","environment"]}]}'
+```
+
+Values come from the `migration_task` output. `--target environment` uses the task's own database settings (the URL plus the
+password from Secrets Manager). The task's CloudWatch log shows the per-table report. The target must still be empty, so run it
+before anyone signs in, and delete the S3 object afterwards.
+
+### Backups and restore on AWS
+
+RDS takes daily snapshots and keeps transaction logs for point-in-time restore (14 days by default). A restore creates a **new**
+instance (`aws rds restore-db-instance-to-point-in-time`); point the task definition's `FFS_DATABASE_URL` at it (or rename the
+instances) and redeploy. Test one restore after go-live. For long-term records, copy a manual snapshot (or a `pg_dump`) to another
+account or region.
+
+### Upgrades and teardown
+
+Application upgrades come through version tags (above). `terraform apply` changes the infrastructure; Terraform does not undo a
+version CI deployed. To remove everything, first set `deletion_protection = false` on the database and apply, then
+`terraform destroy` (a final snapshot is kept).
+
 ## Moving an existing SQLite workspace to PostgreSQL
 
 ```bash
 python3 scripts/migrate_sqlite_to_postgres.py --source data/workbench.sqlite --target postgresql://ffs:<password>@<host>:5432/ffs
 ```
+
+`--source` also takes an https download link, and `--target environment` takes the application's own `FFS_DATABASE_URL` and
+`FFS_DATABASE_PASSWORD`.
 
 Inside the stack: copy the file into the app container and run the script there, e.g.
 `docker compose ... cp data/workbench.sqlite app:/tmp/w.sqlite` then
@@ -98,7 +171,9 @@ migrated by opening it once with this release (back it up first).
 | JavaScript units and API contracts | `npm run test:unit`, `npm run test:study-data-api` |
 | Browser tests | the Playwright suite (`scripts/verify-browser.sh`); the report is uploaded when it fails |
 | Production image smoke test | builds the image, starts it on PostgreSQL, checks readiness, production mode, PDF output and the unprivileged user |
+| AWS infrastructure | `terraform fmt -check` and `terraform validate` of `deploy/aws` |
 | Publish image | on a version tag `v*` after every other job passes: pushes `ghcr.io/<owner>/<repo>:<version>` and `latest` |
+| Deploy to AWS | on a version tag, after every check passes, once the AWS variables are set: image to ECR, new task definition, rolling update, waits until stable |
 
 Dependabot (`.github/dependabot.yml`) proposes weekly updates for pip, npm, the actions and the base image.
 

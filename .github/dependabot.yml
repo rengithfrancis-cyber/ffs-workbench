@@ -12,3 +12,6 @@ updates:
   - package-ecosystem: docker
     directory: /
     schedule: {interval: weekly}
+  - package-ecosystem: terraform
+    directory: /deploy/aws
+    schedule: {interval: weekly}

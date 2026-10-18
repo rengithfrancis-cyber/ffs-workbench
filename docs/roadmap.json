@@ -442,8 +442,8 @@
     },
     {
      "status": "done",
-     "title": "PostgreSQL, deployment recipe, backup/restore, GitHub CI",
-     "versions": "0.93"
+     "title": "PostgreSQL, deployment recipe (AWS), backup/restore, GitHub CI",
+     "versions": "0.93–0.93.1"
     },
     {
      "status": "next",
