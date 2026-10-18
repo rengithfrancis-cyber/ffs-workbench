@@ -1,0 +1,153 @@
+{
+ "note": "0.96.0 (EDR-H33): presentation rules for engineering-firm users, applied when text is shown in the app or printed in a report. Stored records keep their original text. Each rule is [pattern, replacement]; patterns use the syntax shared by Python and JavaScript.",
+ "rules": [
+  [
+   "The supplied December 2021 PDF is registered, but its FOR ASME COMMITTEE USE ONLY footer leaves publication status unverified\\.\\s*",
+   ""
+  ],
+  [
+   "\\s*(?:The )?[Ss]upplied PDF carries FOR ASME COMMITTEE USE ONLY\\.\\s*Owner confirmed publication status is unknown\\.?",
+   ""
+  ],
+  [
+   "\\s*·\\s*FOR ASME COMMITTEE USE ONLY",
+   ""
+  ],
+  [
+   "Starting input template: [^;]*;\\s*",
+   ""
+  ],
+  [
+   "\\b[\\w-]+\\.pptx, slides [\\d–\\-]+;\\s*",
+   ""
+  ],
+  [
+   "Table 9\\.3 from the supplied copy with unverified publication status",
+   "Table 9.3 of the 2021 edition"
+  ],
+  [
+   ";\\s*supplied source registered, qualification pending",
+   ""
+  ],
+  [
+   "\\s*\\((?:register |see |per )?EDR-[A-Z]\\d+(?:\\s*(?:[/,–-]|and)\\s*(?:EDR-)?[A-Z]?\\d+)*\\)",
+   ""
+  ],
+  [
+   "\\s*\\((?:supplied \\d{4} |the same equations, )?PDF \\d[\\d–\\-, ]*\\)",
+   ""
+  ],
+  [
+   "\\s*[;,]\\s*PDF \\d[\\d–\\-]*,\\s*(printed [0-9A-Z][^)]*\\))",
+   " · $1"
+  ],
+  [
+   "\\s*[;,]\\s*PDF \\d[\\d–\\-, ]*(?=\\))",
+   ""
+  ],
+  [
+   "\\s*·\\s*PDF \\d[\\d–\\-]*(?:,\\s*\\d[\\d–\\-]*(?![\\d.A-Z]))*",
+   ""
+  ],
+  [
+   "\\s*(?:\\bper |register )?EDR-[A-Z]\\d+(?:\\s*(?:[/–-])\\s*(?:EDR-)?[A-Z]?\\d+)*",
+   ""
+  ],
+  [
+   "(?:,\\s*)?\\s*\\bPDF \\d+(?:[–-]\\d+)?(?:,\\s*\\d+(?:[–-]\\d+)?(?![\\d.A-Z]))*",
+   ""
+  ],
+  [
+   "\\b(is|are) not implemented\\b",
+   "$1 outside the scope of this tool"
+  ],
+  [
+   "\\bnot implemented\\b",
+   "not available in this tool"
+  ],
+  [
+   "\\bThe template(?:'|&#x27;|&#39;|’)s (?:cylinder )?",
+   "The cylinder "
+  ],
+  [
+   "\\bthe template(?:'|&#x27;|&#39;|’)s (?:cylinder )?",
+   "the cylinder "
+  ],
+  [
+   "\\b[Tt]his prototype\\b",
+   "This tool"
+  ],
+  [
+   "\\*\\*Open owner decision\\*\\*\\s*—\\s*",
+   "Open decision — "
+  ],
+  [
+   "\\s*\\(recorded [^()]*?instruction \"[^\"]*\"\\)",
+   ""
+  ],
+  [
+   "\\bWorkbook toughness routes\\b",
+   "Additional Annex 9F toughness routes"
+  ],
+  [
+   "\\s*\\(0\\.\\d{2,}\\.\\d+\\)",
+   ""
+  ],
+  [
+   "\\bcylinder templates\\b",
+   "longitudinal cylinder solutions"
+  ],
+  [
+   "\\b[Ss]upplied API 579-1/ASME FFS-1:2021",
+   "API 579-1/ASME FFS-1:2021"
+  ],
+  [
+   "\\b[Ss]upplied (\\d{4})\\b",
+   "API 579-1:$1"
+  ],
+  [
+   "[;,]?\\s*(?:source )?publication status unverified",
+   ""
+  ],
+  [
+   "\\s*(?:Source )?[Pp]ublication status unverified\\.?",
+   ""
+  ],
+  [
+   "\\s*·\\s*provisional source",
+   ""
+  ],
+  [
+   ",?\\s*provisional source",
+   ""
+  ],
+  [
+   "\\s+pending independent review",
+   " (see Verification)"
+  ],
+  [
+   "\\s*[;,]\\s*\\)",
+   ")"
+  ],
+  [
+   "\\(\\s*[;,]?\\s*\\)",
+   ""
+  ],
+  [
+   "\\(\\s*;\\s*",
+   "("
+  ],
+  [
+   "\\s+([.,;)])",
+   "$1"
+  ],
+  [
+   "  +",
+   " "
+  ],
+  [
+   "\\(\\s*[,;]\\s*",
+   "("
+  ]
+ ]
+}

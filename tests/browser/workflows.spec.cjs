@@ -124,7 +124,7 @@ test('project revisions, immutable runs, reports, JSON export and comparison',as
   // P1-3: the save-state chip and the export hint track the draft/run state, and the subtitle names the template.
   await expect(page.locator('#save-state')).toHaveText('DRAFT SAVED');
   await expect(page.locator('#export')).toHaveAttribute('title',/Run the calculation first/);
-  await expect(page.locator('#subtitle')).toContainText('Template: Example 9.5');
+  await expect(page.locator('#subtitle')).toContainText('Published example: Example 9.5');
   await page.locator('#basis-author').fill('Browser analyst');
   const first=await runCurrent(page);expect(first.context.draft_revision).toBe(2);
   await expect(page.locator('#save-state')).toHaveText('SAVED RUN');

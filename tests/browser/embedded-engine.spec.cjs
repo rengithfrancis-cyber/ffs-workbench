@@ -10,7 +10,8 @@ test('embedded cracks run in the main assessment, save, reopen and report with w
   await expect(page.locator('#crack-orientation')).toHaveCount(0);await expect(page.locator('#plate-options')).toHaveCount(0);await expect(page.locator('#lbb-options')).toHaveCount(0);
   await expect(page.locator('#coefficient-mode')).toBeDisabled();
   await expect(page.locator('#interaction-mode')).toHaveValue('table_9_3');
-  await expect(page.locator('#emb-method-note')).toContainText('EDR-A19');
+  await expect(page.locator('#emb-method-note')).toContainText('Eqs. 9B.72–9B.89');
+  await expect(page.locator('#emb-method-note')).not.toContainText('EDR-');
   await expect(page.locator('label[for="base-constraint"]')).toContainText('Governing tip');
   await page.locator('#emb-opt-d1').fill('0.35');
   await page.locator('#emb-opt-membrane_stress').fill('10000');await page.locator('#emb-opt-bending_stress').fill('2000');

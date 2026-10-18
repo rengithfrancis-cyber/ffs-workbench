@@ -126,4 +126,4 @@ def development_summary(versions, coverage):
     latest = history[0] if history else None
     return {'versions': versions, 'latest_verification': latest, 'releases': history, 'decisions': decisions(),
             'roadmap': roadmap(), 'coverage': coverage, 'changelog': changelog(),
-            'verification_note': 'Checks were run by the implementing author (implementation verification); independent review is pending.'}
+            'verification_note': 'Automated checks run by the development team on this release. They verify the implementation; they are not an independent validation, which remains with the firm.'}

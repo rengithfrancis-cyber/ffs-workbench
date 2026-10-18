@@ -17,10 +17,10 @@ OPTIONS = {
 DEFAULT_POLICY = {'name': 'Default (no requirements)', 'required_basis_fields': [], 'residual_at_welds': 'any', 'toughness': 'any',
                   'cutoff_basis': 'any', 'save_with_open_flags': 'allow', 'accept_with_open_comments': 'allow', 'print_unaccepted': 'mark',
                   'require_sign_in': False, 'notes': ''}
-DEMO_POLICY = {'name': 'Demo exemplar policy', 'required_basis_fields': ['load_source', 'material_source', 'inspection_source'],
+DEMO_POLICY = {'name': 'Recommended: every STEP input with a recorded basis', 'required_basis_fields': ['load_source', 'material_source', 'inspection_source'],
                'residual_at_welds': 'sourced_or_annex_9d', 'toughness': 'annex_9f_or_sourced', 'cutoff_basis': 'figure_9_19_only',
                'save_with_open_flags': 'block', 'accept_with_open_comments': 'block', 'print_unaccepted': 'mark', 'require_sign_in': True,
-               'notes': 'Every saved record must be an exemplar: no STEP input without a recorded basis (postmortem action 1).'}
+               'notes': 'Every saved record carries a recorded basis for each STEP input.'}
 FIELD_TITLES = {'equipment_tag': 'Equipment tag', 'component': 'Component', 'material': 'Material', 'author': 'Author', 'purpose': 'Purpose',
                 'load_source': 'Load evidence (STEP 1)', 'material_source': 'Material evidence (STEP 3/4)', 'inspection_source': 'Inspection evidence (STEP 5)',
                 'applicability_notes': 'Applicability checks and open questions'}

@@ -456,9 +456,14 @@
      "versions": "0.95"
     },
     {
+     "status": "done",
+     "title": "Enterprise language for engineering-firm users",
+     "versions": "0.96"
+    },
+    {
      "status": "next",
      "title": "Queued studies and single sign-on",
-     "versions": "0.96"
+     "versions": "0.97"
     }
    ]
   },

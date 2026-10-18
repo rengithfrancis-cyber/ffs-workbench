@@ -47,7 +47,7 @@ from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_
 from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.95.0'
+APP_VERSION = '0.96.0'
 
 
 def development_versions():
@@ -59,6 +59,14 @@ def development_versions():
             'coa_calculator': coa.COA_VERSION, 'crack_growth_calculator': growth.GROWTH_VERSION, 'rainflow_counter': rainflow_module.RAINFLOW_VERSION,
             'infinite_crack_calculator': infinite.CALCULATOR_VERSION, 'through_wall_calculator': tw.CALCULATOR_VERSION, 'lbb_calculator': lbb_module.LBB_VERSION,
             'governing_source': dict(GOVERNING_SOURCE)}
+class ReportHTML(HTMLResponse):
+    """A printable report (0.96.0, EDR-H33): the display rules apply, so the report reads in the language of the engineering firm;
+    the record itself is unchanged."""
+    def render(self, content):
+        from .display import clean
+        return super().render(clean(content) if isinstance(content, str) else content)
+
+
 REPORT_HEADERS = {
     'Content-Security-Policy': "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'",
     'X-Content-Type-Options': 'nosniff',
@@ -545,7 +553,7 @@ def create_app(db_path=None):
         record = store.study(study_id)
         report_policy('study', study_id, store.current_review('study', study_id))
         try:
-            return HTMLResponse(render_study_report(record, review=store.current_review('study', study_id), comments=store.comments('study', study_id), saved_by=store.saved_by('study', study_id)), headers=REPORT_HEADERS)
+            return ReportHTML(render_study_report(record, review=store.current_review('study', study_id), comments=store.comments('study', study_id), saved_by=store.saved_by('study', study_id)), headers=REPORT_HEADERS)
         except ValueError as exc:
             raise HTTPException(409, str(exc)) from exc
 
@@ -667,7 +675,7 @@ def create_app(db_path=None):
     @app.get('/api/assessments/{assessment_id}/report', response_class=HTMLResponse)
     def report(assessment_id: str):
         report_policy('assessment', assessment_id, store.current_review('assessment', assessment_id))
-        return HTMLResponse(render_report(load(assessment_id), review=store.current_review('assessment', assessment_id), comments=store.comments('assessment', assessment_id), saved_by=store.saved_by('assessment', assessment_id)), headers=REPORT_HEADERS)
+        return ReportHTML(render_report(load(assessment_id), review=store.current_review('assessment', assessment_id), comments=store.comments('assessment', assessment_id), saved_by=store.saved_by('assessment', assessment_id)), headers=REPORT_HEADERS)
 
     @app.get('/api/assessments/{assessment_id}/engineering-report', response_class=HTMLResponse)
     def engineering_report(assessment_id: str):
@@ -675,7 +683,7 @@ def create_app(db_path=None):
         review = store.current_review('assessment', assessment_id)
         rec = report_policy('assessment', assessment_id, review)
         policy = {**policy_checks(record.get('request') or {}, (record.get('context') or {}).get('basis') or {}), 'print_unaccepted': rec['policy']['print_unaccepted']}
-        return HTMLResponse(render_engineering_report(record, review=review, history=store.reviews('assessment', assessment_id), comments=store.comments('assessment', assessment_id),
+        return ReportHTML(render_engineering_report(record, review=review, history=store.reviews('assessment', assessment_id), comments=store.comments('assessment', assessment_id),
                                                       saved_by=store.saved_by('assessment', assessment_id), policy=policy), headers=REPORT_HEADERS)
 
     @app.post('/api/circumferential-crack')
@@ -925,7 +933,7 @@ def create_app(db_path=None):
     @app.get('/api/tool-runs/{run_id}/report', response_class=HTMLResponse)
     def saved_tool_run_report(run_id: str):
         report_policy('tool_run', run_id, store.current_review('tool_run', run_id))
-        return HTMLResponse(tool_run_report(store.tool_run(run_id), review=store.current_review('tool_run', run_id), comments=store.comments('tool_run', run_id), saved_by=store.saved_by('tool_run', run_id)), headers=REPORT_HEADERS)
+        return ReportHTML(tool_run_report(store.tool_run(run_id), review=store.current_review('tool_run', run_id), comments=store.comments('tool_run', run_id), saved_by=store.saved_by('tool_run', run_id)), headers=REPORT_HEADERS)
 
     @app.post('/api/primary-profile')
     def primary_profile(request: PrimaryProfileRequest):
@@ -1013,7 +1021,7 @@ def create_app(db_path=None):
                                          comments={r['id']: store.comments('assessment', r['id']) for r in runs})
         except ValueError as exc:
             raise HTTPException(409, str(exc)) from exc
-        return HTMLResponse(html, headers=REPORT_HEADERS)
+        return ReportHTML(html, headers=REPORT_HEADERS)
 
     @app.get('/api/projects/{project_id}/events')
     def project_events(project_id: str):
@@ -1069,7 +1077,8 @@ def create_app(db_path=None):
     def journey():
         """0.94.0: the guided steps and the sample projects (every demo record, to recreate from a blank start)."""
         from .ffs.journey import STEPS, samples
-        return {'steps': STEPS, 'samples': samples()}
+        from .display import rule_list
+        return {'steps': STEPS, 'samples': samples(), 'display_rules': rule_list()}
 
     @app.post('/api/request-check')
     def request_check_endpoint(request: dict):
@@ -1168,7 +1177,7 @@ def create_app(db_path=None):
 
     @app.get('/api/rerun/{record_type}/{record_id}/report', response_class=HTMLResponse)
     def rerun_report(record_type: str, record_id: str):
-        return HTMLResponse(rerun_html(rerun_record(record_type, record_id)), headers=REPORT_HEADERS)
+        return ReportHTML(rerun_html(rerun_record(record_type, record_id)), headers=REPORT_HEADERS)
 
     @app.get('/api/rerun/{record_type}/{record_id}/report.pdf')
     def rerun_report_pdf(record_type: str, record_id: str):

@@ -94,8 +94,8 @@ def candidates_for(d):
             out.append(_c('cyl_long_surface', f'Cylinder, longitudinal surface crack, {"infinite length" if length == "infinite" else "semi-elliptical"}', 'cylinder',
                           {'orientation': 'longitudinal', 'crack_type': 'surface', 'crack_length': length, 'surface': surface, 'tee_junction': None},
                           {'pressure': ([p], {'template_method': 'KCSCLE1'}), 'polynomial': ([q], {'template_method': 'KCSCLE2'})},
-                          note='The solution follows the template: a pressure template (KCSCLE1 family) or a polynomial template (KCSCLE2 family) '
-                               f'for the {surface} surface; open the matching template to change it.'))
+                          note='The stress input decides the solution: internal pressure (KCSCLE1/KCSCLL1) or a through-wall hoop-stress polynomial (KCSCLE2/KCSCLL2) '
+                               f'for the {surface} surface.'))
             out.append(_c('cyl_long_surface_arbitrary', 'Cylinder, longitudinal surface crack, arbitrary stress (weight function)', 'cylinder', {}, {},
                           status='not_implemented', listed=['KCSCLL3' if extent == 'full' else 'KCSCLE3'],
                           note='Arbitrary-stress solution: not an assessment route here; the 9B.14 weight-function tool computes K for a stress profile.'))

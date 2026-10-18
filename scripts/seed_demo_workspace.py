@@ -109,10 +109,10 @@ def sign_in_demo_accounts(client):
     check(client.post('/api/auth/login', json={'username': approver['username'], 'password': approver['password']}))
     for account in others:
         check(client.post('/api/users', json=account))
-    check(client.put('/api/policy', json=DEMO_POLICY))   # 0.85.0: the exemplar rule is the demo workspace's policy
+    check(client.put('/api/policy', json=DEMO_POLICY))   # 0.85.0: the recommended policy is the demo workspace's policy
     # 0.86.0: a demo library material and weld procedure (values illustrative; provenance says so)
     check(client.post('/api/library/materials', json={
-        'name': 'SA-516 Grade 70 (demo)', 'specification': 'SA-516-70', 'product_form': 'plate', 'material_group': 'medium_carbon_steel', 'material_class': 'c_mn',
+        'name': 'SA-516 Grade 70 (worked-example values)', 'specification': 'SA-516-70', 'product_form': 'plate', 'material_group': 'medium_carbon_steel', 'material_class': 'c_mn',
         'unit_system': 'US', 'yield_rt': 38000, 'tensile_rt': 70000, 'modulus': 29.0e6, 'modulus_note': 'Carbon steel at room temperature (illustrative)',
         'provenance': {'source': 'ASME BPVC Section II Part D', 'edition': '2023', 'reference': 'Table Y-1 / Table U minimums (demo transcription, unverified)',
                        'note': 'Demo library entry: confirm against the material test report before use.'},
@@ -400,7 +400,7 @@ def seed(database):
                                                 'chosen': 'fillet_kfwsce1',
                                                 'reason': 'Membrane and bending stress at the joint are known from a hand calculation and the toe geometry is within '
                                                           'Table 9B.22; the 9B.12.2 route would need σ(x) of the uncracked junction from an analysis (demo).'}})
-    check(client.post('/api/projects', json={'name': 'Scratch project', 'description': 'Empty project for showing rename, archive and delete.'}))
+    check(client.post('/api/projects', json={'name': 'Scratch project', 'description': 'Empty project you can rename, archive or delete.'}))
     client.close()
     return check(TestClient(create_app(database)).get('/api/projects'))
 

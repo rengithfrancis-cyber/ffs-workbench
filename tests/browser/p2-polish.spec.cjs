@@ -38,10 +38,10 @@ test('tool summary sentence, typical modulus default, theme control, About dialo
   await page.locator('#coa-run').click();expect((await coa).ok()).toBe(true);
   await expect(page.locator('#coa-result [data-tool-summary="coa"]')).toContainText('Crack opening area');
   await expect(page.locator('#coa-result [data-tool-summary="coa"]')).toContainText('disposition not evaluated');
-  // Development area: What's new tab lists the increments.
+  // Verification & administration: release checks list the verified releases.
   await page.locator('#open-development').click();
-  await page.locator('[data-devtab="changelog"]').click();
-  await expect(page.locator('#dev-changelog')).toContainText('0.78.0');
+  await page.locator('[data-devtab="verification"]').click();
+  await expect(page.locator('#dev-releases')).toContainText('0.78.0');
   await page.setViewportSize({width:390,height:844});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
 });

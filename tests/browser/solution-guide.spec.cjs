@@ -4,7 +4,7 @@ test('solution guide: declaring a circumferential 360° flaw lists its Annex 9B 
   await openExample(page);await tab(page,'Method & coefficients');
   await expect(page.locator('#solution-guide-card')).toBeVisible();
   await expect(page.locator('[data-candidate="cyl_long_surface"]')).toContainText('KCSCLE1 (9B.5.10)');
-  await expect(page.locator('[data-candidate="cyl_long_surface_arbitrary"]')).toContainText('NOT IMPLEMENTED');
+  await expect(page.locator('[data-candidate="cyl_long_surface_arbitrary"]')).toContainText('NOT AVAILABLE');
   // a fillet-weld tee joint shows both routes side by side
   await page.locator('#sg-component').selectOption('fillet_tee_joint');
   await expect(page.locator('.guide-compare')).toContainText('KFWSCE1');

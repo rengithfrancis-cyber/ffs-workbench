@@ -23,7 +23,7 @@ from .review_flags import review_flags
 from .comments import appendix_html as comments_appendix, threads as comment_threads
 from .reviews import label as review_label, mark as review_mark, unreviewed as review_unreviewed
 
-ENGINEERING_REPORT_VERSION = '2.22.0'
+ENGINEERING_REPORT_VERSION = '2.23.0'
 TOLERANCE = 1e-6
 
 # Page geometry (CSS px at 96 dpi): letter, 0.5 in margins → 7.5 in × 10 in printable.
@@ -2657,7 +2657,7 @@ def summary(record, u, studies_link=None):
     return band('Results Summary', rows)
 
 
-PROTOTYPE_HTML = ('<div class="prototype"><b>Prototype engineering package — fitness-for-service acceptance NOT EVALUATED.</b> '
+PROTOTYPE_HTML = ('<div class="prototype"><b>Engineering calculation package — fitness-for-service acceptance NOT EVALUATED.</b> '
                   'Numerical Level 2 steps for the selected solution branch, with Annex 2C and Part 3 checks where recorded. Code applicability, '
                   'inspection basis and engineering review remain the responsibility of the assessing engineer.</div>')
 PROTOTYPE_BLOCK = Html(PROTOTYPE_HTML, 72)
@@ -2956,7 +2956,7 @@ def paginate(sections, start_page=1):
 def _sheet(document_title, section_title, body, n, total, mark=''):
     marked = ' · <b class="review-mark">' + text(mark) + '</b>' if mark else ''
     return (f'<section class="sheet" data-page="{n}"><div class="sheet-head"><span>{text(document_title)}</span><span>{section_title}</span></div>'
-            f'<div class="sheet-body">{body}</div><div class="sheet-foot"><span>FFS Workbench · API 579-1/ASME FFS-1:2021 · prototype, not an equipment acceptance{marked}</span>'
+            f'<div class="sheet-body">{body}</div><div class="sheet-foot"><span>FFS Workbench · API 579-1/ASME FFS-1:2021 · calculation record, not an equipment acceptance{marked}</span>'
             f'<span class="page-number">{n}/{total}</span></div></section>')
 
 
@@ -3103,7 +3103,7 @@ def render_project_report(project, runs, studies, *, versions=None, generated=No
              f'report template {ENGINEERING_REPORT_VERSION}</dd>'
              f'<dt>Engineering review</dt><dd>{accepted} of {len(flaws)} flaw records accepted'
              + (' — <span class="ok">all accepted</span>' if flaws and accepted == len(flaws) else ' — <span class="warn">unaccepted records print UNREVIEWED</span>' if flaws else '') + '</dd>'
-             f'<dt>Status</dt><dd><span class="warn">Prototype — not for equipment acceptance</span></dd></dl></div>')
+             f'<dt>Status</dt><dd><span class="warn">Calculation record — not an equipment acceptance</span></dd></dl></div>')
     toc = ('<h2 style="font-size:16px;letter-spacing:-.012em;margin:4px 0 8px">Table of Contents</h2><nav class="toc">'
            + ''.join(f'<a href="#{a}">{t}<span>{first[a]}/{total}</span></a>' for a, t in entries) + '</nav>'
            if entries else '<p class="na">This project has no saved runs or studies yet.</p>')

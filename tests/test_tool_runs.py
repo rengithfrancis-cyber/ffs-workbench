@@ -17,6 +17,7 @@ import test_lbb
 import test_level1
 from test_pressure_solution import full_pressure
 
+from backend import display
 from backend.app import create_app
 from backend.storage import SCHEMA_VERSION, Store
 from backend.tool_report import TOOL_REPORT_VERSION, scalar_text
@@ -77,7 +78,8 @@ def leaves(value, path=()):
 
 
 def printed(value):
-    return html_module.escape(scalar_text(value), quote=True)
+    # Reports print through the display rules (0.96.0, EDR-H33); the stored record keeps the original text.
+    return display.clean(html_module.escape(scalar_text(value), quote=True))
 
 
 def save_body(tool, result, project_id, **overrides):

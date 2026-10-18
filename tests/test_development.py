@@ -27,7 +27,7 @@ class DevelopmentTests(unittest.TestCase):
         decisions = data['decisions']
         self.assertGreater(decisions['total'], 80); self.assertEqual(sum(decisions['by_effect'].values()), decisions['total'])
         self.assertTrue(all(x['id'].startswith('EDR-') and 'non-conservative' in x['effect'].lower() for x in decisions['needs_attention']))
-        self.assertTrue(data['roadmap']['phases']); self.assertIn('implementation verification', data['verification_note'])
+        self.assertTrue(data['roadmap']['phases']); self.assertIn('not an independent validation', data['verification_note'])
         self.assertEqual(effect_class('Fit: non-conservative possible'), 'risk'); self.assertEqual(effect_class('Conservative'), 'safe')
 
     def test_changelog_from_readme(self):

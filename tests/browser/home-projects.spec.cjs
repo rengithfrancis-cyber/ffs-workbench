@@ -50,9 +50,9 @@ test('home dashboard: create, rename, delete-if-empty, archive and restore proje
   await expect(page.locator('.project-card')).toContainText('Unit 7');
   // Development area
   await page.locator('#open-development').click();await busy(page);
-  await expect(page.locator('#development')).toContainText('Development & verification');
-  await expect(page.locator('#dev-latest')).toContainText('Python tests');
-  for(const [key,id] of [['tracker','#dev-tracker'],['verification','#dev-releases'],['decisions','#dev-decisions']]){
+  await expect(page.locator('#development')).toContainText('Verification & administration');
+  await expect(page.locator('#dev-latest')).toContainText('Calculation & server tests');
+  for(const [key,id] of [['verification','#dev-releases'],['decisions','#dev-decisions']]){
     await page.locator(`[data-devtab="${key}"]`).click();await expect(page.locator(id)).toBeVisible();
   }
   await page.locator('[data-devtab="library"]').click();await expect(page.locator('#coverage-inventory')).toBeVisible();
