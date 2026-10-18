@@ -219,7 +219,7 @@ class AutomaticArchiveTests(unittest.TestCase):
             with patch('backend.ffs.fad.lookup_xi', side_effect=AssertionError('Archived data only')):
                 self.assertEqual(client.get('/api/studies/'+record['id']).json(), record)
                 html = client.get('/api/studies/'+record['id']+'/report').text
-            for expected in ['Recorded Table 9.3 lookup', DATASET_SHA256, 'Source SHA-256', 'Corner Lr', 'not evaluated', 'Recorded inactive manual ξ inputs (not used)']:
+            for expected in ['Recorded Table 9.3 lookup', DATASET_SHA256, 'FOR ASME COMMITTEE USE ONLY', 'Corner Lr', 'publication', 'not evaluated', 'Recorded inactive manual ξ inputs (not used)']:
                 self.assertIn(expected, html)
             self.assertEqual(client.get('/api/catalog').json()['governing_source']['pdf_pages'], 1478)
 

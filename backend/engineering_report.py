@@ -18,12 +18,13 @@ from datetime import datetime, timezone
 from .figures import ACCENT, BASE_COLOR, EDGE_COLOR, FIGURE_VERSION, SANS, caption, fad_chart, figure_payload, selection
 from .ffs.component import cylinder, figure_3_5, temperature_reduction
 from .ffs.plate import newman_raju
+from .report_qualification import qualification_rows
 from .reports import number, report_document, text
 from .review_flags import review_flags
 from .comments import appendix_html as comments_appendix, threads as comment_threads
 from .reviews import label as review_label, mark as review_mark, unreviewed as review_unreviewed
 
-ENGINEERING_REPORT_VERSION = '2.23.0'
+ENGINEERING_REPORT_VERSION = '2.24.0'  # 2.24.0: source and method qualification band (0.96.1, E-03)
 TOLERANCE = 1e-6
 
 # Page geometry (CSS px at 96 dpi): letter, 0.5 in margins → 7.5 in × 10 in printable.
@@ -3020,10 +3021,17 @@ def insert_comments(blocks, comments):
     return blocks
 
 
+def qualification_band(generated=None):
+    """Source and method qualification (0.96.1, E-03): the status of the source and methods, in the report itself."""
+    return band('Source and Method Qualification',
+                [(text(label), text(value)) for label, value in qualification_rows('engineering report', ENGINEERING_REPORT_VERSION, generated=generated)])
+
+
 def render_engineering_report(record, review=None, history=(), comments=(), saved_by=None, policy=None):
     blocks, _ = flaw_blocks(record, prototype=True)
     insert_review(blocks, review, history, saved_by, policy)
     insert_comments(blocks, comments)
+    blocks.append(qualification_band())
     blocks.append(note(f'Engineering report template {ENGINEERING_REPORT_VERSION} · figures {FIGURE_VERSION}. '
                        'Rendered from the immutable saved run; no calculation was rerun.'))
     pages, _ = paginate([('flaw-1', f'Crack-Like Flaw #{text(record["name"])}', blocks)])
@@ -3084,6 +3092,9 @@ def render_project_report(project, runs, studies, *, versions=None, generated=No
                          study_blocks(study, flaw_anchor=flaw_anchor[flaw['id']] if flaw else None,
                                       flaw_name=f'Crack-Like Flaw #{flaw["name"]}' if flaw else None)))
         entries.append((study_anchor[study['id']], title))
+    has_records = bool(entries)
+    sections.append(('qualification', 'Source and Method Qualification', [qualification_band(generated)]))
+    entries.append(('qualification', 'Source and Method Qualification'))
     pages, first = paginate(sections, start_page=2)
     total = len(pages) + 1
     accepted = sum(1 for r in flaws if ((reviews or {}).get(r['id']) or {}).get('state') == 'accepted')
@@ -3105,7 +3116,7 @@ def render_project_report(project, runs, studies, *, versions=None, generated=No
              + (' — <span class="ok">all accepted</span>' if flaws and accepted == len(flaws) else ' — <span class="warn">unaccepted records print UNREVIEWED</span>' if flaws else '') + '</dd>'
              f'<dt>Status</dt><dd><span class="warn">Calculation record — not an equipment acceptance</span></dd></dl></div>')
     toc = ('<h2 style="font-size:16px;letter-spacing:-.012em;margin:4px 0 8px">Table of Contents</h2><nav class="toc">'
-           + ''.join(f'<a href="#{a}">{t}<span>{first[a]}/{total}</span></a>' for a, t in entries) + '</nav>'
-           if entries else '<p class="na">This project has no saved runs or studies yet.</p>')
+           + ('' if has_records else '<p class="na">This project has no saved runs or studies yet.</p>')
+           + ''.join(f'<a href="#{a}">{t}<span>{first[a]}/{total}</span></a>' for a, t in entries) + '</nav>')
     html, _ = render_pages(project['name'], pages, front=cover + PROTOTYPE_HTML + toc, mark=project_mark)
     return report_document(project['name'] + ' · Engineering report', _toolbar() + html, extra_style=STYLE)

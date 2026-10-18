@@ -10,9 +10,10 @@ printed request is the stored request. Only the FAD figure (drawn), the fingerpr
 import html
 import json
 
+from .report_qualification import qualification_table
 from .reports import comments_appendix, review_line
 
-TOOL_REPORT_VERSION = '1.2.1'
+TOOL_REPORT_VERSION = '1.3.0'  # 1.3.0: source and method qualification block (0.96.1, E-03)
 
 # Column captions for arrays of fixed-width numeric rows whose meaning the key makes clear.
 PAIR_HEADERS = {'stress_points': ('Position (distance from the cracked surface)', 'Stress'),
@@ -137,5 +138,5 @@ it is not a fitness-for-service assessment, an applicability determination or an
 {f'<div class="chart">{result.get("fad_svg")}</div>' if result.get('fad_svg') else ''}
 <h2>Result detail (complete, as stored)</h2><table>{_rows(detail) or '<tr><td class="na">The stored result has no structured blocks beyond the summary.</td></tr>'}</table>
 <h2>Notes and limitations (complete)</h2><div class="notes">{''.join(f'<p>{_esc(n)}</p>' for n in notes) or '<p>The stored result carries no notes.</p>'}</div>
-{comments_appendix(comments)}<p class="mono">Exact JSON: /api/tool-runs/{_esc(record.get('id'))}</p>
+{comments_appendix(comments)}{qualification_table('tool-run report', TOOL_REPORT_VERSION)}<p class="mono">Exact JSON: /api/tool-runs/{_esc(record.get('id'))}</p>
 </body></html>'''

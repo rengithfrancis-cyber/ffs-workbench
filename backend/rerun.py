@@ -2,9 +2,10 @@
 read, its stored request is validated and calculated again, and the two results are compared leaf by leaf."""
 import math
 
+from .report_qualification import qualification_table
 from .reports import report_document, table, text
 
-RERUN_VERSION = '1.0.0'
+RERUN_VERSION = '1.1.0'  # 1.1.0: the comparison page prints the source and method qualification block (0.96.1, E-03)
 IDENTITY_KEYS = {'input_hash', 'fingerprint', 'scope_fingerprint', 'study_hash', 'engine_version', 'created_at', 'fad_svg', 'svg', 'dataset_sha256',
                  'sha256', 'generated_at'}
 REL_TOL, ABS_TOL = 1e-9, 1e-12
@@ -92,7 +93,8 @@ def rerun_html(rec):
             ('Current versions', rec['current_versions']), ('Re-run at (UTC)', rec['rerun_at'])]
     if rec.get('refusal'):
         body = (f'<h1>Re-run · {text(rec["name"])}</h1><p class="notice"><strong>Not re-runnable on the current engine.</strong> {text(rec["refusal"])}</p>'
-                + table(('Field', 'Value'), [(text(a), text(_fmt(b))) for a, b in head]))
+                + table(('Field', 'Value'), [(text(a), text(_fmt(b))) for a, b in head])
+                + qualification_table('re-run comparison', RERUN_VERSION))
         return report_document(rec['name'] + ' · Re-run', body)
     d = rec['difference']
     verdict = ('No difference: every result leaf matches within a relative tolerance of 1e-9 (identity fields excepted).' if d['identical'] else
@@ -110,5 +112,6 @@ def rerun_html(rec):
             + '<h2>Key quantities</h2>' + table(('Quantity', 'Stored', 'Current', ''), rows)
             + '<h2>Differences</h2>' + (table(('Path', 'Stored', 'Current', 'Relative'), diff_rows) if diff_rows else '<p>None.</p>')
             + f'<p class="muted">{d["counts"]["identity"]} identity fields (fingerprints, hashes, engine version) differ as expected when the engine changes; '
-              f'{d["counts"]["leaves"]} leaves compared. Listing limited to 300 rows per kind.</p>')
+              f'{d["counts"]["leaves"]} leaves compared. Listing limited to 300 rows per kind.</p>'
+            + qualification_table('re-run comparison', RERUN_VERSION))
     return report_document(rec['name'] + ' · Re-run', body)

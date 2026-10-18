@@ -461,6 +461,11 @@
      "versions": "0.96"
     },
     {
+     "status": "done",
+     "title": "Report integrity: recorded text verbatim, qualification in every report (E-03)",
+     "versions": "0.96.1"
+    },
+    {
      "status": "next",
      "title": "Queued studies and single sign-on",
      "versions": "0.97"

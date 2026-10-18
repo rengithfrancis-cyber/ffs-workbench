@@ -14,7 +14,6 @@ from uuid import uuid4
 
 from fastapi.testclient import TestClient
 
-from backend import display
 from backend.app import create_app
 from backend.ffs.engine import UnsupportedGeometry
 from backend.ffs.examples import EXAMPLES
@@ -187,7 +186,7 @@ class DemethanizerWorkflowTests(unittest.TestCase):
                 self.assertEqual(restarted.get('/api/assessments/'+record['id']).json(), record)
                 report = restarted.get('/api/assessments/'+record['id']+'/report')
                 self.assertEqual(report.status_code, 200)
-                self.assertIn(display.clean(EXAMPLES[key]['source']), report.text)
+                self.assertIn(EXAMPLES[key]['source'], report.text)
                 self.assertEqual(restarted.get('/api/studies/'+archive['id']).json(), archive)
             self.assertEqual(archive['preview'], expected)
 

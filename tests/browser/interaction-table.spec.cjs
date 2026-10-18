@@ -23,8 +23,7 @@ test('automatic Table 9.3 is explicit, traceable, unit equivalent and handles ze
   const original=await runCurrent(page);
   expect(original.fad.points[0].xi).toBeCloseTo(1.1012178062089588,13);
   expect(original.fad.points[0].xi_lookup.source.publication_status).toBe('unverified');
-  await expect(page.locator('#interaction-trace')).toContainText('Table 9.3');
-  await expect(page.locator('#interaction-trace')).not.toContainText('publication status unverified');
+  await expect(page.locator('#interaction-trace')).toContainText('publication status unverified');
   await tab(page,'Assessment');await page.locator('#pressure').fill('280');
   const changed=await runCurrent(page);expect(changed.fad.complete).toBe(true);
   expect(changed.fad.points[0].xi).not.toBe(original.fad.points[0].xi);
@@ -61,7 +60,7 @@ test('automatic study saves lookup corners and prints archived provenance withou
   await expect(report.locator('body')).toContainText('Recorded Table 9.3 lookup');
   await expect(report.locator('body')).toContainText('Corner Lr');
   await expect(report.locator('body')).toContainText(preview.cases[0].result.fad.points[0].xi_lookup.dataset_sha256);
-  await expect(report.locator('body')).not.toContainText('FOR ASME COMMITTEE USE ONLY');
+  await expect(report.locator('body')).toContainText('FOR ASME COMMITTEE USE ONLY');
   await report.emulateMedia({media:'print'});
   const pdf=await report.pdf({path:testInfo.outputPath('automatic-study-report.pdf'),format:'A4',printBackground:true});
   await testInfo.attach('printed-automatic-study-report',{body:pdf,contentType:'application/pdf'});

@@ -1,6 +1,10 @@
 """Reports render saved evidence only; opening a report never reruns the engine."""
 from html import escape
 
+from .report_qualification import qualification_table
+
+RUN_REPORT_VERSION = '1.1.0'  # 1.1.0: source and method qualification block (0.96.1, E-03); earlier saved-run reports carried no version
+
 
 # Display labels for recorded paired reference-stress evidence; keys stay as archived.
 REFERENCE_LABELS = {
@@ -251,6 +255,7 @@ def calculation_evidence(request, result):
             ('Mode / equation', pressure_evidence['mode']+' / '+pressure_evidence['equation']),
             ('Source PDF page', pressure_evidence['pdf_page']),
             ('Source PDF SHA-256', source['sha256']),
+            ('Publication status', source['publication_status']),
             ('Reference-stress branch', pressure_evidence['branch']),
             ('Reference equations', ', '.join(pressure_evidence['reference_equations'])),
             ('Reference PDF pages', ', '.join(map(str, pressure_evidence['reference_pdf_pages']))),
@@ -273,6 +278,7 @@ def calculation_evidence(request, result):
                 ('Dataset / version', lookup['dataset_id']+' / '+lookup['dataset_version']),
                 ('Dataset SHA-256', lookup['dataset_sha256']), ('Column', lookup['column']),
                 ('Source pages', '–'.join(map(str, lookup['source']['pdf_pages']))+' (table range)'),
+                ('Publication status', lookup['source']['publication_status']),
                 ('Interpolation', lookup['interpolation']), ('Verification', lookup['verification']),
                 ('Requested t/Ri, a/c, a/t', ', '.join(number(lookup['requested'][k]) for k in lookup['axis_order'])),
                 ('Evaluated t/Ri, a/c, a/t', ', '.join(number(lookup['evaluated'][k]) for k in lookup['axis_order']))])
@@ -639,6 +645,7 @@ def calculation_evidence(request, result):
                 ('Dataset', lookup['dataset_id']), ('Dataset version', lookup['dataset_version']),
                 ('Dataset SHA-256', lookup['dataset_sha256']), ('Source PDF SHA-256', source['sha256']),
                 ('Source pages', '–'.join(map(str, source['pdf_pages']))+' (table range)'),
+                ('Publication status', source['publication_status']), ('Publication note', source['publication_note']),
                 ('Interpolation', lookup['interpolation']), ('Axis convention', lookup['axis_convention']),
                 ('Numerically snapped axes', ', '.join(lookup['snapped_axes']) or 'None'),
                 ('Snap tolerance', f"relative {lookup['snap_tolerance']['relative']}; absolute {lookup['snap_tolerance']['absolute']}"),
@@ -676,6 +683,7 @@ def calculation_evidence(request, result):
                 ('Dataset SHA-256', lookup['dataset_sha256']),
                 ('Source SHA-256', source['sha256']),
                 ('Source page', source['table']+' · printed '+source['printed_page']+' · PDF '+str(source['pdf_page'])),
+                ('Publication status', source['publication_status']+' · '+source['visible_footer']),
                 ('Interpolation', lookup['interpolation']),
                 ('Requested Lr / X', str(lookup['requested']['lr'])+' / '+str(lookup['requested']['x'])),
                 ('Evaluated Lr / X', str(lookup['evaluated']['lr'])+' / '+str(lookup['evaluated']['x'])),
@@ -744,6 +752,6 @@ This record evaluates a selected cylinder solution branch using recorded coeffic
 <h2>Run provenance</h2>{table(('Field','Recorded value'), metadata)}
 <h2>Assessment basis</h2>{table(('Field','Recorded value'), basis_rows) if basis_rows else '<p>No project basis was recorded for this standalone snapshot.</p>'}
 <p class="muted">Basis statements are user-entered evidence notes; the engine has not verified them.</p>
-{calculation_evidence(request, result)}{comments_appendix(comments)}<footer>Rendered from immutable saved run {text(record['id'])}. No calculation was rerun to create this report. The fingerprint identifies calculation inputs and coefficients; it is not a review signature.</footer>
+{calculation_evidence(request, result)}{comments_appendix(comments)}{qualification_table('saved-run report', RUN_REPORT_VERSION)}<footer>Rendered from immutable saved run {text(record['id'])}. No calculation was rerun to create this report. The fingerprint identifies calculation inputs and coefficients; it is not a review signature.</footer>
 '''
     return report_document(record['name']+' · Calculation record', body)

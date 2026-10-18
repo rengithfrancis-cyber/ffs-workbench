@@ -29,8 +29,7 @@ test('fatigue growth runs from the current assessment, stops at limits and clear
   expect(long.remaining_life.comparison.criterion).toBe(long.cycles>=8000?'numerically_met':'not_met');
   await expect(page.locator('#growth-life')).toContainText('Level 3');
   await expect(page.locator('#growth-life')).toContainText('Disposition: not evaluated');
-  await expect(page.locator('#growth-summary')).toContainText('9F.5/9F.5M');
-  await expect(page.locator('#growth-summary')).not.toContainText('PDF 920');
+  await expect(page.locator('#growth-summary')).toContainText('9F.5/9F.5M (PDF 920)');
   await testInfo.attach('fatigue-growth',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
   await tab(page,'Assessment');await page.locator('#pressure').fill('300');await page.locator('#pressure').dispatchEvent('input');
   await tab(page,'Fatigue growth · 9F.5');

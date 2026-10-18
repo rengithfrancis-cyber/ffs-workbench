@@ -5,8 +5,7 @@ test('flaw figure follows the selected crack and the saved run opens an engineer
   const figure=page.locator('#flaw-figure');
   await expect(figure).toHaveAttribute('data-state','ready');
   await expect(figure).toHaveAttribute('data-figure','9B.15');await expect(figure).toHaveAttribute('data-solution','KCSCLE2');
-  await expect(page.locator('#flaw-figure-card')).toContainText('Figure 9B.15');
-  await expect(page.locator('#flaw-figure-card')).not.toContainText('PDF 759');
+  await expect(page.locator('#flaw-figure-card')).toContainText('Figure 9B.15 · PDF 759');
   await tab(page,'Method & coefficients');
   await page.locator('#coefficient-mode').selectOption('table_9b');await page.locator('#interaction-mode').selectOption('table_9_3');
   await tab(page,'Assessment');
@@ -53,7 +52,8 @@ test('home project card opens the project engineering report with flaw and study
   const link=page.locator(`[data-project-report="${project.id}"]`);await expect(link).toBeVisible();
   const [report]=await Promise.all([context.waitForEvent('page'),link.click()]);
   await expect(report.locator('h1')).toHaveText('Figure report project');
-  await expect(report.locator('.toc a')).toHaveCount(1);await expect(report.locator('h2.flaw')).toHaveText('Crack-Like Flaw #CD1-1');
+  await expect(report.locator('.toc a')).toHaveCount(2);await expect(report.locator('h2.flaw')).toHaveText('Crack-Like Flaw #CD1-1');
+  await expect(report.locator('.toc a').last()).toContainText('Source and Method Qualification');
   await expect(report.locator('body')).toContainText('0.8414');
   await report.close();
 });

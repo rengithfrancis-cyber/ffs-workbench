@@ -303,7 +303,7 @@ class ReportBasisTests(unittest.TestCase):
         html = self.report(self.save(body, 'FW-basis', basis))
         for needle in ('Annex 9D through-thickness distribution (9.3.4.3(c))', 'Clause 9D.11.1.1', '9D.49, 9D.50', 'Residual yield strength',
                        '50,000 psi', 'Eq. 9D.2', 'x = 0 at the weld-toe (cracked) surface', 'Polynomial fit', 'Equivalent membrane, bending',
-                       'equivalent membrane', 'the Eq. 9B.250 operators applied to the residual stress', 'API 579-1:2021 Annex 9D',
+                       'equivalent membrane', 'the Eq. 9B.250 operators applied to the residual stress', 'Supplied 2021 Annex 9D, PDF 822',
                        'fracture toughness data for the component (9.4.3.2 STEP 4', 'CTOD tests on the plate heat, report MT-7', 'worked equations reproduced from the record'):
             self.assertIn(needle, html)
         self.assertNotIn('supplied by the user', html)

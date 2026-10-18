@@ -45,29 +45,8 @@ async function api(path, options = {}) {
   }
   return data;
 }
-// 0.96.0 (EDR-H33): the display rules (backend/ffs/data/display_rules.json) give engineering-firm users clinical references: register
-// IDs and page numbers of one PDF copy are dropped and the source-status caveats are stated once, on the Verification page.
-let displayRules=null;
-function displayClean(text){
-  if(typeof text!=='string')return text;
-  if(!displayRules&&state.journey?.display_rules)displayRules=state.journey.display_rules.map(([p,r])=>[new RegExp(p,'g'),r]);
-  for(const [p,r] of displayRules||[])text=text.replace(p,r);
-  return text;
-}
-// Text written after a render (figure captions, tool results, status updates) is cleaned as it appears. Only text nodes change;
-// input values and the records themselves are untouched.
-function cleanTextNodes(root){
-  if(!displayRules)return;
-  if(root.nodeType===3){const t=displayClean(root.nodeValue);if(t!==root.nodeValue)root.nodeValue=t;return;}
-  if(root.nodeType!==1||root.closest?.('textarea,script,style'))return;
-  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
-  for(let n=walker.nextNode();n;n=walker.nextNode()){const t=displayClean(n.nodeValue);if(t!==n.nodeValue)n.nodeValue=t;}
-}
-if(typeof MutationObserver!=='undefined'&&typeof document!=='undefined')new MutationObserver(records=>{
-  for(const r of records){if(r.type==='characterData')cleanTextNodes(r.target);else r.addedNodes.forEach(cleanTextNodes);}
-}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 function showError(error) {
-  $('#error').hidden=false;$('#error').textContent=displayClean(error.message);
+  $('#error').hidden=false;$('#error').textContent=(error.message);
   const dialog=$('dialog[open]');
   if(dialog){
     let note=dialog.querySelector('.dialog-error');
@@ -76,12 +55,12 @@ function showError(error) {
       const heading=dialog.querySelector('h2');
       if(heading)heading.after(note);else dialog.querySelector('form').prepend(note);
     }
-    note.hidden=false;note.textContent=displayClean(error.message);
+    note.hidden=false;note.textContent=(error.message);
     note.scrollIntoView({block:'nearest',inline:'nearest'});
   }
 }
 function clearError() { $('#error').hidden=true;document.querySelectorAll('.dialog-error').forEach(e=>e.hidden=true); }
-function status(message) { $('#status').textContent=displayClean(message); }
+function status(message) { $('#status').textContent=(message); }
 function requestPayload() { return {example_id:state.example.id, inputs:clone(state.inputs),coefficients:clone(state.coefficients),fad:clone(state.fad),pressure_reference:state.pressureReference,pressure_sif:state.pressureSif,...(state.crackLength==='infinite'?{crack_length:'infinite'}:{}),...(state.crackType==='through_wall'?{crack_type:'through_wall'}:{}),...(state.circumferential?{circumferential:circPayload()}:{}),...(state.sphere?{sphere:sphPayload()}:{}),...(state.plate?{plate:pltPayload()}:{}),...(state.embedded?{embedded:embPayload()}:{}),...(state.nozzle?{nozzle:nozPayload()}:{}),...(state.bar?{bar:barPayload()}:{}),...(state.ring?{ring:ringPayload()}:{}),...(state.fillet?{fillet:fwPayload()}:{}),...(state.teeJunction?{tee_junction:clone(state.teeJunction)}:{}),...(state.materialReference?{material_reference:clone(state.materialReference)}:{}),...(state.loadCases&&state.loadCases.cases.length?{load_cases:loadCasesPayload()}:{}),...(state.tearing?{ductile_tearing:tearingPayload()}:{}),...(state.level3?{level3:{...clone(state.level3),study_id:state.level3.study_id||null,tearing_fad:state.level3.method==='D'?(state.fadCurve?'B':'A'):null}}:{}),...(state.solutionSelection&&state.solutionSelection.chosen&&(state.solutionSelection.reason||'').trim()&&routeUnchanged()?{solution_selection:{declaration:clone(state.solutionSelection.declaration),chosen:state.solutionSelection.chosen,reason:state.solutionSelection.reason}}:{}),...(state.remainingLife?.enabled?{remaining_life:rlPayload()}:{}),...(state.lbbOptions?{lbb:clone(state.lbbOptions)}:{}),...(state.component?{component:clone(state.component)}:{}),...(state.primaryProfile?{primary_profile:clone(state.primaryProfile)}:{}),...(state.fadCurve?{fad_curve:fadCurvePayload()}:{}),characterization:clone(state.characterization),material:clone(state.material),stress_profiles:clone(state.profiles),applicability:clone(state.applicability)}; }
 
 function outsideExample() { return state.example?.surface==='outside'; }
@@ -784,7 +763,7 @@ function render() {
   if(state.tab!=='studies'&&state.savedOpenBusy)cancelSavedOpen();
   updateHeader();
   document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===state.tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});
-  $('#view').innerHTML=displayClean(journeyStrip()+samplePanel()+({assessment:assessmentView,applicability:applicabilityView,basis:basisView,toolruns:toolRunsView,method:methodView,properties:()=>propertiesView()+componentView(),level1:level1View,circumferential:circView,sphere:sphView,plate:plView,hole:phView,embedded:emView,nozzle:nzView,bar:brView,ring:rgView,fillet:fwView,weightfn:wfView,trace:traceView,compare:compareView,studies:studiesView,remaining:remainingLifeView,coa:coaView,growth:growthView,infinite:infiniteView,throughwall:throughWallView,lbb:lbbView,library:libraryView,plan:planView}[state.tab])());
+  $('#view').innerHTML=(journeyStrip()+samplePanel()+({assessment:assessmentView,applicability:applicabilityView,basis:basisView,toolruns:toolRunsView,method:methodView,properties:()=>propertiesView()+componentView(),level1:level1View,circumferential:circView,sphere:sphView,plate:plView,hole:phView,embedded:emView,nozzle:nzView,bar:brView,ring:rgView,fillet:fwView,weightfn:wfView,trace:traceView,compare:compareView,studies:studiesView,remaining:remainingLifeView,coa:coaView,growth:growthView,infinite:infiniteView,throughwall:throughWallView,lbb:lbbView,library:libraryView,plan:planView}[state.tab])());
   if (state.tab==='assessment') {bindForm();bindPrimaryProfile();loadFlawFigure();}
   if (state.tab==='applicability') bindApplicability();
   if (state.tab==='basis') bindBasis();
@@ -966,7 +945,7 @@ function renderHome() {
       ${!drafts.length&&!runs.length?'<p class="plain-note">No assessments yet.</p>':''}${p.archived_at?'':`<div class="project-actions"><button type="button" class="button" data-new-assessment="${p.id}">+ New assessment</button></div>`}</article>`;
   };
   const recent=state.runs.slice(0,6);
-  $('#home').innerHTML=displayClean(`<div class="home-hero"><div><div class="eyebrow">${esc(state.workspace.demo?'DEMO WORKSPACE':'WORKSPACE')}</div><h1>${esc(state.workspace.name||'Local workspace')}</h1><p class="subtitle">Crack-like flaw assessments to API 579-1/ASME FFS-1:2021 Part 9: stress intensity, reference stress, failure assessment diagram, fatigue growth and leak-before-break, with every source and assumption recorded.</p></div><div class="heading-actions"><button type="button" class="button" id="home-example">Open an example</button><button type="button" class="button" id="home-new-project">+ New project</button><button type="button" class="button primary" id="home-new-assessment">+ New assessment</button></div></div>
+  $('#home').innerHTML=(`<div class="home-hero"><div><div class="eyebrow">${esc(state.workspace.demo?'DEMO WORKSPACE':'WORKSPACE')}</div><h1>${esc(state.workspace.name||'Local workspace')}</h1><p class="subtitle">Crack-like flaw assessments to API 579-1/ASME FFS-1:2021 Part 9: stress intensity, reference stress, failure assessment diagram, fatigue growth and leak-before-break, with every source and assumption recorded.</p></div><div class="heading-actions"><button type="button" class="button" id="home-example">Open an example</button><button type="button" class="button" id="home-new-project">+ New project</button><button type="button" class="button primary" id="home-new-assessment">+ New assessment</button></div></div>
   <div class="status-strip"><span class="status-chip">API 579-1 Part 9</span><span>Level 2 crack-like flaw calculations to API 579-1/ASME FFS-1:2021 Part 9, with every source and assumption recorded. The fitness-for-service decision remains with the assessing engineer.</span><button type="button" class="link-button" data-open-development>Verification <span class="version">v${esc((state.workspace.application_version||'').split('.').slice(0,2).join('.'))}</span></button></div>
   ${tourDismissed()?'':`<div class="card getting-started" id="getting-started"><div class="card-head"><h2>Getting started</h2><button type="button" class="link-button" id="tour-dismiss">Got it, hide this</button></div><div class="card-body"><ol><li><b>1 · New assessment</b>Choose the project, describe the flaw (component, crack, surface, loading) and pick the solution the guide offers. No example needed.</li><li><b>2 · Enter what the solution needs</b>Only its inputs are shown; the list at the top says what is still missing and where.</li><li><b>3 · Run, check applicability, save</b>⌘/Ctrl+Enter runs; the Applicability tab lists what must be declared; a saved run is recalculated by the server and can no longer be changed.</li><li><b>4 · Report and review</b>Print the engineering report, compare runs, build parametric studies, and read the engineering basis under Verification &amp; administration.</li></ol></div></div>`}
   ${(()=>{const p=storedPending();return p&&!state.pending?`<div class="card resume-card" id="pending-card"><div class="card-body"><b>Unsaved new assessment:</b> ${esc(p.title||'Untitled')} <small>${esc(projectName(p.pending?.project_id)||'')} · kept in this browser since ${esc(new Date(p.saved_at).toLocaleString())}</small><div class="method-actions"><button type="button" class="button primary" id="resume-pending">Resume</button><button type="button" class="link-button" id="discard-pending">Discard</button></div></div></div>`:'';})()}
@@ -1416,7 +1395,7 @@ function renderStart(){
   const list=!g?'<p class="plain-note">Finding the solutions for this flaw…</p>':cands.length?cands.map(c=>`<label class="start-candidate ${startable(c)?'':'disabled'}"><input type="radio" name="start-route" value="${esc(c.id)}" ${s.chosen===c.id?'checked':''} ${startable(c)?'':'disabled'}><span><b>${esc(c.title)}</b>${first&&c.id===first.id?' <span class="chip">RECOMMENDED</span>':''}${startable(c)?'':` <span class="chip amber">${reproductionOnly(c)?'REPORT REPRODUCTION ONLY':esc(word[c.status]||c.status)}</span>`}
       <small>${c.solutions.map(x=>`${esc(x.code)} (${esc(x.clause||'—')})`).join('; ')}${c.solutions[0]?` · ${esc(c.solutions[0].title)}`:''}</small>${c.note?`<small>${esc(c.note)}</small>`:''}${reproductionOnly(c)?'<small>Available as the Demethanizer report templates under Open an example; a general outside-surface basis is not implemented.</small>':''}</span></label>`).join('')
     :`<p class="plain-note">${esc(g.empty_reason||'No solution is offered for this combination.')}</p>`;
-  $('#start-form').innerHTML=displayClean(`<div class="eyebrow">NEW ASSESSMENT</div><h2 id="start-title">Start an assessment</h2>
+  $('#start-form').innerHTML=(`<div class="eyebrow">NEW ASSESSMENT</div><h2 id="start-title">Start an assessment</h2>
     <p class="plain-note">Describe the flaw; the workbench offers the Annex 9B solutions for it and opens the form with only the inputs that solution needs. Nothing is saved until the first run.</p>
     <h3 class="section-title"><span class="section-number">1</span>Where it belongs</h3>
     <div class="field-grid"><div><label for="start-project">Project</label><select id="start-project">${state.projects.map(p=>`<option value="${p.id}" ${s.project_id===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}<option value="__new" ${s.project_id==='__new'?'selected':''}>+ New project…</option></select></div>
@@ -3406,7 +3385,6 @@ window.addEventListener('beforeunload',event=>{if(state.dirty){event.preventDefa
 try {
   state.catalog=await api('/api/catalog');
   try{state.journey=await api('/api/journey');}catch(e){state.journey=null;}
-  displayClean('');if(displayRules)cleanTextNodes(document.body);
   await Promise.all([loadTemplates(),loadPolicy()]);
   await refreshWorkspace();
   renderNav();setMode('home');renderHome();status('Ready · choose a project, an assessment or an example');
