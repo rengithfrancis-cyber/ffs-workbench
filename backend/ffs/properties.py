@@ -5,7 +5,7 @@ recorded user evidence, not an automated material or weld applicability decision
 """
 import math
 
-from .examples import EXAMPLES
+from .examples import ROUTES
 from .master_curve import DELTA_T0, charpy_t28, master_curve_kjc, option_a_t0, t0_from_charpy_reference, t0_from_toughness_test
 from .residual_9d import annex_9d_profile
 from .units import MPA_PER_PSI, MPA_ROOT_M_PER_PSI_ROOT_IN, MM_PER_INCH
@@ -164,7 +164,7 @@ def estimated_toughness(material, values, si):
 
 
 def resolve_properties(request, values, method):
-    example = EXAMPLES[request.example_id]
+    example = ROUTES[request.example_id]
     outside = example['surface'] == 'outside'
     if outside:
         if not all(math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-10)

@@ -1,0 +1,63 @@
+"""What an assessment still needs before it can run (0.94.0, W3). The answer comes from the request model itself, so the list the form
+shows is exactly what the calculation would refuse; each item names the input in words and the tab where it is entered."""
+from pydantic import ValidationError
+
+from .models import CalculationRequest
+from .journey import step_of
+from .relevance import OPTIONAL, input_relevance
+
+TABS = {'inputs': 'assessment', 'material': 'properties', 'stress_profiles': 'properties', 'component': 'properties',
+        'applicability': 'applicability', 'remaining_life': 'remaining', 'load_cases': 'assessment'}
+TAB_NAMES = {'assessment': 'Assessment', 'method': 'Method & coefficients', 'properties': 'Material & stress',
+             'applicability': 'Applicability', 'remaining': 'Remaining life'}
+NAMES = {'inside_radius': 'Inside radius, Ri', 'thickness': 'Thickness, t', 'depth': 'Crack depth, a', 'half_length': 'Crack half-length, c',
+         'pressure': 'Pressure', 'residual_stress': 'Uniform residual stress', 'yield_strength': 'Yield strength', 'toughness': 'Fracture toughness',
+         'temperature': 'Assessment temperature', 'primary_stress': 'Primary stress coefficients', 'weld_toe_radius': 'Weld-toe radius, rw',
+         'attachment_length': 'Attachment footprint length, L', 'ring_area': 'Ring cross-section area', 'nozzle_thickness': 'Nozzle wall thickness',
+         'nozzle_diameter': 'Nozzle inside diameter', 'd1': 'Distance from the surface to the crack, d1', 'stress_source': 'Source of the stresses',
+         'reference_temperature': 'Reference temperature, Tref', 'reference_source': 'Source of Tref', 'source': 'Source', 'yield_strength_9d': 'Yield strength for Annex 9D'}
+GROUPS = {'fillet': 'Fillet weld', 'ring': 'Ring', 'bar': 'Bar or bolt', 'nozzle': 'Nozzle', 'embedded': 'Embedded crack', 'plate': 'Plate',
+          'sphere': 'Sphere', 'circumferential': 'Circumferential crack', 'material': 'Toughness', 'stress_profiles': 'Stress profile',
+          'component': 'Component check', 'remaining_life': 'Remaining life', 'load_cases': 'Load cases', 'solution_selection': 'Solution selection'}
+
+
+def _name(loc):
+    keys = [k for k in loc if isinstance(k, str)]
+    leaf = keys[-1] if keys else ''
+    name = NAMES.get(leaf) or leaf.replace('_', ' ').capitalize()
+    group = GROUPS.get(keys[0]) if keys and keys[0] != 'inputs' else None
+    return f'{group}: {name}' if group and leaf != keys[0] else name
+
+
+def request_check(body):
+    try:
+        CalculationRequest.model_validate(body)
+        return {'complete': True, 'items': []}
+    except ValidationError as exc:
+        items = []
+        for error in exc.errors():
+            loc = [k for k in error['loc'] if not (isinstance(k, str) and k in ('function-after', 'tagged-union'))]
+            message = str(error['msg']).removeprefix('Value error, ')
+            if not loc:                                        # a rule over the whole request (e.g. a blank input the route uses)
+                tab = 'assessment' if message.startswith('Enter ') else 'method'
+                items.append({'label': message, 'message': message, 'tab': tab, 'tab_name': TAB_NAMES[tab], 'loc': []})
+                continue
+            tab = TABS.get(str(loc[0]), 'method')
+            blank = error['type'] in ('missing', 'float_type', 'string_type', 'string_too_short') and error.get('input') in (None, '')
+            items.append({'label': _name(loc), 'message': 'required' if blank else message, 'tab': tab, 'tab_name': TAB_NAMES[tab],
+                          'loc': [str(k) for k in loc]})
+        # Blank inputs the route uses are listed at once (the model reports them only after every field error is fixed).
+        inputs = body.get('inputs') if isinstance(body, dict) else None
+        if isinstance(inputs, dict):
+            try:
+                used = input_relevance(body)['fields']
+            except Exception:  # noqa: BLE001 — a request too incomplete for the relevance rules lists only its field errors
+                used = {}
+            listed = {tuple(i['loc']) for i in items}
+            for f in OPTIONAL:
+                if inputs.get(f) is None and used.get(f, {}).get('used') and ('inputs', f) not in listed:
+                    items.append({'label': NAMES[f], 'message': 'required', 'tab': 'assessment', 'tab_name': TAB_NAMES['assessment'], 'loc': ['inputs', f]})
+            items = [i for i in items if not (i['loc'] == [] and i['message'].startswith('Enter '))]
+        for item in items:
+            item['step'] = step_of(item['loc']) if item['loc'] else 'geometry'
+        return {'complete': False, 'items': items}

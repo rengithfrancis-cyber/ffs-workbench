@@ -446,9 +446,14 @@
      "versions": "0.93–0.93.1"
     },
     {
+     "status": "done",
+     "title": "First-time user journey: assessments from scratch, step guide, sample projects",
+     "versions": "0.94"
+    },
+    {
      "status": "next",
      "title": "Queued studies and single sign-on",
-     "versions": "0.94"
+     "versions": "0.95"
     }
    ]
   },

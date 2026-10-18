@@ -68,8 +68,8 @@ def table_for(request):
         return 'plate', None
     if request.circumferential is not None:
         return ('circumferential_internal' if request.circumferential.surface == 'inside' else 'circumferential_external'), request.inputs.thickness/request.inputs.inside_radius
-    from .examples import EXAMPLES
-    surface = EXAMPLES[request.example_id]['surface']
+    from .examples import ROUTES
+    surface = ROUTES[request.example_id]['surface']
     return ('axial_internal' if surface == 'inside' else 'axial_external'), request.inputs.thickness/request.inputs.inside_radius
 
 

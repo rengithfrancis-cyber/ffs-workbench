@@ -580,24 +580,26 @@ class StressProfiles(BaseModel):
 class Inputs(BaseModel):
     model_config = ConfigDict(extra="forbid")
     unit_system: Literal["US", "SI"]
-    inside_radius: Positive
+    # 0.94.0 (EDR-H31): an input the selected route does not use may be blank (None); the record then holds no invented value.
+    # relevance.complete_inputs refuses a blank the route uses and supplies neutral values for the calculation only.
+    inside_radius: Positive | None
     thickness: Positive
-    depth: Positive
-    half_length: Positive
-    pressure: Nonnegative
+    depth: Positive | None
+    half_length: Positive | None
+    pressure: Nonnegative | None
     primary_stress: list[Number] = Field(min_length=5, max_length=5)
-    residual_stress: Nonnegative
+    residual_stress: Nonnegative | None
     yield_strength: Positive
-    toughness: Positive
-    temperature: Number
+    toughness: Positive | None
+    temperature: Number | None
 
     @model_validator(mode="after")
     def check_geometry(self):
-        if self.depth >= self.thickness:
+        if self.depth is not None and self.depth >= self.thickness:
             raise ValueError("Surface crack depth must be less than the assessment wall thickness.")
-        if self.depth > self.half_length:
+        if self.depth is not None and self.half_length is not None and self.depth > self.half_length:
             raise ValueError("This prototype supports a/c <= 1 only.")
-        if self.temperature < (-459.67 if self.unit_system == "US" else -273.15):
+        if self.temperature is not None and self.temperature < (-459.67 if self.unit_system == "US" else -273.15):
             raise ValueError("Temperature cannot be below absolute zero.")
         return self
 
@@ -1797,7 +1799,7 @@ class MaterialReference(BaseModel):
 
 class CalculationRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    example_id: Literal["sample-9-5", "demethanizer-cd1-1", "demethanizer-ab1-1",
+    example_id: Literal["new-pressure", "new-stress", "sample-9-5", "demethanizer-cd1-1", "demethanizer-ab1-1",
                         "demethanizer-cd2-1", "demethanizer-ab2-1", "demethanizer-cd1-2",
                         "demethanizer-cd2-2", "demethanizer-ab1-2", "demethanizer-ab2-2"]
     inputs: Inputs
@@ -1831,6 +1833,13 @@ class CalculationRequest(BaseModel):
                         Field(discriminator='mode')] = Field(default_factory=SuppliedToughness)
     stress_profiles: StressProfiles = Field(default_factory=StressProfiles)
     applicability: ApplicabilityOptions = Field(default_factory=ApplicabilityOptions)
+
+    @model_validator(mode='after')
+    def blank_inputs_the_route_uses(self):
+        # 0.94.0: a blank input is allowed only where the selected route does not use it ("Enter the pressure: …" otherwise).
+        from .relevance import complete_inputs
+        complete_inputs(self)
+        return self
 
 
 class SaveRequest(CalculationRequest):

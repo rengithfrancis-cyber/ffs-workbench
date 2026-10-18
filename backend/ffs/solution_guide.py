@@ -3,7 +3,7 @@ and loading to the Annex 9B stress intensity solutions (with their Annex 9C refe
 stress clause. The guide lists every candidate with its status; the user chooses and the record states the alternatives.
 Solution titles and clauses come from the coverage inventory, not from this module."""
 from .coverage import _inventory
-from .examples import EXAMPLES
+from .examples import ROUTES
 
 GUIDE_VERSION = '1.1.0'
 LOADINGS = ('pressure', 'membrane_bending', 'polynomial', 'force_moment')
@@ -286,7 +286,7 @@ def route_of(request):
         c = request.circumferential
         r.update(orientation='circumferential', crack_type='surface', shape=c.shape, surface=c.surface, loading=c.loading)
     else:
-        ex = EXAMPLES[request.example_id]
+        ex = ROUTES[request.example_id]
         r.update(orientation='longitudinal', crack_type=request.crack_type, crack_length=request.crack_length, surface=ex['surface'], template_method=ex['method'])
     return r
 

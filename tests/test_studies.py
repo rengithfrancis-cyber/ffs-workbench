@@ -246,6 +246,10 @@ class StudyApiTests(unittest.TestCase):
             data['cases'][1]['calculation']['inputs']['pressure'] = value
             response = self.client.post('/api/studies/preview', content=json.dumps(data), headers={'Content-Type': 'application/json'})
             self.assertEqual(response.status_code, 422, response.text)
+            if value is None:   # 0.94.0: a blank is refused for the route that uses it, at the calculation level
+                self.assertEqual(response.json()['detail'][0]['loc'], ['body', 'cases', 1, 'calculation'])
+                self.assertIn('Enter the pressure', response.json()['detail'][0]['msg'])
+                continue
             self.assertEqual(response.json()['detail'][0]['loc'], ['body', 'cases', 1, 'calculation', 'inputs', 'pressure'])
             self.assertNotIn('input', response.json()['detail'][0])
         self.assertEqual(self.client.get('/api/assessments').json(), [])

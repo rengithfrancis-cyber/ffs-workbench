@@ -1,0 +1,33 @@
+const {test,expect}=require('./fixtures.cjs');
+const samples=require('../../backend/ffs/data/samples.json').samples;
+const busy=page=>expect(page.locator('body')).toHaveAttribute('aria-busy','false');
+
+// 0.94.0 (EDR-H31): every sample project is completed from a blank start by following the step guide and the sample panel, and the
+// run matches the sample (the demo workspace record). Several samples share one browser session, as a user working through them would.
+const groups=[];for(let i=0;i<samples.length;i+=6)groups.push(samples.slice(i,i+6));
+for(const [n,group] of groups.entries()){
+  test(`sample projects ${n*6+1}–${n*6+group.length} are completed from a blank start and match their samples`,async({page})=>{
+    test.setTimeout(240000);
+    await page.goto('/');await busy(page);
+    for(const s of group){
+      await page.locator('#go-home').click().catch(()=>{});await busy(page);
+      await page.locator(`[data-sample="${s.id}"]`).click();
+      await expect(page.locator('#start-dialog')).toHaveJSProperty('open',true);
+      await expect(page.locator(`input[name="start-route"][value="${s.route}"]`)).toBeChecked();
+      await expect(page.locator('#start-title-input')).toHaveValue(s.name);
+      await page.locator('#start-submit').click();await busy(page);
+      await expect(page.locator('#journey')).toBeVisible();
+      await expect(page.locator('#sample-panel')).toContainText(s.name);
+      for(let guard=0;guard<12;guard++){
+        if(await page.locator('#sample-fill').count()){await page.locator('#sample-fill').click();await busy(page);}
+        await page.waitForLoadState('networkidle');await busy(page);
+        const runButton=page.locator('#journey [data-journey-run]');
+        if(await runButton.count()){await runButton.click();break;}
+        await page.locator('#journey .journey-help [data-step]').click();await busy(page);
+      }
+      await busy(page);
+      await expect(page.locator('#sample-verdict'),s.name).toContainText('Your result matches the sample');
+      await expect(page.locator('#draft-status')).toContainText('Draft revision');
+    }
+  });
+}

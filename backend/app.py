@@ -10,7 +10,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from .ffs import ENGINE_VERSION
 from .ffs.engine import calculate, fad_ordinate
-from .ffs.examples import ANNEXES, demethanizer_inventory, list_examples
+from .ffs.examples import ANNEXES, demethanizer_inventory, list_examples, list_families
 from .ffs.characterization import characterize
 from .ffs.coa import crack_opening_area
 from .ffs.infinite_crack import infinite_crack
@@ -46,7 +46,7 @@ from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_
 from .workspace_models import CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.93.1'
+APP_VERSION = '0.94.0'
 
 
 def development_versions():
@@ -111,6 +111,14 @@ def create_app(db_path=None):
                 return JSONResponse(status_code=401, content={'detail': 'The workspace policy requires sign-in; create the first account (an approver) to continue.'},
                                     headers={'Cache-Control': 'no-store'})
         return await call_next(http)
+
+    def validated_calculation(calculation):
+        # An incomplete form (0.94.0) is a 422 with the reasons, never a server error.
+        from pydantic import ValidationError
+        try:
+            return CalculationRequest.model_validate(calculation)
+        except ValidationError as exc:
+            raise HTTPException(422, '; '.join(str(e['msg']).removeprefix('Value error, ') for e in exc.errors())) from exc
 
     def actor_of(http):
         return getattr(http.state, 'actor', None)
@@ -283,7 +291,7 @@ def create_app(db_path=None):
 
     @app.post('/api/policy/check')
     def policy_check(request: ReviewFlagsRequest):
-        calc = CalculationRequest.model_validate(request.calculation)
+        calc = validated_calculation(request.calculation)
         return policy_checks(calc.model_dump(), request.basis or {})
 
     # ---- guided solution selection (0.88.0)
@@ -394,7 +402,7 @@ def create_app(db_path=None):
 
     @app.get("/api/catalog")
     def catalog():
-        return {"examples": list_examples(), "annexes": ANNEXES,
+        return {"examples": list_examples(), "families": list_families(), "annexes": ANNEXES,
                 "governing_source": dict(GOVERNING_SOURCE),
                 "coverage": coverage_summary(),
                 "demethanizer_cases": demethanizer_inventory(),
@@ -621,7 +629,7 @@ def create_app(db_path=None):
 
     @app.post('/api/review-flags')
     def review_flags_for(request: ReviewFlagsRequest):
-        calc = CalculationRequest.model_validate(request.calculation)
+        calc = validated_calculation(request.calculation)
         return {'review_flags': review_flags(calc.model_dump(), request.basis or {}), 'record_version': '1.0.0'}
 
     @app.get('/api/assessments/{assessment_id}/report', response_class=HTMLResponse)
@@ -1024,6 +1032,18 @@ def create_app(db_path=None):
         """0.93.0: which Assessment inputs the selected route uses; accepts the request as entered (may be incomplete)."""
         from .ffs.relevance import input_relevance
         return input_relevance(request)
+
+    @app.get('/api/journey')
+    def journey():
+        """0.94.0: the guided steps and the sample projects (every demo record, to recreate from a blank start)."""
+        from .ffs.journey import STEPS, samples
+        return {'steps': STEPS, 'samples': samples()}
+
+    @app.post('/api/request-check')
+    def request_check_endpoint(request: dict):
+        """0.94.0 (W3): what the request still needs before it can run, by the same validation the calculation applies."""
+        from .ffs.request_check import request_check
+        return request_check(request)
 
     # ---- Charpy sub-size conversion (0.92.0, 9F.2.2(b))
     from pydantic import BaseModel as _BM, ConfigDict as _CD, Field as _F

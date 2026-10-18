@@ -1,7 +1,7 @@
 """Which assessment inputs the selected route uses (0.93.0, EDR-H27). Works on the request as entered (a dict, possibly incomplete) so
 the form can grey out inputs that cannot affect the result. Every 'unused' rule is checked by perturbation on every route in
 tests/test_input_relevance.py: changing an unused input leaves Lr, Kr, the FAD status and the applicability result unchanged."""
-from .examples import EXAMPLES
+from .examples import ROUTES
 
 FIELDS = ('inside_radius', 'thickness', 'depth', 'half_length', 'pressure', 'residual_stress', 'yield_strength', 'toughness', 'temperature')
 TEMPERATURE_MODES = {'indexed_curve', 'master_curve', 'asme_viii', 'austenitic_table'}
@@ -18,7 +18,7 @@ def input_relevance(req):
     """{field: {'used': bool, 'reason': str}} for the Assessment inputs."""
     g = geometry(req)
     opt = req.get(g) or {}
-    ex = EXAMPLES.get(req.get('example_id'), {})
+    ex = ROUTES.get(req.get('example_id'), {})
     material = (req.get('material') or {}).get('mode', 'supplied')
     residual = ((req.get('stress_profiles') or {}).get('residual') or {}).get('mode', 'uniform')
     through_wall = (g == 'cylinder' and req.get('crack_type') == 'through_wall') or (g in ('plate', 'sphere') and opt.get('shape') == 'through_wall')
@@ -32,7 +32,9 @@ def input_relevance(req):
     def unused(f, why):
         out[f] = {'used': False, 'reason': why}
 
-    if g in ('plate', 'nozzle', 'bar', 'fillet') or (g == 'embedded' and opt.get('component', 'plate') == 'plate'):
+    # A nozzle in a shell keeps the radius: the Level 2 limit R/t ≥ 5 (9.2.2(e)(1)(ii)) checks it (0.94.0 correction, EDR-H31).
+    if (g in ('plate', 'bar', 'fillet') or (g == 'nozzle' and opt.get('shell') == 'plate')
+            or (g == 'embedded' and opt.get('component', 'plate') == 'plate')):
         unused('inside_radius', f'Not used by {label}: no shell radius enters its solution.')
     if g in ('plate', 'embedded', 'nozzle', 'bar', 'fillet'):
         unused('pressure', f'Not used by {label}: the primary stress is entered with the crack options (Method & coefficients).')
@@ -53,3 +55,41 @@ def input_relevance(req):
     if material not in TEMPERATURE_MODES and not req.get('component') and not req.get('remaining_life') and not req.get('load_cases'):
         unused('temperature', 'Not used by this toughness method; it is recorded with the assessment.')
     return {'geometry': g, 'fields': out, 'unused': [f for f, v in out.items() if not v['used']]}
+
+
+LABELS = {'inside_radius': 'the inside radius', 'depth': 'the crack depth', 'half_length': 'the crack half-length', 'pressure': 'the pressure',
+          'residual_stress': 'the uniform residual stress', 'toughness': 'the fracture toughness', 'temperature': 'the assessment temperature'}
+OPTIONAL = tuple(LABELS)
+
+
+import contextvars
+
+ENTERED = contextvars.ContextVar('entered_request', default=None)   # the request as entered, while its blanks are filled
+NEUTRAL_VARIANT = 0   # tests switch to 1 to prove the stand-ins never change a result
+
+
+def neutral_values(inputs, variant=0):
+    """Stand-ins for blank inputs the route does not use. They never reach a record; tests/test_new_assessment.py proves two different
+    sets give the identical result on every route."""
+    t, si, v = inputs.thickness, inputs.unit_system == 'SI', variant
+    c = inputs.half_length if inputs.half_length is not None else (1.0, 1.7)[v]*t
+    a = inputs.depth if inputs.depth is not None else (0.5, 0.3)[v]*min(t, c)
+    return {'inside_radius': (60.0, 37.0)[v]*t, 'depth': a, 'half_length': c,
+            'pressure': (0.0, 17.0 if si else 2466.0)[v], 'residual_stress': (0.0, 23.0 if si else 3336.0)[v],
+            'toughness': (110.0 if si else 100000.0, 61.0 if si else 55500.0)[v], 'temperature': (21.0 if si else 70.0, -29.0 if si else -20.0)[v]}
+
+
+def complete_inputs(request):
+    """The request with every blank input filled for calculation: refused when the route uses the blank input."""
+    inputs = request.inputs
+    blanks = [f for f in OPTIONAL if getattr(inputs, f) is None]
+    if not blanks:
+        return request
+    relevance = input_relevance(request.model_dump(mode='json'))['fields']
+    needed = [f for f in blanks if relevance[f]['used']]
+    if needed:
+        names = [LABELS[f] for f in needed]
+        listed = names[0] if len(names) == 1 else ', '.join(names[:-1]) + ' and ' + names[-1]
+        raise ValueError(f'Enter {listed}: the selected route uses {"it" if len(names) == 1 else "them"}.')
+    fill = neutral_values(inputs, NEUTRAL_VARIANT)
+    return request.model_copy(update={'inputs': inputs.model_copy(update={f: fill[f] for f in blanks})})

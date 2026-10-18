@@ -41,6 +41,8 @@ def resolve_coefficients(request: CalculationRequest, example, values):
         for key in ('inside_radius', 'thickness', 'depth', 'half_length'):
             if not math.isclose(values[key], example['inputs'][key], rel_tol=1e-9, abs_tol=1e-10):
                 raise UnsupportedGeometry('Outside-surface report reproduction requires the original geometry, including with manual coefficients. General outside-surface coordinates and domains remain unverified.')
+    if selection.mode == 'example' and example.get('generic'):
+        raise ValueError('A new assessment has no source coefficients: choose automatic Table 9B coefficients or enter manual coefficients.')
     if selection.mode == 'example':
         for key in ('inside_radius', 'thickness', 'depth', 'half_length'):
             if not math.isclose(values[key], example['inputs'][key], rel_tol=1e-9, abs_tol=1e-10):

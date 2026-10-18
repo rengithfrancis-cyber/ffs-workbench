@@ -114,7 +114,7 @@ def input_rows(request, result=None):
                 (request.get('plate') and (key in ('inside_radius', 'pressure') or (key == 'depth' and request['plate']['shape'] == 'through_wall')
                                            or (key == 'half_length' and request['plate']['shape'] == 'infinite')))):
                 label += ' (stored, unused by active method)'
-            input_rows.append((label, number(value), unit))
+            input_rows.append((label, 'not entered (not used by this route)' if value is None else number(value), unit))
     fwj = request.get('fillet')
     if fwj:
         input_rows.append(('Fillet-weld tee-joint crack (KFWSCE1)', fwj.get('restraint', 'pin_jointed'), 'restraint'))

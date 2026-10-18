@@ -61,7 +61,7 @@ function showError(error) {
 }
 function clearError() { $('#error').hidden=true;document.querySelectorAll('.dialog-error').forEach(e=>e.hidden=true); }
 function status(message) { $('#status').textContent=message; }
-function requestPayload() { return {example_id:state.example.id, inputs:clone(state.inputs),coefficients:clone(state.coefficients),fad:clone(state.fad),pressure_reference:state.pressureReference,pressure_sif:state.pressureSif,...(state.crackLength==='infinite'?{crack_length:'infinite'}:{}),...(state.crackType==='through_wall'?{crack_type:'through_wall'}:{}),...(state.circumferential?{circumferential:circPayload()}:{}),...(state.sphere?{sphere:sphPayload()}:{}),...(state.plate?{plate:pltPayload()}:{}),...(state.embedded?{embedded:embPayload()}:{}),...(state.nozzle?{nozzle:nozPayload()}:{}),...(state.bar?{bar:barPayload()}:{}),...(state.ring?{ring:ringPayload()}:{}),...(state.fillet?{fillet:fwPayload()}:{}),...(state.teeJunction?{tee_junction:clone(state.teeJunction)}:{}),...(state.materialReference?{material_reference:clone(state.materialReference)}:{}),...(state.loadCases&&state.loadCases.cases.length?{load_cases:loadCasesPayload()}:{}),...(state.tearing?{ductile_tearing:tearingPayload()}:{}),...(state.level3?{level3:{...clone(state.level3),study_id:state.level3.study_id||null,tearing_fad:state.level3.method==='D'?(state.fadCurve?'B':'A'):null}}:{}),...(state.solutionSelection&&state.solutionSelection.chosen&&(state.solutionSelection.reason||'').trim()?{solution_selection:{declaration:clone(state.solutionSelection.declaration),chosen:state.solutionSelection.chosen,reason:state.solutionSelection.reason}}:{}),...(state.remainingLife?.enabled?{remaining_life:rlPayload()}:{}),...(state.lbbOptions?{lbb:clone(state.lbbOptions)}:{}),...(state.component?{component:clone(state.component)}:{}),...(state.primaryProfile?{primary_profile:clone(state.primaryProfile)}:{}),...(state.fadCurve?{fad_curve:fadCurvePayload()}:{}),characterization:clone(state.characterization),material:clone(state.material),stress_profiles:clone(state.profiles),applicability:clone(state.applicability)}; }
+function requestPayload() { return {example_id:state.example.id, inputs:clone(state.inputs),coefficients:clone(state.coefficients),fad:clone(state.fad),pressure_reference:state.pressureReference,pressure_sif:state.pressureSif,...(state.crackLength==='infinite'?{crack_length:'infinite'}:{}),...(state.crackType==='through_wall'?{crack_type:'through_wall'}:{}),...(state.circumferential?{circumferential:circPayload()}:{}),...(state.sphere?{sphere:sphPayload()}:{}),...(state.plate?{plate:pltPayload()}:{}),...(state.embedded?{embedded:embPayload()}:{}),...(state.nozzle?{nozzle:nozPayload()}:{}),...(state.bar?{bar:barPayload()}:{}),...(state.ring?{ring:ringPayload()}:{}),...(state.fillet?{fillet:fwPayload()}:{}),...(state.teeJunction?{tee_junction:clone(state.teeJunction)}:{}),...(state.materialReference?{material_reference:clone(state.materialReference)}:{}),...(state.loadCases&&state.loadCases.cases.length?{load_cases:loadCasesPayload()}:{}),...(state.tearing?{ductile_tearing:tearingPayload()}:{}),...(state.level3?{level3:{...clone(state.level3),study_id:state.level3.study_id||null,tearing_fad:state.level3.method==='D'?(state.fadCurve?'B':'A'):null}}:{}),...(state.solutionSelection&&state.solutionSelection.chosen&&(state.solutionSelection.reason||'').trim()&&routeUnchanged()?{solution_selection:{declaration:clone(state.solutionSelection.declaration),chosen:state.solutionSelection.chosen,reason:state.solutionSelection.reason}}:{}),...(state.remainingLife?.enabled?{remaining_life:rlPayload()}:{}),...(state.lbbOptions?{lbb:clone(state.lbbOptions)}:{}),...(state.component?{component:clone(state.component)}:{}),...(state.primaryProfile?{primary_profile:clone(state.primaryProfile)}:{}),...(state.fadCurve?{fad_curve:fadCurvePayload()}:{}),characterization:clone(state.characterization),material:clone(state.material),stress_profiles:clone(state.profiles),applicability:clone(state.applicability)}; }
 
 function outsideExample() { return state.example?.surface==='outside'; }
 const isCirc=()=>!!state.circumferential;
@@ -143,13 +143,13 @@ function syncControls() {
   $('#save').disabled=state.busy||!state.result;
   const saveState=$('#save-state');
   if(saveState){
-    const info=state.mode!=='workspace'?null:state.snapshot?['SAVED RUN','']:state.draft&&state.dirty?['UNSAVED EDITS','amber']:state.result?['RESULT NOT SAVED','amber']:state.draft?['DRAFT SAVED','']:null;
+    const info=state.mode!=='workspace'?null:state.pending?['NOT SAVED YET','amber']:state.snapshot?['SAVED RUN','']:state.draft&&state.dirty?['UNSAVED EDITS','amber']:state.result?['RESULT NOT SAVED','amber']:state.draft?['DRAFT SAVED','']:null;
     saveState.hidden=!info;
     if(info){saveState.textContent=info[0];saveState.className='chip'+(info[1]?' '+info[1]:'');}
   }
-  $('#save').hidden=!!state.draft;
-  $('#save-draft').hidden=!state.draft;
-  $('#save-draft').disabled=state.busy||!state.dirty;
+  $('#save').hidden=!!state.draft||!!state.pending;
+  $('#save-draft').hidden=!state.draft&&!state.pending;
+  $('#save-draft').disabled=state.busy||(!state.dirty&&!state.pending);
   $('#report').hidden=!state.snapshot||state.mode!=='workspace';
   $('#export').hidden=state.mode!=='workspace';
   if(state.snapshot)$('#report').href=`/api/assessments/${state.snapshot.id}/report`;
@@ -175,18 +175,20 @@ if(sidebarEl&&sidebarEl.addEventListener)sidebarEl.addEventListener('click',e=>{
   if(e.target.closest('button,a')&&window.innerWidth<=720){document.querySelector('.app-shell').classList.remove('nav-open');navToggle.setAttribute('aria-expanded','false');}
 });
 function updateHeader() {
-  const project=state.projects.find(p=>p.id===state.draft?.project_id);
-  $('#breadcrumb').textContent=project?.name||state.snapshot?.context?.project_name||state.example.project;
+  const project=state.projects.find(p=>p.id===(state.draft?.project_id||state.pending?.project_id));
+  $('#breadcrumb').textContent=project?.name||state.snapshot?.context?.project_name||state.example.project||'New assessment';
   $('#assessment-title').textContent=state.title||state.example.name;
   const named=state.title&&state.title!==state.example.name;
-  $('#subtitle').textContent=`${state.basis.component||state.example.component}  /  ${state.basis.material||state.example.material}  /  ${activeMethod()}${named?`  /  Template: ${state.example.name}`:''}`;
+  // 0.94.0 (W11): an assessment started from scratch names its route, never a template.
+  $('#subtitle').textContent=state.example.generic?`${state.basis.component||'Component not described yet'}  /  ${state.basis.material||'Material not named yet'}  /  ${activeMethod()}${state.routeTitle&&routeUnchanged()?`  /  ${state.routeTitle}`:''}`
+    :`${state.basis.component||state.example.component}  /  ${state.basis.material||state.example.material}  /  ${activeMethod()}${named?`  /  Template: ${state.example.name}`:''}`;
   const studyCase=state.studyCase&&state.study?.cases.find(c=>c.id===state.studyCase);
-  $('#draft-status').textContent=state.draft?`Draft revision ${state.draft.revision}${state.dirty?' · unsaved edits':' · saved locally'}`:state.snapshot?`Saved run · ${new Date(state.snapshot.created_at).toLocaleString()}`:state.studyCase?`Study case editor · ${studyCase?studyCase.label:'case no longer in the study'} · edits do not change the captured case until you replace it in Studies`:'Example workspace · create an assessment to record its basis and revisions';
-  $('#run').innerHTML=state.draft?'▶ Run & save result':'▶ Run calculation';
+  $('#draft-status').textContent=state.pending?`New assessment · not saved yet · Run & save result stores it in ${project?.name||'the project'}`:state.draft?`Draft revision ${state.draft.revision}${state.dirty?' · unsaved edits':' · saved locally'}`:state.snapshot?`Saved run · ${new Date(state.snapshot.created_at).toLocaleString()}`:state.studyCase?`Study case editor · ${studyCase?studyCase.label:'case no longer in the study'} · edits do not change the captured case until you replace it in Studies`:'Example workspace · create an assessment to record its basis and revisions';
+  $('#run').innerHTML=state.draft||state.pending?'▶ Run & save result':'▶ Run calculation';
   syncControls();
 }
 function mayLeave() {
-  return !state.busy && (!state.dirty || window.confirm('Discard unsaved draft edits and open another assessment?'));
+  return !state.busy && ((!state.dirty&&!state.pending) || window.confirm(state.pending?'Discard this new assessment? It has not been saved yet.':'Discard unsaved draft edits and open another assessment?'));
 }
 async function perform(task) {
   if(state.busy)return;
@@ -197,8 +199,8 @@ async function perform(task) {
 async function selectExample(id) {
   if(!mayLeave())return;
   state.generation++;
-  state.example=state.catalog.examples.find(e=>e.id===id);
-  state.inputs=clone(state.example.inputs);state.result=null;state.draft=null;state.snapshot=null;
+  state.example=exampleById(id);
+  state.inputs=clone(state.example.inputs);state.result=null;state.draft=null;state.snapshot=null;state.pending=null;state.routeTitle=null;state.solutionRouteKey=null;state.sample=null;state.journeyStep=null;
   state.basis={};state.title=state.example.name;state.dirty=false;state.revisions=[];
   state.coefficients={mode:'example'};state.fad=defaultFad();state.lookup=null;state.materialReference=null;state.loadCases=null;state.solutionSelection=null;state.level3=null;state.tearing=null;state.solutionGuide=null;state.solutionGuideDecl=null;state.pressureReference='automatic';state.pressureSif='example_g0';state.crackLength='finite';state.crackType='surface';state.circumferential=null;state.sphere=null;state.plate=null;state.embedded=null;state.nozzle=null;state.bar=null;state.ring=null;state.fillet=null;state.remainingLife=null;state.lbbOptions=null;state.component=null;state.primaryProfile=null;state.profileBuilder=null;state.characterization=null;state.characterizationDraft=null;state.characterizationPreview=null;state.multipleFlaws=null;state.multipleFlawResult=null;state.material={mode:'supplied'};state.profiles={residual:{mode:'uniform'},secondary:{mode:'none'}};state.applicability={declarations:{},reviews:{}};state.screening=null;state.studyCase=null;
   state.tab='assessment';state.mode='workspace';clearError();renderNav();renderWorkspaceNav();render();
@@ -209,6 +211,7 @@ function field(key,label,unit,readonly=false,value=null) {
   let v=value??state.inputs[key]??'',kfield='';
   if(key==='toughness'&&unit==='psi√in'){unit='ksi√in';kfield=' data-kfield="1"';if(v!=='')v=shiftDecimal(v,-3);}
   const rel=state.relevance&&state.relevance.fields&&state.relevance.fields[key],off=rel&&rel.used===false;
+  if(off&&state.example?.generic&&state.inputs[key]==null)return '';   // 0.94.0 (W3): a new assessment shows only the inputs its route uses
   return `<div class="field${off?' not-used':''}"${off?` data-field-unused="${key}"`:''}><label for="${key}">${esc(label)}${readonly?' <span class="fixed-input-tag" aria-label="fixed source input">· fixed</span>':''}${off?' <span class="not-used-tag">· not used</span>':''}</label><div class="input-wrap ${readonly?'readonly':''}"><input id="${key}" name="${key}"${kfield} type="number" step="any" value="${v}" ${readonly?'readonly':''}${off?' data-not-used="1" aria-describedby="'+key+'-unused"':''} required><span>${esc(unit)}</span></div>${off?`<p class="field-help not-used-note" id="${key}-unused">${esc(rel.reason)}</p>`:''}</div>`;
 }
 function geometryDiagram() {
@@ -661,9 +664,10 @@ function bindCoa() {
     render();status('Crack opening area calculated · leak-before-break not evaluated');
   });
 }
-function assessmentView() {
+function assessmentView() {return inputCheckCard()+assessmentViewCore()+nextStepsCard();}
+function assessmentViewCore() {
   const u=units(), circ=altCrack(), polynomial=state.example.method==='KCSCLE2'&&!circ;
-  return `${applicabilitySummary()}<div class="assessment-grid"><div class="card"><div class="card-head"><h2>Assessment inputs</h2><label class="sr-only" for="units">Unit system</label><select id="units" class="unit-select"><option value="US" ${state.inputs.unit_system==='US'?'selected':''}>US customary</option><option value="SI" ${state.inputs.unit_system==='SI'?'selected':''}>SI units</option></select></div><form id="inputs-form" class="card-body">${state.relevance&&state.relevance.unused.length?`<p class="plain-note" id="relevance-note">${state.relevance.unused.length} input${state.relevance.unused.length===1?' is':'s are'} not used by the selected route and ${state.relevance.unused.length===1?'is':'are'} greyed out; their values are kept but cannot affect the result.</p>`:''}<section class="form-section"><h3 class="section-title"><span class="section-number">1</span>Component & flaw geometry</h3><div class="field-grid">${field('inside_radius',state.fillet?'Assessment inside radius, Ri (not used for a tee joint)':state.bar?'Assessment inside radius, Ri (not used for a bar)':state.nozzle?(state.nozzle.shell==='plate'?'Assessment inside radius, Ri (not used for a plate)':'Shell inside radius, Ri'):state.embedded?.component==='plate'?'Assessment inside radius, Ri (not used for a plate)':'Assessment inside radius, Ri',u.length,geometryFixed())}${field('thickness',state.bar?(state.bar.shape==='bolt'?'Bolt diameter at the thread root, D = 2Rth':'Bar diameter, D = 2Ro'):state.nozzle?'Shell thickness at the nozzle, t':'Assessment thickness, t',u.length,geometryFixed())}${field('depth',state.nozzle?'Corner crack radius, a (quarter circle)':state.embedded?'Crack half-height, a (embedded crack height 2a)':'Crack depth, a',u.length,geometryFixed())}${field('half_length',state.ring?'Crack half-length, c (unused · 360° crack at the ring)':state.bar?'Crack half-length, c (unused · bar or bolt)':state.nozzle?'Crack half-length, c (unused · quarter-circular corner crack)':state.crackLength==='infinite'||state.plate?.shape==='infinite'||state.embedded?.shape==='infinite'?'Crack half-length, c (unused · infinite length)':state.circumferential?.shape==='360'||state.sphere?.shape==='360'?'Crack half-length, c (unused · 360° crack)':'Crack half-length, c',u.length,geometryFixed())}</div><p class="field-help">${isFwj()?`Fillet-weld tee joint (KFWSCE1): the plate thickness t, crack depth a and half-length c are used; the inside radius is not. The weld geometry, stresses and restraint are set in Method & coefficients.`:isRng()?`Ring-stiffened cylinder (${rngMethod()}): Ri, t, the crack depth a and the internal pressure are used; c is not. The crack count, ring area and ring surface stresses are set in Method & coefficients.`:isBar()?`${state.bar.shape==='bolt'?'Bolt':'Round bar'} (${barMethod()}): the thickness is the diameter D and the crack depth a is used; the inside radius and c are not. The crack shape and the loading are set in Method & coefficients.`:isNoz()?`Nozzle corner crack (${nozMethod()}): the shell thickness t and the corner crack radius a are used${state.nozzle.shell==='plate'?'':', and the inside radius only for the Level 2 R/t check'}; c is not used. tn, dn and the corner stress are set in Method & coefficients.`:isEmb()?`Embedded crack in a ${state.embedded.component} (${state.embedded.shape==='infinite'?'infinite length':'elliptical'}): thickness t, the half-height a${state.embedded.shape==='infinite'?'':', the half-length c'}${state.embedded.component==='plate'?'':' and the inside radius'} are used. d1, stresses and the shape are set in Method & coefficients.`:isPlt()?`Flat plate (${state.plate.shape==='through_wall'?'through-wall':state.plate.shape==='infinite'?'infinite-length surface':'semi-elliptical surface'} crack): thickness t and the crack size are used; the inside radius is not. Shape, width W, stresses and restraint are set in Method & coefficients.`:isSph()?`Sphere crack (${state.sphere.shape==='through_wall'?'through-wall':state.sphere.shape==='360'?'360° '+esc(state.sphere.surface)+'-surface':'semi-elliptical '+esc(state.sphere.surface)+'-surface'}): Ri is the sphere inside radius; the tables follow the entered geometry. Shape, surface and stress form are set in Method & coefficients.`:circ?`Circumferential ${esc(state.circumferential.surface)}-surface crack (${state.circumferential.shape==='360'?'360°':'semi-elliptical'}): Tables ${state.circumferential.shape==='360'?'9B.11':'9B.14/9B.15'} follow the entered geometry. Shape, surface and axial loads are set in Method & coefficients.`:outsideExample()?'Outside-surface reproduction is limited to the original report geometry, including with manual A0/A1. General outside-surface coordinates and domains require verification.':'Select automatic tables or manual A0/A1 in Method & coefficients to calculate a different geometry. Automatic lookup follows its ratios; manual rows require matching geometry bindings. This template represents a longitudinal inside-surface cylinder flaw.'}</p></section><section class="form-section"><h3 class="section-title"><span class="section-number">2</span>Loading conditions</h3><div class="field-grid">${field('pressure',isFwj()?'Pressure (not used for a tee joint)':isRng()?'Internal pressure, p (K = pMp√(πa))':isBar()?'Pressure (not used for a bar or bolt)':isNoz()?'Pressure (not used for a nozzle corner crack)':isEmb()?'Pressure (not used for an embedded crack)':isPlt()?'Pressure (not used for a plate)':isSph()?(state.sphere.loading==='pressure'?'Internal pressure':'Crack-face pressure (inside or through-wall crack)'):circ?(state.circumferential.loading==='polynomial'?'Pressure (crack face for an inside crack; σmc)':'Internal pressure'):outsideExample()?'Assessment pressure (context only)':polynomial?'Crack-face pressure':'Internal pressure',u.stress)}${state.profiles.residual.mode==='uniform'?field('residual_stress','Uniform residual stress',u.stress):'<p class="field-help">Residual stress uses the selected method in Material & stress.</p>'}</div>${polynomial?`<p class="field-help">${outsideExample()?'Reported primary polynomial substituted unchanged; physical coordinate origin unverified. Crack-face pressure pc = 0. Assessment pressure does not rescale these loads. Primary polynomial editing is unavailable pending coordinate verification.':'Primary stress σ(x) = Σ σi (x/t)ⁱ. Origin: inside surface. Imported coefficients remain independent of pressure.'}</p><div class="field-grid" style="margin-top:14px">${state.inputs.primary_stress.map((v,i)=>field(`stress_${i}`,`Polynomial coefficient, σ${i}`,u.stress,outsideExample(),v)).join('')}</div>${outsideExample()?'':primaryProfileView()}`:isFwj()?'<p class="field-help" id="circ-loading-note">Fillet-weld tee joint: the primary stress is the membrane and bending stress at the joint entered in Method & coefficients, with optional crack-face pressure. The template\'s hoop polynomial and the pressure above are not used.</p>':isRng()?'<p class="field-help" id="circ-loading-note">Ring-stiffened cylinder: the primary load is the internal pressure above, applied through Table 9B.21 (crack-face pressure included in Mp). The ring surface stresses for the reference stress are set in Method & coefficients; the template\'s hoop polynomial is not used.</p>':isBar()?'<p class="field-help" id="circ-loading-note">Round bar or bolt: the membrane and outer-fibre bending stresses (or the axial force and moment) are entered in Method & coefficients. The template\'s cylinder hoop polynomial and the pressure above are not used.</p>':isNoz()?'<p class="field-help" id="circ-loading-note">Nozzle corner crack: the primary stress is the membrane stress with the concentration factor or the cubic stress along the bisector entered in Method & coefficients, from a stress analysis of the uncracked nozzle. The template\'s cylinder hoop polynomial and the pressure above are not used.</p>':isEmb()?'<p class="field-help" id="circ-loading-note">Embedded crack: the primary stress is the membrane and bending stress or the stress polynomial entered in Method & coefficients, in the x coordinate from the reference surface, with optional crack-face pressure. The template\'s cylinder hoop polynomial and the pressure above are not used.</p>':isPlt()?'<p class="field-help" id="circ-loading-note">Flat plate: the primary stress is the membrane and bending stress or the stress polynomial entered in Method & coefficients, with optional crack-face pressure. The template\'s cylinder hoop polynomial and the pressure above are not used.</p>':isSph()?'<p class="field-help" id="circ-loading-note">Sphere crack: the primary stress comes from pressure (Pm, Pb from Eqs. 9C.109/9C.110) or from the stress polynomial or membrane/bending stresses entered in Method & coefficients. The template\'s cylinder hoop polynomial is not used.</p>':circ?'<p class="field-help" id="circ-loading-note">Circumferential crack: the axial stress normal to the crack plane comes from pressure and the net-section loads, or from the axial stress polynomial, entered in Method & coefficients. The template\'s hoop stress polynomial is not used.</p>':'<p class="field-help">The pressure solution derives membrane stress from P·Ri/t. Full Eq. 9B.187 always includes P/2 bending. In example reproduction, automatic loading preserves the original-geometry simplification and includes P/2 elsewhere. Review the selected mode in Method & coefficients.</p>'}</section><section class="form-section"><h3 class="section-title"><span class="section-number">3</span>Material inputs</h3><div class="material">${esc(state.basis.material||state.example.material)}</div><div class="field-grid">${field('yield_strength','Yield strength at assessment',u.stress)}${field('temperature','Assessment temperature',u.temperature)}${state.material.mode==='supplied'?field('toughness','Supplied fracture toughness',u.toughness):'<p class="field-help">Toughness is calculated from the indexed curve in Material & stress.</p>'}</div><p class="field-help">Yield strength determines Lr and the plasticity correction. The active toughness method determines Kr. Temperature drives the selected KIC/KIR curve. Configure toughness and residual/secondary profiles in Material & stress.</p></section></form></div><div class="column-stack">${characterizationView()}${flawFigureCard()}${metrics()}${loadCasesCard()}${propertyResults()}${referenceChart()}${lbbResultCard()}${remainingLifeCard()}${componentResultCard()}</div></div>`;
+  return `${applicabilitySummary()}<div class="assessment-grid"><div class="card"><div class="card-head"><h2>Assessment inputs</h2><label class="sr-only" for="units">Unit system</label><select id="units" class="unit-select"><option value="US" ${state.inputs.unit_system==='US'?'selected':''}>US customary</option><option value="SI" ${state.inputs.unit_system==='SI'?'selected':''}>SI units</option></select></div><form id="inputs-form" class="card-body">${state.relevance&&state.relevance.unused.length?`<p class="plain-note" id="relevance-note">${relevanceNote(state.relevance.unused.length)}</p>`:''}<section class="form-section"><h3 class="section-title"><span class="section-number">1</span>Component & flaw geometry</h3><div class="field-grid">${field('inside_radius',state.fillet?'Assessment inside radius, Ri (not used for a tee joint)':state.bar?'Assessment inside radius, Ri (not used for a bar)':state.nozzle?(state.nozzle.shell==='plate'?'Assessment inside radius, Ri (not used for a plate)':'Shell inside radius, Ri'):state.embedded?.component==='plate'?'Assessment inside radius, Ri (not used for a plate)':'Assessment inside radius, Ri',u.length,geometryFixed())}${field('thickness',state.bar?(state.bar.shape==='bolt'?'Bolt diameter at the thread root, D = 2Rth':'Bar diameter, D = 2Ro'):state.nozzle?'Shell thickness at the nozzle, t':'Assessment thickness, t',u.length,geometryFixed())}${field('depth',state.nozzle?'Corner crack radius, a (quarter circle)':state.embedded?'Crack half-height, a (embedded crack height 2a)':'Crack depth, a',u.length,geometryFixed())}${field('half_length',state.ring?'Crack half-length, c (unused · 360° crack at the ring)':state.bar?'Crack half-length, c (unused · bar or bolt)':state.nozzle?'Crack half-length, c (unused · quarter-circular corner crack)':state.crackLength==='infinite'||state.plate?.shape==='infinite'||state.embedded?.shape==='infinite'?'Crack half-length, c (unused · infinite length)':state.circumferential?.shape==='360'||state.sphere?.shape==='360'?'Crack half-length, c (unused · 360° crack)':'Crack half-length, c',u.length,geometryFixed())}</div><p class="field-help">${isFwj()?`Fillet-weld tee joint (KFWSCE1): the plate thickness t, crack depth a and half-length c are used; the inside radius is not. The weld geometry, stresses and restraint are set in Method & coefficients.`:isRng()?`Ring-stiffened cylinder (${rngMethod()}): Ri, t, the crack depth a and the internal pressure are used; c is not. The crack count, ring area and ring surface stresses are set in Method & coefficients.`:isBar()?`${state.bar.shape==='bolt'?'Bolt':'Round bar'} (${barMethod()}): the thickness is the diameter D and the crack depth a is used; the inside radius and c are not. The crack shape and the loading are set in Method & coefficients.`:isNoz()?`Nozzle corner crack (${nozMethod()}): the shell thickness t and the corner crack radius a are used${state.nozzle.shell==='plate'?'':', and the inside radius only for the Level 2 R/t check'}; c is not used. tn, dn and the corner stress are set in Method & coefficients.`:isEmb()?`Embedded crack in a ${state.embedded.component} (${state.embedded.shape==='infinite'?'infinite length':'elliptical'}): thickness t, the half-height a${state.embedded.shape==='infinite'?'':', the half-length c'}${state.embedded.component==='plate'?'':' and the inside radius'} are used. d1, stresses and the shape are set in Method & coefficients.`:isPlt()?`Flat plate (${state.plate.shape==='through_wall'?'through-wall':state.plate.shape==='infinite'?'infinite-length surface':'semi-elliptical surface'} crack): thickness t and the crack size are used; the inside radius is not. Shape, width W, stresses and restraint are set in Method & coefficients.`:isSph()?`Sphere crack (${state.sphere.shape==='through_wall'?'through-wall':state.sphere.shape==='360'?'360° '+esc(state.sphere.surface)+'-surface':'semi-elliptical '+esc(state.sphere.surface)+'-surface'}): Ri is the sphere inside radius; the tables follow the entered geometry. Shape, surface and stress form are set in Method & coefficients.`:circ?`Circumferential ${esc(state.circumferential.surface)}-surface crack (${state.circumferential.shape==='360'?'360°':'semi-elliptical'}): Tables ${state.circumferential.shape==='360'?'9B.11':'9B.14/9B.15'} follow the entered geometry. Shape, surface and axial loads are set in Method & coefficients.`:outsideExample()?'Outside-surface reproduction is limited to the original report geometry, including with manual A0/A1. General outside-surface coordinates and domains require verification.':'Select automatic tables or manual A0/A1 in Method & coefficients to calculate a different geometry. Automatic lookup follows its ratios; manual rows require matching geometry bindings. This template represents a longitudinal inside-surface cylinder flaw.'}</p></section><section class="form-section"><h3 class="section-title"><span class="section-number">2</span>Loading conditions</h3><div class="field-grid">${field('pressure',isFwj()?'Pressure (not used for a tee joint)':isRng()?'Internal pressure, p (K = pMp√(πa))':isBar()?'Pressure (not used for a bar or bolt)':isNoz()?'Pressure (not used for a nozzle corner crack)':isEmb()?'Pressure (not used for an embedded crack)':isPlt()?'Pressure (not used for a plate)':isSph()?(state.sphere.loading==='pressure'?'Internal pressure':'Crack-face pressure (inside or through-wall crack)'):circ?(state.circumferential.loading==='polynomial'?'Pressure (crack face for an inside crack; σmc)':'Internal pressure'):outsideExample()?'Assessment pressure (context only)':polynomial?'Crack-face pressure':'Internal pressure',u.stress)}${state.profiles.residual.mode==='uniform'?field('residual_stress','Uniform residual stress',u.stress):'<p class="field-help">Residual stress uses the selected method in Material & stress.</p>'}</div>${polynomial?`<p class="field-help">${outsideExample()?'Reported primary polynomial substituted unchanged; physical coordinate origin unverified. Crack-face pressure pc = 0. Assessment pressure does not rescale these loads. Primary polynomial editing is unavailable pending coordinate verification.':'Primary stress σ(x) = Σ σi (x/t)ⁱ. Origin: inside surface. Imported coefficients remain independent of pressure.'}</p><div class="field-grid" style="margin-top:14px">${state.inputs.primary_stress.map((v,i)=>field(`stress_${i}`,`Polynomial coefficient, σ${i}`,u.stress,outsideExample(),v)).join('')}</div>${outsideExample()?'':primaryProfileView()}`:isFwj()?'<p class="field-help" id="circ-loading-note">Fillet-weld tee joint: the primary stress is the membrane and bending stress at the joint entered in Method & coefficients, with optional crack-face pressure. The template\'s hoop polynomial and the pressure above are not used.</p>':isRng()?'<p class="field-help" id="circ-loading-note">Ring-stiffened cylinder: the primary load is the internal pressure above, applied through Table 9B.21 (crack-face pressure included in Mp). The ring surface stresses for the reference stress are set in Method & coefficients; the template\'s hoop polynomial is not used.</p>':isBar()?'<p class="field-help" id="circ-loading-note">Round bar or bolt: the membrane and outer-fibre bending stresses (or the axial force and moment) are entered in Method & coefficients. The template\'s cylinder hoop polynomial and the pressure above are not used.</p>':isNoz()?'<p class="field-help" id="circ-loading-note">Nozzle corner crack: the primary stress is the membrane stress with the concentration factor or the cubic stress along the bisector entered in Method & coefficients, from a stress analysis of the uncracked nozzle. The template\'s cylinder hoop polynomial and the pressure above are not used.</p>':isEmb()?'<p class="field-help" id="circ-loading-note">Embedded crack: the primary stress is the membrane and bending stress or the stress polynomial entered in Method & coefficients, in the x coordinate from the reference surface, with optional crack-face pressure. The template\'s cylinder hoop polynomial and the pressure above are not used.</p>':isPlt()?'<p class="field-help" id="circ-loading-note">Flat plate: the primary stress is the membrane and bending stress or the stress polynomial entered in Method & coefficients, with optional crack-face pressure. The template\'s cylinder hoop polynomial and the pressure above are not used.</p>':isSph()?'<p class="field-help" id="circ-loading-note">Sphere crack: the primary stress comes from pressure (Pm, Pb from Eqs. 9C.109/9C.110) or from the stress polynomial or membrane/bending stresses entered in Method & coefficients. The template\'s cylinder hoop polynomial is not used.</p>':circ?'<p class="field-help" id="circ-loading-note">Circumferential crack: the axial stress normal to the crack plane comes from pressure and the net-section loads, or from the axial stress polynomial, entered in Method & coefficients. The template\'s hoop stress polynomial is not used.</p>':'<p class="field-help">The pressure solution derives membrane stress from P·Ri/t. Full Eq. 9B.187 always includes P/2 bending. In example reproduction, automatic loading preserves the original-geometry simplification and includes P/2 elsewhere. Review the selected mode in Method & coefficients.</p>'}</section><section class="form-section"><h3 class="section-title"><span class="section-number">3</span>Material inputs</h3>${state.pending||(state.draft&&state.example?.generic)?`<div class="field-grid"><div class="wide"><label for="material-designation">Material designation (recorded in the basis)</label><div class="input-wrap"><input id="material-designation" maxlength="160" value="${esc(state.basis.material||'')}" placeholder="e.g. SA-516 Grade 70" autocomplete="off"></div></div></div>`:`<div class="material">${esc(state.basis.material||state.example.material)}</div>`}<div class="field-grid">${field('yield_strength','Yield strength at assessment',u.stress)}${field('temperature','Assessment temperature',u.temperature)}${state.material.mode==='supplied'?field('toughness','Supplied fracture toughness',u.toughness):'<p class="field-help">Toughness is calculated from the indexed curve in Material & stress.</p>'}</div><p class="field-help">Yield strength determines Lr and the plasticity correction. The active toughness method determines Kr. Temperature drives the selected KIC/KIR curve. Configure toughness and residual/secondary profiles in Material & stress.</p></section></form></div><div class="column-stack">${characterizationView()}${flawFigureCard()}${metrics()}${loadCasesCard()}${propertyResults()}${referenceChart()}${lbbResultCard()}${remainingLifeCard()}${componentResultCard()}</div></div>`;
 }
 function traceView() {
   if (!state.result) return '<div class="card empty-result">Run the calculation to inspect the current intermediate results.</div>';
@@ -752,14 +756,14 @@ function loadFigure(id,delay=0){
 }
 const loadFlawFigure=(delay=0)=>loadFigure('flaw-figure',delay);
 function render() {
-  queueMicrotask(()=>{if(typeof document!=='undefined'){if($('#review-card'))refreshReviewCard();if($('#comments-card'))refreshCommentsCard();if($('#library-card'))bindLibraryCard();if($('#toughness-helpers'))bindToughnessHelpers();if(document.querySelector('[data-linear-apply]'))bindLinearHelpers();if($('#load-cases-card'))bindLoadCases();if($('#solution-guide-card'))bindSolutionGuide();if(state.mode==='workspace'&&state.example){applyRelevanceDom();refreshRelevance();}if($('#level3-card'))bindLevel3();if(document.querySelector('[data-lever]'))bindLevers();if(document.querySelector('[data-wps-apply]'))bindWpsApply();}});
+  queueMicrotask(()=>{if(typeof document!=='undefined'){if($('#review-card'))refreshReviewCard();if($('#comments-card'))refreshCommentsCard();if($('#library-card'))bindLibraryCard();if($('#toughness-helpers'))bindToughnessHelpers();if(document.querySelector('[data-linear-apply]'))bindLinearHelpers();if($('#load-cases-card'))bindLoadCases();if($('#solution-guide-card'))bindSolutionGuide();if(state.mode==='workspace'&&state.example){applyRelevanceDom();refreshRelevance();refreshInputCheck();}if($('#input-check'))bindInputCheck();if($('#journey'))bindJourney();if($('#sample-panel'))bindSamplePanel();if($('#next-steps'))bindNextSteps();if(state.scrollToResult&&$('#current-fad')){state.scrollToResult=false;$('#current-fad').scrollIntoView({block:'start'});}if($('#level3-card'))bindLevel3();if(document.querySelector('[data-lever]'))bindLevers();if(document.querySelector('[data-wps-apply]'))bindWpsApply();}});
   setMode(state.mode);
   if(state.mode==='home'){renderHome();syncControls();return;}
   if(state.mode==='dev'){renderDevelopment();syncControls();return;}
   if(state.tab!=='studies'&&state.savedOpenBusy)cancelSavedOpen();
   updateHeader();
   document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===state.tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});
-  $('#view').innerHTML=({assessment:assessmentView,applicability:applicabilityView,basis:basisView,toolruns:toolRunsView,method:methodView,properties:()=>propertiesView()+componentView(),level1:level1View,circumferential:circView,sphere:sphView,plate:plView,hole:phView,embedded:emView,nozzle:nzView,bar:brView,ring:rgView,fillet:fwView,weightfn:wfView,trace:traceView,compare:compareView,studies:studiesView,remaining:remainingLifeView,coa:coaView,growth:growthView,infinite:infiniteView,throughwall:throughWallView,lbb:lbbView,library:libraryView,plan:planView}[state.tab])();
+  $('#view').innerHTML=journeyStrip()+samplePanel()+({assessment:assessmentView,applicability:applicabilityView,basis:basisView,toolruns:toolRunsView,method:methodView,properties:()=>propertiesView()+componentView(),level1:level1View,circumferential:circView,sphere:sphView,plate:plView,hole:phView,embedded:emView,nozzle:nzView,bar:brView,ring:rgView,fillet:fwView,weightfn:wfView,trace:traceView,compare:compareView,studies:studiesView,remaining:remainingLifeView,coa:coaView,growth:growthView,infinite:infiniteView,throughwall:throughWallView,lbb:lbbView,library:libraryView,plan:planView}[state.tab])();
   if (state.tab==='assessment') {bindForm();bindPrimaryProfile();loadFlawFigure();}
   if (state.tab==='applicability') bindApplicability();
   if (state.tab==='basis') bindBasis();
@@ -792,6 +796,7 @@ function invalidate() {
   state.generation++;state.result=null;state.snapshot=null;state.screening=null;
   if(state.draft)state.dirty=true;
   updateHeader();status('Inputs changed · run required');
+  if(state.pending){savePending();scheduleInputCheck();}else if(state.example?.generic)scheduleInputCheck();
   const screen=$('#screening-results');if(screen)screen.outerHTML=screeningResults();
   const summary=$('#applicability-summary');if(summary)summary.outerHTML=applicabilitySummary();
   const chart=$('#current-fad');if(chart)chart.outerHTML=referenceChart();
@@ -801,13 +806,19 @@ function invalidate() {
 }
 function bindForm() {
   bindCharacterization();
+  if($('#material-designation'))$('#material-designation').oninput=e=>{state.basis.material=e.target.value;if(state.draft)state.dirty=true;updateHeader();savePending();};
   $('#inputs-form').onsubmit=e=>{e.preventDefault();run();};
   $('#inputs-form').oninput=e=>{
     if(e.target.readOnly || !e.target.name)return;
     let value=e.target.value===''?null:Number(e.target.value);
     if(e.target.dataset.kfield!=null&&value!=null)value=Number(shiftDecimal(value,3));
     if(e.target.name.startsWith('stress_')){state.inputs.primary_stress[Number(e.target.name.slice(7))]=value;if(state.primaryProfile){state.primaryProfile=null;const b=$('#profile-basis');if(b)b.textContent='Coefficients edited by hand: the recorded build basis was cleared.';}}
-    else state.inputs[e.target.name]=value;
+    else{
+      const previous=state.inputs[e.target.name];
+      state.inputs[e.target.name]=value;
+      const r=state.profiles?.residual;
+      if(e.target.name==='yield_strength'&&r&&r.mode==='annex_9d'&&(r.yield_strength==null||r.yield_strength===previous))r.yield_strength=value;
+    }
     invalidate();loadFlawFigure(250);
     const resultsCard=$('.results-row')?.parentElement;
     if(resultsCard) resultsCard.outerHTML=metrics();
@@ -859,6 +870,7 @@ function bindForm() {
 async function run() {
   if(!state.example)return;
   await perform(async()=>{
+    if(state.pending)await createPendingDraft();
     status('Checking applicability and calculating both crack-front positions…');
     state.result=null;state.snapshot=null;
     state.screening=await api('/api/applicability',{method:'POST',body:JSON.stringify(requestPayload())});
@@ -869,6 +881,9 @@ async function run() {
       state.result=record.result;state.snapshot=record;captureLookup();
       await refreshWorkspace();
       status(`Result saved · draft revision ${state.draft.revision} · FFS acceptance not evaluated`);
+      // 0.94.0 (W6): the result is shown wherever Run was pressed.
+      if(state.tab!=='assessment'){state.tab='assessment';state.scrollToResult=true;}
+      state.journeyStep=null;
     }else{
       state.result=await api('/api/calculate',{method:'POST',body:JSON.stringify(requestPayload())});captureLookup();
       status('Calculation complete · partial result · not saved');
@@ -927,18 +942,24 @@ function renderHome() {
       <div class="project-stats"><span><b>${p.draft_count}</b> drafts</span><span><b>${p.run_count}</b> saved runs</span><span><b>${p.study_count}</b> studies</span><span class="muted">Active ${esc(relativeDate(p.last_activity))}</span>${p.archived_at?'<span class="chip amber">ARCHIVED</span>':''}${p.run_count||p.study_count?`<a class="button primary project-report-link" data-project-report="${p.id}" href="/api/projects/${encodeURIComponent(p.id)}/report" target="_blank" rel="noopener">Project report ↗</a>`:''}</div>
       ${drafts.length?`<div class="project-items"><span class="item-label">Assessments</span>${drafts.map(d=>`<button type="button" class="item-link" data-home-draft="${d.id}">${esc(d.title)}<small>revision ${d.revision}</small></button>`).join('')}</div>`:''}
       ${runs.length?`<div class="project-items"><span class="item-label">Latest runs</span>${runs.slice(0,3).map(r=>`<button type="button" class="item-link" data-home-run="${r.id}">${esc(r.name)}<small>${esc(relativeDate(r.created_at))}</small></button>`).join('')}</div>`:''}
-      ${!drafts.length&&!runs.length?'<p class="plain-note">No assessments yet. Open an example template, then use “New assessment from current inputs” to add one here.</p>':''}</article>`;
+      ${!drafts.length&&!runs.length?'<p class="plain-note">No assessments yet.</p>':''}${p.archived_at?'':`<div class="project-actions"><button type="button" class="button" data-new-assessment="${p.id}">+ New assessment</button></div>`}</article>`;
   };
   const recent=state.runs.slice(0,6);
-  $('#home').innerHTML=`<div class="home-hero"><div><div class="eyebrow">${esc(state.workspace.demo?'DEMO WORKSPACE':'WORKSPACE')}</div><h1>${esc(state.workspace.name||'Local workspace')}</h1><p class="subtitle">Crack-like flaw assessments to API 579-1/ASME FFS-1:2021 Part 9: stress intensity, reference stress, failure assessment diagram, fatigue growth and leak-before-break, with every source and assumption recorded.</p></div><div class="heading-actions"><button type="button" class="button" id="home-example">Open an example</button><button type="button" class="button primary" id="home-new-project">+ New project</button></div></div>
+  $('#home').innerHTML=`<div class="home-hero"><div><div class="eyebrow">${esc(state.workspace.demo?'DEMO WORKSPACE':'WORKSPACE')}</div><h1>${esc(state.workspace.name||'Local workspace')}</h1><p class="subtitle">Crack-like flaw assessments to API 579-1/ASME FFS-1:2021 Part 9: stress intensity, reference stress, failure assessment diagram, fatigue growth and leak-before-break, with every source and assumption recorded.</p></div><div class="heading-actions"><button type="button" class="button" id="home-example">Open an example</button><button type="button" class="button" id="home-new-project">+ New project</button><button type="button" class="button primary" id="home-new-assessment">+ New assessment</button></div></div>
   <div class="status-strip"><span class="status-chip">Prototype</span><span>Numerical Part 9 checks with recorded sources and assumptions. Results are not an equipment acceptance.</span><button type="button" class="link-button" data-open-development>About this build <span class="version">v${esc((state.workspace.application_version||'').split('.').slice(0,2).join('.'))}</span></button></div>
-  ${tourDismissed()?'':`<div class="card getting-started" id="getting-started"><div class="card-head"><h2>Getting started</h2><button type="button" class="link-button" id="tour-dismiss">Got it, hide this</button></div><div class="card-body"><ol><li><b>1 · Start from a template or a project</b>Open an example (Example 9.5 or the Demethanizer cases) or create a project and a draft from the current inputs.</li><li><b>2 · Enter the flaw, loads and material</b>Geometry and stresses on Assessment, the solution and FAD options on Method & coefficients, toughness and residual stress on Material & stress.</li><li><b>3 · Run, check applicability, save</b>⌘/Ctrl+Enter runs; the Applicability tab lists what must be declared; saved runs are immutable and server-verified.</li><li><b>4 · Report and review</b>Print the engineering report, compare runs, build parametric studies, and read the decisions register under Development & verification.</li></ol></div></div>`}
+  ${tourDismissed()?'':`<div class="card getting-started" id="getting-started"><div class="card-head"><h2>Getting started</h2><button type="button" class="link-button" id="tour-dismiss">Got it, hide this</button></div><div class="card-body"><ol><li><b>1 · New assessment</b>Choose the project, describe the flaw (component, crack, surface, loading) and pick the solution the guide offers. No template needed.</li><li><b>2 · Enter what the solution needs</b>Only its inputs are shown; the list at the top says what is still missing and where.</li><li><b>3 · Run, check applicability, save</b>⌘/Ctrl+Enter runs; the Applicability tab lists what must be declared; saved runs are immutable and server-verified.</li><li><b>4 · Report and review</b>Print the engineering report, compare runs, build parametric studies, and read the decisions register under Development & verification.</li></ol></div></div>`}
+  ${(()=>{const p=storedPending();return p&&!state.pending?`<div class="card resume-card" id="pending-card"><div class="card-body"><b>Unsaved new assessment:</b> ${esc(p.title||'Untitled')} <small>${esc(projectName(p.pending?.project_id)||'')} · kept in this browser since ${esc(new Date(p.saved_at).toLocaleString())}</small><div class="method-actions"><button type="button" class="button primary" id="resume-pending">Resume</button><button type="button" class="link-button" id="discard-pending">Discard</button></div></div></div>`:'';})()}
   <div class="home-metrics">${[['Projects',totals.projects],['Assessments',totals.drafts],['Saved runs',totals.runs],['Saved studies',totals.studies]].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>
   <div class="home-grid"><section><div class="section-head"><h2>Projects</h2>${archived?`<label class="inline-check"><input type="checkbox" id="show-archived" ${state.showArchived?'checked':''}> Show archived (${archived})</label>`:''}</div>
     ${projects.length?`<div class="project-cards">${projects.map(card).join('')}</div>`:`<div class="card empty-result" id="home-empty"><h3>Start with a project</h3><p>Projects group the assessments, saved runs and studies for one piece of equipment or one study. Create one, or open an example template to see a worked assessment.</p><button type="button" class="button primary" id="home-empty-project">+ New project</button></div>`}</section>
     <aside class="column-stack"><div class="card"><div class="card-head"><h2>Recent runs</h2><small>${state.runs.length} saved</small></div>${recent.length?`<div class="recent-list">${recent.map(r=>`<button type="button" class="recent-run" data-home-run="${r.id}"><span>${esc(r.name)}<small>${esc(projectName(r.project_id)||'No project')} · ${esc(new Date(r.created_at).toLocaleString())}</small></span><span aria-hidden="true">›</span></button>`).join('')}</div>`:'<div class="card-body plain-note">Saved runs appear here.</div>'}</div>
-    <div class="card"><div class="card-head"><h2>Example templates</h2><small>${state.catalog.examples.length} source cases</small></div><div class="card-body template-chips">${state.catalog.examples.map(e=>`<button type="button" class="template-chip" data-home-example="${e.id}">${esc(e.name)}<small>${esc(e.component)}</small></button>`).join('')}</div></div></aside></div>`;
+    <div class="card"><div class="card-head"><h2>Published examples</h2><small>${state.catalog.examples.length} source cases · reproduce the source</small></div><div class="card-body template-chips">${state.catalog.examples.map(e=>`<button type="button" class="template-chip" data-home-example="${e.id}">${esc(e.name)}<small>${esc(e.component)}</small></button>`).join('')}</div></div></aside></div>${sampleGallery()}`;
   $('#home-new-project').onclick=()=>openProjectDialog();
+  $('#home-new-assessment').onclick=()=>openStartDialog();
+  $('#home').querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>startSample(b.dataset.sample));
+  $('#home').querySelectorAll('[data-new-assessment]').forEach(b=>b.onclick=()=>openStartDialog(b.dataset.newAssessment));
+  if($('#resume-pending'))$('#resume-pending').onclick=()=>resumePending();
+  if($('#discard-pending'))$('#discard-pending').onclick=()=>{if(window.confirm('Discard the unsaved new assessment kept in this browser?')){clearPending();renderHome();}};
   if($('#home-empty-project'))$('#home-empty-project').onclick=()=>openProjectDialog();
   $('#home-example').onclick=()=>selectExample('sample-9-5');
   if($('#show-archived'))$('#show-archived').onchange=e=>{state.showArchived=e.target.checked;renderHome();};
@@ -1101,8 +1122,8 @@ async function refreshWorkspace() {
   renderWorkspaceNav();renderHistory();if(state.mode==='home')renderHome();syncControls();
 }
 function applyDraft(draft,revisions) {
-  state.generation++;state.draft=draft;state.title=draft.title;state.basis=clone(draft.basis);
-  state.inputs=clone(draft.calculation.inputs);state.example=state.catalog.examples.find(e=>e.id===draft.calculation.example_id);
+  state.generation++;state.draft=draft;state.pending=null;state.solutionRouteKey=null;state.routeTitle=null;state.title=draft.title;state.basis=clone(draft.basis);
+  state.inputs=clone(draft.calculation.inputs);state.example=exampleById(draft.calculation.example_id);
   state.result=null;state.snapshot=null;state.dirty=false;state.revisions=revisions;state.tab='assessment';state.studyCase=null;state.mode='workspace';
   loadOptions(draft.calculation);
   renderNav();renderWorkspaceNav();render();
@@ -1124,8 +1145,8 @@ async function saveDraft() {
 }
 const basisFields=[['equipment_tag','Equipment tag',120],['component','Component description',120],['material','Material designation',160],['author','Prepared by',120],['purpose','Assessment purpose',4000],['load_source','Loading evidence and stress coordinate basis',4000],['material_source','Material / toughness evidence',4000],['inspection_source','Inspection and flaw sizing evidence',4000],['applicability_notes','Applicability checks and open questions',4000]];
 function basisView() {
-  if(!state.draft&&!state.snapshot?.context)return `<div id="review-flags"></div>${state.snapshot?.id?`<div id="review-card" data-type="assessment" data-id="${esc(state.snapshot.id)}"></div><div id="comments-card" data-type="assessment" data-id="${esc(state.snapshot.id)}"></div>`:''}`+'<div class="card empty-result" id="basis-empty"><h3>Record the assessment basis</h3><p>Create an assessment from the current inputs to record the equipment, evidence and assessment basis in a project. Each save preserves a revision, and every run is stored with the revision it used.</p><button type="button" class="button primary" id="basis-create">+ New assessment from current inputs</button></div>';
-  const readonly=!state.draft;
+  if(!state.draft&&!state.snapshot?.context)return `<div id="review-flags"></div>${state.snapshot?.id?`<div id="review-card" data-type="assessment" data-id="${esc(state.snapshot.id)}"></div><div id="comments-card" data-type="assessment" data-id="${esc(state.snapshot.id)}"></div>`:''}`+'<div class="card empty-result" id="basis-empty"><h3>Record the assessment basis</h3><p>Create an assessment from the current inputs to record the equipment, evidence and assessment basis in a project. Each save preserves a revision, and every run is stored with the revision it used.</p><button type="button" class="button primary" id="basis-create">+ Copy these inputs into an assessment</button></div>';
+  const readonly=!state.draft&&!state.pending;
   return `<div id="review-flags"></div>${readonly&&state.snapshot?.id?`<div id="review-card" data-type="assessment" data-id="${esc(state.snapshot.id)}"></div><div id="comments-card" data-type="assessment" data-id="${esc(state.snapshot.id)}"></div>`:''}<div class="basis-grid"><div class="card"><div class="card-head"><h2>Assessment basis</h2><span class="chip">${readonly?'SAVED RUN RECORD':'DRAFT EVIDENCE'}</span></div><form id="basis-form" class="card-body basis-form"><p class="plain-note">Record the evidence supporting these inputs. These notes do not establish code applicability or constitute a completed engineering review.</p><div class="field-grid"><div class="wide"><label for="basis-title">Assessment title</label><input id="basis-title" name="title" maxlength="120" value="${esc(state.title)}" ${readonly?'readonly':''} required></div>${basisFields.map(([key,label,limit])=>`<div class="${limit===4000?'wide':''}"><label for="basis-${key}">${label}</label>${limit===4000?`<textarea id="basis-${key}" name="${key}" rows="3" maxlength="${limit}" ${readonly?'readonly':''}>${esc(state.basis[key]||'')}</textarea>`:`<input id="basis-${key}" name="${key}" maxlength="${limit}" value="${esc(state.basis[key]||'')}" ${readonly?'readonly':''}>`}</div>`).join('')}</div></form></div><div class="card"><div class="card-head"><h2>${readonly?'Saved provenance':'Revision history'}</h2><span class="chip">${readonly?'IMMUTABLE':state.revisions.length+' REVISIONS'}</span></div>${readonly?`<div class="card-body plain-note">Project: ${esc(state.snapshot.context.project_name)}<br>Draft revision: ${state.snapshot.context.draft_revision}<p>Changes to the draft cannot alter this saved run.</p></div>`:state.revisions.map(r=>`<div class="revision-row"><div><strong>Revision ${r.revision} · ${esc(r.title)}</strong><p>${esc(new Date(r.updated_at).toLocaleString())}</p></div>${r.revision!==state.draft.revision?`<button class="button" type="button" data-revision="${r.revision}">Use as new revision</button>`:'<span class="chip">CURRENT</span>'}</div>`).join('')}</div></div>`;
 }
 const REVIEW_STATE_LABEL={unreviewed:'Unreviewed',submitted:'Submitted for review',reviewed:'Reviewed, not accepted',returned:'Returned for changes',accepted:'Accepted'};
@@ -1217,6 +1238,7 @@ async function refreshCommentsCard() {
 async function refreshReviewFlags() {
   const host=$('#review-flags');if(!host)return;
   if(!state.example){host.innerHTML='';return;}
+  if(!state.snapshot&&state.inputCheck&&!state.inputCheck.complete){host.innerHTML='';return;}   // flags need a complete request
   try{
     const basis=state.snapshot?.context?.basis||state.basis||{};
     const payload=JSON.stringify({calculation:state.snapshot?.request||requestPayload(),basis});
@@ -1233,15 +1255,15 @@ function bindBasis() {
   const form=$('#basis-form');if(!form)return;
   form.onsubmit=e=>e.preventDefault();
   form.oninput=e=>{
-    if(!state.draft||state.busy)return;
+    if((!state.draft&&!state.pending)||state.busy)return;
     if(e.target.name==='title')state.title=e.target.value;else state.basis[e.target.name]=e.target.value;
-    invalidate();
+    invalidate();savePending();
   };
   document.querySelectorAll('[data-revision]').forEach(b=>b.onclick=()=>{
     if(!mayLeave())return;
     const previous=state.revisions.find(r=>r.revision===Number(b.dataset.revision));
     state.title=previous.title;state.basis=clone(previous.basis);state.inputs=clone(previous.calculation.inputs);
-    state.example=state.catalog.examples.find(e=>e.id===previous.calculation.example_id);loadOptions(previous.calculation);
+    state.example=exampleById(previous.calculation.example_id);loadOptions(previous.calculation);
     invalidate();render();status(`Revision ${previous.revision} copied into the editor · save to create revision ${state.draft.revision+1}`);
   });
 }
@@ -1273,12 +1295,333 @@ async function openSnapshot(id) {
   if(!mayLeave())return;
   await perform(async()=>{
     const record=await api(`/api/assessments/${id}`);
-    state.generation++;state.example=state.catalog.examples.find(e=>e.id===record.request.example_id);
+    state.generation++;state.example=exampleById(record.request.example_id);
     state.inputs=clone(record.request.inputs);state.result=record.result;state.snapshot=record;state.draft=null;state.dirty=false;
     state.title=record.name;state.basis=clone(record.context?.basis||{});state.revisions=[];state.tab='assessment';state.studyCase=null;
     loadOptions(record.request);captureLookup();state.mode='workspace';
     renderNav();renderWorkspaceNav();render();status(`Saved run · ${record.name} · ${new Date(record.created_at).toLocaleString()}`);
   });
+}
+// ---- 0.94.0: a new assessment from scratch (W1–W13, EDR-H31). No template: the user describes the flaw, the solution guide offers
+// the routes, and the form opens on the chosen route with blank inputs. Nothing is stored until the first Run or Save; the work in
+// progress is kept in this browser so a reload loses nothing.
+function exampleById(id){return state.catalog.examples.find(e=>e.id===id)||(state.catalog.families||[]).find(e=>e.id===id);}
+const NEW_DECLARATION={component:'cylinder',crack:'surface',orientation:'longitudinal',extent:'finite',surface:'inside',loading:'pressure',joint:'none',attachment:null,shell:null};
+const PENDING_KEY='ffs-new-assessment';
+function normalizeDeclaration(d){
+  if(d.component==='fillet_tee_joint'&&!d.attachment)d.attachment='flat_plate';
+  if(d.component!=='fillet_tee_joint')d.attachment=null;
+  if(d.component==='nozzle'){d.shell=d.shell||'cylinder';d.nozzle_position=d.nozzle_position||'G';if(d.nozzle_position==='G')d.crack='corner';else if(d.crack==='corner')d.crack='surface';}
+  else{d.shell=null;delete d.nozzle_position;}
+  return d;
+}
+function declarationFields(d,prefix){
+  const opt=(k,label,vals)=>`<div><label for="${prefix}-${k}">${esc(label)}</label><select id="${prefix}-${k}" data-${prefix}="${k}">${vals.map(([v,t])=>`<option value="${v}" ${String(d[k]??'')===v?'selected':''}>${esc(t)}</option>`).join('')}</select></div>`;
+  return `<div class="field-grid">${opt('component','Component',[['cylinder','Cylinder'],['sphere','Sphere'],['plate','Flat plate'],['nozzle','Nozzle'],['bar','Round bar'],['bolt','Bolt'],['ring_stiffened_cylinder','Ring-stiffened cylinder'],['fillet_tee_joint','Fillet-weld tee joint / tee junction'],['elbow','Elbow or pipe bend'],['plate_with_hole','Plate with a hole']])}
+    ${opt('crack','Crack',[['surface','Surface'],['through_wall','Through-wall'],['embedded','Embedded'],['corner','Corner (nozzle)']])}${opt('orientation','Orientation',[['longitudinal','Longitudinal'],['circumferential','Circumferential']])}
+    ${opt('extent','Extent',[['finite','Finite length'],['full','360° / infinite length']])}${opt('surface','Surface',[['inside','Inside'],['outside','Outside']])}
+    ${opt('loading','Loading',[['pressure','Pressure'],['membrane_bending','Membrane and bending'],['polynomial','Stress polynomial'],['force_moment','Force and moment']])}
+    ${opt('joint','Weld joint at the flaw',[['none','No weld'],['longitudinal_seam','Longitudinal seam'],['circumferential_girth','Circumferential girth'],['tee_fillet','Fillet-weld tee'],['nozzle_corner','Nozzle corner joint'],['branch_connection','Piping branch'],['repair','Repair weld']])}
+    ${d.component==='fillet_tee_joint'?opt('attachment','Tee junction (9B.12.2)',[['flat_plate','Flat plate'],['longitudinal_cylinder','Longitudinal cylinder'],['circumferential_cylinder','Circumferential cylinder'],['sphere','Sphere']]):''}
+    ${d.component==='nozzle'?opt('nozzle_position','Crack position (Figure 9B.26)',[['G','G · nozzle corner'],['A','A · nozzle neck, circumferential'],['B','B · nozzle neck, longitudinal'],['C_E','C and E · shell or run pipe'],['D_F','D and F · shell or run pipe']])+opt('shell','Nozzle shell',[['cylinder','Cylinder'],['sphere','Sphere'],['plate','Plate']]):''}</div>`;
+}
+// An outside-surface longitudinal cylinder crack exists only as the Demethanizer report reproduction (no general coordinate basis).
+const reproductionOnly=c=>c.geometry==='cylinder'&&c.route?.orientation==='longitudinal'&&c.route?.surface==='outside';
+const startable=c=>c.status==='available'&&!reproductionOnly(c);
+function openStartDialog(projectId){
+  if(state.pending&&!mayLeave())return;
+  state.start={project_id:projectId||state.draft?.project_id||state.projects[0]?.id||'__new',new_project:'',title:'',units:state.inputs?.unit_system||'US',
+               decl:clone(NEW_DECLARATION),guide:null,chosen:null};
+  renderStart();$('#start-dialog').showModal();fetchStartGuide();
+}
+async function fetchStartGuide(){
+  const s=state.start,key=JSON.stringify(s.decl);
+  try{
+    const g=await api('/api/solution-guide',{method:'POST',body:key});
+    if(JSON.stringify(state.start?.decl)!==key)return;
+    let offered=(g.candidates||[]).filter(startable);
+    // A component that does not take the declared loading (e.g. a plate under "pressure"): offer the first loading it does take,
+    // unless the user chose the loading themselves.
+    s.loadingNote=null;
+    if(!offered.length&&s.lastChanged!=='loading'&&(g.candidates||[]).some(c=>c.status==='loading_not_supported')){
+      for(const alt of ['membrane_bending','pressure','polynomial','force_moment'].filter(l=>l!==s.decl.loading)){
+        const d={...s.decl,loading:alt},g2=await api('/api/solution-guide',{method:'POST',body:JSON.stringify(d)});
+        if(JSON.stringify(state.start?.decl)!==key)return;
+        if((g2.candidates||[]).some(startable)){
+          const words={pressure:'pressure',membrane_bending:'membrane and bending',polynomial:'stress polynomial',force_moment:'force and moment'};
+          s.loadingNote=`Loading set to ${words[alt]}: the solutions for this flaw do not take ${words[s.decl.loading]} loading.`;
+          s.decl.loading=alt;Object.assign(g,g2);offered=(g.candidates||[]).filter(startable);break;
+        }
+      }
+    }
+    s.guide=g;
+    if(!offered.some(c=>c.id===s.chosen))s.chosen=offered[0]?.id||null;
+  }catch(e){s.guide={candidates:[],empty_reason:e.message};}
+  if($('#start-dialog').open)renderStart();
+}
+function startReady(){const s=state.start;return !!(s&&s.title.trim()&&s.chosen&&s.project_id&&(s.project_id!=='__new'||s.new_project.trim()));}
+function renderStart(){
+  const s=state.start,g=s.guide,cands=g?(g.candidates||[]):[],first=cands.find(startable);
+  const word={not_implemented:'NOT IMPLEMENTED',tool_only:'TOOL ONLY',loading_not_supported:'LOADING NOT OFFERED'};
+  const list=!g?'<p class="plain-note">Finding the solutions for this flaw…</p>':cands.length?cands.map(c=>`<label class="start-candidate ${startable(c)?'':'disabled'}"><input type="radio" name="start-route" value="${esc(c.id)}" ${s.chosen===c.id?'checked':''} ${startable(c)?'':'disabled'}><span><b>${esc(c.title)}</b>${first&&c.id===first.id?' <span class="chip">RECOMMENDED</span>':''}${startable(c)?'':` <span class="chip amber">${reproductionOnly(c)?'REPORT REPRODUCTION ONLY':esc(word[c.status]||c.status)}</span>`}
+      <small>${c.solutions.map(x=>`${esc(x.code)} (${esc(x.clause||'—')})`).join('; ')}${c.solutions[0]?` · ${esc(c.solutions[0].title)}`:''}</small>${c.note?`<small>${esc(c.note)}</small>`:''}${reproductionOnly(c)?'<small>Available as the Demethanizer report templates under Open an example; a general outside-surface basis is not implemented.</small>':''}</span></label>`).join('')
+    :`<p class="plain-note">${esc(g.empty_reason||'No solution is offered for this combination.')}</p>`;
+  $('#start-form').innerHTML=`<div class="eyebrow">NEW ASSESSMENT</div><h2 id="start-title">Start an assessment</h2>
+    <p class="plain-note">Describe the flaw; the workbench offers the Annex 9B solutions for it and opens the form with only the inputs that solution needs. Nothing is saved until the first run.</p>
+    <h3 class="section-title"><span class="section-number">1</span>Where it belongs</h3>
+    <div class="field-grid"><div><label for="start-project">Project</label><select id="start-project">${state.projects.map(p=>`<option value="${p.id}" ${s.project_id===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}<option value="__new" ${s.project_id==='__new'?'selected':''}>+ New project…</option></select></div>
+      ${s.project_id==='__new'?`<div><label for="start-new-project">New project name</label><input id="start-new-project" maxlength="120" value="${esc(s.new_project)}" autocomplete="off"></div>`:''}
+      <div><label for="start-units">Units</label><select id="start-units"><option value="US" ${s.units==='US'?'selected':''}>US customary (in, psi, °F)</option><option value="SI" ${s.units==='SI'?'selected':''}>SI (mm, MPa, °C)</option></select></div>
+      <div class="wide"><label for="start-title-input">Assessment title</label><input id="start-title-input" maxlength="120" value="${esc(s.title)}" placeholder="e.g. FW-1 toe crack at the support clip" autocomplete="off"></div></div>
+    <h3 class="section-title"><span class="section-number">2</span>Describe the flaw</h3>${declarationFields(s.decl,'ns')}
+    ${s.loadingNote?`<p class="field-help warn" id="start-loading-note">${esc(s.loadingNote)}</p>`:''}
+    <h3 class="section-title"><span class="section-number">3</span>Choose the solution</h3><div class="start-candidates" role="radiogroup" aria-label="Solution">${list}</div>
+    ${g&&!cands.some(startable)&&cands.length?'<p class="field-help warn">None of these solutions can be started for this description; change the crack, surface or loading above.</p>':''}
+    ${g&&g.residual?`<p class="field-help"><b>Weld residual stress:</b> ${esc(g.residual.text)}</p>`:''}
+    <div class="dialog-actions"><button type="button" class="button" id="start-cancel">Cancel</button><button type="submit" class="button primary" id="start-submit" ${startReady()?'':'disabled'}>Start assessment</button></div>`;
+  const f=$('#start-form');
+  f.querySelectorAll('[data-ns]').forEach(el=>el.onchange=()=>{s.decl[el.dataset.ns]=el.value;s.lastChanged=el.dataset.ns;normalizeDeclaration(s.decl);s.guide=null;renderStart();fetchStartGuide();});
+  const ready=()=>{$('#start-submit').disabled=!startReady();};
+  $('#start-project').onchange=e=>{s.project_id=e.target.value;renderStart();};
+  if($('#start-new-project'))$('#start-new-project').oninput=e=>{s.new_project=e.target.value;ready();};
+  $('#start-title-input').oninput=e=>{s.title=e.target.value;ready();};
+  $('#start-units').onchange=e=>{s.units=e.target.value;};
+  f.querySelectorAll('[name="start-route"]').forEach(r=>r.onchange=()=>{s.chosen=r.value;ready();});
+  $('#start-cancel').onclick=()=>$('#start-dialog').close();
+  f.onsubmit=e=>{e.preventDefault();if(startReady())perform(startNewAssessment);};
+}
+// The cylinder family: the route names it (KCSCLE1/KCSCLE2), or the declared loading does (a stress distribution, or membrane and
+// bending taken from one, needs the KCSCLE2 family; pressure the KCSCLE1 family). Every other component starts from new-pressure.
+// The route the form is on, in the guide's terms; a selection recorded by the start dialog is sent only while it still holds.
+function routeKeyFromState(){
+  const b=state.fillet||state.ring||state.bar||state.nozzle||state.embedded||state.plate||state.sphere||state.circumferential;
+  const g=['fillet','ring','bar','nozzle','embedded','plate','sphere','circumferential'].find(k=>state[k]);
+  return JSON.stringify([state.example?.id,g||'cylinder',b?['shape','loading','component','orientation','shell','surface','cracks'].map(k=>b[k]??null):null,g?null:[state.crackType,state.crackLength],!!state.teeJunction]);
+}
+function routeUnchanged(){return !state.solutionRouteKey||state.solutionRouteKey===routeKeyFromState();}
+function familyFor(c,d){
+  const m=c.route?.template_method;if(m)return m==='KCSCLE2'?'new-stress':'new-pressure';
+  return c.geometry==='cylinder'&&c.route?.orientation!=='circumferential'&&['polynomial','membrane_bending'].includes(d.loading)?'new-stress':'new-pressure';
+}
+function routeDeclarations(){
+  if(isFwj())return fwjDeclarations();if(isRng())return ringDeclarations();if(isBar())return barDeclarations();if(isNoz())return nozzleDeclarations();
+  if(isEmb())return embeddedDeclarations();if(isPlt())return {component:'plate',...plateDeclarations()};if(isSph())return {component:'sphere',...sphereDeclarations()};
+  if(isCirc()){const c=state.circumferential;return {component:'cylinder',orientation:'circumferential',crack_surface:c.surface,crack_shape:c.shape==='360'?'full_circumference':'semi_elliptical'};}
+  const tw=state.crackType==='through_wall';
+  return {component:'cylinder',orientation:'longitudinal',crack_surface:tw?'through_wall':'inside',crack_shape:tw?'through_wall':state.crackLength==='infinite'?'infinite_length':'semi_elliptical'};
+}
+// Option values the template path derives from the template's inputs start blank; loads start blank and count as 0 until entered.
+function blankRouteDefaults(){
+  const blank=(o,keys)=>{if(o)for(const k of keys)if(k in o)o[k]=null;};
+  blank(state.fillet,['weld_toe_radius','attachment_length','membrane_stress','bending_stress']);
+  blank(state.ring,['ring_area','stress_id','stress_od']);
+  blank(state.nozzle,['nozzle_thickness','nozzle_diameter','nominal_stress']);
+  blank(state.embedded,['d1','membrane_stress','bending_stress']);
+  blank(state.plate,['membrane_stress','bending_stress']);
+  blank(state.bar,['membrane_stress','bending_stress','axial_force','bending_moment']);
+  blank(state.sphere,['membrane_stress','bending_stress']);
+  for(const o of [state.fillet,state.ring,state.nozzle,state.embedded,state.plate,state.bar,state.sphere,state.circumferential])if(o&&'stress_source' in o)o.stress_source='';
+}
+async function startNewAssessment(){
+  const s=state.start,c=s.guide.candidates.find(x=>x.id===s.chosen);normalizeDeclaration(s.decl);
+  let projectId=s.project_id;
+  if(projectId==='__new'){const p=await api('/api/projects',{method:'POST',body:JSON.stringify({name:s.new_project.trim(),description:''})});projectId=p.id;await refreshWorkspace();}
+  $('#start-dialog').close();
+  state.generation++;
+  state.example=exampleById(familyFor(c,s.decl));
+  state.inputs={unit_system:s.units,inside_radius:null,thickness:null,depth:null,half_length:null,pressure:null,primary_stress:[0,0,0,0,0],residual_stress:null,yield_strength:null,toughness:null,temperature:null};
+  state.result=null;state.draft=null;state.snapshot=null;state.revisions=[];state.dirty=false;state.studyCase=null;
+  state.title=s.title.trim();state.basis={author:state.session?.user?.display_name||''};
+  state.coefficients={mode:'table_9b'};state.fad={...defaultFad(),base_constraint:'plane_strain',interaction_mode:'table_9_3'};state.lookup=null;
+  state.materialReference=null;state.loadCases=null;state.level3=null;state.tearing=null;state.pressureReference='automatic';state.pressureSif='example_g0';
+  state.crackLength='finite';state.crackType='surface';state.circumferential=null;state.sphere=null;state.plate=null;state.embedded=null;state.nozzle=null;state.bar=null;state.ring=null;state.fillet=null;state.teeJunction=null;
+  state.material={mode:'supplied'};state.profiles={residual:{mode:'uniform'},secondary:{mode:'none'}};state.fadCurve=null;state.component=null;state.remainingLife=null;state.lbbOptions=null;state.primaryProfile=null;state.characterization=null;state.characterizationDraft=null;state.characterizationPreview=null;state.multipleFlaws=null;state.multipleFlawResult=null;state.growthForm=null;state.growthResult=null;
+  state.applicability={declarations:{},reviews:{}};state.screening=null;state.relevance=null;state.relevanceKey=null;state.inputCheck=null;state.inputCheckKey=null;
+  state.pending={project_id:projectId};state.routeTitle=c.title;state.sample=s.sample||null;state.journeyStep=s.sample?'solution':null;   // a sample opens on step 1: its FAD settings
+  state.solutionGuideDecl=clone(s.decl);state.solutionGuide=null;state.solutionSelection=null;
+  state.mode='workspace';state.tab='method';renderNav();renderWorkspaceNav();render();
+  applyCandidate(c);blankRouteDefaults();
+  const first=s.guide.candidates.find(startable);
+  state.solutionRouteKey=routeKeyFromState();
+  state.solutionSelection={declaration:clone(s.decl),chosen:c.id,reason:c.id===first?.id
+    ?'Recommended by the solution guide for the declared component, crack, orientation, surface and loading.'
+    :'Chosen from the routes the solution guide offers for the declared component, crack, orientation, surface and loading.'};
+  Object.assign(state.applicability.declarations,{assessment_level:'level_2',...routeDeclarations()});
+  state.tab='assessment';render();savePending();
+  status(`New assessment · ${c.title} · enter the inputs listed at the top, then Run & save result`);
+}
+async function createPendingDraft(){
+  const check=await api('/api/request-check',{method:'POST',body:JSON.stringify(requestPayload())});
+  state.inputCheck=check;
+  if(!check.complete){state.tab='assessment';render();throw new Error(`Enter the ${check.items.length} missing input${check.items.length===1?'':'s'} listed at the top of Assessment, then run again.`);}
+  const draft=await api('/api/drafts',{method:'POST',body:JSON.stringify({...draftContent(),project_id:state.pending.project_id})});
+  state.draft=draft;state.pending=null;clearPending();state.revisions=[draft];state.dirty=false;state.title=draft.title;
+  await refreshWorkspace();updateHeader();status('Assessment saved to its project');
+}
+function savePending(){
+  if(!state.pending)return;
+  try{localStorage.setItem(PENDING_KEY,JSON.stringify({pending:state.pending,title:state.title,basis:state.basis,routeTitle:state.routeTitle,routeKey:state.solutionRouteKey,decl:state.solutionGuideDecl,
+    calculation:requestPayload(),saved_at:new Date().toISOString()}));}catch(e){}
+}
+function clearPending(){try{localStorage.removeItem(PENDING_KEY);}catch(e){}}
+function storedPending(){try{return JSON.parse(localStorage.getItem(PENDING_KEY)||'null');}catch(e){return null;}}
+function resumePending(){
+  const p=storedPending();if(!p)return;
+  state.generation++;state.example=exampleById(p.calculation.example_id);state.inputs=clone(p.calculation.inputs);
+  state.result=null;state.draft=null;state.snapshot=null;state.revisions=[];state.dirty=false;state.studyCase=null;
+  state.title=p.title;state.basis=clone(p.basis||{});state.pending=p.pending;state.routeTitle=p.routeTitle;state.solutionGuideDecl=p.decl;state.solutionRouteKey=p.routeKey||null;
+  loadOptions(p.calculation);state.relevance=null;state.relevanceKey=null;state.inputCheck=null;state.inputCheckKey=null;
+  state.mode='workspace';state.tab='assessment';renderNav();renderWorkspaceNav();render();
+  status('New assessment restored from this browser · not saved yet');
+}
+let inputCheckTimer=null;
+function scheduleInputCheck(){if(typeof window==='undefined')return;clearTimeout(inputCheckTimer);inputCheckTimer=setTimeout(refreshInputCheck,350);}
+async function refreshInputCheck(){
+  if(state.mode!=='workspace'||!state.example||!(state.pending||state.example.generic))return;
+  const body=JSON.stringify(requestPayload());if(body===state.inputCheckKey)return;
+  state.inputCheckKey=body;
+  try{const r=await api('/api/request-check',{method:'POST',body});if(state.inputCheckKey===body){state.inputCheck=r;const host=$('#input-check');if(host){host.outerHTML=inputCheckCard();bindInputCheck();}refreshJourney();}}
+  catch(e){state.inputCheck=null;}
+}
+function zeroLoadNote(){
+  const o=state.fillet||state.plate||(state.embedded?.loading==='membrane_bending'?state.embedded:null)||(state.bar?.loading==='stress'?state.bar:null);
+  return o&&!o.membrane_stress&&!o.bending_stress?' <span class="warn">No primary stress is entered: membrane and bending stress are both 0 (Method & coefficients).</span>':'';
+}
+function inputCheckCard(){
+  if(!state.example||!(state.pending||state.example.generic))return '';
+  const c=state.inputCheck;
+  if(!c)return '<div id="input-check" class="card input-check"><div class="card-body plain-note">Checking what this solution needs…</div></div>';
+  if(c.complete)return `<div id="input-check" class="card input-check ready"><div class="card-body"><b>Ready to run.</b> Every input this solution needs is entered${state.pending?'; Run & save result stores the assessment in its project':''}.${zeroLoadNote()}</div></div>`;
+  return `<div id="input-check" class="card input-check"><div class="card-head"><h2>Before you can run</h2><span class="chip amber">${c.items.length} TO ENTER</span></div><div class="card-body"><ul class="check-list">${c.items.map(i=>`<li><button type="button" class="link-button" data-check-tab="${esc(i.tab)}" data-check-field="${esc(i.loc[0]==='inputs'?i.loc[1]||'':'')}">${esc(i.label)}</button> <small>${esc(i.message==='required'?i.tab_name:`${i.message} · ${i.tab_name}`)}</small></li>`).join('')}</ul>${zeroLoadNote()}</div></div>`;
+}
+function bindInputCheck(){
+  document.querySelectorAll('[data-check-tab]').forEach(b=>b.onclick=()=>{
+    const field=b.dataset.checkField;
+    if(state.tab!==b.dataset.checkTab){state.tab=b.dataset.checkTab;render();}
+    const el=field&&document.getElementById(field);if(el){el.scrollIntoView({block:'center'});el.focus();}
+  });
+}
+function nextStepsCard(){
+  if(!state.snapshot||!state.result)return '';
+  const id=encodeURIComponent(state.snapshot.id),b=(key,label)=>`<button type="button" class="button" data-next="${key}">${label}</button>`;
+  return `<div class="card" id="next-steps"><div class="card-head"><h2>Add to this assessment</h2><span class="chip">OPTIONAL</span></div><div class="card-body next-steps">
+    ${b('applicability','Confirm the applicability conditions')}${b('load-cases','Add load cases (STEP 1)')}${b('remaining','Remaining life · 9.5.1')}
+    ${altCrack()?'':b('method','Leak-before-break · 9.5.2')}${b('properties','Annex 2C component check')}${b('studies','Parametric study')}
+    <a class="button primary" href="/api/assessments/${id}/engineering-report" target="_blank" rel="noopener">Engineering report ↗</a></div></div>`;
+}
+function bindNextSteps(){
+  document.querySelectorAll('[data-next]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.next;
+    if(k==='load-cases'){const card=$('#load-cases-card');if(card)card.scrollIntoView({block:'start'});return;}
+    state.tab=k;render();
+    if(k==='method'){const lbb=$('#lbb-options')||$('#lbb-enabled');if(lbb)lbb.scrollIntoView({block:'center'});}
+  });
+}
+// ---- 0.94.0: the guided journey. A step guide on every assessment started from scratch (the Part 9 steps with their annexes, each
+// with what is still missing), and the sample projects: every demo record to recreate from a blank start, with the values for each step.
+function journeySteps(){return state.journey?.steps||[];}
+function sampleById(id){return (state.journey?.samples||[]).find(s=>s.id===id);}
+function stepStatus(){
+  const items=state.inputCheck?.items||[],out={};
+  for(const s of journeySteps())out[s.id]={missing:items.filter(i=>i.step===s.id),done:false};
+  if(out.solution)out.solution.done=!!state.solutionSelection?.chosen||!state.example?.generic;
+  for(const id of ['geometry','loads','material','residual'])if(out[id])out[id].done=!!state.inputCheck&&!out[id].missing.length;
+  if(out.loads&&zeroLoadNote()){out.loads.done=false;out.loads.warn=true;}   // loads default to 0: not done until one is entered
+  if(out.run)out.run.done=!!state.snapshot;
+  if(out.extras)out.extras.done=false;
+  return out;
+}
+function currentStep(){
+  const st=stepStatus();
+  return state.journeyStep&&st[state.journeyStep]?state.journeyStep:(journeySteps().find(s=>!st[s.id].done)||journeySteps().at(-1))?.id;
+}
+function journeyStrip(){
+  if(!state.journey||state.mode!=='workspace'||!state.example||!(state.pending||state.example.generic))return '';
+  const st=stepStatus(),cur=currentStep(),steps=journeySteps();
+  const chip=s=>{const x=st[s.id];return x.done?'<span class="step-mark done" aria-label="done">✓</span>':x.missing.length?`<span class="step-mark todo">${x.missing.length}</span>`:x.warn?'<span class="step-mark todo" title="No primary stress entered yet">!</span>':'<span class="step-mark">·</span>';};
+  const next=steps.find(s=>!st[s.id].done&&s.id!=='extras');
+  return `<nav class="journey" id="journey" aria-label="Assessment steps"><ol>${steps.map((s,i)=>`<li class="${s.id===cur?'current':''} ${st[s.id].done?'done':''}"><button type="button" data-step="${s.id}" ${s.id==='extras'&&!state.snapshot?'disabled':''}>${chip(s)}<span><b>${i+1} · ${esc(s.title)}</b><small>${esc(s.annex)}</small></span></button></li>`).join('')}</ol>
+    <div class="journey-help"><span>${esc(steps.find(s=>s.id===cur)?.help||'')}</span>${next?(next.id==='run'?`<button type="button" class="button primary" data-journey-run>▶ Run &amp; save result</button>`:`<button type="button" class="button" data-step="${next.id}">Next: ${esc(next.title)} →</button>`):''}</div></nav>`;
+}
+function goToStep(id){
+  state.journeyStep=id;
+  const st=stepStatus()[id],step=journeySteps().find(s=>s.id===id),first=st?.missing[0];
+  const tab=first?.tab||(id==='solution'?'method':step?.tab)||'assessment';
+  state.tab=tab;render();
+  const field=first&&first.loc[0]==='inputs'?document.getElementById(first.loc[1]):null;
+  if(field){field.scrollIntoView({block:'center'});field.focus();}
+  else if(id==='solution'){const d=$('#guide-details');if(d){d.open=true;d.scrollIntoView({block:'start'});}}
+  else if(id==='extras'){const n=$('#next-steps');if(n)n.scrollIntoView({block:'start'});}
+}
+function bindJourney(){
+  document.querySelectorAll('#journey [data-step]').forEach(b=>b.onclick=()=>goToStep(b.dataset.step));
+  const r=document.querySelector('#journey [data-journey-run]');if(r)r.onclick=()=>run();
+}
+function refreshJourney(){const j=$('#journey');if(j){j.outerHTML=journeyStrip();bindJourney();}const p=$('#sample-panel');if(p){p.outerHTML=samplePanel();bindSamplePanel();}}
+// ---- sample projects
+function sampleGallery(){
+  const list=state.journey?.samples||[];if(!list.length)return '';
+  const groups=[...new Set(list.map(s=>s.project))];
+  return `<section class="card sample-gallery" id="sample-gallery"><div class="card-head"><h2>Learn with the sample projects</h2><small>${list.length} assessments · start each from scratch</small></div><div class="card-body">
+    <p class="plain-note">Each sample is a complete assessment from the demo workspace. Start it like a new assessment: the start dialog is filled in for you, and a panel lists the values to enter at every step (or fills them for you). The run tells you whether your result matches the sample.</p>
+    <div class="sample-groups">${groups.map(g=>`<div class="sample-group"><h3>${esc(g)}</h3>${list.filter(s=>s.project===g).map(s=>`<button type="button" class="sample-item" data-sample="${s.id}"><span>${esc(s.name)}<small>${esc(s.route_title)}</small></span><span aria-hidden="true">Start ›</span></button>`).join('')}</div>`).join('')}</div></div></section>`;
+}
+function startSample(id){
+  const s=sampleById(id);if(!s)return;
+  openStartDialog();if(!$('#start-dialog').open)return;
+  const st=state.start,existing=state.projects.find(p=>p.name===s.project);
+  Object.assign(st,{project_id:existing?existing.id:'__new',new_project:existing?'':s.project,title:s.name,units:s.units,decl:clone(s.declaration),guide:null,chosen:s.route,sample:id});
+  renderStart();fetchStartGuide();
+}
+function sampleValues(step){
+  const s=sampleById(state.sample);if(!s)return [];
+  return s.values.filter(v=>v.step===step);
+}
+function fmtSample(v){return typeof v==='number'?String(Math.round(v*1e10)/1e10):String(v);}
+function samplePanel(){
+  const s=sampleById(state.sample);if(!s||state.mode!=='workspace')return '';
+  const step=currentStep(),meta=journeySteps().find(x=>x.id===step),vals=sampleValues(step);
+  const basis=state.tab==='basis'?Object.entries(s.basis||{}).filter(([,v])=>v):[];
+  let verdict='';
+  if(state.result&&state.snapshot){
+    const kr=state.result.fad?.points.map(p=>p.kr)||[],e=s.expected;
+    const ok=Math.abs(state.result.lr-e.lr)<=1e-9*Math.max(1,e.lr)&&kr.length===e.kr.length&&kr.every((v,i)=>v==null?e.kr[i]==null:Math.abs(v-e.kr[i])<=1e-9*Math.max(1,Math.abs(e.kr[i])))&&state.result.fad.status===e.status;
+    verdict=ok?`<p class="sample-verdict ok" id="sample-verdict"><b>Your result matches the sample.</b> Lr = ${fmt(e.lr,4)}, Kr = ${e.kr.map(k=>k==null?'—':fmt(k,4)).join(' / ')} (${esc(e.status.replaceAll('_',' '))}).</p>`
+      :`<p class="sample-verdict warn" id="sample-verdict"><b>Your result differs from the sample.</b> Sample: Lr = ${fmt(e.lr,4)}, Kr = ${e.kr.map(k=>k==null?'—':fmt(k,4)).join(' / ')}. Yours: Lr = ${fmt(state.result.lr,4)}, Kr = ${kr.map(k=>k==null?'—':fmt(k,4)).join(' / ')}. Compare your entries with the values listed for each step.</p>`;
+  }
+  return `<aside class="card sample-panel" id="sample-panel"><div class="card-head"><h2>Sample: ${esc(s.name)}</h2><button type="button" class="link-button" id="sample-leave">Hide the sample guide</button></div><div class="card-body">
+    ${verdict}<p class="plain-note"><b>${esc(meta?.title||'')}</b>${vals.length?' · enter these values':' · nothing to enter for this sample'}${meta?` <small>(${esc(meta.annex)})</small>`:''}</p>
+    ${vals.length?`<table class="sample-values"><tbody>${vals.map(v=>`<tr><td>${esc(v.label)}</td><td class="mono">${esc(Array.isArray(v.value)?v.value.map(fmtSample).join(', '):fmtSample(v.value))}${v.unit?` ${esc(v.unit)}`:''}</td><td><small>${esc({assessment:'Assessment',method:'Method & coefficients',properties:'Material & stress',remaining:'Remaining life'}[v.tab]||v.tab)}</small></td></tr>`).join('')}</tbody></table>
+    <div class="method-actions"><button type="button" class="button" id="sample-fill" data-fill-step="${step}">Fill these values for me</button></div>`:''}
+    ${basis.length?`<p class="plain-note"><b>Basis of the sample</b></p><table class="sample-values"><tbody>${basis.map(([k,v])=>`<tr><td>${esc(k.replaceAll('_',' '))}</td><td>${esc(v)}</td></tr>`).join('')}</tbody></table><div class="method-actions"><button type="button" class="button" id="sample-fill-basis">Fill the basis</button></div>`:''}
+  </div></aside>`;
+}
+function setPath(obj,path,value){let o=obj;for(const k of path.slice(0,-1)){if(o[k]==null||typeof o[k]!=='object')o[k]={};o=o[k];}o[path.at(-1)]=value;}
+function getPath(obj,path){return path.reduce((o,k)=>o==null?o:o[k],obj);}
+function fillSampleStep(step){
+  const s=sampleById(state.sample);if(!s)return;
+  const req=s.request,vals=sampleValues(step);
+  for(const v of vals){
+    const [head]=v.path,raw=getPath(req,v.path);
+    if(head==='inputs')state.inputs[v.path[1]]=clone(raw);
+    else if(head==='pressure_reference')state.pressureReference=raw;
+    else if(head==='pressure_sif')state.pressureSif=raw;
+    else if(head==='fad'){state.fad=state.fad||defaultFad();setPath(state.fad,v.path.slice(1),clone(raw));}
+    else if(['fillet','ring','bar','nozzle','embedded','plate','sphere','circumferential'].includes(head)){if(state[head])setPath(state[head],v.path.slice(1),clone(raw));}
+  }
+  if(vals.some(v=>v.path[0]==='material'))state.material=clone(req.material);
+  if(vals.some(v=>v.path[0]==='stress_profiles'))state.profiles=clone(req.stress_profiles);
+  if(vals.some(v=>v.path[0]==='lbb'))state.lbbOptions=clone(req.lbb);
+  if(vals.some(v=>v.path[0]==='component'))state.component=clone(req.component);
+  if(vals.some(v=>v.path[0]==='remaining_life'))state.remainingLife=rlFromPayload(req.remaining_life);
+  if(vals.some(v=>v.path[0]==='load_cases'))state.loadCases={basis:req.load_cases.basis||'',cases:req.load_cases.cases.map(c=>({label:c.label,pressure:c.pressure??'',temperature:c.temperature??'',residual_stress:c.residual_stress??'',
+    primary_stress:(c.primary_stress||[]).join(', '),secondary_coefficients:(c.secondary_coefficients||[]).join(', '),note:c.note||''}))};
+  invalidate();render();status(`Sample values entered for ${journeySteps().find(x=>x.id===step)?.title||step}`);
+}
+function bindSamplePanel(){
+  if($('#sample-fill'))$('#sample-fill').onclick=e=>fillSampleStep(e.target.dataset.fillStep);
+  if($('#sample-fill-basis'))$('#sample-fill-basis').onclick=()=>{const s=sampleById(state.sample);Object.assign(state.basis,clone(s.basis||{}));invalidate();savePending();render();};
+  if($('#sample-leave'))$('#sample-leave').onclick=()=>{state.sample=null;render();};
 }
 function showDraftDialog(projectId) {
   if(!state.projects.length){$('#project-dialog').showModal();return;}
@@ -1308,7 +1651,7 @@ function eligibilityConditionsView() {
 }
 function applicabilityView() {
   const register=state.catalog.applicability_register,a=state.applicability;
-  return `<div class="applicability-grid"><div class="column-stack"><div class="card"><div class="card-head"><h2>Assessment conditions</h2><button id="check-applicability" class="button primary">Check applicability</button></div><div class="card-body basis-form"><p class="plain-note">Declare the actual equipment and flaw conditions. A known condition outside the implemented branch blocks calculation. Unconfirmed evidence permits partial numerical work only.</p><div class="field-grid">${register.declarations.filter(d=>d.group!=='part_9_eligibility').map(d=>`<div class="${d.id==='weld_condition'?'wide':''}"><label for="declare-${d.id}">${esc(d.title)}</label><select id="declare-${d.id}" data-declaration="${d.id}">${d.choices.map(([value,label])=>`<option value="${value}" ${(a.declarations[d.id]||'unknown')===value?'selected':''}>${esc(label)}</option>`).join('')}</select></div>`).join('')}</div><button id="example-declarations" class="button" style="margin-top:18px">Use source-example conditions</button><p class="field-help">Copies the conditions represented by this example. It does not establish them for your equipment or complete the engineering reviews. Material and weld declarations are checked when their corresponding derived methods are selected.</p></div></div>${eligibilityConditionsView()}<div class="card"><div class="card-head"><h2>Engineering evidence</h2><span class="chip">INPUT-BOUND RECORDS</span></div><div class="card-body basis-form"><p class="plain-note">Each satisfied review needs a name, evidence and a binding to the current inputs. Any calculation-input, unit-system or declaration change requires reconfirmation. These local records are not authenticated approval signatures. Open a review to record it; reviews with recorded content stay open.</p>${register.reviews.map(r=>{const e=a.reviews[r.id]||{};const touched=(e.status&&e.status!=='requires_review')||e.reviewer||e.evidence||e.bound_scope;return `<details class="review-editor" data-review-card="${r.id}" ${touched?'open':''}><summary><h3>${esc(r.title)}</h3><span class="chip ${e.status==='satisfied'?'':'amber'}">${esc((e.status||'requires_review').replaceAll('_',' ').toUpperCase())}</span></summary><p class="field-help">${esc(r.requirement)}</p><p class="field-help">${esc(r.reference)}</p><div class="field-grid"><div><label for="review-status-${r.id}">Review status</label><select id="review-status-${r.id}" data-review="${r.id}" data-review-key="status">${[['requires_review','Requires review'],['satisfied','Satisfied'],['not_satisfied','Not satisfied']].map(([v,label])=>`<option value="${v}" ${(e.status||'requires_review')===v?'selected':''}>${label}</option>`).join('')}</select></div><div><label for="reviewer-${r.id}">Reviewer name</label><input id="reviewer-${r.id}" data-review="${r.id}" data-review-key="reviewer" maxlength="120" value="${esc(e.reviewer||'')}"></div><div class="wide"><label for="evidence-${r.id}">Evidence / calculation / source reference</label><textarea id="evidence-${r.id}" data-review="${r.id}" data-review-key="evidence" rows="3" maxlength="4000">${esc(e.evidence||'')}</textarea></div></div><div class="method-actions"><button data-bind-review="${r.id}" class="button">Record review for current inputs</button></div><p class="field-help">${e.bound_scope?'A scope binding is recorded. Check applicability to confirm it is still current.':'No current scope binding recorded.'}</p></details>`;}).join('')}</div></div></div><div class="column-stack">${screeningResults()}<div class="card"><div class="card-head"><h2>Governing-source requirement</h2></div><div class="card-body plain-note">The complete 2021 applicability clauses, dependencies and applicable corrections still need to be registered and reviewed. This requirement cannot be closed by marking the evidence fields satisfied. The register is a starting inventory for the selected cylinder branches.</div></div></div></div>`;
+  return `<div class="applicability-grid"><div class="column-stack"><div class="card"><div class="card-head"><h2>Assessment conditions</h2><button id="check-applicability" class="button primary">Check applicability</button></div><div class="card-body basis-form"><p class="plain-note">Declare the actual equipment and flaw conditions. A known condition outside the implemented branch blocks calculation. Unconfirmed evidence permits partial numerical work only.</p><div class="field-grid">${register.declarations.filter(d=>d.group!=='part_9_eligibility').map(d=>`<div class="${d.id==='weld_condition'?'wide':''}"><label for="declare-${d.id}">${esc(d.title)}</label><select id="declare-${d.id}" data-declaration="${d.id}">${d.choices.map(([value,label])=>`<option value="${value}" ${(a.declarations[d.id]||'unknown')===value?'selected':''}>${esc(label)}</option>`).join('')}</select></div>`).join('')}</div>${state.example?.generic?'':'<button id="example-declarations" class="button" style="margin-top:18px">Use source-example conditions</button>'}${state.example?.generic?'<p class="field-help">Prefilled from the flaw you described when you started this assessment; confirm or change each condition.</p>':'<p class="field-help">Copies the conditions represented by this example. It does not establish them for your equipment or complete the engineering reviews. Material and weld declarations are checked when their corresponding derived methods are selected.</p>'}</div></div>${eligibilityConditionsView()}<div class="card"><div class="card-head"><h2>Engineering evidence</h2><span class="chip">INPUT-BOUND RECORDS</span></div><div class="card-body basis-form"><p class="plain-note">Each satisfied review needs a name, evidence and a binding to the current inputs. Any calculation-input, unit-system or declaration change requires reconfirmation. These local records are not authenticated approval signatures. Open a review to record it; reviews with recorded content stay open.</p>${register.reviews.map(r=>{const e=a.reviews[r.id]||{};const touched=(e.status&&e.status!=='requires_review')||e.reviewer||e.evidence||e.bound_scope;return `<details class="review-editor" data-review-card="${r.id}" ${touched?'open':''}><summary><h3>${esc(r.title)}</h3><span class="chip ${e.status==='satisfied'?'':'amber'}">${esc((e.status||'requires_review').replaceAll('_',' ').toUpperCase())}</span></summary><p class="field-help">${esc(r.requirement)}</p><p class="field-help">${esc(r.reference)}</p><div class="field-grid"><div><label for="review-status-${r.id}">Review status</label><select id="review-status-${r.id}" data-review="${r.id}" data-review-key="status">${[['requires_review','Requires review'],['satisfied','Satisfied'],['not_satisfied','Not satisfied']].map(([v,label])=>`<option value="${v}" ${(e.status||'requires_review')===v?'selected':''}>${label}</option>`).join('')}</select></div><div><label for="reviewer-${r.id}">Reviewer name</label><input id="reviewer-${r.id}" data-review="${r.id}" data-review-key="reviewer" maxlength="120" value="${esc(e.reviewer||'')}"></div><div class="wide"><label for="evidence-${r.id}">Evidence / calculation / source reference</label><textarea id="evidence-${r.id}" data-review="${r.id}" data-review-key="evidence" rows="3" maxlength="4000">${esc(e.evidence||'')}</textarea></div></div><div class="method-actions"><button data-bind-review="${r.id}" class="button">Record review for current inputs</button></div><p class="field-help">${e.bound_scope?'A scope binding is recorded. Check applicability to confirm it is still current.':'No current scope binding recorded.'}</p></details>`;}).join('')}</div></div></div><div class="column-stack">${screeningResults()}<div class="card"><div class="card-head"><h2>Governing-source requirement</h2></div><div class="card-body plain-note">The complete 2021 applicability clauses, dependencies and applicable corrections still need to be registered and reviewed. This requirement cannot be closed by marking the evidence fields satisfied. The register is a starting inventory for the selected cylinder branches.</div></div></div></div>`;
 }
 async function checkApplicability() {
   state.screening=await api('/api/applicability',{method:'POST',body:JSON.stringify(requestPayload())});
@@ -1316,7 +1659,7 @@ async function checkApplicability() {
 }
 function bindApplicability() {
   $('#check-applicability').onclick=()=>perform(checkApplicability);
-  $('#example-declarations').onclick=()=>{
+  if($('#example-declarations'))$('#example-declarations').onclick=()=>{
     const context=state.example.eligibility_context||{};
     const lmsd=context.discontinuity_distance==null?null:state.inputs.unit_system==='SI'?context.discontinuity_distance*25.4:context.discontinuity_distance;
     state.applicability.declarations={assessment_level:'level_2',component:state.plate?'plate':state.sphere?'sphere':'cylinder',...(state.sphere?sphereDeclarations():{}),crack_surface:state.circumferential?state.circumferential.surface:state.crackType==='through_wall'?'through_wall':state.example.surface,orientation:state.circumferential?'circumferential':'longitudinal',crack_shape:state.circumferential?(state.circumferential.shape==='360'?'full_circumference':'semi_elliptical'):state.crackType==='through_wall'?'through_wall':state.crackLength==='infinite'?'infinite_length':'semi_elliptical',stress_coordinate:state.example.stress_coordinate,material_family:'ferritic',weld_condition:state.example.id==='sample-9-5'?'as_welded_longitudinal_parallel':'unknown',...(context.declarations||{}),...(lmsd==null?{}:{discontinuity_distance:lmsd})};
@@ -1470,14 +1813,7 @@ function solutionGuideCard(){
   const d=state.solutionGuideDecl||(state.solutionGuideDecl=state.solutionSelection?clone(state.solutionSelection.declaration):defaultDeclaration());
   if(!state.solutionGuide&&!state.solutionGuidePending){state.solutionGuidePending=true;queueMicrotask(()=>fetchSolutionGuide().finally(()=>{state.solutionGuidePending=false;}));}
   const g=state.solutionGuide,sel=state.solutionSelection;
-  const opt=(k,label,vals)=>`<div><label for="sg-${k}">${esc(label)}</label><select id="sg-${k}" data-sg="${k}">${vals.map(([v,t])=>`<option value="${v}" ${String(d[k]??'')===v?'selected':''}>${esc(t)}</option>`).join('')}</select></div>`;
-  const form=`<div class="field-grid">${opt('component','Component',[['cylinder','Cylinder'],['sphere','Sphere'],['plate','Flat plate'],['nozzle','Nozzle'],['bar','Round bar'],['bolt','Bolt'],['ring_stiffened_cylinder','Ring-stiffened cylinder'],['fillet_tee_joint','Fillet-weld tee joint / tee junction'],['elbow','Elbow or pipe bend'],['plate_with_hole','Plate with a hole']])}
-    ${opt('crack','Crack',[['surface','Surface'],['through_wall','Through-wall'],['embedded','Embedded'],['corner','Corner (nozzle)']])}${opt('orientation','Orientation',[['longitudinal','Longitudinal'],['circumferential','Circumferential']])}
-    ${opt('extent','Extent',[['finite','Finite length'],['full','360° / infinite length']])}${opt('surface','Surface',[['inside','Inside'],['outside','Outside']])}
-    ${opt('loading','Loading',[['pressure','Pressure'],['membrane_bending','Membrane and bending'],['polynomial','Stress polynomial'],['force_moment','Force and moment']])}
-    ${opt('joint','Weld joint at the flaw',[['none','No weld'],['longitudinal_seam','Longitudinal seam'],['circumferential_girth','Circumferential girth'],['tee_fillet','Fillet-weld tee'],['nozzle_corner','Nozzle corner joint'],['branch_connection','Piping branch'],['repair','Repair weld']])}
-    ${d.component==='fillet_tee_joint'?opt('attachment','Tee junction (9B.12.2)',[['flat_plate','Flat plate'],['longitudinal_cylinder','Longitudinal cylinder'],['circumferential_cylinder','Circumferential cylinder'],['sphere','Sphere']]):''}
-    ${d.component==='nozzle'?opt('nozzle_position','Crack position (Figure 9B.26)',[['G','G · nozzle corner'],['A','A · nozzle neck, circumferential'],['B','B · nozzle neck, longitudinal'],['C_E','C and E · shell or run pipe'],['D_F','D and F · shell or run pipe']])+opt('shell','Nozzle shell',[['cylinder','Cylinder'],['sphere','Sphere'],['plate','Plate']]):''}</div>`;
+  const form=declarationFields(d,'sg');
   const statusChip=s=>`<span class="chip ${s==='available'?'':'amber'}">${esc({available:'AVAILABLE',not_implemented:'NOT IMPLEMENTED',tool_only:'TOOL ONLY',loading_not_supported:'LOADING NOT OFFERED'}[s]||s)}</span>`;
   const list=g?(g.candidates.length?g.candidates.map(c=>`<div class="guide-candidate ${sel&&sel.chosen===c.id?'chosen':''}" data-candidate="${esc(c.id)}"><div class="guide-head"><b>${esc(c.title)}</b>${statusChip(c.status)}${sel&&sel.chosen===c.id?' <span class="chip">CHOSEN</span>':''}</div>
       <p class="field-help">${c.solutions.map(s=>`${esc(s.code)} (${esc(s.clause||'—')})${s.reference_stress?` · ${esc(s.reference_stress.code)} (${esc(s.reference_stress.clause)})`:''}`).join('; ')}${c.solutions[0]?`<br>${esc(c.solutions[0].title)}`:''}${c.note?`<br>${esc(c.note)}`:''}</p>
@@ -1491,7 +1827,7 @@ function solutionGuideCard(){
 }
 function bindSolutionGuide(){
   const card=$('#solution-guide-card');if(!card)return;
-  card.querySelectorAll('[data-sg]').forEach(el=>el.onchange=()=>{const d=state.solutionGuideDecl;d[el.dataset.sg]=el.value;if(d.component==='fillet_tee_joint'&&!d.attachment)d.attachment='flat_plate';if(d.component!=='fillet_tee_joint')d.attachment=null;if(d.component==='nozzle'){d.shell=d.shell||'cylinder';d.nozzle_position=d.nozzle_position||'G';if(d.nozzle_position==='G')d.crack='corner';else if(d.crack==='corner')d.crack='surface';}else{d.shell=null;delete d.nozzle_position;}state.solutionGuide=null;render();});
+  card.querySelectorAll('[data-sg]').forEach(el=>el.onchange=()=>{const d=state.solutionGuideDecl;d[el.dataset.sg]=el.value;normalizeDeclaration(d);state.solutionGuide=null;render();});
   if($('#sg-reason'))$('#sg-reason').oninput=e=>{state.solutionSelection.reason=e.target.value;invalidate();};
   if($('#sg-clear'))$('#sg-clear').onclick=()=>{state.solutionSelection=null;invalidate();render();};
   card.querySelectorAll('[data-apply-candidate]').forEach(b=>b.onclick=()=>applyCandidate(state.solutionGuide.candidates.find(c=>c.id===b.dataset.applyCandidate)));
@@ -1511,7 +1847,7 @@ function applyCandidate(c){
     if(block)for(const k of ['shape','loading','component','orientation','shell','surface','cracks'])if(r[k]!==undefined)block[k]=r[k];
   }
   state.teeJunction=r.tee_junction?{junction:r.tee_junction,weld_description:state.teeJunction?.weld_description||'',stress_basis:state.teeJunction?.stress_basis||'',stiffness_note:state.teeJunction?.stiffness_note??null}:null;
-  state.solutionSelection={declaration:clone(state.solutionGuideDecl),chosen:c.id,reason:state.solutionSelection?.reason||''};
+  state.solutionSelection={declaration:clone(state.solutionGuideDecl),chosen:c.id,reason:state.solutionSelection?.reason||''};state.solutionRouteKey=null;
   status(`Applied route: ${c.title}`);invalidate();render();
 }
 function t0AdjustmentsEditor(m,u){
@@ -1629,10 +1965,17 @@ function relevanceKey(){
 async function refreshRelevance(){
   const key=relevanceKey();if(!key||key===state.relevanceKey)return;
   state.relevanceKey=key;
-  try{const r=await api('/api/input-relevance',{method:'POST',body:JSON.stringify(requestPayload())});if(state.relevanceKey===key){state.relevance=r;applyRelevanceDom();}}
+  try{const r=await api('/api/input-relevance',{method:'POST',body:JSON.stringify(requestPayload())});if(state.relevanceKey===key){const before=JSON.stringify(state.relevance?.unused||null);state.relevance=r;
+    // A new assessment hides unused inputs, so a change in the set re-renders; otherwise the inputs are updated in place.
+    if(state.example?.generic&&before!==JSON.stringify(r.unused)&&state.tab==='assessment')render();else applyRelevanceDom();}}
   catch(e){state.relevance=null;}
 }
 // Applies the relevance to the inputs already on the page, in place: no re-render, so typing and focus are never interrupted.
+function relevanceNote(n){
+  return state.example?.generic&&state.inputs&&Object.entries(state.relevance?.fields||{}).every(([k,v])=>v.used!==false||state.inputs[k]==null)
+    ?`${n} input${n===1?'':'s'} this solution does not use ${n===1?'is':'are'} hidden.`
+    :`${n} input${n===1?' is':'s are'} not used by the selected route and ${n===1?'is':'are'} greyed out; their values are kept but cannot affect the result.`;
+}
 function applyRelevanceDom(){
   const form=$('#inputs-form');if(!form||!state.relevance)return;
   for(const [key,rel] of Object.entries(state.relevance.fields||{})){
@@ -1652,7 +1995,7 @@ function applyRelevanceDom(){
   }
   const n=state.relevance.unused.length;let banner=$('#relevance-note');
   if(n&&!banner){banner=document.createElement('p');banner.className='plain-note';banner.id='relevance-note';form.prepend(banner);}
-  if(banner){if(n)banner.textContent=`${n} input${n===1?' is':'s are'} not used by the selected route and ${n===1?'is':'are'} greyed out; their values are kept but cannot affect the result.`;else banner.remove();}
+  if(banner){if(n)banner.textContent=relevanceNote(n);else banner.remove();}
 }
 function loadCasesPayload(){
   const nums=s=>{const v=String(s||'').split(',').map(x=>x.trim()).filter(x=>x!=='').map(Number);return v.length===5&&v.every(Number.isFinite)?v:null;};
@@ -1849,7 +2192,7 @@ function geometryComponentView() {
   if(state.crackType==='through_wall'||state.crackLength==='infinite')return '';
   const v=isFwj()?'fillet':isRng()?'ring':isBar()?'bar':isNoz()?'nozzle':isEmb()?'embedded':isPlt()?'plate':isSph()?'sphere':'cylinder';
   const tee=state.teeJunction&&!isFwj()?`<div class="field-grid" id="tee-junction" style="margin-top:12px"><div class="wide"><label for="tee-junction-junction">Tee-junction fillet weld · 9B.12.2 general solution</label><select id="tee-junction-junction">${[['flat_plate','Flat plate tee junction (9B.12.2(a))'],['longitudinal_cylinder','Longitudinal tee junction in a cylinder (9B.12.2(b))'],['circumferential_cylinder','Circumferential tee junction in a cylinder (9B.12.2(c))'],['sphere','Circumferential tee junction in a sphere (9B.12.2(d))']].map(([v_,l])=>`<option value="${v_}" ${state.teeJunction.junction===v_?'selected':''}>${esc(l)}</option>`).join('')}</select></div><div class="wide"><label for="tee-junction-weld">Fillet weld and attachment</label><input id="tee-junction-weld" maxlength="2000" value="${esc(state.teeJunction.weld_description||'')}"></div><div class="wide"><label for="tee-junction-stress">σ(x) basis: uncracked-junction analysis including the weld geometry</label><input id="tee-junction-stress" maxlength="2000" value="${esc(state.teeJunction.stress_basis||'')}"></div><div class="wide"><label for="tee-junction-stiffness">Junction stiffness statement (optional)</label><input id="tee-junction-stiffness" maxlength="2000" value="${esc(state.teeJunction.stiffness_note||'')}"></div><div><button type="button" class="button" id="tee-junction-remove">Remove the tee-junction declaration</button></div><p class="field-help wide">The selected component solution is applied with the entered σ(x); the record carries the 9B.12.2 clause, the listed solutions and these statements (requires review).</p></div>`:'';
-  return `<label for="component-geometry" style="margin-top:18px">Component</label><select id="component-geometry"><option value="cylinder" ${v==='cylinder'?'selected':''}>Cylinder · template solutions</option><option value="sphere" ${v==='sphere'?'selected':''}>Sphere · Tables 9B.16–9B.20</option><option value="plate" ${v==='plate'?'selected':''}>Flat plate · 9B.3</option><option value="embedded" ${v==='embedded'?'selected':''}>Embedded crack · plate, cylinder or sphere</option><option value="nozzle" ${v==='nozzle'?'selected':''}>Nozzle corner crack · 9B.8</option><option value="bar" ${v==='bar'?'selected':''}>Round bar or bolt · 9B.11</option><option value="ring" ${v==='ring'?'selected':''}>Ring-stiffened cylinder · 9B.9</option><option value="fillet" ${v==='fillet'?'selected':''}>Fillet-weld tee joint · 9B.12</option></select>${tee}`;
+  return `<label for="component-geometry" style="margin-top:18px">Component</label><select id="component-geometry"><option value="cylinder" ${v==='cylinder'?'selected':''}>Cylinder · ${state.example?.generic?'Table 9B solutions':'template solutions'}</option><option value="sphere" ${v==='sphere'?'selected':''}>Sphere · Tables 9B.16–9B.20</option><option value="plate" ${v==='plate'?'selected':''}>Flat plate · 9B.3</option><option value="embedded" ${v==='embedded'?'selected':''}>Embedded crack · plate, cylinder or sphere</option><option value="nozzle" ${v==='nozzle'?'selected':''}>Nozzle corner crack · 9B.8</option><option value="bar" ${v==='bar'?'selected':''}>Round bar or bolt · 9B.11</option><option value="ring" ${v==='ring'?'selected':''}>Ring-stiffened cylinder · 9B.9</option><option value="fillet" ${v==='fillet'?'selected':''}>Fillet-weld tee joint · 9B.12</option></select>${tee}`;
 }
 function plateDeclarations() {const c=state.plate;return {crack_shape:c.shape==='through_wall'?'through_wall':c.shape==='infinite'?'infinite_length':'semi_elliptical',...(c.shape==='through_wall'?{crack_surface:'through_wall'}:{})};}
 function fwjDeclarations() {return {component:'fillet_tee',crack_shape:'semi_elliptical'};}
@@ -2135,7 +2478,10 @@ function fadCurveCard(){
 }
 function methodView() {
   const c=state.coefficients,f=state.fad,lookup=currentLookup();
-  return `<div class="trace-cards">${solutionGuideCard()}${level3Card()}<div class="card"><div class="card-head"><h2>Stress intensity solution · ${activeMethod()}</h2><span class="chip">${isFwj()?'FILLET-WELD TEE / TOE CRACK':isRng()?'RING-STIFFENED / '+(state.ring.cracks==='both'?'BOTH TOES':'ONE TOE'):isBar()?(state.bar.shape==='bolt'?'BOLT / THREAD ROOT':'ROUND BAR / '+({'360':'360°',straight:'STRAIGHT FRONT',semi_circular:'SEMI-CIRCULAR'})[state.bar.shape]):isNoz()?'NOZZLE CORNER / '+state.nozzle.shell.toUpperCase():isEmb()?'EMBEDDED / '+state.embedded.component.toUpperCase()+' / '+(state.embedded.shape==='infinite'?'INFINITE LENGTH':'ELLIPTICAL'):isPlt()?'FLAT PLATE / '+(state.plate.shape==='through_wall'?'THROUGH-WALL':state.plate.shape==='infinite'?'INFINITE LENGTH':'SEMI-ELLIPTICAL'):isSph()?'SPHERE / '+(state.sphere.shape==='through_wall'?'THROUGH-WALL':state.sphere.surface.toUpperCase()+' SURFACE'):isCirc()?'CIRCUMFERENTIAL / '+state.circumferential.surface.toUpperCase():'LONGITUDINAL / '+(outsideExample()?'OUTSIDE':'INSIDE')}${isEmb()||isNoz()||isBar()||isRng()||isFwj()?'':' SURFACE'}</span></div><div class="card-body basis-form">${isFwj()?`<p class="plain-note" id="fwj-method-note">Fillet-weld tee joint: the weld-toe factors M<sub>km</sub>/M<sub>kb</sub> (Eqs. 9B.251–9B.260, Table 9B.22) multiply the Newman–Raju plate factors. The template's cylinder A0/A1 coefficients do not apply.</p>`:isRng()?`<p class="plain-note" id="rng-method-note">Ring-stiffened cylinder: M<sub>p</sub> is interpolated from Table 9B.21 at the current Ri/t, Ar/t² and a/t; the fillet-weld effect is included. The template's cylinder A0/A1 coefficients do not apply.</p>`:isBar()?`<p class="plain-note" id="bar-method-note">Round bar or bolt: closed-form Mm and Mb (${({'360':'Eqs. 9B.229–9B.231',straight:'Eqs. 9B.235–9B.237',semi_circular:'Eqs. 9B.241–9B.245',bolt:'Eqs. 9B.247–9B.249, UNF bolt'})[state.bar.shape]}). The template's cylinder A0/A1 coefficients do not apply.</p>`:isNoz()?`<p class="plain-note" id="noz-method-note">Nozzle corner crack: ${state.nozzle.loading==='cubic'?'KNCC2 closed form (Eq. 9B.224) at φ = π/4':'KNCC1 closed form (Eqs. 9B.216–9B.222): Mf, Mb and the crack-size-dependent concentration factor kta'}. The template's cylinder A0/A1 coefficients do not apply.</p>`:isEmb()?`<p class="plain-note" id="emb-method-note">Embedded crack: ${state.embedded.shape==='infinite'?'G0–G4 at points A and B from Table 9B.4 (Eq. 9B.71)':state.embedded.component==='plate'&&state.embedded.loading!=='polynomial'?'Mm and Mb at points A, B and C from Eqs. 9B.72–9B.89 (bending sign per EDR-A19)':'G0–G4 at points A, B and C from Table 9B.5 (Eq. 9B.90)'}. The template's cylinder A0/A1 coefficients do not apply.</p>`:isPlt()?`<p class="plain-note" id="plt-method-note">Flat plate: ${state.plate.shape==='through_wall'?'KPTC is closed form (Eqs. 9B.8–9B.11)':state.plate.shape==='infinite'?'G0–G4 from the equation form of Table 9B.2 (Eq. 9B.13)':state.plate.loading==='polynomial'?'G0/G1 from Table 9B.12 at t/Ri = 0 (9B.3.5.2(h)) with G2–G4 from 9B.14.3':'Mm and Mb by Newman–Raju (Eqs. 9B.17–9B.40)'}. The template's cylinder A0/A1 coefficients do not apply.</p>`:isSph()?`<p class="plain-note" id="sph-method-note">Sphere crack: influence coefficients are interpolated automatically from ${state.sphere.shape==='through_wall'?'Tables 9B.16/9B.17 (G = Σ Aj λ^j)':state.sphere.shape==='360'?'Table 9B.18':state.sphere.surface==='inside'?'Table 9B.19':'Table 9B.20'} at the current geometry. The template's cylinder A0/A1 coefficients do not apply.</p>`:isCirc()?`<p class="plain-note" id="circ-method-note">Circumferential surface crack: G0–G6 are interpolated automatically from Table ${state.circumferential.shape==='360'?'9B.11':state.circumferential.surface==='inside'?'9B.14':'9B.15'} at the current t/Ri, a/t${state.circumferential.shape==='360'?'':' and a/c'}. Implemented bounds: 0 &lt; a/t ≤ 0.8, 0.03125 ≤ a/c ≤ 1, t/Ri ≤ 3; printed “&gt;360°” entries and the reference-stress R<sub>i</sub>/t limits are refused. The template's A0/A1 coefficients do not apply.</p>`:`<p class="plain-note">Table ${esc(state.example.coefficient_table)} · ${esc(state.example.surface)} surface. ${outsideExample()?'Manual rows must be for this original report geometry; geometry changes are blocked pending coordinate/domain verification. ':''}Implemented bounds: 0 &lt; a/t ≤ 0.8, 0.03125 ≤ a/c ≤ 1, 0 &lt; t/Ri ≤ 3. Choose automatic lookup or supply interpolated A0j and A1j values for the current geometry, in order j = 0…6. These are dimensionless polynomial coefficients, not the five Gi influence factors. G0/G1 at the edge use the first term; at the base they use the sum of all seven terms.</p>`}<label for="coefficient-mode">Coefficient source${isFwj()?' (not used: KFWSCE1 is closed form)':isRng()?' (not used: Table 9B.21 is automatic)':isBar()?' (not used: bar and bolt solutions are closed form)':isNoz()?' (not used: nozzle solutions are closed form)':isEmb()?' (not used: embedded-crack solutions are automatic)':isPlt()?' (not used: plate solutions are automatic)':isSph()?' (not used: sphere tables are automatic)':isCirc()?' (not used: circumferential tables are automatic)':state.crackLength==='infinite'?' (not used for an infinite-length crack)':state.crackType==='through_wall'?' (not used for a through-wall crack)':''}</label><select id="coefficient-mode"><option value="example" ${c.mode==='example'?'selected':''}>Published example · fixed geometry</option><option value="table_9b" ${c.mode==='table_9b'?'selected':''}>Automatic Table ${esc(state.example.coefficient_table)} · provisional source</option><option value="manual" ${c.mode==='manual'?'selected':''}>Manual A0 / A1 · current geometry</option></select>${geometryComponentView()}${isFwj()?fwjOptionsView():isRng()?ringOptionsView():isBar()?barOptionsView():isNoz()?nozzleOptionsView():isEmb()?embeddedOptionsView():isPlt()?plateOptionsView():isSph()?sphereOptionsView():orientationView()}${altCrack()?'':crackTypeView()+crackLengthView()+pressureMethodView()}<p class="plain-note mono">Current ratios: ${esc(ratioText(ratios()))}</p>${c.mode==='manual'?`<div class="scroll-table"><table class="coefficient-table"><thead><tr><th>Vector</th>${Array.from({length:7},(_,j)=>`<th>j = ${j}</th>`).join('')}</tr></thead><tbody>${['a0',...(needsA1(requestPayload(),state.example)?['a1']:[])].map(vector=>`<tr><th>${vector.toUpperCase()}</th>${Array.from({length:7},(_,j)=>`<td><input type="number" step="any" required aria-label="${vector.toUpperCase()} coefficient ${j}" data-vector="${vector}" data-index="${j}" value="${esc(c[vector]?.[j]??'')}"></td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="coefficient-paste"><label for="paste-vector">Paste a row from your worksheet</label><div class="method-actions"><select id="paste-vector"><option value="a0">A0 row</option>${needsA1(requestPayload(),state.example)?'<option value="a1">A1 row</option>':''}</select><input id="paste-values" aria-label="Seven coefficient values" placeholder="Seven values, separated by spaces or commas"><button id="paste-coefficients" class="button">Apply row</button></div></div><div class="field-grid" style="margin-top:20px"><div><label for="coefficient-author">Entered by</label><input id="coefficient-author" maxlength="2000" value="${esc(c.entered_by)}" required></div><div><label for="coefficient-source">Source / table / calculation reference</label><input id="coefficient-source" maxlength="2000" value="${esc(c.source)}" required></div></div><p class="plain-note mono">Bound surface: ${esc(c.surface||'inside')} · ratios: ${esc(ratioText(c.geometry))}</p><div class="method-actions"><button id="bind-geometry" class="button primary">Bind coefficients to current geometry</button><button id="copy-coefficients" class="button">Copy this example’s coefficients</button></div><p class="field-help">Binding records your review for this geometry. For inside-surface templates, changing any ratio requires new coefficients or confirmation from their source. Outside report templates retain their original geometry. Copying example values is available only when all three ratios match that example. Negative A terms are valid; derived endpoint G0/G1 must be positive.</p>`:`<p class="plain-note">${altCrack()?'Automatic coefficient lookups for the selected geometry are recorded with the run (calculation record).':c.mode==='table_9b'?'Automatic rows follow the current geometry. Source publication status, trilinear interpolation and fraction axes remain under review. Outside cases keep their original geometry and stress restrictions. Published ξ is unavailable with this coefficient mode; select automatic Table 9.3 or reviewed manual ξ.':esc(state.example.coefficient_source)}</p>${coefficientLookupView()}`}</div></div><div class="card"><div class="card-head"><h2>Current-input FAD calculation</h2><label class="inline-check"><input id="fad-enabled" type="checkbox" ${f?'checked':''}> Enabled</label></div>${f?`<div class="card-body basis-form"><div class="field-grid">${fadPositions().map(pos=>`<div><label for="${pos}-constraint">${isFwj()?(pos==='base'?'Deepest-point (source B)':'Surface-point (source A)'):isRng()?'Crack-front (360°)':isBar()?'Deepest-point':isNoz()?(pos==='base'?'Bisector (φ = π/4)':'Wall-surface (φ = 0, π/2)'):isEmb()?(pos==='base'?'Governing tip (A or B)':'Crack-end (C)'):isPlt()?(state.plate.shape==='through_wall'?'Crack-tip':pos==='base'?'Deepest-point':'Surface-point'):isSph()?(state.sphere.shape==='through_wall'?(pos==='base'?'Inside-surface':'Outside-surface'):(pos==='base'?'Deepest-point':'Surface-point')):isCirc()?(pos==='base'?'Deepest-point':'Surface-tip'):state.crackType==='through_wall'?(pos==='base'?'Inside-surface':'Outside-surface'):pos==='base'?(state.crackLength==='infinite'?'Deepest-point':'Base'):'Edge'} crack-tip condition</label><select id="${pos}-constraint"><option value="plane_strain" ${f[pos+'_constraint']==='plane_strain'?'selected':''}>Plane strain · 1/(6π)</option><option value="plane_stress" ${f[pos+'_constraint']==='plane_stress'?'selected':''}>Plane stress · 1/(2π)</option></select></div>`).join('')}<div><label for="lr-max-basis">Lr cut-off basis (STEP 12.1, Figure 9.19 note 2)</label><select id="lr-max-basis">${[['entered','Entered value (conservative ≤ 1)'],['yield_plateau','Yield-point plateau · 1.00'],['a508','ASTM A508 · 1.15'],['c_mn','C-Mn steels · 1.25'],['austenitic','Austenitic stainless · 1.80'],['flow_stress','Flow stress σf/σys from the tensile strength'],['unknown','Strain hardening unknown · 1.00']].map(([v,l])=>`<option value="${v}" ${(f.lr_max_basis||'entered')===v?'selected':''}>${esc(l)}</option>`).join('')}</select></div><div><label for="lr-max">Entered Lr cut-off (0 &lt; Lr,max ≤ 1)</label><input id="lr-max" type="number" step="any" min="0.000001" max="1" value="${esc(f.lr_max)}" ${(f.lr_max_basis||'entered')==='entered'?'':'disabled'}></div>${redundancyFields(f)}${(f.lr_max_basis||'entered')==='flow_stress'?`<div><label for="tensile-strength">Tensile strength at assessment temperature, σuts (${esc(units().stress)})</label><input id="tensile-strength" type="number" step="any" min="0" value="${esc(f.tensile_strength??'')}"></div>`:''}${(f.lr_max_basis||'entered')==='entered'||f.lr_max_basis==='unknown'?'':`<div class="wide"><label for="cutoff-source">Cut-off basis evidence (material class or tensile data)</label><input id="cutoff-source" type="text" maxlength="2000" value="${esc(f.cutoff_source||'')}"></div>`}<div><label for="interaction-mode">Table 9.3 interaction factor ξ</label><select id="interaction-mode"><option value="published_example" ${f.interaction_mode==='published_example'?'selected':''}>Published example lookup</option><option value="table_9_3" ${f.interaction_mode==='table_9_3'?'selected':''}>Automatic Table 9.3 · provisional source</option><option value="manual" ${f.interaction_mode==='manual'?'selected':''}>Manual ξ at base and edge</option></select></div></div><p class="plain-note">The engine calculates effective flaw dimensions, Φ0, KJ, X, Φ and Kr. Published ξ is available only for unchanged example loading and crack-tip conditions. With zero combined secondary/residual driving force, no lookup is needed. Automatic Table 9.3 uses the supplied 2021 copy with unverified publication status and bilinear interpolation pending independent review. Its zero-primary branch sets Φ = Φ0 without a table lookup; other modes retain their original behavior. A blank source cell leaves the result incomplete rather than inferring a value.</p>${f.interaction_mode==='manual'?`<p class="plain-note">Run once to calculate Lr and X, then enter the matching ξ values and their sources. Apply each value to bind it to the displayed lookup coordinates, then run again.</p><div class="field-grid">${fadPositions().map(pos=>{const entry=f[pos],point=lookup?.points.find(p=>p.position===pos);return `<div class="interaction-editor"><h3>${pos==='base'?'Base':'Edge'} interaction</h3><p class="plain-note mono">${point?`Lr = ${fmt(lookup.lr,8)}<br>X = ${point.x===null?'undefined':fmt(point.x,8)}`:'Run current inputs for lookup coordinates.'}</p><label for="xi-${pos}">ξ (dimensionless)</label><input id="xi-${pos}" data-xi="${pos}" type="number" step="any" min="0" value="${esc(entry?.xi??'')}"><label for="xi-source-${pos}" style="margin-top:14px">Lookup source</label><input id="xi-source-${pos}" data-xi-source="${pos}" maxlength="2000" value="${esc(entry?.source||'')}"><p class="field-help">${entry?.bound_lr!=null?`Bound Lr ${fmt(entry.bound_lr,8)}, X ${fmt(entry.bound_x,8)}`:'No lookup binding recorded.'}</p><button type="button" class="button" data-bind-xi="${pos}" style="margin-top:14px">Apply ξ to current Lr / X</button></div>`;}).join('')}</div>`:''}<p class="source-note">A point inside the numerical envelope does not establish fitness for service. Code applicability, flaw characterization, material selection and independent engineering review remain separate requirements.</p></div>`:'<div class="empty-result">Only stress intensity and reference-stress calculations will run.</div>'}</div>${fadCurveCard()}${lbbOptionsView()}${interactionTrace()}</div>`;
+  // 0.94.0 (W7): in an assessment started from scratch the chosen solution's inputs come first; the guide and Level 3 fold away.
+  const guide=state.example?.generic&&state.solutionSelection?.chosen?`<details class="card-details" id="guide-details"><summary>Solution guide · ${esc(state.routeTitle||state.solutionSelection.chosen)} · change the route</summary>${solutionGuideCard()}</details>`:solutionGuideCard();
+  const l3=state.example?.generic?`<details class="card-details" id="level3-details"><summary>Level 3 · 9.4.4 (optional)</summary>${level3Card()}</details>`:level3Card();
+  return `<div class="trace-cards">${state.example?.generic?'':guide+l3}<div class="card"><div class="card-head"><h2>Stress intensity solution · ${activeMethod()}</h2><span class="chip">${isFwj()?'FILLET-WELD TEE / TOE CRACK':isRng()?'RING-STIFFENED / '+(state.ring.cracks==='both'?'BOTH TOES':'ONE TOE'):isBar()?(state.bar.shape==='bolt'?'BOLT / THREAD ROOT':'ROUND BAR / '+({'360':'360°',straight:'STRAIGHT FRONT',semi_circular:'SEMI-CIRCULAR'})[state.bar.shape]):isNoz()?'NOZZLE CORNER / '+state.nozzle.shell.toUpperCase():isEmb()?'EMBEDDED / '+state.embedded.component.toUpperCase()+' / '+(state.embedded.shape==='infinite'?'INFINITE LENGTH':'ELLIPTICAL'):isPlt()?'FLAT PLATE / '+(state.plate.shape==='through_wall'?'THROUGH-WALL':state.plate.shape==='infinite'?'INFINITE LENGTH':'SEMI-ELLIPTICAL'):isSph()?'SPHERE / '+(state.sphere.shape==='through_wall'?'THROUGH-WALL':state.sphere.surface.toUpperCase()+' SURFACE'):isCirc()?'CIRCUMFERENTIAL / '+state.circumferential.surface.toUpperCase():'LONGITUDINAL / '+(outsideExample()?'OUTSIDE':'INSIDE')}${isEmb()||isNoz()||isBar()||isRng()||isFwj()?'':' SURFACE'}</span></div><div class="card-body basis-form">${isFwj()?`<p class="plain-note" id="fwj-method-note">Fillet-weld tee joint: the weld-toe factors M<sub>km</sub>/M<sub>kb</sub> (Eqs. 9B.251–9B.260, Table 9B.22) multiply the Newman–Raju plate factors. The template's cylinder A0/A1 coefficients do not apply.</p>`:isRng()?`<p class="plain-note" id="rng-method-note">Ring-stiffened cylinder: M<sub>p</sub> is interpolated from Table 9B.21 at the current Ri/t, Ar/t² and a/t; the fillet-weld effect is included. The template's cylinder A0/A1 coefficients do not apply.</p>`:isBar()?`<p class="plain-note" id="bar-method-note">Round bar or bolt: closed-form Mm and Mb (${({'360':'Eqs. 9B.229–9B.231',straight:'Eqs. 9B.235–9B.237',semi_circular:'Eqs. 9B.241–9B.245',bolt:'Eqs. 9B.247–9B.249, UNF bolt'})[state.bar.shape]}). The template's cylinder A0/A1 coefficients do not apply.</p>`:isNoz()?`<p class="plain-note" id="noz-method-note">Nozzle corner crack: ${state.nozzle.loading==='cubic'?'KNCC2 closed form (Eq. 9B.224) at φ = π/4':'KNCC1 closed form (Eqs. 9B.216–9B.222): Mf, Mb and the crack-size-dependent concentration factor kta'}. The template's cylinder A0/A1 coefficients do not apply.</p>`:isEmb()?`<p class="plain-note" id="emb-method-note">Embedded crack: ${state.embedded.shape==='infinite'?'G0–G4 at points A and B from Table 9B.4 (Eq. 9B.71)':state.embedded.component==='plate'&&state.embedded.loading!=='polynomial'?'Mm and Mb at points A, B and C from Eqs. 9B.72–9B.89 (bending sign per EDR-A19)':'G0–G4 at points A, B and C from Table 9B.5 (Eq. 9B.90)'}. The template's cylinder A0/A1 coefficients do not apply.</p>`:isPlt()?`<p class="plain-note" id="plt-method-note">Flat plate: ${state.plate.shape==='through_wall'?'KPTC is closed form (Eqs. 9B.8–9B.11)':state.plate.shape==='infinite'?'G0–G4 from the equation form of Table 9B.2 (Eq. 9B.13)':state.plate.loading==='polynomial'?'G0/G1 from Table 9B.12 at t/Ri = 0 (9B.3.5.2(h)) with G2–G4 from 9B.14.3':'Mm and Mb by Newman–Raju (Eqs. 9B.17–9B.40)'}. The template's cylinder A0/A1 coefficients do not apply.</p>`:isSph()?`<p class="plain-note" id="sph-method-note">Sphere crack: influence coefficients are interpolated automatically from ${state.sphere.shape==='through_wall'?'Tables 9B.16/9B.17 (G = Σ Aj λ^j)':state.sphere.shape==='360'?'Table 9B.18':state.sphere.surface==='inside'?'Table 9B.19':'Table 9B.20'} at the current geometry. The template's cylinder A0/A1 coefficients do not apply.</p>`:isCirc()?`<p class="plain-note" id="circ-method-note">Circumferential surface crack: G0–G6 are interpolated automatically from Table ${state.circumferential.shape==='360'?'9B.11':state.circumferential.surface==='inside'?'9B.14':'9B.15'} at the current t/Ri, a/t${state.circumferential.shape==='360'?'':' and a/c'}. Implemented bounds: 0 &lt; a/t ≤ 0.8, 0.03125 ≤ a/c ≤ 1, t/Ri ≤ 3; printed “&gt;360°” entries and the reference-stress R<sub>i</sub>/t limits are refused. The template's A0/A1 coefficients do not apply.</p>`:`<p class="plain-note">Table ${esc(state.example.coefficient_table)} · ${esc(state.example.surface)} surface. ${outsideExample()?'Manual rows must be for this original report geometry; geometry changes are blocked pending coordinate/domain verification. ':''}Implemented bounds: 0 &lt; a/t ≤ 0.8, 0.03125 ≤ a/c ≤ 1, 0 &lt; t/Ri ≤ 3. Choose automatic lookup or supply interpolated A0j and A1j values for the current geometry, in order j = 0…6. These are dimensionless polynomial coefficients, not the five Gi influence factors. G0/G1 at the edge use the first term; at the base they use the sum of all seven terms.</p>`}<label for="coefficient-mode">Coefficient source${isFwj()?' (not used: KFWSCE1 is closed form)':isRng()?' (not used: Table 9B.21 is automatic)':isBar()?' (not used: bar and bolt solutions are closed form)':isNoz()?' (not used: nozzle solutions are closed form)':isEmb()?' (not used: embedded-crack solutions are automatic)':isPlt()?' (not used: plate solutions are automatic)':isSph()?' (not used: sphere tables are automatic)':isCirc()?' (not used: circumferential tables are automatic)':state.crackLength==='infinite'?' (not used for an infinite-length crack)':state.crackType==='through_wall'?' (not used for a through-wall crack)':''}</label><select id="coefficient-mode">${state.example?.generic?'':`<option value="example" ${c.mode==='example'?'selected':''}>Published example · fixed geometry</option>`}<option value="table_9b" ${c.mode==='table_9b'?'selected':''}>Automatic Table ${esc(state.example.coefficient_table)} · provisional source</option><option value="manual" ${c.mode==='manual'?'selected':''}>Manual A0 / A1 · current geometry</option></select>${geometryComponentView()}${isFwj()?fwjOptionsView():isRng()?ringOptionsView():isBar()?barOptionsView():isNoz()?nozzleOptionsView():isEmb()?embeddedOptionsView():isPlt()?plateOptionsView():isSph()?sphereOptionsView():orientationView()}${altCrack()?'':crackTypeView()+crackLengthView()+pressureMethodView()}<p class="plain-note mono">Current ratios: ${esc(ratioText(ratios()))}</p>${c.mode==='manual'?`<div class="scroll-table"><table class="coefficient-table"><thead><tr><th>Vector</th>${Array.from({length:7},(_,j)=>`<th>j = ${j}</th>`).join('')}</tr></thead><tbody>${['a0',...(needsA1(requestPayload(),state.example)?['a1']:[])].map(vector=>`<tr><th>${vector.toUpperCase()}</th>${Array.from({length:7},(_,j)=>`<td><input type="number" step="any" required aria-label="${vector.toUpperCase()} coefficient ${j}" data-vector="${vector}" data-index="${j}" value="${esc(c[vector]?.[j]??'')}"></td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="coefficient-paste"><label for="paste-vector">Paste a row from your worksheet</label><div class="method-actions"><select id="paste-vector"><option value="a0">A0 row</option>${needsA1(requestPayload(),state.example)?'<option value="a1">A1 row</option>':''}</select><input id="paste-values" aria-label="Seven coefficient values" placeholder="Seven values, separated by spaces or commas"><button id="paste-coefficients" class="button">Apply row</button></div></div><div class="field-grid" style="margin-top:20px"><div><label for="coefficient-author">Entered by</label><input id="coefficient-author" maxlength="2000" value="${esc(c.entered_by)}" required></div><div><label for="coefficient-source">Source / table / calculation reference</label><input id="coefficient-source" maxlength="2000" value="${esc(c.source)}" required></div></div><p class="plain-note mono">Bound surface: ${esc(c.surface||'inside')} · ratios: ${esc(ratioText(c.geometry))}</p><div class="method-actions"><button id="bind-geometry" class="button primary">Bind coefficients to current geometry</button>${state.example?.generic?'':'<button id="copy-coefficients" class="button">Copy this example’s coefficients</button>'}</div><p class="field-help">Binding records your review for this geometry. For inside-surface templates, changing any ratio requires new coefficients or confirmation from their source. Outside report templates retain their original geometry. Copying example values is available only when all three ratios match that example. Negative A terms are valid; derived endpoint G0/G1 must be positive.</p>`:`<p class="plain-note">${altCrack()?'Automatic coefficient lookups for the selected geometry are recorded with the run (calculation record).':c.mode==='table_9b'?'Automatic rows follow the current geometry. Source publication status, trilinear interpolation and fraction axes remain under review. Outside cases keep their original geometry and stress restrictions. Published ξ is unavailable with this coefficient mode; select automatic Table 9.3 or reviewed manual ξ.':esc(state.example.coefficient_source)}</p>${coefficientLookupView()}`}</div></div><div class="card"><div class="card-head"><h2>Current-input FAD calculation</h2><label class="inline-check"><input id="fad-enabled" type="checkbox" ${f?'checked':''}> Enabled</label></div>${f?`<div class="card-body basis-form"><div class="field-grid">${fadPositions().map(pos=>`<div><label for="${pos}-constraint">${isFwj()?(pos==='base'?'Deepest-point (source B)':'Surface-point (source A)'):isRng()?'Crack-front (360°)':isBar()?'Deepest-point':isNoz()?(pos==='base'?'Bisector (φ = π/4)':'Wall-surface (φ = 0, π/2)'):isEmb()?(pos==='base'?'Governing tip (A or B)':'Crack-end (C)'):isPlt()?(state.plate.shape==='through_wall'?'Crack-tip':pos==='base'?'Deepest-point':'Surface-point'):isSph()?(state.sphere.shape==='through_wall'?(pos==='base'?'Inside-surface':'Outside-surface'):(pos==='base'?'Deepest-point':'Surface-point')):isCirc()?(pos==='base'?'Deepest-point':'Surface-tip'):state.crackType==='through_wall'?(pos==='base'?'Inside-surface':'Outside-surface'):pos==='base'?(state.crackLength==='infinite'?'Deepest-point':'Base'):'Edge'} crack-tip condition</label><select id="${pos}-constraint"><option value="plane_strain" ${f[pos+'_constraint']==='plane_strain'?'selected':''}>Plane strain · 1/(6π)</option><option value="plane_stress" ${f[pos+'_constraint']==='plane_stress'?'selected':''}>Plane stress · 1/(2π)</option></select></div>`).join('')}<div><label for="lr-max-basis">Lr cut-off basis (STEP 12.1, Figure 9.19 note 2)</label><select id="lr-max-basis">${[['entered','Entered value (conservative ≤ 1)'],['yield_plateau','Yield-point plateau · 1.00'],['a508','ASTM A508 · 1.15'],['c_mn','C-Mn steels · 1.25'],['austenitic','Austenitic stainless · 1.80'],['flow_stress','Flow stress σf/σys from the tensile strength'],['unknown','Strain hardening unknown · 1.00']].map(([v,l])=>`<option value="${v}" ${(f.lr_max_basis||'entered')===v?'selected':''}>${esc(l)}</option>`).join('')}</select></div><div><label for="lr-max">Entered Lr cut-off (0 &lt; Lr,max ≤ 1)</label><input id="lr-max" type="number" step="any" min="0.000001" max="1" value="${esc(f.lr_max)}" ${(f.lr_max_basis||'entered')==='entered'?'':'disabled'}></div>${redundancyFields(f)}${(f.lr_max_basis||'entered')==='flow_stress'?`<div><label for="tensile-strength">Tensile strength at assessment temperature, σuts (${esc(units().stress)})</label><input id="tensile-strength" type="number" step="any" min="0" value="${esc(f.tensile_strength??'')}"></div>`:''}${(f.lr_max_basis||'entered')==='entered'||f.lr_max_basis==='unknown'?'':`<div class="wide"><label for="cutoff-source">Cut-off basis evidence (material class or tensile data)</label><input id="cutoff-source" type="text" maxlength="2000" value="${esc(f.cutoff_source||'')}"></div>`}<div><label for="interaction-mode">Table 9.3 interaction factor ξ</label><select id="interaction-mode">${state.example?.generic?'':`<option value="published_example" ${f.interaction_mode==='published_example'?'selected':''}>Published example lookup</option>`}<option value="table_9_3" ${f.interaction_mode==='table_9_3'?'selected':''}>Automatic Table 9.3 · provisional source</option><option value="manual" ${f.interaction_mode==='manual'?'selected':''}>Manual ξ at base and edge</option></select></div></div><p class="plain-note">The engine calculates effective flaw dimensions, Φ0, KJ, X, Φ and Kr. Published ξ is available only for unchanged example loading and crack-tip conditions. With zero combined secondary/residual driving force, no lookup is needed. Automatic Table 9.3 uses the supplied 2021 copy with unverified publication status and bilinear interpolation pending independent review. Its zero-primary branch sets Φ = Φ0 without a table lookup; other modes retain their original behavior. A blank source cell leaves the result incomplete rather than inferring a value.</p>${f.interaction_mode==='manual'?`<p class="plain-note">Run once to calculate Lr and X, then enter the matching ξ values and their sources. Apply each value to bind it to the displayed lookup coordinates, then run again.</p><div class="field-grid">${fadPositions().map(pos=>{const entry=f[pos],point=lookup?.points.find(p=>p.position===pos);return `<div class="interaction-editor"><h3>${pos==='base'?'Base':'Edge'} interaction</h3><p class="plain-note mono">${point?`Lr = ${fmt(lookup.lr,8)}<br>X = ${point.x===null?'undefined':fmt(point.x,8)}`:'Run current inputs for lookup coordinates.'}</p><label for="xi-${pos}">ξ (dimensionless)</label><input id="xi-${pos}" data-xi="${pos}" type="number" step="any" min="0" value="${esc(entry?.xi??'')}"><label for="xi-source-${pos}" style="margin-top:14px">Lookup source</label><input id="xi-source-${pos}" data-xi-source="${pos}" maxlength="2000" value="${esc(entry?.source||'')}"><p class="field-help">${entry?.bound_lr!=null?`Bound Lr ${fmt(entry.bound_lr,8)}, X ${fmt(entry.bound_x,8)}`:'No lookup binding recorded.'}</p><button type="button" class="button" data-bind-xi="${pos}" style="margin-top:14px">Apply ξ to current Lr / X</button></div>`;}).join('')}</div>`:''}<p class="source-note">A point inside the numerical envelope does not establish fitness for service. Code applicability, flaw characterization, material selection and independent engineering review remain separate requirements.</p></div>`:'<div class="empty-result">Only stress intensity and reference-stress calculations will run.</div>'}</div>${state.example?.generic?`<details class="card-details" id="fad-curve-details"><summary>FAD curve · Level 3 Method B option (optional)</summary>${fadCurveCard()}</details>`:fadCurveCard()}${lbbOptionsView()}${interactionTrace()}${state.example?.generic?guide+l3:''}</div>`;
 }
 function coefficientLookupView() {
   const provider=state.result?.coefficient_provenance,lookup=provider?.lookup;
@@ -2377,7 +2723,7 @@ function bindMethod() {
       const g=ratios();if(Object.values(g).some(v=>!Number.isFinite(v)||v<=0)){showError(new Error('Enter valid geometry before binding coefficients.'));return;}
       state.coefficients.geometry=g;invalidate();render();status('Manual coefficient geometry recorded · run to validate');
     };
-    $('#copy-coefficients').onclick=()=>{
+    if($('#copy-coefficients'))$('#copy-coefficients').onclick=()=>{
       if(state.pressureSif==='equation_9b_187'&&!state.example.a1){showError(new Error('The example has no A1 row. Select automatic Table 9B.12 or enter both manual rows for full Eq. 9B.187.'));return;}
       const g=ratios(),e=state.example.inputs,expected={t_over_ri:e.thickness/e.inside_radius,a_over_c:e.depth/e.half_length,a_over_t:e.depth/e.thickness};
       if(Object.keys(g).some(k=>Math.abs(g[k]-expected[k])>1e-8*Math.abs(expected[k]))){showError(new Error('These ratios differ from the example. Supply coefficients for your geometry.'));return;}
@@ -2412,7 +2758,7 @@ function changeList(changes) {
   if(!changes.length)return '<span class="muted">Same inputs as baseline</span>';
   return `<ul class="change-list">${changes.map(c=>`<li>${esc(c.label)}${c.section?' differ':`: ${esc(studyValue(c.from))} → <b>${esc(studyValue(c.to))}</b> ${esc(c.unit)}`}</li>`).join('')}</ul>`;
 }
-function studyExample() {return state.catalog.examples.find(e=>e.id===state.study.cases[0]?.calculation.example_id)||state.example;}
+function studyExample() {return exampleById(state.study.cases[0]?.calculation.example_id)||state.example;}
 function studyProblems() {
   const problems=validateStudy(state.study);
   return `<div id="study-problems" class="study-problems" ${problems.length?'':'hidden'}>${problems.length?`<b>Before previewing:</b><ul>${problems.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}</div>`;
@@ -2437,7 +2783,7 @@ function openStudyData(id) {
     clearError();cancelSavedOpen();
     const session=dataSession(state.study,id,state.studyGeneration,state.studyBusy?null:state.studyResult);
     const calculation=session.entry.calculation,inputs=calculation.inputs;
-    const example=state.catalog.examples.find(e=>e.id===calculation.example_id);
+    const example=exampleById(calculation.example_id);
     if(!example)throw new Error('This case is not available in the example library.');
     const context=xiContext(session.preview,id),coeff=calculation.coefficients;
     let geometry=null,geometryError='';
@@ -2607,7 +2953,7 @@ function studyAction(action) {
 function openStudyCase(id) {
   if(!mayLeave())return;
   const entry=state.study.cases.find(c=>c.id===id),calculation=caseCalculation(state.study,id);
-  state.generation++;state.example=state.catalog.examples.find(e=>e.id===calculation.example_id);
+  state.generation++;state.example=exampleById(calculation.example_id);
   state.inputs=clone(calculation.inputs);loadOptions(calculation);
   state.result=null;state.snapshot=null;state.draft=null;state.dirty=false;state.revisions=[];state.basis={};
   state.title=`Study case · ${entry.label}`;state.studyCase=id;state.tab='assessment';
@@ -2819,7 +3165,7 @@ function bindSavedRecord() {
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(!state.busy){const entering=b.dataset.tab==='studies'&&state.tab!=='studies';state.tab=b.dataset.tab;render();if(entering)loadSavedList();}});
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$('#'+b.dataset.close).close());
 $('#run').onclick=run;
-$('#save-draft').onclick=()=>perform(async()=>{await saveDraft();render();});
+$('#save-draft').onclick=()=>perform(async()=>{if(state.pending)await createPendingDraft();else await saveDraft();render();});
 function openProjectDialog(project=null) {
   state.editingProject=project?.id||null;
   $('#project-dialog-title').textContent=project?'Rename project':'Create a project';
@@ -2878,7 +3224,7 @@ $('#confirm-form').onsubmit=async event=>{
   await perform(action.run);
 };
 $('#confirm-input').oninput=()=>$('#confirm-input').setCustomValidity('');
-$('#new-draft').onclick=()=>showDraftDialog(state.draft?.project_id);
+$('#new-draft').onclick=()=>openStartDialog(state.draft?.project_id||state.pending?.project_id);
 $('#project-form').onsubmit=async event=>{
   event.preventDefault();
   await perform(async()=>{
@@ -2922,6 +3268,7 @@ $('#export').onclick=()=>{
 window.addEventListener('beforeunload',event=>{if(state.dirty){event.preventDefault();event.returnValue='';}});
 try {
   state.catalog=await api('/api/catalog');
+  try{state.journey=await api('/api/journey');}catch(e){state.journey=null;}
   await refreshWorkspace();
   renderNav();setMode('home');renderHome();status('Ready · choose a project, an assessment or an example');
 } catch(error) {showError(error);status('Local service unavailable');}

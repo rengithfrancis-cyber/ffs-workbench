@@ -86,6 +86,21 @@ for example in EXAMPLES.values():
     example.update(surface='inside', coefficient_table='9B.12', stress_coordinate='inside_x_over_t')
 EXAMPLES.update(OUTSIDE_EXAMPLES)
 
+# 0.94.0 (EDR-H31): method families for an assessment started from scratch. They carry no inputs, no source coefficients and no
+# published result: only the cylinder solution family (KCSCLE1 pressure, KCSCLE2 stress distribution; inside surface) and the
+# coordinate convention. Every other route (sphere, plate, embedded, nozzle, bar, ring, fillet) starts from new-pressure.
+_NEW = {'project': None, 'component': 'Component entered with the assessment', 'flaw': 'Entered with the assessment', 'material': '',
+        'source': 'New assessment: every input entered by the user (no template)', 'coefficient_source': 'No source coefficients',
+        'inputs': None, 'a0': None, 'a1': None, 'expected': None, 'generic': True, 'surface': 'inside', 'coefficient_table': '9B.12',
+        'stress_coordinate': 'inside_x_over_t'}
+FAMILIES = {}
+FAMILIES['new-pressure'] = {**_NEW, 'id': 'new-pressure', 'name': 'New assessment', 'method': 'KCSCLE1',
+                            'notes': 'Pressure loading of a cylinder (KCSCLE1) and every non-cylinder route; inputs entered by the user.'}
+FAMILIES['new-stress'] = {**_NEW, 'id': 'new-stress', 'name': 'New assessment', 'method': 'KCSCLE2',
+                          'notes': 'Through-wall stress distribution on a cylinder (KCSCLE2, inside surface); inputs entered by the user.'}
+# Every request resolves its example_id here: a template (EXAMPLES) or a method family.
+ROUTES = {**EXAMPLES, **FAMILIES}
+
 
 def demethanizer_inventory():
     """Source coverage is separate from the selectable calculation templates."""
@@ -112,6 +127,10 @@ ANNEXES = [
     {"id": "9E", "name": "Crack opening areas", "status": "Longitudinal, circumferential and sphere COA (Tables 9E.1–9E.6) with plasticity correction; used for leak-before-break"},
     {"id": "9F", "name": "Material properties and crack growth", "status": "Indexed KIC/KIR, Master Curve with T0 options A–D, fatigue growth laws with Tables 9F.4/9F.5, load blocks and rainflow"},
 ]
+
+
+def list_families():
+    return [deepcopy(f) for f in FAMILIES.values()]
 
 
 def list_examples():

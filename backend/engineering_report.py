@@ -91,6 +91,11 @@ def fv(value):
     return format(value, ',.10g')
 
 
+def qty(value, unit):
+    """A recorded input with its unit; a blank input (0.94.0: not used by the route) prints as such."""
+    return 'Not entered (not used by this route)' if value is None else f'{fv(value)} {unit}'
+
+
 def fs(value):
     value = value + 0.0 if abs(value) >= 5e-13 else 0.0   # no "-0"
     return f'{value:,.0f}' if abs(value) >= 1000 else f'{value:.1f}' if abs(value) >= 100 else f'{value:.4g}'
@@ -2181,11 +2186,11 @@ def details(record, u, sel):
             ('Uniform metal loss, LOSS', f'{fv(round(us["loss"]*k, 6))} {L}' if us else _nr('')),
             ('Future corrosion allowance, FCA', f'{fv(round(us["fca"]*k, 6))} {L}' if us else _nr('')),
             ('__sub__', 'Crack-Like Flaw Details'),
-            ('Assessment temperature', f'{fv(i["temperature"])} {u["temperature"]}'),
-            ('Assessment pressure', f'{fv(i["pressure"])} {u["stress"]}'),
-            ('Flaw depth, a', '—' if sel['shape'] == 'through_wall' else f'{fv(i["depth"])} {L}'),
+            ('Assessment temperature', qty(i["temperature"], u["temperature"])),
+            ('Assessment pressure', qty(i["pressure"], u["stress"])),
+            ('Flaw depth, a', '—' if sel['shape'] == 'through_wall' else qty(i['depth'], L)),
             ('Flaw length, 2c', ('Infinite' if sel.get('component') == 'plate' else '360° (full circumference)' if sel['orientation'] == 'circumferential' or sel.get('component') == 'sphere' else 'Infinite')
-             if sel['shape'] == 'infinite' else f'{fv(2*i["half_length"])} {L}'),
+             if sel['shape'] == 'infinite' else qty(None if i['half_length'] is None else 2*i['half_length'], L)),
             ('Primary SIF solution', f'{sel["solution"]} ({sel["solution_clause"]})'),
             ('Reference stress solution', f'{sel["reference_solution"]} ({sel["reference_clause"]})'),
             *([('Tee-junction fillet weld, 9B.12.2 general solution',
@@ -2205,7 +2210,7 @@ def details(record, u, sel):
             ('Material', _nr(text(basis.get('material', '')))),
             ('Nominal thickness, t<sub>nom</sub>', f'{fv(round(us["thickness_nominal"]*k, 6))} {L}' if us else _nr('')),
             ('Assessment thickness, t (corroded)', f'{fv(i["thickness"])} {L}'),
-            ('Inside diameter (corroded)', f'{fv(2*i["inside_radius"])} {L}'),
+            ('Inside diameter (corroded)', qty(None if i['inside_radius'] is None else 2*i['inside_radius'], L)),
             ('Yield strength, σ<sub>ys</sub>', f'{fv(i["yield_strength"])} {u["stress"]}')]
     fwj = request.get('fillet')
     if fwj:
@@ -2478,6 +2483,8 @@ def flaw_dimension_blocks(request, result, u, basis=None):
         rows.append(('Flaw length', 'Infinite (continuous)'))
     elif sel['shape'] == '360' or (sel.get('component') == 'sphere' and sel['shape'] == '360'):
         rows.append(('Flaw length', '360° (full circumference)'))
+    elif i['half_length'] is None:
+        rows.append(('Flaw length, 2c', qty(None, L)))
     else:
         rows.append(('Flaw length, 2c', f'{fv(2*i["half_length"])} {L}'))
         if not through:
@@ -2757,8 +2764,8 @@ def flaw_blocks(record, *, studies_link=None, prototype=False):
             blocks += brittle_blocks(component, u)
     i = request['inputs']
     # The Level 2 procedure in order (9.4.3.2): STEP 1 loads, STEP 2 stress distributions, STEP 3 strength, then the worked STEPs 4–12.
-    blocks += [step(1), band('Operating Conditions', [('Assessment pressure', f'{fv(i["pressure"])} {u["stress"]}'),
-                                                     ('Assessment temperature', f'{fv(i["temperature"])} {u["temperature"]}')]),
+    blocks += [step(1), band('Operating Conditions', [('Assessment pressure', qty(i["pressure"], u["stress"])),
+                                                     ('Assessment temperature', qty(i["temperature"], u["temperature"]))]),
                *load_case_blocks(result, u),
                step(2), stress_table(record, u), *primary_profile_blocks(record, u),
                step(3), band('Material Strength', strength_rows(request, result, u)), *solution_selection_blocks(result)]
@@ -2785,11 +2792,11 @@ def component_section_blocks(record):
     rows = [('Component', text(component.get('name') or 'Not named')), ('Equipment tag', text(basis.get('equipment_tag', '')) or '—'),
             ('Material', text(basis.get('material', '')) or '—'),
             ('__sub__', 'Design and Assessment Data'),
-            ('Assessment pressure, P', f'{fv(i["pressure"])} {S}'), ('Assessment temperature', f'{fv(i["temperature"])} {u["temperature"]}'),
+            ('Assessment pressure, P', qty(i["pressure"], S)), ('Assessment temperature', qty(i["temperature"], u["temperature"])),
             ('Allowable stress, S', f'{fv(round(us["allowable"]*sk, 6))} {S}'),
             ('Joint efficiency (longitudinal / circumferential joints)', f'{fv(us["e_longitudinal"])} / {fv(us["e_circumferential"])}'),
             ('__sub__', 'Dimensions'),
-            ('Inside diameter (corroded)', f'{fv(2*i["inside_radius"])} {L}'), ('Nominal thickness, t<sub>n</sub>', f'{fv(round(us["thickness_nominal"]*k, 6))} {L}'),
+            ('Inside diameter (corroded)', qty(None if i['inside_radius'] is None else 2*i['inside_radius'], L)), ('Nominal thickness, t<sub>n</sub>', f'{fv(round(us["thickness_nominal"]*k, 6))} {L}'),
             ('LOSS / FCA', f'{fv(round(us["loss"]*k, 6))} / {fv(round(us["fca"]*k, 6))} {L}'), ('Assessment thickness (corroded)', f'{fv(i["thickness"])} {L}'),
             ('Supplemental-load thickness, t<sub>sl</sub>', f'{fv(round(us["supplemental_thickness"]*k, 6))} {L}'),
             ('Formula set', 'Annex 2C (a)–(d) by the printed limits' if component['formula'] == 'annex_2c' else 'Exponential forms (b)/(d) at every pressure (VIII-2 4.3 alternative)')]

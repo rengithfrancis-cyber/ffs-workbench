@@ -4,7 +4,7 @@ import json
 import math
 
 from . import EDITION, ENGINE_VERSION, STANDARD
-from .examples import EXAMPLES
+from .examples import ROUTES
 from .coefficients import UnsupportedGeometry, resolve_coefficients
 from .fad import evaluate_fad, fad_ordinate
 from .models import CalculationRequest
@@ -206,7 +206,11 @@ def material_reference_record(request, result):
 
 
 def calculate(request: CalculationRequest):
+    # 0.94.0: blank inputs the route does not use get neutral stand-ins for the calculation only (the record keeps the blanks).
+    from .relevance import ENTERED, complete_inputs
+    token = ENTERED.set(request)
     try:
+        request = complete_inputs(request)
         result = _calculate(request)
         if request.level3 is not None:
             from .tearing import level3_record
@@ -253,11 +257,13 @@ def calculate(request: CalculationRequest):
         return result
     except (OverflowError, ZeroDivisionError) as exc:
         raise ValueError('Inputs exceed the supported numerical range.') from exc
+    finally:
+        ENTERED.reset(token)
 
 
 def _calculate(request: CalculationRequest):
     enforce_declared_scope(request)
-    example = EXAMPLES[request.example_id]
+    example = ROUTES[request.example_id]
     values = to_us(request.inputs)
     material, profiles, property_warnings = resolve_properties(request, values, example['method'])
     validate_through_wall_selection(request, example)
@@ -314,8 +320,8 @@ def _calculate(request: CalculationRequest):
     reference_basis = 'Imported stress polynomial, integrated for membrane and bending components.'
     if example["method"] == "KCSCLE1":
         pm = pressure*r/t
-        original_geometry = all(math.isclose(values[key], example['inputs'][key], rel_tol=1e-9, abs_tol=1e-10)
-                                for key in ('inside_radius', 'thickness', 'depth', 'half_length'))
+        original_geometry = not example.get('generic') and all(math.isclose(values[key], example['inputs'][key], rel_tol=1e-9, abs_tol=1e-10)
+                                                               for key in ('inside_radius', 'thickness', 'depth', 'half_length'))
         neglect = not full_pressure and (request.pressure_reference == 'neglect_small_bending' or (request.pressure_reference == 'automatic' and original_geometry))
         if neglect and t/(2*r) >= .01:
             raise ValueError('Pressure bending may be neglected in this example branch only when Pb/Pm < 1%. Include bending for this geometry.')
@@ -488,7 +494,7 @@ def _calculate(request: CalculationRequest):
 
 def primary_profile_block(request, result):
     """Re-derive the recorded σ0–σ4 basis (9B.2.2.3) and state whether it matches the coefficients used."""
-    example = EXAMPLES[request.example_id]
+    example = ROUTES[request.example_id]
     uses_polynomial = example['method'] == 'KCSCLE2' and example['surface'] == 'inside'
     if not uses_polynomial:
         raise ValueError('A primary-profile basis applies to the inside-surface polynomial (KCSCLE2) templates; this template does not use σ0–σ4.')
@@ -640,6 +646,11 @@ def _calculate_through_wall(request, example, values, material, profiles, proper
 def request_record(request):
     # Requests that use none of the newer options keep their earlier payload shape (no crack_length/crack_type/lbb keys;
     # no cut-off basis keys while the entered cut-off is used).
+    # 0.94.0: the hash binds the inputs as entered (blank inputs stay blank), never the calculation's stand-ins.
+    from .relevance import ENTERED
+    entered = ENTERED.get()
+    if entered is not None and entered.inputs != request.inputs and request.example_id == entered.example_id:
+        request = request.model_copy(update={'inputs': entered.inputs})
     return request.model_dump(exclude=default_option_keys(request) or None)
 
 

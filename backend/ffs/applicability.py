@@ -10,7 +10,7 @@ import math
 from . import EDITION, ENGINE_VERSION, STANDARD
 from .characterization import evaluate_request as characterization_record
 from .coefficients import resolve_coefficients
-from .examples import EXAMPLES
+from .examples import ROUTES
 from .infinite_crack import infinite_spec, solve, validate_infinite_selection
 from .through_wall import influence as through_wall_influence
 from .through_wall_engine import validate_through_wall_selection
@@ -180,8 +180,11 @@ def scope_fingerprint(request):
 
 
 def evaluate_applicability(request, result=None):
-    example = EXAMPLES[request.example_id]
-    scope = scope_fingerprint(request)
+    from .relevance import ENTERED, complete_inputs
+    entered = ENTERED.get() or request    # the fingerprint binds evidence to the inputs as entered, blanks included
+    request = complete_inputs(request)
+    example = ROUTES[request.example_id]
+    scope = scope_fingerprint(entered)
     rows = []
 
     def add(key, title, status, reason, reference, kind='automatic', **extra):

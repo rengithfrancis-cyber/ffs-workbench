@@ -16,8 +16,8 @@
       <button id="go-home" class="sidebar-home" type="button"><span aria-hidden="true">⌂</span> Home</button>
       <div class="nav-tools"><p class="nav-label">MY PROJECTS</p><button id="new-project" class="sidebar-add" aria-label="Create project">+</button></div>
       <nav id="workspace-nav" aria-label="Projects and assessment drafts"></nav>
-      <button id="new-draft" class="sidebar-button">+ New assessment from current inputs</button>
-      <p class="nav-label template-label">EXAMPLE TEMPLATES</p>
+      <button id="new-draft" class="sidebar-button">+ New assessment</button>
+      <p class="nav-label template-label">PUBLISHED EXAMPLES</p>
       <nav id="project-nav" aria-label="Example projects"></nav>
       <p class="nav-label saved-label">SAVED RUNS <span id="save-count">0</span></p>
       <nav id="history" aria-label="Saved assessments"><p class="empty-nav">Your saved runs appear here.</p></nav>
@@ -57,6 +57,7 @@
   <dialog id="project-dialog"><form id="project-form"><div class="eyebrow">PROJECT</div><h2 id="project-dialog-title">Create a project</h2><label for="project-name">Project name</label><input id="project-name" maxlength="120" required autocomplete="off"><label for="project-description">Description</label><textarea id="project-description" maxlength="4000" rows="3"></textarea><div class="dialog-actions"><button type="button" class="button" data-close="project-dialog">Cancel</button><button class="button primary" type="submit" id="project-submit">Create project</button></div></form></dialog>
   <dialog id="confirm-dialog"><form id="confirm-form"><div class="eyebrow" id="confirm-eyebrow">PROJECT</div><h2 id="confirm-title">Confirm</h2><p id="confirm-message"></p><div id="confirm-typed" hidden><label for="confirm-input">Type the project name to confirm</label><input id="confirm-input" autocomplete="off"></div><div class="dialog-actions"><button type="button" class="button" data-close="confirm-dialog">Cancel</button><button class="button primary" type="submit" id="confirm-submit">Confirm</button></div></form></dialog>
   <dialog id="draft-dialog"><form id="draft-form"><div class="eyebrow">NEW ASSESSMENT</div><h2>Create an assessment draft</h2><p>Start with the current inputs and their example coefficient set. Save revisions as you document and edit the assessment.</p><label for="draft-project">Project</label><select id="draft-project" required></select><label for="draft-title">Assessment title</label><input id="draft-title" maxlength="120" required autocomplete="off"><p id="draft-template" class="plain-note"></p><div class="dialog-actions"><button type="button" class="button" data-close="draft-dialog">Cancel</button><button class="button primary" type="submit">Create draft</button></div></form></dialog>
+  <dialog id="start-dialog" class="start-dialog" aria-labelledby="start-title"><form id="start-form" novalidate></form></dialog>
   <dialog id="study-data-dialog" aria-labelledby="study-data-title"><form id="study-data-form" novalidate></form></dialog>
   <script type="module" src="/app.js"></script>
 </body>

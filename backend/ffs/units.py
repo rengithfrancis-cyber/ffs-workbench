@@ -12,13 +12,17 @@ def to_us(inputs: Inputs) -> dict:
     values = inputs.model_dump()
     if inputs.unit_system == "SI":
         for name in ("inside_radius", "thickness", "depth", "half_length"):
-            values[name] /= MM_PER_INCH
+            if values[name] is not None:
+                values[name] /= MM_PER_INCH
         for name in ("pressure", "residual_stress", "yield_strength"):
-            values[name] /= MPA_PER_PSI
+            if values[name] is not None:
+                values[name] /= MPA_PER_PSI
         values["primary_stress"] = [v / MPA_PER_PSI for v in values["primary_stress"]]
-        values["toughness"] /= MPA_ROOT_M_PER_PSI_ROOT_IN
-        values["temperature"] = values["temperature"] * 9 / 5 + 32
-    numeric = [v for k, v in values.items() if k not in ('unit_system', 'primary_stress')]+values['primary_stress']
+        if values["toughness"] is not None:
+            values["toughness"] /= MPA_ROOT_M_PER_PSI_ROOT_IN
+        if values["temperature"] is not None:
+            values["temperature"] = values["temperature"] * 9 / 5 + 32
+    numeric = [v for k, v in values.items() if k not in ('unit_system', 'primary_stress') and v is not None]+values['primary_stress']
     if not all(math.isfinite(v) for v in numeric):
         raise ValueError('Unit conversion exceeds the supported numerical range.')
     values["unit_system"] = "US"
