@@ -22,7 +22,9 @@ Both databases hold identical tables, columns and stored text (EDR-H28); the sam
 | `FFS_DB_PATH` | SQLite workspace file when no URL is set. |
 | `FFS_ALLOWED_HOSTS` | Comma-separated host names the application answers (in addition to localhost); `*` when a load balancer in front already admits only your domain (AWS). |
 | `FFS_COOKIE_SECURE` | `1` behind HTTPS: Secure cookie and HSTS. |
-| `FFS_MODE` | Shown by `/api/health` (`production` in the image). |
+| `FFS_MODE` | Shown by `/api/health` (`production` in the image). Anything but `local-development` or `demo` is a deployment and always requires accounts. |
+| `FFS_ACCESS` | `accounts` or `local` (0.97.0, E-01). A deployment (above, or any `FFS_DATABASE_URL`) is always `accounts` and refuses to start with `local`; `local` is only the single-user workbench on one machine. |
+| `FFS_ADMIN_PASSWORD` | Only for `scripts/create_admin.py` run as a non-interactive task; remove it afterwards. |
 | `FFS_WORKERS`, `FFS_PORT` | Image only: server processes (default 2) and port (8787). |
 | `FFS_PDF_BROWSER`, `FFS_PDF_NO_SANDBOX` | Image only: the bundled Chromium for server-side PDF, run without its own sandbox inside the container. |
 | `FFS_WORKSPACE_NAME` | Workspace name shown in the app. |
@@ -38,8 +40,11 @@ for your domain. Only Caddy publishes ports (80, 443); the database is on an int
 2. `cp deploy/.env.example deploy/.env` and set `FFS_DOMAIN`, `ACME_EMAIL` and a long random `POSTGRES_PASSWORD`
    (`openssl rand -base64 36`). `deploy/.env` is ignored by git.
 3. `docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build`
-4. Open `https://<your domain>`. Create the first account (it must be an approver); from then on every change needs a signed-in
-   user. Set the workspace policy (Development → Policy), e.g. require sign-in.
+4. Create the first administrator on the server (there is no public sign-up; until this step every page asks for a sign-in and
+   no API route answers an anonymous client):
+   `docker compose -f deploy/docker-compose.yml --env-file deploy/.env exec app python scripts/create_admin.py --username <name> --display-name "<Name>"`
+   (prompts for the password twice). Then open `https://<your domain>`, sign in, add the other accounts and set the workspace
+   policy (Verification & administration → Policy & checklist).
 
 To run a published image instead of building, set `FFS_IMAGE_TAG` and replace `build:` with
 `image: ghcr.io/<owner>/<repo>:<version>` (published by CI for version tags).
@@ -80,7 +85,14 @@ What you need: an AWS account, an administrator (or equivalent) profile for the 
    ```
 4. `terraform apply` (about 15 minutes; RDS Multi-AZ is the slowest part). Without Route 53, point your DNS at the
    `load_balancer_dns_name` output.
-5. Open `https://<domain_name>`, create the first account (an approver) and set the workspace policy.
+5. Create the first administrator with a one-off task (the service answers nothing but sign-in until then):
+   ```bash
+   aws ecs run-task --cluster <cluster> --task-definition <task_definition> --launch-type FARGATE \
+     --network-configuration "awsvpcConfiguration={subnets=[<private subnets>],securityGroups=[<security_group>]}" \
+     --overrides '{"containerOverrides":[{"name":"app","command":["python","scripts/create_admin.py","--username","<name>","--display-name","<Name>"],"environment":[{"name":"FFS_ADMIN_PASSWORD","value":"<temporary password>"}]}]}'
+   ```
+   The password passes through the task definition override, so sign in at once and change it. Then add the other accounts and
+   set the workspace policy.
 6. Enable automatic deployments: copy the `github_variables` output into the repository's Actions **variables** (Settings →
    Secrets and variables → Actions → Variables). From then on, `git tag v0.93.2 && git push origin v0.93.2` runs every check and,
    if all pass, builds the image, pushes it to ECR and rolls it out.
@@ -158,7 +170,14 @@ migrated by opening it once with this release (back it up first).
   retry keys behave the same with several workers).
 - Server-side PDF runs Chromium without its own sandbox inside the container, which is the isolation boundary; it renders only
   the application's own report HTML.
-- Accounts are local (0.84.0). Single sign-on and organisation-level access are not in this release.
+- **Access (0.97.0, E-01):** every deployment runs in the accounts mode. Only five API routes answer an anonymous client (health,
+  readiness, session, sign-in, sign-out); every record, report, PDF, export, comparison, re-run, calculation, account and audit
+  route answers `401 Sign in required.`; `/docs` and `/openapi.json` are off. The route-by-route list is
+  [ACCESS_MATRIX.md](ACCESS_MATRIX.md). The first administrator is provisioned only with `scripts/create_admin.py`, which refuses a
+  workspace that already has an account.
+- Accounts are local (0.84.0), without multi-factor authentication; single sign-on is planned.
+- **Not in this release (E-02):** project membership and firm isolation. Every signed-in account sees the whole workspace, so give
+  each firm its own deployment and database.
 
 ## Continuous integration
 

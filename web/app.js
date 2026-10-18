@@ -1181,7 +1181,7 @@ function renderIdentity() {
   else host.innerHTML=`<span class="identity-user">Open workspace</span><button type="button" class="link-button" id="first-account">Create the first account</button>`;
   if($('#sign-in'))$('#sign-in').onclick=()=>openSignIn();
   if($('#first-account'))$('#first-account').onclick=()=>{const d=$('#account-dialog');$('#account-error').hidden=true;if(d&&d.showModal)d.showModal();};
-  if($('#sign-out'))$('#sign-out').onclick=async()=>{try{await api('/api/auth/logout',{method:'POST'});}catch{}state.session.user=null;state.reviewDraft=null;state.commentDraft=null;renderIdentity();status('Signed out');refreshIdentityCards();};
+  if($('#sign-out'))$('#sign-out').onclick=async()=>{try{await api('/api/auth/logout',{method:'POST'});}catch{}if(state.session.access==='accounts'){location.reload();return;}state.session.user=null;state.reviewDraft=null;state.commentDraft=null;renderIdentity();status('Signed out');refreshIdentityCards();};
 }
 function refreshIdentityCards(){if($('#review-card'))refreshReviewCard();if($('#comments-card'))refreshCommentsCard();if(state.mode==='dev'){state.audit=null;state.users=null;renderDevelopment();}}
 function openSignIn(){const d=$('#signin-dialog');if(!d||!d.showModal||d.open)return;$('#signin-error').hidden=true;$('#signin-password').value='';d.showModal();$('#signin-username').focus();}
@@ -3305,8 +3305,10 @@ function applyTheme(mode){
 applyTheme(storedTheme());
 if($('#theme-mode'))$('#theme-mode').onchange=e=>applyTheme(e.target.value);
 if($('#signin-form')){
-  $('#signin-form').onsubmit=async e=>{e.preventDefault();try{await signIn($('#signin-username').value.trim(),$('#signin-password').value);$('#signin-dialog').close();}catch(err){const el=$('#signin-error');el.textContent=err.message||String(err);el.hidden=false;}};
+  $('#signin-form').onsubmit=async e=>{e.preventDefault();try{await signIn($('#signin-username').value.trim(),$('#signin-password').value);$('#signin-dialog').close();if(state.signInGate)location.reload();}catch(err){const el=$('#signin-error');el.textContent=err.message||String(err);el.hidden=false;}};
   $('#signin-cancel').onclick=()=>$('#signin-dialog').close();
+  // 0.97.0 (E-01): with accounts required, the dialog cannot be dismissed until the user signs in.
+  $('#signin-dialog').oncancel=e=>{if(state.signInGate)e.preventDefault();};
 }
 if($('#account-form')){
   $('#account-form').onsubmit=async e=>{e.preventDefault();const username=$('#account-username').value.trim(),password=$('#account-password').value;
@@ -3382,13 +3384,26 @@ $('#export').onclick=()=>{
   status('Calculation JSON exported · includes partial-result limitations');
 };
 window.addEventListener('beforeunload',event=>{if(state.dirty){event.preventDefault();event.returnValue='';}});
+// 0.97.0 (E-01): when the workspace requires accounts, nothing is loaded before sign-in; the page shows only the sign-in dialog.
+async function signInGate(){
+  let session;
+  try{session=await api('/api/auth/session');}catch{return false;}
+  if(session.access!=='accounts'||session.user)return false;
+  state.session=session;state.signInGate=true;renderIdentity();
+  $('#signin-note').textContent='This workspace requires an account. Sign in to open its projects, assessments and reports. Accounts are created by your workspace administrator.';
+  $('#signin-cancel').hidden=true;
+  status('Sign in to open the workspace');
+  openSignIn();
+  return true;
+}
 try {
+  if(await signInGate())throw {gate:true};
   state.catalog=await api('/api/catalog');
   try{state.journey=await api('/api/journey');}catch(e){state.journey=null;}
   await Promise.all([loadTemplates(),loadPolicy()]);
   await refreshWorkspace();
   renderNav();setMode('home');renderHome();status('Ready · choose a project, an assessment or an example');
-} catch(error) {showError(error);status('Local service unavailable');}
+} catch(error) {if(!error?.gate){showError(error);status('Local service unavailable');}}
 // ---------------------------------------------------------------- remaining life (9.5.1.2 STEPs 1–7) in the assessment
 function rlDefault() {
   return {enabled:false,mechanism:'fatigue',preset:'welded_upper',law:'paris',c:null,n:null,threshold_mode:'none',threshold:0,min_load_factor:0,block_text:'',block_source:'',target_cycles:1e7,required_cycles:null,

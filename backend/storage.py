@@ -284,6 +284,19 @@ class Store:
                        (row['id'], username, display_name, role, password_hash, row['created_at'], created_by))
             return row
 
+    def create_first_user(self, username, display_name, role, password_hash):
+        """The workspace's first account (0.97.0, E-01): created under the writer lock only while no account exists, so concurrent
+        requests or provisioning commands create at most one."""
+        with self.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
+            if db.execute('SELECT 1 FROM users LIMIT 1').fetchone():
+                raise ValueError('The workspace already has an account; sign in as an approver to add accounts.')
+            row = {'id': str(uuid4()), 'username': username, 'display_name': display_name, 'role': role, 'created_at': now(),
+                   'created_by': None, 'disabled_at': None}
+            db.execute('INSERT INTO users (id, username, display_name, role, password_hash, created_at, created_by) VALUES (?,?,?,?,?,?,?)',
+                       (row['id'], username, display_name, role, password_hash, row['created_at'], None))
+            return row
+
     def set_password(self, user_id, password_hash):
         with self.connect() as db:
             db.execute('UPDATE users SET password_hash=? WHERE id=?', (password_hash, user_id))

@@ -9,6 +9,8 @@ from fastapi.testclient import TestClient
 
 from backend.app import create_app, deployment_settings
 from backend.db import Row, is_postgres_url, redact, with_password
+from backend.identity import hash_password
+from backend.storage import Store
 from workspace_db import POSTGRES
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,7 +81,10 @@ class DeploymentTests(unittest.TestCase):
         self.assertEqual(client.get('/api/health', headers={'host': 'evil.example.com'}).status_code, 400)
         ready = client.get('/api/ready')
         self.assertEqual((ready.status_code, ready.json()['database'], ready.headers['cache-control']), (200, KIND, 'no-store'))
-        client.post('/api/users', json={'username': 'approver', 'display_name': 'A', 'role': 'approver', 'password': 'a-long-password-1'})
+        # 0.97.0 (E-01): a deployment has no public first-account registration; the administrator is provisioned on the server.
+        refused = client.post('/api/users', json={'username': 'approver', 'display_name': 'A', 'role': 'approver', 'password': 'a-long-password-1'})
+        self.assertEqual(refused.status_code, 401)
+        Store(self.path).create_first_user('approver', 'A', 'approver', hash_password('a-long-password-1'))
         login = client.post('/api/auth/login', json={'username': 'approver', 'password': 'a-long-password-1'})
         self.assertEqual(login.status_code, 200, login.text)
         cookie = login.headers['set-cookie'].lower()

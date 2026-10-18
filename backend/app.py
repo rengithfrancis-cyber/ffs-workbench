@@ -41,6 +41,7 @@ from .study_reports import render_study_report
 from .saved_studies import ARCHIVE_VERSION, SaveStudyRequest, save_study
 from .tool_runs import SaveToolRunRequest, TOOL_RUN_VERSION, save_tool_run, with_fingerprint
 from .tool_report import TOOL_REPORT_VERSION, tool_run_report
+from .access import ACCESS_VERSION, MODES as ACCESS_MODES, SIGN_IN_REQUIRED, access_mode, is_public
 from .db import is_postgres_url, with_password
 from .templates import KIND as TEMPLATE_KIND, build as build_template
 from .storage import SCHEMA_VERSION, RecordNotFound, RevisionConflict, Store
@@ -48,7 +49,8 @@ from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_
 from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.96.1'
+APP_VERSION = '0.97.0'
+UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
 def development_versions():
@@ -59,7 +61,7 @@ def development_versions():
             'study_report_template': STUDY_REPORT_VERSION, 'engineering_report_template': ENGINEERING_REPORT_VERSION, 'flaw_figures': FIGURE_VERSION, 'primary_profile_builder': '1.0.0', 'level1_screening': '1.0.0', 'circumferential_crack_calculator': '1.0.0', 'sphere_crack_calculator': '1.0.0', 'plate_crack_calculator': '1.0.0', 'embedded_crack_calculator': '1.0.1', 'nozzle_crack_calculator': '1.0.1', 'bar_crack_calculator': '1.0.1', 'ring_crack_calculator': '1.3.0', 'fillet_crack_calculator': '1.1.0', 'weight_function_calculator': '1.0.0', 'hole_crack_calculator': '1.1.0', 'remaining_life_workflow': '1.0.0', 'study': STUDY_VERSION, 'archive': ARCHIVE_VERSION, 'sqlite_schema': SCHEMA_VERSION, 'tool_run_record': TOOL_RUN_VERSION, 'tool_report_template': TOOL_REPORT_VERSION, 'material_fad_provider': '1.0.0',
             'coa_calculator': coa.COA_VERSION, 'crack_growth_calculator': growth.GROWTH_VERSION, 'rainflow_counter': rainflow_module.RAINFLOW_VERSION,
             'infinite_crack_calculator': infinite.CALCULATOR_VERSION, 'through_wall_calculator': tw.CALCULATOR_VERSION, 'lbb_calculator': lbb_module.LBB_VERSION,
-            'run_report_template': RUN_REPORT_VERSION, 'report_qualification': QUALIFICATION_VERSION, 'rerun_comparison': RERUN_VERSION,
+            'access_control': ACCESS_VERSION, 'run_report_template': RUN_REPORT_VERSION, 'report_qualification': QUALIFICATION_VERSION, 'rerun_comparison': RERUN_VERSION,
             'governing_source': dict(GOVERNING_SOURCE)}
 
 
@@ -89,9 +91,15 @@ def deployment_settings():
             'secure_cookies': os.environ.get('FFS_COOKIE_SECURE') == '1', 'mode': os.environ.get('FFS_MODE', 'local-development')}
 
 
-def create_app(db_path=None):
+def create_app(db_path=None, access=None):
     settings = deployment_settings()
-    app = FastAPI(title="FFS Workbench", version=APP_VERSION)
+    # 0.97.0 (E-01, EDR-H35): a deployment always requires accounts; access_mode() refuses an open deployment at startup.
+    access = access or access_mode()
+    if access not in ACCESS_MODES:
+        raise RuntimeError(f'Unknown access mode "{access}".')
+    settings['access'] = access
+    closed = {'docs_url': None, 'redoc_url': None, 'openapi_url': None} if access == 'accounts' else {}
+    app = FastAPI(title="FFS Workbench", version=APP_VERSION, **closed)
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings['allowed_hosts'])
     store = Store(db_path or settings['database'], schema=None if db_path else settings['schema'])
 
@@ -109,6 +117,12 @@ def create_app(db_path=None):
         # 0.84.0: resolve the signed-in user from the session cookie; once the workspace has accounts, changes need a user.
         token = http.cookies.get(SESSION_COOKIE)
         http.state.actor = store.session_user(token_hash(token)) if token else None
+        if settings['access'] == 'accounts':
+            # Every API route except the public allowlist needs a signed-in, enabled account: reads, reports, PDFs, exports,
+            # comparisons, re-runs, calculations and account administration alike. The reply carries no workspace content.
+            if http.state.actor is None and not is_public(http.method, http.url.path):
+                return JSONResponse(status_code=401, content={'detail': SIGN_IN_REQUIRED}, headers={'Cache-Control': 'no-store'})
+            return await call_next(http)
         if http.state.actor is None and is_mutation(http.method, http.url.path):
             if store.has_users():
                 return JSONResponse(status_code=401, content={'detail': 'Sign in to change the workspace.'}, headers={'Cache-Control': 'no-store'})
@@ -200,13 +214,15 @@ def create_app(db_path=None):
 
     @app.get('/api/auth/session')
     def session_info(http: Request):
-        return {'mode': 'accounts' if store.has_users() else 'open', 'user': public(actor_of(http)), 'roles': list(ACCOUNT_ROLES),
+        return {'mode': 'accounts' if settings['access'] == 'accounts' or store.has_users() else 'open', 'access': settings['access'], 'user': public(actor_of(http)), 'roles': list(ACCOUNT_ROLES),
                 'identity_version': IDENTITY_VERSION, 'require_sign_in': bool(current_policy()['policy'].get('require_sign_in'))}
 
     @app.post('/api/auth/login')
     def login(body: LoginRequest, response: Response):
         user = store.user(username=body.username)
-        if not user or user.get('disabled_at') or not verify_password(user['password_hash'], body.password):
+        # An unknown username costs the same password check as a known one, so timing does not reveal which accounts exist.
+        valid = verify_password(user['password_hash'] if user else UNKNOWN_USER_HASH, body.password)
+        if not user or user.get('disabled_at') or not valid:
             store.audit(None, 'login_failed', detail={'username': body.username})
             raise HTTPException(401, 'Unknown user or wrong password.')
         set_session(response, user)
@@ -230,13 +246,20 @@ def create_app(db_path=None):
     @app.post('/api/users', status_code=201)
     def create_user(body: UserCreate, http: Request):
         actor = actor_of(http)
-        if store.has_users():
+        if actor or store.has_users():
             if not actor or not may_manage_accounts(actor['role']):
                 raise HTTPException(403, 'Only an approver can create accounts.')
+            create = lambda: store.create_user(body.username, body.display_name, body.role, hash_password(body.password), created_by=actor['id'])
+        elif settings['access'] == 'accounts':
+            # 0.97.0 (E-01): no public first-account registration; the operator provisions it with scripts/create_admin.py.
+            raise HTTPException(403, 'The first administrator is created on the server with scripts/create_admin.py.')
         elif body.role != 'approver':
             raise HTTPException(422, 'The first account of a workspace must be an approver.')
+        else:
+            # Local mode: the first account is created atomically, so two simultaneous requests cannot both create one.
+            create = lambda: store.create_first_user(body.username, body.display_name, body.role, hash_password(body.password))
         try:
-            user = store.create_user(body.username, body.display_name, body.role, hash_password(body.password), created_by=actor['id'] if actor else None)
+            user = create()
         except ValueError as exc:
             raise HTTPException(409, str(exc)) from exc
         audit(http, 'user_created', 'user', user['id'], username=user['username'], role=user['role'])

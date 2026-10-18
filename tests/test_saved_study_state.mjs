@@ -8,7 +8,7 @@ import * as properties from '../web/property-options.mjs';
 
 const source = await readFile(new URL('../web/app.js', import.meta.url), 'utf8');
 const record = JSON.parse(await readFile(new URL('../docs/fixtures/saved-study-response.json', import.meta.url), 'utf8'));
-const bootstrap = "try {\n  state.catalog=await api('/api/catalog');";
+const bootstrap = "try {\n  if(await signInGate())throw {gate:true};\n  state.catalog=await api('/api/catalog');";
 assert.equal(source.split(bootstrap).length, 2, 'Identify the application bootstrap explicitly');
 const handlers = source.split(bootstrap)[0].replace(/^import .*;\n/gm, '');
 const response = (body, status = 200) => ({ok: status < 400, status, json: async () => structuredClone(body)});

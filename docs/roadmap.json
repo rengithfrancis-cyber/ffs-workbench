@@ -466,6 +466,11 @@
      "versions": "0.96.1"
     },
     {
+     "status": "done",
+     "title": "Access control: sign-in for every customer-data route; server-side first administrator (E-01)",
+     "versions": "0.97.0"
+    },
+    {
      "status": "next",
      "title": "Queued studies and single sign-on",
      "versions": "0.97"

@@ -18,11 +18,14 @@ function expectedResourceError(message, location, allowed=[]) {
 // One actual FastAPI process and temporary SQLite database per test. No running
 // development instance is reused, and no source PDFs or engineering records are copied.
 class AppServer {
-  constructor(directory){this.directory=directory;this.log='';this.child=null;}
+  constructor(directory,options={}){this.directory=directory;this.options=options;this.log='';this.child=null;}
   async start(){
     const python=process.env.FFS_PYTHON||'python3';
-    this.child=spawn(python,['scripts/browser_test_server.py','--database',path.join(this.directory,'browser.sqlite')],{
-      cwd:root,env:{...process.env,PYTHONUNBUFFERED:'1'},stdio:['ignore','pipe','pipe']
+    // serverOptions {access:'accounts', admin, password} starts the accounts mode with a provisioned administrator (0.97.0, E-01).
+    const {access,admin,password}=this.options;
+    const extra=[...(access?['--access',access]:[]),...(admin?['--admin',admin]:[])];
+    this.child=spawn(python,['scripts/browser_test_server.py','--database',path.join(this.directory,'browser.sqlite'),...extra],{
+      cwd:root,env:{...process.env,PYTHONUNBUFFERED:'1',...(password?{FFS_ADMIN_PASSWORD:password}:{})},stdio:['ignore','pipe','pipe']
     });
     const child=this.child;
     child.stderr.on('data',data=>{this.log+=data.toString();});
@@ -58,9 +61,10 @@ class AppServer {
 
 const test=base.extend({
   expectedResourceErrors:[[],{option:true}],
-  appServer:async({},use,testInfo)=>{
+  serverOptions:[{},{option:true}],
+  appServer:async({serverOptions},use,testInfo)=>{
     const directory=await mkdtemp(path.join(tmpdir(),'ffs-browser-test-'));
-    const server=new AppServer(directory);
+    const server=new AppServer(directory,serverOptions);
     try {await server.start();await use(server);}
     finally {
       await server.stop();
