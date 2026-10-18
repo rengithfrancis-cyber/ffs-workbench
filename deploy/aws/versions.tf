@@ -3,7 +3,7 @@ terraform {
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 5.70"
+      version = "~> 6.69"
     }
   }
   # Keep state remotely for a shared deployment: create the bucket once, then uncomment and run `terraform init -migrate-state`.
