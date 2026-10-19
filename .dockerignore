@@ -5,6 +5,7 @@
 !web/
 !web/**
 !scripts/migrate_sqlite_to_postgres.py
+!scripts/create_admin.py
 !README.md
 !docs/evidence/
 !docs/evidence/**

@@ -1,6 +1,6 @@
 {
   "name": "ffs-workbench-browser-tests",
-  "version": "0.97.0",
+  "version": "0.97.1",
   "private": true,
   "description": "Browser verification for the local FFS Workbench",
   "scripts": {

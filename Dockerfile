@@ -11,7 +11,7 @@ COPY requirements.txt .
 RUN pip install -r requirements.txt && useradd --uid 10001 --create-home ffs
 COPY backend ./backend
 COPY web ./web
-COPY scripts/migrate_sqlite_to_postgres.py ./scripts/
+COPY scripts/migrate_sqlite_to_postgres.py scripts/create_admin.py ./scripts/
 # The in-app Development area reads the release manifests, the decisions register, the roadmap and the README.
 COPY README.md ./
 COPY docs/evidence ./docs/evidence

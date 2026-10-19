@@ -50,6 +50,9 @@ class ModeTests(unittest.TestCase):
 
     def test_the_production_image_starts_in_accounts_mode(self):
         self.assertIn('FFS_MODE=production', (ROOT/'Dockerfile').read_text())
+        # The deployment guide runs scripts/create_admin.py inside the container, so the image must ship it.
+        self.assertIn('scripts/create_admin.py', (ROOT/'Dockerfile').read_text())
+        self.assertIn('!scripts/create_admin.py', (ROOT/'.dockerignore').read_text().splitlines())
         with tempfile.TemporaryDirectory() as directory, mock.patch.dict(os.environ, {'FFS_MODE': 'production'}):
             with TestClient(create_app(Path(directory)/'w.sqlite')) as client:
                 self.assertEqual(client.get('/api/projects').status_code, 401)

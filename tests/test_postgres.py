@@ -128,7 +128,11 @@ class PostgresTests(unittest.TestCase):
         with patch.object(Store, '__init__', getattr(Store.__init__, '__wrapped__', Store.__init__)):
             lite = TestClient(create_app(source))
         with patch.dict(os.environ, {'FFS_DATABASE_URL': URL, 'FFS_DATABASE_SCHEMA': self.schema}):
-            pg = TestClient(create_app())
+            # 0.97.0 (E-01): a hosted database is a deployment and requires accounts; an anonymous read is refused.
+            with TestClient(create_app()) as deployed:
+                self.assertEqual(deployed.get('/api/projects').status_code, 401)
+            # The copy comparison reads both workspaces the same way, so the PostgreSQL app is built in the local mode explicitly.
+            pg = TestClient(create_app(access='local'))
         self.assertEqual(pg.get('/api/ready').json()['database'], 'postgres')
         paths = ['/api/projects?include_archived=true', '/api/drafts', '/api/studies', '/api/tool-runs', '/api/audit?limit=100',
                  '/api/policy', '/api/policy/history', '/api/library/materials', '/api/library/weld-procedures', '/api/users']

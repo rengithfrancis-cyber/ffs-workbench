@@ -144,9 +144,15 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://localhost:8787/api/ready && break; sleep 2; done
           curl -fsS http://localhost:8787/api/health | tee health.json
           python3 -c "import json; h=json.load(open('health.json')); assert h['database']=='postgres' and h['mode']=='production', h"
-          curl -fsS http://localhost:8787/api/pdf/status | python3 -c "import json,sys; s=json.load(sys.stdin); assert s['available'], s"
-          id=$(curl -fsS -X POST -H 'Content-Type: application/json' -d '{"name":"CI smoke"}' http://localhost:8787/api/projects | python3 -c "import json,sys; print(json.load(sys.stdin)['id'])")
-          curl -fsS -o report.pdf "http://localhost:8787/api/projects/$id/report.pdf"
+          # 0.97.0 (E-01): the production image requires accounts; anonymous reads are refused until an administrator exists.
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8787/api/projects)" = 401
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8787/api/pdf/status)" = 401
+          docker exec -e FFS_ADMIN_PASSWORD=ci-smoke-admin-password app python scripts/create_admin.py --username ci.admin --display-name "CI admin"
+          curl -fsS -c jar -H 'Content-Type: application/json' -d '{"username":"ci.admin","password":"ci-smoke-admin-password"}' http://localhost:8787/api/auth/login > /dev/null
+          curl -fsS -b jar http://localhost:8787/api/pdf/status | python3 -c "import json,sys; s=json.load(sys.stdin); assert s['available'], s"
+          id=$(curl -fsS -b jar -X POST -H 'Content-Type: application/json' -d '{"name":"CI smoke"}' http://localhost:8787/api/projects | python3 -c "import json,sys; print(json.load(sys.stdin)['id'])")
+          curl -fsS -b jar -o report.pdf "http://localhost:8787/api/projects/$id/report.pdf"
+          test "$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8787/api/projects/$id/report.pdf")" = 401
           head -c 4 report.pdf | grep -q '%PDF'
           docker exec app id -u | grep -qx 10001
       - name: Container logs
