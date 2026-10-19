@@ -67,6 +67,10 @@ resource "aws_ecs_cluster" "main" {
   }
 }
 
+locals {
+  database_url = "postgresql://ffs@${aws_db_instance.main.address}:${aws_db_instance.main.port}/ffs?sslmode=require"
+}
+
 resource "aws_ecs_task_definition" "app" {
   family                   = local.name
   requires_compatibilities = ["FARGATE"]
@@ -85,7 +89,7 @@ resource "aws_ecs_task_definition" "app" {
     essential    = true
     portMappings = [{ containerPort = 8787, protocol = "tcp" }]
     environment = [
-      { name = "FFS_DATABASE_URL", value = "postgresql://ffs@${aws_db_instance.main.address}:${aws_db_instance.main.port}/ffs?sslmode=require" },
+      { name = "FFS_DATABASE_URL", value = local.database_url },
       # The load balancer forwards only domain_name, so host checking happens there.
       { name = "FFS_ALLOWED_HOSTS", value = "*" },
       { name = "FFS_COOKIE_SECURE", value = "1" },

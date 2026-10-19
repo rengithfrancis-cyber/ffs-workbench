@@ -606,7 +606,7 @@ def main():
     summary={area:{'pdf_pages':list(bounds),'items':sum(r['area']==area for r in entries),
                    'kinds':dict(Counter(r['kind'] for r in entries if r['area']==area)),
                    'statuses':dict(Counter(r['implementation_status'] for r in entries if r['area']==area))} for area,bounds in AREAS.items()}
-    document={'id':'api-579-2021-part9-af-coverage','version':'1.76.0','application_version':'0.97.1','engine_version':'0.44.0',
+    document={'id':'api-579-2021-part9-af-coverage','version':'1.77.0','application_version':'0.97.2','engine_version':'0.44.0',
               'source':{'filename':PDF.name,'sha256':SOURCE_HASH,'pdf_pages':1478,'publication_status':'unverified','owner_response':'Publication status unknown'},
               'scope':'All Part 9 and Annexes 9A–9F; mandatory dependencies are tracked, not silently excluded.',
               'inventory_status':'source_identifiers_enumerated_engineering_rule_mapping_in_progress',

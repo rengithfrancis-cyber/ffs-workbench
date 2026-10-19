@@ -5,3 +5,7 @@ route53_zone_id = "Z0123456789ABCDEFGHIJ" # or leave empty and set certificate_a
 # certificate_arn = "arn:aws:acm:us-east-1:123456789012:certificate/..."
 alarm_email     = "admin@example.com"
 # create_github_oidc_provider = false   # if the account already trusts GitHub Actions
+# First administrator (docs/DEPLOYMENT.md step 5): turn on, run the task once, sign in, then set back to false and apply.
+# admin_bootstrap              = true
+# admin_bootstrap_username     = "admin.name"
+# admin_bootstrap_display_name = "A. Name"

@@ -981,7 +981,7 @@ async function openDevelopment() {
 // 0.96.0 (EDR-H33): verification for the engineers who rely on the results, administration for the workspace; internal development
 // tracking (release notes, project tracker) is not part of the product.
 const DEV_TABS=[['overview','Verification'],['decisions','Engineering basis'],['verification','Release checks'],['library','Standard coverage'],['policy','Policy & checklist'],['materials','Materials library'],['accounts','Accounts'],['audit','Audit log']];
-const AUDIT_LABEL={project_created:'Project created',project_updated:'Project updated',project_archived:'Project archived',project_restored:'Project restored',project_deleted:'Project deleted',draft_created:'Draft created',draft_updated:'Draft saved',run_saved:'Run saved',tool_run_saved:'Tool run saved',study_saved:'Study saved',review_added:'Review recorded',comment_added:'Comment added',login:'Signed in',logout:'Signed out',login_failed:'Sign-in failed',user_created:'Account created',user_disabled:'Account disabled',password_changed:'Password changed'};
+const AUDIT_LABEL={project_created:'Project created',project_updated:'Project updated',project_archived:'Project archived',project_restored:'Project restored',project_deleted:'Project deleted',draft_created:'Draft created',draft_updated:'Draft saved',run_saved:'Run saved',tool_run_saved:'Tool run saved',study_saved:'Study saved',review_added:'Review recorded',comment_added:'Comment added',login:'Signed in',logout:'Signed out',login_failed:'Sign-in failed',login_throttled:'Sign-in refused (too many attempts)',user_created:'Account created',user_disabled:'Account disabled',password_changed:'Password changed'};
 async function loadAudit(){try{state.audit=await api('/api/audit?limit=200');}catch(e){state.audit={items:[],total:0,error:e.message};}if(state.mode==='dev'&&state.devTab==='audit')renderDevelopment();}
 async function loadUsers(){try{state.users=await api('/api/users');}catch(e){state.users=[];}if(state.mode==='dev'&&state.devTab==='accounts')renderDevelopment();}
 function auditView(){
@@ -3385,9 +3385,16 @@ $('#export').onclick=()=>{
 };
 window.addEventListener('beforeunload',event=>{if(state.dirty){event.preventDefault();event.returnValue='';}});
 // 0.97.0 (E-01): when the workspace requires accounts, nothing is loaded before sign-in; the page shows only the sign-in dialog.
+// 0.97.2 (R-04): if the session check itself fails, the access mode is unknown, so the bootstrap stops there with a retry.
+function sessionCheckFailed(){
+  const banner=$('#error'),retry=document.createElement('button');
+  retry.type='button';retry.id='session-retry';retry.textContent='Retry';retry.onclick=()=>location.reload();
+  banner.hidden=false;banner.replaceChildren('The workbench service did not answer the sign-in check, so nothing has been loaded. ',retry);
+  status('Workbench service unavailable · retry when it is running');
+}
 async function signInGate(){
   let session;
-  try{session=await api('/api/auth/session');}catch{return false;}
+  try{session=await api('/api/auth/session');}catch{sessionCheckFailed();return true;}
   if(session.access!=='accounts'||session.user)return false;
   state.session=session;state.signInGate=true;renderIdentity();
   $('#signin-note').textContent='This workspace requires an account. Sign in to open its projects, assessments and reports. Accounts are created by your workspace administrator.';

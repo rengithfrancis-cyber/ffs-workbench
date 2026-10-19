@@ -98,3 +98,21 @@ variable "alarm_email" {
   type        = string
   default     = ""
 }
+
+variable "admin_bootstrap" {
+  description = "Create the one-off first-administrator secret and task (docs/DEPLOYMENT.md). Turn off again after the first sign-in."
+  type        = bool
+  default     = false
+}
+
+variable "admin_bootstrap_username" {
+  description = "User name of the first administrator (used only while admin_bootstrap is on)."
+  type        = string
+  default     = "admin"
+}
+
+variable "admin_bootstrap_display_name" {
+  description = "Display name of the first administrator (used only while admin_bootstrap is on)."
+  type        = string
+  default     = "Workspace administrator"
+}

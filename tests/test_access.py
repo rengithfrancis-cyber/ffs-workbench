@@ -15,7 +15,7 @@ from unittest import mock
 from fastapi.routing import APIRoute
 from fastapi.testclient import TestClient
 
-from backend.access import PUBLIC_API, SIGN_IN_REQUIRED, access_mode, is_public
+from backend.access import LOCAL_ONLY, PUBLIC_API, SIGN_IN_REQUIRED, access_mode, is_public
 from backend.app import create_app
 from backend.identity import hash_password
 from backend.storage import Store
@@ -59,6 +59,16 @@ class ModeTests(unittest.TestCase):
                 self.assertEqual(client.get('/api/auth/session').json()['access'], 'accounts')
             with mock.patch.dict(os.environ, {'FFS_ACCESS': 'local'}), self.assertRaises(RuntimeError):
                 create_app(Path(directory)/'w2.sqlite')
+
+    def test_the_aws_first_administrator_password_is_a_secret_reference(self):
+        # Codex review R-03 (0.97.2): no literal password in a task override, command or committed example.
+        guide = (ROOT/'docs/DEPLOYMENT.md').read_text()
+        self.assertNotIn('"name":"FFS_ADMIN_PASSWORD","value"', guide.replace(' ', ''))
+        self.assertNotIn('<temporary password>', guide)
+        bootstrap = (ROOT/'deploy/aws/admin_bootstrap.tf').read_text()
+        self.assertRegex(bootstrap, r'name = "FFS_ADMIN_PASSWORD", valueFrom = aws_secretsmanager_secret\.admin_bootstrap\[0\]\.arn')
+        self.assertNotIn('aws_secretsmanager_secret_version', bootstrap)   # the value never enters Terraform state
+        self.assertIn('recovery_window_in_days = 0', bootstrap)
 
     def test_public_allowlist(self):
         self.assertTrue(is_public('GET', '/'))
@@ -226,6 +236,142 @@ class LocalModeTests(unittest.TestCase):
             self.assertEqual(client.get('/api/projects').status_code, 200)        # reading stays open locally
             self.assertEqual(client.post('/api/projects', json={'name': 'x'}).status_code, 401)
 
+
+class NetworkedLocalModeTests(unittest.TestCase):
+    """Codex review R-01 (0.97.2): a SQLite server reachable from a network never runs open."""
+
+    def test_a_networked_host_forces_accounts(self):
+        self.assertEqual(access_mode({'FFS_ALLOWED_HOSTS': 'demo.example.com'}), 'accounts')
+        self.assertEqual(access_mode({'FFS_ALLOWED_HOSTS': '*'}), 'accounts')
+        self.assertEqual(access_mode({'FFS_MODE': 'demo', 'FFS_ALLOWED_HOSTS': 'localhost, demo.example.com'}), 'accounts')
+        self.assertEqual(access_mode({'FFS_ALLOWED_HOSTS': 'localhost,127.0.0.1'}), 'local')
+        with self.assertRaises(RuntimeError):
+            access_mode({'FFS_ALLOWED_HOSTS': 'demo.example.com', 'FFS_ACCESS': 'local'})
+
+    def test_reviewed_configuration_refuses_anonymous_reads_and_writes(self):
+        # The configuration Codex reproduced: SQLite, FFS_MODE left at its default, an external allowed host.
+        with tempfile.TemporaryDirectory() as directory, mock.patch.dict(os.environ, {'FFS_ALLOWED_HOSTS': 'demo.example.com'}):
+            os.environ.pop('FFS_MODE', None)
+            os.environ.pop('FFS_ACCESS', None)
+            app = create_app(Path(directory)/'networked.sqlite')
+            with TestClient(app, base_url='http://demo.example.com', client=('203.0.113.7', 50000)) as client:
+                self.assertEqual(client.get('/api/auth/session').json()['access'], 'accounts')
+                self.assertEqual(client.post('/api/projects', json={'name': SECRET_NAME}).status_code, 401)
+                self.assertEqual(client.get('/api/projects').status_code, 401)
+            self.assertEqual(Store(Path(directory)/'networked.sqlite').projects(), [])
+
+    def test_the_local_mode_answers_only_this_computer(self):
+        with tempfile.TemporaryDirectory() as directory:
+            app = create_app(Path(directory)/'local.sqlite', access='local')
+            for client in (('127.0.0.1', 50000), ('::1', 50000)):
+                with TestClient(app, base_url='http://127.0.0.1:8787', client=client) as local:
+                    self.assertEqual(local.post('/api/projects', json={'name': 'local'}).status_code, 201, client)
+            for client, headers in ((('192.168.1.20', 50000), {}), (('203.0.113.7', 50000), {}),
+                                    (('127.0.0.1', 50000), {'X-Forwarded-For': '203.0.113.7'}),
+                                    (('127.0.0.1', 50000), {'Forwarded': 'for=203.0.113.7'}), (('127.0.0.1', 50000), {'X-Real-IP': '203.0.113.7'})):
+                with TestClient(app, base_url='http://127.0.0.1:8787', client=client, headers=headers) as remote:
+                    for method, path in (('GET', '/api/projects'), ('POST', '/api/projects'), ('GET', '/'), ('GET', '/api/health')):
+                        response = remote.request(method, path, json={'name': 'remote'} if method == 'POST' else None)
+                        self.assertEqual(response.status_code, 403, f'{client} {headers} {method} {path}')
+                        self.assertEqual(response.json(), {'detail': LOCAL_ONLY})
+                        self.assertEqual(response.headers.get('x-content-type-options'), 'nosniff')
+                        self.assertNotIn('"name"', response.text)
+            with TestClient(app, base_url='http://demo.example.com', client=('127.0.0.1', 50000)) as proxied:
+                self.assertEqual(proxied.get('/api/projects').status_code, 400)   # a non-loopback host name is not trusted locally
+            with TestClient(app) as test_client:
+                self.assertEqual([p['name'] for p in test_client.get('/api/projects').json()], ['local', 'local'])
+
+
+class SignInLimitTests(unittest.TestCase):
+    """Codex review R-02 (0.97.2): failed sign-ins are bounded per account name and per client address."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.database = Path(self.tmp.name)/'limits.sqlite'
+        self.app = create_app(self.database, access='accounts')
+        provision(self.database)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def attempt(self, username, password, client=('198.51.100.1', 50000)):
+        with TestClient(self.app, client=client) as http:
+            return http.post('/api/auth/login', json={'username': username, 'password': password})
+
+    def test_an_account_name_is_refused_after_five_failures_known_or_unknown(self):
+        for username in ('admin.one', 'nobody.here'):
+            for n in range(5):
+                self.assertEqual(self.attempt(username, f'wrong-password-{n}', ('198.51.100.%d' % n, 50000)).status_code, 401, (username, n))
+            refused = self.attempt(username, PASSWORD if username == 'admin.one' else 'x', ('198.51.100.99', 50000))
+            self.assertEqual(refused.status_code, 429, username)   # even the right password, from another address
+            self.assertGreater(int(refused.headers['retry-after']), 0)
+            self.assertEqual(refused.headers['cache-control'], 'no-store')
+            self.assertIn('Too many sign-in attempts', refused.json()['detail'])
+            self.assertEqual(self.attempt(username.upper(), 'x').status_code, 429)   # case does not make a new name
+        self.assertEqual(self.attempt('nobody.here', 'x').json(), self.attempt('admin.one', 'x').json())
+        actions = [e['action'] for e in Store(self.database).audit_log(limit=500)['items']]
+        self.assertEqual(actions.count('login_failed'), 10)
+        self.assertEqual(actions.count('login_throttled'), 2)   # one entry per name and lockout, however often it is retried
+
+    def test_the_wait_ends_and_a_success_clears_the_count(self):
+        for n in range(4):
+            self.assertEqual(self.attempt('admin.one', 'wrong-password').status_code, 401)
+        self.assertEqual(self.attempt('admin.one', PASSWORD).status_code, 200)
+        for n in range(4):
+            self.assertEqual(self.attempt('admin.one', 'wrong-password').status_code, 401, n)
+        self.assertEqual(self.attempt('admin.one', 'wrong-password').status_code, 401)
+        self.assertEqual(self.attempt('admin.one', PASSWORD).status_code, 429)
+        # Recovery: once the failures are older than the window, the account signs in again.
+        later = '9999-01-01T00:00:00+00:00'
+        with mock.patch('backend.app.sign_in_window_start', return_value=later):
+            self.assertEqual(self.attempt('admin.one', PASSWORD).status_code, 200)
+
+    def test_simultaneous_guesses_on_one_name_stay_within_the_limit(self):
+        from concurrent.futures import ThreadPoolExecutor
+        def guess(n):
+            with TestClient(self.app, client=('198.51.100.%d' % n, 50000)) as http:
+                return http.post('/api/auth/login', json={'username': 'admin.one', 'password': f'wrong-{n}'}).status_code
+        with ThreadPoolExecutor(max_workers=16) as pool:
+            codes = list(pool.map(guess, range(16)))
+        self.assertLessEqual(codes.count(401), 5, codes)   # at most the limit is checked, however many arrive together
+        self.assertEqual(codes.count(401) + codes.count(429), 16, codes)
+        failures = [e for e in Store(self.database).audit_log(limit=500)['items'] if e['action'] == 'login_failed']
+        self.assertLessEqual(len(failures), 5)
+
+    def test_the_client_address_is_the_proxy_appended_entry(self):
+        self.app.state.sign_in_limiter.client_limit = 3
+        with TestClient(self.app, client=('10.0.1.5', 50000)) as alb:   # every request arrives from the load balancer
+            for n in range(3):
+                forged = {'X-Forwarded-For': f'192.0.2.{n}, 203.0.113.9'}   # the caller's forged entry, then the proxy's
+                self.assertEqual(alb.post('/api/auth/login', json={'username': f'u{n}', 'password': 'x'}, headers=forged).status_code, 401)
+            refused = alb.post('/api/auth/login', json={'username': 'admin.one', 'password': PASSWORD},
+                               headers={'X-Forwarded-For': '192.0.2.77, 203.0.113.9'})
+            self.assertEqual(refused.status_code, 429)   # a new forged first entry does not make a new client
+            other = alb.post('/api/auth/login', json={'username': 'admin.one', 'password': PASSWORD},
+                             headers={'X-Forwarded-For': '203.0.113.9, 198.51.100.4'})
+            self.assertEqual(other.status_code, 200)   # a forged victim address in front does not lock the real client out
+        clients = {e['detail'].get('client') for e in Store(self.database).audit_log(limit=500)['items'] if e['action'] == 'login_failed'}
+        self.assertEqual(clients, {'203.0.113.9'})
+
+    def test_the_limiter_memory_is_bounded(self):
+        from backend.identity import SignInLimiter
+        limiter = SignInLimiter()
+        limiter.MAX_TRACKED = 50
+        for n in range(500):
+            limiter.failed(f'forged-{n}')
+            limiter.first_refusal(f'name-{n}', 60)
+            limiter.begin(f'name-{n}', [], f'forged-{n}')
+            limiter.end(f'name-{n}')
+        self.assertLessEqual(len(limiter._clients), 51)
+        self.assertLessEqual(len(limiter._refused), 51)
+        self.assertEqual(limiter._pending, {})
+
+    def test_one_client_address_is_bounded_across_names(self):
+        self.app.state.sign_in_limiter.client_limit = 3
+        for n in range(3):
+            self.assertEqual(self.attempt(f'user.{n}', 'wrong-password').status_code, 401)
+        self.assertEqual(self.attempt('admin.one', PASSWORD).status_code, 429)
+        self.assertEqual(self.attempt('admin.one', PASSWORD, ('198.51.100.2', 50000)).status_code, 200)
 
 class MatrixTests(unittest.TestCase):
     def test_the_committed_access_matrix_is_current(self):

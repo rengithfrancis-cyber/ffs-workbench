@@ -471,6 +471,11 @@
      "versions": "0.97.0"
     },
     {
+     "status": "done",
+     "title": "Access review fixes: loopback-only local mode, sign-in limits, secret-referenced AWS bootstrap (R-01–R-05)",
+     "versions": "0.97.2"
+    },
+    {
      "status": "next",
      "title": "Queued studies and single sign-on",
      "versions": "0.97"

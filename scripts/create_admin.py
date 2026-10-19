@@ -3,8 +3,9 @@
     python3 scripts/create_admin.py --username admin.name --display-name "A. Name"
 
 Run it where the application runs, with the application's database settings (FFS_DATABASE_URL and FFS_DATABASE_PASSWORD, or
-FFS_DB_PATH; on AWS as a one-off ECS task with the service's task definition). The password is read from FFS_ADMIN_PASSWORD when
-set (for a non-interactive task; remove it afterwards) or prompted for twice. The command refuses when the workspace already has
+FFS_DB_PATH; on AWS as the one-off admin-bootstrap ECS task, docs/DEPLOYMENT.md). The password is read from FFS_ADMIN_PASSWORD
+when set, for a non-interactive task that injects it from a secret store (on AWS a Secrets Manager reference, never a literal in a
+task override or command line; 0.97.2, review R-03), or prompted for twice. The command refuses when the workspace already has
 an account, so it can only bootstrap an empty workspace; further accounts are added by a signed-in approver. The creation is
 written to the audit log.
 """

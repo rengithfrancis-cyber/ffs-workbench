@@ -334,6 +334,15 @@ class Store:
             row['id'] = cur.fetchone()[0]
         return row
 
+    def sign_in_failures(self, key, since):
+        """0.97.2 (R-02): times of the failed sign-ins for an account name since `since` and after its last successful sign-in,
+        oldest first. Uses the audit log's (record_type, record_id) index."""
+        with self.connect() as db:
+            rows = db.execute('''SELECT at FROM audit_log WHERE record_type='sign_in' AND record_id=? AND action='login_failed' AND at > ?
+                AND id > COALESCE((SELECT MAX(id) FROM audit_log WHERE record_type='sign_in' AND record_id=? AND action='login'), 0)
+                ORDER BY id''', (key, since, key)).fetchall()
+        return [r['at'] for r in rows]
+
     def audit_log(self, limit=100, offset=0, record_type=None, record_id=None):
         where, args = [], []
         if record_type:

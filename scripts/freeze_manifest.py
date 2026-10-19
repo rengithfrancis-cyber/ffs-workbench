@@ -5,7 +5,8 @@
 The config names: work (the .work/verification/<name> folder for the snapshot, patch and copied logs), base_manifest (the previous
 manifest), output (the new manifest; an existing manifest is never overwritten), logs (a folder with python-tests.log,
 javascript-tests.log, contracts.log, contracts.status and browser-run.log), new_files, removed_files, new_version_keys,
-inventory_changed, scope, authorship and known_limits. The browser results are read from test-results/results.json.
+inventory_changed, scope, authorship and known_limits; optionally extra_checks (recorded as given) and extra_logs ({check: log file
+in the logs folder}, copied and hashed, with unittest counts read from the log; 0.97.2). The browser results are read from test-results/results.json.
 
 The tracked file set is the previous manifest's files plus new_files minus removed_files. Each file is hashed and copied to the
 snapshot, and changes.patch is the diff against the previous snapshot. Versions come from backend.app.development_versions().
@@ -30,6 +31,13 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 RENAME = {'application': 'application_version', 'engine': 'engine_version', 'applicability_register': 'applicability_register_version',
           'study': 'study_version', 'archive': 'archive_version'}
+
+
+def unittest_skipped(log):
+    """Skipped tests from a unittest summary such as 'OK (skipped=5)' or 'OK (skipped=2, expected failures=1)'."""
+    m = re.search(r'^OK \(([^)]*)\)', log, re.M)
+    n = re.search(r'\bskipped=(\d+)', m.group(1)) if m else None
+    return int(n.group(1)) if n else 0
 
 
 def sha(path):
@@ -110,9 +118,9 @@ def main(config_path):
     assert inventory['sha256'] == base['inventory']['sha256'] or cfg.get('inventory_changed'), 'inventory changed unexpectedly'
 
     python_log = (logs/'python-tests.log').read_text()
-    ran = re.search(r'Ran (\d+) tests', python_log)
+    ran = re.search(r'^Ran (\d+) tests?\b', python_log, re.M)
     assert ran and re.search(r'^OK\b', python_log, re.M), 'the Python log does not end OK'
-    skipped = int(m.group(1)) if (m := re.search(r'^OK \(skipped=(\d+)\)', python_log, re.M)) else 0
+    skipped = unittest_skipped(python_log)
     js_log = (logs/'javascript-tests.log').read_text()
     js_pass = re.search(r'^# pass (\d+)', js_log, re.M)
     assert js_pass and re.search(r'^# fail 0', js_log, re.M), 'JavaScript log'
@@ -133,6 +141,17 @@ def main(config_path):
                           'expected': stats['expected'], 'skipped': stats['skipped'], 'unexpected': stats['unexpected'],
                           'flaky': stats['flaky'], 'results': f"{cfg['work']}/browser-results.json"}}
     checks.update(cfg.get('extra_checks', {}))
+    # 0.97.2 (Codex review R-05): every further claimed check keeps its log in the verification folder, with its hash; a unittest
+    # log also has its counts read from it rather than typed in.
+    for key, name in cfg.get('extra_logs', {}).items():
+        shutil.copy2(logs/name, work/name)
+        text = (logs/name).read_text()
+        entry = {**checks.get(key, {}), 'log': f"{cfg['work']}/{name}", 'log_sha256': sha(work/name)}
+        if (ran_extra := re.search(r'^Ran (\d+) tests?\b', text, re.M)):
+            assert re.search(r'^OK\b', text, re.M), f'{name} does not end OK'
+            skipped_extra = unittest_skipped(text)
+            entry.update(run=int(ran_extra.group(1)), passed=int(ran_extra.group(1)) - skipped_extra, skipped=skipped_extra)
+        checks[key] = entry
     pdf = dict(base['source_pdf'])
     pdf['sha256'] = sha(ROOT/pdf['path']) if (ROOT/pdf['path']).exists() else pdf['sha256']
     manifest = {'captured_at_utc': datetime.now(timezone.utc).isoformat(), **versions,

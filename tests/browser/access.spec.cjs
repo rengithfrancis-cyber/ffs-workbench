@@ -43,3 +43,22 @@ test('accounts mode: sign-in first, nothing loaded before it, sign-out returns t
   await expect(page.locator('.project-card')).toHaveCount(0);
   expect((await page.request.get('/api/projects')).status()).toBe(401);
 });
+
+// 0.97.2 (Codex review R-04): a failed session check stops the bootstrap; nothing else is requested until a retry succeeds.
+test.describe('session check failure',()=>{
+  test.use({expectedResourceErrors:[{pathname:'/api/auth/session',code:'ERR_FAILED'}]});
+  test('a failed session check loads nothing and offers a retry',async({page})=>{
+    const calls=[];page.on('request',r=>{const u=new URL(r.url());if(u.pathname.startsWith('/api/'))calls.push(u.pathname);});
+    await page.route('**/api/auth/session',route=>route.abort());
+    await page.goto('/');
+    await expect(page.locator('#error')).toContainText('did not answer the sign-in check');
+    await expect(page.locator('#status')).toContainText('Workbench service unavailable');
+    await page.waitForTimeout(300);
+    expect(calls.filter(p=>p!=='/api/auth/session')).toEqual([]);
+    await expect(page.locator('#signin-dialog')).toBeHidden();
+    await page.unroute('**/api/auth/session');
+    await Promise.all([page.waitForEvent('load'),page.locator('#session-retry').click()]);
+    await expect(page.locator('#signin-dialog')).toBeVisible();
+    expect(calls.filter(p=>p!=='/api/auth/session')).toEqual([]);
+  });
+});

@@ -26,7 +26,7 @@ from .materials import LIBRARY_VERSION, TABLE_2E7, groups as material_groups, pr
 from .pdf import PDF_VERSION, PdfUnavailable, find_browser, html_to_pdf
 from .rerun import RERUN_VERSION, compare as rerun_compare, rerun_html, summary_rows as rerun_summary
 from .policy import acceptance_refusal, BASIS_FIELDS, DEFAULT_POLICY, OPTIONS as POLICY_OPTIONS, POLICY_VERSION, blocking as policy_blocking, default_record as default_policy_record, evaluate as evaluate_policy, refusal as policy_refusal
-from .identity import IDENTITY_VERSION, ROLES as ACCOUNT_ROLES, SESSION_COOKIE, SESSION_HOURS, hash_password, is_mutation, may_manage_accounts, may_review, new_token, public, session_expiry, token_hash, verify_password
+from .identity import IDENTITY_VERSION, ROLES as ACCOUNT_ROLES, SESSION_COOKIE, SESSION_HOURS, SignInLimiter, hash_password, sign_in_client, sign_in_key, sign_in_window_start, is_mutation, may_manage_accounts, may_review, new_token, public, session_expiry, token_hash, verify_password
 from .ffs.models import SolutionDeclaration, CircumferentialRequest, SphereRequest, PlateRequest, EmbeddedRequest, NozzleRequest, BarRequest, RingRequest, FilletRequest, WeightFunctionRequest, HoleRequest, Level1Request, PrimaryProfileRequest, CalculationRequest, CharacterizationPreview, CrackGrowthRequest, CrackOpeningAreaRequest, InfiniteCrackRequest, MultipleFlawPreview, RainflowRequest, SaveRequest, ThroughWallRequest, LbbRequest
 from .ffs.source_registry import GOVERNING_SOURCE
 from .ffs.coverage import coverage_summary, coverage_page, coverage_export
@@ -41,7 +41,7 @@ from .study_reports import render_study_report
 from .saved_studies import ARCHIVE_VERSION, SaveStudyRequest, save_study
 from .tool_runs import SaveToolRunRequest, TOOL_RUN_VERSION, save_tool_run, with_fingerprint
 from .tool_report import TOOL_REPORT_VERSION, tool_run_report
-from .access import ACCESS_VERSION, MODES as ACCESS_MODES, SIGN_IN_REQUIRED, access_mode, is_public
+from .access import ACCESS_VERSION, LOCAL_ONLY, LOOPBACK_HOSTS, MODES as ACCESS_MODES, SIGN_IN_REQUIRED, access_mode, is_local_request, is_public
 from .db import is_postgres_url, with_password
 from .templates import KIND as TEMPLATE_KIND, build as build_template
 from .storage import SCHEMA_VERSION, RecordNotFound, RevisionConflict, Store
@@ -49,7 +49,7 @@ from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_
 from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.97.1'
+APP_VERSION = '0.97.2'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
@@ -71,7 +71,7 @@ REPORT_HEADERS = {
 }
 
 
-LOCAL_HOSTS = ["localhost", "127.0.0.1", "[::1]", "testserver"]
+LOCAL_HOSTS = list(LOOPBACK_HOSTS)   # one list with access.py, whose local-mode argument relies on it (0.97.2)
 
 
 def deployment_settings():
@@ -100,21 +100,15 @@ def create_app(db_path=None, access=None):
     settings['access'] = access
     closed = {'docs_url': None, 'redoc_url': None, 'openapi_url': None} if access == 'accounts' else {}
     app = FastAPI(title="FFS Workbench", version=APP_VERSION, **closed)
-    app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings['allowed_hosts'])
     store = Store(db_path or settings['database'], schema=None if db_path else settings['schema'])
-
-    @app.middleware('http')
-    async def security_headers(http: Request, call_next):
-        response = await call_next(http)
-        response.headers.setdefault('X-Content-Type-Options', 'nosniff')
-        response.headers.setdefault('Referrer-Policy', 'same-origin')
-        if settings['secure_cookies']:
-            response.headers.setdefault('Strict-Transport-Security', 'max-age=31536000')
-        return response
+    sign_in_limiter = app.state.sign_in_limiter = SignInLimiter()
 
     @app.middleware('http')
     async def identity(http: Request, call_next):
         # 0.84.0: resolve the signed-in user from the session cookie; once the workspace has accounts, changes need a user.
+        if settings['access'] == 'local' and not is_local_request(http.client.host if http.client else None, http.headers):
+            # 0.97.2 (R-01): the open local mode answers this computer only; a networked request gets nothing, static files included.
+            return JSONResponse(status_code=403, content={'detail': LOCAL_ONLY}, headers={'Cache-Control': 'no-store'})
         token = http.cookies.get(SESSION_COOKIE)
         http.state.actor = store.session_user(token_hash(token)) if token else None
         if settings['access'] == 'accounts':
@@ -130,6 +124,19 @@ def create_app(db_path=None, access=None):
                 return JSONResponse(status_code=401, content={'detail': 'The workspace policy requires sign-in; create the first account (an approver) to continue.'},
                                     headers={'Cache-Control': 'no-store'})
         return await call_next(http)
+
+    # Starlette runs the last-registered middleware first: trusted host (400), then security headers on every reply including the
+    # identity middleware's 401/403, then identity (0.97.2, review of R-01).
+    @app.middleware('http')
+    async def security_headers(http: Request, call_next):
+        response = await call_next(http)
+        response.headers.setdefault('X-Content-Type-Options', 'nosniff')
+        response.headers.setdefault('Referrer-Policy', 'same-origin')
+        if settings['secure_cookies']:
+            response.headers.setdefault('Strict-Transport-Security', 'max-age=31536000')
+        return response
+
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings['allowed_hosts'])
 
     def validated_calculation(calculation):
         # An incomplete form (0.94.0) is a 422 with the reasons, never a server error.
@@ -218,16 +225,30 @@ def create_app(db_path=None, access=None):
                 'identity_version': IDENTITY_VERSION, 'require_sign_in': bool(current_policy()['policy'].get('require_sign_in'))}
 
     @app.post('/api/auth/login')
-    def login(body: LoginRequest, response: Response):
-        user = store.user(username=body.username)
-        # An unknown username costs the same password check as a known one, so timing does not reveal which accounts exist.
-        valid = verify_password(user['password_hash'] if user else UNKNOWN_USER_HASH, body.password)
-        if not user or user.get('disabled_at') or not valid:
-            store.audit(None, 'login_failed', detail={'username': body.username})
-            raise HTTPException(401, 'Unknown user or wrong password.')
-        set_session(response, user)
-        store.audit(user, 'login')
-        return public(user)
+    def login(body: LoginRequest, http: Request, response: Response):
+        # 0.97.2 (R-02): failed attempts are bounded per account name (durable, in the audit log, across workers and tasks) and per
+        # client address. A refused attempt checks no password and answers the same for known and unknown names.
+        key, client = sign_in_key(body.username), sign_in_client(http)
+        wait = sign_in_limiter.begin(key, store.sign_in_failures(key, sign_in_window_start()), client)
+        if wait:
+            # One audit entry per name and lockout, so repeated refused attempts cannot flood the append-only log.
+            if sign_in_limiter.first_refusal(key, wait):
+                store.audit(None, 'login_throttled', 'sign_in', key, {'username': body.username, 'client': client, 'retry_after_seconds': wait})
+            raise HTTPException(429, f'Too many sign-in attempts. Try again in {max(1, -(-wait // 60))} minute(s).',
+                                headers={'Retry-After': str(wait), 'Cache-Control': 'no-store'})
+        try:
+            user = store.user(username=body.username)
+            # An unknown username costs the same password check as a known one, so timing does not reveal which accounts exist.
+            valid = verify_password(user['password_hash'] if user else UNKNOWN_USER_HASH, body.password)
+            if not user or user.get('disabled_at') or not valid:
+                store.audit(None, 'login_failed', 'sign_in', key, {'username': body.username, 'client': client})
+                sign_in_limiter.failed(client)
+                raise HTTPException(401, 'Unknown user or wrong password.')
+            set_session(response, user)
+            store.audit(user, 'login', 'sign_in', key, {'client': client})
+            return public(user)
+        finally:
+            sign_in_limiter.end(key)
 
     @app.post('/api/auth/logout')
     def logout(http: Request, response: Response):

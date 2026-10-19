@@ -23,8 +23,8 @@ Both databases hold identical tables, columns and stored text (EDR-H28); the sam
 | `FFS_ALLOWED_HOSTS` | Comma-separated host names the application answers (in addition to localhost); `*` when a load balancer in front already admits only your domain (AWS). |
 | `FFS_COOKIE_SECURE` | `1` behind HTTPS: Secure cookie and HSTS. |
 | `FFS_MODE` | Shown by `/api/health` (`production` in the image). Anything but `local-development` or `demo` is a deployment and always requires accounts. |
-| `FFS_ACCESS` | `accounts` or `local` (0.97.0, E-01). A deployment (above, or any `FFS_DATABASE_URL`) is always `accounts` and refuses to start with `local`; `local` is only the single-user workbench on one machine. |
-| `FFS_ADMIN_PASSWORD` | Only for `scripts/create_admin.py` run as a non-interactive task; remove it afterwards. |
+| `FFS_ACCESS` | `accounts` or `local` (0.97.0, E-01). A deployment (above, any `FFS_DATABASE_URL`, or `FFS_ALLOWED_HOSTS` naming a host other than localhost, 0.97.2) is always `accounts` and refuses to start with `local`; `local` is only the single-user workbench on one machine and answers only loopback requests that no proxy forwarded (403 otherwise). |
+| `FFS_ADMIN_PASSWORD` | Only for `scripts/create_admin.py` run as a non-interactive task, injected from a secret store (on AWS, the `admin_bootstrap` secret reference); never a literal value in a command, override or file. |
 | `FFS_WORKERS`, `FFS_PORT` | Image only: server processes (default 2) and port (8787). |
 | `FFS_PDF_BROWSER`, `FFS_PDF_NO_SANDBOX` | Image only: the bundled Chromium for server-side PDF, run without its own sandbox inside the container. |
 | `FFS_WORKSPACE_NAME` | Workspace name shown in the app. |
@@ -85,14 +85,25 @@ What you need: an AWS account, an administrator (or equivalent) profile for the 
    ```
 4. `terraform apply` (about 15 minutes; RDS Multi-AZ is the slowest part). Without Route 53, point your DNS at the
    `load_balancer_dns_name` output.
-5. Create the first administrator with a one-off task (the service answers nothing but sign-in until then):
-   ```bash
-   aws ecs run-task --cluster <cluster> --task-definition <task_definition> --launch-type FARGATE \
-     --network-configuration "awsvpcConfiguration={subnets=[<private subnets>],securityGroups=[<security_group>]}" \
-     --overrides '{"containerOverrides":[{"name":"app","command":["python","scripts/create_admin.py","--username","<name>","--display-name","<Name>"],"environment":[{"name":"FFS_ADMIN_PASSWORD","value":"<temporary password>"}]}]}'
-   ```
-   The password passes through the task definition override, so sign in at once and change it. Then add the other accounts and
-   set the workspace policy.
+5. Create the first administrator with a one-off task (the service answers nothing but sign-in until then). The password reaches
+   the task only as a Secrets Manager reference (0.97.2, review R-03); never put it in a task override, a command-line argument or
+   a committed file, where it would be kept in the task details, CloudTrail or the shell history.
+   1. In `terraform.tfvars` set `admin_bootstrap = true`, `admin_bootstrap_username` and `admin_bootstrap_display_name`, then
+      `terraform apply`. This adds an empty secret, read access to it for the execution role only, and a one-off task definition.
+   2. Put a generated password into the secret (it is never typed, so it is not in the shell history):
+      ```bash
+      aws secretsmanager put-secret-value --secret-id <admin_bootstrap.secret_arn> --secret-string "$(openssl rand -base64 24)"
+      ```
+   3. Run the task once (no overrides) and wait for it to stop; its log (stream prefix `admin-bootstrap`) names the account, never
+      the password:
+      ```bash
+      aws ecs run-task --cluster <cluster> --task-definition <admin_bootstrap.task_definition> --launch-type FARGATE \
+        --network-configuration "awsvpcConfiguration={subnets=[<private subnets>],securityGroups=[<security_group>]}"
+      ```
+   4. Read the password once (`aws secretsmanager get-secret-value --secret-id <arn> --query SecretString --output text`), sign
+      in and change it at once (Verification & administration → Accounts → Change your password).
+   5. Set `admin_bootstrap = false` and `terraform apply`: the secret is deleted without a recovery window, with its permission and
+      the task definition. Then add the other accounts and set the workspace policy.
 6. Enable automatic deployments: copy the `github_variables` output into the repository's Actions **variables** (Settings →
    Secrets and variables → Actions → Variables). From then on, `git tag v0.93.2 && git push origin v0.93.2` runs every check and,
    if all pass, builds the image, pushes it to ECR and rolls it out.
@@ -175,6 +186,19 @@ migrated by opening it once with this release (back it up first).
   route answers `401 Sign in required.`; `/docs` and `/openapi.json` are off. The route-by-route list is
   [ACCESS_MATRIX.md](ACCESS_MATRIX.md). The first administrator is provisioned only with `scripts/create_admin.py`, which refuses a
   workspace that already has an account.
+- **Local mode is loopback-only (0.97.2, review R-01):** with SQLite and no `FFS_MODE`, a server that names a network host in
+  `FFS_ALLOWED_HOSTS` runs in the accounts mode; in the local mode any request from another computer, or carrying
+  `Forwarded`/`X-Forwarded-For`/`X-Real-IP`, is refused with 403. A reverse proxy on the same computer that hides both the client and
+  the original host name cannot be told apart from a local browser, so always set `FFS_MODE=production` for a server.
+- **Sign-in limits (0.97.2, review R-02):** five failed sign-ins for one account name within 15 minutes refuse that name (429 with
+  `Retry-After`) until the oldest failure is 15 minutes old, whether or not the account exists; a successful sign-in clears the count.
+  Twenty failures from one client address within 15 minutes refuse that address the same way. Every failure is in the audit log,
+  and the first refusal of each lockout. The account count is shared by all workers and tasks (it is read from the audit log), and
+  each worker also counts the guesses it is still checking, so simultaneous guesses on one name get at most the limit per worker.
+  The address is the last `X-Forwarded-For` entry, the one the proxy next to the application wrote (the AWS load balancer appends,
+  Caddy replaces), so a caller cannot choose it; the address count is per worker, with bounded memory. This assumes exactly one
+  proxy in front, as both shipped deployments have. Anyone can make an account wait 15 minutes by failing on its name; an
+  approver cannot lift the wait early in this release (an owner decision for the pilot).
 - Accounts are local (0.84.0), without multi-factor authentication; single sign-on is planned.
 - **Not in this release (E-02):** project membership and firm isolation. Every signed-in account sees the whole workspace, so give
   each firm its own deployment and database.
