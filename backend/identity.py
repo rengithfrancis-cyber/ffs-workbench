@@ -133,10 +133,12 @@ class SignInLimiter:
 
     def begin(self, key, account_failures, client):
         """Seconds until another attempt is allowed (0: allowed, and the attempt is counted as in progress until end(key)).
-        account_failures: the times (ISO text) of this name's failures in the window since its last successful sign-in, oldest first."""
-        now = datetime.now(timezone.utc)
-        failures = [datetime.fromisoformat(at) for at in account_failures]
+        account_failures: a callable returning the times (ISO text) of this name's failures in the window since its last successful
+        sign-in, oldest first. It is called under the lock, so the recorded failures and the in-progress count are read together: an
+        attempt that finishes records its failure before it stops counting as in progress."""
         with self._lock:
+            now = datetime.now(timezone.utc)
+            failures = [datetime.fromisoformat(at) for at in (account_failures() if callable(account_failures) else account_failures)]
             self._sweep(now)
             pending = self._pending.get(key, 0)
             account = self._wait(failures, self.account_limit, now)

@@ -476,6 +476,11 @@
      "versions": "0.97.2"
     },
     {
+     "status": "done",
+     "title": "Sign-in limit race: recorded failures read under the limiter's lock",
+     "versions": "0.97.3"
+    },
+    {
      "status": "next",
      "title": "Queued studies and single sign-on",
      "versions": "0.97"

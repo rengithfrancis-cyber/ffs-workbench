@@ -8,7 +8,9 @@
 
 **Enterprise scope update — 18 October 2026:** the owner confirmed engineering consultancies as the first SaaS customer segment and two PEs as design/validation partners. Follow [the revised objectives and packages E0–E6](ENTERPRISE_SAAS_OBJECTIVES.md) and [the readiness findings E-01–E-07](CODEX_ENTERPRISE_REVIEW_0960.md). Immediate priorities: report/evidence fidelity, protected reads and firm/project isolation, independent review semantics, and PE qualification of the pilot workflow. These gates precede confidential hosted pilots. Existing full A–F coverage, Claude implementation ownership and the GitHub-push hold remain in force.
 
-**Latest frozen implementation — 0.97.2:** access review fixes — Codex review R-01–R-05 of 0.96.1–0.97.1: loopback-only local mode, sign-in attempt limits, secret-referenced AWS bootstrap, browser stop on a failed session check, retained PostgreSQL log ([ACCESS_REVIEW_FIXES_0972_INCREMENT.md](ACCESS_REVIEW_FIXES_0972_INCREMENT.md), EDR-H36). Codex to confirm closure. Next: the E-04 review/issuance and E-02 firm-access designs for the PE and platform review ([ENTERPRISE_START.md](ENTERPRISE_START.md)).
+**Latest frozen implementation — 0.97.3:** sign-in limit race found by GitHub CI on 0.97.2 — the recorded failures are now read under the limiter's lock ([SIGNIN_RACE_0973_INCREMENT.md](SIGNIN_RACE_0973_INCREMENT.md)).
+
+**0.97.2:** access review fixes — Codex review R-01–R-05 of 0.96.1–0.97.1: loopback-only local mode, sign-in attempt limits, secret-referenced AWS bootstrap, browser stop on a failed session check, retained PostgreSQL log ([ACCESS_REVIEW_FIXES_0972_INCREMENT.md](ACCESS_REVIEW_FIXES_0972_INCREMENT.md), EDR-H36). Codex to confirm closure. Next: the E-04 review/issuance and E-02 firm-access designs for the PE and platform review ([ENTERPRISE_START.md](ENTERPRISE_START.md)).
 
 **0.97.1:** deployment checks — the GitHub run of 0.97.0 found that the PostgreSQL copy test and the image smoke test read anonymously, and that the image lacked `scripts/create_admin.py`; all fixed ([DEPLOYMENT_CHECKS_0971_INCREMENT.md](DEPLOYMENT_CHECKS_0971_INCREMENT.md)).
 

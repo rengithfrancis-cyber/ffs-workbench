@@ -49,7 +49,7 @@ from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_
 from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.97.2'
+APP_VERSION = '0.97.3'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
@@ -229,7 +229,7 @@ def create_app(db_path=None, access=None):
         # 0.97.2 (R-02): failed attempts are bounded per account name (durable, in the audit log, across workers and tasks) and per
         # client address. A refused attempt checks no password and answers the same for known and unknown names.
         key, client = sign_in_key(body.username), sign_in_client(http)
-        wait = sign_in_limiter.begin(key, store.sign_in_failures(key, sign_in_window_start()), client)
+        wait = sign_in_limiter.begin(key, lambda: store.sign_in_failures(key, sign_in_window_start()), client)
         if wait:
             # One audit entry per name and lockout, so repeated refused attempts cannot flood the append-only log.
             if sign_in_limiter.first_refusal(key, wait):
