@@ -1,6 +1,6 @@
 # API 579-1/ASME FFS-1:2021 Part 9 – coverage and gap analysis
 
-Generated from coverage inventory **1.94.0** (application 0.98.15, engine 0.44.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
+Generated from coverage inventory **1.95.0** (application 0.98.16, engine 0.44.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
 
 **Short answer: the workbench does not cover all of Part 9.** Annex 9E (crack opening areas) is covered completely pending review (0.98.3); the other annexes follow the [Annex 9A–9F coverage plan](ANNEX_COVERAGE_PLAN.md). It implements a source-checked Level 2 path for longitudinal cracks in cylinders, circumferential surface cracks in cylinders (KCSCCE1/2, KCSCCL1/2, as a tool and in saved assessments), the 9.5.1 remaining-life steps, cracks in spheres (tool and saved assessments), cracks in flat plates (tool and saved assessments), embedded cracks in plates, cylinders and spheres (tool and saved assessments), nozzle corner cracks (tool and saved assessments), round bars and bolts (tool and saved assessments), ring-stiffened cylinders (tool and saved assessments), fillet-weld tee-joint cracks (tool and saved assessments), the eight 9B.14 weight-function arbitrary-stress solutions (tool), cracks at holes in plates (tool), the external ring under vacuum and the sleeve/clad/tee pointer-clause guides, the Level 1 screening procedure, and selected Annex 9D/9E/9F methods. No assessment method is qualified: every implemented item is pending independent review, and the disposition is always "not evaluated".
 
@@ -26,7 +26,7 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 | Annex 9C – Reference stress solutions | 299 | 38 | 33 | 4 | 0 | 1 | 2 |
 | Annex 9D – Weld residual stress | 106 | 0 | 25 | 2 | 0 | 7 | 13 |
 | Annex 9E – Crack opening areas | 23 | 2 | 6 | 7 | 20 | 0 | 2 |
-| Annex 9F – Material properties and crack growth | 121 | 1 | 11 | 8 | 0 | 1 | 2 |
+| Annex 9F – Material properties and crack growth | 182 | 1 | 29 | 8 | 0 | 5 | 2 |
 
 ## Summary by area
 
@@ -38,8 +38,8 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 | Annex 9C – Reference stress solutions | 773–818 | 379 | 323 | 52 | 0 | 2 | 2 |
 | Annex 9D – Weld residual stress | 819–858 | 153 | 140 | 0 | 0 | 0 | 13 |
 | Annex 9E – Crack opening areas | 859–870 | 60 | 58 | 0 | 0 | 0 | 2 |
-| Annex 9F – Material properties and crack growth | 871–936 | 301 | 71 | 71 | 91 | 66 | 2 |
-| **All** | | **1652** | **1133** | **230** | **105** | **158** | **26** |
+| Annex 9F – Material properties and crack growth | 871–936 | 301 | 204 | 21 | 33 | 41 | 2 |
+| **All** | | **1652** | **1266** | **180** | **47** | **133** | **26** |
 
 ## Part 9 body: procedures
 
@@ -285,8 +285,8 @@ Each crack geometry needs a K solution (9B) and its paired reference-stress solu
 | 9E | Table 9E.5 | Fitting Coefficients for Non-Dimensional COA for a Through-Wall Meridional Crack | Implemented, review pending |
 | 9E | Table 9E.6 | Fitting Coefficients for Non-Dimensional COA for a Through-Wall Meridional Crack | Implemented, review pending |
 | 9F | Table 9F.1 | Equivalent to the Minimum of Three Tests | Implemented, review pending |
-| 9F | Table 9F.2 | 𝑱𝑱𝒄𝒄 (1) and 𝒅𝒅𝑱𝑱 𝒅𝒅𝒅𝒅 | Partial |
-| 9F | Table 9F.2M | 𝑱𝑱𝒄𝒄 (1) and 𝒅𝒅𝑱𝑱 𝒅𝒅𝒅𝒅 | Partial |
+| 9F | Table 9F.2 | 𝑱𝑱𝒄𝒄 (1) and 𝒅𝒅𝑱𝑱 𝒅𝒅𝒅𝒅 | Implemented, review pending |
+| 9F | Table 9F.2M | 𝑱𝑱𝒄𝒄 (1) and 𝒅𝒅𝑱𝑱 𝒅𝒅𝒅𝒅 | Implemented, review pending |
 | 9F | Table 9F.3 | JR Tearing Resistance Curve Data (see reference [17]) | Implemented, review pending |
 | 9F | Table 9F.3M | JR Tearing Resistance Curve Data (see reference [17]) | Implemented, review pending |
 | 9F | Table 9F.4 | Constants for Paris Crack Growth Equations from Barsom – Upper Bound Data | Implemented, review pending |
@@ -294,8 +294,14 @@ Each crack geometry needs a K solution (9B) and its paired reference-stress solu
 | 9F | Table 9F.5 | Constants for Crack Growth Equations for Welded Joints (see reference [24]) | Implemented, review pending |
 | 9F | Table 9F.5M | Constants for Crack Growth Equations for Welded Joints (see reference [24]) | Implemented, review pending |
 | 9F | Figure 9F.1 | Curve Fitting of Charpy Data | Implemented, review pending |
+| 9F | Figure 9F.2 | Fracture Toughness Indexing Approach | Implemented, review pending |
+| 9F | Figure 9F.3 | Lower-Bound Fracture Toughness Curves for Ferritic Steels | Implemented, review pending |
+| 9F | Figure 9F.3M | Lower-Bound Fracture Toughness Curves for Ferritic Steels | Implemented, review pending |
+| 9F | Figure 9F.4 | The Fracture Toughness Master Curve | Implemented, review pending |
+| 9F | Figure 9F.5 | The Fracture Toughness Master Curve (KJc) Dynamic Curve (K1d) and Arrest Curve (K1a) | Implemented, review pending |
+| 9F | Figure 9F.6 | The Principal and Possible Transients of the Warm Prestress (𝑾𝑾𝑴𝑴𝑾𝑾) Effect | Implemented, review pending |
 
-Annex tables and figures not listed above: 9F not implemented 19.
+Annex tables and figures not listed above: 9F not implemented 13.
 
 ## Annexes 9D, 9E and 9F by clause
 
@@ -322,7 +328,7 @@ Annex tables and figures not listed above: 9F not implemented 19.
 | 9F.1 | General | Implemented, review pending (guidance) | Statements recorded with every Charpy & toughness result; the Master Curve fit of more than ten results is Annex 9F.4 (0.98.16). |
 | 9F.2 | Charpy V-Notch Impact Energy | Implemented, review pending (guidance) | Section heading; the 9F.2.1–9F.2.4 items are declared separately. |
 | 9F.3 | Fracture Toughness | Implemented, review pending (calculation) | Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance. |
-| 9F.4 | Fracture Toughness Estimation for an FFS Assessment | Partial (in sub-items) | Implemented in part: 9F.4.12, 9F.4.2, 9F.4.2.1, 9F.4.2.2, 9F.4.3, 9F.4.3.2, 9F.4.3.3, 9F.4.4, 9F.4.4.2, 9F.4.5, 9F.4.5.2, 9F.4.5.3 …. The rest has no implementation. |
+| 9F.4 | Fracture Toughness Estimation for an FFS Assessment | Implemented, review pending (guidance) | Statements recorded with every toughness-estimation result; the 9F.4.10.4 conditions are confirmed by the engineer. |
 | 9F.5 | Material Data for Crack Growth Calculations | Partial (in sub-items) | Implemented in part: 9F.5.1.2, 9F.5.1.3, 9F.5.1.4, 9F.5.2.2, 9F.5.2.3, 9F.5.2.4, 9F.5.3.5, 9F.5.3.6, 9F.5.5. The rest has no implementation. |
 | 9F.6 | Nomenclature | Reference only (reference) | Link technical basis, symbols and references to the procedures that use them; validate their use. |
 | 9F.7 | References | Reference only (reference) | Link technical basis, symbols and references to the procedures that use them; validate their use. |

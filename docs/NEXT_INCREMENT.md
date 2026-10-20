@@ -12,7 +12,9 @@
 
 **Annex coverage first — owner decision 19 October 2026:** cover Annexes 9A–9F before the platform increments. The sequence is [ANNEX_COVERAGE_PLAN.md](ANNEX_COVERAGE_PLAN.md) (0.98.3 Annex 9E … 0.98.17 Annex 9A validation records); the platform sequence (PE decisions and study/tool-run flags, administrator role, project membership, single sign-in, issuance) resumes at 0.99.0. Defects and Codex findings are still fixed as they arrive.
 
-**Latest frozen implementation — 0.98.15:** Annex 9F part I (9F.1–9F.3): the Charpy & toughness tool — sub-size corrections, the tanh transition-curve fit, the exemption-curve and Level 1/Part 12 reference temperatures with the Table 9.2 comparison (EDR-C126), J/CTOD/K and ASME VIII toughness, Tables 9F.1 and 9F.3 ([ANNEX9F1_09815_INCREMENT.md](ANNEX9F1_09815_INCREMENT.md)). Next: 0.98.16 Annex 9F part II (toughness estimation, 9F.4).
+**Latest frozen implementation — 0.98.16:** Annex 9F part II (9F.4): the Toughness estimation tool — ASME XI curves, the Master Curve with its T0 options, consistency check and shifts, the upper-shelf cap, electroslag, warm pre-stress, the Charpy J-R curve and Table 9F.2 ([ANNEX9F2_09816_INCREMENT.md](ANNEX9F2_09816_INCREMENT.md), EDR-C127). Next: 0.98.17 Annex 9F part III (crack-growth material data, 9F.5).
+
+**0.98.15:** Annex 9F part I (9F.1–9F.3): the Charpy & toughness tool — sub-size corrections, the tanh transition-curve fit, the exemption-curve and Level 1/Part 12 reference temperatures with the Table 9.2 comparison (EDR-C126), J/CTOD/K and ASME VIII toughness, Tables 9F.1 and 9F.3 ([ANNEX9F1_09815_INCREMENT.md](ANNEX9F1_09815_INCREMENT.md)). Next: 0.98.16 Annex 9F part II (toughness estimation, 9F.4).
 
 **0.98.14:** Annex 9D part II (9D.7–9D.13 and Figures 9D.1–9D.16): corner, branch, tee and repair equations mapped with hand checks, the 9D.13 simulation conditions recorded with simulation-based profiles ([ANNEX9D2_09814_INCREMENT.md](ANNEX9D2_09814_INCREMENT.md), EDR-C125); Annex 9D complete. Next: 0.98.15 Annex 9F part I (Charpy and fracture toughness, 9F.2/9F.3).
 

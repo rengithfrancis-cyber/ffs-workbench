@@ -352,6 +352,7 @@ class MasterCurveToughness(BaseModel):
     applicability_note: SourceNote
     t0_adjustments: T0Adjustments | None = None    # 0.89.0
     constraint_9h: Constraint9H | None = None      # 0.90.1
+    modern_cr_mo: bool = False                     # 0.98.16: API 934 Cr-Mo steel, 9F.4.3.4 statement recorded
 
     @model_serializer(mode='wrap')
     def _drop_no_adjustment(self, handler):
@@ -360,6 +361,8 @@ class MasterCurveToughness(BaseModel):
             data.pop('t0_adjustments', None)
         if self.constraint_9h is None:
             data.pop('constraint_9h', None)
+        if not self.modern_cr_mo:
+            data.pop('modern_cr_mo', None)
         return data
 
     @model_validator(mode='after')
@@ -829,6 +832,102 @@ class CharpyToughnessRequest(BaseModel):
             raise ValueError('Select at least one block.')
         if self.subsize_pipeline is not None and self.unit_system != 'US':
             raise ValueError('The 9F.2.2(c) pipeline procedure is printed in ft·lb, in and °F: use US units for that block.')
+        return self
+
+
+class AsmeXiSpec(BaseModel):
+    """9F.4.2: RT_NDT supplied, or the exemption curve with the specified minimum yield (psi or MPa) for the 9F.2.4.3 reference temperature."""
+    model_config = ConfigDict(extra='forbid')
+    rt_ndt: Number | None = None
+    curve: Literal['A', 'B', 'C', 'D'] | None = None
+    specified_yield: Positive | None = None
+    steel_type: Literal['carbon', 'low_alloy'] = 'carbon'
+    charpy_energy: Positive | None = None
+    chemistry: Literal['unknown', 'qualified'] = 'unknown'
+
+    @model_validator(mode='after')
+    def check_reference(self):
+        if self.rt_ndt is None and None in (self.curve, self.specified_yield):
+            raise ValueError('9F.4.2.2: enter RT_NDT (STEP 1) or the exemption curve and specified minimum yield (STEPs 2–3).')
+        return self
+
+
+class UpperShelfSpec(BaseModel):
+    """9F.4.4.2: Option A (upper-shelf Charpy energy in J or ft·lb, E in MPa or psi) or Option B (chemistry bound)."""
+    model_config = ConfigDict(extra='forbid')
+    option: Literal['A', 'B'] = 'A'
+    cv_upper_shelf: Positive | None = None
+    correlation: Literal['median', 'lower_bound'] = 'lower_bound'
+    modulus: Positive | None = None
+    poisson: Annotated[float, Field(gt=0, lt=0.5, allow_inf_nan=False)] = 0.3
+    chemistry: Literal['unknown', 'qualified'] = 'unknown'
+
+    @model_validator(mode='after')
+    def check_option(self):
+        if self.option == 'A' and None in (self.cv_upper_shelf, self.modulus):
+            raise ValueError('9F.4.4.2 Option A needs the upper-shelf Charpy energy and the elastic modulus.')
+        return self
+
+
+class ElectroslagSpec(BaseModel):
+    """9F.4.8: FATT (°C or °F), specified minimum yield (MPa or psi) and the upper-shelf Charpy energy for Eq. 9F.74/9F.75."""
+    model_config = ConfigDict(extra='forbid')
+    fatt: Number
+    specified_yield: Positive
+    cv_upper_shelf: Positive
+
+
+class WarmPrestressSpec(BaseModel):
+    """9F.4.10.3: K_1-WPS, K_2 and K_mat in the same unit (ksi√in or MPa√m)."""
+    model_config = ConfigDict(extra='forbid')
+    k1_wps: Positive
+    k2: Nonnegative
+    k_mat: Positive
+
+
+class JrCurveSpec(BaseModel):
+    """9F.4.13: J-R curve from the upper-shelf Charpy energy (J or ft·lb) and yield strength (MPa or psi); Δa in mm or in."""
+    model_config = ConfigDict(extra='forbid')
+    cv_upper_shelf: Positive
+    yield_strength: Positive
+    correlation: Literal['median', 'lower_bound'] = 'lower_bound'
+    j1mm: Positive | None = None
+    m: Positive | None = None
+    delta_a: list[Positive] = Field(default=[0.1, 0.2, 0.5, 1.0, 2.0, 3.0], min_length=1, max_length=50)
+
+
+class AusteniticSpec(BaseModel):
+    """9F.4.12: Table 9F.2 listing; with a temperature (°C or °F) and condition the value is selected and converted by Eq. 9F.36 when E is given."""
+    model_config = ConfigDict(extra='forbid')
+    temperature: Number | None = None
+    condition: Literal['wrought', 'gta_weld', 'sa_weld'] | None = None
+    bound: Literal['mean', 'lower_bound'] = 'lower_bound'
+    modulus: Positive | None = None
+    poisson: Annotated[float, Field(gt=0, lt=0.5, allow_inf_nan=False)] = 0.3
+
+
+class ToughnessEstimationRequest(BaseModel):
+    """Annex 9F.4 helpers (0.98.16): any combination of the blocks at an assessment temperature (°C or °F)."""
+    model_config = ConfigDict(extra='forbid')
+    unit_system: Literal['US', 'SI'] = 'US'
+    temperature: Number
+    crack_length: Positive = 1.0                   # 2c for L (Eq. 9F.83), mm or in
+    yield_strength: Positive = 36000.0             # σysA at the assessment temperature (psi or MPa) for the 9F.4.5 shifts
+    asme_xi: AsmeXiSpec | None = None
+    master_curve: MasterCurveToughness | None = None
+    upper_shelf: UpperShelfSpec | None = None
+    electroslag: ElectroslagSpec | None = None
+    warm_prestress: WarmPrestressSpec | None = None
+    jr_curve: JrCurveSpec | None = None
+    austenitic: AusteniticSpec | None = None
+    source: str = Field(default='', max_length=2000)
+
+    @model_validator(mode='after')
+    def something(self):
+        if all(getattr(self, k) is None for k in ('asme_xi', 'master_curve', 'upper_shelf', 'electroslag', 'warm_prestress', 'jr_curve', 'austenitic')):
+            raise ValueError('Select at least one block.')
+        if self.master_curve is not None and self.master_curve.constraint_9h is not None:
+            raise ValueError('The Annex 9H constraint adjustment belongs to the assessment, not to this helper.')
         return self
 
 

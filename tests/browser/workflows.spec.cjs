@@ -164,7 +164,7 @@ test('desktop and narrow layouts keep controls reachable and tables scrollable',
   await openExample(page);
   // P1-7: the 17 tool tabs (16 plus Stress analysis · 9B.2/9C.2 since 0.98.4) are grouped under category labels (hidden on narrow widths, where the row scrolls).
   await expect(page.locator('.tab-row.tools .tab-group-label')).toHaveText(['Screening & life','Cylinders','Plates & spheres','Attachments & general']);
-  await expect(page.locator('.tab-row.tools button')).toHaveCount(19);
+  await expect(page.locator('.tab-row.tools button')).toHaveCount(20);
   for(const width of [1440,1024,768,390]){
     await page.setViewportSize({width,height:1000});
     for(const name of ['Assessment','Applicability','Material & stress','Calculation trace']){

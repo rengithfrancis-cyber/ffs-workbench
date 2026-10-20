@@ -820,3 +820,65 @@ declare('table', ['9F.1'], 'rule_check', _CH, [_TCH + 'ParameterTests::test_tabl
         remaining='Selection by count and the note 2 scatter check for three tests; similarity of the results (note 1) is the engineer\'s judgement.')
 declare('table', ['9F.3', '9F.3M'], 'data', _CH + ['backend/ffs/tearing.py'], [_TCH + 'ParameterTests::test_table_9f_3_listing_matches_the_tearing_module', 'tests/test_level3.py::TableTests::test_table_9f3_us_and_si_rows_agree'],
         remaining='Typical values; actual J-R data are entered on the tearing tool when available.')
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 0.98.16 — Annex 9F part II: fracture toughness estimation (9F.4; EDR-C127)
+# ---------------------------------------------------------------------------------------------------------------------
+_TE = ['backend/ffs/toughness_9f4.py', 'backend/ffs/master_curve.py', 'backend/ffs/t0_shifts.py', 'backend/ffs/properties.py', 'backend/ffs/models.py']
+_TTE = 'tests/test_annex9f2_coverage.py::'
+_TMC = 'tests/test_master_curve.py::'
+_TLV = 'tests/test_levers_0890.py::'
+_TE_REVIEW = 'Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.'
+declare('clause', ['9F.4', '9F.4.1', '9F.4.2.1', '9F.4.3.1', '9F.4.3.4', '9F.4.4.1', '9F.4.5.1', '9F.4.6', '9F.4.6.1', '9F.4.6.3', '9F.4.7.1', '9F.4.10', '9F.4.10.1', '9F.4.10.2', '9F.4.10.4', '9F.4.11'],
+        'guidance', _TE, [_TTE + 'GuidanceTests::test_statements_and_the_endpoint'],
+        remaining='Statements recorded with every toughness-estimation result; the 9F.4.10.4 conditions are confirmed by the engineer.')
+declare('clause', ['9F.4.2', '9F.4.2.2'], 'calculation', _TE, [_TTE + 'AsmeXiTests::test_curves_by_hand_truncation_and_reference_routes'],
+        remaining='STEPs 1–4 with the 9F.4.2.1(e) truncation; the assessment route (properties.py, 9F.45/9F.47) is unchanged.')
+declare('equation', ['9F.44', '9F.45', '9F.46', '9F.47'], 'calculation', _TE, [_TTE + 'AsmeXiTests::test_curves_by_hand_truncation_and_reference_routes'], remaining=_TE_REVIEW)
+declare('figure', ['9F.3', '9F.3M'], 'figure', _TE + ['web/app.js'], [_TTE + 'AsmeXiTests::test_curves_by_hand_truncation_and_reference_routes'],
+        remaining='Drawn as the truncated K_IC and K_IR curves against T − T_ref (Figure 9F.3 convention).')
+declare('figure', ['9F.2'], 'guidance', _TE, [_TTE + 'GuidanceTests::test_statements_and_the_endpoint'],
+        remaining='The indexing approach is stated (9F.4.2.1(a)); the schematic is not drawn.')
+declare('clause', ['9F.4.3', '9F.4.3.2', '9F.4.3.3'], 'calculation', _TE, [_TTE + 'MasterCurveTests::test_weibull_median_and_prediction_consistency', _TTE + 'MasterCurveTests::test_t0_options_and_adjustments_through_the_tool',
+                                                                          _TMC + 'EquationTests::test_kjc_by_hand_and_the_median_notes', _TMC + 'CharpyOptionTests::test_option_b_us_by_hand_both_beta_branches', _TMC + 'CharpyOptionTests::test_option_d_k_j_ctod_and_size_adjustment'],
+        remaining='Options A–D and the prediction at P_f; the ASTM E1921 fit of more than ten results is outside the product (T0 is entered).')
+declare('equation', ['9F.48', '9F.49', '9F.50', '9F.51', '9F.52', '9F.53'], 'calculation', _TE, [_TTE + 'MasterCurveTests::test_weibull_median_and_prediction_consistency'],
+        remaining='Weibull forms evaluated as the consistency check of the 9F.84/9F.85 prediction (EDR-C127).')
+declare('equation', [f'9F.{n}' for n in range(54, 60)], 'calculation', _TE, [_TMC + 'EquationTests::test_option_a_t0_constants_and_unit_consistency', _TTE + 'MasterCurveTests::test_t0_options_and_adjustments_through_the_tool'], remaining=_TE_REVIEW)
+declare('equation', [f'9F.{n}' for n in range(60, 76)], 'calculation', _TE, [_TMC + 'CharpyOptionTests::test_option_b_us_by_hand_both_beta_branches', _TMC + 'CharpyOptionTests::test_option_b_si_shear_area_duplex_and_upper_shelf_only',
+                                                                             _TMC + 'CharpyOptionTests::test_option_b_recovers_an_exact_tanh_curve_when_c_is_known', _TTE + 'MasterCurveTests::test_t0_options_and_adjustments_through_the_tool'],
+        remaining='Option B/C forms; the printed β condition is read as C_V ≥ 28 J (20 ft·lb) (recorded in master_curve.py).')
+declare('equation', [f'9F.{n}' for n in range(76, 83)], 'calculation', _TE, [_TMC + 'CharpyOptionTests::test_option_d_k_j_ctod_and_size_adjustment', _TTE + 'MasterCurveTests::test_t0_options_and_adjustments_through_the_tool'], remaining=_TE_REVIEW)
+declare('equation', ['9F.83', '9F.84', '9F.85'], 'calculation', _TE, [_TMC + 'EquationTests::test_kjc_by_hand_and_the_median_notes', _TMC + 'EquationTests::test_length_cap_probability_and_temperature_trends', _TTE + 'MasterCurveTests::test_t0_options_and_adjustments_through_the_tool'], remaining=_TE_REVIEW)
+declare('figure', ['9F.4'], 'figure', _TE + ['web/app.js'], [_TTE + 'MasterCurveTests::test_t0_options_and_adjustments_through_the_tool'],
+        remaining='Drawn as the median, 5 % and 95 % curves about T0 for the entered crack-front length (Figure 9F.4 convention).')
+declare('clause', ['9F.4.4', '9F.4.4.2', '9F.4.9'], 'calculation', _TE, [_TTE + 'UpperShelfAndCapTests::test_options_a_b_and_eq_9f_126'],
+        remaining='Options A and B and the 9F.126 cap; the assessment route (properties.py) keeps its own cap.')
+declare('equation', [f'9F.{n}' for n in range(86, 93)] + ['9F.126'], 'calculation', _TE, [_TTE + 'UpperShelfAndCapTests::test_options_a_b_and_eq_9f_126'],
+        remaining='Option B prints X̄ ≤ 15 / J ≤ 150 where 9F.4.2.1(e) prints X̄ ≤ 12 / J ≤ 120; both limits are recorded (EDR-C127).')
+declare('clause', ['9F.4.5', '9F.4.5.2', '9F.4.5.3'], 'calculation', _TE, [_TLV + 'EquationTests::test_dynamic_and_arrest_shifts_agree_between_unit_systems', _TLV + 'MasterCurveTests::test_adjustments_lower_the_toughness_and_are_recorded', _TTE + 'MasterCurveTests::test_t0_options_and_adjustments_through_the_tool'],
+        remaining='T0 shifts for dynamic loading and crack arrest (EDR-D12 order of adjustments).')
+declare('equation', [f'9F.{n}' for n in range(93, 103)], 'calculation', _TE, [_TLV + 'EquationTests::test_dynamic_and_arrest_shifts_agree_between_unit_systems', _TTE + 'MasterCurveTests::test_t0_options_and_adjustments_through_the_tool'], remaining=_TE_REVIEW)
+declare('figure', ['9F.5'], 'figure', _TE + ['web/app.js'], [_TTE + 'MasterCurveTests::test_t0_options_and_adjustments_through_the_tool'],
+        remaining='Drawn as the static and shifted (dynamic or arrest) 5 % curves when an adjustment is selected (Figure 9F.5 convention).')
+declare('clause', ['9F.4.6.2'], 'calculation', _TE, [_TLV + 'MasterCurveTests::test_hydrogen_rules', _TTE + 'GuidanceTests::test_statements_and_the_endpoint'],
+        remaining='Hydrogen shift or arrest toughness by material; the flaw-assessment cautions (b) are stated.')
+declare('equation', ['9F.103', '9F.104', '9F.105', '9F.106'], 'calculation', _TE, [_TLV + 'MasterCurveTests::test_hydrogen_rules'], remaining=_TE_REVIEW)
+declare('clause', ['9F.4.7', '9F.4.7.2', '9F.4.7.3'], 'calculation', _TE, [_TLV + 'EquationTests::test_temper_embrittlement_correlations', _TTE + 'MasterCurveTests::test_t0_options_and_adjustments_through_the_tool'],
+        remaining='T0 from the chemistry parameters with the 9F.4.7.1 rule (the lower toughness governs).')
+declare('equation', [f'9F.{n}' for n in range(107, 122)], 'calculation', _TE, [_TLV + 'EquationTests::test_temper_embrittlement_correlations'], remaining=_TE_REVIEW)
+declare('clause', ['9F.4.8'], 'calculation', _TE, [_TTE + 'OtherBlockTests::test_electroslag_9f_122_to_9f_125'],
+        remaining='T_54J = FATT − 7 °C assumed and compared with the reported 170 °C limit; T0 by 9F.74/9F.75 with the Level 2 ΔT0.')
+declare('equation', ['9F.122', '9F.123', '9F.124', '9F.125'], 'calculation', _TE, [_TTE + 'OtherBlockTests::test_electroslag_9f_122_to_9f_125'], remaining=_TE_REVIEW)
+declare('clause', ['9F.4.10.3'], 'calculation', _TE, [_TTE + 'OtherBlockTests::test_warm_prestress_9f_127_to_9f_129'],
+        remaining='K_f from K_1-WPS, K_2 and K_mat as printed; the stress intensity factors are entered, not computed here.')
+declare('equation', ['9F.127', '9F.128', '9F.129'], 'calculation', _TE, [_TTE + 'OtherBlockTests::test_warm_prestress_9f_127_to_9f_129'], remaining=_TE_REVIEW)
+declare('figure', ['9F.6'], 'guidance', _TE, [_TTE + 'GuidanceTests::test_statements_and_the_endpoint'],
+        remaining='The LCF and LUCF transients are stated (9F.4.10.1/9F.4.10.2); the schematic is not drawn.')
+declare('clause', ['9F.4.12'], 'calculation', _TE, [_TTE + 'OtherBlockTests::test_table_9f_2_values_interpolation_and_conversion'],
+        remaining='Table 9F.2 values with the note 3 interpolation and the 9F.36 conversion; the assessment route (properties.py) keeps its own lookup.')
+declare('table', ['9F.2', '9F.2M'], 'data', _TE, [_TTE + 'OtherBlockTests::test_table_9f_2_values_interpolation_and_conversion'],
+        remaining='J_c and dJ/da columns transcribed from the rendered page (PDF 917); independent transcription check remains.')
+declare('clause', ['9F.4.13'], 'calculation', _TE + ['backend/ffs/tearing.py'], [_TTE + 'OtherBlockTests::test_jr_curve_9f_130_to_9f_133'],
+        remaining='Charpy-based J-R curve; Table 9F.3 data are listed on the Charpy tool and used on the tearing tool.')
+declare('equation', ['9F.130', '9F.131', '9F.132', '9F.133'], 'calculation', _TE, [_TTE + 'OtherBlockTests::test_jr_curve_9f_130_to_9f_133'], remaining=_TE_REVIEW)

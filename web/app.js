@@ -678,6 +678,91 @@ function bindCh(){
     state.chResult=await api('/api/charpy-toughness',{method:'POST',body:JSON.stringify(body)});render();status('Charpy and toughness helpers calculated · nothing evaluated');
   });
 }
+function teForm(){
+  const i=state.inputs;
+  if(!state.teForm)state.teForm={unit_system:i.unit_system,temperature:i.temperature,crack_length:2*i.half_length,yield_strength:i.yield_strength,
+    use_xi:true,xi_mode:'curve',rt_ndt:null,xi_curve:'A',xi_yield:i.yield_strength,xi_steel:'carbon',xi_cv:null,xi_chem:'unknown',
+    use_mc:true,t0_method:'exemption_curve',t0:null,mc_curve:'A',mc_sulfur:'low',mc_yield:i.yield_strength,cv:null,cv_temperature:null,cv_upper_shelf:null,shear_area:null,t_reference:null,
+    test_temperature:null,test_toughness:null,test_thickness:1.0,probability:0.05,loading_rate:'static',k_rate_dynamic:null,nickel_percent:null,temper_grade:'',hydrogen_material:'',hydrogen_ppm:null,adj_basis:'',modern_cr_mo:false,
+    use_us:true,us_option:'A',us_cv:null,us_corr:'lower_bound',us_modulus:i.unit_system==='SI'?200000:29000000,us_chem:'unknown',
+    use_es:false,es_fatt:null,es_yield:i.yield_strength,es_cv:null,use_wps:false,k1_wps:null,k2:null,wps_kmat:null,
+    use_jr:false,jr_cv:null,jr_yield:i.yield_strength,jr_corr:'lower_bound',jr_delta_a:'0.1, 0.2, 0.5, 1, 2, 3',use_aus:false,aus_temperature:i.temperature,aus_condition:'wrought',aus_bound:'lower_bound',aus_modulus:null,source:''};
+  return state.teForm;
+}
+function teView(){
+  const f=teForm(),r=state.teResult,si=f.unit_system==='SI',L=si?'mm':'in',S=si?'MPa':'psi',E=si?'J':'ft·lb',T=si?'°C':'°F',K=si?'MPa√m':'ksi√in';
+  const num=(k,label,unit)=>`<div><label for="te-${k}">${esc(label)}${unit?` (${esc(unit)})`:''}</label><input id="te-${k}" data-te="${k}" type="number" step="any" value="${f[k]??''}"></div>`;
+  const txt=(k,label)=>`<div class="wide"><label for="te-${k}">${esc(label)}</label><input id="te-${k}" data-te="${k}" maxlength="2000" value="${esc(f[k]||'')}"></div>`;
+  const sel=(k,label,options)=>`<div><label for="te-${k}">${esc(label)}</label><select id="te-${k}" data-te-select="${k}">${options.map(([v,l])=>`<option value="${v}" ${String(f[k])===v?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`;
+  const chk=(k,label)=>`<div class="wide"><label class="inline-check" for="te-${k}"><input type="checkbox" id="te-${k}" data-te-check="${k}" ${f[k]?'checked':''}> ${esc(label)}</label></div>`;
+  const curves=[['A','Exemption curve A'],['B','Curve B'],['C','Curve C'],['D','Curve D']],chem=[['unknown','Unknown chemistry'],['qualified','Low-S carbon steel / X̄- or J-controlled Cr-Mo']];
+  const xi=f.use_xi?`${sel('xi_mode','Reference temperature',[['curve','T_ref from the exemption curve (9F.2.4.3)'],['rt_ndt','RT_NDT supplied']])}${f.xi_mode==='rt_ndt'?num('rt_ndt','RT_NDT',T):`${sel('xi_curve','ASME exemption curve',curves)}${num('xi_yield','Specified minimum yield',S)}${sel('xi_steel','Steel family',[['carbon','Carbon'],['low_alloy','Low alloy']])}${num('xi_cv','C_V for T_ref (blank = default)',E)}`}${sel('xi_chem','Truncation chemistry (9F.4.2.1(e))',chem)}`:'';
+  const t0=f.t0_method==='supplied'?num('t0','T0',T):f.t0_method==='exemption_curve'?`${sel('mc_curve','ASME exemption curve',curves)}${sel('mc_sulfur','Sulfur',[['low','Low (≤ 0.01 %)'],['high','High (> 0.01 %)']])}${num('mc_yield','Specified minimum yield',S)}`
+    :f.t0_method==='cvn_single'?`${num('cv','Average full-size C_V',E)}${num('cv_temperature','C_V test temperature',T)}${num('mc_yield','Specified minimum yield',S)}${num('cv_upper_shelf','C_V-US (blank = shear area or sulfur)',E)}${num('shear_area','Percent shear area (blank = sulfur)','%')}${sel('mc_sulfur','Sulfur',[['low','Low (≤ 0.01 %)'],['high','High (> 0.01 %)']])}`
+    :f.t0_method==='cvn_t28'?`${num('t_reference',si?'T_28J':'T_20ft·lb',T)}${num('cv_upper_shelf','C_V-US',E)}${num('mc_yield','Specified minimum yield',S)}`
+    :`${num('test_temperature','Test temperature',T)}${num('test_toughness','Lowest K_Jc of three',K)}${num('test_thickness','Specimen thickness B',L)}`;
+  const adj=f.loading_rate==='dynamic'?num('k_rate_dynamic','K̇ of the event',K+'/s'):f.loading_rate==='arrest'?num('nickel_percent','Nickel (blank = Ni ≤ 1 %)','%'):'';
+  const mc=f.use_mc?`${sel('t0_method','T0 by (9F.4.3.2)',[['supplied','Supplied (ASTM E1921 or other)'],['exemption_curve','Option A · exemption curve'],['cvn_single','Option B · one Charpy result'],['cvn_t28','Option C · T28J known'],['toughness_tests','Option D · three toughness tests']])}${t0}${num('probability','Cumulative probability P_f','')}
+    ${sel('loading_rate','Loading rate (9F.4.5)',[['static','Quasi-static'],['dynamic','Dynamic (T0 shift 9F.93–9F.97)'],['arrest','Crack arrest (9F.98–9F.102)']])}${adj}${sel('temper_grade','Temper embrittlement (9F.4.7)',[['','None'],['1.25cr_0.5mo','1.25Cr-0.5Mo (X̄ = 35 default)'],['2.25cr_1mo_base','2.25Cr-1Mo base (J by vintage, pre-1975 default)'],['2.25cr_1mo_weld','2.25Cr-1Mo weld (no worse than base)']])}
+    ${sel('hydrogen_material','Hydrogen (9F.4.6.2)',[['','None'],['2.25cr_1mo','2.25Cr-1Mo'],['2.25cr_1mo_v','2.25Cr-1Mo-V'],['carbon_or_low_chrome','Carbon or low-chrome steel']])}${f.hydrogen_material?num('hydrogen_ppm','Hydrogen concentration','ppm'):''}${(f.loading_rate!=='static'||f.temper_grade||f.hydrogen_material)?txt('adj_basis','Basis of the adjustments (required)'):''}${chk('modern_cr_mo','API 934 Cr-Mo steel (9F.4.3.4 statement)')}`:'';
+  const us=f.use_us?`${sel('us_option','Option (9F.4.4.2)',[['A','A · Wallin J_1mm correlation'],['B','B · 9F.4.2.1(e) bound']])}${f.us_option==='A'?`${num('us_cv','Upper-shelf C_V (full size)',E)}${sel('us_corr','Correlation',[['lower_bound','5 % lower bound (9F.88/9F.89)'],['median','Median (9F.86/9F.87)']])}${num('us_modulus','Elastic modulus E',S)}`:sel('us_chem','Chemistry',chem)}`:'';
+  const es=f.use_es?`${num('es_fatt','FATT',T)}${num('es_yield','Specified minimum yield, σ_msys',S)}${num('es_cv','C_V-US for Eq. 9F.74/9F.75',E)}`:'';
+  const wps=f.use_wps?`${num('k1_wps','K_1-WPS',K)}${num('k2','K_2 (unloaded)',K)}${num('wps_kmat','K_mat without WPS',K)}`:'';
+  const jr=f.use_jr?`${num('jr_cv','Upper-shelf C_V',E)}${num('jr_yield','Yield strength σ_ys',S)}${sel('jr_corr','J_1mm correlation',[['lower_bound','5 % lower bound'],['median','Median']])}<div class="wide"><label for="te-jr_delta_a">Δa values (${esc(L)}, comma separated)</label><input id="te-jr_delta_a" data-te="jr_delta_a" value="${esc(f.jr_delta_a||'')}"></div>`:'';
+  const aus=f.use_aus?`${num('aus_temperature','Temperature (blank = list only)',T)}${sel('aus_condition','Condition',[['wrought','Wrought'],['gta_weld','GTA weld'],['sa_weld','SA weld']])}${sel('aus_bound','Bound',[['lower_bound','Lower bound (note 4)'],['mean','Mean']])}${num('aus_modulus','E for K_JC by 9F.36 (blank = J only)',S)}`:'';
+  return `<div class="assessment-grid"><div class="card"><div class="card-head"><h2>Toughness estimation · Annex 9F.4</h2><span class="chip amber">HELPERS · NO FFS DISPOSITION</span></div><div class="card-body basis-form">
+    <div class="plain-note"><p class="method-line">ASME XI lower-bound curves, the Master Curve with its T0 options and index-temperature adjustments, the upper-shelf cap, electroslag welds, warm pre-stress, the Charpy-based J-R curve and the austenitic Table 9F.2 values. Nothing here sets the assessment toughness.</p><details class="method-notes"><summary>Method notes &amp; limitations</summary><p>9F.4.2 K_IC/K_IR (Eqs. 9F.44–9F.47) with the 9F.4.2.1(e) truncation, drawn as Figure 9F.3; 9F.4.3 Master Curve: T0 by Options A–D (9F.54–9F.82), the Weibull forms (9F.48–9F.53) as a consistency check, K_Jc at P_f with L (9F.83–9F.85) drawn as Figure 9F.4, and the 9F.4.5/9F.4.6/9F.4.7 shifts (9F.93–9F.121, Figure 9F.5 for dynamic and arrest); 9F.4.4 upper shelf (9F.86–9F.92) and the 9F.126 cap; 9F.4.8 electroslag (9F.122–9F.125); 9F.4.10 WPS (9F.127–9F.129) with the 9F.4.10.4 conditions; 9F.4.13 J-R (9F.130–9F.133); 9F.4.12 Table 9F.2. The overview, degradation and brittle-fracture statements are recorded with every result (EDR-C127).</p></details></div>
+    <div class="field-grid">${sel('unit_system','Units',[['US','US customary'],['SI','SI']])}${num('temperature','Assessment temperature',T)}${num('crack_length','Crack length 2c for L (9F.83)',L)}${num('yield_strength','σ_ysA at temperature (9F.4.5 shifts)',S)}
+    ${chk('use_xi','ASME Section XI lower bound (9F.4.2)')}${xi}${chk('use_mc','Master Curve (9F.4.3, 9F.4.5–9F.4.7)')}${mc}${chk('use_us','Upper shelf (9F.4.4) and the 9F.126 cap')}${us}
+    ${chk('use_es','Electroslag welds in 2.25Cr-1Mo (9F.4.8)')}${es}${chk('use_wps','Warm pre-stress (9F.4.10)')}${wps}${chk('use_jr','J-R curve from Charpy (9F.4.13)')}${jr}${chk('use_aus','Austenitic stainless steel, Table 9F.2 (9F.4.12)')}${aus}
+    ${txt('source','Input source / notes')}</div>
+    <div class="method-actions"><button type="button" id="te-run" class="button primary">Calculate</button><button type="button" id="te-from-assessment" class="button">Use assessment inputs</button></div></div></div>
+    <div class="column-stack"><div class="card" id="te-result"><div class="card-head"><h2>Result</h2><span class="chip">${r?'CALCULATED':'NOT CALCULATED'}</span></div>${r?teResult(r,f)+toolSaveBar('estimation'):'<div class="empty-result">Tick the blocks you need, enter their inputs, then calculate.</div>'}</div></div></div>`;
+}
+function teChart(id,label,series,xlabel){
+  const W=430,H=230,Lm=46,R=14,Tm=12,B=34;const xs=series.flatMap(s=>s.points.map(p=>p[0])),ys=series.flatMap(s=>s.points.map(p=>p[1]));
+  const xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=0,ymax=Math.max(...ys)*1.05||1;
+  const x=v=>Lm+(W-Lm-R)*(v-xmin)/((xmax-xmin)||1),y=v=>H-B-(H-Tm-B)*(v-ymin)/((ymax-ymin)||1);
+  return `<svg id="${id}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}"><rect x="${Lm}" y="${Tm}" width="${W-Lm-R}" height="${H-Tm-B}" fill="none" stroke="#d2d2d7"/>${series.map(s=>`<polyline fill="none" stroke="${s.color}" stroke-width="${s.width||1.5}" ${s.dash?`stroke-dasharray="${s.dash}"`:''} points="${s.points.map(p=>`${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join(' ')}"/>`).join('')}${series.map((s,i)=>`<text x="${Lm+6}" y="${Tm+12+11*i}" font-size="9" font-family="sans-serif" fill="${s.color}">${esc(s.name)}</text>`).join('')}<g font-size="9" font-family="sans-serif" fill="#6e6e73"><text x="${W/2}" y="${H-4}" text-anchor="middle">${esc(xlabel)}</text><text x="${Lm-4}" y="${Tm+4}" text-anchor="end">${ymax.toFixed(0)}</text><text x="${Lm-4}" y="${H-B}" text-anchor="end">0</text></g></svg>`;
+}
+function teResult(r,f){
+  const fx=(v,d=4)=>v==null?'—':exact(v,d);let html='<div class="card-body">';
+  if(r.asme_xi){const x=r.asme_xi;html+=`<p class="plain-note" id="te-xi"><b>ASME XI lower bound:</b> T<sub>ref</sub> = ${fx(x.t_ref,4)} ${esc(r.temperature_unit)} (${esc(x.t_ref_basis)}) · T − T<sub>ref</sub> = ${fx(x.delta,4)} · K<sub>IC</sub> = ${fx(x.kic,4)}${x.truncated.kic?' (truncated)':''}, K<sub>IR</sub> = ${fx(x.kir,4)}${x.truncated.kir?' (truncated)':''} ${esc(x.k_unit)} · truncation ${fx(x.truncation,3)} (${esc(x.chemistry)} chemistry) · Eqs. ${esc(x.equations.join(', '))}</p><div class="chart-wrap">${teChart('te-fig-9f3','Figure 9F.3 convention: K_IC and K_IR against T − T_ref',[{name:'K_IC',color:'#0a66ff',points:x.sweep.map(p=>[p.delta,p.kic])},{name:'K_IR',color:'#c46a3a',points:x.sweep.map(p=>[p.delta,p.kir])}],'T − T_ref')}</div>`;}
+  if(r.master_curve){const m=r.master_curve,t=m.t0_record;html+=`<p class="plain-note" id="te-mc"><b>Master Curve:</b> T<sub>0</sub> = ${fx(m.t0,4)} ${esc(r.temperature_unit)} (${esc(t.method)}${t.equations.length?`; Eqs. ${esc(t.equations.join(', '))}`:''})${t.adjustment?`<br>Adjustments: ${t.adjustment.steps.map(s=>esc(s.step)+(s.shift!=null?` shift ${sig(s.shift,4)}`:'')+` → T<sub>0</sub> ${sig(s.t0,5)}`).join(' · ')}`:''}<br>K<sub>Jc</sub>(P<sub>f</sub> = ${m.probability}, L = ${fx(m.crack_front_length,4)} ${esc(m.length_unit)}) = ${fx(m.kjc,5)} ${esc(m.k_unit)} · median ${fx(m.median_kjc,5)} (9F.52/9F.53) · K<sub>0</sub> ${fx(m.k0_from_median,5)} from the median, ${fx(m.k0_from_9f_84_85,5)} from 9F.84/9F.85 · P<sub>f</sub> check (9F.50/9F.51) ${fx(m.probability_check_9f_50_51,4)}${t.notes.length?`<br>${t.notes.map(esc).join('<br>')}`:''}</p><div class="chart-wrap">${teChart('te-fig-9f4','Figure 9F.4 convention: Master Curve median, 5 % and 95 % bounds',[{name:'median',color:'#0a66ff',points:m.curves.map(p=>[p.temperature,p.p50])},{name:'5 %',color:'#c46a3a',points:m.curves.map(p=>[p.temperature,p.p05])},{name:'95 %',color:'#9bc23c',points:m.curves.map(p=>[p.temperature,p.p95])}],`Temperature (${r.temperature_unit}), T0 = ${sig(m.t0,4)}`)}</div>${m.figure_9f_5?`<div class="chart-wrap">${teChart('te-fig-9f5',`Figure 9F.5 convention: static and ${m.figure_9f_5.loading_rate} curves`,[{name:'static 5 %',color:'#0a66ff',points:m.figure_9f_5.static.map(p=>[p.temperature,p.p05])},{name:`${m.figure_9f_5.loading_rate} 5 %`,color:'#c46a3a',points:m.figure_9f_5.shifted.map(p=>[p.temperature,p.p05])}],`Temperature (${r.temperature_unit})`)}</div>`:''}`;}
+  if(r.upper_shelf){const u=r.upper_shelf;html+=`<p class="plain-note" id="te-us"><b>Upper shelf (Option ${esc(u.option)}):</b> ${u.option==='A'?`J<sub>1mm</sub> = ${fx(u.j1mm,5)} ${esc(u.j_unit)} (${esc(u.equations[0])}, ${esc(u.correlation)}) · J<sub>crit</sub> = 0.7·J<sub>1mm</sub> = ${fx(u.j_crit,5)} · `:''}K<sub>mat-US</sub> = ${fx(u.k_us,5)} ${esc(u.k_unit)} (Eqs. ${esc(u.equations.join(', '))})</p>`;}
+  if(r.k_mat){const k=r.k_mat;html+=`<p class="plain-note" id="te-kmat"><b>Eq. 9F.126:</b> K<sub>mat</sub> = min[${fx(k.k_tr,5)}, ${fx(k.k_us,5)}] = ${fx(k.k_mat,5)} ${esc(k.k_unit)} ${k.cap_applied?'(upper shelf governs)':'(transition governs)'} · ${esc(k.basis)}</p>`;}
+  if(r.electroslag){const e=r.electroslag;html+=`<p class="plain-note" id="te-es"><b>Electroslag weld (9F.4.8):</b> T<sub>54J</sub> = FATT − ${f.unit_system==='SI'?'7 °C':'12.6 °F'} = ${fx(e.t54j,4)} ${esc(e.temperature_unit)}${e.above_reported_limit?' (above the reported 170 °C / 340 °F)':''} · T<sub>28J</sub> = ${fx(e.t28j,4)} (${esc(e.equations[1])}) · T<sub>0</sub> = ${fx(e.t0,4)} (${esc(e.equations[2])}, ΔT<sub>0</sub> = ${e.delta_t0})</p>`;}
+  if(r.warm_prestress){const w=r.warm_prestress;html+=`<p class="plain-note" id="te-wps"><b>Warm pre-stress:</b> ${esc(w.k2_rule)} · K<sub>2</sub> = ${fx(w.k2,5)} · K<sub>f</sub> = ${fx(w.kf,5)} (${esc(w.kf_rule)}) · condition (d) K<sub>1-WPS</sub> &gt; K<sub>mat</sub>: ${w.condition_d_met?'met':'NOT met'}<br>${esc(w.conditions)}</p>`;}
+  if(r.jr_curve){const j=r.jr_curve;html+=`<p class="plain-note" id="te-jr"><b>J-R curve (9F.4.13):</b> J<sub>1mm</sub> = ${fx(j.j1mm,5)} ${esc(j.j_unit)} · m = ${fx(j.m,4)} (Eqs. ${esc(j.equations.join(', '))}) · ${j.points.map(p=>`Δa ${sig(p.delta_a,3)} ${esc(j.length_unit)}: ${sig(p.j_r,4)}`).join(' · ')}</p>`;}
+  if(r.austenitic){const a=r.austenitic;html+=`${a.selected?`<p class="plain-note" id="te-aus"><b>Table ${esc(a.table)} selection:</b> ${esc(a.selected.condition)} ${esc(a.selected.bound)} (${esc(a.selected.basis)}) · J<sub>c</sub> = ${fx(a.selected.jc,5)} ${esc(a.units.jc)} · dJ/da = ${fx(a.selected.djda,5)} ${esc(a.units.djda)}${a.selected.k_jc!=null?` · K<sub>JC</sub> = ${fx(a.selected.k_jc,5)} ${esc(a.selected.k_unit)} (9F.36)`:''}</p>`:''}<div class="scroll-table"><table class="trace-table" id="te-aus-table"><thead><tr><th>Condition</th><th>Bound</th><th>Band (${esc(a.units.temperature)})</th><th>J<sub>c</sub> (${esc(a.units.jc)})</th><th>dJ/da (${esc(a.units.djda)})</th></tr></thead><tbody>${a.rows.map(x=>`<tr><td>${esc(x.condition)}</td><td>${esc(x.bound)}</td><td class="mono">${x.band[0]}–${x.band[1]}</td><td class="mono">${x.jc??'—'}</td><td class="mono">${x.djda??'—'}</td></tr>`).join('')}</tbody></table></div>`;}
+  html+=`<div class="source-note">Eqs. ${esc(r.equations.join(', '))}<br>${r.notes.map(esc).join('<br>')}</div><details class="method-notes" id="te-guidance"><summary>Annex 9F.4 statements recorded with this result</summary><p>${r.guidance.map(g=>`<b>${esc(g.clause)}</b> ${esc(g.statement)}`).join('<br>')}</p></details></div>`;
+  return html;
+}
+function bindTe(){
+  const f=teForm();
+  document.querySelectorAll('[data-te]').forEach(el=>el.oninput=()=>{const k=el.dataset.te;f[k]=(k==='jr_delta_a'||k==='source'||k==='adj_basis')?el.value:toolValue(el,f);staleTool('teResult');});
+  document.querySelectorAll('[data-te-select]').forEach(el=>el.onchange=()=>{f[el.dataset.teSelect]=el.value;state.teResult=null;render();});
+  document.querySelectorAll('[data-te-check]').forEach(el=>el.onchange=()=>{f[el.dataset.teCheck]=el.checked;state.teResult=null;render();});
+  $('#te-from-assessment').onclick=()=>{state.teForm=null;state.teResult=null;render();};
+  $('#te-run').onclick=()=>perform(async()=>{
+    const body={unit_system:f.unit_system,temperature:f.temperature,crack_length:f.crack_length,yield_strength:f.yield_strength,source:f.source||''};
+    if(f.use_xi){body.asme_xi={chemistry:f.xi_chem,...(f.xi_mode==='rt_ndt'?{rt_ndt:f.rt_ndt}:{curve:f.xi_curve,specified_yield:f.xi_yield,steel_type:f.xi_steel,...(f.xi_cv!=null?{charpy_energy:f.xi_cv}:{})})};}
+    if(f.use_mc){const m={t0_method:f.t0_method,probability:f.probability??0.05,reference_source:'Toughness estimation tool',applicability_note:'Annex 9F.4 helper; not the assessment toughness',modern_cr_mo:!!f.modern_cr_mo};
+      if(f.t0_method==='supplied')m.reference_temperature=f.t0;
+      if(f.t0_method==='exemption_curve'){m.exemption_curve=f.mc_curve;m.sulfur=f.mc_sulfur;m.specified_yield=f.mc_yield;}
+      if(f.t0_method==='cvn_single'){m.cv=f.cv;m.cv_temperature=f.cv_temperature;m.specified_yield=f.mc_yield;if(f.cv_upper_shelf!=null)m.cv_upper_shelf=f.cv_upper_shelf;else if(f.shear_area!=null)m.shear_area=f.shear_area;else m.sulfur=f.mc_sulfur;}
+      if(f.t0_method==='cvn_t28'){m.t_reference=f.t_reference;m.cv_upper_shelf=f.cv_upper_shelf;m.specified_yield=f.mc_yield;}
+      if(f.t0_method==='toughness_tests'){m.test_input='k';m.test_temperature=f.test_temperature;m.test_toughness=f.test_toughness;m.test_thickness=f.test_thickness;}
+      if(f.loading_rate!=='static'||f.temper_grade||f.hydrogen_material){m.t0_adjustments={loading_rate:f.loading_rate,basis:f.adj_basis||'',...(f.loading_rate==='dynamic'?{k_rate_dynamic:f.k_rate_dynamic}:{}),...(f.loading_rate==='arrest'&&f.nickel_percent!=null?{nickel_percent:f.nickel_percent}:{}),...(f.temper_grade?{temper_embrittlement:{grade:f.temper_grade}}:{}),...(f.hydrogen_material?{hydrogen:{material:f.hydrogen_material,concentration_ppm:f.hydrogen_ppm??0}}:{})};}
+      body.master_curve=m;}
+    if(f.use_us){body.upper_shelf=f.us_option==='A'?{option:'A',cv_upper_shelf:f.us_cv,correlation:f.us_corr,modulus:f.us_modulus}:{option:'B',chemistry:f.us_chem};}
+    if(f.use_es){body.electroslag={fatt:f.es_fatt,specified_yield:f.es_yield,cv_upper_shelf:f.es_cv};}
+    if(f.use_wps){body.warm_prestress={k1_wps:f.k1_wps,k2:f.k2,k_mat:f.wps_kmat};}
+    if(f.use_jr){body.jr_curve={cv_upper_shelf:f.jr_cv,yield_strength:f.jr_yield,correlation:f.jr_corr,delta_a:String(f.jr_delta_a||'').split(/[,\s;]+/).filter(Boolean).map(Number)};}
+    if(f.use_aus){body.austenitic={bound:f.aus_bound,condition:f.aus_condition,...(f.aus_temperature!=null?{temperature:f.aus_temperature}:{}),...(f.aus_modulus!=null?{modulus:f.aus_modulus}:{})};}
+    state.teResult=await api('/api/toughness-estimation',{method:'POST',body:JSON.stringify(body)});render();status('Toughness estimation helpers calculated · nothing evaluated');
+  });
+}
 function lbbView() {
   const f=lbbForm(),u=unitLabels(f.unit_system),r=state.lbbResult,pressure=f.loading==='pressure',area=u.length+'²',circ=f.orientation==='circumferential',force=u.length==='mm'?'N':'lbf',mom=u.length==='mm'?'N·mm':'lbf·in';
   const num=(key,label,unit)=>`<div><label for="lbb-${key}">${esc(label)}${unit?` (${esc(unit)})`:''}</label><input id="lbb-${key}" data-lbb="${key}" type="number" step="any" value="${f[key]??''}"></div>`;
@@ -896,7 +981,7 @@ function render() {
   if(state.tab!=='studies'&&state.savedOpenBusy)cancelSavedOpen();
   updateHeader();
   document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===state.tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});
-  $('#view').innerHTML=(journeyStrip()+samplePanel()+({assessment:assessmentView,applicability:applicabilityView,basis:basisView,toolruns:toolRunsView,method:methodView,properties:()=>propertiesView()+componentView(),level1:level1View,charpy:chView,longitudinal:lcView,circumferential:circView,sphere:sphView,plate:plView,hole:phView,embedded:emView,nozzle:nzView,bar:brView,ring:rgView,fillet:fwView,weightfn:wfView,stressanalysis:saView,trace:traceView,compare:compareView,studies:studiesView,remaining:remainingLifeView,coa:coaView,growth:growthView,infinite:infiniteView,throughwall:throughWallView,lbb:lbbView,library:libraryView,plan:planView}[state.tab])());
+  $('#view').innerHTML=(journeyStrip()+samplePanel()+({assessment:assessmentView,applicability:applicabilityView,basis:basisView,toolruns:toolRunsView,method:methodView,properties:()=>propertiesView()+componentView(),level1:level1View,charpy:chView,estimation:teView,longitudinal:lcView,circumferential:circView,sphere:sphView,plate:plView,hole:phView,embedded:emView,nozzle:nzView,bar:brView,ring:rgView,fillet:fwView,weightfn:wfView,stressanalysis:saView,trace:traceView,compare:compareView,studies:studiesView,remaining:remainingLifeView,coa:coaView,growth:growthView,infinite:infiniteView,throughwall:throughWallView,lbb:lbbView,library:libraryView,plan:planView}[state.tab])());
   if (state.tab==='assessment') {bindForm();bindPrimaryProfile();loadFlawFigure();}
   if (state.tab==='applicability') bindApplicability();
   if (state.tab==='basis') bindBasis();
@@ -913,6 +998,7 @@ function render() {
   if (state.tab==='lbb') bindLbb();
   if (state.tab==='level1') bindLevel1();
   if (state.tab==='charpy') bindCh();
+  if (state.tab==='estimation') bindTe();
   if (state.tab==='longitudinal') bindLc();
   if (state.tab==='circumferential') bindCirc();
   if (state.tab==='sphere') bindSph();
@@ -3876,7 +3962,7 @@ function bindToolRuns(){
 }
 
 const STALE_TARGETS={multipleFlawResult:['multiple-flaw-result'],growthResult:['growth-result'],throughWallResult:['tw-result'],level1Result:['l1-result'],
-  circResult:['cc-result','cc-figure-card'],lcResult:['lc-result','lc-figure-card'],chResult:['ch-result'],lbbResult:['lbb-result'],infiniteResult:['inf-result'],coaResult:['coa-result'],sphResult:['sp-result','sp-figure-card'],
+  circResult:['cc-result','cc-figure-card'],lcResult:['lc-result','lc-figure-card'],chResult:['ch-result'],teResult:['te-result'],lbbResult:['lbb-result'],infiniteResult:['inf-result'],coaResult:['coa-result'],sphResult:['sp-result','sp-figure-card'],
   plResult:['pl-result','pl-figure-card'],phResult:['ph-result','ph-figure-card'],brResult:['br-result','br-figure-card'],rgResult:['rg-result','rg-figure-card'],fwResult:['fw-result','fw-figure-card'],wfResult:['wf-result','wf-figure-card'],saResult:['sa-result'],nzResult:['nz-result','nz-figure-card'],emResult:['em-result','em-figure-card']};
 function staleTool(key){
   state[key]=null;
