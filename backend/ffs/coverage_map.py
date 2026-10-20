@@ -882,3 +882,47 @@ declare('table', ['9F.2', '9F.2M'], 'data', _TE, [_TTE + 'OtherBlockTests::test_
 declare('clause', ['9F.4.13'], 'calculation', _TE + ['backend/ffs/tearing.py'], [_TTE + 'OtherBlockTests::test_jr_curve_9f_130_to_9f_133'],
         remaining='Charpy-based J-R curve; Table 9F.3 data are listed on the Charpy tool and used on the tearing tool.')
 declare('equation', ['9F.130', '9F.131', '9F.132', '9F.133'], 'calculation', _TE, [_TTE + 'OtherBlockTests::test_jr_curve_9f_130_to_9f_133'], remaining=_TE_REVIEW)
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 0.98.17 — Annex 9F part III: crack growth laws and material data (9F.5; EDR-C128)
+# ---------------------------------------------------------------------------------------------------------------------
+_GL = ['backend/ffs/growth_laws_9f5.py', 'backend/ffs/crack_growth.py', 'backend/ffs/remaining_life.py', 'backend/ffs/models.py']
+_TGL = 'tests/test_annex9f3_coverage.py::'
+_TCG = 'tests/test_crack_growth.py::'
+_TRL = 'tests/test_remaining_life.py::RemainingLifeTest::'
+_GL_REVIEW = 'Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.'
+declare('clause', ['9F.5', '9F.5.1', '9F.5.1.1', '9F.5.1.2', '9F.5.1.3', '9F.5.1.4', '9F.5.2.1', '9F.5.2.9', '9F.5.3', '9F.5.3.1', '9F.5.3.2', '9F.5.3.3', '9F.5.3.4', '9F.5.3.10', '9F.5.4.2', '9F.5.6'],
+        'guidance', _GL, [_TGL + 'TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint'],
+        remaining='Statements recorded with every crack-growth-law result; the VIII-3, XI, RSE-M and NASGRO data sets are stated, not reproduced.')
+declare('clause', ['9F.5.2', '9F.5.2.2', '9F.5.2.3', '9F.5.2.4'], 'calculation', _GL, [_TGL + 'ParisFamilyTests::test_paris_threshold_temperature_and_welded_forms_by_hand', _TGL + 'ParisFamilyTests::test_walker_forms_agree', _TCG + 'LawTests::test_rates_and_thresholds'],
+        remaining='The assessment engine keeps its Paris, threshold, modified-Paris and Walker laws; the temperature-adjusted forms are in the helper tool.')
+declare('equation', ['9F.134', '9F.135', '9F.136', '9F.137', '9F.138', '9F.139', '9F.140', '9F.141', '9F.142', '9F.143'], 'calculation', _GL,
+        [_TGL + 'ParisFamilyTests::test_paris_threshold_temperature_and_welded_forms_by_hand', _TCG + 'LawTests::test_rates_and_thresholds'], remaining=_GL_REVIEW)
+declare('equation', ['9F.144', '9F.145', '9F.146', '9F.147', '9F.148'], 'calculation', _GL, [_TGL + 'ParisFamilyTests::test_walker_forms_agree', _TCG + 'LawTests::test_rates_and_thresholds'],
+        remaining='The three printed ΔK_eff forms are reported together and agree for K_max = ΔK/(1 − R).')
+declare('clause', ['9F.5.2.5', '9F.5.2.6', '9F.5.2.7', '9F.5.2.8'], 'calculation', _GL, [_TGL + 'ParisFamilyTests::test_bilinear_and_trilinear_stages', _TGL + 'ParisFamilyTests::test_forman_nasgro_and_collipriest_by_hand'],
+        remaining='Evaluated at an entered ΔK in the helper tool only; NASGRO closure f entered; the Collipriest factor a is an input (EDR-C128).')
+declare('equation', ['9F.149', '9F.150', '9F.151'], 'calculation', _GL, [_TGL + 'ParisFamilyTests::test_bilinear_and_trilinear_stages'], remaining=_GL_REVIEW)
+declare('equation', ['9F.152', '9F.153', '9F.154', '9F.155'], 'calculation', _GL, [_TGL + 'ParisFamilyTests::test_forman_nasgro_and_collipriest_by_hand'],
+        remaining='Collipriest 9F.155 as printed with its undefined factor a (input, default 1); recorded for review (EDR-C128).')
+declare('clause', ['9F.5.3.5', '9F.5.3.6'], 'data', _GL, [_TCG + 'LawTests::test_presets_match_printed_tables_and_convert_consistently', _TGL + 'DataAndEnvironmentTests::test_tables_9f_6_to_9f_9_and_the_existing_presets'], remaining=_GL_REVIEW)
+declare('clause', ['9F.5.3.7', '9F.5.3.8'], 'data', _GL, [_TGL + 'DataAndEnvironmentTests::test_tables_9f_6_to_9f_9_and_the_existing_presets'],
+        remaining='Tables 9F.6–9F.8 listed; the Table 9F.6 US/SI comment difference is recorded (EDR-C128).')
+declare('clause', ['9F.5.3.9'], 'calculation', _GL, [_TGL + 'DataAndEnvironmentTests::test_pipeline_crude_oil_9f_156_to_9f_169', _TGL + 'DataAndEnvironmentTests::test_tables_9f_6_to_9f_9_and_the_existing_presets'],
+        remaining='Printed in SI only; refused in US units; Table 9F.9 listed with the 1.51-11 misprint read as 1.51E-11.')
+declare('equation', [f'9F.{n}' for n in range(156, 170)], 'calculation', _GL, [_TGL + 'DataAndEnvironmentTests::test_pipeline_crude_oil_9f_156_to_9f_169'], remaining=_GL_REVIEW)
+declare('clause', ['9F.5.4', '9F.5.4.1'], 'calculation', _GL, [_TGL + 'DataAndEnvironmentTests::test_b31_12_hydrogen_9f_170_and_table_9f_10'], remaining='R < 0.5 applicability warned, not enforced.')
+declare('equation', ['9F.170'], 'calculation', _GL, [_TGL + 'DataAndEnvironmentTests::test_b31_12_hydrogen_9f_170_and_table_9f_10'], remaining=_GL_REVIEW)
+declare('clause', ['9F.5.5'], 'calculation', _GL, [_TGL + 'TimeConversionAndGuidanceTests::test_time_dependent_laws_9f_171_to_9f_174', _TRL + 'test_eq_9f172_matches_the_closed_form', _TRL + 'test_hac_stops_at_kic_h'],
+        remaining='Helper evaluation at an entered K; the remaining-life engine integrates the same laws (EDR-C32 to EDR-C35).')
+declare('equation', ['9F.171', '9F.172', '9F.173', '9F.174'], 'calculation', _GL, [_TGL + 'TimeConversionAndGuidanceTests::test_time_dependent_laws_9f_171_to_9f_174', _TRL + 'test_eq_9f172_matches_the_closed_form',
+                                                                                 _TRL + 'test_eq_9f173_constant_rate_and_threshold', _TRL + 'test_eq_9f171_with_n_zero_equals_9f173', _TRL + 'test_hac_stops_at_kic_h'], remaining=_GL_REVIEW)
+declare('clause', ['9F.5.7', '9F.5.7.1', '9F.5.7.2'], 'calculation', _GL, [_TGL + 'TimeConversionAndGuidanceTests::test_unit_conversion_reproduces_the_printed_table_pairs'],
+        remaining='F_A = 25.4 and F_B = 1.0988 between the US and SI systems; other unit pairs are not offered.')
+declare('equation', ['9F.175', '9F.176', '9F.177', '9F.178'], 'calculation', _GL, [_TGL + 'TimeConversionAndGuidanceTests::test_unit_conversion_reproduces_the_printed_table_pairs'], remaining=_GL_REVIEW)
+declare('table', ['9F.6', '9F.6M', '9F.7', '9F.7M', '9F.8', '9F.8M', '9F.9', '9F.9M', '9F.10', '9F.10M'], 'data', _GL, [_TGL + 'DataAndEnvironmentTests::test_tables_9f_6_to_9f_9_and_the_existing_presets', _TGL + 'DataAndEnvironmentTests::test_b31_12_hydrogen_9f_170_and_table_9f_10'],
+        remaining='Transcribed from the rendered pages (PDF 921–928) and checked US ↔ SI through Eq. 9F.176; independent transcription check remains.')
+declare('figure', ['9F.7'], 'figure', _GL + ['web/app.js'], [_TGL + 'TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint'],
+        remaining='Drawn as da/dN against ΔK (log-log) for the entered law and R (Figure 9F.7 convention).')
+declare('figure', ['9F.8', '9F.9'], 'guidance', _GL, [_TGL + 'TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint'],
+        remaining='The SCC/HAC and corrosion-fatigue behaviours are stated (9F.5.1.2–9F.5.1.4); the schematics are not drawn.')

@@ -931,6 +931,104 @@ class ToughnessEstimationRequest(BaseModel):
         return self
 
 
+class CyclicLawSpec(BaseModel):
+    """9F.5.2 / 9F.5.3.9 / 9F.5.4.1: da/dN at ΔK (ksi√in or MPa√m) with R and the law constants in the unit system of the request."""
+    model_config = ConfigDict(extra='forbid')
+    law: Literal['paris', 'paris_threshold', 'paris_temperature', 'modified_paris', 'modified_paris_temperature', 'walker', 'bilinear', 'trilinear',
+                 'modified_forman', 'nasgro', 'collipriest', 'pipeline_crude', 'b31_12_hydrogen'] = 'paris_threshold'
+    delta_k: Positive
+    r: Annotated[float, Field(ge=0, lt=1, allow_inf_nan=False)] = 0.0
+    k_max: Positive | None = None
+    c: Positive | None = None
+    n: Positive | None = None
+    threshold: Nonnegative | None = None
+    modulus_ratio: Positive = 1.0                   # E_y/E_yT (9F.139)
+    walker_m: Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)] = 0.0
+    c1: Positive | None = None
+    n1: Positive | None = None
+    c2: Positive | None = None
+    n2: Positive | None = None
+    c3: Positive | None = None
+    n3: Positive | None = None
+    transition_1: Positive | None = None
+    transition_2: Positive | None = None
+    forman_m: Number = 0.0
+    p: Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)] = 0.0
+    q: Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)] = 0.0
+    k_ic: Positive | None = None
+    closure_f: Annotated[float, Field(ge=0, lt=1, allow_inf_nan=False)] = 0.0
+    collipriest_a: Positive = 1.0
+    crude: Literal['sour', 'sweet'] = 'sweet'
+    h2s_ppm: Nonnegative | None = None
+
+    @model_validator(mode='after')
+    def check_law(self):
+        needs_cn = self.law in ('paris', 'paris_threshold', 'paris_temperature', 'modified_paris', 'modified_paris_temperature', 'walker', 'modified_forman', 'nasgro', 'collipriest')
+        if needs_cn and None in (self.c, self.n):
+            raise ValueError('This law needs C and n.')
+        if self.law in ('paris_threshold', 'paris_temperature', 'modified_paris', 'modified_paris_temperature', 'collipriest') and self.threshold is None:
+            raise ValueError('This law needs the threshold ΔK_th.')
+        if self.law in ('bilinear', 'trilinear') and None in (self.c1, self.n1, self.c2, self.n2, self.transition_1):
+            raise ValueError('The bilinear and trilinear equations need C1, n1, C2, n2 and ΔK_tran,1.')
+        if self.law == 'trilinear' and None in (self.c3, self.n3, self.transition_2):
+            raise ValueError('The trilinear equation needs C3, n3 and ΔK_tran,2.')
+        if self.law == 'trilinear' and self.transition_2 <= self.transition_1:
+            raise ValueError('ΔK_tran,2 must exceed ΔK_tran,1.')
+        if self.law in ('modified_forman', 'nasgro', 'collipriest') and self.k_ic is None:
+            raise ValueError('This law needs K_IC.')
+        if self.law in ('modified_forman', 'nasgro') and self.threshold is None:
+            raise ValueError('This law needs the threshold ΔK_th.')
+        if self.law == 'pipeline_crude' and self.crude == 'sour' and self.h2s_ppm is None:
+            raise ValueError('Sour crude (Eqs. 9F.160/9F.162) needs the H2S concentration in ppm.')
+        if self.k_max is not None and self.k_max < self.delta_k:
+            raise ValueError('K_max cannot be less than ΔK.')
+        return self
+
+
+class TimeLawSpec(BaseModel):
+    """9F.5.5: da/dt (in/h or mm/h) at K with the SCC (9F.171–9F.173) or HAC (9F.174) constants."""
+    model_config = ConfigDict(extra='forbid')
+    equation: Literal['9F.171', '9F.172', '9F.173', '9F.174'] = '9F.171'
+    k: Positive
+    d: Positive
+    n: Number = 0.0
+    t_hours: Nonnegative = 0.0
+    k_threshold: Nonnegative = 0.0
+    k_upper: Positive
+
+    @model_validator(mode='after')
+    def check(self):
+        if self.k_upper <= self.k_threshold:
+            raise ValueError('K_IC (or K_IC-H) must exceed K_th.')
+        return self
+
+
+class UnitConversionSpec(BaseModel):
+    """9F.5.7: convert C between in/cycle·ksi√in and mm/cycle·MPa√m (or the per-hour forms)."""
+    model_config = ConfigDict(extra='forbid')
+    kind: Literal['cyclic', 'time'] = 'cyclic'
+    direction: Literal['US_to_SI', 'SI_to_US'] = 'US_to_SI'
+    c: Positive
+    n: Number
+
+
+class GrowthLawsRequest(BaseModel):
+    """Annex 9F.5 helpers (0.98.17): any combination of a cyclic law, a time-dependent law, a unit conversion and the data tables."""
+    model_config = ConfigDict(extra='forbid')
+    unit_system: Literal['US', 'SI'] = 'US'
+    cyclic: CyclicLawSpec | None = None
+    time_dependent: TimeLawSpec | None = None
+    conversion: UnitConversionSpec | None = None
+    include_tables: bool = False
+    source: str = Field(default='', max_length=2000)
+
+    @model_validator(mode='after')
+    def something(self):
+        if self.cyclic is None and self.time_dependent is None and self.conversion is None and not self.include_tables:
+            raise ValueError('Select at least one block.')
+        return self
+
+
 class StressAnalysisRequest(BaseModel):
     """Annex 9B.2 / 9C.2 stress analysis helpers (0.98.4): any combination of a stress distribution, a shell surface-correction
     block and a load-ratio / collapse block; consistent units (US in, psi; SI mm, MPa)."""

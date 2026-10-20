@@ -1,7 +1,7 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "1.95.0",
-  "application_version": "0.98.16",
+  "version": "1.96.0",
+  "application_version": "0.98.17",
   "engine_version": "0.44.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
@@ -195,19 +195,17 @@
         "figure": 10
       },
       "statuses": {
-        "implemented_pending_review": 204,
-        "not_implemented": 41,
-        "partial": 21,
-        "mapping_pending": 33,
-        "reference_only": 2
+        "implemented_pending_review": 297,
+        "reference_only": 2,
+        "not_implemented": 2
       },
       "coverage_modes": {
-        "guidance": 29,
-        "calculation": 182,
+        "guidance": 47,
+        "calculation": 221,
+        "data": 22,
         "reference": 2,
         "rule_check": 1,
-        "data": 8,
-        "figure": 5
+        "figure": 6
       }
     }
   },
@@ -58102,10 +58100,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every crack-growth-law result; the VIII-3, XI, RSE-M and NASGRO data sets are stated, not reproduced.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -58114,7 +58117,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -58132,10 +58138,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every crack-growth-law result; the VIII-3, XI, RSE-M and NASGRO data sets are stated, not reproduced.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -58144,7 +58155,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -58162,10 +58176,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every crack-growth-law result; the VIII-3, XI, RSE-M and NASGRO data sets are stated, not reproduced.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -58174,7 +58193,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -58353,11 +58375,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "SCC growth with K = sustained primary + residual/secondary, between Kth and KIC (Eqs. 9F.171-9F.173).",
+      "remaining": "Statements recorded with every crack-growth-law result; the VIII-3, XI, RSE-M and NASGRO data sets are stated, not reproduced.",
       "implementation_files": [
-        "backend/ffs/remaining_life.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -58367,7 +58392,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -58385,11 +58413,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "HAC growth with Eq. 9F.174 between Kth and KIC-H.",
+      "remaining": "Statements recorded with every crack-growth-law result; the VIII-3, XI, RSE-M and NASGRO data sets are stated, not reproduced.",
       "implementation_files": [
-        "backend/ffs/remaining_life.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -58399,7 +58430,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -58417,11 +58451,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Corrosion fatigue with environment constants and an optional superimposed stress-corrosion term per cycle (combination TCF + SCF, project model EDR-C33).",
+      "remaining": "Statements recorded with every crack-growth-law result; the VIII-3, XI, RSE-M and NASGRO data sets are stated, not reproduced.",
       "implementation_files": [
-        "backend/ffs/remaining_life.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -58431,7 +58468,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -58449,10 +58489,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The assessment engine keeps its Paris, threshold, modified-Paris and Walker laws; the temperature-adjusted forms are in the helper tool.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -58461,7 +58506,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_paris_threshold_temperature_and_welded_forms_by_hand",
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_walker_forms_agree",
+        "tests/test_crack_growth.py::LawTests::test_rates_and_thresholds"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -58479,10 +58529,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every crack-growth-law result; the VIII-3, XI, RSE-M and NASGRO data sets are stated, not reproduced.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -58491,7 +58546,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -58509,11 +58567,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Paris equation with and without threshold (9F.134-9F.136); the temperature-adjusted form (9F.137-9F.139) remains.",
+      "remaining": "The assessment engine keeps its Paris, threshold, modified-Paris and Walker laws; the temperature-adjusted forms are in the helper tool.",
       "implementation_files": [
-        "backend/ffs/crack_growth.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -58524,6 +58585,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_paris_threshold_temperature_and_welded_forms_by_hand",
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_walker_forms_agree",
+        "tests/test_crack_growth.py::LawTests::test_rates_and_thresholds"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -58541,11 +58607,14 @@
       "parent_clause": "9F.5.2.2",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Used in the constant-amplitude growth calculator; variable amplitude, environment and remaining-life acceptance (9.5) remain.",
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
       "implementation_files": [
-        "backend/ffs/crack_growth.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -58557,8 +58626,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_crack_growth.py",
-        "docs/CRACK_GROWTH_INCREMENT.md"
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_paris_threshold_temperature_and_welded_forms_by_hand",
+        "tests/test_crack_growth.py::LawTests::test_rates_and_thresholds"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -58581,11 +58650,14 @@
       "parent_clause": "9F.5.2.2",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Used in the constant-amplitude growth calculator; variable amplitude, environment and remaining-life acceptance (9.5) remain.",
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
       "implementation_files": [
-        "backend/ffs/crack_growth.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -58597,8 +58669,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_crack_growth.py",
-        "docs/CRACK_GROWTH_INCREMENT.md"
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_paris_threshold_temperature_and_welded_forms_by_hand",
+        "tests/test_crack_growth.py::LawTests::test_rates_and_thresholds"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -58622,11 +58694,14 @@
       "located_by": "body",
       "definition_pdf_page": 922,
       "work_package": "9F-MATERIALS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Used in the constant-amplitude growth calculator; variable amplitude, environment and remaining-life acceptance (9.5) remain.",
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
       "implementation_files": [
-        "backend/ffs/crack_growth.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -58638,8 +58713,8 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_crack_growth.py",
-        "docs/CRACK_GROWTH_INCREMENT.md"
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_paris_threshold_temperature_and_welded_forms_by_hand",
+        "tests/test_crack_growth.py::LawTests::test_rates_and_thresholds"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -58661,10 +58736,15 @@
       "parent_clause": "9F.5.2.2",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -58674,7 +58754,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_paris_threshold_temperature_and_welded_forms_by_hand",
+        "tests/test_crack_growth.py::LawTests::test_rates_and_thresholds"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -58696,10 +58780,15 @@
       "located_by": "body",
       "definition_pdf_page": 922,
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -58709,7 +58798,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_paris_threshold_temperature_and_welded_forms_by_hand",
+        "tests/test_crack_growth.py::LawTests::test_rates_and_thresholds"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -58727,11 +58820,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Modified Paris equation for welded joints (9F.140/9F.141); the temperature-adjusted form (9F.142/9F.143) remains.",
+      "remaining": "The assessment engine keeps its Paris, threshold, modified-Paris and Walker laws; the temperature-adjusted forms are in the helper tool.",
       "implementation_files": [
-        "backend/ffs/crack_growth.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -58742,6 +58838,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_paris_threshold_temperature_and_welded_forms_by_hand",
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_walker_forms_agree",
+        "tests/test_crack_growth.py::LawTests::test_rates_and_thresholds"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -58759,11 +58860,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Walker equation (9F.144-9F.146) with a constant threshold option.",
+      "remaining": "The assessment engine keeps its Paris, threshold, modified-Paris and Walker laws; the temperature-adjusted forms are in the helper tool.",
       "implementation_files": [
-        "backend/ffs/crack_growth.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -58774,6 +58878,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_paris_threshold_temperature_and_welded_forms_by_hand",
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_walker_forms_agree",
+        "tests/test_crack_growth.py::LawTests::test_rates_and_thresholds"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -58792,10 +58901,15 @@
       "located_by": "body",
       "definition_pdf_page": 901,
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -58805,7 +58919,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_paris_threshold_temperature_and_welded_forms_by_hand",
+        "tests/test_crack_growth.py::LawTests::test_rates_and_thresholds"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -58824,11 +58942,14 @@
       "parent_clause": "9F.5.2.3",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Used in the constant-amplitude growth calculator; variable amplitude, environment and remaining-life acceptance (9.5) remain.",
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
       "implementation_files": [
-        "backend/ffs/crack_growth.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -58840,8 +58961,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_crack_growth.py",
-        "docs/CRACK_GROWTH_INCREMENT.md"
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_paris_threshold_temperature_and_welded_forms_by_hand",
+        "tests/test_crack_growth.py::LawTests::test_rates_and_thresholds"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -58863,11 +58984,14 @@
       "located_by": "body",
       "definition_pdf_page": 920,
       "work_package": "9F-MATERIALS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Used in the constant-amplitude growth calculator; variable amplitude, environment and remaining-life acceptance (9.5) remain.",
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
       "implementation_files": [
-        "backend/ffs/crack_growth.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -58879,8 +59003,8 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_crack_growth.py",
-        "docs/CRACK_GROWTH_INCREMENT.md"
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_paris_threshold_temperature_and_welded_forms_by_hand",
+        "tests/test_crack_growth.py::LawTests::test_rates_and_thresholds"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -58900,10 +59024,15 @@
       "parent_clause": "9F.5.2.3",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -58913,7 +59042,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_paris_threshold_temperature_and_welded_forms_by_hand",
+        "tests/test_crack_growth.py::LawTests::test_rates_and_thresholds"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -58931,10 +59064,15 @@
       "parent_clause": "9F.5.2.3",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -58944,7 +59082,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_paris_threshold_temperature_and_welded_forms_by_hand",
+        "tests/test_crack_growth.py::LawTests::test_rates_and_thresholds"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -58962,11 +59104,14 @@
       "parent_clause": "9F.5.2.4",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Used in the constant-amplitude growth calculator; variable amplitude, environment and remaining-life acceptance (9.5) remain.",
+      "remaining": "The three printed ΔK_eff forms are reported together and agree for K_max = ΔK/(1 − R).",
       "implementation_files": [
-        "backend/ffs/crack_growth.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -58978,8 +59123,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_crack_growth.py",
-        "docs/CRACK_GROWTH_INCREMENT.md"
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_walker_forms_agree",
+        "tests/test_crack_growth.py::LawTests::test_rates_and_thresholds"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -59000,11 +59145,14 @@
       "located_by": "body",
       "definition_pdf_page": 901,
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Used in the constant-amplitude growth calculator; variable amplitude, environment and remaining-life acceptance (9.5) remain.",
+      "remaining": "The three printed ΔK_eff forms are reported together and agree for K_max = ΔK/(1 − R).",
       "implementation_files": [
-        "backend/ffs/crack_growth.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -59016,8 +59164,8 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_crack_growth.py",
-        "docs/CRACK_GROWTH_INCREMENT.md"
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_walker_forms_agree",
+        "tests/test_crack_growth.py::LawTests::test_rates_and_thresholds"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -59038,11 +59186,14 @@
       "parent_clause": "9F.5.2.4",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Used in the constant-amplitude growth calculator; variable amplitude, environment and remaining-life acceptance (9.5) remain.",
+      "remaining": "The three printed ΔK_eff forms are reported together and agree for K_max = ΔK/(1 − R).",
       "implementation_files": [
-        "backend/ffs/crack_growth.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -59054,8 +59205,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_crack_growth.py",
-        "docs/CRACK_GROWTH_INCREMENT.md"
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_walker_forms_agree",
+        "tests/test_crack_growth.py::LawTests::test_rates_and_thresholds"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -59075,10 +59226,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Evaluated at an entered ΔK in the helper tool only; NASGRO closure f entered; the Collipriest factor a is an input (EDR-C128).",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59087,7 +59243,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_bilinear_and_trilinear_stages",
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_forman_nasgro_and_collipriest_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59105,10 +59265,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Evaluated at an entered ΔK in the helper tool only; NASGRO closure f entered; the Collipriest factor a is an input (EDR-C128).",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59117,7 +59282,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_bilinear_and_trilinear_stages",
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_forman_nasgro_and_collipriest_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59135,10 +59304,15 @@
       "parent_clause": "9F.5.2.4",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "The three printed ΔK_eff forms are reported together and agree for K_max = ΔK/(1 − R).",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59148,7 +59322,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_walker_forms_agree",
+        "tests/test_crack_growth.py::LawTests::test_rates_and_thresholds"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59166,10 +59344,15 @@
       "parent_clause": "9F.5.2.4",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "The three printed ΔK_eff forms are reported together and agree for K_max = ΔK/(1 − R).",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59179,7 +59362,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_walker_forms_agree",
+        "tests/test_crack_growth.py::LawTests::test_rates_and_thresholds"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59197,10 +59384,15 @@
       "parent_clause": "9F.5.2.5",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59210,7 +59402,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_bilinear_and_trilinear_stages"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59228,10 +59423,15 @@
       "parent_clause": "9F.5.2.5",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59241,7 +59441,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_bilinear_and_trilinear_stages"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59259,10 +59462,15 @@
       "parent_clause": "9F.5.2.5",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59272,7 +59480,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_bilinear_and_trilinear_stages"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59291,10 +59502,15 @@
       "located_by": "body",
       "definition_pdf_page": 902,
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Collipriest 9F.155 as printed with its undefined factor a (input, default 1); recorded for review (EDR-C128).",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59304,7 +59520,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_forman_nasgro_and_collipriest_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59322,10 +59541,15 @@
       "parent_clause": "9F.5.2.6",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Collipriest 9F.155 as printed with its undefined factor a (input, default 1); recorded for review (EDR-C128).",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59335,7 +59559,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_forman_nasgro_and_collipriest_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59353,10 +59580,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Evaluated at an entered ΔK in the helper tool only; NASGRO closure f entered; the Collipriest factor a is an input (EDR-C128).",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59365,7 +59597,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_bilinear_and_trilinear_stages",
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_forman_nasgro_and_collipriest_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59383,10 +59619,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Evaluated at an entered ΔK in the helper tool only; NASGRO closure f entered; the Collipriest factor a is an input (EDR-C128).",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59395,7 +59636,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_bilinear_and_trilinear_stages",
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_forman_nasgro_and_collipriest_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59413,10 +59658,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every crack-growth-law result; the VIII-3, XI, RSE-M and NASGRO data sets are stated, not reproduced.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59425,7 +59675,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59444,10 +59697,15 @@
       "located_by": "body",
       "definition_pdf_page": 903,
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Collipriest 9F.155 as printed with its undefined factor a (input, default 1); recorded for review (EDR-C128).",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59457,7 +59715,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_forman_nasgro_and_collipriest_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59476,10 +59737,15 @@
       "located_by": "body",
       "definition_pdf_page": 903,
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Collipriest 9F.155 as printed with its undefined factor a (input, default 1); recorded for review (EDR-C128).",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59489,7 +59755,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_forman_nasgro_and_collipriest_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59507,10 +59776,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every crack-growth-law result; the VIII-3, XI, RSE-M and NASGRO data sets are stated, not reproduced.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59519,7 +59793,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59537,10 +59814,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every crack-growth-law result; the VIII-3, XI, RSE-M and NASGRO data sets are stated, not reproduced.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59549,7 +59831,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59567,10 +59852,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every crack-growth-law result; the VIII-3, XI, RSE-M and NASGRO data sets are stated, not reproduced.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59579,7 +59869,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59597,10 +59890,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every crack-growth-law result; the VIII-3, XI, RSE-M and NASGRO data sets are stated, not reproduced.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59609,7 +59907,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59627,10 +59928,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every crack-growth-law result; the VIII-3, XI, RSE-M and NASGRO data sets are stated, not reproduced.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59639,7 +59945,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59657,11 +59966,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Table 9F.4/9F.4M Barsom upper-bound constants available as presets.",
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
       "implementation_files": [
-        "backend/ffs/crack_growth.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -59671,7 +59983,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_crack_growth.py::LawTests::test_presets_match_printed_tables_and_convert_consistently",
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_tables_9f_6_to_9f_9_and_the_existing_presets"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59689,11 +60005,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Table 9F.5/9F.5M welded-joint constants available as presets.",
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
       "implementation_files": [
-        "backend/ffs/crack_growth.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -59703,7 +60022,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_crack_growth.py::LawTests::test_presets_match_printed_tables_and_convert_consistently",
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_tables_9f_6_to_9f_9_and_the_existing_presets"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59721,10 +60044,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Tables 9F.6–9F.8 listed; the Table 9F.6 US/SI comment difference is recorded (EDR-C128).",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59733,7 +60061,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_tables_9f_6_to_9f_9_and_the_existing_presets"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59751,10 +60082,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Tables 9F.6–9F.8 listed; the Table 9F.6 US/SI comment difference is recorded (EDR-C128).",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59763,7 +60099,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_tables_9f_6_to_9f_9_and_the_existing_presets"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59781,10 +60120,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Printed in SI only; refused in US units; Table 9F.9 listed with the 1.51-11 misprint read as 1.51E-11.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59793,7 +60137,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_pipeline_crude_oil_9f_156_to_9f_169",
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_tables_9f_6_to_9f_9_and_the_existing_presets"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59812,10 +60160,15 @@
       "located_by": "body",
       "definition_pdf_page": 905,
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59825,7 +60178,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_pipeline_crude_oil_9f_156_to_9f_169"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59843,10 +60199,15 @@
       "parent_clause": "9F.5.3.9",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59856,7 +60217,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_pipeline_crude_oil_9f_156_to_9f_169"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59874,10 +60238,15 @@
       "parent_clause": "9F.5.3.9",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59887,7 +60256,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_pipeline_crude_oil_9f_156_to_9f_169"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59906,10 +60278,15 @@
       "located_by": "body",
       "definition_pdf_page": 905,
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59919,7 +60296,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_pipeline_crude_oil_9f_156_to_9f_169"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59937,10 +60317,15 @@
       "parent_clause": "9F.5.3.9",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59950,7 +60335,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_pipeline_crude_oil_9f_156_to_9f_169"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59968,10 +60356,15 @@
       "parent_clause": "9F.5.3.9",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59981,7 +60374,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_pipeline_crude_oil_9f_156_to_9f_169"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59999,10 +60395,15 @@
       "parent_clause": "9F.5.3.9",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60012,7 +60413,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_pipeline_crude_oil_9f_156_to_9f_169"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60030,10 +60434,15 @@
       "parent_clause": "9F.5.3.9",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60043,7 +60452,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_pipeline_crude_oil_9f_156_to_9f_169"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60062,10 +60474,15 @@
       "located_by": "body",
       "definition_pdf_page": 905,
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60075,7 +60492,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_pipeline_crude_oil_9f_156_to_9f_169"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60093,10 +60513,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every crack-growth-law result; the VIII-3, XI, RSE-M and NASGRO data sets are stated, not reproduced.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60105,7 +60530,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60123,10 +60551,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "R < 0.5 applicability warned, not enforced.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60135,7 +60568,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_b31_12_hydrogen_9f_170_and_table_9f_10"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60153,10 +60589,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "R < 0.5 applicability warned, not enforced.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60165,7 +60606,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_b31_12_hydrogen_9f_170_and_table_9f_10"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60183,10 +60627,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every crack-growth-law result; the VIII-3, XI, RSE-M and NASGRO data sets are stated, not reproduced.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60195,7 +60644,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60213,11 +60665,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eqs. 9F.171-9F.174 in the remaining-life workflow; data selection (9F.5.6) is the engineer's.",
+      "remaining": "Helper evaluation at an entered K; the remaining-life engine integrates the same laws (EDR-C32 to EDR-C35).",
       "implementation_files": [
-        "backend/ffs/remaining_life.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -60228,6 +60683,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_time_dependent_laws_9f_171_to_9f_174",
+        "tests/test_remaining_life.py::RemainingLifeTest::test_eq_9f172_matches_the_closed_form",
+        "tests/test_remaining_life.py::RemainingLifeTest::test_hac_stops_at_kic_h"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60245,10 +60705,15 @@
       "parent_clause": "9F.5.3.9",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60258,7 +60723,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_pipeline_crude_oil_9f_156_to_9f_169"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60276,10 +60744,15 @@
       "parent_clause": "9F.5.3.9",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60289,7 +60762,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_pipeline_crude_oil_9f_156_to_9f_169"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60307,10 +60783,15 @@
       "parent_clause": "9F.5.3.9",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60320,7 +60801,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_pipeline_crude_oil_9f_156_to_9f_169"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60338,10 +60822,15 @@
       "parent_clause": "9F.5.3.9",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60351,7 +60840,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_pipeline_crude_oil_9f_156_to_9f_169"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60370,10 +60862,15 @@
       "located_by": "body",
       "definition_pdf_page": 906,
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60383,7 +60880,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_pipeline_crude_oil_9f_156_to_9f_169"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60401,10 +60901,15 @@
       "parent_clause": "9F.5.4.1",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60414,7 +60919,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_b31_12_hydrogen_9f_170_and_table_9f_10"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60433,11 +60941,14 @@
       "parent_clause": "9F.5.5",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Used in the 9.5.1 remaining-life workflow; data selection (9F.5.6), unit conversion (9F.5.7) and independent review of the K definition (EDR-C32) and limits (EDR-C34) remain.",
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
       "implementation_files": [
-        "backend/ffs/remaining_life.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -60449,8 +60960,11 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_remaining_life.py",
-        "docs/REMAINING_LIFE_INCREMENT.md"
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_time_dependent_laws_9f_171_to_9f_174",
+        "tests/test_remaining_life.py::RemainingLifeTest::test_eq_9f172_matches_the_closed_form",
+        "tests/test_remaining_life.py::RemainingLifeTest::test_eq_9f173_constant_rate_and_threshold",
+        "tests/test_remaining_life.py::RemainingLifeTest::test_eq_9f171_with_n_zero_equals_9f173",
+        "tests/test_remaining_life.py::RemainingLifeTest::test_hac_stops_at_kic_h"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -60471,11 +60985,14 @@
       "parent_clause": "9F.5.5",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Used in the 9.5.1 remaining-life workflow; data selection (9F.5.6), unit conversion (9F.5.7) and independent review of the K definition (EDR-C32) and limits (EDR-C34) remain.",
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
       "implementation_files": [
-        "backend/ffs/remaining_life.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -60487,8 +61004,11 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_remaining_life.py",
-        "docs/REMAINING_LIFE_INCREMENT.md"
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_time_dependent_laws_9f_171_to_9f_174",
+        "tests/test_remaining_life.py::RemainingLifeTest::test_eq_9f172_matches_the_closed_form",
+        "tests/test_remaining_life.py::RemainingLifeTest::test_eq_9f173_constant_rate_and_threshold",
+        "tests/test_remaining_life.py::RemainingLifeTest::test_eq_9f171_with_n_zero_equals_9f173",
+        "tests/test_remaining_life.py::RemainingLifeTest::test_hac_stops_at_kic_h"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -60508,10 +61028,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every crack-growth-law result; the VIII-3, XI, RSE-M and NASGRO data sets are stated, not reproduced.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60520,7 +61045,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60538,10 +61066,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "F_A = 25.4 and F_B = 1.0988 between the US and SI systems; other unit pairs are not offered.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60550,7 +61083,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_unit_conversion_reproduces_the_printed_table_pairs"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60568,10 +61104,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "F_A = 25.4 and F_B = 1.0988 between the US and SI systems; other unit pairs are not offered.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60580,7 +61121,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_unit_conversion_reproduces_the_printed_table_pairs"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60598,10 +61142,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "F_A = 25.4 and F_B = 1.0988 between the US and SI systems; other unit pairs are not offered.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60610,7 +61159,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_unit_conversion_reproduces_the_printed_table_pairs"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60628,11 +61180,14 @@
       "parent_clause": "9F.5.5",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Used in the 9.5.1 remaining-life workflow; data selection (9F.5.6), unit conversion (9F.5.7) and independent review of the K definition (EDR-C32) and limits (EDR-C34) remain.",
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
       "implementation_files": [
-        "backend/ffs/remaining_life.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -60644,8 +61199,11 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_remaining_life.py",
-        "docs/REMAINING_LIFE_INCREMENT.md"
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_time_dependent_laws_9f_171_to_9f_174",
+        "tests/test_remaining_life.py::RemainingLifeTest::test_eq_9f172_matches_the_closed_form",
+        "tests/test_remaining_life.py::RemainingLifeTest::test_eq_9f173_constant_rate_and_threshold",
+        "tests/test_remaining_life.py::RemainingLifeTest::test_eq_9f171_with_n_zero_equals_9f173",
+        "tests/test_remaining_life.py::RemainingLifeTest::test_hac_stops_at_kic_h"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -60665,11 +61223,14 @@
       "parent_clause": "9F.5.5",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Used in the 9.5.1 remaining-life workflow; data selection (9F.5.6), unit conversion (9F.5.7) and independent review of the K definition (EDR-C32) and limits (EDR-C34) remain.",
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
       "implementation_files": [
-        "backend/ffs/remaining_life.py"
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -60681,8 +61242,11 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_remaining_life.py",
-        "docs/REMAINING_LIFE_INCREMENT.md"
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_time_dependent_laws_9f_171_to_9f_174",
+        "tests/test_remaining_life.py::RemainingLifeTest::test_eq_9f172_matches_the_closed_form",
+        "tests/test_remaining_life.py::RemainingLifeTest::test_eq_9f173_constant_rate_and_threshold",
+        "tests/test_remaining_life.py::RemainingLifeTest::test_eq_9f171_with_n_zero_equals_9f173",
+        "tests/test_remaining_life.py::RemainingLifeTest::test_hac_stops_at_kic_h"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -60702,10 +61266,15 @@
       "parent_clause": "9F.5.7.1",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60715,7 +61284,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_unit_conversion_reproduces_the_printed_table_pairs"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60734,10 +61306,15 @@
       "located_by": "body",
       "definition_pdf_page": 907,
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60747,7 +61324,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_unit_conversion_reproduces_the_printed_table_pairs"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60765,10 +61345,15 @@
       "parent_clause": "9F.5.7.2",
       "located_by": "body",
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60778,7 +61363,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_unit_conversion_reproduces_the_printed_table_pairs"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60822,10 +61410,15 @@
       "located_by": "body",
       "definition_pdf_page": 908,
       "work_package": "9F-GROWTH-DATA",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60835,7 +61428,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_unit_conversion_reproduces_the_printed_table_pairs"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -61229,10 +61825,15 @@
       "parent_clause": "9F.8",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Transcribed from the rendered pages (PDF 921–928) and checked US ↔ SI through Eq. 9F.176; independent transcription check remains.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -61241,7 +61842,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_tables_9f_6_to_9f_9_and_the_existing_presets",
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_b31_12_hydrogen_9f_170_and_table_9f_10"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -61259,10 +61864,15 @@
       "parent_clause": "9F.8",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Transcribed from the rendered pages (PDF 921–928) and checked US ↔ SI through Eq. 9F.176; independent transcription check remains.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -61271,7 +61881,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_tables_9f_6_to_9f_9_and_the_existing_presets",
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_b31_12_hydrogen_9f_170_and_table_9f_10"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -61289,10 +61903,15 @@
       "parent_clause": "9F.8",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Transcribed from the rendered pages (PDF 921–928) and checked US ↔ SI through Eq. 9F.176; independent transcription check remains.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -61301,7 +61920,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_tables_9f_6_to_9f_9_and_the_existing_presets",
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_b31_12_hydrogen_9f_170_and_table_9f_10"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -61319,10 +61942,15 @@
       "parent_clause": "9F.8",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Transcribed from the rendered pages (PDF 921–928) and checked US ↔ SI through Eq. 9F.176; independent transcription check remains.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -61331,7 +61959,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_tables_9f_6_to_9f_9_and_the_existing_presets",
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_b31_12_hydrogen_9f_170_and_table_9f_10"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -61349,10 +61981,15 @@
       "parent_clause": "9F.8",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Transcribed from the rendered pages (PDF 921–928) and checked US ↔ SI through Eq. 9F.176; independent transcription check remains.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -61361,7 +61998,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_tables_9f_6_to_9f_9_and_the_existing_presets",
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_b31_12_hydrogen_9f_170_and_table_9f_10"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -61379,10 +62020,15 @@
       "parent_clause": "9F.8",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Transcribed from the rendered pages (PDF 921–928) and checked US ↔ SI through Eq. 9F.176; independent transcription check remains.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -61391,7 +62037,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_tables_9f_6_to_9f_9_and_the_existing_presets",
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_b31_12_hydrogen_9f_170_and_table_9f_10"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -61409,10 +62059,15 @@
       "parent_clause": "9F.8",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Transcribed from the rendered pages (PDF 921–928) and checked US ↔ SI through Eq. 9F.176; independent transcription check remains.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -61421,7 +62076,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_tables_9f_6_to_9f_9_and_the_existing_presets",
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_b31_12_hydrogen_9f_170_and_table_9f_10"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -61439,10 +62098,15 @@
       "parent_clause": "9F.8",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Transcribed from the rendered pages (PDF 921–928) and checked US ↔ SI through Eq. 9F.176; independent transcription check remains.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -61451,7 +62115,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_tables_9f_6_to_9f_9_and_the_existing_presets",
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_b31_12_hydrogen_9f_170_and_table_9f_10"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -61469,10 +62137,15 @@
       "parent_clause": "9F.8",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Transcribed from the rendered pages (PDF 921–928) and checked US ↔ SI through Eq. 9F.176; independent transcription check remains.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -61481,7 +62154,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_tables_9f_6_to_9f_9_and_the_existing_presets",
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_b31_12_hydrogen_9f_170_and_table_9f_10"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -61499,10 +62176,15 @@
       "parent_clause": "9F.8",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Transcribed from the rendered pages (PDF 921–928) and checked US ↔ SI through Eq. 9F.176; independent transcription check remains.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -61511,7 +62193,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_tables_9f_6_to_9f_9_and_the_existing_presets",
+        "tests/test_annex9f3_coverage.py::DataAndEnvironmentTests::test_b31_12_hydrogen_9f_170_and_table_9f_10"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -61835,10 +62521,16 @@
       "parent_clause": "9F.9",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Drawn as da/dN against ΔK (log-log) for the entered law and R (Figure 9F.7 convention).",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py",
+        "web/app.js"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -61847,7 +62539,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -61865,10 +62560,15 @@
       "parent_clause": "9F.9",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The SCC/HAC and corrosion-fatigue behaviours are stated (9F.5.1.2–9F.5.1.4); the schematics are not drawn.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -61877,7 +62577,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -61895,10 +62598,15 @@
       "parent_clause": "9F.9",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The SCC/HAC and corrosion-fatigue behaviours are stated (9F.5.1.2–9F.5.1.4); the schematics are not drawn.",
+      "implementation_files": [
+        "backend/ffs/growth_laws_9f5.py",
+        "backend/ffs/crack_growth.py",
+        "backend/ffs/remaining_life.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -61907,7 +62615,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f3_coverage.py::TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"

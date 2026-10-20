@@ -763,6 +763,66 @@ function bindTe(){
     state.teResult=await api('/api/toughness-estimation',{method:'POST',body:JSON.stringify(body)});render();status('Toughness estimation helpers calculated · nothing evaluated');
   });
 }
+function glForm(){
+  const i=state.inputs;
+  if(!state.glForm)state.glForm={unit_system:i.unit_system,use_cyclic:true,law:'paris_threshold',delta_k:20,r:0.1,k_max:null,c:i.unit_system==='SI'?6.89e-9:3.6e-10,n:3,threshold:i.unit_system==='SI'?2.0:1.8,modulus_ratio:1.0,walker_m:0.5,
+    c1:null,n1:null,c2:null,n2:null,c3:null,n3:null,transition_1:null,transition_2:null,forman_m:0.5,p:0.5,q:0.5,k_ic:null,closure_f:0.3,collipriest_a:1.0,crude:'sweet',h2s_ppm:null,
+    use_time:false,equation:'9F.171',t_k:30,d:null,t_n:2,t_hours:0,k_threshold:0,k_upper:null,use_conv:false,conv_kind:'cyclic',direction:'US_to_SI',conv_c:3.6e-10,conv_n:3,include_tables:false,source:''};
+  return state.glForm;
+}
+function glView(){
+  const f=glForm(),r=state.glResult,si=f.unit_system==='SI',K=si?'MPa√m':'ksi√in',RT=si?'mm/cycle':'in/cycle';
+  const num=(k,label,unit)=>`<div><label for="gl-${k}">${esc(label)}${unit?` (${esc(unit)})`:''}</label><input id="gl-${k}" data-gl="${k}" type="number" step="any" value="${f[k]??''}"></div>`;
+  const sel=(k,label,options)=>`<div><label for="gl-${k}">${esc(label)}</label><select id="gl-${k}" data-gl-select="${k}">${options.map(([v,l])=>`<option value="${v}" ${String(f[k])===v?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`;
+  const chk=(k,label)=>`<div class="wide"><label class="inline-check" for="gl-${k}"><input type="checkbox" id="gl-${k}" data-gl-check="${k}" ${f[k]?'checked':''}> ${esc(label)}</label></div>`;
+  const L=f.law,cn=['paris','paris_threshold','paris_temperature','modified_paris','modified_paris_temperature','walker','modified_forman','nasgro','collipriest'].includes(L);
+  const th=['paris_threshold','paris_temperature','modified_paris','modified_paris_temperature','walker','modified_forman','nasgro','collipriest','bilinear','trilinear'].includes(L);
+  const cyc=f.use_cyclic?`${sel('law','Law',[['paris','Paris (9F.134)'],['paris_threshold','Paris with threshold (9F.135/9F.136)'],['paris_temperature','Paris, temperature adjusted (9F.137–9F.139)'],['modified_paris','Modified Paris, welded joints (9F.140/9F.141)'],['modified_paris_temperature','Modified Paris, temperature adjusted (9F.142/9F.143)'],['walker','Walker (9F.144–9F.148)'],['bilinear','Bilinear (9F.149/9F.150)'],['trilinear','Trilinear (9F.149–9F.151)'],['modified_forman','Modified Forman (9F.152/9F.153)'],['nasgro','NASGRO (9F.154)'],['collipriest','Collipriest (9F.155)'],['pipeline_crude','Pipeline steel in crude oil (9F.156–9F.169, SI)'],['b31_12_hydrogen','B31.12 gaseous hydrogen (9F.170, Table 9F.10)']])}
+    ${num('delta_k','ΔK',K)}${num('r','R = K_min/K_max','')}${num('k_max','K_max (blank = ΔK/(1 − R))',K)}${cn?`${num('c','C',`${RT}·(${K})^−n`)}${num('n','n','')}`:''}${th?num('threshold','ΔK_th',K):''}
+    ${['paris_temperature','modified_paris_temperature'].includes(L)?num('modulus_ratio','E_y/E_yT (9F.139, ≥ 1)',''):''}${L==='walker'?num('walker_m','Walker m',''):''}
+    ${['bilinear','trilinear'].includes(L)?`${num('c1','C1','')}${num('n1','n1','')}${num('c2','C2','')}${num('n2','n2','')}${num('transition_1','ΔK_tran,1',K)}`:''}${L==='trilinear'?`${num('c3','C3','')}${num('n3','n3','')}${num('transition_2','ΔK_tran,2',K)}`:''}
+    ${['modified_forman','nasgro','collipriest'].includes(L)?num('k_ic','K_IC',K):''}${L==='modified_forman'?`${num('forman_m','m_F','')}${num('p','p','')}${num('q','q','')}`:''}${L==='nasgro'?`${num('closure_f','Closure f','')}${num('p','p','')}${num('q','q','')}`:''}${L==='collipriest'?num('collipriest_a','a (printed factor, 1 = none)',''):''}
+    ${L==='pipeline_crude'?`${sel('crude','Crude oil',[['sweet','Sweet (no H₂S)'],['sour','Sour (with H₂S)']])}${f.crude==='sour'?num('h2s_ppm','H₂S concentration','ppm'):''}`:''}`:'';
+  const tm=f.use_time?`${sel('equation','Law',[['9F.171','SCC: da/dt = D1·K^n1 (9F.171)'],['9F.172','SCC: da/dt = D2·t^n2 (9F.172)'],['9F.173','SCC: da/dt = D3 (9F.173)'],['9F.174','HAC: da/dt = D·K^n (9F.174)']])}${num('t_k','K',K)}${num('d','D',si?'mm/h':'in/h')}${['9F.173'].includes(f.equation)?'':num('t_n','n','')}${f.equation==='9F.172'?num('t_hours','t','h'):''}${num('k_threshold','K_th',K)}${num('k_upper',f.equation==='9F.174'?'K_IC-H':'K_IC',K)}`:'';
+  const cv=f.use_conv?`${sel('conv_kind','Law type',[['cyclic','Cyclic (9F.175/9F.176)'],['time','Time dependent (9F.177/9F.178)']])}${sel('direction','Direction',[['US_to_SI','US → SI'],['SI_to_US','SI → US']])}${num('conv_c','C_A','')}${num('conv_n','n','')}`:'';
+  return `<div class="assessment-grid"><div class="card"><div class="card-head"><h2>Crack growth laws · Annex 9F.5</h2><span class="chip amber">HELPERS · NO FFS DISPOSITION</span></div><div class="card-body basis-form">
+    <div class="plain-note"><p class="method-line">Every printed fatigue, pipeline, hydrogen and stress-corrosion crack growth law evaluated at an entered ΔK or K, the printed data sets (Tables 9F.4–9F.10) and the unit conversion of constants. Nothing here sets the growth used in a remaining-life assessment.</p><details class="method-notes"><summary>Method notes &amp; limitations</summary><p>9F.5.2 Paris (9F.134–9F.139), modified Paris for welds (9F.140–9F.143), Walker (9F.144–9F.148 with the three ΔK_eff forms compared), bilinear and trilinear (9F.149–9F.151), Modified Forman (9F.152/9F.153), NASGRO (9F.154, closure f entered), Collipriest (9F.155 as printed with its factor a); 9F.5.3.9 pipeline steels in crude oil (9F.156–9F.169); 9F.5.4.1 B31.12 hydrogen (9F.170, Table 9F.10); 9F.5.5 SCC/HAC (9F.171–9F.174); 9F.5.7 conversion (9F.175–9F.178); Tables 9F.4–9F.10 listed. The Figure 9F.7 convention (da/dN against ΔK, log-log) is drawn for the entered cyclic law. VIII-3, XI, RSE-M and NASGRO data sets are stated, not reproduced (EDR-C128).</p></details></div>
+    <div class="field-grid">${sel('unit_system','Units',[['US','US customary'],['SI','SI']])}${chk('use_cyclic','Cyclic law (9F.5.2, 9F.5.3.9, 9F.5.4.1)')}${cyc}${chk('use_time','Time-dependent law (9F.5.5)')}${tm}${chk('use_conv','Unit conversion of C (9F.5.7)')}${cv}${chk('include_tables','List the data tables 9F.4–9F.10')}
+    <div class="wide"><label for="gl-source">Input source / notes</label><input id="gl-source" data-gl="source" maxlength="2000" value="${esc(f.source||'')}"></div></div>
+    <div class="method-actions"><button type="button" id="gl-run" class="button primary">Calculate</button><button type="button" id="gl-from-assessment" class="button">Use assessment inputs</button></div></div></div>
+    <div class="column-stack"><div class="card" id="gl-result"><div class="card-head"><h2>Result</h2><span class="chip">${r?'CALCULATED':'NOT CALCULATED'}</span></div>${r?glResult(r,f)+toolSaveBar('laws'):'<div class="empty-result">Tick the blocks you need, enter their inputs, then calculate.</div>'}</div></div></div>`;
+}
+function glLogChart(points,xl,yl){
+  const W=430,H=230,Lm=52,R=14,Tm=12,B=34;if(!points.length)return '';
+  const xs=points.map(p=>Math.log10(p.delta_k)),ys=points.map(p=>Math.log10(p.rate));const xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys);
+  const x=v=>Lm+(W-Lm-R)*(v-xmin)/((xmax-xmin)||1),y=v=>H-B-(H-Tm-B)*(v-ymin)/((ymax-ymin)||1);
+  return `<svg id="gl-fig-9f7" viewBox="0 0 ${W} ${H}" role="img" aria-label="Figure 9F.7 convention: crack growth rate against stress intensity range, log-log"><rect x="${Lm}" y="${Tm}" width="${W-Lm-R}" height="${H-Tm-B}" fill="none" stroke="#d2d2d7"/><polyline fill="none" stroke="#0a66ff" stroke-width="2" points="${xs.map((v,i)=>`${x(v).toFixed(1)},${y(ys[i]).toFixed(1)}`).join(' ')}"/><g font-size="9" font-family="sans-serif" fill="#6e6e73"><text x="${W/2}" y="${H-4}" text-anchor="middle">${esc(xl)} (log)</text><text x="${Lm-4}" y="${Tm+4}" text-anchor="end">1e${ymax.toFixed(1)}</text><text x="${Lm-4}" y="${H-B}" text-anchor="end">1e${ymin.toFixed(1)}</text><text x="${Lm}" y="${H-B+12}" text-anchor="middle">${esc(points[0].delta_k.toPrecision(2))}</text><text x="${W-R}" y="${H-B+12}" text-anchor="middle">${esc(points[points.length-1].delta_k.toPrecision(2))}</text></g></svg>`;
+}
+function glResult(r,f){
+  const fx=(v,d=4)=>v==null?'—':exact(v,d);let html='<div class="card-body">';
+  if(r.cyclic){const c=r.cyclic;html+=`<p class="plain-note" id="gl-cyclic"><b>${esc(c.law)}:</b> da/dN = ${fx(c.rate,5)} ${esc(c.rate_unit)} at ΔK = ${fx(c.delta_k,4)} ${esc(c.k_unit)}, R = ${c.r}${c.k_max!=null?`, K<sub>max</sub> = ${fx(c.k_max,4)}`:''} · Eqs. ${esc(c.equations.join(', '))}${c.delta_k_eff!=null?`<br>ΔK<sub>eff</sub> = ${fx(c.delta_k_eff,5)} (9F.145) · ${fx(c.delta_k_eff_9f_147,5)} (9F.147) · ${fx(c.delta_k_eff_9f_148,5)} (9F.148)`:''}${c.r_e!=null?` · R<sub>E</sub> = ${fx(c.r_e,4)}`:''}${c.stage?` · stage ${esc(c.stage)}`:''}${c.delta_k_tran!=null?`<br>C<sub>l</sub> = ${fx(c.c_l,4)}, n<sub>l</sub> = ${c.n_l}, C<sub>u</sub> = ${fx(c.c_u,4)}, n<sub>u</sub> = ${c.n_u}, B = ${c.b}, ΔK<sub>tran</sub> = ${fx(c.delta_k_tran,4)}, ΔK<sub>th</sub> = ${c.threshold}`:''}${c.walker_equivalent_m_w!=null?` · m<sub>w</sub> = −m<sub>F</sub>/n = ${fx(c.walker_equivalent_m_w,4)} (9F.153)`:''}${c.warning?`<br>${esc(c.warning)}`:''}</p><div class="chart-wrap">${glLogChart(c.figure_9f_7,'ΔK','da/dN')}</div>`;}
+  if(r.time_dependent){const t=r.time_dependent;html+=`<p class="plain-note" id="gl-time"><b>Eq. ${esc(t.equation)}:</b> da/dt = ${fx(t.rate,5)} ${esc(t.rate_unit)} at K = ${fx(t.k,4)}${t.t_hours!=null?`, t = ${t.t_hours} h`:''} · ${esc(t.note)}</p>`;}
+  if(r.conversion){const v=r.conversion;html+=`<p class="plain-note" id="gl-conv"><b>Unit conversion (${esc(v.kind)}, ${esc(v.direction.replace('_',' '))}):</b> C<sub>B</sub> = C<sub>A</sub>·F<sub>A</sub>/F<sub>B</sub><sup>n</sup> = ${fx(v.c_a,5)} × ${fx(v.f_a,6)} / ${fx(v.f_b,6)}<sup>${v.n}</sup> = ${fx(v.c_b,5)} (Eqs. ${esc(v.equations.join(', '))})<br>${esc(v.note)}</p>`;}
+  if(r.tables){const t=r.tables;const row=(cells)=>`<tr>${cells.map(x=>`<td class="mono">${esc(String(x??'—'))}</td>`).join('')}</tr>`;
+    html+=`<div class="scroll-table"><table class="trace-table" id="gl-tables"><thead><tr><th>Table</th><th>Row</th><th>C</th><th>n</th><th>ΔK_th / note</th></tr></thead><tbody>${t.table_9f_4_5.map(x=>row([x.table,x.label,x.c,x.n,typeof x.threshold==='string'?x.threshold:x.threshold])).join('')}${t.table_9f_6.map(x=>row(['9F.6',x.label,x.c,x.n,`${x.threshold} · ${x.equations}`])).join('')}${t.table_9f_7.map(x=>row(['9F.7',`${x.label} · R ${x.r_band==='low'?'< 0.5':'≥ 0.5'}`,`C1 ${x.c1_mean} (+2σ ${x.c1_upper}); C2 ${x.c2_mean} (+2σ ${x.c2_upper})`,`n1 ${x.n1}; n2 ${x.n2}`,`tran ${x.transition_mean} (+2σ ${x.transition_upper}); ΔK_th ${x.threshold_9f_8} (9F.8)`])).join('')}${t.table_9f_9.map(x=>row(['9F.9',`${x.source} · ${x.application}`,x.c,x.n,'upper bound'])).join('')}${row(['9F.10','B31.12 (9F.170)',`a1 ${t.table_9f_10.a1}; a2 ${t.table_9f_10.a2}; a3 ${t.table_9f_10.a3}`,`b1 ${t.table_9f_10.b1}; b2 ${t.table_9f_10.b2}; b3 ${t.table_9f_10.b3}`,'R < 0.5'])}</tbody></table></div><p class="plain-note">${t.notes.map(esc).join('<br>')}</p>`;}
+  html+=`<div class="source-note">Eqs. ${esc(r.equations.join(', '))}<br>${r.notes.map(esc).join('<br>')}</div><details class="method-notes" id="gl-guidance"><summary>Annex 9F.5 statements recorded with this result</summary><p>${r.guidance.map(g=>`<b>${esc(g.clause)}</b> ${esc(g.statement)}`).join('<br>')}</p></details></div>`;
+  return html;
+}
+function bindGl(){
+  const f=glForm();
+  document.querySelectorAll('[data-gl]').forEach(el=>el.oninput=()=>{const k=el.dataset.gl;f[k]=(k==='source')?el.value:toolValue(el,f);staleTool('glResult');});
+  document.querySelectorAll('[data-gl-select]').forEach(el=>el.onchange=()=>{f[el.dataset.glSelect]=el.value;state.glResult=null;render();});
+  document.querySelectorAll('[data-gl-check]').forEach(el=>el.onchange=()=>{f[el.dataset.glCheck]=el.checked;state.glResult=null;render();});
+  $('#gl-from-assessment').onclick=()=>{state.glForm=null;state.glResult=null;render();};
+  $('#gl-run').onclick=()=>perform(async()=>{
+    const body={unit_system:f.unit_system,source:f.source||'',include_tables:!!f.include_tables};
+    const opt=(k,v)=>v!=null&&v!==''?{[k]:v}:{};
+    if(f.use_cyclic){body.cyclic={law:f.law,delta_k:f.delta_k,r:f.r??0,...opt('k_max',f.k_max),...opt('c',f.c),...opt('n',f.n),...opt('threshold',f.threshold),modulus_ratio:f.modulus_ratio??1,walker_m:f.walker_m??0,...opt('c1',f.c1),...opt('n1',f.n1),...opt('c2',f.c2),...opt('n2',f.n2),...opt('c3',f.c3),...opt('n3',f.n3),...opt('transition_1',f.transition_1),...opt('transition_2',f.transition_2),forman_m:f.forman_m??0,p:f.p??0,q:f.q??0,...opt('k_ic',f.k_ic),closure_f:f.closure_f??0,collipriest_a:f.collipriest_a??1,crude:f.crude,...opt('h2s_ppm',f.h2s_ppm)};}
+    if(f.use_time){body.time_dependent={equation:f.equation,k:f.t_k,d:f.d,n:f.t_n??0,t_hours:f.t_hours??0,k_threshold:f.k_threshold??0,k_upper:f.k_upper};}
+    if(f.use_conv){body.conversion={kind:f.conv_kind,direction:f.direction,c:f.conv_c,n:f.conv_n};}
+    state.glResult=await api('/api/growth-laws',{method:'POST',body:JSON.stringify(body)});render();status('Crack growth law helpers calculated · nothing evaluated');
+  });
+}
 function lbbView() {
   const f=lbbForm(),u=unitLabels(f.unit_system),r=state.lbbResult,pressure=f.loading==='pressure',area=u.length+'²',circ=f.orientation==='circumferential',force=u.length==='mm'?'N':'lbf',mom=u.length==='mm'?'N·mm':'lbf·in';
   const num=(key,label,unit)=>`<div><label for="lbb-${key}">${esc(label)}${unit?` (${esc(unit)})`:''}</label><input id="lbb-${key}" data-lbb="${key}" type="number" step="any" value="${f[key]??''}"></div>`;
@@ -981,7 +1041,7 @@ function render() {
   if(state.tab!=='studies'&&state.savedOpenBusy)cancelSavedOpen();
   updateHeader();
   document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===state.tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});
-  $('#view').innerHTML=(journeyStrip()+samplePanel()+({assessment:assessmentView,applicability:applicabilityView,basis:basisView,toolruns:toolRunsView,method:methodView,properties:()=>propertiesView()+componentView(),level1:level1View,charpy:chView,estimation:teView,longitudinal:lcView,circumferential:circView,sphere:sphView,plate:plView,hole:phView,embedded:emView,nozzle:nzView,bar:brView,ring:rgView,fillet:fwView,weightfn:wfView,stressanalysis:saView,trace:traceView,compare:compareView,studies:studiesView,remaining:remainingLifeView,coa:coaView,growth:growthView,infinite:infiniteView,throughwall:throughWallView,lbb:lbbView,library:libraryView,plan:planView}[state.tab])());
+  $('#view').innerHTML=(journeyStrip()+samplePanel()+({assessment:assessmentView,applicability:applicabilityView,basis:basisView,toolruns:toolRunsView,method:methodView,properties:()=>propertiesView()+componentView(),level1:level1View,charpy:chView,estimation:teView,laws:glView,longitudinal:lcView,circumferential:circView,sphere:sphView,plate:plView,hole:phView,embedded:emView,nozzle:nzView,bar:brView,ring:rgView,fillet:fwView,weightfn:wfView,stressanalysis:saView,trace:traceView,compare:compareView,studies:studiesView,remaining:remainingLifeView,coa:coaView,growth:growthView,infinite:infiniteView,throughwall:throughWallView,lbb:lbbView,library:libraryView,plan:planView}[state.tab])());
   if (state.tab==='assessment') {bindForm();bindPrimaryProfile();loadFlawFigure();}
   if (state.tab==='applicability') bindApplicability();
   if (state.tab==='basis') bindBasis();
@@ -999,6 +1059,7 @@ function render() {
   if (state.tab==='level1') bindLevel1();
   if (state.tab==='charpy') bindCh();
   if (state.tab==='estimation') bindTe();
+  if (state.tab==='laws') bindGl();
   if (state.tab==='longitudinal') bindLc();
   if (state.tab==='circumferential') bindCirc();
   if (state.tab==='sphere') bindSph();
@@ -3962,7 +4023,7 @@ function bindToolRuns(){
 }
 
 const STALE_TARGETS={multipleFlawResult:['multiple-flaw-result'],growthResult:['growth-result'],throughWallResult:['tw-result'],level1Result:['l1-result'],
-  circResult:['cc-result','cc-figure-card'],lcResult:['lc-result','lc-figure-card'],chResult:['ch-result'],teResult:['te-result'],lbbResult:['lbb-result'],infiniteResult:['inf-result'],coaResult:['coa-result'],sphResult:['sp-result','sp-figure-card'],
+  circResult:['cc-result','cc-figure-card'],lcResult:['lc-result','lc-figure-card'],chResult:['ch-result'],teResult:['te-result'],glResult:['gl-result'],lbbResult:['lbb-result'],infiniteResult:['inf-result'],coaResult:['coa-result'],sphResult:['sp-result','sp-figure-card'],
   plResult:['pl-result','pl-figure-card'],phResult:['ph-result','ph-figure-card'],brResult:['br-result','br-figure-card'],rgResult:['rg-result','rg-figure-card'],fwResult:['fw-result','fw-figure-card'],wfResult:['wf-result','wf-figure-card'],saResult:['sa-result'],nzResult:['nz-result','nz-figure-card'],emResult:['em-result','em-figure-card']};
 function staleTool(key){
   state[key]=null;

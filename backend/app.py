@@ -27,7 +27,7 @@ from .pdf import PDF_VERSION, PdfUnavailable, find_browser, html_to_pdf
 from .rerun import RERUN_VERSION, compare as rerun_compare, rerun_html, summary_rows as rerun_summary
 from .policy import acceptance_refusal, BASIS_FIELDS, DEFAULT_POLICY, OPTIONS as POLICY_OPTIONS, POLICY_VERSION, blocking as policy_blocking, default_record as default_policy_record, evaluate as evaluate_policy, independence_rule, refusal as policy_refusal
 from .identity import IDENTITY_VERSION, ROLES as ACCOUNT_ROLES, SESSION_COOKIE, SESSION_HOURS, SignInLimiter, hash_password, sign_in_client, sign_in_key, sign_in_window_start, is_mutation, may_manage_accounts, may_review, new_token, public, session_expiry, token_hash, verify_password
-from .ffs.models import SolutionDeclaration, CircumferentialRequest, LongitudinalRequest, CharpyToughnessRequest, ToughnessEstimationRequest, SphereRequest, PlateRequest, EmbeddedRequest, NozzleRequest, BarRequest, RingRequest, FilletRequest, WeightFunctionRequest, HoleRequest, Level1Request, PrimaryProfileRequest, CalculationRequest, CharacterizationPreview, CrackGrowthRequest, CrackOpeningAreaRequest, StressAnalysisRequest, InfiniteCrackRequest, MultipleFlawPreview, RainflowRequest, SaveRequest, ThroughWallRequest, LbbRequest
+from .ffs.models import SolutionDeclaration, CircumferentialRequest, LongitudinalRequest, CharpyToughnessRequest, ToughnessEstimationRequest, GrowthLawsRequest, SphereRequest, PlateRequest, EmbeddedRequest, NozzleRequest, BarRequest, RingRequest, FilletRequest, WeightFunctionRequest, HoleRequest, Level1Request, PrimaryProfileRequest, CalculationRequest, CharacterizationPreview, CrackGrowthRequest, CrackOpeningAreaRequest, StressAnalysisRequest, InfiniteCrackRequest, MultipleFlawPreview, RainflowRequest, SaveRequest, ThroughWallRequest, LbbRequest
 from .ffs.source_registry import GOVERNING_SOURCE
 from .ffs.coverage import coverage_summary, coverage_page, coverage_export
 from .ffs.applicability import DECLARATION_FIELDS, NUMERIC_DECLARATIONS, REGISTER_VERSION, REVIEW_RULES, evaluate_applicability
@@ -49,18 +49,18 @@ from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_
 from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.98.16'
+APP_VERSION = '0.98.17'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
 def development_versions():
-    from .ffs import charpy_9f as charpy_module, toughness_9f4 as estimation_module, coa, crack_growth as growth, infinite_crack as infinite, lbb as lbb_module, longitudinal as longitudinal_module, rainflow as rainflow_module, stress_analysis as stress_analysis_module, through_wall as tw
+    from .ffs import charpy_9f as charpy_module, toughness_9f4 as estimation_module, growth_laws_9f5 as laws_module, coa, crack_growth as growth, infinite_crack as infinite, lbb as lbb_module, longitudinal as longitudinal_module, rainflow as rainflow_module, stress_analysis as stress_analysis_module, through_wall as tw
     from .storage import SCHEMA_VERSION
     from .study_reports import STUDY_REPORT_VERSION
     return {'application': APP_VERSION, 'engine': ENGINE_VERSION, 'applicability_register': REGISTER_VERSION,
             'study_report_template': STUDY_REPORT_VERSION, 'engineering_report_template': ENGINEERING_REPORT_VERSION, 'flaw_figures': FIGURE_VERSION, 'primary_profile_builder': '1.0.0', 'level1_screening': '1.0.0', 'circumferential_crack_calculator': '1.1.0', 'sphere_crack_calculator': '1.1.0', 'plate_crack_calculator': '1.1.0', 'embedded_crack_calculator': '1.1.0', 'nozzle_crack_calculator': '1.1.0', 'bar_crack_calculator': '1.1.0', 'ring_crack_calculator': '1.4.0', 'fillet_crack_calculator': '1.2.0', 'weight_function_calculator': '1.3.0', 'hole_crack_calculator': '1.2.0', 'remaining_life_workflow': '1.0.0', 'study': STUDY_VERSION, 'archive': ARCHIVE_VERSION, 'sqlite_schema': SCHEMA_VERSION, 'tool_run_record': TOOL_RUN_VERSION, 'tool_report_template': TOOL_REPORT_VERSION, 'material_fad_provider': '1.0.0',
             'coa_calculator': coa.COA_VERSION, 'stress_analysis_calculator': stress_analysis_module.STRESS_ANALYSIS_VERSION, 'crack_growth_calculator': growth.GROWTH_VERSION, 'rainflow_counter': rainflow_module.RAINFLOW_VERSION,
-            'infinite_crack_calculator': infinite.CALCULATOR_VERSION, 'through_wall_calculator': tw.CALCULATOR_VERSION, 'longitudinal_crack_calculator': longitudinal_module.CALCULATOR_VERSION, 'charpy_toughness_calculator': charpy_module.CHARPY_VERSION, 'toughness_estimation_calculator': estimation_module.ESTIMATION_VERSION, 'lbb_calculator': lbb_module.LBB_VERSION,
+            'infinite_crack_calculator': infinite.CALCULATOR_VERSION, 'through_wall_calculator': tw.CALCULATOR_VERSION, 'longitudinal_crack_calculator': longitudinal_module.CALCULATOR_VERSION, 'charpy_toughness_calculator': charpy_module.CHARPY_VERSION, 'toughness_estimation_calculator': estimation_module.ESTIMATION_VERSION, 'growth_laws_calculator': laws_module.LAWS_VERSION, 'lbb_calculator': lbb_module.LBB_VERSION,
             'access_control': ACCESS_VERSION, 'run_report_template': RUN_REPORT_VERSION, 'report_qualification': QUALIFICATION_VERSION, 'rerun_comparison': RERUN_VERSION,
             'review_record': REVIEW_VERSION, 'workspace_policy': POLICY_VERSION,
             'governing_source': dict(GOVERNING_SOURCE)}
@@ -542,6 +542,15 @@ def create_app(db_path=None, access=None):
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
 
+    @app.post('/api/growth-laws')
+    def growth_laws_tool(request: GrowthLawsRequest):
+        # Stateless Annex 9F.5 helpers (0.98.17); nothing is stored and nothing is evaluated.
+        from .ffs.growth_laws_9f5 import growth_laws
+        try:
+            return with_fingerprint('laws', {**growth_laws(request), 'request': request.model_dump()})
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
     @app.post('/api/infinite-crack')
     def infinite(request: InfiniteCrackRequest):
         # Stateless KCSCLL1/RCSCLL1 calculation; nothing is stored and no disposition is issued.
@@ -1017,6 +1026,7 @@ def create_app(db_path=None, access=None):
         'stress_analysis': {'model': StressAnalysisRequest, 'endpoint': stress_analysis_tool, 'name': 'Stress analysis · 9B.2/9C.2', 'versions': ['stress_analysis_calculator']},
         'charpy': {'model': CharpyToughnessRequest, 'endpoint': charpy_toughness_tool, 'name': 'Charpy & toughness · 9F.2/9F.3', 'versions': ['charpy_toughness_calculator']},
         'estimation': {'model': ToughnessEstimationRequest, 'endpoint': toughness_estimation_tool, 'name': 'Toughness estimation · 9F.4', 'versions': ['toughness_estimation_calculator']},
+        'laws': {'model': GrowthLawsRequest, 'endpoint': growth_laws_tool, 'name': 'Crack growth laws · 9F.5', 'versions': ['growth_laws_calculator']},
     }
 
     @app.post('/api/tool-runs', status_code=201, responses={200: {'description': 'Identical save retry'}})

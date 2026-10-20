@@ -1,0 +1,35 @@
+const {test,expect,openExample,tab}=require('./fixtures.cjs');
+
+test('Crack growth laws tool evaluates the printed laws, draws the Figure 9F.7 curve, converts constants and lists the data tables',async({page})=>{
+  await openExample(page);
+  await tab(page,'Crack growth laws · 9F.5');
+  await page.locator('#gl-use_time').check();await page.locator('#gl-use_conv').check();await page.locator('#gl-include_tables').check();
+  await page.locator('#gl-d').fill('1e-6');await page.locator('#gl-k_upper').fill('100');
+  let response=page.waitForResponse(r=>r.url().endsWith('/api/growth-laws'));
+  await page.locator('#gl-run').click();
+  let res=await response;let r=await res.json();expect(res.status(),JSON.stringify(r)).toBe(200);
+  expect(r.cyclic.equations).toContain('9F.135');expect(r.cyclic.rate).toBeCloseTo(3.6e-10*Math.pow(20,3),18);expect(r.conversion.c_b).toBeCloseTo(6.89e-9,10);expect(r.tables.table_9f_9.length).toBe(17);
+  await expect(page.locator('#gl-fig-9f7')).toHaveCount(1);await expect(page.locator('#gl-tables tbody tr')).toHaveCount(5+4+8+17+1);await expect(page.locator('#gl-guidance')).toContainText('9F.5.4.1');
+  await page.locator('#gl-law').selectOption('walker');
+  response=page.waitForResponse(r=>r.url().endsWith('/api/growth-laws'));
+  await page.locator('#gl-run').click();
+  r=await (await response).json();expect(r.cyclic.delta_k_eff).toBeCloseTo(r.cyclic.delta_k_eff_9f_147,9);
+  await expect(page.locator('#gl-cyclic')).toContainText('9F.148');
+  await page.locator('#gl-law').selectOption('nasgro');await page.locator('#gl-k_ic').fill('100');
+  response=page.waitForResponse(r=>r.url().endsWith('/api/growth-laws'));
+  await page.locator('#gl-run').click();
+  res=await response;r=await res.json();expect(res.status(),JSON.stringify(r)).toBe(200);expect(r.cyclic.equations).toEqual(['9F.154']);
+  await page.locator('#gl-unit_system').selectOption('SI');
+  await page.locator('#gl-law').selectOption('pipeline_crude');await page.locator('#gl-crude').selectOption('sour');await page.locator('#gl-h2s_ppm').fill('100');
+  await page.locator('#gl-direction').selectOption('SI_to_US');await page.locator('#gl-conv_c').fill('6.89e-9');
+  response=page.waitForResponse(r=>r.url().endsWith('/api/growth-laws'));
+  await page.locator('#gl-run').click();
+  res=await response;r=await res.json();expect(res.status(),JSON.stringify(r)).toBe(200);
+  expect(r.cyclic.equations).toContain('9F.160');expect(r.conversion.c_b).toBeCloseTo(3.6e-10,12);expect(r.tables.table_9f_10.a1).toBeCloseTo(4.0812e-9,15);
+  await page.locator('#gl-delta_k').fill('-1');
+  response=page.waitForResponse(r=>r.url().endsWith('/api/growth-laws'));
+  await page.locator('#gl-run').click();
+  expect((await response).status()).toBe(422);
+  await page.setViewportSize({width:390,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+});
