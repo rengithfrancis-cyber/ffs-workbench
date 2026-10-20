@@ -124,12 +124,12 @@
     },
     {
      "title": "Stress analysis and surface correction (9B.1–9B.2, 9C.1–9C.2)",
-     "status": "next",
+     "status": "done",
      "versions": "0.98.4"
     },
     {
      "title": "9B/9C families complete: plates, holes, cylinders, spheres, nozzles/rings/bars/fillet/elbows/sleeves/clad, weight functions",
-     "status": "open",
+     "status": "next",
      "versions": "0.98.5–0.98.11"
     },
     {

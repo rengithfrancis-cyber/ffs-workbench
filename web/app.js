@@ -773,7 +773,7 @@ function render() {
   if(state.tab!=='studies'&&state.savedOpenBusy)cancelSavedOpen();
   updateHeader();
   document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===state.tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});
-  $('#view').innerHTML=(journeyStrip()+samplePanel()+({assessment:assessmentView,applicability:applicabilityView,basis:basisView,toolruns:toolRunsView,method:methodView,properties:()=>propertiesView()+componentView(),level1:level1View,circumferential:circView,sphere:sphView,plate:plView,hole:phView,embedded:emView,nozzle:nzView,bar:brView,ring:rgView,fillet:fwView,weightfn:wfView,trace:traceView,compare:compareView,studies:studiesView,remaining:remainingLifeView,coa:coaView,growth:growthView,infinite:infiniteView,throughwall:throughWallView,lbb:lbbView,library:libraryView,plan:planView}[state.tab])());
+  $('#view').innerHTML=(journeyStrip()+samplePanel()+({assessment:assessmentView,applicability:applicabilityView,basis:basisView,toolruns:toolRunsView,method:methodView,properties:()=>propertiesView()+componentView(),level1:level1View,circumferential:circView,sphere:sphView,plate:plView,hole:phView,embedded:emView,nozzle:nzView,bar:brView,ring:rgView,fillet:fwView,weightfn:wfView,stressanalysis:saView,trace:traceView,compare:compareView,studies:studiesView,remaining:remainingLifeView,coa:coaView,growth:growthView,infinite:infiniteView,throughwall:throughWallView,lbb:lbbView,library:libraryView,plan:planView}[state.tab])());
   if (state.tab==='assessment') {bindForm();bindPrimaryProfile();loadFlawFigure();}
   if (state.tab==='applicability') bindApplicability();
   if (state.tab==='basis') bindBasis();
@@ -799,6 +799,7 @@ function render() {
   if (state.tab==='ring') bindRg();
   if (state.tab==='fillet') bindFw();
   if (state.tab==='weightfn') bindWf();
+  if (state.tab==='stressanalysis') bindSa();
   syncControls();
 }
 function invalidate() {
@@ -1952,6 +1953,7 @@ function solutionGuideCard(){
     <p class="plain-note">Declare the flaw and its location; the guide lists the Annex 9B solutions this product offers, their Annex 9C reference-stress pairs and the Annex 9D clause for the weld. You choose; the run records the declaration, the choice, your reason and every alternative.</p>${form}
     ${g&&g.comparison?`<p class="plain-note guide-compare">${esc(g.comparison)}</p>`:''}<div class="guide-list">${list}</div>
     ${g&&g.residual?`<p class="plain-note" id="guide-residual"><b>Residual stress:</b> ${esc(g.residual.text)}</p>`:''}
+    ${g&&g.general?`<details class="method-notes" id="guide-general"><summary>Annex 9B.1 / 9C.1 · how the compendia are to be used</summary><p>${g.general.map(x=>`<b>${esc(x.clause)}</b> ${esc(x.statement)}`).join('<br>')}</p></details>`:''}
     ${sel&&sel.chosen?`<div class="field-grid"><div class="wide"><label for="sg-reason">Reason for the choice (recorded on the run)</label><input id="sg-reason" maxlength="2000" value="${esc(sel.reason||'')}"></div></div>${(sel.reason||'').trim()?'':'<p class="field-help warn">Enter the reason to record the selection on the run.</p>'}<div class="method-actions"><button type="button" class="link-button" id="sg-clear">Clear the selection</button></div>`:''}
   </div></div>`;
 }
@@ -3739,7 +3741,7 @@ function bindToolRuns(){
 
 const STALE_TARGETS={multipleFlawResult:['multiple-flaw-result'],growthResult:['growth-result'],throughWallResult:['tw-result'],level1Result:['l1-result'],
   circResult:['cc-result','cc-figure-card'],lbbResult:['lbb-result'],infiniteResult:['inf-result'],coaResult:['coa-result'],sphResult:['sp-result','sp-figure-card'],
-  plResult:['pl-result','pl-figure-card'],phResult:['ph-result','ph-figure-card'],brResult:['br-result','br-figure-card'],rgResult:['rg-result','rg-figure-card'],fwResult:['fw-result','fw-figure-card'],wfResult:['wf-result','wf-figure-card'],nzResult:['nz-result','nz-figure-card'],emResult:['em-result','em-figure-card']};
+  plResult:['pl-result','pl-figure-card'],phResult:['ph-result','ph-figure-card'],brResult:['br-result','br-figure-card'],rgResult:['rg-result','rg-figure-card'],fwResult:['fw-result','fw-figure-card'],wfResult:['wf-result','wf-figure-card'],saResult:['sa-result'],nzResult:['nz-result','nz-figure-card'],emResult:['em-result','em-figure-card']};
 function staleTool(key){
   state[key]=null;
   for(const id of STALE_TARGETS[key]||[]){
@@ -3752,6 +3754,61 @@ function staleTool(key){
     else el.innerHTML='';
     el.insertAdjacentHTML('beforeend','<div class="empty-result" data-stale-note>Inputs changed since the last calculation. Calculate again for current results.</div>');
   }
+}
+// ---------------------------------------------------------------- Annex 9B.2 / 9C.2 stress analysis (0.98.4)
+function saForm(){
+  const i=state.inputs;
+  if(!state.saForm)state.saForm={unit_system:i.unit_system,use_profile:true,profile_kind:'points',thickness:i.thickness,points:'',c0:0,c1:0,c2:0,c3:0,c4:0,misalignment_rb:null,
+    use_shell:true,component:'cylinder_longitudinal',inside_radius:i.inside_radius,depth:i.depth,half_length:i.half_length,c_factor:0.85,
+    use_collapse:false,yield_strength:i.yield_strength,sigma_ref:null,load:null,yield_load:null,kr:null,lr_max:1,solution:'',gross_collapse_load:null,cracked_section_collapse_load:null,source:''};
+  return state.saForm;
+}
+function saView(){
+  const f=saForm(),r=state.saResult,si=f.unit_system==='SI',L=si?'mm':'in',S=si?'MPa':'psi';
+  const num=(k,label,unit)=>`<div><label for="sa-${k}">${esc(label)}${unit?` (${esc(unit)})`:''}</label><input id="sa-${k}" data-sa="${k}" type="number" step="any" value="${f[k]??''}"></div>`;
+  const sel=(k,label,options)=>`<div><label for="sa-${k}">${esc(label)}</label><select id="sa-${k}" data-sa-select="${k}">${options.map(([v,l])=>`<option value="${v}" ${String(f[k])===v?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`;
+  const chk=(k,label)=>`<div class="wide"><label><input type="checkbox" id="sa-${k}" data-sa-check="${k}" ${f[k]?'checked':''}> ${esc(label)}</label></div>`;
+  const fx=(v,d=5)=>v==null?'—':exact(v,d);
+  const prof=f.use_profile?`${sel('profile_kind','Stress distribution normal to the crack',[['points','Entered through-wall points (Eqs. 9B.1/9B.2; fourth-order fit with five or more points)'],['polynomial','Fourth-order polynomial σ0 … σ4 (Eqs. 9B.3–9B.5)']])}${num('thickness','Thickness, t',L)}
+    ${f.profile_kind==='points'?`<div class="wide"><label for="sa-points">Points "x, σ" per line (x from the cracked surface, first at 0, last at t)</label><textarea id="sa-points" data-sa="points" rows="4">${esc(f.points||'')}</textarea></div>`:[0,1,2,3,4].map(i=>num('c'+i,'σ'+i,S)).join('')}
+    ${num('misalignment_rb','Misalignment ratio Rb (Eq. 9B.7, optional; from Part 8)','')}`:'';
+  const shell=f.use_shell?`${sel('component','Shell and through-wall crack',[['cylinder_longitudinal','Cylinder · longitudinal crack (Eqs. 9C.8–9C.13)'],['cylinder_circumferential','Cylinder · circumferential crack (Eq. 9C.14)'],['sphere','Sphere (Eqs. 9C.15/9C.16)']])}
+    ${num('inside_radius','Inside radius, Ri',L)}${num('half_length','Crack half-length, c',L)}${num('depth','Surface-crack depth, a (blank = through-wall only)',L)}${num('c_factor','Eq. 9C.17 area factor C (1.0 rectangular, 0.67 parabolic, 0.85 fit)','')}`:'';
+  const coll=f.use_collapse?`${num('yield_strength','Yield strength, σys',S)}${num('sigma_ref','Reference stress, σref (Eq. 9C.25)',S)}${num('load','or applied load P (Eq. 9C.24)','')}${num('yield_load','and yield load Ply','')}
+    ${num('kr','Kr of the assessment point (Figure 9C.1 zone, optional)','')}${num('lr_max','Lr cut-off, Lr(max)','')}<div><label for="sa-solution">Reference-stress solution (collapse type, optional)</label><input id="sa-solution" data-sa="solution" maxlength="20" value="${esc(f.solution||'')}"></div>
+    ${num('gross_collapse_load','Gross collapse load away from the crack (9C.2.5.4, optional)','')}${num('cracked_section_collapse_load','Collapse load of the cracked section','')}`:'';
+  return `<div class="assessment-grid"><div class="card"><div class="card-head"><h2>Stress analysis · Annex 9B.2 / 9C.2</h2><span class="chip amber">HELPERS · NO FFS DISPOSITION</span></div><div class="card-body basis-form">
+    <div class="plain-note" id="sa-basis"><p class="method-line">Membrane and bending stresses from a through-wall distribution, surface correction (bulging) factors, the load ratio and the Figure 9C.1 failure regions. Applicability is not established.</p><details class="method-notes"><summary>Method notes &amp; limitations</summary><p>Stress distributions (9B.2.2/9C.2.2): statically equivalent membrane and bending stresses of entered points by Eqs. 9B.1/9B.2 (piecewise-linear σ(x)), the fourth-order fit of Eq. 9B.3 (least squares, EDR-E12) with Eqs. 9B.4/9B.5, the Eq. 9B.6 net-section terms and Eq. 9B.7 misalignment bending. Surface correction (9B.2.3/9C.2.3): λ (9C.7); Mt by the recommended data fits (9C.8 longitudinal, 9C.14 circumferential, 9C.15 sphere) with the approximate (9C.9/9C.10, 9C.16), upper-bound (9C.11) and general G0/Gp (9C.12/9C.13) forms for comparison; surface cracks by Ms<sup>L</sup> (9C.17) and Ms<sup>NS</sup> (9C.18–9C.21), net section recommended (9C.23). Load ratio (9C.24–9C.26); the Figure 9C.1 zones with boundaries read from the figure (EDR-C106); the collapse type of each reference-stress solution (9C.2.5.2, EDR-C107); the structural cut-off (9C.2.5.4). Nothing here evaluates acceptance.</p></details></div>
+    <div class="field-grid">${sel('unit_system','Units',[['US','US customary'],['SI','SI']])}${chk('use_profile','Stress distribution (9B.2.2)')}${prof}${chk('use_shell','Surface correction factors (9C.2.3)')}${shell}${chk('use_collapse','Load ratio and collapse (9C.2.4 / 9C.2.5)')}${coll}
+    <div class="wide"><label for="sa-source">Input source / notes</label><input id="sa-source" data-sa="source" maxlength="2000" value="${esc(f.source||'')}"></div></div>
+    <div class="method-actions"><button type="button" id="sa-run" class="button primary">Calculate</button><button type="button" id="sa-from-assessment" class="button">Use assessment inputs</button></div></div></div>
+    <div class="column-stack"><div class="card" id="sa-result"><div class="card-head"><h2>Result</h2><span class="chip">${r?'CALCULATED':'NOT CALCULATED'}</span></div>${r?saResult(r,L,S)+toolSaveBar('stress_analysis'):'<div class="empty-result">Tick the blocks you need, enter their inputs, then calculate.</div>'}</div></div></div>`;
+}
+function saResult(r,L,S){
+  const fx=(v,d=5)=>v==null?'—':exact(v,d);
+  let html='<div class="card-body">';
+  if(r.profile){const p=r.profile,fit=p.fit;html+=`<p class="plain-note" id="sa-profile"><b>Stress distribution (${esc(p.kind)}):</b> σm = ${fx(p.membrane,6)} ${esc(S)}, σb = ${fx(p.bending,6)} ${esc(S)} (${esc(p.integrated.method)}, Eqs. ${esc(p.integrated.equations.join('/'))})${fit?`<br>Fourth-order fit (Eq. 9B.3): σ0…σ4 = ${fit.coefficients.map(c=>fx(c,5)).join(', ')} · max |error| ${fx(fit.max_abs_error,3)} · Eqs. 9B.4/9B.5: σm = ${fx(fit.membrane,6)}, σb = ${fx(fit.bending,6)}`:''}${p.net_section?`<br>Eq. 9B.6 at x/t = ${fx(p.net_section.x_over_t,3)}, (xg, yg) = (${fx(p.net_section.xg,4)}, ${fx(p.net_section.yg,4)}): σ = ${fx(p.net_section.value,6)} ${esc(S)}`:''}${p.misalignment?`<br>Eq. 9B.7: σb = σm·Rb = ${fx(p.misalignment.bending,6)} ${esc(S)} (Rb = ${fx(p.misalignment.rb,4)})`:''}<br>${p.notes.map(esc).join('<br>')}</p>`;}
+  if(r.shell){const s=r.shell,tw=s.through_wall;html+=`<p class="plain-note" id="sa-shell"><b>Surface correction (${esc(s.component.replaceAll('_',' '))}):</b> λ = ${fx(s.lambda,5)} (9C.7) · Mt = ${fx(tw.fit.value,5)} (Eq. ${esc(tw.fit.equation)}, recommended)${tw.approximate?` · approximate ${fx(tw.approximate.value,5)} (${esc(tw.approximate.equation)})`:''}${tw.upper_bound?` · upper bound ${fx(tw.upper_bound.value,5)} (9C.11)`:''}<br>General form (9C.12/9C.13): inside ${tw.general.inside.available?`G0 = ${fx(tw.general.inside.mt_membrane,5)}${tw.general.inside.mt_pressure!=null?`, Gp = ${fx(tw.general.inside.mt_pressure,5)}`:''}`:esc(tw.general.inside.reason)}; outside ${tw.general.outside.available?`G0 = ${fx(tw.general.outside.mt_membrane,5)}${tw.general.outside.mt_pressure!=null?`, Gp = ${fx(tw.general.outside.mt_pressure,5)}`:''}`:esc(tw.general.outside.reason)}${s.surface?`<br><b>Surface crack</b> a/t = ${fx(s.surface.a_over_t,4)} · λa = ${fx(s.surface.lambda_a,5)} (9C.19) · Mt(λa) = ${fx(s.surface.mt_lambda_a,5)} · Ms<sup>L</sup> = ${fx(s.surface.local.value,5)} (9C.17, C = ${fx(s.surface.c_factor,3)}) · Ms<sup>NS</sup> = ${fx(s.surface.net_section.value,5)} (9C.18, recommended) · elliptical ${fx(s.surface.net_section_elliptical.value,5)} (9C.20)${s.surface.net_section_areas?` · areas ${fx(s.surface.net_section_areas.value,5)} (9C.21)`:''}<br>${esc(s.surface.comparison)}`:''}<br>${s.notes.map(esc).join('<br>')}</p>`;}
+  if(r.collapse){const c=r.collapse;html+=`<p class="plain-note" id="sa-collapse"><b>Load ratio:</b> σref = ${fx(c.sigma_ref,6)} ${esc(S)} · Lr = ${fx(c.lr,5)} (Eq. 9C.25${c.load_ratio_from_loads!=null?`; P/Ply = ${fx(c.load_ratio_from_loads,5)}, Eqs. 9C.24/9C.26`:''}) · cut-off ${fx(c.lr_max,3)}${c.zone?`<br><b>Figure 9C.1:</b> ${esc(c.zone.title)} · ${c.zone.acceptable?'inside the acceptable region':'outside the acceptable region'}${c.zone.plasticity_enhancement!=null?` · plasticity enhancement 1 − Kr(line) = ${fx(c.zone.plasticity_enhancement,4)}`:''}`:''}${c.collapse_type?`<br><b>Collapse type (9C.2.5.2):</b> ${esc(c.collapse_type.solution)} · ${esc(c.collapse_type.type.replaceAll('_',' '))} — ${esc(c.collapse_type.basis)}`:''}${c.structural_cutoff?`<br><b>Structural cut-off (9C.2.5.4):</b> ${fx(c.structural_cutoff.value,4)} · ${esc(c.structural_cutoff.note)}`:''}<br>${c.notes.map(esc).join('<br>')}</p>`;}
+  html+=`<div class="source-note">Eqs. ${esc(r.equations.join(', '))}<br>${r.notes.map(esc).join('<br>')}</div><details class="method-notes" id="sa-guidance"><summary>Annex 9B.1–9B.2 and 9C.1–9C.2 guidance recorded with this result</summary><p>${r.guidance.map(g=>`<b>${esc(g.clause)}</b> ${esc(g.statement)}`).join('<br>')}</p></details></div>`;
+  return html;
+}
+function saPoints(text){
+  return String(text||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>l.split(/[,\s;]+/).map(Number));
+}
+function bindSa(){
+  const f=saForm();
+  document.querySelectorAll('[data-sa]').forEach(el=>el.oninput=()=>{const k=el.dataset.sa;f[k]=el.tagName==='TEXTAREA'?el.value:toolValue(el,f);staleTool('saResult');});
+  document.querySelectorAll('[data-sa-select]').forEach(el=>el.onchange=()=>{f[el.dataset.saSelect]=el.value;state.saResult=null;render();});
+  document.querySelectorAll('[data-sa-check]').forEach(el=>el.onchange=()=>{f[el.dataset.saCheck]=el.checked;state.saResult=null;render();});
+  $('#sa-from-assessment').onclick=()=>{state.saForm=null;state.saResult=null;render();};
+  $('#sa-run').onclick=()=>perform(async()=>{
+    const body={unit_system:f.unit_system,source:f.source||''};
+    if(f.use_profile){body.profile={kind:f.profile_kind,thickness:f.thickness,...(f.profile_kind==='points'?{points:saPoints(f.points)}:{coefficients:[0,1,2,3,4].map(i=>f['c'+i]||0)}),...(f.misalignment_rb!=null?{misalignment_rb:f.misalignment_rb}:{})};}
+    if(f.use_shell){body.shell={component:f.component,inside_radius:f.inside_radius,thickness:f.thickness,half_length:f.half_length,c_factor:f.c_factor??0.85,...(f.depth!=null?{depth:f.depth}:{})};}
+    if(f.use_collapse){body.collapse={yield_strength:f.yield_strength,lr_max:f.lr_max??1,solution:f.solution||''};for(const k of ['sigma_ref','load','yield_load','kr','gross_collapse_load','cracked_section_collapse_load'])if(f[k]!=null)body.collapse[k]=f[k];}
+    state.saResult=await api('/api/stress-analysis',{method:'POST',body:JSON.stringify(body)});render();status('Stress analysis calculated · FFS acceptance not evaluated');
+  });
 }
 // ---------------------------------------------------------------- the 9B.14 weight-function solutions (arbitrary stress)
 const WF_FAMILIES=[['plate_semi','Plate · semi-elliptical · KPSCE3'],['plate_infinite','Plate · infinite length · KPSCL2'],

@@ -1,7 +1,7 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "1.82.0",
-  "application_version": "0.98.3",
+  "version": "1.83.0",
+  "application_version": "0.98.4",
   "engine_version": "0.44.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
@@ -92,16 +92,17 @@
         "figure": 33
       },
       "statuses": {
-        "not_implemented": 150,
-        "partial": 164,
-        "mapping_pending": 263,
-        "reference_only": 3,
-        "implemented_pending_review": 20
+        "implemented_pending_review": 48,
+        "not_implemented": 132,
+        "partial": 161,
+        "mapping_pending": 256,
+        "reference_only": 3
       },
       "coverage_modes": {
-        "calculation": 164,
+        "guidance": 17,
+        "calculation": 171,
         "reference": 3,
-        "data": 20
+        "data": 21
       }
     },
     "9C": {
@@ -118,16 +119,19 @@
         "figure": 1
       },
       "statuses": {
-        "not_implemented": 131,
-        "mapping_pending": 93,
-        "partial": 151,
-        "reference_only": 2,
-        "implemented_pending_review": 2
+        "implemented_pending_review": 59,
+        "not_implemented": 101,
+        "partial": 145,
+        "mapping_pending": 72,
+        "reference_only": 2
       },
       "coverage_modes": {
-        "calculation": 151,
+        "guidance": 20,
+        "calculation": 178,
+        "rule_check": 3,
         "reference": 2,
-        "data": 2
+        "data": 2,
+        "figure": 1
       }
     },
     "9D": {
@@ -5683,10 +5687,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stated in the solution guide with the candidates (identifier scheme, Table 9B.1 summary, shell approximation only without a listed shell solution, alternate sources) and on every stress-analysis result. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/solution_guide.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -5695,7 +5702,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -5714,10 +5724,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stated in the solution guide with the candidates (identifier scheme, Table 9B.1 summary, shell approximation only without a listed shell solution, alternate sources) and on every stress-analysis result. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/solution_guide.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -5726,7 +5739,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -5745,10 +5761,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stated in the solution guide with the candidates (identifier scheme, Table 9B.1 summary, shell approximation only without a listed shell solution, alternate sources) and on every stress-analysis result. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/solution_guide.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -5757,7 +5776,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -5776,10 +5798,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stated in the solution guide with the candidates (identifier scheme, Table 9B.1 summary, shell approximation only without a listed shell solution, alternate sources) and on every stress-analysis result. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/solution_guide.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -5788,7 +5813,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -5807,10 +5835,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stated in the solution guide with the candidates (identifier scheme, Table 9B.1 summary, shell approximation only without a listed shell solution, alternate sources) and on every stress-analysis result. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/solution_guide.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -5819,7 +5850,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -5838,10 +5872,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stated in the solution guide with the candidates (identifier scheme, Table 9B.1 summary, shell approximation only without a listed shell solution, alternate sources) and on every stress-analysis result. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/solution_guide.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -5850,7 +5887,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -5869,10 +5909,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stress-analysis requirements stated on every stress-analysis result; multiple operating conditions are the product's load cases (0.87.0). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -5881,7 +5923,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -5900,10 +5945,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stress-analysis requirements stated on every stress-analysis result; multiple operating conditions are the product's load cases (0.87.0). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -5912,7 +5959,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -5931,10 +5981,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stress-analysis requirements stated on every stress-analysis result; multiple operating conditions are the product's load cases (0.87.0). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -5943,7 +5995,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -5962,10 +6017,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stress-analysis requirements stated on every stress-analysis result; multiple operating conditions are the product's load cases (0.87.0). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -5974,7 +6031,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -5993,10 +6053,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stress-analysis requirements stated on every stress-analysis result; multiple operating conditions are the product's load cases (0.87.0). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -6005,7 +6067,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -6024,10 +6089,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Selected polynomial stress input and classification; general coordinate and sign branches remain.",
+      "remaining": "Membrane and bending from entered points (Eqs. 9B.1/9B.2, piecewise-linear σ(x), EDR-C108), the fourth-order fit (Eq. 9B.3, EDR-E12) and its equivalents (Eqs. 9B.4/9B.5 = 9C.4/9C.5), also used by the assessment engine and the infinite-crack and COA tools. Independent review of the implementation remains.",
       "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/primary_profile.py",
         "backend/ffs/engine.py"
       ],
       "validation_required": [
@@ -6039,6 +6106,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_1_and_9b_2_integrate_a_linear_profile_exactly",
+        "tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_4_and_9b_5_equal_the_analytical_integrals_of_eq_9b_3",
+        "tests/test_stress_analysis.py::DistributionTests::test_profile_block_points_fit_and_polynomial"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -6057,10 +6129,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stress-analysis requirements stated on every stress-analysis result; multiple operating conditions are the product's load cases (0.87.0). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -6069,7 +6143,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -6088,10 +6165,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stress-analysis requirements stated on every stress-analysis result; multiple operating conditions are the product's load cases (0.87.0). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -6100,7 +6179,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -6119,10 +6201,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluates supplied fourth-order stress terms; fitting from raw stress analysis and full coordinate/sign treatment remain.",
+      "remaining": "Membrane and bending from entered points (Eqs. 9B.1/9B.2, piecewise-linear σ(x), EDR-C108), the fourth-order fit (Eq. 9B.3, EDR-E12) and its equivalents (Eqs. 9B.4/9B.5 = 9C.4/9C.5), also used by the assessment engine and the infinite-crack and COA tools. Independent review of the implementation remains.",
       "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/primary_profile.py",
         "backend/ffs/engine.py"
       ],
       "validation_required": [
@@ -6134,6 +6218,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_1_and_9b_2_integrate_a_linear_profile_exactly",
+        "tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_4_and_9b_5_equal_the_analytical_integrals_of_eq_9b_3",
+        "tests/test_stress_analysis.py::DistributionTests::test_profile_block_points_fit_and_polynomial"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -6152,10 +6241,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Eq. 9B.6 (= 9C.6) evaluated at an entered position; the circumferential solutions take the net-section terms through their own inputs. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -6164,7 +6255,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::DistributionTests::test_eq_9b_6_and_eq_9b_7"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -6183,11 +6277,11 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Selected uniform and linear loading components only; general stress derivation and loading families remain.",
+      "remaining": "Stress-analysis requirements stated on every stress-analysis result; multiple operating conditions are the product's load cases (0.87.0). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/engine.py"
+        "backend/ffs/stress_analysis.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -6197,7 +6291,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -6216,10 +6313,12 @@
       "parent_clause": "9B.2.2.2",
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Statically equivalent membrane and bending of a general distribution (piecewise-linear integration, EDR-C108). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -6229,7 +6328,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_1_and_9b_2_integrate_a_linear_profile_exactly"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -6248,10 +6350,12 @@
       "parent_clause": "9B.2.2.2",
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Statically equivalent membrane and bending of a general distribution (piecewise-linear integration, EDR-C108). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -6261,7 +6365,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_1_and_9b_2_integrate_a_linear_profile_exactly"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -6281,10 +6388,13 @@
       "located_by": "body",
       "definition_pdf_page": 527,
       "work_package": "9B-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Fourth-order polynomial and its equivalent membrane and bending stresses. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/primary_profile.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -6294,7 +6404,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_4_and_9b_5_equal_the_analytical_integrals_of_eq_9b_3"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -6314,10 +6427,13 @@
       "located_by": "body",
       "definition_pdf_page": 527,
       "work_package": "9B-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Fourth-order polynomial and its equivalent membrane and bending stresses. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/primary_profile.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -6327,7 +6443,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_4_and_9b_5_equal_the_analytical_integrals_of_eq_9b_3"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -6347,10 +6466,13 @@
       "located_by": "body",
       "definition_pdf_page": 527,
       "work_package": "9B-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Fourth-order polynomial and its equivalent membrane and bending stresses. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/primary_profile.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -6360,7 +6482,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_4_and_9b_5_equal_the_analytical_integrals_of_eq_9b_3"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -6379,10 +6504,12 @@
       "parent_clause": "9B.2.2.4",
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Net-section bending terms and misalignment bending (Rb from Part 8). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -6392,7 +6519,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::DistributionTests::test_eq_9b_6_and_eq_9b_7"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -6411,10 +6541,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Surface correction definitions stated; the factors themselves are 9C.2.3.2/9C.2.3.3. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -6423,7 +6555,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -6442,10 +6577,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Surface correction definitions stated; the factors themselves are 9C.2.3.2/9C.2.3.3. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -6454,7 +6591,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -6473,10 +6613,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Surface correction definitions stated; the factors themselves are 9C.2.3.2/9C.2.3.3. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -6485,7 +6627,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -6697,10 +6842,12 @@
       "parent_clause": "9B.2.2.5",
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Net-section bending terms and misalignment bending (Rb from Part 8). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -6710,7 +6857,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::DistributionTests::test_eq_9b_6_and_eq_9b_7"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23772,10 +23922,13 @@
       "parent_clause": "9B.17",
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Transcribed (55 rows, text layer of PDF 578–581), hashed and cross-checked with the inventory's solution codes, pairs and clauses; the printed RPSCL for both 9C.3.2 and 9C.3.3 is read as RPSCL1/RPSCL2. Independent review remains.",
+      "implementation_files": [
+        "backend/ffs/data/table_9b_1_2021.json",
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23784,7 +23937,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_table_9b_1_matches_the_inventory_pairs_and_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -25732,10 +25888,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stated in the solution guide and on every stress-analysis result; VIII-2 Part 5 remains an external dependency of the inventory. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/solution_guide.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25744,7 +25903,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -25762,10 +25924,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stated in the solution guide and on every stress-analysis result; VIII-2 Part 5 remains an external dependency of the inventory. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/solution_guide.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25774,7 +25939,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -25792,10 +25960,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stated in the solution guide and on every stress-analysis result; VIII-2 Part 5 remains an external dependency of the inventory. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/solution_guide.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25804,7 +25975,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -25822,10 +25996,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stated in the solution guide and on every stress-analysis result; VIII-2 Part 5 remains an external dependency of the inventory. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/solution_guide.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25834,7 +26011,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -25852,10 +26032,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stated in the solution guide and on every stress-analysis result; VIII-2 Part 5 remains an external dependency of the inventory. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/solution_guide.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25864,7 +26047,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -25882,10 +26068,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stated in the solution guide and on every stress-analysis result; VIII-2 Part 5 remains an external dependency of the inventory. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/solution_guide.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25894,7 +26083,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -25912,10 +26104,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stated in the solution guide and on every stress-analysis result; VIII-2 Part 5 remains an external dependency of the inventory. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/solution_guide.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25924,7 +26119,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -25942,10 +26140,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stress-analysis requirements stated on every stress-analysis result; multiple operating conditions are the product's load cases (0.87.0). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25954,7 +26154,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -25972,10 +26175,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stress-analysis requirements stated on every stress-analysis result; multiple operating conditions are the product's load cases (0.87.0). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25984,7 +26189,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26002,10 +26210,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stress-analysis requirements stated on every stress-analysis result; multiple operating conditions are the product's load cases (0.87.0). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26014,7 +26224,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26032,10 +26245,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stress-analysis requirements stated on every stress-analysis result; multiple operating conditions are the product's load cases (0.87.0). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26044,7 +26259,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26062,10 +26280,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stress-analysis requirements stated on every stress-analysis result; multiple operating conditions are the product's load cases (0.87.0). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26074,7 +26294,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26092,10 +26315,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Membrane and bending from entered points (Eqs. 9B.1/9B.2, piecewise-linear σ(x), EDR-C108), the fourth-order fit (Eq. 9B.3, EDR-E12) and its equivalents (Eqs. 9B.4/9B.5 = 9C.4/9C.5), also used by the assessment engine and the infinite-crack and COA tools. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/primary_profile.py",
+        "backend/ffs/engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26104,7 +26331,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_1_and_9b_2_integrate_a_linear_profile_exactly",
+        "tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_4_and_9b_5_equal_the_analytical_integrals_of_eq_9b_3",
+        "tests/test_stress_analysis.py::DistributionTests::test_profile_block_points_fit_and_polynomial"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26122,10 +26354,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stress-analysis requirements stated on every stress-analysis result; multiple operating conditions are the product's load cases (0.87.0). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26134,7 +26368,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26152,10 +26389,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stress-analysis requirements stated on every stress-analysis result; multiple operating conditions are the product's load cases (0.87.0). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26164,7 +26403,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26182,10 +26424,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Membrane and bending from entered points (Eqs. 9B.1/9B.2, piecewise-linear σ(x), EDR-C108), the fourth-order fit (Eq. 9B.3, EDR-E12) and its equivalents (Eqs. 9B.4/9B.5 = 9C.4/9C.5), also used by the assessment engine and the infinite-crack and COA tools. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/primary_profile.py",
+        "backend/ffs/engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26194,7 +26440,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_1_and_9b_2_integrate_a_linear_profile_exactly",
+        "tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_4_and_9b_5_equal_the_analytical_integrals_of_eq_9b_3",
+        "tests/test_stress_analysis.py::DistributionTests::test_profile_block_points_fit_and_polynomial"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26212,10 +26463,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Eq. 9B.6 (= 9C.6) evaluated at an entered position; the circumferential solutions take the net-section terms through their own inputs. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26224,7 +26477,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::DistributionTests::test_eq_9b_6_and_eq_9b_7"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26242,10 +26498,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stress-analysis requirements stated on every stress-analysis result; multiple operating conditions are the product's load cases (0.87.0). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26254,7 +26512,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26272,10 +26533,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Surface correction definitions stated; the factors themselves are 9C.2.3.2/9C.2.3.3. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26284,7 +26547,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26302,10 +26568,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Surface correction definitions stated; the factors themselves are 9C.2.3.2/9C.2.3.3. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26314,7 +26582,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26332,10 +26603,12 @@
       "parent_clause": "9C.2.2.2",
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Statically equivalent membrane and bending of a general distribution (piecewise-linear integration, EDR-C108). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26345,7 +26618,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_1_and_9b_2_integrate_a_linear_profile_exactly"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26363,10 +26639,12 @@
       "parent_clause": "9C.2.2.2",
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Statically equivalent membrane and bending of a general distribution (piecewise-linear integration, EDR-C108). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26376,7 +26654,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_1_and_9b_2_integrate_a_linear_profile_exactly"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26395,10 +26676,13 @@
       "located_by": "body",
       "definition_pdf_page": 775,
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Fourth-order polynomial and its equivalent membrane and bending stresses. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/primary_profile.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26408,7 +26692,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_4_and_9b_5_equal_the_analytical_integrals_of_eq_9b_3"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26427,12 +26714,12 @@
       "located_by": "body",
       "definition_pdf_page": 775,
       "work_package": "9C-GENERAL",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Pm/Pb from fourth-order polynomial coefficients for the semi-elliptical polynomial modes and RCSCLL2; the curve fit of a general distribution and engineering qualification remain.",
+      "remaining": "Fourth-order polynomial and its equivalent membrane and bending stresses. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/engine.py",
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/primary_profile.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -26444,7 +26731,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_infinite_crack.py"
+        "tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_4_and_9b_5_equal_the_analytical_integrals_of_eq_9b_3"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -26465,12 +26752,12 @@
       "located_by": "body",
       "definition_pdf_page": 775,
       "work_package": "9C-GENERAL",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Pm/Pb from fourth-order polynomial coefficients for the semi-elliptical polynomial modes and RCSCLL2; the curve fit of a general distribution and engineering qualification remain.",
+      "remaining": "Fourth-order polynomial and its equivalent membrane and bending stresses. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/engine.py",
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/primary_profile.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -26482,7 +26769,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_infinite_crack.py"
+        "tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_4_and_9b_5_equal_the_analytical_integrals_of_eq_9b_3"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -26502,10 +26789,12 @@
       "parent_clause": "9C.2.2.4",
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Net-section bending terms and misalignment bending (Rb from Part 8). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26515,7 +26804,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::DistributionTests::test_eq_9b_6_and_eq_9b_7"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26533,10 +26825,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "λ (9C.7); longitudinal Mt by Eqs. 9C.8–9C.11, circumferential by 9C.14, sphere by 9C.15/9C.16; the general G0/Gp form (9C.12/9C.13) from the through-wall tables where transcribed (Gp is not tabulated for the circumferential family). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/through_wall.py",
+        "backend/ffs/sphere.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26545,7 +26841,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_through_wall_factors_against_the_printed_forms",
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_shell_block_matches_the_engine_and_sphere_inline_forms"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26563,10 +26863,12 @@
       "parent_clause": "9C.2.3.2",
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Shell parameters and through-wall surface correction fits. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26576,7 +26878,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_through_wall_factors_against_the_printed_forms"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26594,10 +26899,12 @@
       "parent_clause": "9C.2.3.2",
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Shell parameters and through-wall surface correction fits. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26607,7 +26914,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_through_wall_factors_against_the_printed_forms"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26627,10 +26937,14 @@
       "located_by": "body",
       "definition_pdf_page": 776,
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Mt = G0 / Gp from the transcribed through-wall tables (Gp not tabulated for the circumferential family). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/through_wall.py",
+        "backend/ffs/sphere.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26640,7 +26954,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_shell_block_matches_the_engine_and_sphere_inline_forms"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26660,10 +26977,14 @@
       "located_by": "body",
       "definition_pdf_page": 776,
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Mt = G0 / Gp from the transcribed through-wall tables (Gp not tabulated for the circumferential family). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/through_wall.py",
+        "backend/ffs/sphere.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26673,7 +26994,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_shell_block_matches_the_engine_and_sphere_inline_forms"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26691,10 +27015,12 @@
       "parent_clause": "9C.2.3.2",
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Shell parameters and through-wall surface correction fits. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26704,7 +27030,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_through_wall_factors_against_the_printed_forms"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26723,10 +27052,12 @@
       "parent_clause": "9C.2.3.2",
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Shell parameters and through-wall surface correction fits. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26736,7 +27067,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_through_wall_factors_against_the_printed_forms"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26754,12 +27088,11 @@
       "parent_clause": "9C.2.3.2",
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Mapped and numerically checked in explicit inside-pressure mode at base/edge, t/Ri < 1. Full equation domains, alternative branches and independent engineering qualification remain.",
+      "remaining": "Shell parameters and through-wall surface correction fits. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/pressure.py",
-        "backend/ffs/engine.py"
+        "backend/ffs/stress_analysis.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -26771,8 +27104,7 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_pressure_solution.py",
-        "docs/PRESSURE_SOLUTION_INCREMENT.md"
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_through_wall_factors_against_the_printed_forms"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -26792,10 +27124,12 @@
       "parent_clause": "9C.2.3.2",
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Shell parameters and through-wall surface correction fits. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26805,7 +27139,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_through_wall_factors_against_the_printed_forms"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26823,10 +27160,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Ms^L (9C.17 with C), Ms^NS (9C.18 with λa 9C.19; 9C.20 elliptical; 9C.21 areas) and the 9C.22/9C.23 choice; the assessment engine and sphere solutions use the net-section form. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/engine.py",
+        "backend/ffs/sphere.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26835,7 +27176,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_surface_crack_factors",
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_shell_block_matches_the_engine_and_sphere_inline_forms"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26854,10 +27199,12 @@
       "located_by": "body",
       "definition_pdf_page": 777,
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Shell parameters and through-wall surface correction fits. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26867,7 +27214,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_through_wall_factors_against_the_printed_forms"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26885,10 +27235,12 @@
       "parent_clause": "9C.2.3.2",
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Shell parameters and through-wall surface correction fits. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26898,7 +27250,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_through_wall_factors_against_the_printed_forms"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26918,10 +27273,12 @@
       "located_by": "body",
       "definition_pdf_page": 777,
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Surface-crack correction factors and the local/net-section choice. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26931,7 +27288,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_surface_crack_factors"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -26951,12 +27311,11 @@
       "located_by": "body",
       "definition_pdf_page": 777,
       "work_package": "9C-GENERAL",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Mapped and numerically checked in explicit inside-pressure mode at base/edge, t/Ri < 1. Full equation domains, alternative branches and independent engineering qualification remain.",
+      "remaining": "Surface-crack correction factors and the local/net-section choice. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/pressure.py",
-        "backend/ffs/engine.py"
+        "backend/ffs/stress_analysis.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -26968,8 +27327,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_pressure_solution.py",
-        "docs/PRESSURE_SOLUTION_INCREMENT.md"
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_surface_crack_factors"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -26990,12 +27348,11 @@
       "parent_clause": "9C.2.3.3",
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Mapped and numerically checked in explicit inside-pressure mode at base/edge, t/Ri < 1. Full equation domains, alternative branches and independent engineering qualification remain.",
+      "remaining": "Shell parameters and through-wall surface correction fits. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/pressure.py",
-        "backend/ffs/engine.py"
+        "backend/ffs/stress_analysis.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -27007,8 +27364,7 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_pressure_solution.py",
-        "docs/PRESSURE_SOLUTION_INCREMENT.md"
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_through_wall_factors_against_the_printed_forms"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -27028,10 +27384,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Lr from the reference stress or from loads (Eqs. 9C.24–9C.26); every solution tool and the assessment compute Lr this way. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/fad.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27040,7 +27399,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::CollapseTests::test_load_ratio_equations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -27058,10 +27420,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Lr from the reference stress or from loads (Eqs. 9C.24–9C.26); every solution tool and the assessment compute Lr this way. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py",
+        "backend/ffs/fad.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27070,7 +27435,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::CollapseTests::test_load_ratio_equations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -27089,10 +27457,12 @@
       "located_by": "body",
       "definition_pdf_page": 778,
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Surface-crack correction factors and the local/net-section choice. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27102,7 +27472,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_surface_crack_factors"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -27121,10 +27494,12 @@
       "located_by": "body",
       "definition_pdf_page": 778,
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Surface-crack correction factors and the local/net-section choice. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27134,7 +27509,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_surface_crack_factors"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -27152,10 +27530,12 @@
       "parent_clause": "9C.2.3.3",
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Surface-crack correction factors and the local/net-section choice. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27165,7 +27545,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_surface_crack_factors"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -27184,10 +27567,12 @@
       "located_by": "body",
       "definition_pdf_page": 778,
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Surface-crack correction factors and the local/net-section choice. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27197,7 +27582,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::SurfaceCorrectionTests::test_surface_crack_factors"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -27215,10 +27603,12 @@
       "parent_clause": "9C.2.4.1",
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Load ratio and reference stress from loads. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27228,7 +27618,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::CollapseTests::test_load_ratio_equations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -27246,10 +27639,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Yield-load and limit-load (flow stress, Annex 2E) conversion stated with the load-ratio block. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27258,7 +27653,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -27276,10 +27674,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The Figure 9C.1 failure region of an assessment point and the plasticity enhancement 1 − Kr; zone boundaries read from the figure (EDR-C106). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27288,7 +27688,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::CollapseTests::test_figure_9c_1_zones"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -27306,10 +27709,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The Figure 9C.1 failure region of an assessment point and the plasticity enhancement 1 − Kr; zone boundaries read from the figure (EDR-C106). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27318,7 +27723,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::CollapseTests::test_figure_9c_1_zones"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -27336,10 +27744,11 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Figure 9.19 note 3: the Lr cut-off extended for a redundant structure to the global-collapse value with the recorded analysis and constraint statement (EDR-C100).",
+      "remaining": "Collapse type of every reference-stress solution in the product (EDR-C107); the redundant-structure cut-off extension is the Figure 9.19 note 3 option of 0.89.0 (fad.assessment_cutoff); recategorization is Part 9. Independent review of the implementation remains.",
       "implementation_files": [
+        "backend/ffs/stress_analysis.py",
         "backend/ffs/fad.py"
       ],
       "validation_required": [
@@ -27350,7 +27759,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::CollapseTests::test_collapse_type_and_structural_cutoff"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -27368,10 +27780,12 @@
       "parent_clause": "9C.2.4.1",
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Load ratio and reference stress from loads. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27381,7 +27795,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::CollapseTests::test_load_ratio_equations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -27400,10 +27817,12 @@
       "located_by": "body",
       "definition_pdf_page": 779,
       "work_package": "9C-GENERAL",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Load ratio and reference stress from loads. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27413,7 +27832,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::CollapseTests::test_load_ratio_equations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -27431,10 +27853,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Single-flaw basis and gross-collapse assessment stated; the 9C.2.5.4(b) structural cut-off is computed from entered collapse loads. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27443,7 +27867,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses",
+        "tests/test_stress_analysis.py::CollapseTests::test_collapse_type_and_structural_cutoff"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -27461,10 +27889,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Single-flaw basis and gross-collapse assessment stated; the 9C.2.5.4(b) structural cut-off is computed from entered collapse loads. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27473,7 +27903,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses",
+        "tests/test_stress_analysis.py::CollapseTests::test_collapse_type_and_structural_cutoff"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -37959,10 +38393,12 @@
       "parent_clause": "9C.18",
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Failure regions on the FAD: the zone of an assessment point is reported from boundaries read from the figure (EDR-C106); the FAD charts of the tools draw the curve and the cut-off. Independent review of the reading remains.",
+      "implementation_files": [
+        "backend/ffs/stress_analysis.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -37971,7 +38407,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_stress_analysis.py::CollapseTests::test_figure_9c_1_zones"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"

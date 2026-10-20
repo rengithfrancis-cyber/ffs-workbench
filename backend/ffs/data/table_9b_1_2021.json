@@ -1,0 +1,523 @@
+{
+ "id": "table-9b-1-2021",
+ "table": "9B.1",
+ "title": "Summary of Stress Intensity Factor Solutions",
+ "source": {
+  "filename": "API 579-ASME-FFS-1_2021.pdf",
+  "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
+  "pdf_pages": [
+   578,
+   579,
+   580,
+   581
+  ],
+  "publication_status": "unverified"
+ },
+ "transcription": "Text layer of PDF 578–581 transcribed by the author (0.98.4); the codes and clauses are cross-checked with the coverage inventory by tests/test_stress_analysis.py. Note: the table prints RPSCL for both the 9C.3.2 and 9C.3.3 reference stress solutions; the body clauses name them RPSCL1 and RPSCL2, which are used here.",
+ "columns": [
+  "component",
+  "crack_geometry",
+  "loading",
+  "sif_solution",
+  "sif_clause",
+  "reference_stress_solution",
+  "reference_stress_clause"
+ ],
+ "rows": [
+  {
+   "component": "Plate",
+   "crack_geometry": "Through-Wall Crack",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "sif_solution": "KPTC",
+   "sif_clause": "9B.3.1",
+   "reference_stress_solution": "RPTC",
+   "reference_stress_clause": "9C.3.1"
+  },
+  {
+   "component": "Plate",
+   "crack_geometry": "Surface Crack, Infinite Length",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "sif_solution": "KPSCL1",
+   "sif_clause": "9B.3.2",
+   "reference_stress_solution": "RPSCL1",
+   "reference_stress_clause": "9C.3.2"
+  },
+  {
+   "component": "Plate",
+   "crack_geometry": "Surface Crack, Infinite Length",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "sif_solution": "KPSCL2",
+   "sif_clause": "9B.3.3",
+   "reference_stress_solution": "RPSCL2",
+   "reference_stress_clause": "9C.3.3"
+  },
+  {
+   "component": "Plate",
+   "crack_geometry": "Surface Crack, Semi-Elliptical Shape",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "sif_solution": "KPSCE1",
+   "sif_clause": "9B.3.4",
+   "reference_stress_solution": "RPSCE1",
+   "reference_stress_clause": "9C.3.4"
+  },
+  {
+   "component": "Plate",
+   "crack_geometry": "Surface Crack, Semi-Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "sif_solution": "KPSCE2",
+   "sif_clause": "9B.3.5",
+   "reference_stress_solution": "RPSCE2",
+   "reference_stress_clause": "9C.3.5"
+  },
+  {
+   "component": "Plate",
+   "crack_geometry": "Surface Crack, Semi-Elliptical Shape",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "sif_solution": "KPSCE3",
+   "sif_clause": "9B.3.6",
+   "reference_stress_solution": "RPSCE3",
+   "reference_stress_clause": "9C.3.6"
+  },
+  {
+   "component": "Plate",
+   "crack_geometry": "Embedded Crack, Infinite Length",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "sif_solution": "KPECL",
+   "sif_clause": "9B.3.7",
+   "reference_stress_solution": "RPECL",
+   "reference_stress_clause": "9C.3.7"
+  },
+  {
+   "component": "Plate",
+   "crack_geometry": "Embedded Crack, Elliptical Shape",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "sif_solution": "KPECE1",
+   "sif_clause": "9B.3.8",
+   "reference_stress_solution": "RPECE1",
+   "reference_stress_clause": "9C.3.8"
+  },
+  {
+   "component": "Plate",
+   "crack_geometry": "Embedded Crack, Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "sif_solution": "KPECE2",
+   "sif_clause": "9B.3.9",
+   "reference_stress_solution": "RPECE2",
+   "reference_stress_clause": "9C.3.9"
+  },
+  {
+   "component": "Plate with a Hole",
+   "crack_geometry": "Single Hole, Through-Wall Single Edge Crack",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "sif_solution": "KPHTC1",
+   "sif_clause": "9B.4.1",
+   "reference_stress_solution": "RPHTC1",
+   "reference_stress_clause": "9C.4.1"
+  },
+  {
+   "component": "Plate with a Hole",
+   "crack_geometry": "Single Hole, Through-Wall Double Edge Crack",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "sif_solution": "KPHTC2",
+   "sif_clause": "9B.4.2",
+   "reference_stress_solution": "RPHTC2",
+   "reference_stress_clause": "9C.4.2"
+  },
+  {
+   "component": "Plate with a Hole",
+   "crack_geometry": "Single Hole, Surface Crack, Semi-Elliptical Shape",
+   "loading": "Membrane Stress",
+   "sif_solution": "KPHSC1",
+   "sif_clause": "9B.4.3",
+   "reference_stress_solution": "RPHSC1",
+   "reference_stress_clause": "9C.4.3"
+  },
+  {
+   "component": "Plate with a Hole",
+   "crack_geometry": "Single Hole, Corner Crack, Semi-Elliptical Shape",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "sif_solution": "KPHSC2",
+   "sif_clause": "9B.4.4",
+   "reference_stress_solution": "RPHSC2",
+   "reference_stress_clause": "9C.4.4"
+  },
+  {
+   "component": "Cylinder",
+   "crack_geometry": "Through-Wall Crack, Longitudinal Direction",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "sif_solution": "KCTCL",
+   "sif_clause": "9B.5.1",
+   "reference_stress_solution": "RCTCL",
+   "reference_stress_clause": "9C.5.1"
+  },
+  {
+   "component": "Cylinder",
+   "crack_geometry": "Through-Wall Crack, Circumferential Direction",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "sif_solution": "KCTCC1",
+   "sif_clause": "9B.5.2",
+   "reference_stress_solution": "RCTCC1",
+   "reference_stress_clause": "9C.5.2"
+  },
+  {
+   "component": "Cylinder",
+   "crack_geometry": "Through-Wall Crack, Circumferential Direction",
+   "loading": "Pressure with a Net Section Axial Force and Bending Moment",
+   "sif_solution": "KCTCC2",
+   "sif_clause": "9B.5.3",
+   "reference_stress_solution": "RCTCC2",
+   "reference_stress_clause": "9C.5.3"
+  },
+  {
+   "component": "Cylinder",
+   "crack_geometry": "Surface Crack, Longitudinal Direction, Infinite Length",
+   "loading": "Internal Pressure (Lame Stress Distribution)",
+   "sif_solution": "KCSCLL1",
+   "sif_clause": "9B.5.4",
+   "reference_stress_solution": "RCSCLL1",
+   "reference_stress_clause": "9C.5.4"
+  },
+  {
+   "component": "Cylinder",
+   "crack_geometry": "Surface Crack, Longitudinal Direction, Infinite Length",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "sif_solution": "KCSCLL2",
+   "sif_clause": "9B.5.5",
+   "reference_stress_solution": "RCSCLL2",
+   "reference_stress_clause": "9C.5.5"
+  },
+  {
+   "component": "Cylinder",
+   "crack_geometry": "Surface Crack, Longitudinal Direction, Infinite Length",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "sif_solution": "KCSCLL3",
+   "sif_clause": "9B.5.6",
+   "reference_stress_solution": "RCSCLL3",
+   "reference_stress_clause": "9C.5.6"
+  },
+  {
+   "component": "Cylinder",
+   "crack_geometry": "Surface Crack, Circumferential Direction, 360°",
+   "loading": "Pressure with Net Section Axial Force and Bending Moment",
+   "sif_solution": "KCSCCL1",
+   "sif_clause": "9B.5.7",
+   "reference_stress_solution": "RCSCCL1",
+   "reference_stress_clause": "9C.5.7"
+  },
+  {
+   "component": "Cylinder",
+   "crack_geometry": "Surface Crack, Circumferential Direction, 360°",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution & Net Section Bending Moments",
+   "sif_solution": "KCSCCL2",
+   "sif_clause": "9B.5.8",
+   "reference_stress_solution": "RCSCCL2",
+   "reference_stress_clause": "9C.5.8"
+  },
+  {
+   "component": "Cylinder",
+   "crack_geometry": "Surface Crack, Circumferential Direction, 360°",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "sif_solution": "KCSCCL3",
+   "sif_clause": "9B.5.9",
+   "reference_stress_solution": "RCSCCL3",
+   "reference_stress_clause": "9C.5.9"
+  },
+  {
+   "component": "Cylinder",
+   "crack_geometry": "Surface Crack, Longitudinal Direction, Semi-Elliptical Shape",
+   "loading": "Internal Pressure (Lame Stress Distribution)",
+   "sif_solution": "KCSCLE1",
+   "sif_clause": "9B.5.10",
+   "reference_stress_solution": "RCSCLE1",
+   "reference_stress_clause": "9C.5.10"
+  },
+  {
+   "component": "Cylinder",
+   "crack_geometry": "Surface Crack, Longitudinal Direction, Semi-Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "sif_solution": "KCSCLE2",
+   "sif_clause": "9B.5.11",
+   "reference_stress_solution": "RCSCLE2",
+   "reference_stress_clause": "9C.5.11"
+  },
+  {
+   "component": "Cylinder",
+   "crack_geometry": "Surface Crack, Longitudinal Direction, Semi-Elliptical Shape",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "sif_solution": "KCSCLE3",
+   "sif_clause": "9B.5.12",
+   "reference_stress_solution": "RCSCLE3",
+   "reference_stress_clause": "9C.5.12"
+  },
+  {
+   "component": "Cylinder",
+   "crack_geometry": "Surface Crack, Circumferential Direction, Semi-Elliptical Shape",
+   "loading": "Internal Pressure and Net-Section Axial Force",
+   "sif_solution": "KCSCCE1",
+   "sif_clause": "9B.5.13",
+   "reference_stress_solution": "RCSCCE1",
+   "reference_stress_clause": "9C.5.13"
+  },
+  {
+   "component": "Cylinder",
+   "crack_geometry": "Surface Crack, Circumferential Direction, Semi-Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution with a Net Section Bending Stress",
+   "sif_solution": "KCSCCE2",
+   "sif_clause": "9B.5.14",
+   "reference_stress_solution": "RCSCCE2",
+   "reference_stress_clause": "9C.5.14"
+  },
+  {
+   "component": "Cylinder",
+   "crack_geometry": "Surface Crack, Circumferential Direction, Semi-Elliptical Shape",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "sif_solution": "KCSCCE3",
+   "sif_clause": "9B.5.15",
+   "reference_stress_solution": "RCSCCE3",
+   "reference_stress_clause": "9C.5.15"
+  },
+  {
+   "component": "Cylinder",
+   "crack_geometry": "Embedded Crack, Longitudinal Direction, Infinite Length",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "sif_solution": "KCECLL",
+   "sif_clause": "9B.5.16",
+   "reference_stress_solution": "RCECLL",
+   "reference_stress_clause": "9C.5.16"
+  },
+  {
+   "component": "Cylinder",
+   "crack_geometry": "Embedded Crack, Circumferential Direction, 360°",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "sif_solution": "KCECCL",
+   "sif_clause": "9B.5.17",
+   "reference_stress_solution": "RCECCL",
+   "reference_stress_clause": "9C.5.17"
+  },
+  {
+   "component": "Cylinder",
+   "crack_geometry": "Embedded Crack, Longitudinal Direction, Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "sif_solution": "KCECLE",
+   "sif_clause": "9B.5.18",
+   "reference_stress_solution": "RCECLE",
+   "reference_stress_clause": "9C.5.18"
+  },
+  {
+   "component": "Cylinder",
+   "crack_geometry": "Embedded Crack, Circumferential Direction, Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "sif_solution": "KCECCE",
+   "sif_clause": "9B.5.19",
+   "reference_stress_solution": "RCECCE",
+   "reference_stress_clause": "9C.5.19"
+  },
+  {
+   "component": "Sphere",
+   "crack_geometry": "Through-Wall Crack",
+   "loading": "Through-Wall Membrane and Bending Stress",
+   "sif_solution": "KSTC",
+   "sif_clause": "9B.6.1",
+   "reference_stress_solution": "RSTC",
+   "reference_stress_clause": "9C.6.1"
+  },
+  {
+   "component": "Sphere",
+   "crack_geometry": "Surface Crack, Circumferential Direction, 360°",
+   "loading": "Internal Pressure (Lame Stress Distribution)",
+   "sif_solution": "KSSCCL1",
+   "sif_clause": "9B.6.2",
+   "reference_stress_solution": "RSSCCL1",
+   "reference_stress_clause": "9C.6.2"
+  },
+  {
+   "component": "Sphere",
+   "crack_geometry": "Surface Crack, Circumferential Direction, 360°",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "sif_solution": "KSSCCL2",
+   "sif_clause": "9B.6.3",
+   "reference_stress_solution": "RSSCCL2",
+   "reference_stress_clause": "9C.6.3"
+  },
+  {
+   "component": "Sphere",
+   "crack_geometry": "Surface Crack, Circumferential Direction, 360°",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "sif_solution": "KSSCCL3",
+   "sif_clause": "9B.6.4",
+   "reference_stress_solution": "RSSCCL3",
+   "reference_stress_clause": "9C.6.4"
+  },
+  {
+   "component": "Sphere",
+   "crack_geometry": "Surface Crack, Circumferential Direction, Semi-Elliptical Shape",
+   "loading": "Internal Pressure (Lame Stress Distribution)",
+   "sif_solution": "KSSCCE1",
+   "sif_clause": "9B.6.5",
+   "reference_stress_solution": "RSSCCE1",
+   "reference_stress_clause": "9C.6.5"
+  },
+  {
+   "component": "Sphere",
+   "crack_geometry": "Surface Crack, Circumferential Direction, Semi-Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "sif_solution": "KSSCCE2",
+   "sif_clause": "9B.6.6",
+   "reference_stress_solution": "RSSCCE2",
+   "reference_stress_clause": "9C.6.6"
+  },
+  {
+   "component": "Sphere",
+   "crack_geometry": "Surface Crack, Circumferential Direction, Semi-Elliptical Shape",
+   "loading": "Through-Wall Arbitrary Stress Distribution",
+   "sif_solution": "KSSCCE3",
+   "sif_clause": "9B.6.7",
+   "reference_stress_solution": "RSSCCE3",
+   "reference_stress_clause": "9C.6.7"
+  },
+  {
+   "component": "Sphere",
+   "crack_geometry": "Embedded Crack, Circumferential Direction, 360°",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "sif_solution": "KSECCL",
+   "sif_clause": "9B.6.8",
+   "reference_stress_solution": "RSECCL",
+   "reference_stress_clause": "9C.6.8"
+  },
+  {
+   "component": "Sphere",
+   "crack_geometry": "Embedded Crack, Circumferential Direction, Elliptical Shape",
+   "loading": "Through-Wall Fourth Order Polynomial Stress Distribution",
+   "sif_solution": "KSECCE",
+   "sif_clause": "9B.6.9",
+   "reference_stress_solution": "RSECCE",
+   "reference_stress_clause": "9C.6.9"
+  },
+  {
+   "component": "Elbow and Pipe Bend",
+   "crack_geometry": "General Solution",
+   "loading": "See Discussion in Paragraph 9B.7.",
+   "sif_solution": null,
+   "sif_clause": "9B.7",
+   "reference_stress_solution": null,
+   "reference_stress_clause": "9C.7"
+  },
+  {
+   "component": "Nozzle or Piping Tee",
+   "crack_geometry": "Corner Cracks, Radial Direction, Quarter-Circular Shape",
+   "loading": "Membrane Stress",
+   "sif_solution": "KNCC1",
+   "sif_clause": "9B.8.1",
+   "reference_stress_solution": "RNCC1",
+   "reference_stress_clause": "9C.8.1"
+  },
+  {
+   "component": "Nozzle or Piping Tee",
+   "crack_geometry": "Corner Cracks, Radial Direction, Quarter-Circular Shape",
+   "loading": "Cubic Polynomial Stress Distribution",
+   "sif_solution": "KNCC2",
+   "sif_clause": "9B.8.2",
+   "reference_stress_solution": "RNCC2",
+   "reference_stress_clause": "9C.8.2"
+  },
+  {
+   "component": "Nozzle or Piping Tee",
+   "crack_geometry": "Surface Cracks at Nozzles – General Solution",
+   "loading": "See Discussion in Paragraph 9B.8.",
+   "sif_solution": null,
+   "sif_clause": "9B.8.3",
+   "reference_stress_solution": null,
+   "reference_stress_clause": "9C.8.3"
+  },
+  {
+   "component": "Ring-Stiffened Cylinder",
+   "crack_geometry": "Surface Crack at the Toe of One Fillet Weld, Circumferential Direction – 360°",
+   "loading": "Pressure (Membrane and Bending Stress)",
+   "sif_solution": "KRCSCCL1",
+   "sif_clause": "9B.9.1",
+   "reference_stress_solution": "RRCSCCL1",
+   "reference_stress_clause": "9C.9.1"
+  },
+  {
+   "component": "Ring-Stiffened Cylinder",
+   "crack_geometry": "Surface Crack at the Toe of Both Fillet Welds, Circumferential Direction – 360°",
+   "loading": "Pressure (Membrane and Bending Stress)",
+   "sif_solution": "KRCSCCL2",
+   "sif_clause": "9B.9.2",
+   "reference_stress_solution": "RRCSCCL2",
+   "reference_stress_clause": "9C.9.2"
+  },
+  {
+   "component": "Sleeve Reinforced Cylinder",
+   "crack_geometry": "General Solution",
+   "loading": "See Discussion in Paragraph 9B.10.",
+   "sif_solution": null,
+   "sif_clause": "9B.10",
+   "reference_stress_solution": null,
+   "reference_stress_clause": "9C.10"
+  },
+  {
+   "component": "Round Bar or Bolt",
+   "crack_geometry": "Round Bar, Surface Crack, 360°",
+   "loading": "Membrane and Bending Stress",
+   "sif_solution": "KBSCL",
+   "sif_clause": "9B.11.1",
+   "reference_stress_solution": "RBSCL",
+   "reference_stress_clause": "9C.11.1"
+  },
+  {
+   "component": "Round Bar or Bolt",
+   "crack_geometry": "Round Bar, Surface Crack, Straight Front Shape",
+   "loading": "Membrane and Bending Stress",
+   "sif_solution": "KBSCS",
+   "sif_clause": "9B.11.2",
+   "reference_stress_solution": "RBSCS",
+   "reference_stress_clause": "9C.11.2"
+  },
+  {
+   "component": "Round Bar or Bolt",
+   "crack_geometry": "Round Bar, Surface Crack, Semi-Circular Shape",
+   "loading": "Membrane and Bending Stress",
+   "sif_solution": "KBSCC",
+   "sif_clause": "9B.11.3",
+   "reference_stress_solution": "RBSCC",
+   "reference_stress_clause": "9C.11.3"
+  },
+  {
+   "component": "Round Bar or Bolt",
+   "crack_geometry": "Bolt, Surface Crack, Semi-Elliptical or Straight Front Shape",
+   "loading": "Membrane and Bending Stress",
+   "sif_solution": "KBSC",
+   "sif_clause": "9B.11.4",
+   "reference_stress_solution": "RBSC",
+   "reference_stress_clause": "9C.11.4"
+  },
+  {
+   "component": "Cracks at Fillet Welds",
+   "crack_geometry": "Surface Crack, Infinite Length",
+   "loading": "Membrane and Bending Stress",
+   "sif_solution": "KFWSCE1",
+   "sif_clause": "9B.12.1",
+   "reference_stress_solution": "RFWSCE1",
+   "reference_stress_clause": "9C.12.1"
+  },
+  {
+   "component": "Cracks at Fillet Welds",
+   "crack_geometry": "Cracks at Fillet Welds in Tee Junctions in Pressurized Components – General Solution",
+   "loading": "See Discussion in Paragraph 9B.12.2",
+   "sif_solution": null,
+   "sif_clause": "9B.12.2",
+   "reference_stress_solution": null,
+   "reference_stress_clause": "9C.12.1.3"
+  },
+  {
+   "component": "Cracks in Clad or Weld Overlayed Plate",
+   "crack_geometry": "General Solution",
+   "loading": "See Discussion in Paragraph 9B.13.",
+   "sif_solution": null,
+   "sif_clause": "9B.13",
+   "reference_stress_solution": null,
+   "reference_stress_clause": "9C.13"
+  }
+ ]
+}

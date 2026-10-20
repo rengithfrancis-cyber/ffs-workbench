@@ -670,6 +670,85 @@ class CoaStressDistribution(BaseModel):
         return self
 
 
+class StressProfileSpec(BaseModel):
+    """9B.2.2 / 9C.2.2 through-wall stress distribution: entered points [x, σ] (x from the cracked surface, 0 ≤ x ≤ t) or the
+    fourth-order coefficients σ0 … σ4 of Eq. 9B.3; optional Eq. 9B.6 net-section terms and the Eq. 9B.7 misalignment ratio."""
+    model_config = ConfigDict(extra='forbid')
+    kind: Literal['points', 'polynomial'] = 'points'
+    thickness: Positive
+    points: list[list[Number]] | None = None
+    coefficients: list[Number] | None = None
+    net_section: 'NetSectionSpec | None' = None
+    misalignment_rb: Nonnegative | None = None
+
+    @model_validator(mode='after')
+    def check(self):
+        if self.kind == 'points':
+            if not self.points or len(self.points) < 2:
+                raise ValueError('Enter at least two through-wall points [x, σ] for Eqs. 9B.1/9B.2.')
+            if len(self.points) > 500 or any(len(p) != 2 for p in self.points):
+                raise ValueError('Points are [x, σ] pairs (at most 500).')
+        elif not self.coefficients or len(self.coefficients) != 5:
+            raise ValueError('The fourth-order polynomial takes five coefficients σ0 … σ4 (Eq. 9B.3).')
+        return self
+
+
+class NetSectionSpec(BaseModel):
+    """Eq. 9B.6: σ5·yg/(Ri + t) + σ6·xg/(Ri + t) added to the polynomial, evaluated at x/t and (xg, yg)."""
+    model_config = ConfigDict(extra='forbid')
+    sigma5: Number = 0.0
+    sigma6: Number = 0.0
+    inside_radius: Positive
+    x_over_t: Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)] = 0.0
+    xg: Number = 0.0
+    yg: Number = 0.0
+
+
+class ShellCorrectionSpec(BaseModel):
+    """9C.2.3 surface correction: component, Ri, t, through-wall half-length c; a depth a adds the surface-crack Ms methods."""
+    model_config = ConfigDict(extra='forbid')
+    component: Literal['cylinder_longitudinal', 'cylinder_circumferential', 'sphere'] = 'cylinder_longitudinal'
+    inside_radius: Positive
+    thickness: Positive
+    half_length: Positive
+    depth: Positive | None = None
+    c_factor: Annotated[float, Field(gt=0, le=1, allow_inf_nan=False)] = 0.85
+    crack_area: Nonnegative | None = None
+    reference_area: Positive | None = None
+
+
+class CollapseSpec(BaseModel):
+    """9C.2.4 / 9C.2.5: Lr from a reference stress (Eq. 9C.25) or from loads (Eqs. 9C.24/9C.26); the Figure 9C.1 zone when Kr is
+    given; the collapse type of a solution; the structural cut-off of 9C.2.5.4(b) from gross and cracked-section collapse loads."""
+    model_config = ConfigDict(extra='forbid')
+    yield_strength: Positive
+    sigma_ref: Nonnegative | None = None
+    load: Nonnegative | None = None
+    yield_load: Positive | None = None
+    kr: Nonnegative | None = None
+    lr_max: Annotated[float, Field(gt=0, le=1.5, allow_inf_nan=False)] = 1.0
+    solution: str = Field(default='', max_length=20)
+    gross_collapse_load: Positive | None = None
+    cracked_section_collapse_load: Positive | None = None
+
+
+class StressAnalysisRequest(BaseModel):
+    """Annex 9B.2 / 9C.2 stress analysis helpers (0.98.4): any combination of a stress distribution, a shell surface-correction
+    block and a load-ratio / collapse block; consistent units (US in, psi; SI mm, MPa)."""
+    model_config = ConfigDict(extra='forbid')
+    unit_system: Literal['US', 'SI'] = 'US'
+    profile: StressProfileSpec | None = None
+    shell: ShellCorrectionSpec | None = None
+    collapse: CollapseSpec | None = None
+    source: str = Field(default='', max_length=2000)
+
+    @model_validator(mode='after')
+    def something(self):
+        if self.profile is None and self.shell is None and self.collapse is None:
+            raise ValueError('Enter a stress distribution, a shell geometry or a load-ratio block.')
+        return self
+
+
 class CrackOpeningAreaRequest(BaseModel):
     """Through-wall crack in a cylinder or sphere, Annex 9E.2.1–9E.2.3 (any consistent units), with the 9E.1 conditions."""
     model_config = ConfigDict(extra='forbid')
@@ -1872,3 +1951,5 @@ class SaveRequest(CalculationRequest):
 
 
 CrackGrowthRequest.model_rebuild()
+
+StressProfileSpec.model_rebuild()

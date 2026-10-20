@@ -5,7 +5,7 @@ Solution titles and clauses come from the coverage inventory, not from this modu
 from .coverage import _inventory
 from .examples import ROUTES
 
-GUIDE_VERSION = '1.1.0'
+GUIDE_VERSION = '1.2.0'   # 1.2.0: 9B.1/9C.1 general guidance (0.98.4)
 LOADINGS = ('pressure', 'membrane_bending', 'polynomial', 'force_moment')
 
 
@@ -264,7 +264,9 @@ def guide(d):
         rows.append(row)
     available = [r for r in rows if r['status'] == 'available']
     side_by_side = d['component'] == 'fillet_tee_joint'
-    return {'declaration': d, 'candidates': rows, 'available': [r['id'] for r in available], 'residual': residual_clause(d),
+    from .stress_analysis import GUIDANCE   # 0.98.4: the 9B.1 / 9C.1 general clauses, stated with the candidates
+    general = [{'clause': k, 'statement': GUIDANCE[k]} for k in ('9B.1.2', '9B.1.3', '9B.1.4', '9B.1.5', '9C.1.3', '9C.1.4', '9C.1.5', '9C.1.6')]
+    return {'declaration': d, 'candidates': rows, 'available': [r['id'] for r in available], 'residual': residual_clause(d), 'general': general,
             'side_by_side': side_by_side, 'guide_version': GUIDE_VERSION,
             'comparison': ('Two routes apply to a fillet-weld toe crack: KFWSCE1 with the Table 9B.22 weld-toe magnification (membrane and bending stress '
                            'in the main plate) and the 9B.12.2 general solution with σ(x) of the uncracked junction. The user chooses; the record lists both.')

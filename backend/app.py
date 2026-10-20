@@ -27,7 +27,7 @@ from .pdf import PDF_VERSION, PdfUnavailable, find_browser, html_to_pdf
 from .rerun import RERUN_VERSION, compare as rerun_compare, rerun_html, summary_rows as rerun_summary
 from .policy import acceptance_refusal, BASIS_FIELDS, DEFAULT_POLICY, OPTIONS as POLICY_OPTIONS, POLICY_VERSION, blocking as policy_blocking, default_record as default_policy_record, evaluate as evaluate_policy, independence_rule, refusal as policy_refusal
 from .identity import IDENTITY_VERSION, ROLES as ACCOUNT_ROLES, SESSION_COOKIE, SESSION_HOURS, SignInLimiter, hash_password, sign_in_client, sign_in_key, sign_in_window_start, is_mutation, may_manage_accounts, may_review, new_token, public, session_expiry, token_hash, verify_password
-from .ffs.models import SolutionDeclaration, CircumferentialRequest, SphereRequest, PlateRequest, EmbeddedRequest, NozzleRequest, BarRequest, RingRequest, FilletRequest, WeightFunctionRequest, HoleRequest, Level1Request, PrimaryProfileRequest, CalculationRequest, CharacterizationPreview, CrackGrowthRequest, CrackOpeningAreaRequest, InfiniteCrackRequest, MultipleFlawPreview, RainflowRequest, SaveRequest, ThroughWallRequest, LbbRequest
+from .ffs.models import SolutionDeclaration, CircumferentialRequest, SphereRequest, PlateRequest, EmbeddedRequest, NozzleRequest, BarRequest, RingRequest, FilletRequest, WeightFunctionRequest, HoleRequest, Level1Request, PrimaryProfileRequest, CalculationRequest, CharacterizationPreview, CrackGrowthRequest, CrackOpeningAreaRequest, StressAnalysisRequest, InfiniteCrackRequest, MultipleFlawPreview, RainflowRequest, SaveRequest, ThroughWallRequest, LbbRequest
 from .ffs.source_registry import GOVERNING_SOURCE
 from .ffs.coverage import coverage_summary, coverage_page, coverage_export
 from .ffs.applicability import DECLARATION_FIELDS, NUMERIC_DECLARATIONS, REGISTER_VERSION, REVIEW_RULES, evaluate_applicability
@@ -49,17 +49,17 @@ from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_
 from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.98.3'
+APP_VERSION = '0.98.4'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
 def development_versions():
-    from .ffs import coa, crack_growth as growth, infinite_crack as infinite, lbb as lbb_module, rainflow as rainflow_module, through_wall as tw
+    from .ffs import coa, crack_growth as growth, infinite_crack as infinite, lbb as lbb_module, rainflow as rainflow_module, stress_analysis as stress_analysis_module, through_wall as tw
     from .storage import SCHEMA_VERSION
     from .study_reports import STUDY_REPORT_VERSION
     return {'application': APP_VERSION, 'engine': ENGINE_VERSION, 'applicability_register': REGISTER_VERSION,
             'study_report_template': STUDY_REPORT_VERSION, 'engineering_report_template': ENGINEERING_REPORT_VERSION, 'flaw_figures': FIGURE_VERSION, 'primary_profile_builder': '1.0.0', 'level1_screening': '1.0.0', 'circumferential_crack_calculator': '1.0.0', 'sphere_crack_calculator': '1.0.0', 'plate_crack_calculator': '1.0.0', 'embedded_crack_calculator': '1.0.1', 'nozzle_crack_calculator': '1.0.1', 'bar_crack_calculator': '1.0.1', 'ring_crack_calculator': '1.3.0', 'fillet_crack_calculator': '1.1.0', 'weight_function_calculator': '1.0.0', 'hole_crack_calculator': '1.1.0', 'remaining_life_workflow': '1.0.0', 'study': STUDY_VERSION, 'archive': ARCHIVE_VERSION, 'sqlite_schema': SCHEMA_VERSION, 'tool_run_record': TOOL_RUN_VERSION, 'tool_report_template': TOOL_REPORT_VERSION, 'material_fad_provider': '1.0.0',
-            'coa_calculator': coa.COA_VERSION, 'crack_growth_calculator': growth.GROWTH_VERSION, 'rainflow_counter': rainflow_module.RAINFLOW_VERSION,
+            'coa_calculator': coa.COA_VERSION, 'stress_analysis_calculator': stress_analysis_module.STRESS_ANALYSIS_VERSION, 'crack_growth_calculator': growth.GROWTH_VERSION, 'rainflow_counter': rainflow_module.RAINFLOW_VERSION,
             'infinite_crack_calculator': infinite.CALCULATOR_VERSION, 'through_wall_calculator': tw.CALCULATOR_VERSION, 'lbb_calculator': lbb_module.LBB_VERSION,
             'access_control': ACCESS_VERSION, 'run_report_template': RUN_REPORT_VERSION, 'report_qualification': QUALIFICATION_VERSION, 'rerun_comparison': RERUN_VERSION,
             'review_record': REVIEW_VERSION, 'workspace_policy': POLICY_VERSION,
@@ -515,6 +515,15 @@ def create_app(db_path=None, access=None):
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
 
+    @app.post('/api/stress-analysis')
+    def stress_analysis_tool(request: StressAnalysisRequest):
+        # Stateless Annex 9B.2 / 9C.2 helpers (0.98.4); nothing is stored and nothing is evaluated.
+        from .ffs.stress_analysis import stress_analysis
+        try:
+            return with_fingerprint('stress_analysis', {**stress_analysis(request), 'request': request.model_dump(), 'disposition': 'not_evaluated'})
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
     @app.post('/api/infinite-crack')
     def infinite(request: InfiniteCrackRequest):
         # Stateless KCSCLL1/RCSCLL1 calculation; nothing is stored and no disposition is issued.
@@ -966,6 +975,7 @@ def create_app(db_path=None, access=None):
         'weight_function': {'model': WeightFunctionRequest, 'endpoint': weight_function_crack, 'name': 'Arbitrary stress · 9B.14', 'versions': ['weight_function_calculator']},
         'hole': {'model': HoleRequest, 'endpoint': hole_crack, 'name': 'Plate with hole · KPHTC/KPHSC', 'versions': ['hole_crack_calculator']},
         'level1': {'model': Level1Request, 'endpoint': level1_screening, 'name': 'Level 1 screening · 9.4.2', 'versions': ['level1_screening']},
+        'stress_analysis': {'model': StressAnalysisRequest, 'endpoint': stress_analysis_tool, 'name': 'Stress analysis · 9B.2/9C.2', 'versions': ['stress_analysis_calculator']},
     }
 
     @app.post('/api/tool-runs', status_code=201, responses={200: {'description': 'Identical save retry'}})

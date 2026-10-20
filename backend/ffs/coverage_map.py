@@ -108,3 +108,75 @@ declare('equation', ['9E.11', '9E.12', '9E.15', '9E.16', '9E.17', '9E.18', '9E.2
 declare('equation', ['9E.23', '9E.24', '9E.27', '9E.28', '9E.29', '9E.30'], 'verification', _COA,
         ['tests/test_coa.py::SphereTests::test_limits_and_confirmed_cells'],
         'c → 0 limits of Hp, H0 and H1, used as a check of every Table 9E.5/9E.6 row. ' + _REVIEW)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Annex 9B.1–9B.2 and 9C.1–9C.2 — stress analysis and surface correction (0.98.4; docs/STRESS_ANALYSIS_0984_INCREMENT.md)
+# ---------------------------------------------------------------------------------------------------------------------
+_SA = ['backend/ffs/stress_analysis.py']
+_SA_REVIEW = 'Independent review of the implementation remains.'
+_T_GUIDE = ['tests/test_stress_analysis.py::TableAndApiTests::test_guidance_covers_the_general_clauses']
+declare('clause', ['9B.1', '9B.1.1', '9B.1.2', '9B.1.3', '9B.1.4', '9B.1.5'], 'guidance', _SA + ['backend/ffs/solution_guide.py'], _T_GUIDE,
+        'Stated in the solution guide with the candidates (identifier scheme, Table 9B.1 summary, shell approximation only without a listed shell solution, '
+        'alternate sources) and on every stress-analysis result. ' + _SA_REVIEW)
+declare('clause', ['9C.1', '9C.1.1', '9C.1.2', '9C.1.3', '9C.1.4', '9C.1.5', '9C.1.6'], 'guidance', _SA + ['backend/ffs/solution_guide.py'], _T_GUIDE,
+        'Stated in the solution guide and on every stress-analysis result; VIII-2 Part 5 remains an external dependency of the inventory. ' + _SA_REVIEW)
+declare('clause', ['9B.2', '9B.2.1', '9B.2.1.1', '9B.2.1.2', '9B.2.1.3', '9B.2.2.1', '9B.2.2.2', '9B.2.2.5',
+                   '9C.2', '9C.2.1', '9C.2.1.1', '9C.2.1.2', '9C.2.1.3', '9C.2.2.1', '9C.2.2.2', '9C.2.2.5'], 'guidance', _SA, _T_GUIDE,
+        'Stress-analysis requirements stated on every stress-analysis result; multiple operating conditions are the product\'s load cases (0.87.0). ' + _SA_REVIEW)
+declare('clause', ['9B.2.2', '9B.2.2.3', '9C.2.2', '9C.2.2.3'], 'calculation', _SA + ['backend/ffs/primary_profile.py', 'backend/ffs/engine.py'],
+        ['tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_1_and_9b_2_integrate_a_linear_profile_exactly',
+         'tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_4_and_9b_5_equal_the_analytical_integrals_of_eq_9b_3',
+         'tests/test_stress_analysis.py::DistributionTests::test_profile_block_points_fit_and_polynomial'],
+        'Membrane and bending from entered points (Eqs. 9B.1/9B.2, piecewise-linear σ(x), EDR-C108), the fourth-order fit (Eq. 9B.3, EDR-E12) and its '
+        'equivalents (Eqs. 9B.4/9B.5 = 9C.4/9C.5), also used by the assessment engine and the infinite-crack and COA tools. ' + _SA_REVIEW)
+declare('clause', ['9B.2.2.4', '9C.2.2.4'], 'calculation', _SA, ['tests/test_stress_analysis.py::DistributionTests::test_eq_9b_6_and_eq_9b_7'],
+        'Eq. 9B.6 (= 9C.6) evaluated at an entered position; the circumferential solutions take the net-section terms through their own inputs. ' + _SA_REVIEW)
+declare('clause', ['9B.2.3', '9B.2.3.1', '9B.2.3.2', '9C.2.3', '9C.2.3.1'], 'guidance', _SA, _T_GUIDE,
+        'Surface correction definitions stated; the factors themselves are 9C.2.3.2/9C.2.3.3. ' + _SA_REVIEW)
+declare('clause', ['9C.2.3.2'], 'calculation', _SA + ['backend/ffs/through_wall.py', 'backend/ffs/sphere.py'],
+        ['tests/test_stress_analysis.py::SurfaceCorrectionTests::test_through_wall_factors_against_the_printed_forms',
+         'tests/test_stress_analysis.py::SurfaceCorrectionTests::test_shell_block_matches_the_engine_and_sphere_inline_forms'],
+        'λ (9C.7); longitudinal Mt by Eqs. 9C.8–9C.11, circumferential by 9C.14, sphere by 9C.15/9C.16; the general G0/Gp form (9C.12/9C.13) from the '
+        'through-wall tables where transcribed (Gp is not tabulated for the circumferential family). ' + _SA_REVIEW)
+declare('clause', ['9C.2.3.3'], 'calculation', _SA + ['backend/ffs/engine.py', 'backend/ffs/sphere.py'],
+        ['tests/test_stress_analysis.py::SurfaceCorrectionTests::test_surface_crack_factors',
+         'tests/test_stress_analysis.py::SurfaceCorrectionTests::test_shell_block_matches_the_engine_and_sphere_inline_forms'],
+        'Ms^L (9C.17 with C), Ms^NS (9C.18 with λa 9C.19; 9C.20 elliptical; 9C.21 areas) and the 9C.22/9C.23 choice; the assessment engine and sphere '
+        'solutions use the net-section form. ' + _SA_REVIEW)
+declare('clause', ['9C.2.4', '9C.2.4.1'], 'calculation', _SA + ['backend/ffs/fad.py'], ['tests/test_stress_analysis.py::CollapseTests::test_load_ratio_equations'],
+        'Lr from the reference stress or from loads (Eqs. 9C.24–9C.26); every solution tool and the assessment compute Lr this way. ' + _SA_REVIEW)
+declare('clause', ['9C.2.4.2'], 'guidance', _SA, _T_GUIDE, 'Yield-load and limit-load (flow stress, Annex 2E) conversion stated with the load-ratio block. ' + _SA_REVIEW)
+declare('clause', ['9C.2.5', '9C.2.5.1'], 'rule_check', _SA, ['tests/test_stress_analysis.py::CollapseTests::test_figure_9c_1_zones'],
+        'The Figure 9C.1 failure region of an assessment point and the plasticity enhancement 1 − Kr; zone boundaries read from the figure (EDR-C106). ' + _SA_REVIEW)
+declare('clause', ['9C.2.5.2'], 'rule_check', _SA + ['backend/ffs/fad.py'], ['tests/test_stress_analysis.py::CollapseTests::test_collapse_type_and_structural_cutoff'],
+        'Collapse type of every reference-stress solution in the product (EDR-C107); the redundant-structure cut-off extension is the Figure 9.19 note 3 option of '
+        '0.89.0 (fad.assessment_cutoff); recategorization is Part 9. ' + _SA_REVIEW)
+declare('clause', ['9C.2.5.3', '9C.2.5.4'], 'guidance', _SA, _T_GUIDE + ['tests/test_stress_analysis.py::CollapseTests::test_collapse_type_and_structural_cutoff'],
+        'Single-flaw basis and gross-collapse assessment stated; the 9C.2.5.4(b) structural cut-off is computed from entered collapse loads. ' + _SA_REVIEW)
+declare('equation', ['9B.1', '9B.2', '9C.1', '9C.2'], 'calculation', _SA,
+        ['tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_1_and_9b_2_integrate_a_linear_profile_exactly'],
+        'Statically equivalent membrane and bending of a general distribution (piecewise-linear integration, EDR-C108). ' + _SA_REVIEW)
+declare('equation', ['9B.3', '9B.4', '9B.5', '9C.3', '9C.4', '9C.5'], 'calculation', _SA + ['backend/ffs/primary_profile.py'],
+        ['tests/test_stress_analysis.py::DistributionTests::test_eqs_9b_4_and_9b_5_equal_the_analytical_integrals_of_eq_9b_3'],
+        'Fourth-order polynomial and its equivalent membrane and bending stresses. ' + _SA_REVIEW)
+declare('equation', ['9B.6', '9C.6', '9B.7'], 'calculation', _SA, ['tests/test_stress_analysis.py::DistributionTests::test_eq_9b_6_and_eq_9b_7'],
+        'Net-section bending terms and misalignment bending (Rb from Part 8). ' + _SA_REVIEW)
+declare('equation', ['9C.7', '9C.8', '9C.9', '9C.10', '9C.11', '9C.14', '9C.15', '9C.16', '9C.19'], 'calculation', _SA,
+        ['tests/test_stress_analysis.py::SurfaceCorrectionTests::test_through_wall_factors_against_the_printed_forms'],
+        'Shell parameters and through-wall surface correction fits. ' + _SA_REVIEW)
+declare('equation', ['9C.12', '9C.13'], 'calculation', _SA + ['backend/ffs/through_wall.py', 'backend/ffs/sphere.py'],
+        ['tests/test_stress_analysis.py::SurfaceCorrectionTests::test_shell_block_matches_the_engine_and_sphere_inline_forms'],
+        'Mt = G0 / Gp from the transcribed through-wall tables (Gp not tabulated for the circumferential family). ' + _SA_REVIEW)
+declare('equation', ['9C.17', '9C.18', '9C.20', '9C.21', '9C.22', '9C.23'], 'calculation', _SA,
+        ['tests/test_stress_analysis.py::SurfaceCorrectionTests::test_surface_crack_factors'],
+        'Surface-crack correction factors and the local/net-section choice. ' + _SA_REVIEW)
+declare('equation', ['9C.24', '9C.25', '9C.26'], 'calculation', _SA, ['tests/test_stress_analysis.py::CollapseTests::test_load_ratio_equations'],
+        'Load ratio and reference stress from loads. ' + _SA_REVIEW)
+declare('table', ['9B.1'], 'data', ['backend/ffs/data/table_9b_1_2021.json', 'backend/ffs/stress_analysis.py'],
+        ['tests/test_stress_analysis.py::TableAndApiTests::test_table_9b_1_matches_the_inventory_pairs_and_clauses'],
+        'Transcribed (55 rows, text layer of PDF 578–581), hashed and cross-checked with the inventory\'s solution codes, pairs and clauses; the printed '
+        'RPSCL for both 9C.3.2 and 9C.3.3 is read as RPSCL1/RPSCL2. Independent review remains.')
+declare('figure', ['9C.1'], 'figure', _SA, ['tests/test_stress_analysis.py::CollapseTests::test_figure_9c_1_zones'],
+        'Failure regions on the FAD: the zone of an assessment point is reported from boundaries read from the figure (EDR-C106); the FAD charts of the '
+        'tools draw the curve and the cut-off. Independent review of the reading remains.')

@@ -53,7 +53,8 @@ class CoverageInventoryTests(unittest.TestCase):
         implemented={(r['kind'],r['source_id']) for r in data['entries'] if r['implementation_status']=='implemented_pending_review'}
         # 0.98.3: Annex 9E is covered completely through the coverage map (tests/test_coverage_map.py); the tables below are the
         # transcribed datasets the builder marks itself.
-        self.assertEqual({s for k,s in implemented if not (k in ('clause','equation') and s.startswith('9E.'))}, {'9.3','9B.12','9B.13','9C.2','9E.1','9E.2','9F.4','9F.4M','9F.5','9F.5M','9E.3','9E.4','9E.5','9E.6','9B.10','9C.1','9B.6','9B.7','9B.8','9B.9','9.2','9.2M','9.12','9.13','9.14','9.15','9.16','9.17','9.18','9.12M','9.13M','9.14M','9.15M','9.16M','9.17M','9.18M','9B.11','9B.14','9B.15','9B.16','9B.17','9B.18','9B.19','9B.20','9B.2','9B.4','9B.5','9B.21','9B.22'})
+        # 0.98.4: clauses, equations and figures are covered through the coverage map; this list is the builder's own table marking.
+        self.assertEqual({s for k,s in implemented if k in ('table','figure')}, {'9B.1','9.3','9B.12','9B.13','9C.2','9E.1','9E.2','9F.4','9F.4M','9F.5','9F.5M','9E.3','9E.4','9E.5','9E.6','9B.10','9C.1','9B.6','9B.7','9B.8','9B.9','9.2','9.2M','9.12','9.13','9.14','9.15','9.16','9.17','9.18','9.12M','9.13M','9.14M','9.15M','9.16M','9.17M','9.18M','9B.11','9B.14','9B.15','9B.16','9B.17','9B.18','9B.19','9B.20','9B.2','9B.4','9B.5','9B.21','9B.22'})
         refs={d['reference'] for d in data['external_dependencies']}
         self.assertTrue({'Annex 9G','Annex 2D','ASTM E1921','ASME BPVC XI','API RP 1176'}<=refs)
 
@@ -61,7 +62,7 @@ class CoverageInventoryTests(unittest.TestCase):
         clauses={r['source_id']:r for r in coverage_export()['entries'] if r['kind']=='clause'}
         pending=['9.3.6.1','9.3.6.4',
                  '9.4.3.3','9.4.3.4','9.4.3.5','9.4.3.6',
-                 '9.8.1','9.8.3','9.8.4','9B.2.2.1','9B.2.2.2','9B.2.2.4',
+                 '9.8.1','9.8.3','9.8.4','9B.3.1.2','9B.3.2.2',
                  '9B.14.4','9B.14.6','9B.3.1.1']
         for identifier in pending:
             with self.subTest(clause=identifier):
