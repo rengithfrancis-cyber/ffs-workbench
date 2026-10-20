@@ -18,10 +18,25 @@ test('plate crack tool covers KPTC, KPSCL1, KPSCE1 and KPSCE2 with the matching 
 
   await page.locator('#pl-restraint').selectOption('bending_restraint');
   r=await calc(page);expect(r.body.reference_stress.restraint).toBe('bending_restraint');
+  // 0.98.5: the printed limits are listed with every result; the shell modification (9B.3.4.2(d)) applies Ms and fw = 1.
+  await expect(page.locator('#pl-limits')).toContainText('9B.3.4.2(b)(3)');
+  await expect(page.locator('[data-pl-limit="9C.3.4.2(c)-(e)"]')).toContainText('satisfied');
+  await page.locator('#pl-shell').selectOption('sphere');await page.locator('#pl-inside_radius').fill('40');
+  r=await calc(page);expect(r.status,JSON.stringify(r.body)).toBe(200);expect(r.body.shell).toBe('sphere');expect(r.body.points[0].g.Ms).toBeGreaterThan(1);
+  await page.locator('#pl-shell').selectOption('none');
+  // The Eq. 9B.41/9B.42 finite-width factor for the membrane term of a finite plate.
+  await page.locator('#pl-half_width').fill('4');await page.locator('#pl-width_correction').selectOption('eq_9b_41');
+  r=await calc(page);expect(r.status,JSON.stringify(r.body)).toBe(200);expect(r.body.points[0].g.fwm).toBeGreaterThan(1);expect(r.body.width_correction).toBe('eq_9b_41');
+  await page.locator('#pl-width_correction').selectOption('eq_9b_19');await page.locator('#pl-half_width').fill('');
 
   await page.locator('#pl-loading').selectOption('polynomial');
   await page.locator('#pl-stress-0').fill('20000');
   r=await calc(page);expect(r.body.solution).toBe('KPSCE2 / RPSCE2');
+  // Table 9B.3 route for the polynomial solution (9B.3.5.2(c)).
+  await page.locator('#pl-coefficients').selectOption('table_9b_3');
+  const r3=await calc(page);expect(r3.status,JSON.stringify(r3.body)).toBe(200);expect(r3.body.coefficient_source).toBe('table_9b_3');
+  expect(r3.body.points[0].kp/r.body.points[0].kp).toBeCloseTo(1,0);
+  await page.locator('#pl-coefficients').selectOption('note_h_table_9b_12');
 
   await page.locator('#pl-shape').selectOption('infinite');
   await expect(page.locator('#pl-half_width')).toHaveCount(0);

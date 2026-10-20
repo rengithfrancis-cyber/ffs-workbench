@@ -24,7 +24,7 @@ from .plate import g_infinite, plate_reference, width_factor
 from .sphere import mt_sphere, table_9b_18, table_9b_19_20
 from .through_wall import folias_mt
 
-CALCULATOR_VERSION = '1.0.0'
+CALCULATOR_VERSION = '1.1.0'   # 1.1.0 (0.98.5): the 9B.3.6 closed-form plate weight function (Eqs. 9B.49-9B.70) and the printed limits
 FAMILIES = {
     'plate_infinite': ('KPSCL2', 'RPSCL2', '9B.3.3 / 9C.3.3'),
     'plate_semi': ('KPSCE3', 'RPSCE3', '9B.3.6 / 9C.3.6'),
@@ -35,6 +35,36 @@ FAMILIES = {
     'sphere_360': ('KSSCCL3', 'RSSCCL3', '9B.6.4 / 9C.6.4'),
     'sphere_semi': ('KSSCCE3', 'RSSCCE3', '9B.6.7 / 9C.6.7'),
 }
+
+
+def plate_closed_form_coefficients(a, c, t):
+    """9B.3.6 (Eqs. 9B.49-9B.70): the plate semi-elliptical weight-function coefficients M1-M3 (deepest point, from Y0/Y1 fits) and
+    N1-N3 (surface point, from F0/F1 fits) as printed, without the tabulated G0/G1 of 9B.14.3."""
+    at, ac = a/t, a/c
+    q = q_factor(a, c)
+    b0 = 1.10190 - 0.019863*ac - 0.043588*ac**2                                       # 9B.54
+    b1 = 4.32489 - 14.9372*ac + 19.4389*ac**2 - 8.52318*ac**3                          # 9B.55
+    b2 = -3.03329 + 9.96083*ac - 12.582*ac**2 + 5.52318*ac**3                          # 9B.56
+    y0 = b0 + b1*at**2 + b2*at**4                                                       # 9B.53
+    a0 = 0.456128 - 0.114206*ac - 0.046523*ac**2                                       # 9B.58
+    a1 = 3.022 - 10.8679*ac + 14.94*ac**2 - 6.8537*ac**3                               # 9B.59
+    a2 = -2.28655 + 7.88771*ac - 11.0675*ac**2 + 5.16354*ac**3                         # 9B.60
+    y1 = a0 + a1*at**2 + a2*at**4                                                       # 9B.57
+    m1 = math.pi/math.sqrt(2*q)*(4*y0 - 6*y1) - 24/5                                   # 9B.50
+    m2 = 3.0                                                                            # 9B.51
+    m3 = 2*(math.pi/math.sqrt(2*q)*y0 - m1 - 4)                                         # 9B.52
+    alpha = 1.14326 + 0.0175996*at + 0.501001*at**2                                     # 9B.66
+    beta = 0.458320 - 0.102985*at - 0.398175*at**2                                      # 9B.67
+    gamma = 0.976770 - 0.131975*at - 0.484875*at**2                                     # 9B.69
+    delta = 0.448863 - 0.173295*at - 0.267775*at**2                                     # 9B.70
+    f0 = alpha*ac**beta                                                                 # 9B.65
+    f1 = gamma*ac**delta                                                                # 9B.68
+    n1 = math.pi/math.sqrt(4*q)*(30*f1 - 18*f0) - 8                                     # 9B.62
+    n2 = math.pi/math.sqrt(4*q)*(60*f0 - 90*f1) + 15                                    # 9B.63
+    n3 = -(1 + n1 + n2)                                                                 # 9B.64
+    return {'deepest': {'m1': m1, 'm2': m2, 'm3': m3, 'y0': y0, 'y1': y1, 'equations': ['9B.49', '9B.50', '9B.51', '9B.52', '9B.53', '9B.54', '9B.55', '9B.56', '9B.57', '9B.58', '9B.59', '9B.60']},
+            'surface': {'m1': n1, 'm2': n2, 'm3': n3, 'f0': f0, 'f1': f1, 'equations': ['9B.61', '9B.62', '9B.63', '9B.64', '9B.65', '9B.66', '9B.67', '9B.68', '9B.69', '9B.70']},
+            'q': q}
 
 
 def wf_coefficients(g0, g1, q, deepest):
@@ -117,6 +147,14 @@ def _family_g(spec, points_needed):
     if family == 'plate_semi':
         c = spec.half_length
         ac = a/c
+        if (getattr(spec, 'plate_coefficients', None) or 'table_9b_12') == 'closed_form':
+            if not 0.1 < ac <= 1.0 + 1e-12:
+                raise ValueError('The 9B.3.6 closed-form weight function is given for 0.1 < a/c ≤ 1.0 (9B.3.6.2(b)(2)).')
+            if not 0 < at <= 0.8 + 1e-12:
+                raise ValueError('The 9B.3.6 closed-form weight function is given for 0 < a/t ≤ 0.8 (9B.3.6.2(b)(1)).')
+            closed = plate_closed_form_coefficients(a, c, t)
+            fw = width_factor(c, a, t, spec.half_width)
+            return {'deepest': None, 'surface': None}, closed['q'], fw, {'closed_form_9b_3_6': closed}, c
         if not 0.03125 - 1e-12 <= ac <= 1.0 + 1e-12:
             raise ValueError('KPSCE3 uses the Table 9B.12 coefficients at t/Ri = 0; this project evaluates 0.03125 ≤ a/c ≤ 1.0 (as KPSCE2).')
         q = q_factor(a, c)
@@ -228,14 +266,25 @@ def weight_function(spec):
     residual = spec.residual_stress
     secondary = getattr(spec, 'secondary_stress', 0.0) or 0.0
     points = []
-    for name, (g0, g1) in gpts.items():
+    closed = lookups.get('closed_form_9b_3_6')
+    for name, g01 in gpts.items():
         deepest = name == 'deepest'
-        m = wf_coefficients(g0, g1, q, deepest)
+        if closed is not None:
+            # 9B.3.6: M1-M3 / N1-N3 printed closed forms; G0 and G1 follow from them by integrating a uniform and a linear stress (EDR-C112).
+            m = {k: closed[name][k] for k in ('m1', 'm2', 'm3')}
+            g0 = wf_integrate([(0.0, 1.0), (1.0, 1.0)], a, t, m, deepest)/root
+            g1 = wf_integrate([(0.0, 0.0), (1.0, 1.0)], a, t, m, deepest)/root/(a/t)
+        else:
+            g0, g1 = g01
+            m = wf_coefficients(g0, g1, q, deepest)
         kp = wf_integrate(pts, a, t, m, deepest)*fw                                            # 9B.261 (fw per Eq. 9B.48)
         g234 = g2_g4(g0, g1, q, deepest)
         points.append({'position': name, 'g0': g0, 'g1': g1, 'g2_g4': list(g234), 'wf': m,
                        'kp': kp, 'k_residual': g0*residual*root*fw, 'k_secondary': g0*secondary*root*fw,
                        'fad_length': a if deepest else c})
+    if closed is not None:
+        notes.append('KPSCE3 by the printed 9B.3.6 weight function (Eqs. 9B.49–9B.70: M1–M3 from the Y0/Y1 fits, N1–N3 from the F0/F1 fits); '
+                     'G0 and G1 shown are the uniform and linear integrals of that weight function.')
     if any(pt['kp'] < 0 or pt['k_residual'] < 0 or pt['k_secondary'] < 0 for pt in points):
         raise ValueError('Negative primary, secondary or residual stress intensity at a crack-front point is outside the tensile interaction branch implemented here.')
     pm, pb = equivalent_membrane_bending(pts, t)

@@ -1,6 +1,6 @@
 # API 579-1/ASME FFS-1:2021 Part 9 – coverage and gap analysis
 
-Generated from coverage inventory **1.83.0** (application 0.98.4, engine 0.44.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
+Generated from coverage inventory **1.84.0** (application 0.98.5, engine 0.44.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
 
 **Short answer: the workbench does not cover all of Part 9.** Annex 9E (crack opening areas) is covered completely pending review (0.98.3); the other annexes follow the [Annex 9A–9F coverage plan](ANNEX_COVERAGE_PLAN.md). It implements a source-checked Level 2 path for longitudinal cracks in cylinders, circumferential surface cracks in cylinders (KCSCCE1/2, KCSCCL1/2, as a tool and in saved assessments), the 9.5.1 remaining-life steps, cracks in spheres (tool and saved assessments), cracks in flat plates (tool and saved assessments), embedded cracks in plates, cylinders and spheres (tool and saved assessments), nozzle corner cracks (tool and saved assessments), round bars and bolts (tool and saved assessments), ring-stiffened cylinders (tool and saved assessments), fillet-weld tee-joint cracks (tool and saved assessments), the eight 9B.14 weight-function arbitrary-stress solutions (tool), cracks at holes in plates (tool), the external ring under vacuum and the sleeve/clad/tee pointer-clause guides, the Level 1 screening procedure, and selected Annex 9D/9E/9F methods. No assessment method is qualified: every implemented item is pending independent review, and the disposition is always "not evaluated".
 
@@ -22,8 +22,8 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 |---|---|---|---|---|---|---|---|
 | Part 9 body | 36 | 0 | 0 | 3 | 0 | 14 | 2 |
 | Annex 9A – Technical basis and validation | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
-| Annex 9B – Stress intensity factor solutions | 171 | 0 | 17 | 21 | 0 | 0 | 3 |
-| Annex 9C – Reference stress solutions | 178 | 3 | 20 | 2 | 0 | 1 | 2 |
+| Annex 9B – Stress intensity factor solutions | 270 | 8 | 18 | 22 | 0 | 6 | 3 |
+| Annex 9C – Reference stress solutions | 208 | 4 | 21 | 2 | 0 | 1 | 2 |
 | Annex 9D – Weld residual stress | 78 | 0 | 0 | 2 | 0 | 0 | 11 |
 | Annex 9E – Crack opening areas | 23 | 2 | 6 | 7 | 20 | 0 | 2 |
 | Annex 9F – Material properties and crack growth | 74 | 0 | 0 | 6 | 0 | 0 | 2 |
@@ -34,12 +34,12 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 |---|---|---|---|---|---|---|---|
 | Part 9 body | 455–520 | 157 | 17 | 36 | 14 | 88 | 2 |
 | Annex 9A – Technical basis and validation | 521–524 | 2 | 0 | 0 | 0 | 0 | 2 |
-| Annex 9B – Stress intensity factor solutions | 525–772 | 600 | 48 | 161 | 256 | 132 | 3 |
-| Annex 9C – Reference stress solutions | 773–818 | 379 | 59 | 145 | 72 | 101 | 2 |
+| Annex 9B – Stress intensity factor solutions | 525–772 | 600 | 172 | 152 | 167 | 106 | 3 |
+| Annex 9C – Reference stress solutions | 773–818 | 379 | 101 | 135 | 59 | 82 | 2 |
 | Annex 9D – Weld residual stress | 819–858 | 153 | 0 | 80 | 27 | 35 | 11 |
 | Annex 9E – Crack opening areas | 859–870 | 60 | 58 | 0 | 0 | 0 | 2 |
 | Annex 9F – Material properties and crack growth | 871–936 | 301 | 4 | 76 | 134 | 85 | 2 |
-| **All** | | **1652** | **186** | **498** | **503** | **441** | **24** |
+| **All** | | **1652** | **352** | **479** | **401** | **396** | **24** |
 
 ## Part 9 body: procedures
 
@@ -202,6 +202,7 @@ Each crack geometry needs a K solution (9B) and its paired reference-stress solu
 | 9 | Figure 9.23 | Leak-Before-Break for Flaws at or Near a Stress Concentration | Not implemented |
 | 9B | Table 9B.1 | Summary of Stress Intensity Factor Solutions | Implemented, review pending |
 | 9B | Table 9B.2 | Influence Coefficients for an Infinite Length Surface Crack in a Plate (1) | Implemented, review pending |
+| 9B | Table 9B.3 | Influence Coefficients for a Finite Length Surface Crack in a Plate | Implemented, review pending |
 | 9B | Table 9B.4 | Influence Coefficients for an Embedded Crack of Infinite Length in a Plate | Implemented, review pending |
 | 9B | Table 9B.5 | Influence Coefficients for an Embedded Crack of Finite Length in a Plate | Implemented, review pending |
 | 9B | Table 9B.6 | Influence Coefficients for a Longitudinal Through-Wall Crack | Implemented, review pending |
@@ -221,6 +222,12 @@ Each crack geometry needs a K solution (9B) and its paired reference-stress solu
 | 9B | Table 9B.20 | Influence Coefficients for a Circumferential Semi-Elliptical Surface Crack | Implemented, review pending |
 | 9B | Table 9B.21 | Coefficients for One and Two Cracks at the Toe of a Fillet Weld of a Ring | Implemented, review pending |
 | 9B | Table 9B.22 | Parameters for Mk-Factors – Surface Crack at Tee Joint, Semi-Elliptical Shape, | Implemented, review pending |
+| 9B | Figure 9B.1 | Plate – Through Wall Crack | Implemented, review pending |
+| 9B | Figure 9B.2 | Plate – Surface Crack, Semi-Elliptical Shape | Implemented, review pending |
+| 9B | Figure 9B.3 | Plate – Embedded Crack, Elliptical Shape | Implemented, review pending |
+| 9B | Figure 9B.4 | Plate – Embedded Crack Re-Characterization | Implemented, review pending |
+| 9B | Figure 9B.5 | Plate – Embedded Crack, Definition of Membrane and Bending Stress | Implemented, review pending |
+| 9B | Figure 9B.6 | Plate – Embedded Cracks, Sign Convention for Bending Stress Distribution | Implemented, review pending |
 | 9C | Table 9C.1 | Reference Stress Geometry Factor – Infinite Length Axial Crack in a Cylinder | Implemented, review pending |
 | 9C | Table 9C.2 | Reference Stress Geometry Factor – Semi-Elliptical Axial Surface Crack in a Cylinder | Implemented, review pending |
 | 9C | Figure 9C.1 | Failure Regions on the Failure Assessment Diagram | Implemented, review pending |
@@ -239,7 +246,7 @@ Each crack geometry needs a K solution (9B) and its paired reference-stress solu
 | 9F | Table 9F.5 | Constants for Crack Growth Equations for Welded Joints (see reference [24]) | Implemented, review pending |
 | 9F | Table 9F.5M | Constants for Crack Growth Equations for Welded Joints (see reference [24]) | Implemented, review pending |
 
-Annex tables and figures not listed above: 9B not implemented 34, 9C not implemented 2, 9D not implemented 16, 9F not implemented 23.
+Annex tables and figures not listed above: 9B not implemented 27, 9C not implemented 2, 9D not implemented 16, 9F not implemented 23.
 
 ## Annexes 9D, 9E and 9F by clause
 

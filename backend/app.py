@@ -49,7 +49,7 @@ from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_
 from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.98.4'
+APP_VERSION = '0.98.5'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
@@ -58,7 +58,7 @@ def development_versions():
     from .storage import SCHEMA_VERSION
     from .study_reports import STUDY_REPORT_VERSION
     return {'application': APP_VERSION, 'engine': ENGINE_VERSION, 'applicability_register': REGISTER_VERSION,
-            'study_report_template': STUDY_REPORT_VERSION, 'engineering_report_template': ENGINEERING_REPORT_VERSION, 'flaw_figures': FIGURE_VERSION, 'primary_profile_builder': '1.0.0', 'level1_screening': '1.0.0', 'circumferential_crack_calculator': '1.0.0', 'sphere_crack_calculator': '1.0.0', 'plate_crack_calculator': '1.0.0', 'embedded_crack_calculator': '1.0.1', 'nozzle_crack_calculator': '1.0.1', 'bar_crack_calculator': '1.0.1', 'ring_crack_calculator': '1.3.0', 'fillet_crack_calculator': '1.1.0', 'weight_function_calculator': '1.0.0', 'hole_crack_calculator': '1.1.0', 'remaining_life_workflow': '1.0.0', 'study': STUDY_VERSION, 'archive': ARCHIVE_VERSION, 'sqlite_schema': SCHEMA_VERSION, 'tool_run_record': TOOL_RUN_VERSION, 'tool_report_template': TOOL_REPORT_VERSION, 'material_fad_provider': '1.0.0',
+            'study_report_template': STUDY_REPORT_VERSION, 'engineering_report_template': ENGINEERING_REPORT_VERSION, 'flaw_figures': FIGURE_VERSION, 'primary_profile_builder': '1.0.0', 'level1_screening': '1.0.0', 'circumferential_crack_calculator': '1.0.0', 'sphere_crack_calculator': '1.0.0', 'plate_crack_calculator': '1.1.0', 'embedded_crack_calculator': '1.1.0', 'nozzle_crack_calculator': '1.0.1', 'bar_crack_calculator': '1.0.1', 'ring_crack_calculator': '1.3.0', 'fillet_crack_calculator': '1.1.0', 'weight_function_calculator': '1.1.0', 'hole_crack_calculator': '1.1.0', 'remaining_life_workflow': '1.0.0', 'study': STUDY_VERSION, 'archive': ARCHIVE_VERSION, 'sqlite_schema': SCHEMA_VERSION, 'tool_run_record': TOOL_RUN_VERSION, 'tool_report_template': TOOL_REPORT_VERSION, 'material_fad_provider': '1.0.0',
             'coa_calculator': coa.COA_VERSION, 'stress_analysis_calculator': stress_analysis_module.STRESS_ANALYSIS_VERSION, 'crack_growth_calculator': growth.GROWTH_VERSION, 'rainflow_counter': rainflow_module.RAINFLOW_VERSION,
             'infinite_crack_calculator': infinite.CALCULATOR_VERSION, 'through_wall_calculator': tw.CALCULATOR_VERSION, 'lbb_calculator': lbb_module.LBB_VERSION,
             'access_control': ACCESS_VERSION, 'run_report_template': RUN_REPORT_VERSION, 'report_qualification': QUALIFICATION_VERSION, 'rerun_comparison': RERUN_VERSION,
@@ -830,7 +830,10 @@ def create_app(db_path=None, access=None):
         figure = figure_payload(figure_selection(method=result['solution'].split(' ')[0], component='embedded', orientation=request.orientation,
                                                  crack_length='infinite' if request.shape == 'infinite' else 'finite',
                                                  inside_radius=request.d1, thickness=request.thickness, depth=request.depth,
-                                                 half_length=request.half_length, unit='mm' if request.unit_system == 'SI' else 'in'))
+                                                 half_length=request.half_length, unit='mm' if request.unit_system == 'SI' else 'in',
+                                                 reversed_field=result.get('reversed_field', False),
+                                                 stress=({'membrane': request.membrane_stress, 'bending': request.bending_stress}
+                                                         if request.loading == 'membrane_bending' else None)))
         result['figure'] = {k: figure[k] for k in ('svg', 'caption', 'figure_figure', 'figure_pdf_page', 'solution', 'reference_solution')}
         return with_fingerprint('embedded', result)
 

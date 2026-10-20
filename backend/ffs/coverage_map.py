@@ -180,3 +180,94 @@ declare('table', ['9B.1'], 'data', ['backend/ffs/data/table_9b_1_2021.json', 'ba
 declare('figure', ['9C.1'], 'figure', _SA, ['tests/test_stress_analysis.py::CollapseTests::test_figure_9c_1_zones'],
         'Failure regions on the FAD: the zone of an assessment point is reported from boundaries read from the figure (EDR-C106); the FAD charts of the '
         'tools draw the curve and the cut-off. Independent review of the reading remains.')
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Annex 9B.3 and 9C.3 — plates (0.98.5; docs/PLATES_0985_INCREMENT.md)
+# ---------------------------------------------------------------------------------------------------------------------
+_PL = ['backend/ffs/plate.py', 'backend/ffs/plate_engine.py']
+_EM = ['backend/ffs/embedded.py', 'backend/ffs/embedded_engine.py']
+_WF = ['backend/ffs/weight_function.py']
+_PL_REVIEW = 'Independent review of the implementation remains.'
+_T_LIMITS = ['tests/test_plate_coverage.py::KPSCE1Tests::test_limits_recorded_for_every_plate_solution']
+declare('clause', ['9B.3', '9C.3'], 'guidance', _PL + _EM + _WF, _T_LIMITS,
+        'The plate families: four surface and three embedded stress intensity solutions with their reference stresses, as a tool, in saved assessments and in the solution guide. ' + _PL_REVIEW)
+declare('clause', ['9B.3.1', '9B.3.1.1'], 'calculation', _PL, ['tests/test_plate.py::PlateTest::test_kptc_griffith_limit_width_factor_and_rptc'],
+        'KPTC, Eqs. 9B.8–9B.11 (closed-form Mb, fw for a finite width). ' + _PL_REVIEW)
+declare('clause', ['9B.3.1.2'], 'rule_check', _PL, _T_LIMITS, 'c/W < 1 refused; the strength-of-materials stress basis stated with the limits. ' + _PL_REVIEW)
+declare('clause', ['9B.3.2', '9B.3.2.1'], 'calculation', _PL, ['tests/test_plate.py::PlateTest::test_table_9b_2_equation_form_and_edge_crack_limit'],
+        'KPSCL1, Eq. 9B.12 with the Table 9B.2 equation form (Eq. 9B.13). ' + _PL_REVIEW)
+declare('clause', ['9B.3.2.2'], 'rule_check', _PL, _T_LIMITS, 'a/t ≤ 0.8 refused beyond; the no-end-restraint condition stated with the limits. ' + _PL_REVIEW)
+declare('clause', ['9B.3.3', '9B.3.3.1', '9B.3.3.2'], 'calculation', _WF, ['tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family'],
+        'KPSCL2 by the 9B.14.3 weight function with G0/G1 from 9B.3.2.2(c); limits as 9B.3.2.2. ' + _PL_REVIEW)
+declare('clause', ['9B.3.4', '9B.3.4.1'], 'calculation', _PL, ['tests/test_plate.py::PlateTest::test_newman_raju_against_table_9b12_flat_plate'],
+        'KPSCE1, Eqs. 9B.14–9B.40 (Newman–Raju Mm, Mb at the deepest and surface points). ' + _PL_REVIEW)
+declare('clause', ['9B.3.4.2'], 'rule_check', _PL, _T_LIMITS + ['tests/test_plate_coverage.py::KPSCE1Tests::test_eqs_9b_41_and_9b_42_width_factor',
+                                                           'tests/test_plate_coverage.py::KPSCE1Tests::test_shell_modification_9b_3_4_2_d'],
+        'Limits (b)(1)–(5) evaluated and listed (the product evaluates a/t ≤ 0.8, EDR-C43); (c) stated; (d) shell modification with Ms, fw = 1 and crack-face '
+        'pressure in σm as an option (EDR-C111); (e) the Eq. 9B.41/9B.42 finite-width factor as an option (EDR-C110); (f) stated. ' + _PL_REVIEW)
+declare('clause', ['9B.3.5', '9B.3.5.1'], 'calculation', _PL, ['tests/test_plate_coverage.py::Table9B3Tests::test_kpsce2_routes_and_eqs_9b_46_9b_47'],
+        'KPSCE2, Eq. 9B.43 with G0–G4 from the Table 9B.3 fits (Eqs. 9B.44/9B.45) or, by note (h), Table 9B.12 at t/Ri = 0 (EDR-C109). ' + _PL_REVIEW)
+declare('clause', ['9B.3.5.2'], 'rule_check', _PL, _T_LIMITS + ['tests/test_plate_coverage.py::Table9B3Tests::test_kpsce2_routes_and_eqs_9b_46_9b_47'],
+        'Table 9B.3 route (c), Eqs. 9B.46/9B.47 below a/c = 0.2 (d), the limits (f) listed, Ms per (g) through the shell option, note (h) route kept. ' + _PL_REVIEW)
+declare('clause', ['9B.3.6', '9B.3.6.1'], 'calculation', _WF, ['tests/test_plate_coverage.py::ClosedFormWeightFunctionTests::test_eqs_9b_49_to_9b_70_by_hand',
+                                                               'tests/test_plate_coverage.py::ClosedFormWeightFunctionTests::test_closed_form_route_in_the_calculator'],
+        'KPSCE3, Eq. 9B.48 with the printed weight function (Eqs. 9B.49–9B.70) or the 9B.14.3 route with Table 9B.12 (EDR-C112). ' + _PL_REVIEW)
+declare('clause', ['9B.3.6.2'], 'rule_check', _WF, ['tests/test_plate_coverage.py::ClosedFormWeightFunctionTests::test_closed_form_route_in_the_calculator'],
+        'a/t ≤ 0.8 and 0.1 < a/c ≤ 1.0 refused beyond for the closed form; c/W < 1 by the width factor. ' + _PL_REVIEW)
+declare('clause', ['9B.3.7', '9B.3.7.1'], 'calculation', _EM, ['tests/test_embedded.py::EmbeddedTablesTest::test_transcription_and_symmetry'],
+        'KPECL, Eq. 9B.71 with Table 9B.4 at points A and B. ' + _PL_REVIEW)
+declare('clause', ['9B.3.7.2', '9B.3.8.2', '9B.3.9.2'], 'rule_check', _EM, ['tests/test_plate_coverage.py::EmbeddedCoverageTests::test_limits_and_reversed_field'],
+        'Limits refused beyond and listed with every result; the d1/t > 0.5 reversal (Figure 9B.4) and the datum; shells at Ri/t ≥ 5 with fw = 1. ' + _PL_REVIEW)
+declare('clause', ['9B.3.8', '9B.3.8.1'], 'calculation', _EM, ['tests/test_embedded.py::EmbeddedSolutionTest::test_kpece1_against_kpece2_and_the_bending_sign'],
+        'KPECE1, Eqs. 9B.72–9B.89 at A, B and C (the Eq. 9B.86 sign per EDR-A19). ' + _PL_REVIEW)
+declare('clause', ['9B.3.9', '9B.3.9.1'], 'calculation', _EM, ['tests/test_embedded.py::EmbeddedSolutionTest::test_kpece1_against_kpece2_and_the_bending_sign'],
+        'KPECE2, Eqs. 9B.90–9B.96 with Table 9B.5. ' + _PL_REVIEW)
+declare('clause', ['9C.3.1', '9C.3.1.1', '9C.3.1.2'], 'calculation', _PL, ['tests/test_plate.py::PlateTest::test_kptc_griffith_limit_width_factor_and_rptc'],
+        'RPTC, Eqs. 9C.27/9C.28. ' + _PL_REVIEW)
+declare('clause', ['9C.3.2', '9C.3.2.1', '9C.3.2.2', '9C.3.3', '9C.3.3.1', '9C.3.3.2'], 'calculation', _PL + _WF,
+        ['tests/test_plate.py::PlateTest::test_table_9b_2_equation_form_and_edge_crack_limit', 'tests/test_weight_function.py::WeightFunctionIdentityTest::test_pm_pb_exact'],
+        'RPSCL1/RPSCL2, Eq. 9C.31 with α = a/t (Eq. 9C.29); Pm, Pb per 9C.2.2 (the weight-function route integrates the entered stress). ' + _PL_REVIEW)
+declare('clause', ['9C.3.4', '9C.3.4.1', '9C.3.5', '9C.3.5.1', '9C.3.5.2', '9C.3.6', '9C.3.6.1', '9C.3.6.2'], 'calculation', _PL + _WF,
+        ['tests/test_plate.py::PlateTest::test_rpsce_restraint_options_and_alpha'],
+        'RPSCE1/2/3, Eqs. 9C.30–9C.34 with the bending-restraint, pin-jointed and normal-restraint options. ' + _PL_REVIEW)
+declare('clause', ['9C.3.4.2'], 'rule_check', _PL, _T_LIMITS,
+        'Notes (c)–(e): g = 1 for normal restraint, g at a/2c = 0.5 when a > c, the restraint guidance evaluated (a < t/2) and listed with every result. ' + _PL_REVIEW)
+declare('clause', ['9C.3.7', '9C.3.7.1', '9C.3.7.2', '9C.3.8', '9C.3.8.1', '9C.3.8.2', '9C.3.9', '9C.3.9.1', '9C.3.9.2'], 'calculation', _EM,
+        ['tests/test_embedded.py::EmbeddedSolutionTest::test_reference_stress_9c35'],
+        'RPECL/RPECE1/RPECE2, Eq. 9C.35 with Eqs. 9C.36/9C.37 or 9C.38–9C.40 (nearer-surface ligament, EDR-C50). ' + _PL_REVIEW)
+declare('equation', ['9B.8', '9B.9', '9B.10', '9B.11'], 'calculation', _PL, ['tests/test_plate.py::PlateTest::test_kptc_griffith_limit_width_factor_and_rptc'], 'KPTC. ' + _PL_REVIEW)
+declare('equation', ['9B.12', '9B.13'], 'calculation', _PL, ['tests/test_plate.py::PlateTest::test_table_9b_2_equation_form_and_edge_crack_limit'], 'KPSCL1 and the Table 9B.2 equation form. ' + _PL_REVIEW)
+declare('equation', [f'9B.{n}' for n in range(14, 41)], 'calculation', _PL, ['tests/test_plate.py::PlateTest::test_newman_raju_against_table_9b12_flat_plate'],
+        'KPSCE1 Newman–Raju factors (Q, Mm, Mb, fw, H). ' + _PL_REVIEW)
+declare('equation', ['9B.41', '9B.42'], 'calculation', _PL, ['tests/test_plate_coverage.py::KPSCE1Tests::test_eqs_9b_41_and_9b_42_width_factor'],
+        'Finite-width factor for the membrane term (option, EDR-C110). ' + _PL_REVIEW)
+declare('equation', ['9B.43'], 'calculation', _PL, ['tests/test_plate_coverage.py::Table9B3Tests::test_kpsce2_routes_and_eqs_9b_46_9b_47'], 'KPSCE2. ' + _PL_REVIEW)
+declare('equation', ['9B.44', '9B.45'], 'calculation', _PL, ['tests/test_plate_coverage.py::Table9B3Tests::test_eq_9b_44_and_9b_45_by_hand',
+                                                             'tests/test_plate_coverage.py::Table9B3Tests::test_table_9b_3_agrees_with_table_9b_12_at_t_over_ri_zero'],
+        'Table 9B.3 fits at φ = 0° and 90°, cross-checked with Table 9B.12 at t/Ri = 0 (EDR-C109). ' + _PL_REVIEW)
+declare('equation', ['9B.46', '9B.47'], 'calculation', _PL, ['tests/test_plate_coverage.py::Table9B3Tests::test_kpsce2_routes_and_eqs_9b_46_9b_47'],
+        'G0/G1 from the KPSCE1 factors for a/c < 0.2. ' + _PL_REVIEW)
+declare('equation', ['9B.48'], 'calculation', _WF, ['tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family'], 'KPSCE3 integral with fw. ' + _PL_REVIEW)
+declare('equation', [f'9B.{n}' for n in range(49, 71)], 'calculation', _WF, ['tests/test_plate_coverage.py::ClosedFormWeightFunctionTests::test_eqs_9b_49_to_9b_70_by_hand'],
+        'The 9B.3.6 closed-form weight function (M1–M3 from Y0/Y1, N1–N3 from F0/F1). ' + _PL_REVIEW)
+declare('equation', ['9B.71'], 'calculation', _EM, ['tests/test_embedded.py::EmbeddedTablesTest::test_transcription_and_symmetry'], 'KPECL. ' + _PL_REVIEW)
+declare('equation', [f'9B.{n}' for n in range(72, 90)], 'calculation', _EM, ['tests/test_embedded.py::EmbeddedSolutionTest::test_kpece1_against_kpece2_and_the_bending_sign'],
+        'KPECE1 (σme, σbe, Mm, Mb at φ; the Eq. 9B.86 sign per EDR-A19). ' + _PL_REVIEW)
+declare('equation', [f'9B.{n}' for n in range(90, 97)], 'calculation', _EM, ['tests/test_embedded.py::EmbeddedSolutionTest::test_kpece1_against_kpece2_and_the_bending_sign'],
+        'KPECE2 with the Table 9B.5 coefficients. ' + _PL_REVIEW)
+declare('equation', ['9C.27', '9C.28'], 'calculation', _PL, ['tests/test_plate.py::PlateTest::test_kptc_griffith_limit_width_factor_and_rptc'], 'RPTC. ' + _PL_REVIEW)
+declare('equation', ['9C.29', '9C.31'], 'calculation', _PL, ['tests/test_plate.py::PlateTest::test_table_9b_2_equation_form_and_edge_crack_limit',
+                                                             'tests/test_plate.py::PlateTest::test_rpsce_restraint_options_and_alpha'], 'RPSCL1 and the pin-jointed RPSCE form. ' + _PL_REVIEW)
+declare('equation', ['9C.30', '9C.32', '9C.33', '9C.34'], 'calculation', _PL, ['tests/test_plate.py::PlateTest::test_rpsce_restraint_options_and_alpha'],
+        'RPSCE1 with bending restraint, g and α. ' + _PL_REVIEW)
+declare('equation', ['9C.35', '9C.36', '9C.37', '9C.38', '9C.39', '9C.40'], 'calculation', _EM, ['tests/test_embedded.py::EmbeddedSolutionTest::test_reference_stress_9c35'],
+        'RPECL/RPECE1 reference stress with d and α. ' + _PL_REVIEW)
+declare('table', ['9B.3'], 'data', _PL, ['tests/test_plate_coverage.py::Table9B3Tests::test_eq_9b_44_and_9b_45_by_hand',
+                                         'tests/test_plate_coverage.py::Table9B3Tests::test_table_9b_3_agrees_with_table_9b_12_at_t_over_ri_zero'],
+        'Transcribed (110 constants, text layer and render) and cross-checked with Table 9B.12 at t/Ri = 0 (EDR-C109). Independent review remains.')
+declare('figure', ['9B.1', '9B.2'], 'figure', ['backend/figures.py'], ['tests/test_plate.py::PlateTest::test_api_figures_and_fad'],
+        'Drawn for the plate tool and saved assessments (9B.1 through-wall; 9B.2(a) finite and 9B.2(b) infinite surface cracks). Independent review remains.')
+declare('figure', ['9B.3', '9B.4', '9B.5', '9B.6'], 'figure', ['backend/figures.py'], ['tests/test_plate_coverage.py::EmbeddedCoverageTests::test_api_figures_9b_4_9b_5_9b_6'],
+        'Drawn for the embedded tool: 9B.3(a)/(b) geometry; 9B.4 when the field is reversed (d1/t > 0.5); the 9B.5 stress definition and 9B.6 sign convention as an inset for KPECE1. '
+        'Independent review remains.')

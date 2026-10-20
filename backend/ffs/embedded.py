@@ -21,7 +21,7 @@ from .circumferential import membrane_bending
 from .fad import fad_ordinate
 from .interaction_table import InteractionUnavailable, lookup_xi
 
-CALCULATOR_VERSION = '1.0.1'
+CALCULATOR_VERSION = '1.1.0'   # 1.1.0 (0.98.5): the printed limits recorded with every result; reversed_field reported for Figure 9B.4
 DATASETS = {'9B.4': ('table_9b_4_2021.json', 'b6a3aa952667c3fa95baaec5f076d857547fba22487b2dc80e783f638a13d24e'),
             '9B.5': ('table_9b_5_2021.json', 'ec185630d3a2436f05fe46238ed30f4186fdbebb1926e168e010ccf9f9014659')}
 SOLUTIONS = {('plate', 'infinite'): 'KPECL', ('plate', 'elliptical'): None, ('cylinder_longitudinal', 'infinite'): 'KCECLL',
@@ -251,7 +251,30 @@ def embedded(spec):
             k_equation = '9B.90'
         coefficients = {**({'table_9b_5': lookup} if lookup else {}), 'fw': fw}
     if reversed_field:
-        notes.append('d1/t > 0.5: G from d1/t = 1 − d1/t with the stress field reversed (9B.3.7.2(d)(2), 9B.3.9.2(e)(4)); points A and B keep their physical sides.')
+        notes.append('d1/t > 0.5: G from d1/t = 1 − d1/t with the stress field reversed (9B.3.7.2(d)(2), 9B.3.9.2(e)(4), Figure 9B.4); points A and B keep their physical sides.')
+    # The printed crack and geometry limits of the selected solution, evaluated for the entered inputs (0.98.5).
+    d2 = t - d1
+    def _limit(clause, condition, value, satisfied, note=''):
+        return {'clause': clause, 'condition': condition, 'value': value, 'satisfied': bool(satisfied), 'note': note}
+    limits = [_limit('9B.3.7.2(d)(1) / 9B.3.9.2(e)', '0.1 ≤ d1/t ≤ 0.9', d1/t, 0.1 - 1e-12 <= d1/t <= 0.9 + 1e-12),
+              _limit('9B.3.7.2(d)(2) / 9B.3.9.2(e)(4)', 'd1/t > 0.5: use 1 − d1/t and reverse the field', d1/t, True, 'applied' if reversed_field else 'not needed'),
+              _limit('9B.3.7.2(e)', 'datum at d1/t = 0 (d1/t ≤ 0.5) or d1/t = 1 (d1/t > 0.5), Figure 9B.4', 'x = t' if reversed_field else 'x = 0', True)]
+    if spec.shape != 'infinite':
+        limits.append(_limit('9B.3.8.2(d)(4) / 9B.3.9.2(e)', '0 < a/c ≤ 1.0', a/spec.half_length, 0 < a/spec.half_length <= 1.0 + 1e-12))
+        limits.append(_limit('9B.3.8.2(d)(5)', '0 < c/W < 1', spec.half_length/spec.half_width if (plate and spec.half_width) else None,
+                             (0 < spec.half_length/spec.half_width < 1) if (plate and spec.half_width) else True, '' if (plate and spec.half_width) else 'W → ∞ or shell: fw = 1'))
+        if spec.loading == 'membrane_bending':
+            limits += [_limit('9B.3.8.2(d)(1)', '(d1 − a)/t ≥ 0.2 when d1 ≤ t/2', (d1 - a)/t, (d1 - a)/t >= 0.2 - 1e-12 if d1 <= t/2 else True, '' if d1 <= t/2 else 'does not apply (d1 > t/2)'),
+                       _limit('9B.3.8.2(d)(2)', '(d2 − a)/t ≥ 0.2 when d2 ≤ t/2', (d2 - a)/t, (d2 - a)/t >= 0.2 - 1e-12 if d2 <= t/2 else True, '' if d2 <= t/2 else 'does not apply (d2 > t/2)'),
+                       _limit('9B.3.8.2(d)(3)', '0.20 ≤ d1/t ≤ 0.80', d1/t, 0.2 - 1e-12 <= d1/t <= 0.8 + 1e-12),
+                       _limit('9B.3.8.2(d)(6)', '−π/2 ≤ φ ≤ π/2', 'A −π/2, C 0, B π/2', True),
+                       _limit('9B.3.8.2(b)/(c)', 'σme, σbe per Figure 9B.5; positive σb in tension at x = t (Figure 9B.6)', spec.bending_stress, True,
+                              'positive σb' if spec.bending_stress > 0 else ('negative σb' if spec.bending_stress < 0 else 'no bending'))]
+        else:
+            limits.append(_limit('9B.3.9.2(e)', 'Table 9B.5 from a/c = 0.125', a/spec.half_length, a/spec.half_length >= 0.125 - 1e-12))
+    limits.append(_limit('9B.3.7.2(f) / 9B.3.8.2(e) / 9B.3.9.2(g)', 'cylinders and spheres: Ri/t ≥ 5 with fw = 1', (spec.inside_radius/t) if not plate else None,
+                         True, 'plate' if plate else 'applied'))
+    limits.append(_limit('9C.3.7.2(b) / 9C.3.8.2(b) / 9C.3.9.2(b)', 'Pm, Pb per 9C.2.2.3; d and α per Eqs. 9C.36/9C.37 or 9C.38-9C.40', None, True))
     reference = embedded_reference(spec, pm_x0, pb_x0)
     if reference['pm'] < 0:
         raise ValueError('Compressive primary membrane stress is outside the reference-stress branch implemented here.')
@@ -302,7 +325,7 @@ def embedded(spec):
                'Finite width: W is the half-width from the crack centre line.' if spec.half_width else 'Infinite plate width: fw = 1.'),
               'Applicability, load classification, toughness basis and engineering review are not established by this calculator.']
     reference['branch'] = ('R' + method[1:]) if not plate else ('RPECL' if spec.shape == 'infinite' else 'RPECE' + method[-1])
-    return {'calculator_version': CALCULATOR_VERSION, 'solution': f"{method} / {reference['branch']}", 'plate_solution': plate_method, 'component': spec.component,
+    return {'calculator_version': CALCULATOR_VERSION, 'limits': limits, 'reversed_field': reversed_field, 'solution': f"{method} / {reference['branch']}", 'plate_solution': plate_method, 'component': spec.component,
             'shape': spec.shape, 'loading': spec.loading, 'k_equation': k_equation, 'q': q, 'fw': fw, 'reversed_field': reversed_field,
             'd1_over_t': d1/t, 'a_over_t': a/t, 'a_over_d1': a/min(d1, t - d1), 'a_over_c': (a/spec.half_length if spec.shape == 'elliptical' else None),
             'points': points, 'k_unit': 'MPa√m' if si else 'psi√in', 'stress_unit': 'MPa' if si else 'psi', 'length_unit': 'mm' if si else 'in',

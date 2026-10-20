@@ -616,7 +616,7 @@ def main():
                    'kinds':dict(Counter(r['kind'] for r in entries if r['area']==area)),
                    'statuses':dict(Counter(r['implementation_status'] for r in entries if r['area']==area)),
                    'coverage_modes':dict(Counter(r['coverage_mode'] for r in entries if r['area']==area and r['coverage_mode']))} for area,bounds in AREAS.items()}
-    document={'id':'api-579-2021-part9-af-coverage','version':'1.83.0','application_version':'0.98.4','engine_version':'0.44.0',
+    document={'id':'api-579-2021-part9-af-coverage','version':'1.84.0','application_version':'0.98.5','engine_version':'0.44.0',
               'source':{'filename':PDF.name,'sha256':SOURCE_HASH,'pdf_pages':1478,'publication_status':'unverified','owner_response':'Publication status unknown'},
               'scope':'All Part 9 and Annexes 9A–9F; mandatory dependencies are tracked, not silently excluded.',
               'inventory_status':'source_identifiers_enumerated_engineering_rule_mapping_in_progress',

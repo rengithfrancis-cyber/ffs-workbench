@@ -17,7 +17,21 @@ from .cylinder_tables import lookup_coefficients
 from .fad import fad_ordinate
 from .interaction_table import InteractionUnavailable, lookup_xi
 
-CALCULATOR_VERSION = '1.0.0'
+CALCULATOR_VERSION = '1.1.0'   # 1.1.0 (0.98.5): Table 9B.3 fits, Eqs. 9B.41/9B.42 and 9B.46/9B.47, the 9B.3.4.2(d) shell modification, limits
+# Table 9B.3 (PDF 583): constants C0-C10 of Eqs. 9B.44 (φ = 0°) and 9B.45 (φ = 90°) for G0-G4, 0.2 ≤ a/c ≤ 1.0 (text layer and render, 0.98.5).
+TABLE_9B_3 = {
+    'surface': {   # φ = 0°, Eq. 9B.44 (rational in a/t and a/2c)
+        'G0': [0.27389, -0.79900, -0.26714, 1.4761, 3.7226, 0.16033, 0.64383, -1.7330, -2.5867, 0.55987, -0.54503],
+        'G1': [0.028002, -1.1022, -0.033521, 0.22057, 0.52258, 0.10846, 0.065941, -3.1077, -0.93098, 2.4443, 0.18878],
+        'G2': [0.012675, -1.1481, -0.015221, -0.082355, 0.13759, 0.041064, 0.019569, -1.9848, -0.22151, 2.9522, 0.16896],
+        'G3': [7.3602e-3, -1.1544, -6.5361e-3, -0.36173, 0.049133, 0.044540, 8.9574e-3, -1.4999, -0.081464, 3.0826, 0.10436],
+        'G4': [4.9892e-3, -1.2132, -4.3696e-3, -0.46223, 0.020326, 0.068641, 4.1052e-3, -1.1912, -0.033493, 3.2003, 0.074990]},
+    'deepest': {   # φ = 90°, Eq. 9B.45 (polynomial in a/t and ln(a/2c)); C10 is printed 0.0
+        'G0': [0.79807, 0.041621, -0.55195, 0.94721, -0.33668, 0.52973, -0.93391, -0.064536, 0.28786, -0.22806, 0.0],
+        'G1': [0.82407, 0.023018, 0.14705, 0.15481, 0.048556, 0.16795, -0.12109, 7.2007e-3, 0.093079, -0.094413, 0.0],
+        'G2': [0.75607, 1.8397e-3, 0.28788, 0.023688, 0.12715, 0.066900, 0.012227, 0.021628, 0.041800, -0.051236, 0.0],
+        'G3': [0.68582, -1.6499e-3, 0.30738, -0.033522, 0.13604, 0.029992, 0.072309, 0.022755, 0.022788, -0.030355, 0.0],
+        'G4': [0.63097, 8.4876e-3, 0.30584, -0.067862, 0.13547, 0.025147, 0.092532, 0.022520, 0.015831, -0.029806, 0.0]}}
 # Table 9B.2 (PDF 582): tabulated G0-G4 by a/t and the equation-form constants C0-C4 of Eq. 9B.13.
 TABLE_9B_2 = {
     'a_over_t': [0.0, 0.1, 0.2, 0.4, 0.6, 0.8],
@@ -31,6 +45,53 @@ TABLE_9B_2 = {
 def g_infinite(a_over_t):
     """Eq. 9B.13: Gi = C0 + C1(a/t)^2 + C2(a/t)^4 + C3(a/t)^6 + C4(a/t)^8, constants from Table 9B.2."""
     return [sum(c*a_over_t**(2*j) for j, c in enumerate(row)) for row in TABLE_9B_2['c']]
+
+
+def g_table_9b_3(a_over_t, a_over_c):
+    """Eqs. 9B.44/9B.45 with Table 9B.3: G0-G4 at the surface point (φ = 0°) and the deepest point (φ = 90°), 0.2 ≤ a/c ≤ 1.0."""
+    if not 0.2 - 1e-12 <= a_over_c <= 1.0 + 1e-12:
+        raise ValueError('Table 9B.3 covers 0.2 ≤ a/c ≤ 1.0 (9B.3.5.2(c)); below 0.2 use Eqs. 9B.46/9B.47 (9B.3.5.2(d)).')
+    x, y = a_over_t, a_over_c/2
+    out = {'surface': [], 'deepest': []}
+    for name in ('G0', 'G1', 'G2', 'G3', 'G4'):
+        c = TABLE_9B_3['surface'][name]
+        num = c[0] + c[2]*x + c[4]*y + c[6]*x**2 + c[8]*y**2 + c[10]*x*y
+        den = 1.0 + c[1]*x + c[3]*y + c[5]*x**2 + c[7]*y**2 + c[9]*x*y
+        out['surface'].append(num/den)                                                       # 9B.44
+        c = TABLE_9B_3['deepest'][name]
+        ln = math.log(y)
+        out['deepest'].append(c[0] + c[1]*x + c[2]*ln + c[3]*x**2 + c[4]*ln**2 + c[5]*x*ln + c[6]*x**3 + c[7]*ln**3 + c[8]*x*ln**2 + c[9]*x**2*ln)   # 9B.45
+    return out
+
+
+def g_from_newman_raju(a, c, t, phi, fw):
+    """Eqs. 9B.46/9B.47 (9B.3.5.2(d), a/c < 0.2): G0 = Mm/fw and G1 = (t/a)((Mm − Mb)/2)/fw from the KPSCE1 factors."""
+    nr = newman_raju(a, c, t, phi, fw)
+    return nr['mm']/fw, (t/a)*((nr['mm'] - nr['mb'])/2)/fw
+
+
+def width_factor_membrane(c, a, t, w, phi):
+    """Eqs. 9B.41/9B.42 (9B.3.4.2(e)): the finite-width factor for the membrane term of KPSCE1 at the parametric angle φ."""
+    if w is None:
+        raise ValueError('Eq. 9B.41 needs the plate half-width W; for an infinite plate the factor is 1 (Eq. 9B.19).')
+    fb = 1 + 0.38*(a/c)*(a/t)*(c/w)**2*math.cos(phi)                                           # 9B.42
+    arg = math.pi*c/(2*w)*math.sqrt((a/t)*(1 - 0.6*math.sin(phi)))
+    if arg >= math.pi/2:
+        raise ValueError('The Eq. 9B.41 finite-width factor is undefined: its secant argument reaches π/2.')
+    return fb*math.sqrt(1/math.cos(arg))                                                        # 9B.41
+
+
+def shell_surface_correction(shell, ri, t, a, c):
+    """9B.3.4.2(d)(1): Ms for a plate solution applied to a cylinder or sphere (Ri/t > 10), net-section form of 9C.2.3.3 (9B.2.3.2)."""
+    from .sphere import mt_sphere
+    from .stress_analysis import mt_cylinder_circumferential, mt_cylinder_longitudinal, ms_net_section, shell_parameter_depth
+    if ri is None or ri/t <= 10:
+        raise ValueError('The plate solution approximates a cylinder or sphere only for Ri/t > 10 (9B.3.4.2(d)); enter the inside radius.')
+    lam_a = shell_parameter_depth(c, ri, a)                                                     # 9C.19
+    mt = {'cylinder_longitudinal': lambda l: mt_cylinder_longitudinal(l, 'fit'), 'cylinder_circumferential': mt_cylinder_circumferential,
+          'sphere': mt_sphere}[shell](lam_a)
+    return {'lambda_a': lam_a, 'mt_lambda_a': mt, 'ms': ms_net_section(a/t, mt), 'equations': ['9C.19', '9C.18'],
+            'basis': 'net-section surface correction (9C.18, recommended by 9B.2.3.2) applied to the membrane term; fw = 1; crack-face pressure in the membrane stress'}
 
 
 def width_factor(c, a, t, w):
@@ -94,6 +155,52 @@ def plate_reference(spec, pm, pb):
             'sigma_ref': ref, 'equations': equations}
 
 
+def _limit(clause, condition, value, satisfied, note=''):
+    return {'clause': clause, 'condition': condition, 'value': value, 'satisfied': bool(satisfied), 'note': note}
+
+
+def solution_limits(spec, solution, t, w):
+    """The printed crack and geometry limits of the selected 9B.3 solution and the 9C.3 notes, evaluated for the entered inputs (0.98.5)."""
+    code = solution.split(' ')[0]
+    out = []
+    if code == 'KPTC':
+        c = spec.half_length
+        out.append(_limit('9B.3.1.2(b)', '0 < c/W < 1', c/w if w else None, (0 < c/w < 1) if w else True, 'W → ∞: fw = 1' if not w else ''))
+        out.append(_limit('9B.3.1.2(c) / 9C.3.1.2(b)', 'σm, σb from strength-of-materials stress equations; Pm, Pb per 9C.2.2.3', None, True))
+        return out
+    a = spec.depth
+    at = a/t
+    if code == 'KPSCL1':
+        out.append(_limit('9B.3.2.2(d)', '0 < a/t ≤ 0.8', at, 0 < at <= 0.8 + 1e-12))
+        out.append(_limit('9B.3.2.2(e)', 'no restraint on the ends of the plate', None, True, 'stated; the engineer confirms the end condition'))
+        out.append(_limit('9C.3.2.2(b)', 'Pm, Pb per 9C.2.3.3 (equivalent membrane and bending of the polynomial)', None, True))
+        return out
+    c = spec.half_length
+    ac = a/c
+    if code == 'KPSCE1':
+        out += [_limit('9B.3.4.2(b)(1)', 'a/t ≤ 0.8 for a/c ≤ 0.2', at, at <= 0.8 + 1e-12 if ac <= 0.2 else True, '' if ac <= 0.2 else 'does not apply (a/c > 0.2)'),
+                _limit('9B.3.4.2(b)(2)', 'a/t ≤ 1.0 for 0.2 < a/c ≤ 2.0', at, at <= 1.0 if ac > 0.2 else True,
+                       'the product evaluates a/t ≤ 0.8 (EDR-C43)' if ac > 0.2 else 'does not apply (a/c ≤ 0.2)'),
+                _limit('9B.3.4.2(b)(3)', '0 < a/c ≤ 2.0', ac, 0 < ac <= 2.0 + 1e-12),
+                _limit('9B.3.4.2(b)(4)', '0 < c/W < 1', c/w if w else None, (0 < c/w < 1) if w else True, 'W → ∞: fw = 1' if not w else ''),
+                _limit('9B.3.4.2(b)(5)', '0 ≤ φ ≤ π', 'deepest π/2, surface 0', True),
+                _limit('9B.3.4.2(c)', 'c ≫ a approaches the edge-crack solution (Part 9, Figure 9.1(d))', ac, True, 'information'),
+                _limit('9B.3.4.2(d)', 'shell use needs Ri/t > 10 with Ms, fw = 1 and crack-face pressure in σm', getattr(spec, 'shell', None) or 'none', True,
+                       'applied' if (getattr(spec, 'shell', None) or 'none') != 'none' else 'not used (plate)')]
+    elif code == 'KPSCE2':
+        out += [_limit('9B.3.5.2(f)(1)', '0 < a/t ≤ 0.8', at, 0 < at <= 0.8 + 1e-12),
+                _limit('9B.3.5.2(f)(2)', '0 < a/c ≤ 1.0', ac, 0 < ac <= 1.0 + 1e-12),
+                _limit('9B.3.5.2(f)(3)', '0 < c/W < 1', c/w if w else None, (0 < c/w < 1) if w else True, 'W → ∞: fw = 1' if not w else ''),
+                _limit('9B.3.5.2(f)(4)', 'φ ≤ π/2; K(φ) = K(π − φ) beyond', 'deepest π/2, surface 0', True),
+                _limit('9B.3.5.2(c)', 'Table 9B.3 fits for 0.2 ≤ a/c ≤ 1.0 (within 3 % of the XI data)', ac, True,
+                       'used' if (getattr(spec, 'coefficients', None) == 'table_9b_3' and ac >= 0.2) else 'not used: ' + ('Eqs. 9B.46/9B.47 (a/c < 0.2)' if getattr(spec, 'coefficients', None) == 'table_9b_3' else 'note (h) Table 9B.12 route (EDR-C44)'))]
+    out.append(_limit('9C.3.4.2(c)-(e)', 'restraint: pin-jointed (conservative) unless the restraint is known; bending restraint without justification only for a small crack '
+                      'surface and a < t/2; g = 1 for normal restraint; g at a/2c = 0.5 when a > c', spec.restraint, True,
+                      'pin-jointed selected (conservative)' if spec.restraint == 'pin_jointed' else
+                      ('bending restraint: ' + ('a < t/2 holds' if a < t/2 else 'a ≥ t/2 — justify the restraint (9C.3.4.2(e))'))))
+    return out
+
+
 def plate(spec):
     si = spec.unit_system == 'SI'
     kf = 1/math.sqrt(1000) if si else 1.0
@@ -135,21 +242,51 @@ def plate(spec):
         else:
             c = spec.half_length
             ac = a/c
+            source = getattr(spec, 'coefficients', None) or 'note_h_table_9b_12'
+            width_correction = getattr(spec, 'width_correction', None) or 'eq_9b_19'
+            shell = getattr(spec, 'shell', None) or 'none'
             if w is not None and not c/w < 1:
                 raise ValueError('Plate semi-elliptical solutions require 0 < c/W < 1.')
+            if shell != 'none':
+                if w is not None:
+                    raise ValueError('With the 9B.3.4.2(d) shell modification the finite-width factor is 1: leave the half-width blank.')
+                shell_record = shell_surface_correction(shell, getattr(spec, 'inside_radius', None), t, a, c)
+                ms = shell_record['ms']
+            else:
+                shell_record, ms = None, 1.0
+            if width_correction == 'eq_9b_41' and (spec.loading != 'membrane_bending' or w is None):
+                raise ValueError('The Eq. 9B.41/9B.42 finite-width factor applies to the KPSCE1 membrane term of a finite-width plate (9B.3.4.2(e)).')
             q = q_factor(a, c)                                                                 # 9B.15 / 9B.16
             fw = width_factor(c, a, t, w)                                                      # 9B.19
             root = math.sqrt(math.pi*a/q)
-            # Residual (and polynomial primary) influence coefficients: Table 9B.12 at t/Ri = 0 (9B.3.5.2(h)), G2-G4 from 9B.14.3.
-            if not 0.03125 - 1e-12 <= ac <= 2.0 + 1e-12:
-                raise ValueError('The polynomial plate solution (Table 9B.12 at t/Ri = 0) covers 0.03125 ≤ a/c ≤ 2.0.')
             if spec.loading == 'polynomial' and ac > 1.0 + 1e-12:
                 raise ValueError('KPSCE2 is limited to a/c ≤ 1.0 (9B.3.5.2(f)); use the membrane and bending form (KPSCE1, a/c ≤ 2.0).')
-            a0, a1, lookup = lookup_coefficients('inside', {'t_over_ri': 0.0, 'a_over_c': ac, 'a_over_t': a/t})
-            gpts = {}
-            for position, deepest in (('deepest', True), ('surface', False)):
-                g0, g1 = (sum(a0), sum(a1)) if deepest else (a0[0], a1[0])
-                gpts[position] = [g0, g1, *g2_g4(g0, g1, q, deepest)]
+            gpts, coefficients = {}, {'fw': fw}
+            if source == 'table_9b_3' and (spec.loading == 'polynomial' or any(residual)) and ac <= 1.0 + 1e-12:
+                # 9B.3.5.2(c)/(d): Table 9B.3 fits for 0.2 ≤ a/c ≤ 1.0, Eqs. 9B.46/9B.47 (from KPSCE1) below, G2-G4 from 9B.14.3 in that case.
+                if ac >= 0.2 - 1e-12:
+                    g3 = g_table_9b_3(a/t, ac)
+                    gpts = {'deepest': g3['deepest'], 'surface': g3['surface']}
+                    coefficients['table_9b_3'] = {'equations': ['9B.44', '9B.45'], 'a_over_t': a/t, 'a_over_2c': ac/2}
+                    notes.append('G0–G4 from the Table 9B.3 fits (Eqs. 9B.44 at the surface, 9B.45 at the deepest point; 9B.3.5.2(c)).')
+                else:
+                    for position, phi, deepest in (('deepest', math.pi/2, True), ('surface', 0.0, False)):
+                        g0, g1 = g_from_newman_raju(a, c, t, phi, fw)
+                        gpts[position] = [g0, g1, *g2_g4(g0, g1, q, deepest)]
+                    coefficients['eqs_9b_46_9b_47'] = True
+                    notes.append('a/c < 0.2: G0 and G1 from the KPSCE1 factors by Eqs. 9B.46/9B.47, G2–G4 from 9B.14.3 (9B.3.5.2(d)).')
+            else:
+                # Note (h): the 9B.5.11 solution at t/Ri = 0, i.e. Table 9B.12 (EDR-C44), G2-G4 from 9B.14.3.
+                if not 0.03125 - 1e-12 <= ac <= 2.0 + 1e-12:
+                    raise ValueError('The polynomial plate solution (Table 9B.12 at t/Ri = 0) covers 0.03125 ≤ a/c ≤ 2.0.')
+                a0, a1, lookup = lookup_coefficients('inside', {'t_over_ri': 0.0, 'a_over_c': ac, 'a_over_t': a/t})
+                for position, deepest in (('deepest', True), ('surface', False)):
+                    g0, g1 = (sum(a0), sum(a1)) if deepest else (a0[0], a1[0])
+                    gpts[position] = [g0, g1, *g2_g4(g0, g1, q, deepest)]
+                coefficients['table_9b_12_t_over_ri_0'] = {'corners': [{'ratios': cn['ratios'], 'weight': cn['weight'], 'pdf_page': cn['pdf_page']}
+                                                                       for cn in lookup['corners']], 'dataset_sha256': lookup['dataset_sha256']}
+                if source == 'table_9b_3':
+                    notes.append('a/c > 1: Table 9B.3 does not apply; the residual term uses Table 9B.12 at t/Ri = 0 (9B.3.5.2(h)).')
             points = []
             for position, phi in (('deepest', math.pi/2), ('surface', 0.0)):
                 gi = gpts[position]
@@ -157,26 +294,40 @@ def plate(spec):
                 if spec.loading == 'membrane_bending':
                     nr = newman_raju(a, c, t, phi, fw)
                     sm, sb, pc = spec.membrane_stress, spec.bending_stress, spec.crack_face_pressure
-                    kp = (nr['mm']*(sm + pc) + nr['mb']*sb)*root                                    # 9B.14
-                    g = {**{f'G{i}': gi[i] for i in range(5)}, 'Mm': nr['mm'], 'Mb': nr['mb'], 'H': nr['h']}
+                    mm = nr['mm']*ms                                                                 # 9B.17 with Ms (9B.3.4.2(d)(1))
+                    g = {**{f'G{i}': gi[i] for i in range(5)}, 'Mm': mm, 'Mb': nr['mb'], 'H': nr['h']}
+                    if width_correction == 'eq_9b_41':
+                        fwm = width_factor_membrane(c, a, t, w, phi)
+                        mm = nr['mm']/fw*fwm*ms
+                        g.update(Mm=mm, fwm=fwm)
+                    if shell != 'none':
+                        g['Ms'] = ms
+                    kp = (mm*(sm + pc) + nr['mb']*sb)*root                                            # 9B.14
                 else:
                     s = list(spec.stress)
                     pc = spec.crack_face_pressure
-                    kp = (gi[0]*(s[0] + pc) + sum(gi[i]*s[i]*(a/t)**i for i in range(1, 5)))*root*fw   # 9B.43
+                    kp = (gi[0]*ms*(s[0] + pc) + sum(gi[i]*s[i]*(a/t)**i for i in range(1, 5)))*root*fw   # 9B.43 (Ms on the membrane term, note (g))
                     g = {f'G{i}': gi[i] for i in range(5)}
+                    if shell != 'none':
+                        g['Ms'] = ms
                 points.append({'position': position, 'g': g, 'kp': kp, 'k_residual': kr, 'fad_length': a if position == 'deepest' else c})
             if spec.loading == 'membrane_bending':
                 pm, pb = spec.membrane_stress, spec.bending_stress
                 solution, k_equation = 'KPSCE1 / RPSCE1', '9B.14'
-                notes.append('Mm and Mb by Eqs. 9B.17–9B.40 (Ms = 1, fw by Eq. 9B.19); residual stress uses the polynomial solution (Table 9B.12 at t/Ri = 0).')
+                notes.append('Mm and Mb by Eqs. 9B.17–9B.40 (' + ('Ms = 1, ' if shell == 'none' else '') + ('fw by Eq. 9B.19' if width_correction == 'eq_9b_19' else
+                             'the membrane term with the Eq. 9B.41/9B.42 finite-width factor and the bending term with Eq. 9B.19 (EDR-C110)') +
+                             '); residual stress uses the polynomial solution' + (' (Table 9B.12 at t/Ri = 0).' if 'table_9b_12_t_over_ri_0' in coefficients else '.'))
             else:
                 pm, pb = membrane_bending(list(spec.stress))
                 solution, k_equation = 'KPSCE2 / RPSCE2', '9B.43'
-                notes.append('G0, G1 from Table 9B.12 at t/Ri = 0 (9B.3.5.2(h)), G2–G4 from 9B.14.3, times fw (Eq. 9B.19) as in Eq. 9B.43.')
+                if 'table_9b_12_t_over_ri_0' in coefficients:
+                    notes.append('G0, G1 from Table 9B.12 at t/Ri = 0 (9B.3.5.2(h)), G2–G4 from 9B.14.3, times fw (Eq. 9B.19) as in Eq. 9B.43.')
+            if shell != 'none':
+                pm = pm*ms   # 9C.1.4: the plate reference stress approximates the shell through the surface correction factor (EDR-C111)
+                notes.append(f"Shell modification 9B.3.4.2(d): Ms = {ms:.5g} ({shell_record['basis']}); Pm·Ms in the plate reference stress (9C.1.4, EDR-C111).")
             reference = plate_reference(spec, pm, pb)
-            coefficients = {'table_9b_12_t_over_ri_0': {'corners': [{'ratios': cn['ratios'], 'weight': cn['weight'], 'pdf_page': cn['pdf_page']}
-                                                                    for cn in lookup['corners']], 'dataset_sha256': lookup['dataset_sha256']},
-                            'fw': fw}
+            if shell_record:
+                coefficients['shell_correction'] = shell_record
         if reference['pm'] < 0:
             raise ValueError('Compressive primary membrane stress is outside the reference-stress branch implemented here.')
     if any(pt['kp'] < 0 or pt['k_residual'] < 0 for pt in points):
@@ -219,7 +370,10 @@ def plate(spec):
     notes += [('Finite width: W is the half-width from the crack centre line (Figures 9B.1/9B.2).' if w else 'Infinite plate width: fw = 1.'),
               'Crack-face pressure pc is added to the membrane stress (σ0) in K; it is not part of Pm for the reference stress.',
               'Applicability, load classification, toughness basis and engineering review are not established by this calculator.']
+    limits = solution_limits(spec, solution, t, w)
     return {'calculator_version': CALCULATOR_VERSION, 'solution': solution, 'shape': spec.shape, 'loading': spec.loading, 'k_equation': k_equation, 'q': q,
+            'limits': limits, 'coefficient_source': getattr(spec, 'coefficients', None) or 'note_h_table_9b_12',
+            'width_correction': getattr(spec, 'width_correction', None) or 'eq_9b_19', 'shell': getattr(spec, 'shell', None) or 'none',
             'a_over_t': (spec.depth/t if spec.shape != 'through_wall' else None),
             'a_over_c': (spec.depth/spec.half_length if spec.shape == 'semi_elliptical' else None),
             'c_over_w': (spec.half_length/w if (w and spec.shape != 'infinite') else None), 'points': points,

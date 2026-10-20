@@ -3591,6 +3591,7 @@ function plForm(){
   const i=state.inputs;
   if(!state.plForm)state.plForm={unit_system:i.unit_system,shape:'semi_elliptical',loading:'membrane_bending',thickness:i.thickness,depth:i.depth,half_length:i.half_length,half_width:null,
     membrane_stress:0,bending_stress:0,stress:[0,0,0,0,0],crack_face_pressure:0,residual:[0,0,0,0,0],restraint:'pin_jointed',
+    coefficients:'note_h_table_9b_12',width_correction:'eq_9b_19',shell:'none',inside_radius:i.inside_radius,
     yield_strength:i.yield_strength,toughness:i.toughness,deepest_constraint:'plane_strain',tip_constraint:'plane_stress',lr_max:1,source:''};
   return state.plForm;
 }
@@ -3613,6 +3614,9 @@ function plView(){
     ${poly||inf?coeffs('stress','Primary stress σ0–σ4'):num('membrane_stress','Membrane stress, σm',S)+num('bending_stress','Bending stress, σb (tension at the cracked surface)',S)}${num('crack_face_pressure','Crack-face pressure, pc',S)}
     ${coeffs('residual','Residual stress σ0–σ4 (optional)')}${num('yield_strength','Yield strength',S)}${kmatNum('pl',f)}
     ${semi?sel('restraint','Bending restraint (9C.3.4)',[['pin_jointed','Negligible restraint, pin-jointed · Eq. 9C.31 (conservative)'],['bending_restraint','Bending restraint · Eq. 9C.30 with g (9C.32)'],['normal_restraint','Normal bending restraint · Eq. 9C.30 with g = 1']]):''}
+    ${semi?sel('coefficients','G0–G4 for the polynomial and residual terms (9B.3.5.2)',[['note_h_table_9b_12','Note (h): 9B.5.11 at t/Ri = 0 (Table 9B.12)'],['table_9b_3','Table 9B.3 fits (0.2 ≤ a/c ≤ 1; Eqs. 9B.46/9B.47 below 0.2)']]):''}
+    ${semi&&!poly?sel('width_correction','Finite-width factor for the membrane term (9B.3.4.2(e))',[['eq_9b_19','Eq. 9B.19 (same as the bending term)'],['eq_9b_41','Eqs. 9B.41/9B.42 (finite-width plate, less conservative)']]):''}
+    ${semi?sel('shell','Shell modification (9B.3.4.2(d), Ri/t > 10)',[['none','None (flat plate)'],['cylinder_longitudinal','Cylinder, longitudinal crack: Ms applied, fw = 1'],['cylinder_circumferential','Cylinder, circumferential crack: Ms applied, fw = 1'],['sphere','Sphere: Ms applied, fw = 1']]):''}${semi&&f.shell!=='none'?num('inside_radius','Inside radius, Ri',L):''}
     ${sel('deepest_constraint',tw?'Crack tip':'Deepest point',[['plane_strain','Plane strain · 1/(6π)'],['plane_stress','Plane stress · 1/(2π)']])}${semi?sel('tip_constraint','Surface point',[['plane_strain','Plane strain · 1/(6π)'],['plane_stress','Plane stress · 1/(2π)']]):''}${num('lr_max','Lr cut-off (Lr,max)','')}
     <div class="wide"><label for="pl-source">Input source / notes</label><input id="pl-source" data-pl="source" maxlength="2000" value="${esc(f.source||'')}"></div></div>
     <div class="method-actions"><button type="button" id="pl-run" class="button primary">Calculate</button><button type="button" id="pl-from-assessment" class="button">Use assessment inputs</button></div></div></div>
@@ -3626,7 +3630,8 @@ function plResult(r){
   return `<div class="card-body"><p class="plain-note" id="pl-summary">${esc(r.solution)} · K by Eq. ${esc(r.k_equation)}${r.a_over_t!=null?` · a/t = ${fx(r.a_over_t,4)}`:''}${r.a_over_c!=null?` · a/c = ${fx(r.a_over_c,4)} · Q = ${fx(r.q,5)}`:''}${r.c_over_w!=null?` · c/W = ${fx(r.c_over_w,4)}`:''}<br>σref = ${fx(ref.sigma_ref,6)} ${esc(r.stress_unit)} (${esc(ref.branch)}${ref.restraint?', '+esc(ref.restraint.replace('_',' ')):''}) · Lr = ${fx(r.lr,4)} (cut-off ${fx(r.lr_max,3)})</p>
     <div class="chart-wrap">${r.fad_svg}</div></div><div class="scroll-table"><table class="trace-table"><thead><tr><th>Point</th><th>Factors</th><th>K<sub>I</sub><sup>P</sup> (${esc(kLabel(r.k_unit))})</th><th>K<sub>I</sub><sup>R</sup></th><th>Φ</th><th>K<sub>r</sub></th></tr></thead><tbody>
     ${r.points.map(p=>`<tr><td>${names[p.position]}</td><td class="mono">${gtext(p.g)}</td><td class="mono">${kShow(p.kp,r.k_unit)}</td><td class="mono">${kShow(p.k_residual,r.k_unit)}</td><td class="mono">${fx(p.fad.phi,5)}</td><td class="mono">${fx(p.fad.kr,4)}${p.fad.within_envelope===false?' ✗':''}</td></tr>`).join('')}</tbody></table></div>
-    <div class="source-note">${r.notes.map(esc).join('<br>')}<br>Reference-stress terms: ${Object.entries(ref).filter(([k,v])=>typeof v==='number'&&k!=='sigma_ref').map(([k,v])=>`${esc(k)} ${fx(v,5)}`).join(' · ')}.</div>`;
+    <div class="source-note">${r.notes.map(esc).join('<br>')}<br>Reference-stress terms: ${Object.entries(ref).filter(([k,v])=>typeof v==='number'&&k!=='sigma_ref').map(([k,v])=>`${esc(k)} ${fx(v,5)}`).join(' · ')}.</div>
+    ${r.limits?`<div class="scroll-table"><table class="trace-table" id="pl-limits"><thead><tr><th>Clause</th><th>Condition</th><th>Value</th><th>Status</th></tr></thead><tbody>${r.limits.map(l=>`<tr data-pl-limit="${esc(l.clause)}"><td class="mono">${esc(l.clause)}</td><td>${esc(l.condition)}</td><td class="mono">${l.value==null?'—':typeof l.value==='number'?fx(l.value,4):esc(String(l.value))}</td><td>${l.satisfied?'satisfied':'not satisfied'}${l.note?` · ${esc(l.note)}`:''}</td></tr>`).join('')}</tbody></table></div>`:''}`;
 }
 function bindPl(){
   const f=plForm();
@@ -3645,6 +3650,7 @@ function bindPl(){
     const body={unit_system:f.unit_system,shape:f.shape,loading:inf?'polynomial':tw?'membrane_bending':f.loading,thickness:f.thickness,depth:tw?null:f.depth,half_length:inf?null:f.half_length,
       half_width:inf||!f.half_width?null:f.half_width,membrane_stress:poly?0:(f.membrane_stress||0),bending_stress:poly?0:(f.bending_stress||0),stress:poly?f.stress:null,
       crack_face_pressure:f.crack_face_pressure||0,residual_profile:f.residual.some(v=>v)?f.residual:null,restraint:f.restraint,
+      ...(f.shape==='semi_elliptical'?{coefficients:f.coefficients||'note_h_table_9b_12',width_correction:(f.loading==='membrane_bending'&&f.width_correction)||'eq_9b_19',shell:f.shell||'none',...(f.shell&&f.shell!=='none'?{inside_radius:f.inside_radius}:{})}:{}),
       yield_strength:f.yield_strength,toughness:f.toughness,deepest_constraint:f.deepest_constraint,tip_constraint:f.tip_constraint,lr_max:f.lr_max,source:f.source||''};
     state.plResult=await api('/api/plate-crack',{method:'POST',body:JSON.stringify(body)});render();
   });
@@ -3818,7 +3824,7 @@ const WF_FAMILIES=[['plate_semi','Plate · semi-elliptical · KPSCE3'],['plate_i
 function wfForm(){
   const i=state.inputs;
   if(!state.wfForm)state.wfForm={unit_system:i.unit_system,family:'plate_semi',surface:'inside',inside_radius:i.inside_radius,thickness:i.thickness,
-    depth:i.depth,half_length:i.half_length,half_width:null,pressure:0,restraint:'pin_jointed',
+    depth:i.depth,half_length:i.half_length,half_width:null,pressure:0,restraint:'pin_jointed',plate_coefficients:'table_9b_12',
     rows:[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0]],residual_stress:0,
     yield_strength:i.yield_strength,toughness:i.toughness,deepest_constraint:'plane_strain',tip_constraint:'plane_stress',lr_max:1,source:''};
   return state.wfForm;
@@ -3839,6 +3845,7 @@ function wfView(){
     ${semi?num('half_length','Crack half-length, c',L):''}${fam==='plate_semi'?num('half_width','Plate half-width, W (blank = wide)',L):''}
     ${circ?num('pressure','Internal pressure for σmc (reference stress only)',S):''}
     ${fam==='plate_semi'?sel('restraint','Bending restraint (9C.3.4)',[['pin_jointed','Pin-jointed · Eq. 9C.31'],['bending_restraint','Bending restraint · Eq. 9C.30'],['normal_restraint','Normal restraint · g = 1']]):''}
+    ${fam==='plate_semi'?sel('plate_coefficients','KPSCE3 weight function',[['table_9b_12','9B.14.3 with G0/G1 from Table 9B.12 at t/Ri = 0'],['closed_form','9B.3.6 closed form, Eqs. 9B.49–9B.70 (0.1 < a/c ≤ 1, a/t ≤ 0.8)']],true):''}
     ${num('residual_stress','Residual stress (uniform, optional)',S)}${num('yield_strength','Yield strength',S)}${kmatNum('wf',f)}
     ${sel('deepest_constraint','Deepest point',[['plane_strain','Plane strain · 1/(6π)'],['plane_stress','Plane stress · 1/(2π)']])}${semi?sel('tip_constraint','Surface point',[['plane_strain','Plane strain · 1/(6π)'],['plane_stress','Plane stress · 1/(2π)']]):''}${num('lr_max','Lr cut-off (Lr,max)','')}
     </div>
@@ -3881,7 +3888,7 @@ function bindWf(){
     const fam=f.family,semi=fam.endsWith('semi'),shell=!fam.startsWith('plate');
     const body={unit_system:f.unit_system,family:fam,surface:fam.startsWith('cyl_long')?'inside':f.surface,
       ...(shell?{inside_radius:f.inside_radius}:{}),thickness:f.thickness,depth:f.depth,...(semi?{half_length:f.half_length}:{}),
-      ...(fam==='plate_semi'&&f.half_width?{half_width:f.half_width}:{}),pressure:f.pressure||0,restraint:f.restraint,
+      ...(fam==='plate_semi'&&f.half_width?{half_width:f.half_width}:{}),...(fam==='plate_semi'?{plate_coefficients:f.plate_coefficients||'table_9b_12'}:{}),pressure:f.pressure||0,restraint:f.restraint,
       stress_points:f.rows,residual_stress:f.residual_stress||0,yield_strength:f.yield_strength,toughness:f.toughness,
       deepest_constraint:f.deepest_constraint,tip_constraint:f.tip_constraint,lr_max:f.lr_max,source:f.source||''};
     state.wfResult=await api('/api/weight-function',{method:'POST',body:JSON.stringify(body)});render();

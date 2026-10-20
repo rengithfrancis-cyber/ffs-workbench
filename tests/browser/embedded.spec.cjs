@@ -14,6 +14,14 @@ test('embedded crack tool covers plates, cylinders and spheres with points A, B 
   await expect(page.locator('#em-figure')).toHaveAttribute('data-figure','9B.3(a)');
   await expect(page.locator('#em-result svg.fad-figure')).toHaveCount(1);
   const kr=r.body.points[0].fad.kr;
+  // 0.98.5: the KPECE1 figure carries the Figure 9B.5 stress definition and 9B.6 sign inset; d1/t > 0.5 switches to Figure 9B.4 (reversed field).
+  await expect(page.locator('#em-figure')).toContainText('Figures 9B.5/9B.6: positive σb');
+  await page.locator('#em-d1').fill('0.65');
+  r=await calc(page);expect(r.status,JSON.stringify(r.body)).toBe(200);expect(r.body.reversed_field).toBe(true);
+  await expect(page.locator('#em-figure')).toHaveAttribute('data-figure','9B.4');
+  expect(r.body.limits.some(l=>l.clause.startsWith('9B.3.8.2(d)(1)'))).toBe(true);
+  await page.locator('#em-d1').fill('0.35');
+  r=await calc(page);expect(r.body.points[0].fad.kr).toBeCloseTo(kr,10);
 
   await page.locator('#em-loading').selectOption('polynomial');
   await page.locator('#em-stress-0').fill('8000');await page.locator('#em-stress-1').fill('4000');

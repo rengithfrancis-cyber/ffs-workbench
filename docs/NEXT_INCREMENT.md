@@ -12,7 +12,9 @@
 
 **Annex coverage first — owner decision 19 October 2026:** cover Annexes 9A–9F before the platform increments. The sequence is [ANNEX_COVERAGE_PLAN.md](ANNEX_COVERAGE_PLAN.md) (0.98.3 Annex 9E … 0.98.17 Annex 9A validation records); the platform sequence (PE decisions and study/tool-run flags, administrator role, project membership, single sign-in, issuance) resumes at 0.99.0. Defects and Codex findings are still fixed as they arrive.
 
-**Latest frozen implementation — 0.98.4:** Annex 9B.1–9B.2 and 9C.1–9C.2 stress analysis and surface correction ([STRESS_ANALYSIS_0984_INCREMENT.md](STRESS_ANALYSIS_0984_INCREMENT.md), EDR-C106–C108): the stress-analysis tool (distributions, surface correction factors, load ratio and Figure 9C.1 zones), Table 9B.1 as data, the 9B.1/9C.1 guidance. Next: 0.98.5 plates (9B.3, 9C.3).
+**Latest frozen implementation — 0.98.5:** Annex 9B.3/9C.3 plates ([PLATES_0985_INCREMENT.md](PLATES_0985_INCREMENT.md), EDR-C109–C113): Table 9B.3, the 9B.41/9B.42 and shell options, the 9B.3.6 closed-form weight function, limits with every plate/embedded result, Figures 9B.4–9B.6. Next: 0.98.6 plates with holes (9B.4, 9C.4).
+
+**0.98.4:** Annex 9B.1–9B.2 and 9C.1–9C.2 stress analysis and surface correction ([STRESS_ANALYSIS_0984_INCREMENT.md](STRESS_ANALYSIS_0984_INCREMENT.md), EDR-C106–C108): the stress-analysis tool (distributions, surface correction factors, load ratio and Figure 9C.1 zones), Table 9B.1 as data, the 9B.1/9C.1 guidance. Next: 0.98.5 plates (9B.3, 9C.3).
 
 **0.98.3:** Annex 9E complete coverage and the coverage framework ([ANNEX9E_COVERAGE_0983_INCREMENT.md](ANNEX9E_COVERAGE_0983_INCREMENT.md), EDR-H38/C104/C105): coverage modes in the inventory, the 9E.1 conditions on every COA result, Annex 9B stress forms and the computed through-wall Lr. Next: 0.98.4, the 9B.1–9B.2 and 9C.1–9C.2 stress analysis and surface-correction clauses.
 

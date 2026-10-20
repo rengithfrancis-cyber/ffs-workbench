@@ -23,6 +23,12 @@ test('weight-function tool: the …3 solutions with stress points, identities, f
   await expect(page.locator('#wf-result svg.fad-figure')).toHaveCount(1);
   const kr=r.body.points[0].fad.kr;
 
+  // 0.98.5: the 9B.3.6 closed-form weight function (Eqs. 9B.49–9B.70) as an alternative to the table route.
+  await page.locator('#wf-plate_coefficients').selectOption('closed_form');
+  const closed=await calc(page);expect(closed.status,JSON.stringify(closed.body)).toBe(200);
+  expect(closed.body.notes.some(n=>n.includes('9B.3.6 weight function'))).toBe(true);
+  expect(closed.body.points[0].kp/r.body.points[0].kp).toBeCloseTo(1,0);
+  await page.locator('#wf-plate_coefficients').selectOption('table_9b_12');
   // Editing a stress point withdraws the result.
   await page.locator('[data-wf-row="2"][data-wf-col="1"]').fill('9000');
   await expect(page.locator('#wf-result .chip')).toHaveText('INPUTS CHANGED');

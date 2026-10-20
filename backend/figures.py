@@ -9,7 +9,7 @@ from html import escape
 
 from .ffs.fad import fad_ordinate
 
-FIGURE_VERSION = '2.11.0'
+FIGURE_VERSION = '2.12.0'   # 2.12.0 (0.98.5): Figure 9B.4 variant and the 9B.5/9B.6 stress inset for embedded cracks
 
 # Selected crack configuration → code figure and solution identifiers (2021 text: Annex 9B figures PDF 756–759,
 # clause titles 9B.5.1–9B.5.11 and 9C.5.1–9C.5.11).
@@ -26,6 +26,10 @@ FIGURES = {
         'figure': '9B.16', 'title': 'Cylinder – Surface Crack, Circumferential Direction, Semi-Elliptical Shape', 'pdf_page': 760, 'printed_page': '9B-236'},
     ('embedded', 'infinite'): {
         'figure': '9B.3(b)', 'title': 'Plate – Embedded Crack (Infinitely Long Embedded Crack)', 'pdf_page': 750, 'printed_page': '9B-226'},
+    ('embedded', 'infinite_reversed'): {
+        'figure': '9B.4', 'title': 'Plate – Embedded Crack Re-Characterization (d1/t > 0.5: reversed stress field, infinitely long crack)', 'pdf_page': 750, 'printed_page': '9B-226'},
+    ('embedded', 'semi_elliptical_reversed'): {
+        'figure': '9B.4', 'title': 'Plate – Embedded Crack Re-Characterization (d1/t > 0.5: reversed stress field)', 'pdf_page': 750, 'printed_page': '9B-226'},
     ('embedded', 'semi_elliptical'): {
         'figure': '9B.3(a)', 'title': 'Plate – Embedded Crack, Elliptical Shape (Finite Length Embedded Crack)', 'pdf_page': 750, 'printed_page': '9B-226'},
     ('hole', 'tc1'): {
@@ -128,7 +132,8 @@ def _fmt(value, digits=5):
 
 
 def selection(*, method, crack_type='surface', crack_length='finite', surface='inside', orientation='longitudinal',
-              inside_radius=None, thickness=None, depth=None, half_length=None, unit='in', component='cylinder', nozzle_thickness=None):
+              inside_radius=None, thickness=None, depth=None, half_length=None, unit='in', component='cylinder', nozzle_thickness=None,
+              reversed_field=False, stress=None):
     """Normalise the user's choices into the figure key, solution and code references."""
     if component == 'hole':
         kind = {'KPHTC1': 'tc1', 'KPHTC2': 'tc2', 'KPHSC1': 'sc1', 'KPHSC2': 'sc2'}.get(method, 'sc2')
@@ -177,9 +182,11 @@ def selection(*, method, crack_type='surface', crack_length='finite', surface='i
     if component == 'embedded':
         shape = 'infinite' if crack_length == 'infinite' else 'semi_elliptical'
         solution = method if method in SOLUTIONS else ('KPECL' if shape == 'infinite' else 'KPECE1')
-        figure = FIGURES[('embedded', shape)]
+        # 0.98.5: Figure 9B.4 when the field is reversed (d1/t > 0.5); the KPECE1 stress definition (Figure 9B.5) and sign (Figure 9B.6) are drawn as an inset.
+        figure = FIGURES[('embedded', shape + ('_reversed' if reversed_field else ''))]
         k_clause, reference, r_clause, loading = SOLUTIONS[solution]
         return {'component': 'embedded', 'orientation': orientation, 'shape': shape, 'surface': 'embedded', 'unit': unit,
+                'reversed_field': bool(reversed_field), 'stress': stress,
                 'dimensions': {'inside_radius': inside_radius, 'thickness': thickness, 'depth': depth, 'half_length': half_length},
                 'solution': solution, 'solution_clause': k_clause, 'reference_solution': reference, 'reference_clause': r_clause,
                 'loading': loading, **{f'figure_{k}': v for k, v in figure.items()}}
@@ -472,6 +479,27 @@ def _figure_embedded(sel, d1, t, a, two_c, unit):
             f'<circle cx="{x_ab}" cy="{yc-half_h:.1f}" r="3" fill="{INK}"/><text x="{x_ab-14}" y="{yc-half_h-6:.1f}" class="fx-dim">B</text>',
             _arrow(left+30, bottom, left+30, bottom-28), f'<text x="{left+36}" y="{bottom-16}" class="fx-dim">x</text>',
             f'<text x="{mid}" y="{bottom+56}" text-anchor="middle" class="fx-panel">{"Infinitely Long Embedded Crack" if sel["shape"] == "infinite" else "Finite Length Embedded Crack"}</text>']
+    if sel.get('reversed_field'):
+        # Figure 9B.4(b): the re-characterized flaw with d1 = d2 measured from the far surface and the stress field reversed.
+        out += [f'<text x="{right-6}" y="{top-6}" text-anchor="end" class="fx-dim">OD → datum</text>',
+                f'<text x="{right-6}" y="{bottom+14}" text-anchor="end" class="fx-dim">ID</text>',
+                f'<text x="{mid}" y="{bottom+74}" text-anchor="middle" class="fx-note">Figure 9B.4(b): d1/t &gt; 0.5 — influence coefficients at 1 − d1/t with the stress field reversed; A and B keep their physical sides</text>']
+    stress = sel.get('stress') or {}
+    if stress.get('membrane') is not None:
+        # Figures 9B.5/9B.6: the linear stress across the wall, σm at mid-wall, σb in tension at x = t when positive, and σme/σbe over the crack height.
+        sb = float(stress.get('bending') or 0.0)
+        x0 = right + 70
+        scale = 46.0
+        sign = 1 if sb >= 0 else -1
+        bottom_x, top_x = x0 - sign*scale*(1 if sb else 0), x0 + sign*scale*(1 if sb else 0)
+        out += [f'<line x1="{x0}" y1="{top}" x2="{x0}" y2="{bottom}" stroke="{MUTED}" stroke-width=".9"/>',
+                f'<line x1="{bottom_x:.1f}" y1="{bottom}" x2="{top_x:.1f}" y2="{top}" stroke="{INK}" stroke-width="1.4"/>',
+                f'<text x="{x0+4}" y="{bottom+14}" class="fx-dim">σm</text>',
+                f'<text x="{x0+4}" y="{top-6}" class="fx-dim">{"+σb" if sb > 0 else ("−σb" if sb < 0 else "σb = 0")} at x = t</text>',
+                f'<line x1="{x0-54}" y1="{yc-half_h:.1f}" x2="{x0+54}" y2="{yc-half_h:.1f}" stroke="{MUTED}" stroke-dasharray="4 3" stroke-width=".8"/>',
+                f'<line x1="{x0-54}" y1="{yc+half_h:.1f}" x2="{x0+54}" y2="{yc+half_h:.1f}" stroke="{MUTED}" stroke-dasharray="4 3" stroke-width=".8"/>',
+                f'<text x="{x0+58}" y="{yc+4:.1f}" class="fx-dim">σme, σbe (Eqs. 9B.73/9B.74)</text>',
+                f'<text x="{x0}" y="{bottom+56}" text-anchor="middle" class="fx-note">Figures 9B.5/9B.6: {"positive" if sb > 0 else ("negative" if sb < 0 else "no")} σb (sign convention: tension at x = t is positive)</text>']
     return ''.join(out)
 
 

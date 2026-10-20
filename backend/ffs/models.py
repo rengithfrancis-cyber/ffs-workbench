@@ -1376,6 +1376,10 @@ class PlateRequest(BaseModel):
     crack_face_pressure: Nonnegative = 0.0
     residual_profile: list[Number] | None = Field(default=None, min_length=5, max_length=5)
     restraint: Literal['pin_jointed', 'bending_restraint', 'normal_restraint'] = 'pin_jointed'
+    coefficients: Literal['note_h_table_9b_12', 'table_9b_3'] = 'note_h_table_9b_12'   # KPSCE2 / residual G0-G4 (0.98.5, EDR-C109)
+    width_correction: Literal['eq_9b_19', 'eq_9b_41'] = 'eq_9b_19'                     # KPSCE1 membrane term (0.98.5, EDR-C110)
+    shell: Literal['none', 'cylinder_longitudinal', 'cylinder_circumferential', 'sphere'] = 'none'   # 9B.3.4.2(d) (0.98.5, EDR-C111)
+    inside_radius: Positive | None = None
     yield_strength: Positive
     toughness: Positive
     deepest_constraint: Literal['plane_strain', 'plane_stress'] = 'plane_strain'
@@ -1387,6 +1391,8 @@ class PlateRequest(BaseModel):
     def consistent(self):
         if self.shape != 'infinite' and self.half_length is None:
             raise ValueError('This crack needs the half-length c.')
+        if self.shell != 'none' and (self.shape != 'semi_elliptical' or self.inside_radius is None):
+            raise ValueError('The 9B.3.4.2(d) shell modification applies to the semi-elliptical plate solutions and needs the inside radius.')
         if self.shape != 'through_wall' and self.depth is None:
             raise ValueError('A surface crack needs the depth a.')
         if self.shape != 'through_wall' and self.depth >= self.thickness:
@@ -1559,6 +1565,7 @@ class WeightFunctionRequest(BaseModel):
     half_width: Positive | None = None
     pressure: Nonnegative = 0.0
     stress_points: list[Annotated[list[Number], Field(min_length=2, max_length=2)]] = Field(min_length=2, max_length=5001)
+    plate_coefficients: Literal['table_9b_12', 'closed_form'] = 'table_9b_12'   # KPSCE3: Table 9B.12 at t/Ri = 0 or Eqs. 9B.49-9B.70 (0.98.5, EDR-C112)
     residual_stress: Number = 0.0
     restraint: Literal['pin_jointed', 'bending_restraint', 'normal_restraint'] = 'pin_jointed'
     yield_strength: Positive
