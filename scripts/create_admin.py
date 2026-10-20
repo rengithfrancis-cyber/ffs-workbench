@@ -45,13 +45,13 @@ def main(argv=None):
     settings = deployment_settings()
     store = Store(args.database or settings['database'], schema=None if args.database else settings['schema'])
     try:
-        user = store.create_first_user(args.username, args.display_name, 'approver', hash_password(password))
+        user = store.create_first_user(args.username, args.display_name, 'approver,administrator', hash_password(password))
     except ValueError as exc:
         sys.exit(str(exc))
     operator = {'id': None, 'display_name': 'server provisioning', 'role': 'operator'}
-    store.audit(operator, 'administrator_provisioned', 'user', user['id'], {'username': user['username'], 'role': 'approver',
+    store.audit(operator, 'administrator_provisioned', 'user', user['id'], {'username': user['username'], 'role': 'approver,administrator',
                                                                              'via': 'scripts/create_admin.py'})
-    print(f"Created the first administrator {user['username']} (approver). Sign in to add further accounts.")
+    print(f"Created the first administrator {user['username']} (approver,administrator). Sign in to name the firm's approvers and further accounts.")
     return user
 
 

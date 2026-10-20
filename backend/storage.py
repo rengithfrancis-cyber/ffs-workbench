@@ -9,7 +9,7 @@ from uuid import uuid4
 
 from .db import is_postgres_url, postgres_connection, redact
 
-SCHEMA_VERSION = 11
+SCHEMA_VERSION = 12
 
 
 def now():
@@ -192,6 +192,10 @@ class Store:
                 for operation in ('UPDATE', 'DELETE'):
                     db.execute(f'''CREATE TRIGGER IF NOT EXISTS {table}_no_{operation.lower()} BEFORE {operation} ON {table}
                         BEGIN SELECT RAISE(ABORT, '{message}'); END''')
+            # Schema 12 (0.99.1, firm-access design §4): the administrator role is separated from engineering approval; every approver of an
+            # earlier schema keeps both roles so no workspace locks itself out. No table is altered; the role column holds the role set.
+            if 0 < version < 12:
+                db.execute("UPDATE users SET role='approver,administrator' WHERE role='approver'")
             db.execute(f'PRAGMA user_version = {SCHEMA_VERSION}')
 
     def _init_postgres(self):
@@ -206,9 +210,11 @@ class Store:
                 raise RuntimeError(f'Workspace schema {version} is newer than supported schema {SCHEMA_VERSION}.')
             if version == SCHEMA_VERSION:
                 return
-            if version == 10:   # 0.99.0: additive migration to schema 11 (issuances); nothing existing is altered
-                for statement in POSTGRES_SCHEMA_11:
-                    db.execute(statement)
+            if version in (10, 11):   # 0.99.0/0.99.1: additive migrations (issuances; legacy approvers keep administration); nothing is dropped
+                if version == 10:
+                    for statement in POSTGRES_SCHEMA_11:
+                        db.execute(statement)
+                db.execute("UPDATE users SET role='approver,administrator' WHERE role='approver'")
                 db.execute("UPDATE ffs_meta SET value=? WHERE key='schema_version'", (str(SCHEMA_VERSION),))
                 return
             if version:

@@ -12,7 +12,9 @@
 
 **Annex coverage first — owner decision 19 October 2026:** cover Annexes 9A–9F before the platform increments. The sequence is [ANNEX_COVERAGE_PLAN.md](ANNEX_COVERAGE_PLAN.md) (0.98.3 Annex 9E … 0.98.17 Annex 9A validation records); the platform sequence (PE decisions and study/tool-run flags, administrator role, project membership, single sign-in, issuance) resumes at 0.99.0. Defects and Codex findings are still fixed as they arrive.
 
-**Latest frozen implementation — 0.99.0:** issuance of reviewed records (design §6): append-only issuances with stored package bytes and hashes, ISSUED / RENDITION / SUPERSEDED marks, review-card issuance, project report count ([ISSUANCE_0990_INCREMENT.md](ISSUANCE_0990_INCREMENT.md), EDR-H39). Next: the PEs' decisions D-1–D-8, then study/tool-run flags, the administrator role and project membership per the two designs.
+**Latest frozen implementation — 0.99.1:** administrator role separate from engineering approval (firm-access design §4): accounts and policy are the administrator's, acceptance and issuance the approver's, both may be held, legacy approvers keep both on upgrade ([ADMIN_ROLE_0991_INCREMENT.md](ADMIN_ROLE_0991_INCREMENT.md), EDR-H40). Next: project membership and visibility (design §3) and the PEs' decisions D-1–D-8, M-1/M-2.
+
+**0.99.0:** issuance of reviewed records (design §6): append-only issuances with stored package bytes and hashes, ISSUED / RENDITION / SUPERSEDED marks, review-card issuance, project report count ([ISSUANCE_0990_INCREMENT.md](ISSUANCE_0990_INCREMENT.md), EDR-H39). Next: the PEs' decisions D-1–D-8, then study/tool-run flags, the administrator role and project membership per the two designs.
 
 **0.98.18:** Annex 9A validation records (generated per work package from the inventory and the register) and closure of the Annex 9A–9F coverage plan; inventory 2.0.0 with no open annex item ([ANNEX9A_09818_INCREMENT.md](ANNEX9A_09818_INCREMENT.md), EDR-C129). Next: platform increments resume at 0.99.0 per [PRODUCT_LEVERS_PLAN.md](PRODUCT_LEVERS_PLAN.md); the Part 9 open items stay in the gap analysis.
 

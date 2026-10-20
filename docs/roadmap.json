@@ -528,7 +528,7 @@
      "versions": "0.98.2"
     },
     {
-     "title": "E-04/E-02 designs applied: issuance bound to record, engine, data, report bytes and policy (0.99.0 delivered); study and tool-run flags, administrator role, project membership (next)",
+     "title": "E-04/E-02 designs applied: issuance (0.99.0) and the administrator role (0.99.1) delivered; study and tool-run flags, project membership (next)",
      "status": "in_progress",
      "versions": "0.99.0 onward (after the annex coverage plan)"
     },

@@ -16,10 +16,10 @@ OUTPUT = ROOT/'docs'/'ACCESS_MATRIX.md'
 
 # Rules enforced inside the endpoints, beyond "signed in" (accounts mode) — kept here so the matrix states them.
 ROLE_RULES = {
-    ('POST', '/api/users'): 'approver only; the first administrator only via scripts/create_admin.py',
-    ('POST', '/api/users/{user_id}/disable'): 'approver only; not one\'s own account',
-    ('POST', '/api/users/{user_id}/password'): 'one\'s own password with the current password; another account\'s: approver only',
-    ('PUT', '/api/policy'): 'approver only',
+    ('POST', '/api/users'): 'administrator only (0.99.1); the first administrator only via scripts/create_admin.py',
+    ('POST', '/api/users/{user_id}/disable'): 'administrator only; not one\'s own account',
+    ('POST', '/api/users/{user_id}/password'): 'one\'s own password with the current password; another account\'s: administrator only',
+    ('PUT', '/api/policy'): 'administrator only (0.99.1)',
     ('POST', '/api/reviews/{record_type}/{record_id}'): 'role rule: only an approver accepts; reviewers and approvers review or return '
                                                          '(independence is E-04, not enforced yet)',
 }

@@ -9,10 +9,12 @@ import threading
 from collections import deque
 from datetime import datetime, timedelta, timezone
 
-ROLES = ('author', 'reviewer', 'approver')
+ROLES = ('author', 'reviewer', 'approver', 'administrator')
+ENGINEERING_ROLES = ('author', 'reviewer', 'approver')
+ROLE_SETS = ('author', 'reviewer', 'approver', 'administrator', 'approver,administrator')   # 0.99.1 (firm-access design §4): an account may hold both
 SESSION_COOKIE = 'ffs_session'
 SESSION_HOURS = 12
-IDENTITY_VERSION = '1.1.0'
+IDENTITY_VERSION = '1.2.0'  # 1.2.0: administrator role separate from engineering approval (0.99.1)
 # 0.97.2 (Codex review R-02): sign-in attempt limits. Five failures for one account name within 15 minutes refuse further attempts on
 # that name until the oldest of them is 15 minutes old; twenty failures from one client address within 15 minutes do the same for
 # that address. A successful sign-in clears the account count. Refused attempts are audited and do not extend the wait.
@@ -60,24 +62,46 @@ def session_expiry(hours=SESSION_HOURS):
     return (datetime.now(timezone.utc) + timedelta(hours=hours)).isoformat()
 
 
+def roles_of(role):
+    """The role set of an account: `role` is one role or a comma-joined set ('approver,administrator'); a user dict is accepted too."""
+    if isinstance(role, dict):
+        role = role.get('role', '')
+    return tuple(r for r in str(role or '').split(',') if r)
+
+
+def engineering_role(role):
+    """The role an account acts in on a review, comment or issuance: approver > reviewer > author; an administrator alone acts as 'other'."""
+    roles = roles_of(role)
+    for candidate in ('approver', 'reviewer', 'author'):
+        if candidate in roles:
+            return candidate
+    return 'other'
+
+
 def public(user):
-    """The account without its password hash."""
+    """The account without its password hash, with its role set."""
     if user is None:
         return None
-    return {k: user[k] for k in ('id', 'username', 'display_name', 'role', 'created_at', 'disabled_at') if k in user}
+    out = {k: user[k] for k in ('id', 'username', 'display_name', 'role', 'created_at', 'disabled_at') if k in user}
+    out['roles'] = list(roles_of(user.get('role')))
+    out['engineering_role'] = engineering_role(user.get('role'))
+    return out
 
 
 def may_review(role, state):
-    """Role rule: anyone submits; reviewers and approvers review or return; only an approver accepts."""
+    """Role rule: anyone submits; reviewers and approvers review or return; only an approver accepts. An administrator alone has no
+    engineering review authority (0.99.1, firm-access design §4)."""
+    roles = roles_of(role)
     if state == 'accepted':
-        return role == 'approver'
+        return 'approver' in roles
     if state in ('reviewed', 'returned'):
-        return role in ('reviewer', 'approver')
+        return 'reviewer' in roles or 'approver' in roles
     return True
 
 
 def may_manage_accounts(role):
-    return role == 'approver'
+    """0.99.1: accounts, the policy and (later) project membership are the administrator's; the approver no longer administers."""
+    return 'administrator' in roles_of(role)
 
 
 def actor_label(actor):

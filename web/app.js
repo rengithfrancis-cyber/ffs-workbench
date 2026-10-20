@@ -1275,15 +1275,15 @@ function auditView(){
 }
 function accountsView(){
   if(!state.users){loadUsers();return '<div class="card empty-result">Loading accounts…</div>';}
-  const me=state.session&&state.session.user,approver=me&&me.role==='approver';
+  const me=state.session&&state.session.user,approver=!!(me&&(me.roles||String(me.role).split(',')).includes('administrator'));
   const rows=state.users.map(u=>`<tr class="${u.disabled_at?'muted':''}"><td><b>${esc(u.display_name)}</b><br><span class="mono">${esc(u.username)}</span></td><td>${esc(u.role)}</td><td>${esc(String(u.created_at).slice(0,10))}</td><td>${u.disabled_at?`Disabled ${esc(String(u.disabled_at).slice(0,10))}`:'Active'}</td><td>${approver&&!u.disabled_at&&u.id!==me.id?`<button type="button" class="link-button" data-disable-user="${esc(u.id)}">Disable</button>`:''}</td></tr>`).join('');
   const create=approver?`<h3 class="section-title">Create an account</h3><div class="field-grid basis-form">
       <div><label for="new-username">Username</label><input id="new-username" maxlength="40" autocomplete="off"></div><div><label for="new-display">Display name</label><input id="new-display" maxlength="120"></div>
-      <div><label for="new-role">Role</label><select id="new-role"><option value="author">author</option><option value="reviewer">reviewer</option><option value="approver">approver</option></select></div>
+      <div><label for="new-role">Role</label><select id="new-role"><option value="author">author</option><option value="reviewer">reviewer</option><option value="approver">approver</option><option value="administrator">administrator</option><option value="approver,administrator">approver + administrator</option></select></div>
       <div><label for="new-password">Password (8 or more)</label><input id="new-password" type="password" autocomplete="new-password" maxlength="200"></div>
       <div class="wide method-actions"><button type="button" class="button primary" id="new-user-submit">Create account</button><span id="new-user-error" class="field-help"></span></div></div>`:'';
   const own=me?`<h3 class="section-title">Change your password</h3><div class="field-grid basis-form"><div><label for="pw-current">Current password</label><input id="pw-current" type="password" autocomplete="current-password" maxlength="200"></div><div><label for="pw-new">New password (8 or more)</label><input id="pw-new" type="password" autocomplete="new-password" maxlength="200"></div><div class="wide method-actions"><button type="button" class="button" id="pw-submit">Change password</button><span id="pw-error" class="field-help"></span></div></div>`:'';
-  const note=state.users.length?`${state.users.length} account${state.users.length===1?'':'s'}. Roles: an author saves and submits; a reviewer also reviews or returns; only an approver accepts a record and manages accounts.`:'No accounts: the workspace is open and changes are recorded as "open workspace". Create the first account (an approver) from the sidebar.';
+  const note=state.users.length?`${state.users.length} account${state.users.length===1?'':'s'}. Roles: an author saves and submits; a reviewer also reviews or returns; only an approver accepts and issues a record; an administrator manages accounts and the policy and has no engineering review authority (an account may hold approver and administrator).`:'No accounts: the workspace is open and changes are recorded as "open workspace". Create the first account from the sidebar; it holds the administrator role.';
   return `<div class="card" id="dev-accounts"><div class="card-head"><h2>Accounts</h2><small>local, this workspace file only</small></div><div class="card-body"><p class="plain-note">${note}</p>
     ${state.users.length?`<div class="scroll-table"><table class="trace-table"><thead><tr><th>Account</th><th>Role</th><th>Created</th><th>Status</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:''}${create}${own}</div></div>`;
 }
@@ -1291,7 +1291,7 @@ const POLICY_LABEL={residual_at_welds:['Residual stress at welds',{any:'any inpu
 async function loadPolicy(){try{state.policy=await api('/api/policy');}catch(e){state.policy={error:e.message};}if(state.mode==='dev'&&state.devTab==='policy')renderDevelopment();}
 function policyView(){
   if(!state.policy){loadPolicy();return '<div class="card empty-result">Loading the workspace policy…</div>';}
-  const p=state.policy,me=state.session&&state.session.user,mayEdit=me?me.role==='approver':state.session.mode!=='accounts';
+  const p=state.policy,me=state.session&&state.session.user,mayEdit=me?(me.roles||String(me.role).split(',')).includes('administrator'):state.session.mode!=='accounts';
   const d=state.policyDraft||(state.policyDraft={...p.policy,required_basis_fields:[...(p.policy.required_basis_fields||[])],procedure_steps:clone(p.policy.procedure_steps||[])});
   const fieldTitle={equipment_tag:'Equipment tag',component:'Component',material:'Material',author:'Author',purpose:'Purpose',load_source:'Load evidence',material_source:'Material evidence',inspection_source:'Inspection evidence'};
   const rows=Object.entries(POLICY_LABEL).map(([k,[label,values]])=>`<tr><th>${esc(label)}</th><td>${mayEdit?`<select data-policy="${k}">${p.options[k].map(v=>`<option value="${v}" ${d[k]===v?'selected':''}>${esc(values[v]||v)}</option>`).join('')}</select>`:esc(values[p.policy[k]]||p.policy[k])}</td></tr>`).join('');
@@ -1475,7 +1475,7 @@ async function signIn(username,password){
 function actorFields(kind){
   // Review and comment forms: a signed-in user is stamped by the server; the typed name and role are only for an open workspace.
   const u=state.session&&state.session.user;
-  if(u)return `<div class="wide"><label>${kind==='review'?'Reviewer':'Author'}</label><p class="plain-note identity-stamp" id="${kind}-actor"><b>${esc(u.display_name)}</b> (${esc(u.role)}) — from your account</p></div>`;
+  if(u)return `<div class="wide"><label>${kind==='review'?'Reviewer':'Author'}</label><p class="plain-note identity-stamp" id="${kind}-actor"><b>${esc(u.display_name)}</b> (${esc(u.engineering_role||u.role)}${u.roles&&u.roles.includes('administrator')?', administrator':''}) — from your account</p></div>`;
   return null;
 }
 async function refreshReviewCard() {
@@ -1500,7 +1500,7 @@ async function refreshReviewCard() {
         ${flags.length?`<div class="wide"><label>Open review flags — each needs a disposition before acceptance</label><div class="flag-dispositions">${flags.map(f=>`<div class="flag-row"><b>STEP ${f.step} · ${esc(f.title)}</b>${f.kind==='evidence'?' <small class="muted">missing mandatory basis: state the evidence or return the record</small>':''}<div class="field-grid"><div><select data-dispo="${esc(f.code)}"><option value="">— not dispositioned —</option>${(f.kind==='evidence'?['justified','needs_change']:['accepted_as_is','justified','needs_change']).map(v=>`<option value="${v}" ${(draft.dispositions[f.code]?.disposition||'')===v?'selected':''}>${esc(v.replaceAll('_',' '))}</option>`).join('')}</select></div><div class="wide"><input data-dispo-note="${esc(f.code)}" maxlength="2000" placeholder="${f.kind==='evidence'?'Note (required): the evidence for this input, or what must change':'Note (required for justified / needs change)'}" value="${esc(draft.dispositions[f.code]?.note||'')}"></div></div></div>`).join('')}</div></div>`:'<p class="field-help wide">No open review flags on this record.</p>'}
         <div class="wide method-actions"><button type="button" class="button primary" id="review-submit">Record review</button><span id="review-error" class="field-help"></span></div>
       </div></div></div>`;
-    const actor=state.session&&state.session.user;if(actor){draft.reviewer_name=actor.display_name;draft.reviewer_role=actor.role==='approver'||actor.role==='reviewer'||actor.role==='author'?actor.role:'other';}
+    const actor=state.session&&state.session.user;if(actor){draft.reviewer_name=actor.display_name;draft.reviewer_role=actor.engineering_role||'other';}
     $('#review-state').onchange=e=>{draft.state=e.target.value;};if($('#review-role'))$('#review-role').onchange=e=>{draft.reviewer_role=e.target.value;};
     if($('#review-name'))$('#review-name').oninput=e=>{draft.reviewer_name=e.target.value;};$('#review-notes').oninput=e=>{draft.notes=e.target.value;};
     host.querySelectorAll('[data-dispo]').forEach(el=>el.onchange=()=>{draft.dispositions[el.dataset.dispo]={...(draft.dispositions[el.dataset.dispo]||{}),disposition:el.value};});
@@ -1565,7 +1565,7 @@ async function refreshCommentsCard() {
         <div class="wide"><label for="comment-body">Comment</label><textarea id="comment-body" rows="3" maxlength="4000">${esc(draft.body||'')}</textarea></div>
         <div class="wide method-actions"><button type="button" class="button primary" id="comment-submit">Add comment</button><span id="comment-error" class="field-help"></span></div></div></div></div>`;
     $('#comment-step').onchange=e=>{draft.anchor_step=e.target.value;};$('#comment-label').oninput=e=>{draft.anchor_label=e.target.value;};
-    const cactor=state.session&&state.session.user;if(cactor){draft.author_name=cactor.display_name;draft.author_role=cactor.role;}
+    const cactor=state.session&&state.session.user;if(cactor){draft.author_name=cactor.display_name;draft.author_role=cactor.engineering_role||'other';}
     if($('#comment-name'))$('#comment-name').oninput=e=>{draft.author_name=e.target.value;};if($('#comment-role'))$('#comment-role').onchange=e=>{draft.author_role=e.target.value;};$('#comment-body').oninput=e=>{draft.body=e.target.value;};
     host.querySelectorAll('[data-reply]').forEach(b=>b.onclick=()=>{draft.parent_id=b.dataset.reply;draft.resolves=null;refreshCommentsCard();});
     host.querySelectorAll('[data-resolve]').forEach(b=>b.onclick=()=>{draft.resolves=b.dataset.resolve;draft.parent_id=null;refreshCommentsCard();});

@@ -243,11 +243,12 @@ class LoginRequest(BaseModel):
 
 
 class UserCreate(BaseModel):
-    """A local account (0.84.0). The first account of a workspace must be an approver; later accounts are created by an approver."""
+    """A local account (0.84.0). The first account of a workspace holds the administrator role (0.99.1); later accounts are created by an
+    administrator. `role` is one role or the pair 'approver,administrator' (firm-access design §4)."""
     model_config = ConfigDict(extra='forbid')
     username: Annotated[str, StringConstraints(strip_whitespace=True, to_lower=True, min_length=3, max_length=40, pattern=r'^[A-Za-z0-9][A-Za-z0-9._-]*$')]
     display_name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
-    role: Literal['author', 'reviewer', 'approver'] = 'author'
+    role: Literal['author', 'reviewer', 'approver', 'administrator', 'approver,administrator'] = 'author'
     password: Annotated[str, StringConstraints(min_length=8, max_length=200)]
 
 

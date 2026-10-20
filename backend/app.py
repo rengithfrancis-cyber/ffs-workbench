@@ -28,7 +28,7 @@ from .materials import LIBRARY_VERSION, TABLE_2E7, groups as material_groups, pr
 from .pdf import PDF_VERSION, PdfUnavailable, find_browser, html_to_pdf
 from .rerun import RERUN_VERSION, compare as rerun_compare, rerun_html, summary_rows as rerun_summary
 from .policy import acceptance_refusal, BASIS_FIELDS, DEFAULT_POLICY, OPTIONS as POLICY_OPTIONS, POLICY_VERSION, blocking as policy_blocking, default_record as default_policy_record, evaluate as evaluate_policy, independence_rule, refusal as policy_refusal
-from .identity import IDENTITY_VERSION, ROLES as ACCOUNT_ROLES, SESSION_COOKIE, SESSION_HOURS, SignInLimiter, hash_password, sign_in_client, sign_in_key, sign_in_window_start, is_mutation, may_manage_accounts, may_review, new_token, public, session_expiry, token_hash, verify_password
+from .identity import IDENTITY_VERSION, ROLES as ACCOUNT_ROLES, ROLE_SETS as ACCOUNT_ROLE_SETS, engineering_role, roles_of, SESSION_COOKIE, SESSION_HOURS, SignInLimiter, hash_password, sign_in_client, sign_in_key, sign_in_window_start, is_mutation, may_manage_accounts, may_review, new_token, public, session_expiry, token_hash, verify_password
 from .ffs.models import SolutionDeclaration, CircumferentialRequest, LongitudinalRequest, CharpyToughnessRequest, ToughnessEstimationRequest, GrowthLawsRequest, SphereRequest, PlateRequest, EmbeddedRequest, NozzleRequest, BarRequest, RingRequest, FilletRequest, WeightFunctionRequest, HoleRequest, Level1Request, PrimaryProfileRequest, CalculationRequest, CharacterizationPreview, CrackGrowthRequest, CrackOpeningAreaRequest, StressAnalysisRequest, InfiniteCrackRequest, MultipleFlawPreview, RainflowRequest, SaveRequest, ThroughWallRequest, LbbRequest
 from .ffs.source_registry import GOVERNING_SOURCE
 from .ffs.coverage import coverage_summary, coverage_page, coverage_export
@@ -52,7 +52,7 @@ from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_
 from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate, IssuanceCreate
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.99.0'
+APP_VERSION = '0.99.1'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
@@ -229,7 +229,7 @@ def create_app(db_path=None, access=None):
 
     @app.get('/api/auth/session')
     def session_info(http: Request):
-        return {'mode': 'accounts' if settings['access'] == 'accounts' or store.has_users() else 'open', 'access': settings['access'], 'user': public(actor_of(http)), 'roles': list(ACCOUNT_ROLES),
+        return {'mode': 'accounts' if settings['access'] == 'accounts' or store.has_users() else 'open', 'access': settings['access'], 'user': public(actor_of(http)), 'roles': list(ACCOUNT_ROLES), 'role_sets': list(ACCOUNT_ROLE_SETS),
                 'identity_version': IDENTITY_VERSION, 'require_sign_in': bool(current_policy()['policy'].get('require_sign_in'))}
 
     @app.post('/api/auth/login')
@@ -277,16 +277,18 @@ def create_app(db_path=None, access=None):
         actor = actor_of(http)
         if actor or store.has_users():
             if not actor or not may_manage_accounts(actor['role']):
-                raise HTTPException(403, 'Only an approver can create accounts.')
+                raise HTTPException(403, 'Only an administrator can create accounts.')
             create = lambda: store.create_user(body.username, body.display_name, body.role, hash_password(body.password), created_by=actor['id'])
         elif settings['access'] == 'accounts':
             # 0.97.0 (E-01): no public first-account registration; the operator provisions it with scripts/create_admin.py.
             raise HTTPException(403, 'The first administrator is created on the server with scripts/create_admin.py.')
-        elif body.role != 'approver':
-            raise HTTPException(422, 'The first account of a workspace must be an approver.')
+        elif 'approver' not in roles_of(body.role) and 'administrator' not in roles_of(body.role):
+            raise HTTPException(422, 'The first account of a workspace must be an approver or an administrator.')
         else:
-            # Local mode: the first account is created atomically, so two simultaneous requests cannot both create one.
-            create = lambda: store.create_first_user(body.username, body.display_name, body.role, hash_password(body.password))
+            # Local mode: the first account is created atomically, so two simultaneous requests cannot both create one. 0.99.1: it
+            # always holds the administrator role (a first approver becomes approver,administrator) so the workspace can be administered.
+            first_role = ','.join(dict.fromkeys(list(roles_of(body.role)) + ['administrator']))
+            create = lambda: store.create_first_user(body.username, body.display_name, first_role, hash_password(body.password))
         try:
             user = create()
         except ValueError as exc:
@@ -298,7 +300,7 @@ def create_app(db_path=None, access=None):
     def disable_user(user_id: str, http: Request):
         actor = actor_of(http)
         if not actor or not may_manage_accounts(actor['role']):
-            raise HTTPException(403, 'Only an approver can disable accounts.')
+            raise HTTPException(403, 'Only an administrator can disable accounts.')
         if actor['id'] == user_id:
             raise HTTPException(422, 'You cannot disable your own account.')
         user = store.disable_user(user_id)
@@ -317,7 +319,7 @@ def create_app(db_path=None, access=None):
             if not body.current_password or not verify_password(user['password_hash'], body.current_password):
                 raise HTTPException(403, 'The current password is wrong.')
         elif not actor or not may_manage_accounts(actor['role']):
-            raise HTTPException(403, 'Only an approver can reset another account\'s password.')
+            raise HTTPException(403, 'Only an administrator can reset another account\'s password.')
         store.set_password(user_id, hash_password(body.password))
         audit(http, 'password_changed', 'user', user_id, username=user['username'], by_self=bool(actor and actor['id'] == user_id))
         return {'ok': True}
@@ -341,7 +343,7 @@ def create_app(db_path=None, access=None):
     def set_policy(body: PolicyDocument, http: Request):
         actor = actor_of(http)
         if store.has_users() and (not actor or not may_manage_accounts(actor['role'])):
-            raise HTTPException(403, 'Only an approver can change the workspace policy.')
+            raise HTTPException(403, 'Only an administrator can change the workspace policy.')
         rec = store.set_policy(body.model_dump(), created_by=actor['display_name'] if actor else 'open workspace')
         audit(http, 'policy_updated', 'policy', rec['id'], sequence=rec['sequence'], name=body.name)
         return rec
@@ -699,7 +701,8 @@ def create_app(db_path=None, access=None):
             raise HTTPException(404, 'Record not found.')
         actor = actor_of(http)
         if actor and not may_review(actor['role'], request.state):
-            raise HTTPException(403, f'A {actor["role"]} cannot record the outcome "{request.state}"; only an approver accepts, reviewers and approvers review or return.')
+            raise HTTPException(403, f'A {actor["role"]} cannot record the outcome "{request.state}"; only an approver accepts, reviewers and approvers review or return'
+                                     + (' (an administrator alone has no engineering review authority).' if 'administrator' in roles_of(actor['role']) else '.'))
         policy = current_policy()['policy']
         history = store.reviews(record_type, record_id)
         try:   # 0.98.0 (E-04): the account that saved the record cannot review or accept it; the stricter rule also needs a checker.
@@ -721,7 +724,7 @@ def create_app(db_path=None, access=None):
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
         payload = {'state': request.state, 'reviewer_name': actor['display_name'] if actor else request.reviewer_name,
-                   'reviewer_role': actor['role'] if actor else request.reviewer_role, 'notes': request.notes,
+                   'reviewer_role': engineering_role(actor['role']) if actor else request.reviewer_role, 'notes': request.notes,
                    'dispositions': dispositions, 'open_flags': [f['code'] for f in flags], 'independence': independence, 'review_version': REVIEW_VERSION}
         if actor:
             payload['user_id'] = actor['id']
@@ -746,7 +749,7 @@ def create_app(db_path=None, access=None):
         actor = actor_of(http)
         payload = {**request.model_dump(), 'comment_version': '1.0.0'}
         if actor:
-            payload.update(author_name=actor['display_name'], author_role=actor['role'], user_id=actor['id'])
+            payload.update(author_name=actor['display_name'], author_role=engineering_role(actor['role']), user_id=actor['id'])
         try:
             comment = store.add_comment(record_type, record_id, payload)
         except ValueError as exc:

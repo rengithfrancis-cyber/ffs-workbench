@@ -37,7 +37,7 @@ test('identity: an open workspace gets its first account, changes are stamped wi
   await expect(page.locator('#dev-audit')).toContainText('Run saved');
   await expect(page.locator('#dev-audit')).toContainText('Comment added');
   await expect(page.locator('#dev-audit')).toContainText('Account created');
-  await expect(page.locator('#dev-audit tbody tr').first()).toContainText('L. Approver (approver)');
+  await expect(page.locator('#dev-audit tbody tr').first()).toContainText('L. Approver (approver,administrator)');   // 0.99.1: the first account also administers
   await page.locator('[data-devtab="accounts"]').click();
   await expect(page.locator('#dev-accounts')).toContainText('lead.approver');
   await page.locator('#new-username').fill('author1');await page.locator('#new-display').fill('A. Author');

@@ -93,7 +93,7 @@ class ApiTests(unittest.TestCase):
         reviewer = self.client.post('/api/users', json=REVIEWER); self.assertEqual(reviewer.status_code, 201, reviewer.text)
         project = self.client.post('/api/projects', json={'name': 'P'}).json()
         entry = self.client.get('/api/audit', params={'record_type': 'project', 'record_id': project['id']}).json()['items'][0]
-        self.assertEqual((entry['actor'], entry['user_id'], entry['action']), ('L. Approver (approver)', approver['id'], 'project_created'))
+        self.assertEqual((entry['actor'], entry['user_id'], entry['action']), ('L. Approver (approver,administrator)', approver['id'], 'project_created'))   # 0.99.1: the first account also administers
         # an author signs in from another browser: cannot create accounts, cannot accept; the stamp comes from the account
         author_client = TestClient(create_app(self.path)); self.login(author_client, AUTHOR)
         self.assertEqual(author_client.post('/api/users', json=REVIEWER).status_code, 403)

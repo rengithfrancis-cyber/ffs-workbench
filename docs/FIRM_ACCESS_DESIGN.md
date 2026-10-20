@@ -81,7 +81,7 @@ Rules:
 acceptable for the two design-partner firms with restriction following before paid pilots? **(M-2)** Should a reader role exist
 (for a client contact) or is external sharing always by issued PDF?
 
-## 4. Roles: separate administration from engineering approval — proposed
+## 4. Roles: separate administration from engineering approval — implemented in 0.99.1 ([ADMIN_ROLE_0991_INCREMENT.md](ADMIN_ROLE_0991_INCREMENT.md), EDR-H40)
 
 The enterprise review noted that the account **approver** also administers accounts and the policy. Proposal: add an
 **administrator** role that manages accounts, the policy and project membership and has **no** engineering review authority (it
@@ -155,7 +155,7 @@ record.
 
 | Increment | Content | Evidence |
 |---|---|---|
-| 0.98.4 | Administrator role separate from approver (§4) | Role tests; access matrix; upgrade test that existing approvers keep both |
+| **0.99.1 (done)** | Administrator role separate from approver (§4) | `tests/test_administrator_role.py` (role rules, legacy upgrade keeps both, first account, API split); access matrix regenerated; manifest `docs/evidence/adminrole-0991.json` |
 | 0.98.5 | Project membership and visibility (§3); every record route checks the project; audit and lists filtered | Access matrix column; a cross-project test for every route (anonymous, non-member, member, lead); browser test |
 | 0.98.6 | Single sign-in from the ALB identity header and the three-layer logout (§5) | Signed-header tests with a test ALB key pair and `signer` checks; a deployed check on the PE stack |
 | Infrastructure | Terraform `firm` workspace, per-firm pool, alarms, credential refresh on rotation (§6) | `terraform validate` in CI; a second stack provisioned beside `ffs-pe-eval` |

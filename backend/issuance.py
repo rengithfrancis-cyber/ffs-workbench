@@ -37,7 +37,7 @@ def check_issuable(review, history, actor, author_user_id, rule, policy, comment
     """Raise ValueError when the record cannot be issued; return the acceptance binding otherwise."""
     if (review or {}).get('state') != 'accepted':
         raise ValueError('Only an accepted record can be issued; the record is ' + ((review or {}).get('state') or 'unreviewed') + '.')
-    if actor is not None and actor.get('role') != 'approver':
+    if actor is not None and 'approver' not in str(actor.get('role', '')).split(','):
         raise ValueError(f"A {actor['role']} cannot issue; only an approver issues an accepted record (design D-5).")
     if actor is not None and rule != 'none' and author_user_id and actor['id'] == author_user_id:
         raise ValueError(f'You saved this record; the workspace policy "{policy.get("name", "")}" requires another approver to issue it.')
@@ -80,7 +80,7 @@ def payload(*, record_type, record_id, record_label, fingerprint, versions, temp
             'review': acceptance, 'policy': {'name': policy_record['policy'].get('name'), 'sequence': policy_record.get('sequence'),
                                              'checks': policy_checks, 'not_met': [c['id'] for c in policy_checks if c['status'] == 'not_satisfied']},
             'comments': comments_summary, 'basis': basis, 'issuer_user_id': actor['id'] if actor else None, 'issuer_name': issuer_name,
-            'issuer_role': actor['role'] if actor else 'typed', 'firm_reference': firm_reference, 'conclusion': conclusion,
+            'issuer_role': 'approver' if actor else 'typed', 'firm_reference': firm_reference, 'conclusion': conclusion,
             'conclusion_title': CONCLUSION_TITLES[conclusion], 'conclusion_text': conclusion_text, 'independence': independence,
             'supersedes': supersedes, 'supersede_reason': supersede_reason, 'disposition': 'not_evaluated',
             'statement': ('The conclusion is the issuing engineer\'s; the application evaluated no fitness-for-service acceptance and its '
