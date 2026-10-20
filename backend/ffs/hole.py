@@ -17,7 +17,7 @@ from .circumferential import q_factor
 from .fad import fad_ordinate
 from .interaction_table import InteractionUnavailable, lookup_xi
 
-CALCULATOR_VERSION = '1.1.0'
+CALCULATOR_VERSION = '1.2.0'   # 1.2.0 (0.98.6): the printed limits and notes recorded with every result
 # (F1 numerator, F1 denominator, F2 numerator, F2 denominator, Mb numerator, Mb denominator) rational coefficients by ζ power.
 TC = {'tc1': {'f1': ([3.3583, 6.33015, 3.80461], [1, 4.012118, 5.317858]),
               'f2': ([-1.1186, 0.534114, -0.0594921], [1, 2.980567, 4.253003]),
@@ -163,6 +163,40 @@ def hole_reference(kind, a, c, t, pm, pb):
             'equations': ['9C.27', {'tc1': '9C.41', 'tc2': '9C.42', 'sc2': '9C.46'}[kind]]}
 
 
+def _limit(clause, condition, value, satisfied, note=''):
+    return {'clause': clause, 'condition': condition, 'value': value, 'satisfied': bool(satisfied), 'note': note}
+
+
+def solution_limits(spec, through):
+    """The printed crack and geometry limits and notes of the selected 9B.4 / 9C.4 solution, evaluated for the entered inputs (0.98.6)."""
+    kind, t, c, rh, w = spec.kind, spec.thickness, spec.half_length, spec.hole_radius, spec.half_width
+    if through:
+        clause = '9B.4.1.2' if kind == 'tc1' else '9B.4.2.2'
+        figure = '9B.7' if kind == 'tc1' else '9B.8'
+        return [_limit(f'{clause}(b)', f'B per Figure {figure}(b) (stress parallel to the crack over the stress normal to it)', spec.biaxiality, True),
+                _limit(f'{clause}(c)', 'ζ = c/Rh ≥ 0', c/rh, c/rh >= 0),
+                _limit(f'{clause}(c)', 'Rh ≪ plate width (infinite-plate fit; W is not an input)', None, True, 'declared by the use of the solution'),
+                _limit(f'{clause}(d) / 9C.4.{1 if kind == "tc1" else 2}.2(b)', 'σm, σb from strength-of-materials stress equations; Pm, Pb per 9C.2.2.3', None, True)]
+    a = spec.depth
+    at, ac = a/t, a/c
+    if kind == 'sc1':
+        return [_limit('9B.4.3.2(b)(1)', '0 < a/t < 1', at, 0 < at < 1),
+                _limit('9B.4.3.2(b)(2)', '0.2 ≤ a/c ≤ 2.0', ac, 0.2 - 1e-12 <= ac <= 2.0 + 1e-12),
+                _limit('9B.4.3.2(b)(3)', '0.5 ≤ Rh/t ≤ 2.0', rh/t, 0.5 - 1e-12 <= rh/t <= 2.0 + 1e-12),
+                _limit('9B.4.3.2(b)(4)', '(Rh + c)/W < 0.5', (rh + c)/w if w else None, ((rh + c)/w < 0.5) if w else True, '' if w else 'W → ∞'),
+                _limit('9B.4.3.2(b)(5)', '−π/2 ≤ φ ≤ π/2', 'deepest π/2, surface 0', True),
+                _limit('9B.4.3.2(c)', 'one crack: Eq. 9B.120 from the two-crack solution', spec.cracks, True, 'applied' if spec.cracks == 'one' else 'two cracks (baseline)'),
+                _limit('9B.4.3.2(d) / 9C.4.3.2(b)', 'σm from strength-of-materials stress equations; Pm per 9C.2.2.3; c < t for Eq. 9C.44', c/t, c < t)]
+    return [_limit('9B.4.4.2(b)(1)', '0 < a/t ≤ 1.0 for remote tension', at, 0 < at <= 1.0),
+            _limit('9B.4.4.2(b)(2)', '0 < a/t ≤ 0.8 for remote bending', at, at <= 0.8 + 1e-12 if spec.bending_stress else True, '' if spec.bending_stress else 'no bending entered'),
+            _limit('9B.4.4.2(b)(3)', '0.2 ≤ a/c ≤ 2.0', ac, 0.2 - 1e-12 <= ac <= 2.0 + 1e-12),
+            _limit('9B.4.4.2(b)(4)', '0.5 ≤ Rh/t ≤ 2.0', rh/t, 0.5 - 1e-12 <= rh/t <= 2.0 + 1e-12),
+            _limit('9B.4.4.2(b)(5)', '(Rh + c)/W < 0.5', (rh + c)/w if w else None, ((rh + c)/w < 0.5) if w else True, '' if w else 'W → ∞'),
+            _limit('9B.4.4.2(b)(6)', 'φ ≤ π/2; K(φ) = K(π − φ) beyond', 'deepest π/2, surface 0', True),
+            _limit('9B.4.4.2(c)', 'one crack: the Eq. 9B.120 estimate (the clause prints 9B.119, EDR-C75)', spec.cracks, True, 'applied' if spec.cracks == 'one' else 'two cracks (baseline)'),
+            _limit('9B.4.4.2(d) / 9C.4.4.2(b)', 'σm, σb from strength-of-materials stress equations; Pm, Pb per 9C.2.2.3; α per Eq. 9C.46', None, True)]
+
+
 def hole(spec):
     si = spec.unit_system == 'SI'
     kf = 1/math.sqrt(1000) if si else 1.0
@@ -278,6 +312,7 @@ def hole(spec):
               'The stresses σm and σb are determined from strength-of-materials equations for the uncracked plate (9B.4.x.2); the workbench does not compute them.',
               'Applicability, load classification, toughness basis and engineering review are not established by this calculator.']
     return {'calculator_version': CALCULATOR_VERSION, 'solution': solution, 'kind': kind, 'cracks': spec.cracks, 'k_equation': k_equation,
+            'limits': solution_limits(spec, through),
             'q': q, 'zeta': (c/rh if through else None), 'rh_over_t': rh/t,
             'a_over_t': (None if through else spec.depth/t), 'a_over_c': (None if through else spec.depth/c), 'points': points,
             'k_unit': 'MPa√m' if si else 'psi√in', 'stress_unit': 'MPa' if si else 'psi', 'length_unit': 'mm' if si else 'in',

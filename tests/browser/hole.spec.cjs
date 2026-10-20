@@ -24,6 +24,7 @@ test('plate-with-hole tool: the four 9B.4 solutions with their figures, units, l
   let r=await calc(page);expect(r.status,JSON.stringify(r.body)).toBe(200);
   expect(r.body.solution).toBe('KPHSC2 / RPHSC2');expect(r.body.points.map(p=>p.position)).toEqual(['deepest','surface']);
   await expect(page.locator('#ph-figure')).toHaveAttribute('data-figure','9B.10');
+  await expect(page.locator('[data-ph-limit="9B.4.4.2(b)(4)"]')).toContainText('satisfied');   // 0.98.6: the printed limits are listed
   await expect(page.locator('#ph-result svg.fad-figure')).toHaveCount(1);
   const kr=r.body.points[0].fad.kr;
 

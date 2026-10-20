@@ -271,3 +271,37 @@ declare('figure', ['9B.1', '9B.2'], 'figure', ['backend/figures.py'], ['tests/te
 declare('figure', ['9B.3', '9B.4', '9B.5', '9B.6'], 'figure', ['backend/figures.py'], ['tests/test_plate_coverage.py::EmbeddedCoverageTests::test_api_figures_9b_4_9b_5_9b_6'],
         'Drawn for the embedded tool: 9B.3(a)/(b) geometry; 9B.4 when the field is reversed (d1/t > 0.5); the 9B.5 stress definition and 9B.6 sign convention as an inset for KPECE1. '
         'Independent review remains.')
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Annex 9B.4 and 9C.4 — plates with holes (0.98.6; docs/HOLES_0986_INCREMENT.md)
+# ---------------------------------------------------------------------------------------------------------------------
+_PH = ['backend/ffs/hole.py']
+_PH_REVIEW = 'Independent review of the implementation remains.'
+declare('clause', ['9B.4', '9C.4'], 'guidance', _PH, ['tests/test_hole_coverage.py::HoleLimitsTests::test_api_lists_limits'],
+        'The four hole solutions (two through-wall, a bore surface crack and a corner crack) with their reference stresses as a tool. ' + _PH_REVIEW)
+declare('clause', ['9B.4.1', '9B.4.1.1', '9B.4.2', '9B.4.2.1'], 'calculation', _PH, ['tests/test_hole.py::ThroughWallTest::test_bowie_limits_and_k_by_hand'],
+        'KPHTC1/KPHTC2, Eqs. 9B.97–9B.108 (Bowie-type F1, F2 with the biaxiality ratio B; the 0.4·rational bending factor). ' + _PH_REVIEW)
+declare('clause', ['9B.4.1.2', '9B.4.2.2'], 'rule_check', _PH, ['tests/test_hole_coverage.py::HoleLimitsTests::test_through_wall_limits', 'tests/test_hole.py::ThroughWallTest::test_tc_refusals'],
+        'ζ ≥ 0 evaluated; "Rh ≪ plate width" recorded as the infinite-plate basis (W refused); B per Figures 9B.7(b)/9B.8(b); the stress basis stated. ' + _PH_REVIEW)
+declare('clause', ['9B.4.3', '9B.4.3.1'], 'calculation', _PH, ['tests/test_hole.py::SurfaceCrackTest::test_sc1_by_hand_and_bore_concentration'],
+        'KPHSC1, Eqs. 9B.109–9B.119 (membrane; bore concentration g2 and fw per Eq. 9B.117). ' + _PH_REVIEW)
+declare('clause', ['9B.4.3.2', '9B.4.4.2'], 'rule_check', _PH, ['tests/test_hole_coverage.py::HoleLimitsTests::test_surface_and_corner_limits', 'tests/test_hole.py::SurfaceCrackTest::test_sc_refusals',
+                                                          'tests/test_hole.py::SurfaceCrackTest::test_one_crack_finite_width_n_convention'],
+        'Limits refused beyond and listed with every result (a/t, a/c, Rh/t, (Rh + c)/W, φ); the one-crack estimate (Eq. 9B.120, EDR-C75) and the stress basis. ' + _PH_REVIEW)
+declare('clause', ['9B.4.4', '9B.4.4.1'], 'calculation', _PH, ['tests/test_hole.py::SurfaceCrackTest::test_sc2_newman_raju_pedigree_and_h'],
+        'KPHSC2, Eqs. 9B.121–9B.156 (membrane and bending, Mb = Mm(μ)·H). ' + _PH_REVIEW)
+declare('clause', ['9C.4.1', '9C.4.1.1', '9C.4.1.2', '9C.4.2', '9C.4.2.1', '9C.4.2.2', '9C.4.4', '9C.4.4.1', '9C.4.4.2'], 'calculation', _PH,
+        ['tests/test_hole.py::ThroughWallTest::test_bowie_limits_and_k_by_hand', 'tests/test_hole.py::SurfaceCrackTest::test_sc2_reference_section_boundary'],
+        'RPHTC1/RPHTC2/RPHSC2 by Eq. 9C.27 with α from Eqs. 9C.41, 9C.42 and 9C.46 (a fully cracked section refused, EDR-C81). ' + _PH_REVIEW)
+declare('clause', ['9C.4.3', '9C.4.3.1', '9C.4.3.2'], 'calculation', _PH, ['tests/test_hole.py::SurfaceCrackTest::test_sc1_by_hand_and_bore_concentration'],
+        'RPHSC1, Eqs. 9C.43–9C.45 (membrane, c < t). ' + _PH_REVIEW)
+declare('equation', [f'9B.{n}' for n in range(97, 109)], 'calculation', _PH, ['tests/test_hole.py::ThroughWallTest::test_bowie_limits_and_k_by_hand'], 'KPHTC1/KPHTC2. ' + _PH_REVIEW)
+declare('equation', [f'9B.{n}' for n in range(109, 120)], 'calculation', _PH, ['tests/test_hole.py::SurfaceCrackTest::test_sc1_by_hand_and_bore_concentration'], 'KPHSC1. ' + _PH_REVIEW)
+declare('equation', ['9B.120'], 'calculation', _PH, ['tests/test_hole.py::SurfaceCrackTest::test_one_crack_finite_width_n_convention'], 'One-crack estimate (EDR-C75). ' + _PH_REVIEW)
+declare('equation', [f'9B.{n}' for n in range(121, 157)], 'calculation', _PH, ['tests/test_hole.py::SurfaceCrackTest::test_sc2_newman_raju_pedigree_and_h'], 'KPHSC2. ' + _PH_REVIEW)
+declare('equation', ['9C.41', '9C.42', '9C.46'], 'calculation', _PH, ['tests/test_hole.py::ThroughWallTest::test_bowie_limits_and_k_by_hand', 'tests/test_hole.py::SurfaceCrackTest::test_sc2_reference_section_boundary'],
+        'α of the hole reference sections for Eq. 9C.27. ' + _PH_REVIEW)
+declare('equation', ['9C.43', '9C.44', '9C.45'], 'calculation', _PH, ['tests/test_hole.py::SurfaceCrackTest::test_sc1_by_hand_and_bore_concentration'], 'RPHSC1. ' + _PH_REVIEW)
+declare('figure', ['9B.7', '9B.8', '9B.9', '9B.10'], 'figure', ['backend/figures.py'], ['tests/test_hole.py::HoleApiTest::test_api_and_figures'],
+        'Drawn for the hole tool (single and double edge through-wall cracks, bore surface crack, corner crack). Independent review remains.')

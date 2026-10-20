@@ -63,8 +63,8 @@ class CoverageInventoryTests(unittest.TestCase):
         clauses={r['source_id']:r for r in coverage_export()['entries'] if r['kind']=='clause'}
         pending=['9.3.6.1','9.3.6.4',
                  '9.4.3.3','9.4.3.4','9.4.3.5','9.4.3.6',
-                 '9.8.1','9.8.3','9.8.4','9B.4.1.2','9B.5.6.1',
-                 '9B.14.4','9B.14.6','9B.4.1.1']
+                 '9.8.1','9.8.3','9.8.4','9B.5.7.2','9B.5.6.1',
+                 '9B.14.4','9B.14.6','9B.5.8.1']
         for identifier in pending:
             with self.subTest(clause=identifier):
                 self.assertEqual(clauses[identifier]['implementation_status'],'not_implemented')

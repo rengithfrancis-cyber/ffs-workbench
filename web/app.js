@@ -3987,7 +3987,8 @@ function phResult(r){
   return `<div class="card-body"><p class="plain-note" id="ph-summary">${esc(r.solution)} · K by Eq. ${esc(r.k_equation)} · ${geo} · R<sub>h</sub>/t = ${fx(r.rh_over_t,4)} · ${esc(r.cracks==='one'?'one crack':'two symmetric cracks')}<br>σref = ${fx(ref.sigma_ref,6)} ${esc(r.stress_unit)} (${esc(ref.branch)}) · Lr = ${fx(r.lr,4)} (cut-off ${fx(r.lr_max,3)})</p>
     <div class="chart-wrap">${r.fad_svg}</div></div><div class="scroll-table"><table class="trace-table"><thead><tr><th>Point</th><th>M<sub>m</sub></th><th>M<sub>b</sub></th><th>K<sub>I</sub><sup>P</sup> (${esc(kLabel(r.k_unit))})</th><th>K<sub>I</sub><sup>R</sup></th><th>Φ</th><th>K<sub>r</sub></th></tr></thead><tbody>
     ${r.points.map(p=>`<tr><td>${names[p.position]}</td><td class="mono">${fx(p.factors.mm,5)}</td><td class="mono">${fx(p.factors.mb,5)}</td><td class="mono">${kShow(p.kp,r.k_unit)}</td><td class="mono">${kShow(p.k_residual,r.k_unit)}</td><td class="mono">${fx(p.fad.phi,5)}</td><td class="mono">${fx(p.fad.kr,4)}${p.fad.within_envelope===false?' ✗':''}</td></tr>`).join('')}</tbody></table></div>
-    <div class="source-note">${r.notes.map(esc).join('<br>')}</div>`;
+    <div class="source-note">${r.notes.map(esc).join('<br>')}</div>
+    ${r.limits?`<div class="scroll-table"><table class="trace-table" id="ph-limits"><thead><tr><th>Clause</th><th>Condition</th><th>Value</th><th>Status</th></tr></thead><tbody>${r.limits.map(l=>`<tr data-ph-limit="${esc(l.clause)}"><td class="mono">${esc(l.clause)}</td><td>${esc(l.condition)}</td><td class="mono">${l.value==null?'—':typeof l.value==='number'?fx(l.value,4):esc(String(l.value))}</td><td>${l.satisfied?'satisfied':'not satisfied'}${l.note?` · ${esc(l.note)}`:''}</td></tr>`).join('')}</tbody></table></div>`:''}`;
 }
 function bindPh(){
   const f=phForm();
