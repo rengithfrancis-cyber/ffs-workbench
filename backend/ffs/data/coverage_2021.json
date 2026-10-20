@@ -1,7 +1,7 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "1.96.0",
-  "application_version": "0.98.17",
+  "version": "2.0.0",
+  "application_version": "0.98.18",
   "engine_version": "0.44.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
@@ -11,7 +11,7 @@
     "owner_response": "Publication status unknown"
   },
   "scope": "All Part 9 and Annexes 9A–9F; mandatory dependencies are tracked, not silently excluded.",
-  "inventory_status": "source_identifiers_enumerated_engineering_rule_mapping_in_progress",
+  "inventory_status": "annexes_9a_to_9f_mapped_pending_independent_review_part_9_mapping_in_progress",
   "dependency_mapping_status": "Cross-references and principal external standards recorded; mandatory/optional classification and transitive requirements remain for engineering review.",
   "qualification_status": "no_complete_assessment_method_qualified",
   "interpretation": "This is the coverage backlog, not executable code or a completion percentage. Indexed clauses include their unnumbered subparagraphs; titles may be first-line excerpts. Every equation, captioned table/figure and named solution is separately indexed. Formula mapping remains open even where a parent method is partially implemented.",
@@ -94,14 +94,13 @@
       "statuses": {
         "implemented_pending_review": 524,
         "partial": 71,
-        "reference_only": 3,
-        "not_implemented": 2
+        "reference_only": 5
       },
       "coverage_modes": {
         "guidance": 33,
         "calculation": 464,
         "rule_check": 45,
-        "reference": 3,
+        "reference": 5,
         "data": 22,
         "figure": 31
       }
@@ -122,14 +121,13 @@
       "statuses": {
         "implemented_pending_review": 323,
         "partial": 52,
-        "reference_only": 2,
-        "not_implemented": 2
+        "reference_only": 4
       },
       "coverage_modes": {
         "guidance": 33,
         "calculation": 299,
         "rule_check": 38,
-        "reference": 2,
+        "reference": 4,
         "data": 4,
         "figure": 1
       }
@@ -196,14 +194,13 @@
       },
       "statuses": {
         "implemented_pending_review": 297,
-        "reference_only": 2,
-        "not_implemented": 2
+        "reference_only": 4
       },
       "coverage_modes": {
         "guidance": 47,
         "calculation": 221,
         "data": 22,
-        "reference": 2,
+        "reference": 4,
         "rule_check": 1,
         "figure": 6
       }
@@ -5642,12 +5639,18 @@
       "work_package": "9A-VALIDATION",
       "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Link technical basis, symbols and references to the procedures that use them; validate their use.",
-      "implementation_files": [],
+      "remaining": "The source's FAD validation statement is quoted in the generated record; the product's per-method validation is implementation verification pending independent review (EDR-C129).",
+      "implementation_files": [
+        "scripts/build_validation_records.py",
+        "docs/ANNEX9A_VALIDATION_RECORDS.md"
+      ],
       "validation_required": [
         "source interpretation and procedure evidence linkage"
       ],
       "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_validation_records.py::ValidationRecordsTests::test_records_are_current_and_cover_every_package"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -5666,12 +5669,18 @@
       "work_package": "9A-VALIDATION",
       "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Link technical basis, symbols and references to the procedures that use them; validate their use.",
-      "implementation_files": [],
+      "remaining": "Annex 9A references listed by the source; linked from the validation record, not reproduced.",
+      "implementation_files": [
+        "scripts/build_validation_records.py",
+        "docs/ANNEX9A_VALIDATION_RECORDS.md"
+      ],
       "validation_required": [
         "source interpretation and procedure evidence linkage"
       ],
       "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_validation_records.py::ValidationRecordsTests::test_records_are_current_and_cover_every_package"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -26478,10 +26487,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "\"Tables\" index heading: every table of the annex is declared individually (data mode); the heading itself carries no procedure.",
+      "implementation_files": [
+        "scripts/build_validation_records.py",
+        "docs/ANNEX9A_VALIDATION_RECORDS.md"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26490,7 +26502,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_validation_records.py::ValidationRecordsTests::test_annex_index_headings_are_reference_entries_and_nothing_is_open"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -27494,10 +27509,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "\"Figures\" index heading: every figure of the annex is declared individually (figure or guidance mode); the heading itself carries no procedure.",
+      "implementation_files": [
+        "scripts/build_validation_records.py",
+        "docs/ANNEX9A_VALIDATION_RECORDS.md"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27506,7 +27524,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_validation_records.py::ValidationRecordsTests::test_annex_index_headings_are_reference_entries_and_nothing_is_open"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -42523,10 +42544,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "\"Tables\" index heading: every table of the annex is declared individually (data mode); the heading itself carries no procedure.",
+      "implementation_files": [
+        "scripts/build_validation_records.py",
+        "docs/ANNEX9A_VALIDATION_RECORDS.md"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -42535,7 +42559,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_validation_records.py::ValidationRecordsTests::test_annex_index_headings_are_reference_entries_and_nothing_is_open"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -42703,10 +42730,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "\"Figures\" index heading: every figure of the annex is declared individually (figure or guidance mode); the heading itself carries no procedure.",
+      "implementation_files": [
+        "scripts/build_validation_records.py",
+        "docs/ANNEX9A_VALIDATION_RECORDS.md"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -42715,7 +42745,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_validation_records.py::ValidationRecordsTests::test_annex_index_headings_are_reference_entries_and_nothing_is_open"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -61474,10 +61507,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "\"Tables\" index heading: every table of the annex is declared individually (data mode); the heading itself carries no procedure.",
+      "implementation_files": [
+        "scripts/build_validation_records.py",
+        "docs/ANNEX9A_VALIDATION_RECORDS.md"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -61486,7 +61522,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_validation_records.py::ValidationRecordsTests::test_annex_index_headings_are_reference_entries_and_nothing_is_open"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -62215,10 +62254,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "\"Figures\" index heading: every figure of the annex is declared individually (figure or guidance mode); the heading itself carries no procedure.",
+      "implementation_files": [
+        "scripts/build_validation_records.py",
+        "docs/ANNEX9A_VALIDATION_RECORDS.md"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -62227,7 +62269,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_validation_records.py::ValidationRecordsTests::test_annex_index_headings_are_reference_entries_and_nothing_is_open"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"

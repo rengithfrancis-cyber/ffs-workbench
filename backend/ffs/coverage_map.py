@@ -926,3 +926,17 @@ declare('figure', ['9F.7'], 'figure', _GL + ['web/app.js'], [_TGL + 'TimeConvers
         remaining='Drawn as da/dN against ΔK (log-log) for the entered law and R (Figure 9F.7 convention).')
 declare('figure', ['9F.8', '9F.9'], 'guidance', _GL, [_TGL + 'TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint'],
         remaining='The SCC/HAC and corrosion-fatigue behaviours are stated (9F.5.1.2–9F.5.1.4); the schematics are not drawn.')
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 0.98.18 — Annex 9A validation records and the annex index headings; closure of the annex coverage plan (EDR-C129)
+# ---------------------------------------------------------------------------------------------------------------------
+_VR = ['scripts/build_validation_records.py', 'docs/ANNEX9A_VALIDATION_RECORDS.md']
+_TVR = 'tests/test_validation_records.py::ValidationRecordsTests::'
+declare('clause', ['9A.1'], 'reference', _VR, [_TVR + 'test_records_are_current_and_cover_every_package'],
+        remaining='The source\'s FAD validation statement is quoted in the generated record; the product\'s per-method validation is implementation verification pending independent review (EDR-C129).', status='reference_only')
+declare('clause', ['9A.2'], 'reference', _VR, [_TVR + 'test_records_are_current_and_cover_every_package'],
+        remaining='Annex 9A references listed by the source; linked from the validation record, not reproduced.', status='reference_only')
+declare('clause', ['9B.17', '9C.17', '9F.8'], 'reference', _VR, [_TVR + 'test_annex_index_headings_are_reference_entries_and_nothing_is_open'],
+        remaining='"Tables" index heading: every table of the annex is declared individually (data mode); the heading itself carries no procedure.', status='reference_only')
+declare('clause', ['9B.18', '9C.18', '9F.9'], 'reference', _VR, [_TVR + 'test_annex_index_headings_are_reference_entries_and_nothing_is_open'],
+        remaining='"Figures" index heading: every figure of the annex is declared individually (figure or guidance mode); the heading itself carries no procedure.', status='reference_only')

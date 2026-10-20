@@ -12,7 +12,9 @@
 
 **Annex coverage first — owner decision 19 October 2026:** cover Annexes 9A–9F before the platform increments. The sequence is [ANNEX_COVERAGE_PLAN.md](ANNEX_COVERAGE_PLAN.md) (0.98.3 Annex 9E … 0.98.17 Annex 9A validation records); the platform sequence (PE decisions and study/tool-run flags, administrator role, project membership, single sign-in, issuance) resumes at 0.99.0. Defects and Codex findings are still fixed as they arrive.
 
-**Latest frozen implementation — 0.98.17:** Annex 9F part III (9F.5): the Crack growth laws tool — every printed cyclic law, the pipeline and B31.12 hydrogen laws, the SCC/HAC laws, unit conversion and Tables 9F.6–9F.10 ([ANNEX9F3_09817_INCREMENT.md](ANNEX9F3_09817_INCREMENT.md), EDR-C128); Annex 9F complete. Next: 0.98.18 Annex 9A validation records and closure of the annex plan.
+**Latest frozen implementation — 0.98.18:** Annex 9A validation records (generated per work package from the inventory and the register) and closure of the Annex 9A–9F coverage plan; inventory 2.0.0 with no open annex item ([ANNEX9A_09818_INCREMENT.md](ANNEX9A_09818_INCREMENT.md), EDR-C129). Next: platform increments resume at 0.99.0 per [PRODUCT_LEVERS_PLAN.md](PRODUCT_LEVERS_PLAN.md); the Part 9 open items stay in the gap analysis.
+
+**0.98.17:** Annex 9F part III (9F.5): the Crack growth laws tool — every printed cyclic law, the pipeline and B31.12 hydrogen laws, the SCC/HAC laws, unit conversion and Tables 9F.6–9F.10 ([ANNEX9F3_09817_INCREMENT.md](ANNEX9F3_09817_INCREMENT.md), EDR-C128); Annex 9F complete. Next: 0.98.18 Annex 9A validation records and closure of the annex plan.
 
 **0.98.16:** Annex 9F part II (9F.4): the Toughness estimation tool — ASME XI curves, the Master Curve with its T0 options, consistency check and shifts, the upper-shelf cap, electroslag, warm pre-stress, the Charpy J-R curve and Table 9F.2 ([ANNEX9F2_09816_INCREMENT.md](ANNEX9F2_09816_INCREMENT.md), EDR-C127). Next: 0.98.17 Annex 9F part III (crack-growth material data, 9F.5).
 

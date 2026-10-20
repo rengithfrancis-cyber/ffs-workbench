@@ -1,6 +1,6 @@
 # API 579-1/ASME FFS-1:2021 Part 9 – coverage and gap analysis
 
-Generated from coverage inventory **1.96.0** (application 0.98.17, engine 0.44.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
+Generated from coverage inventory **2.0.0** (application 0.98.18, engine 0.44.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
 
 **Short answer: the workbench does not cover all of Part 9.** Annex 9E (crack opening areas) is covered completely pending review (0.98.3); the other annexes follow the [Annex 9A–9F coverage plan](ANNEX_COVERAGE_PLAN.md). It implements a source-checked Level 2 path for longitudinal cracks in cylinders, circumferential surface cracks in cylinders (KCSCCE1/2, KCSCCL1/2, as a tool and in saved assessments), the 9.5.1 remaining-life steps, cracks in spheres (tool and saved assessments), cracks in flat plates (tool and saved assessments), embedded cracks in plates, cylinders and spheres (tool and saved assessments), nozzle corner cracks (tool and saved assessments), round bars and bolts (tool and saved assessments), ring-stiffened cylinders (tool and saved assessments), fillet-weld tee-joint cracks (tool and saved assessments), the eight 9B.14 weight-function arbitrary-stress solutions (tool), cracks at holes in plates (tool), the external ring under vacuum and the sleeve/clad/tee pointer-clause guides, the Level 1 screening procedure, and selected Annex 9D/9E/9F methods. No assessment method is qualified: every implemented item is pending independent review, and the disposition is always "not evaluated".
 
@@ -22,11 +22,11 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 |---|---|---|---|---|---|---|---|
 | Part 9 body | 36 | 0 | 0 | 3 | 0 | 14 | 2 |
 | Annex 9A – Technical basis and validation | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
-| Annex 9B – Stress intensity factor solutions | 464 | 45 | 33 | 22 | 0 | 31 | 3 |
-| Annex 9C – Reference stress solutions | 299 | 38 | 33 | 4 | 0 | 1 | 2 |
+| Annex 9B – Stress intensity factor solutions | 464 | 45 | 33 | 22 | 0 | 31 | 5 |
+| Annex 9C – Reference stress solutions | 299 | 38 | 33 | 4 | 0 | 1 | 4 |
 | Annex 9D – Weld residual stress | 106 | 0 | 25 | 2 | 0 | 7 | 13 |
 | Annex 9E – Crack opening areas | 23 | 2 | 6 | 7 | 20 | 0 | 2 |
-| Annex 9F – Material properties and crack growth | 221 | 1 | 47 | 22 | 0 | 6 | 2 |
+| Annex 9F – Material properties and crack growth | 221 | 1 | 47 | 22 | 0 | 6 | 4 |
 
 ## Summary by area
 
@@ -34,12 +34,12 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 |---|---|---|---|---|---|---|---|
 | Part 9 body | 455–520 | 157 | 17 | 36 | 14 | 88 | 2 |
 | Annex 9A – Technical basis and validation | 521–524 | 2 | 0 | 0 | 0 | 0 | 2 |
-| Annex 9B – Stress intensity factor solutions | 525–772 | 600 | 524 | 71 | 0 | 2 | 3 |
-| Annex 9C – Reference stress solutions | 773–818 | 379 | 323 | 52 | 0 | 2 | 2 |
+| Annex 9B – Stress intensity factor solutions | 525–772 | 600 | 524 | 71 | 0 | 0 | 5 |
+| Annex 9C – Reference stress solutions | 773–818 | 379 | 323 | 52 | 0 | 0 | 4 |
 | Annex 9D – Weld residual stress | 819–858 | 153 | 140 | 0 | 0 | 0 | 13 |
 | Annex 9E – Crack opening areas | 859–870 | 60 | 58 | 0 | 0 | 0 | 2 |
-| Annex 9F – Material properties and crack growth | 871–936 | 301 | 297 | 0 | 0 | 2 | 2 |
-| **All** | | **1652** | **1359** | **159** | **14** | **94** | **26** |
+| Annex 9F – Material properties and crack growth | 871–936 | 301 | 297 | 0 | 0 | 0 | 4 |
+| **All** | | **1652** | **1359** | **159** | **14** | **88** | **32** |
 
 ## Part 9 body: procedures
 
@@ -345,8 +345,8 @@ Annex tables and figures not listed above: .
 | 9F.5 | Material Data for Crack Growth Calculations | Implemented, review pending (guidance) | Statements recorded with every crack-growth-law result; the VIII-3, XI, RSE-M and NASGRO data sets are stated, not reproduced. |
 | 9F.6 | Nomenclature | Reference only (reference) | Link technical basis, symbols and references to the procedures that use them; validate their use. |
 | 9F.7 | References | Reference only (reference) | Link technical basis, symbols and references to the procedures that use them; validate their use. |
-| 9F.8 | Tables | Not implemented | No implementation. |
-| 9F.9 | Figures | Not implemented | No implementation. |
+| 9F.8 | Tables | Reference only (reference) | "Tables" index heading: every table of the annex is declared individually (data mode); the heading itself carries no procedure. |
+| 9F.9 | Figures | Reference only (reference) | "Figures" index heading: every figure of the annex is declared individually (figure or guidance mode); the heading itself carries no procedure. |
 
 ## Largest gaps and recommended order
 
