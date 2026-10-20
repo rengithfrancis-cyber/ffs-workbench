@@ -33,7 +33,7 @@ test('embedded crack tool covers plates, cylinders and spheres with points A, B 
 
   await page.locator('#em-shape').selectOption('infinite');
   r=await calc(page);expect(r.body.solution).toBe('KCECCL / RCECCL');expect(r.body.points.map(p=>p.position)).toEqual(['A','B']);
-  await expect(page.locator('#em-figure')).toHaveAttribute('data-figure','9B.3(b)');
+  await expect(page.locator('#em-figure')).toHaveAttribute('data-figure','9B.18');   // 0.98.9: Figures 9B.17–9B.20 for cylinders
   await page.locator('#em-inside_radius').fill('3');
   r=await calc(page);expect(r.status).toBe(422);await expect(page.locator('#error')).toContainText('Ri/t');
 

@@ -117,7 +117,11 @@ class EmbeddedEngineTest(unittest.TestCase):
                     self.assertIsNotNone(derive(record['request'], record['result']), 'worked equations must reproduce the record')
                     report = client.get(f"/api/assessments/{record['id']}/engineering-report").text
                     self.assertIn('worked equations reproduced from the record', report)
-                    self.assertIn('Figure 9B.3(' + ('b' if option.get('shape') == 'infinite' else 'a') + ')', report)
+                    # 0.98.9: cylinders carry Figures 9B.17–9B.20 (9B.5.16.2–9B.5.19.2 note (a)); plates and spheres keep Figure 9B.3.
+                    expected = ({'circumferential': 'Figure 9B.18', 'longitudinal': 'Figure 9B.17'}[option.get('orientation', 'longitudinal')] if option.get('shape') == 'infinite'
+                                else {'circumferential': 'Figure 9B.20', 'longitudinal': 'Figure 9B.19'}[option.get('orientation', 'longitudinal')]) if option['component'] == 'cylinder' \
+                        else 'Figure 9B.3(' + ('b' if option.get('shape') == 'infinite' else 'a') + ')'
+                    self.assertIn(expected, report)
                     evidence = client.get(f"/api/assessments/{record['id']}/report").text
                     self.assertIn('Embedded crack solution', evidence)
                     self.assertNotIn('Acceptable', report + evidence)

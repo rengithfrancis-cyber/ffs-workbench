@@ -428,3 +428,88 @@ declare('table', ['9C.4'], 'data', _HW + ['backend/ffs/data/table_9c_4_2021.json
         'Transcribed from the text layer of PDF 812–816 (140 rows, 117 "NA" entries kept as missing) and hashed; trilinear interpolation across available nodes only. Independent review remains.')
 declare('figure', ['9B.14', '9B.16'], 'figure', ['backend/figures.py'], ['tests/test_circumferential.py::SolutionTests::test_api_returns_figure_and_fad'],
         'Drawn for the circumferential tool and saved assessments. Independent review remains.')
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Annex 9B.5.10–9B.5.12, 9B.5.16–9B.5.19, 9C.5.10–9C.5.12, 9C.5.16–9C.5.19 and 9C.14 — cylinders II-b (0.98.9;
+# docs/CYLINDERS2B_0989_INCREMENT.md). The longitudinal semi-elliptical tool (backend/ffs/longitudinal.py) covers both surfaces; the
+# main assessment keeps its inside-surface Eq. 9B.187 route (EDR-C118).
+# ---------------------------------------------------------------------------------------------------------------------
+_LC = ['backend/ffs/longitudinal.py', 'backend/ffs/cylinder_tables.py', 'backend/ffs/pressure.py', 'backend/ffs/engine.py']
+_T2B = 'tests/test_cylinders2b_coverage.py::'
+_LC_REVIEW = 'Independent review of the implementation remains.'
+_EM = ['backend/ffs/embedded.py', 'backend/ffs/embedded_engine.py']
+declare('clause', ['9B.5.10', '9B.5.10.1', '9B.5.11', '9B.5.11.1'], 'calculation', _LC,
+        [_T2B + 'EngineAgreementTests::test_inside_pressure_equals_the_engine_full_eq_9b_187_route', _T2B + 'OutsideSurfaceTests::test_eq_9b_188_by_hand_with_table_9b_13',
+         _T2B + 'OutsideSurfaceTests::test_thin_wall_limit_inside_and_outside_pressure_agree', _T2B + 'PolynomialAndLongCrackTests::test_eq_9b_193_uniform_stress_with_crack_face_pressure',
+         'tests/test_pressure_solution.py::FullPressureTests::test_pressure_agrees_with_independent_weight_integrals_at_both_tips'],
+        'KCSCLE1 inside (Eq. 9B.187, the same route as the main assessment, checked against independent weight-function integrals) and outside (Eq. 9B.188), '
+        'KCSCLE2 (Eq. 9B.193) on both surfaces with Tables 9B.12/9B.13, G2–G4 by 9B.14.3, Q by 9B.15/9B.16, a/c to 2.0 (EDR-C118). ' + _LC_REVIEW)
+declare('clause', ['9B.5.10.2', '9B.5.11.2', '9B.5.12.2'], 'rule_check', _LC,
+        [_T2B + 'LimitsAndApiTests::test_limits_listed_ms_local_option_and_api', _T2B + 'PolynomialAndLongCrackTests::test_a_over_c_to_2_with_eq_9b_16_and_the_printed_refusals',
+         _T2B + 'PolynomialAndLongCrackTests::test_long_crack_blend_with_table_9b_10_and_continuity'],
+        'Notes (a)–(e) listed with every result: the figure, the tables and 9B.14.3, Q, the four dimensional limits (refused beyond) and the long-crack interpolation (applied below a/c = 0.03125). ' + _LC_REVIEW)
+declare('clause', ['9B.5.12', '9B.5.12.1'], 'calculation', ['backend/ffs/weight_function.py', 'backend/ffs/cylinder_tables.py'],
+        [_T2B + 'WeightFunctionOutsideTests::test_longitudinal_families_on_the_outside_surface', 'tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family',
+         'tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_against_the_tabulated_g2_g4_families'],
+        'KCSCLE3 by the 9B.14.5 weight function with G0/G1 from Table 9B.12 (inside) or 9B.13 (outside, 0.98.9, EDR-C120). ' + _LC_REVIEW)
+declare('clause', ['9B.5.16', '9B.5.16.1', '9B.5.17', '9B.5.17.1', '9B.5.18', '9B.5.18.1', '9B.5.19', '9B.5.19.1'], 'calculation', _EM,
+        ['tests/test_embedded.py::EmbeddedSolutionTest::test_shell_identifiers_and_limits', _T2B + 'EmbeddedCylinderFigureTests::test_figures_9b17_to_9b20_and_the_cylinder_limit'],
+        'KCECLL/KCECCL (9B.3.7, Table 9B.4) and KCECLE/KCECCE (9B.3.9, Table 9B.5) with fw = 1 for Ri/t ≥ 5, as the clauses direct; the Ri/t limit is refused below 5. ' + _LC_REVIEW)
+declare('clause', ['9B.5.16.2', '9B.5.17.2', '9B.5.18.2', '9B.5.19.2'], 'rule_check', _EM + ['backend/figures.py'],
+        [_T2B + 'EmbeddedCylinderFigureTests::test_figures_9b17_to_9b20_and_the_cylinder_limit'],
+        'Note (a): Figures 9B.17–9B.20 drawn with the result (0.98.9); note (b): the 9B.3.7/9B.3.9.2 notes listed and refused as for the plate. ' + _LC_REVIEW)
+declare('clause', ['9C.5.10', '9C.5.10.1', '9C.5.11', '9C.5.11.1'], 'calculation', _LC + ['backend/ffs/stress_analysis.py', 'backend/ffs/heavy_wall.py'],
+        [_T2B + 'EngineAgreementTests::test_inside_pressure_equals_the_engine_full_eq_9b_187_route', _T2B + 'LimitsAndApiTests::test_limits_listed_ms_local_option_and_api',
+         _T2B + 'OutsideSurfaceTests::test_heavy_wall_outside_uses_the_external_column_of_table_9c2', 'tests/test_pressure_solution.py::FullPressureTests::test_matched_reference_branch_includes_bending_at_original_geometry'],
+        'Eq. 9C.85 with α (9C.86), g (9C.32), Pm/Pb per 9C.5.1.2(b) (pressure) or 9C.4/9C.5 (polynomial) and Ms by 9C.18 (recommended) or 9C.17; for 1 ≤ t/Ri ≤ 3 under pressure the 9C.14 branch (EDR-C119). ' + _LC_REVIEW)
+declare('clause', ['9C.5.10.2', '9C.5.11.2', '9C.5.12.2'], 'rule_check', _LC,
+        [_T2B + 'LimitsAndApiTests::test_limits_listed_ms_local_option_and_api', _T2B + 'OutsideSurfaceTests::test_heavy_wall_outside_uses_the_external_column_of_table_9c2'],
+        'Notes (a)–(c) listed with every result: the figure, the Pm/Pb basis used and the Ms method, with the heavy-wall branch stated when applied. ' + _LC_REVIEW)
+declare('clause', ['9C.5.12', '9C.5.12.1'], 'calculation', ['backend/ffs/weight_function.py'],
+        [_T2B + 'WeightFunctionOutsideTests::test_longitudinal_families_on_the_outside_surface', 'tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_against_the_tabulated_g2_g4_families'],
+        'RCSCLE3 by Eq. 9C.85 with Pm/Pb from Eqs. 9C.1/9C.2 of the entered distribution, both surfaces. ' + _LC_REVIEW)
+declare('clause', ['9C.5.16', '9C.5.16.1', '9C.5.17', '9C.5.17.1', '9C.5.18', '9C.5.18.1', '9C.5.19', '9C.5.19.1'], 'calculation', _EM,
+        ['tests/test_embedded.py::EmbeddedSolutionTest::test_reference_stress_9c35', 'tests/test_embedded.py::EmbeddedSolutionTest::test_shell_identifiers_and_limits'],
+        'RCECLL/RCECCL by 9C.3.7.1 (Eq. 9C.35 with 9C.36/9C.37) and RCECLE/RCECCE by Eq. 9C.35 with d = d1 − a (9C.107) and α = (2a/t)/(1 + t/c) (9C.108), the ligament to the nearer surface (EDR-C50). ' + _LC_REVIEW)
+declare('clause', ['9C.5.16.2', '9C.5.17.2', '9C.5.18.2', '9C.5.19.2'], 'rule_check', _EM + ['backend/figures.py'],
+        [_T2B + 'EmbeddedCylinderFigureTests::test_figures_9b17_to_9b20_and_the_cylinder_limit', 'tests/test_embedded.py::EmbeddedSolutionTest::test_reference_stress_9c35'],
+        'Notes (a) figures and (b) Pm/Pb per 9C.2.2.3 listed; the net-section axial force of note (c) (9C.5.2.2(c)) enters through the entered membrane stress. ' + _LC_REVIEW)
+declare('clause', ['9C.14', '9C.14.1'], 'calculation', ['backend/ffs/heavy_wall.py', 'backend/ffs/longitudinal.py', 'backend/ffs/circumferential.py', 'backend/ffs/infinite_crack.py', 'backend/ffs/engine.py'],
+        [_T2B + 'OutsideSurfaceTests::test_heavy_wall_outside_uses_the_external_column_of_table_9c2', _T2B + 'EngineAgreementTests::test_heavy_wall_inside_equals_the_engine_table_9c2_branch',
+         'tests/test_heavy_wall.py::EngineTests::test_reference_stress_is_f_ref_times_pressure_and_sif_is_unchanged', 'tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_semi_elliptical_pressure_heavy_wall',
+         'tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_360_pressure_heavy_wall_and_interpolation', 'tests/test_infinite_crack.py::CalculatorTests::test_heavy_wall_branch_and_limits'],
+        'Eq. 9C.124 σref = F_ref·p with Tables 9C.1–9C.4, inside and outside columns, for every surface-crack type of 9C.14.2(a) under internal pressure '
+        '(infinite, longitudinal and circumferential tools; the main assessment for the inside longitudinal crack). F_ref includes the crack-face pressure as 9C.14.1 states. ' + _LC_REVIEW)
+declare('equation', ['9B.187'], 'calculation', _LC, [_T2B + 'EngineAgreementTests::test_inside_pressure_equals_the_engine_full_eq_9b_187_route',
+                                                     'tests/test_pressure_solution.py::FullPressureTests::test_pressure_agrees_with_independent_weight_integrals_at_both_tips'],
+        'Inside pressure K at the deepest and surface points (both tools); checked against 50-digit weight-function integrals. ' + _LC_REVIEW)
+declare('equation', ['9B.188'], 'calculation', _LC, [_T2B + 'OutsideSurfaceTests::test_eq_9b_188_by_hand_with_table_9b_13', _T2B + 'OutsideSurfaceTests::test_thin_wall_limit_inside_and_outside_pressure_agree'],
+        'Outside pressure K at the deepest and surface points (0.98.9); by hand and by the thin-wall limit against Eq. 9B.187. ' + _LC_REVIEW)
+declare('equation', ['9B.189', '9B.190'], 'calculation', _LC, [_T2B + 'OutsideSurfaceTests::test_eq_9b_188_by_hand_with_table_9b_13'],
+        'G0, G1 as the Table 9B.12/9B.13 polynomials in β at β = 1 (deepest) and β = 0 (surface). ' + _LC_REVIEW)
+declare('equation', ['9B.191', '9B.192'], 'calculation', _LC + ['backend/ffs/infinite_crack.py'], [_T2B + 'PolynomialAndLongCrackTests::test_long_crack_blend_with_table_9b_10_and_continuity'],
+        'Long-flaw values G^L·(2φ/π)^6 from Table 9B.10 blended linearly in a/c below 0.03125 (the EDR-C116 reading). ' + _LC_REVIEW)
+declare('equation', ['9B.193'], 'calculation', _LC, [_T2B + 'PolynomialAndLongCrackTests::test_eq_9b_193_uniform_stress_with_crack_face_pressure'],
+        'KCSCLE2 polynomial K with pc for an inside crack, both surfaces. ' + _LC_REVIEW)
+declare('equation', ['9C.85', '9C.86'], 'calculation', _LC + ['backend/ffs/stress_analysis.py'],
+        [_T2B + 'EngineAgreementTests::test_inside_pressure_equals_the_engine_full_eq_9b_187_route', _T2B + 'LimitsAndApiTests::test_limits_listed_ms_local_option_and_api',
+         'tests/test_pressure_solution.py::FullPressureTests::test_matched_reference_branch_includes_bending_at_original_geometry'],
+        'RCSCLE1/RCSCLE2 with Ms by Eq. 9C.18 or 9C.17 and Pb = −p/2 for an outside crack under pressure. ' + _LC_REVIEW)
+declare('equation', ['9C.107', '9C.108'], 'calculation', _EM, ['tests/test_embedded.py::EmbeddedSolutionTest::test_reference_stress_9c35'],
+        'd = d1 − a and α = (2a/t)/(1 + t/c) for the embedded elliptical crack in a cylinder (the plate 9C.38/9C.39 forms without the width term). ' + _LC_REVIEW)
+declare('equation', ['9C.124'], 'calculation', ['backend/ffs/heavy_wall.py', 'backend/ffs/longitudinal.py', 'backend/ffs/circumferential.py', 'backend/ffs/infinite_crack.py', 'backend/ffs/engine.py'],
+        [_T2B + 'OutsideSurfaceTests::test_heavy_wall_outside_uses_the_external_column_of_table_9c2', 'tests/test_heavy_wall.py::EngineTests::test_reference_stress_is_f_ref_times_pressure_and_sif_is_unchanged',
+         'tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_semi_elliptical_pressure_heavy_wall'],
+        'σref = F_ref·p with every Table 9C.1–9C.4 column. ' + _LC_REVIEW)
+declare('table', ['9B.12', '9B.13'], 'data', ['backend/ffs/cylinder_tables.py', 'backend/ffs/data/table_9b_12_2021.json', 'backend/ffs/data/table_9b_13_2021.json'],
+        ['tests/test_cylinder_tables.py::CylinderDatasetTests::test_both_complete_grids_and_source_identity', 'tests/test_cylinder_tables.py::CylinderDatasetTests::test_every_node_returns_original_values_and_one_corner',
+         _T2B + 'OutsideSurfaceTests::test_thin_wall_limit_inside_and_outside_pressure_agree'],
+        'Transcribed (420 nodes each), hashed and trilinearly interpolated with exact-fraction axes; the two tables share the flat-plate row at t/Ri = 0. Independent review of the transcription remains.')
+declare('table', ['9C.2'], 'data', ['backend/ffs/heavy_wall.py', 'backend/ffs/data/table_9c_2_2021.json'],
+        ['tests/test_heavy_wall.py::TableTests::test_dataset_structure_and_printed_values', 'tests/test_heavy_wall.py::TableTests::test_trilinear_midpoint_is_the_mean_of_eight_printed_corners',
+         _T2B + 'OutsideSurfaceTests::test_heavy_wall_outside_uses_the_external_column_of_table_9c2'],
+        'Transcribed (140 nodes, internal and external columns, OCR cross-checked), hashed and trilinearly interpolated; both columns used since 0.98.9. Independent review remains.')
+declare('figure', ['9B.15'], 'figure', ['backend/figures.py'], [_T2B + 'LimitsAndApiTests::test_limits_listed_ms_local_option_and_api'],
+        'Drawn for the longitudinal tool and saved assessments. ' + _LC_REVIEW)
+declare('figure', ['9B.17', '9B.18', '9B.19', '9B.20'], 'figure', ['backend/figures.py'], [_T2B + 'EmbeddedCylinderFigureTests::test_figures_9b17_to_9b20_and_the_cylinder_limit'],
+        'Drawn for the embedded-crack tool when the component is a cylinder (0.98.9); the reversed-field re-characterization of Figure 9B.4 is stated in the drawing. ' + _LC_REVIEW)

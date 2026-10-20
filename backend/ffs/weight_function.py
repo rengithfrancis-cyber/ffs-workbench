@@ -24,7 +24,7 @@ from .plate import g_infinite, plate_reference, width_factor
 from .sphere import mt_sphere, table_9b_18, table_9b_19_20
 from .through_wall import folias_mt
 
-CALCULATOR_VERSION = '1.1.0'   # 1.1.0 (0.98.5): the 9B.3.6 closed-form plate weight function (Eqs. 9B.49-9B.70) and the printed limits
+CALCULATOR_VERSION = '1.2.0'   # 1.2.0 (0.98.9): KCSCLL3/KCSCLE3 on the outside surface too (Tables 9B.10/9B.13, EDR-C120); 1.1.0 (0.98.5): the 9B.3.6 closed form
 FAMILIES = {
     'plate_infinite': ('KPSCL2', 'RPSCL2', '9B.3.3 / 9C.3.3'),
     'plate_semi': ('KPSCE3', 'RPSCE3', '9B.3.6 / 9C.3.6'),
@@ -163,7 +163,7 @@ def _family_g(spec, points_needed):
         return {'deepest': (sum(a0), sum(a1)), 'surface': (a0[0], a1[0])}, q, fw, {'table_9b_12_t_over_ri_0': lookup}, c
     ri = spec.inside_radius
     if family == 'cyl_long_infinite':
-        g, lookup = infinite_lookup('9B.10', 'inside', t/ri, at)
+        g, lookup = infinite_lookup('9B.10', spec.surface, t/ri, at)
         return {'deepest': (g[0], g[1])}, 1.0, 1.0, {'table_9b_10': lookup}, None
     if family == 'cyl_circ_360':
         g, lookup = table_9b_11(spec.surface, t/ri, at)
@@ -171,8 +171,8 @@ def _family_g(spec, points_needed):
     if family == 'cyl_long_semi':
         c = spec.half_length
         q = q_factor(a, c)
-        a0, a1, lookup = lookup_coefficients('inside', {'t_over_ri': t/ri, 'a_over_c': a/c, 'a_over_t': at})
-        return {'deepest': (sum(a0), sum(a1)), 'surface': (a0[0], a1[0])}, q, 1.0, {'table_9b_12': lookup}, c
+        a0, a1, lookup = lookup_coefficients(spec.surface, {'t_over_ri': t/ri, 'a_over_c': a/c, 'a_over_t': at})
+        return {'deepest': (sum(a0), sum(a1)), 'surface': (a0[0], a1[0])}, q, 1.0, {'table_9b_12_13': lookup}, c
     if family == 'cyl_circ_semi':
         c = spec.half_length
         q = q_factor(a, c)
@@ -258,9 +258,6 @@ def weight_function(spec):
     if family.startswith('cyl') or family.startswith('sphere'):
         if spec.inside_radius is None:
             raise ValueError('This family needs the inside radius.')
-    if family in ('cyl_long_infinite', 'cyl_long_semi') and spec.surface != 'inside':
-        raise ValueError('The longitudinal cylinder weight-function solutions are implemented for the inside surface only '
-                         '(the outside-surface coordinate convention remains unverified in this project, EDR-C06/EDR-C73).')
     gpts, q, fw, lookups, c = _family_g(spec, None)
     root = math.sqrt(math.pi*a/q)
     residual = spec.residual_stress

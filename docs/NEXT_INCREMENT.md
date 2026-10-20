@@ -12,7 +12,9 @@
 
 **Annex coverage first — owner decision 19 October 2026:** cover Annexes 9A–9F before the platform increments. The sequence is [ANNEX_COVERAGE_PLAN.md](ANNEX_COVERAGE_PLAN.md) (0.98.3 Annex 9E … 0.98.17 Annex 9A validation records); the platform sequence (PE decisions and study/tool-run flags, administrator role, project membership, single sign-in, issuance) resumes at 0.99.0. Defects and Codex findings are still fixed as they arrive.
 
-**Latest frozen implementation — 0.98.8:** cylinders II-a, circumferential cracks with the heavy-wall Tables 9C.3/9C.4 and the long-crack interpolation ([CYLINDERS2A_0988_INCREMENT.md](CYLINDERS2A_0988_INCREMENT.md), EDR-C116/C117). Next: 0.98.9 cylinders II-b (longitudinal semi-elliptical in the engine, embedded cylinders, 9C.14 completion).
+**Latest frozen implementation — 0.98.9:** cylinders II-b, the Longitudinal crack tool (KCSCLE1/KCSCLE2 on both surfaces, the long-crack interpolation, Eq. 9C.85 with both Ms forms, Table 9C.2 inside and outside), the weight-function outside route and Figures 9B.17–9B.20 ([CYLINDERS2B_0989_INCREMENT.md](CYLINDERS2B_0989_INCREMENT.md), EDR-C118–C120). Next: 0.98.10 spheres (9B.6, 9C.6).
+
+**0.98.8:** cylinders II-a, circumferential cracks with the heavy-wall Tables 9C.3/9C.4 and the long-crack interpolation ([CYLINDERS2A_0988_INCREMENT.md](CYLINDERS2A_0988_INCREMENT.md), EDR-C116/C117). Next: 0.98.9 cylinders II-b (longitudinal semi-elliptical in the engine, embedded cylinders, 9C.14 completion).
 
 **0.98.7:** cylinders I, through-wall and infinite-length (9B.5.1–9B.5.6, 9C.5.1–9C.5.6; [CYLINDERS1_0987_INCREMENT.md](CYLINDERS1_0987_INCREMENT.md), EDR-C115): limits with every result; the family covered in the inventory. Next: 0.98.8 cylinders II — surface, embedded and heavy wall (9B.5.7–9B.5.19, 9C.5.7–9C.5.19, 9C.14).
 

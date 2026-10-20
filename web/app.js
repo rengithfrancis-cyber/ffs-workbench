@@ -555,6 +555,58 @@ function bindCirc(){
     state.circResult=await api('/api/circumferential-crack',{method:'POST',body:JSON.stringify(body)});render();
   });
 }
+function lcForm(){
+  const i=state.inputs;
+  if(!state.lcForm)state.lcForm={unit_system:i.unit_system,surface:'inside',loading:'pressure',inside_radius:i.inside_radius,thickness:i.thickness,depth:i.depth,half_length:i.half_length,
+    pressure:i.pressure,stress:[...(i.primary_stress||[0,0,0,0,0])],crack_face_pressure:i.pressure,ms_method:'net_section',c_factor:0.85,residual:[i.residual_stress||0,0,0,0,0],
+    yield_strength:i.yield_strength,toughness:i.toughness,deepest_constraint:'plane_strain',tip_constraint:'plane_stress',lr_max:1,source:''};
+  return state.lcForm;
+}
+function lcView(){
+  const f=lcForm(),r=state.lcResult,si=f.unit_system==='SI',L=si?'mm':'in',S=si?'MPa':'psi';
+  const num=(k,label,unit)=>`<div><label for="lc-${k}">${esc(label)}${unit?` (${esc(unit)})`:''}</label><input id="lc-${k}" data-lc="${k}" type="number" step="any" value="${f[k]??''}"></div>`;
+  const sel=(k,label,options)=>`<div><label for="lc-${k}">${esc(label)}</label><select id="lc-${k}" data-lc-select="${k}">${options.map(([v,l])=>`<option value="${v}" ${String(f[k])===v?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`;
+  const coeffs=(key,label)=>`<div class="wide"><span class="field-caption">${esc(label)} (${esc(S)}), x/t from the cracked surface</span><div class="coefficient-row">${[0,1,2,3,4].map(i=>`<div><label for="lc-${key}-${i}">σ${i}</label><input id="lc-${key}-${i}" data-lc-coef="${key}" data-index="${i}" type="number" step="any" value="${f[key][i]??''}"></div>`).join('')}</div></div>`;
+  const poly=f.loading==='polynomial',solution=poly?'KCSCLE2 / RCSCLE2':'KCSCLE1 / RCSCLE1';
+  return `<div class="assessment-grid"><div class="card"><div class="card-head"><h2>Longitudinal surface crack · ${solution}</h2><span class="chip amber">NO FFS DISPOSITION</span></div><div class="card-body basis-form">
+    <div class="plain-note" id="lc-basis"><p class="method-line">A longitudinal semi-elliptical surface crack in a cylinder on the inside or outside surface, driven by pressure (Eqs. 9B.187/9B.188) or by the hoop stress polynomial (Eq. 9B.193). Applicability is not established.</p><details class="method-notes"><summary>Method notes &amp; limitations</summary><p>9B.5.10–9B.5.12 (Figure 9B.15; Tables 9B.12 inside and 9B.13 outside · PDF 550–551, 599–632) with G2–G4 from the 9B.14.3 weight-function relations and Q by Eqs. 9B.15/9B.16; the 9B.5.10.2(e) long-crack blend with Table 9B.10 below a/c = 0.03125. Reference stress 9C.5.10–9C.5.12 (Eq. 9C.85 with Pm, Pb per 9C.5.1.2(b) or Eqs. 9C.4/9C.5 and Ms per 9C.2.3.3 · PDF 790); for 1 ≤ t/Ri ≤ 3 under pressure the 9C.14 heavy-wall σref = F_ref·p with Table 9C.2 (inside and outside columns · PDF 799–800, 806–810). The main assessment keeps its inside-surface Eq. 9B.187 route; this tool covers both surfaces, a/c to 2.0 and the long-crack blend (EDR-C118–C120). Applicability is not established.</p></details></div>
+    <div class="field-grid">${sel('unit_system','Units',[['US','US customary'],['SI','SI']])}${sel('surface','Crack surface',[['inside','Inside surface · Table 9B.12'],['outside','Outside surface · Table 9B.13']])}
+    ${sel('loading','Primary loading',[['pressure','Internal pressure · KCSCLE1 (Eq. 9B.187 inside, 9B.188 outside)'],['polynomial','Hoop stress polynomial · KCSCLE2 (Eq. 9B.193)']])}
+    ${num('inside_radius','Inside radius, Ri',L)}${num('thickness','Thickness, t',L)}${num('depth','Crack depth, a',L)}${num('half_length','Half crack length, c',L)}${poly?'':num('pressure','Internal pressure, p',S)}
+    ${poly?coeffs('stress','Hoop stress σ0–σ4')+(f.surface==='inside'?num('crack_face_pressure','Crack-face pressure, pc',S):''):''}
+    ${sel('ms_method','Surface correction Ms (9C.2.3.3)',[['net_section','Net section · Eq. 9C.18 with Mt(λa) (recommended, 9C.23)'],['local','Local · Eq. 9C.17 with Mt(λ)']])}${f.ms_method==='local'?num('c_factor','Eq. 9C.17 area factor C (1.0 rectangular, 0.67 parabolic, 0.85 fit)',''):''}
+    ${coeffs('residual','Residual stress σ0–σ4 (optional)')}${num('yield_strength','Yield strength',S)}${kmatNum('lc',f)}
+    ${sel('deepest_constraint','Deepest point',[['plane_strain','Plane strain · 1/(6π)'],['plane_stress','Plane stress · 1/(2π)']])}${sel('tip_constraint','Surface point',[['plane_strain','Plane strain · 1/(6π)'],['plane_stress','Plane stress · 1/(2π)']])}${num('lr_max','Lr cut-off (Lr,max)','')}
+    <div class="wide"><label for="lc-source">Input source / notes</label><input id="lc-source" data-lc="source" maxlength="2000" value="${esc(f.source||'')}"></div></div>
+    <div class="method-actions"><button type="button" id="lc-run" class="button primary">Calculate</button><button type="button" id="lc-from-assessment" class="button">Use assessment inputs</button></div></div></div>
+    <div class="column-stack">${r?`<div class="card figure-card" id="lc-figure-card"><div class="card-head"><h2>Crack geometry</h2><span class="chip">${esc(r.figure.solution+' / '+r.figure.reference_solution)}</span></div><div class="flaw-schematic" id="lc-figure" data-figure="${esc(r.figure.figure_figure)}">${r.figure.svg}</div><div class="schematic-caption"><span>${esc(r.figure.caption)}</span></div></div>`:''}
+    <div class="card" id="lc-result"><div class="card-head"><h2>Result</h2><span class="chip">${r?esc(r.fad_status.replaceAll('_',' ').toUpperCase()):'NOT CALCULATED'}</span></div>${toolSummary('longitudinal',r)}${r?lcResult(r)+limitsTable('lc-limits','lc',r.limits)+toolSaveBar('longitudinal'):'<div class="empty-result">Enter the geometry and loading and calculate.</div>'}</div></div></div>`;
+}
+function lcResult(r){
+  const fx=(v,d=4)=>exact(v,d),ref=r.reference_stress;
+  const names={deepest:'Deepest point (φ = π/2)',surface:'Surface point (φ = 0)'};
+  return `<div class="card-body"><p class="plain-note" id="lc-summary">${esc(r.solution)} · K by Eq. ${esc(r.k_equation)} · ${esc(r.surface)} surface · t/Ri = ${fx(r.t_over_ri,4)} · a/t = ${fx(r.a_over_t,4)} · a/c = ${fx(r.a_over_c,4)} · Q = ${fx(r.q,5)}<br>σref = ${fx(ref.sigma_ref,6)} ${esc(r.stress_unit)} (${esc(ref.branch)}) · Lr = ${fx(r.lr,4)} (cut-off ${fx(r.lr_max,3)})</p>
+    <div class="chart-wrap">${r.fad_svg}</div></div><div class="scroll-table"><table class="trace-table"><thead><tr><th>Point</th><th>G0 / G1 / G2 / G3 / G4</th><th>K<sub>I</sub><sup>P</sup> (${esc(kLabel(r.k_unit))})</th><th>K<sub>I</sub><sup>R</sup></th><th>Φ</th><th>K<sub>r</sub></th></tr></thead><tbody>
+    ${r.points.map(p=>`<tr><td>${names[p.position]}</td><td class="mono">${['G0','G1','G2','G3','G4'].map(k=>fx(p.g[k],5)).join(' / ')}</td><td class="mono">${kShow(p.kp,r.k_unit)}</td><td class="mono">${kShow(p.k_residual,r.k_unit)}</td><td class="mono">${fx(p.fad.phi,5)}</td><td class="mono">${fx(p.fad.kr,4)}${p.fad.within_envelope===false?' ✗':''}</td></tr>`).join('')}</tbody></table></div>
+    <div class="source-note">${r.notes.map(esc).join('<br>')}<br>Reference-stress terms: ${Object.entries(ref).filter(([k,v])=>typeof v==='number'&&k!=='sigma_ref').map(([k,v])=>`${esc(k)} ${fx(v,5)}`).join(' · ')}.</div>`;
+}
+function bindLc(){
+  const f=lcForm();
+  document.querySelectorAll('[data-lc]').forEach(el=>el.oninput=()=>{const k=el.dataset.lc;f[k]=toolValue(el,f);staleTool('lcResult');});
+  document.querySelectorAll('[data-lc-coef]').forEach(el=>el.oninput=()=>{f[el.dataset.lcCoef][Number(el.dataset.index)]=el.value===''?0:Number(el.value);staleTool('lcResult');});
+  document.querySelectorAll('[data-lc-select]').forEach(el=>el.onchange=()=>{const k=el.dataset.lcSelect;
+    if(k==='unit_system'&&el.value!==f.unit_system){const toSI=el.value==='SI',Lc=v=>v==null?v:toSI?v*25.4:v/25.4,Sc=v=>v==null?v:toSI?v*0.006894757293168361:v/0.006894757293168361,Kc=v=>v==null?v:toSI?v*0.006894757293168361*0.0254**0.5:v/(0.006894757293168361*0.0254**0.5);
+      for(const k2 of ['inside_radius','thickness','depth','half_length'])f[k2]=Lc(f[k2]);for(const k2 of ['pressure','crack_face_pressure','yield_strength'])f[k2]=Sc(f[k2]);f.stress=f.stress.map(Sc);f.residual=f.residual.map(Sc);f.toughness=Kc(f.toughness);}
+    f[k]=el.value;state.lcResult=null;render();});
+  $('#lc-from-assessment').onclick=()=>{state.lcForm=null;state.lcResult=null;render();};
+  $('#lc-run').onclick=()=>perform(async()=>{
+    const poly=f.loading==='polynomial';
+    const body={unit_system:f.unit_system,surface:f.surface,loading:f.loading,inside_radius:f.inside_radius,thickness:f.thickness,depth:f.depth,half_length:f.half_length,
+      pressure:poly?0:(f.pressure||0),stress:poly?f.stress:null,crack_face_pressure:(poly&&f.surface==='inside')?(f.crack_face_pressure||0):0,ms_method:f.ms_method,c_factor:f.c_factor??0.85,
+      residual_profile:f.residual.some(v=>v)?f.residual:null,yield_strength:f.yield_strength,toughness:f.toughness,deepest_constraint:f.deepest_constraint,tip_constraint:f.tip_constraint,lr_max:f.lr_max,source:f.source||''};
+    state.lcResult=await api('/api/longitudinal-crack',{method:'POST',body:JSON.stringify(body)});render();
+  });
+}
 function lbbView() {
   const f=lbbForm(),u=unitLabels(f.unit_system),r=state.lbbResult,pressure=f.loading==='pressure',area=u.length+'²',circ=f.orientation==='circumferential',force=u.length==='mm'?'N':'lbf',mom=u.length==='mm'?'N·mm':'lbf·in';
   const num=(key,label,unit)=>`<div><label for="lbb-${key}">${esc(label)}${unit?` (${esc(unit)})`:''}</label><input id="lbb-${key}" data-lbb="${key}" type="number" step="any" value="${f[key]??''}"></div>`;
@@ -724,7 +776,7 @@ function flawFigureRequest(){
   const noz=state.nozzle;
   if(noz)return {method:nozMethod(),component:'nozzle',inside_radius:figureDim(noz.nozzle_diameter),nozzle_thickness:figureDim(noz.nozzle_thickness),thickness:figureDim(i.thickness),depth:figureDim(i.depth),unit:i.unit_system==='SI'?'mm':'in'};
   const emb=state.embedded;
-  if(emb)return {method:embMethod(),component:'embedded',crack_length:emb.shape==='infinite'?'infinite':'finite',inside_radius:figureDim(emb.d1),thickness:figureDim(i.thickness),depth:figureDim(i.depth),half_length:emb.shape==='infinite'?null:figureDim(i.half_length),unit:i.unit_system==='SI'?'mm':'in'};
+  if(emb)return {method:embMethod(),component:'embedded',orientation:emb.orientation||'longitudinal',crack_length:emb.shape==='infinite'?'infinite':'finite',inside_radius:figureDim(emb.d1),thickness:figureDim(i.thickness),depth:figureDim(i.depth),half_length:emb.shape==='infinite'?null:figureDim(i.half_length),unit:i.unit_system==='SI'?'mm':'in'};
   const plt=state.plate;
   if(plt)return {method:pltMethod(),component:'plate',crack_type:plt.shape==='through_wall'?'through_wall':'surface',crack_length:plt.shape==='infinite'?'infinite':'finite',surface:'outside',inside_radius:plt.shape==='infinite'?null:figureDim(plt.half_width),thickness:figureDim(i.thickness),depth:plt.shape==='through_wall'?null:figureDim(i.depth),half_length:plt.shape==='infinite'?null:figureDim(i.half_length),unit:i.unit_system==='SI'?'mm':'in'};
   const sph=state.sphere;
@@ -773,7 +825,7 @@ function render() {
   if(state.tab!=='studies'&&state.savedOpenBusy)cancelSavedOpen();
   updateHeader();
   document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===state.tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});
-  $('#view').innerHTML=(journeyStrip()+samplePanel()+({assessment:assessmentView,applicability:applicabilityView,basis:basisView,toolruns:toolRunsView,method:methodView,properties:()=>propertiesView()+componentView(),level1:level1View,circumferential:circView,sphere:sphView,plate:plView,hole:phView,embedded:emView,nozzle:nzView,bar:brView,ring:rgView,fillet:fwView,weightfn:wfView,stressanalysis:saView,trace:traceView,compare:compareView,studies:studiesView,remaining:remainingLifeView,coa:coaView,growth:growthView,infinite:infiniteView,throughwall:throughWallView,lbb:lbbView,library:libraryView,plan:planView}[state.tab])());
+  $('#view').innerHTML=(journeyStrip()+samplePanel()+({assessment:assessmentView,applicability:applicabilityView,basis:basisView,toolruns:toolRunsView,method:methodView,properties:()=>propertiesView()+componentView(),level1:level1View,longitudinal:lcView,circumferential:circView,sphere:sphView,plate:plView,hole:phView,embedded:emView,nozzle:nzView,bar:brView,ring:rgView,fillet:fwView,weightfn:wfView,stressanalysis:saView,trace:traceView,compare:compareView,studies:studiesView,remaining:remainingLifeView,coa:coaView,growth:growthView,infinite:infiniteView,throughwall:throughWallView,lbb:lbbView,library:libraryView,plan:planView}[state.tab])());
   if (state.tab==='assessment') {bindForm();bindPrimaryProfile();loadFlawFigure();}
   if (state.tab==='applicability') bindApplicability();
   if (state.tab==='basis') bindBasis();
@@ -789,6 +841,7 @@ function render() {
   if (state.tab==='throughwall') {bindThroughWall();loadFigure('tw-figure');}
   if (state.tab==='lbb') bindLbb();
   if (state.tab==='level1') bindLevel1();
+  if (state.tab==='longitudinal') bindLc();
   if (state.tab==='circumferential') bindCirc();
   if (state.tab==='sphere') bindSph();
   if (state.tab==='plate') bindPl();
@@ -3751,7 +3804,7 @@ function bindToolRuns(){
 }
 
 const STALE_TARGETS={multipleFlawResult:['multiple-flaw-result'],growthResult:['growth-result'],throughWallResult:['tw-result'],level1Result:['l1-result'],
-  circResult:['cc-result','cc-figure-card'],lbbResult:['lbb-result'],infiniteResult:['inf-result'],coaResult:['coa-result'],sphResult:['sp-result','sp-figure-card'],
+  circResult:['cc-result','cc-figure-card'],lcResult:['lc-result','lc-figure-card'],lbbResult:['lbb-result'],infiniteResult:['inf-result'],coaResult:['coa-result'],sphResult:['sp-result','sp-figure-card'],
   plResult:['pl-result','pl-figure-card'],phResult:['ph-result','ph-figure-card'],brResult:['br-result','br-figure-card'],rgResult:['rg-result','rg-figure-card'],fwResult:['fw-result','fw-figure-card'],wfResult:['wf-result','wf-figure-card'],saResult:['sa-result'],nzResult:['nz-result','nz-figure-card'],emResult:['em-result','em-figure-card']};
 function staleTool(key){
   state[key]=null;
@@ -3845,7 +3898,7 @@ function wfView(){
   return `<div class="assessment-grid"><div class="card"><div class="card-head"><h2>Arbitrary stress · 9B.14 weight function</h2><span class="chip amber">NO FFS DISPOSITION</span></div><div class="card-body basis-form">
     <div class="plain-note" id="wf-basis"><p class="method-line">The eight arbitrary-stress weight-function solutions (9B.14): K = ∫h(x,a)σ(x)dx over the entered through-wall stress. Applicability is not established.</p><details class="method-notes"><summary>Method notes &amp; limitations</summary><p>The eight arbitrary-stress solutions (KPSCL2, KPSCE3, KCSCLL3, KCSCCL3, KCSCLE3, KCSCCE3, KSSCCL3, KSSCCE3): K = ∫h(x,a)σ(x)dx (Eq. 9B.261) with the weight functions of Eqs. 9B.262/9B.263 and M/N from the family's tabulated G<sub>0</sub>/G<sub>1</sub> (Eqs. 9B.267–9B.272). Enter σ(x) as points over the full wall (x from the cracked surface, piecewise linear; include any crack-face pressure in σ). A uniform entry reproduces σ<sub>0</sub>G<sub>0</sub>√(πa/Q) exactly. The reference stress is the family's own, with P<sub>m</sub>/P<sub>b</sub> from Eqs. 9C.1/9C.2. Applicability is not established.</p></details></div>
     <div class="field-grid">${sel('unit_system','Units',[['US','US customary'],['SI','SI']])}${sel('family','Component and crack',WF_FAMILIES,true)}
-    ${shell&&!fam.startsWith('cyl_long')?sel('surface','Cracked surface',[['inside','Inside'],['outside','Outside']]):''}
+    ${shell?sel('surface','Cracked surface',[['inside','Inside'],['outside','Outside']]):''}
     ${shell?num('inside_radius','Inside radius, Ri',L):''}${num('thickness','Thickness, t',L)}${num('depth','Crack depth, a',L)}
     ${semi?num('half_length','Crack half-length, c',L):''}${fam==='plate_semi'?num('half_width','Plate half-width, W (blank = wide)',L):''}
     ${circ?num('pressure','Internal pressure for σmc (reference stress only)',S):''}
@@ -3891,7 +3944,7 @@ function bindWf(){
   $('#wf-from-assessment').onclick=()=>{state.wfForm=null;state.wfResult=null;render();};
   $('#wf-run').onclick=()=>perform(async()=>{
     const fam=f.family,semi=fam.endsWith('semi'),shell=!fam.startsWith('plate');
-    const body={unit_system:f.unit_system,family:fam,surface:fam.startsWith('cyl_long')?'inside':f.surface,
+    const body={unit_system:f.unit_system,family:fam,surface:f.surface,
       ...(shell?{inside_radius:f.inside_radius}:{}),thickness:f.thickness,depth:f.depth,...(semi?{half_length:f.half_length}:{}),
       ...(fam==='plate_semi'&&f.half_width?{half_width:f.half_width}:{}),...(fam==='plate_semi'?{plate_coefficients:f.plate_coefficients||'table_9b_12'}:{}),pressure:f.pressure||0,restraint:f.restraint,
       stress_points:f.rows,residual_stress:f.residual_stress||0,yield_strength:f.yield_strength,toughness:f.toughness,

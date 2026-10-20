@@ -36,10 +36,10 @@ test('embedded cracks run in the main assessment, save, reopen and report with w
   const saved=await saveSnapshot(page,'Embedded cylinder');
   expect(saved.request.embedded.d1).toBe(0.6);expect(saved.request.embedded.orientation).toBe('circumferential');
   await tab(page,'Assessment');
-  await expect(page.locator('#flaw-figure-card [data-figure-part="figure"]')).toContainText('9B.3(b)');
+  await expect(page.locator('#flaw-figure-card [data-figure-part="figure"]')).toContainText('9B.18');   // 0.98.9: Figure 9B.18 for KCECCL
   const [report]=await Promise.all([context.waitForEvent('page'),page.locator('#engineering-report').click()]);
   await expect(report.locator('body')).toContainText('9C.35');
-  await expect(report.locator('body')).toContainText('Figure 9B.3(b)');
+  await expect(report.locator('body')).toContainText('Figure 9B.18');
   await expect(report.locator('body')).toContainText('worked equations reproduced from the record');
   await expect(report.locator('body')).not.toContainText('Acceptable');
   await testInfo.attach('embedded-report',{body:await report.screenshot({fullPage:true}),contentType:'image/png'});

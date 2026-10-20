@@ -199,7 +199,7 @@ class EmbeddedCoverageTests(unittest.TestCase):
             poly = client.post('/api/embedded-crack', json={**base, 'd1': 0.4, 'loading': 'polynomial', 'membrane_stress': 0, 'bending_stress': 0,
                                                               'stress': [20000, 0, 0, 0, 0]}).json()
             self.assertNotIn('Figures 9B.5/9B.6', poly['figure']['svg'])
-            self.assertEqual(client.get('/api/development').json()['versions']['flaw_figures'], '2.12.0')
+            self.assertEqual(client.get('/api/development').json()['versions']['flaw_figures'], '2.13.0')   # 2.13.0 (0.98.9): Figures 9B.17–9B.20
             plate = client.post('/api/plate-crack', json={**BASE, 'shape': 'semi_elliptical', 'depth': 0.3, 'half_length': 1.2, 'membrane_stress': 20000,
                                                            'shell': 'sphere', 'inside_radius': 40.0}).json()
             self.assertEqual(plate['shell'], 'sphere'); self.assertTrue(plate['limits'])

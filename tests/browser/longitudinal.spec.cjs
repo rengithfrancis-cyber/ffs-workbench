@@ -1,0 +1,42 @@
+const {test,expect,openExample,tab}=require('./fixtures.cjs');
+
+test('longitudinal surface crack tool covers both surfaces, the polynomial form, the heavy-wall branch, limits and the code figure',async({page})=>{
+  await openExample(page);
+  await tab(page,'Longitudinal crack · KCSCLE');
+  let response=page.waitForResponse(r=>r.url().endsWith('/api/longitudinal-crack'));
+  await page.locator('#lc-run').click();
+  let res=await response;let r=await res.json();expect(res.status(),JSON.stringify(r)).toBe(200);
+  expect(r.solution).toBe('KCSCLE1 / RCSCLE1');expect(r.k_equation).toBe('9B.187');expect(r.lr).toBeCloseTo(0.4470,3);expect(r.points[0].fad.kr).toBeCloseTo(0.8892,3);   // sample 9.5 inputs with the uniform residual stress
+  await expect(page.locator('#lc-figure')).toHaveAttribute('data-figure','9B.15');
+  await expect(page.locator('#lc-result')).toContainText('RCSCLE1');
+  await expect(page.locator('#lc-result svg.fad-figure')).toHaveCount(1);
+  await expect(page.locator('[data-lc-limit="9B.5.10.2(d)(1)"]')).toContainText('satisfied');
+  await expect(page.locator('[data-lc-limit="9C.14"]')).toContainText('not needed');
+  await page.locator('#lc-surface').selectOption('outside');
+  response=page.waitForResponse(r=>r.url().endsWith('/api/longitudinal-crack'));
+  await page.locator('#lc-run').click();
+  r=await (await response).json();
+  expect(r.k_equation).toBe('9B.188');expect(r.coefficients.table_9b_12_13.table).toBe('9B.13');
+  await page.locator('#lc-thickness').fill('90');await page.locator('#lc-depth').fill('36');await page.locator('#lc-half_length').fill('144');
+  response=page.waitForResponse(r=>r.url().endsWith('/api/longitudinal-crack'));
+  await page.locator('#lc-run').click();
+  r=await (await response).json();
+  expect(r.reference_stress.branch).toContain('Table 9C.2, external');expect(r.reference_stress.f_ref).toBeCloseTo(1.343,6);
+  await expect(page.locator('[data-lc-limit="9C.14"]')).toContainText('applied');
+  await page.locator('#lc-loading').selectOption('polynomial');
+  response=page.waitForResponse(r=>r.url().endsWith('/api/longitudinal-crack'));
+  await page.locator('#lc-run').click();
+  r=await (await response).json();
+  expect(r.solution).toBe('KCSCLE2 / RCSCLE2');expect(r.k_equation).toBe('9B.193');
+  await page.locator('#lc-unit_system').selectOption('SI');
+  response=page.waitForResponse(r=>r.url().endsWith('/api/longitudinal-crack'));
+  await page.locator('#lc-run').click();
+  const si=await (await response).json();expect(si.lr).toBeCloseTo(r.lr,6);
+  await page.locator('#lc-depth').fill('2000');
+  response=page.waitForResponse(r=>r.url().endsWith('/api/longitudinal-crack'));
+  await page.locator('#lc-run').click();
+  expect((await response).status()).toBe(422);
+  await expect(page.locator('#error')).toContainText('a/t');
+  await page.setViewportSize({width:390,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+});

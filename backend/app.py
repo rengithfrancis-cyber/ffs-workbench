@@ -27,7 +27,7 @@ from .pdf import PDF_VERSION, PdfUnavailable, find_browser, html_to_pdf
 from .rerun import RERUN_VERSION, compare as rerun_compare, rerun_html, summary_rows as rerun_summary
 from .policy import acceptance_refusal, BASIS_FIELDS, DEFAULT_POLICY, OPTIONS as POLICY_OPTIONS, POLICY_VERSION, blocking as policy_blocking, default_record as default_policy_record, evaluate as evaluate_policy, independence_rule, refusal as policy_refusal
 from .identity import IDENTITY_VERSION, ROLES as ACCOUNT_ROLES, SESSION_COOKIE, SESSION_HOURS, SignInLimiter, hash_password, sign_in_client, sign_in_key, sign_in_window_start, is_mutation, may_manage_accounts, may_review, new_token, public, session_expiry, token_hash, verify_password
-from .ffs.models import SolutionDeclaration, CircumferentialRequest, SphereRequest, PlateRequest, EmbeddedRequest, NozzleRequest, BarRequest, RingRequest, FilletRequest, WeightFunctionRequest, HoleRequest, Level1Request, PrimaryProfileRequest, CalculationRequest, CharacterizationPreview, CrackGrowthRequest, CrackOpeningAreaRequest, StressAnalysisRequest, InfiniteCrackRequest, MultipleFlawPreview, RainflowRequest, SaveRequest, ThroughWallRequest, LbbRequest
+from .ffs.models import SolutionDeclaration, CircumferentialRequest, LongitudinalRequest, SphereRequest, PlateRequest, EmbeddedRequest, NozzleRequest, BarRequest, RingRequest, FilletRequest, WeightFunctionRequest, HoleRequest, Level1Request, PrimaryProfileRequest, CalculationRequest, CharacterizationPreview, CrackGrowthRequest, CrackOpeningAreaRequest, StressAnalysisRequest, InfiniteCrackRequest, MultipleFlawPreview, RainflowRequest, SaveRequest, ThroughWallRequest, LbbRequest
 from .ffs.source_registry import GOVERNING_SOURCE
 from .ffs.coverage import coverage_summary, coverage_page, coverage_export
 from .ffs.applicability import DECLARATION_FIELDS, NUMERIC_DECLARATIONS, REGISTER_VERSION, REVIEW_RULES, evaluate_applicability
@@ -49,18 +49,18 @@ from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_
 from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.98.8'
+APP_VERSION = '0.98.9'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
 def development_versions():
-    from .ffs import coa, crack_growth as growth, infinite_crack as infinite, lbb as lbb_module, rainflow as rainflow_module, stress_analysis as stress_analysis_module, through_wall as tw
+    from .ffs import coa, crack_growth as growth, infinite_crack as infinite, lbb as lbb_module, longitudinal as longitudinal_module, rainflow as rainflow_module, stress_analysis as stress_analysis_module, through_wall as tw
     from .storage import SCHEMA_VERSION
     from .study_reports import STUDY_REPORT_VERSION
     return {'application': APP_VERSION, 'engine': ENGINE_VERSION, 'applicability_register': REGISTER_VERSION,
-            'study_report_template': STUDY_REPORT_VERSION, 'engineering_report_template': ENGINEERING_REPORT_VERSION, 'flaw_figures': FIGURE_VERSION, 'primary_profile_builder': '1.0.0', 'level1_screening': '1.0.0', 'circumferential_crack_calculator': '1.1.0', 'sphere_crack_calculator': '1.0.0', 'plate_crack_calculator': '1.1.0', 'embedded_crack_calculator': '1.1.0', 'nozzle_crack_calculator': '1.0.1', 'bar_crack_calculator': '1.0.1', 'ring_crack_calculator': '1.3.0', 'fillet_crack_calculator': '1.1.0', 'weight_function_calculator': '1.1.0', 'hole_crack_calculator': '1.2.0', 'remaining_life_workflow': '1.0.0', 'study': STUDY_VERSION, 'archive': ARCHIVE_VERSION, 'sqlite_schema': SCHEMA_VERSION, 'tool_run_record': TOOL_RUN_VERSION, 'tool_report_template': TOOL_REPORT_VERSION, 'material_fad_provider': '1.0.0',
+            'study_report_template': STUDY_REPORT_VERSION, 'engineering_report_template': ENGINEERING_REPORT_VERSION, 'flaw_figures': FIGURE_VERSION, 'primary_profile_builder': '1.0.0', 'level1_screening': '1.0.0', 'circumferential_crack_calculator': '1.1.0', 'sphere_crack_calculator': '1.0.0', 'plate_crack_calculator': '1.1.0', 'embedded_crack_calculator': '1.1.0', 'nozzle_crack_calculator': '1.0.1', 'bar_crack_calculator': '1.0.1', 'ring_crack_calculator': '1.3.0', 'fillet_crack_calculator': '1.1.0', 'weight_function_calculator': '1.2.0', 'hole_crack_calculator': '1.2.0', 'remaining_life_workflow': '1.0.0', 'study': STUDY_VERSION, 'archive': ARCHIVE_VERSION, 'sqlite_schema': SCHEMA_VERSION, 'tool_run_record': TOOL_RUN_VERSION, 'tool_report_template': TOOL_REPORT_VERSION, 'material_fad_provider': '1.0.0',
             'coa_calculator': coa.COA_VERSION, 'stress_analysis_calculator': stress_analysis_module.STRESS_ANALYSIS_VERSION, 'crack_growth_calculator': growth.GROWTH_VERSION, 'rainflow_counter': rainflow_module.RAINFLOW_VERSION,
-            'infinite_crack_calculator': infinite.CALCULATOR_VERSION, 'through_wall_calculator': tw.CALCULATOR_VERSION, 'lbb_calculator': lbb_module.LBB_VERSION,
+            'infinite_crack_calculator': infinite.CALCULATOR_VERSION, 'through_wall_calculator': tw.CALCULATOR_VERSION, 'longitudinal_crack_calculator': longitudinal_module.CALCULATOR_VERSION, 'lbb_calculator': lbb_module.LBB_VERSION,
             'access_control': ACCESS_VERSION, 'run_report_template': RUN_REPORT_VERSION, 'report_qualification': QUALIFICATION_VERSION, 'rerun_comparison': RERUN_VERSION,
             'review_record': REVIEW_VERSION, 'workspace_policy': POLICY_VERSION,
             'governing_source': dict(GOVERNING_SOURCE)}
@@ -773,6 +773,23 @@ def create_app(db_path=None, access=None):
         result['figure'] = {k: figure[k] for k in ('svg', 'caption', 'figure_figure', 'figure_pdf_page', 'solution', 'reference_solution')}
         return with_fingerprint('circumferential', result)
 
+    @app.post('/api/longitudinal-crack')
+    def longitudinal_crack(request: LongitudinalRequest):
+        from .ffs.longitudinal import longitudinal
+        try:
+            result = longitudinal(request)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        names = {'deepest': ('Deepest', 'square', '#3b78b5'), 'surface': ('Surface', 'triangle', '#9bc23c')}
+        result['fad_svg'] = fad_chart([{'label': names[p['position']][0], 'marker': names[p['position']][1], 'color': names[p['position']][2],
+                                        'points': [(result['lr'], p['fad']['kr'], None)]} for p in result['points']],
+                                      lr_max=result['lr_max'], title='Longitudinal crack FAD')
+        figure = figure_payload(figure_selection(method=result['solution'].split(' ')[0], orientation='longitudinal', surface=request.surface,
+                                                 inside_radius=request.inside_radius, thickness=request.thickness, depth=request.depth,
+                                                 half_length=request.half_length, unit='mm' if request.unit_system == 'SI' else 'in'))
+        result['figure'] = {k: figure[k] for k in ('svg', 'caption', 'figure_figure', 'figure_pdf_page', 'solution', 'reference_solution')}
+        return with_fingerprint('longitudinal', result)
+
     @app.post('/api/sphere-crack')
     def sphere_crack(request: SphereRequest):
         from .ffs.sphere import sphere
@@ -968,6 +985,7 @@ def create_app(db_path=None, access=None):
         'through_wall': {'model': ThroughWallRequest, 'endpoint': through_wall_crack, 'name': 'Through-wall cracks · KCTCL/KCTCC', 'versions': ['through_wall_calculator']},
         'lbb': {'model': LbbRequest, 'endpoint': leak_before_break, 'name': 'Leak-before-break · 9.5.2', 'versions': ['lbb_calculator', 'through_wall_calculator', 'coa_calculator']},
         'circumferential': {'model': CircumferentialRequest, 'endpoint': circumferential_crack, 'name': 'Circumferential crack · KCSCCL/KCSCCE', 'versions': ['circumferential_crack_calculator']},
+        'longitudinal': {'model': LongitudinalRequest, 'endpoint': longitudinal_crack, 'name': 'Longitudinal crack · KCSCLE1/KCSCLE2', 'versions': ['longitudinal_crack_calculator']},
         'sphere': {'model': SphereRequest, 'endpoint': sphere_crack, 'name': 'Sphere crack · KSTC/KSSCC', 'versions': ['sphere_crack_calculator']},
         'plate': {'model': PlateRequest, 'endpoint': plate_crack, 'name': 'Plate crack · KPTC/KPSCL/KPSCE', 'versions': ['plate_crack_calculator']},
         'embedded': {'model': EmbeddedRequest, 'endpoint': embedded_crack, 'name': 'Embedded crack · KPECL/KPECE', 'versions': ['embedded_crack_calculator']},

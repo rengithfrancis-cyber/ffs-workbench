@@ -1023,6 +1023,44 @@ class CircumferentialRequest(BaseModel):
         return self
 
 
+class LongitudinalRequest(BaseModel):
+    """Longitudinal semi-elliptical surface crack in a cylinder (9B.5.10/9B.5.11 with 9C.5.10/9C.5.11 and the 9C.14 heavy-wall branch; 0.98.9).
+
+    Consistent input units: US in, psi, toughness psi√in; SI mm, MPa, toughness MPa√m. Polynomial stresses use x/t from the cracked surface."""
+    model_config = ConfigDict(extra='forbid')
+    unit_system: Literal['US', 'SI'] = 'US'
+    surface: Literal['inside', 'outside'] = 'inside'
+    loading: Literal['pressure', 'polynomial'] = 'pressure'
+    inside_radius: Positive
+    thickness: Positive
+    depth: Positive
+    half_length: Positive
+    pressure: Nonnegative = 0.0
+    stress: list[Number] | None = Field(default=None, min_length=5, max_length=5)
+    crack_face_pressure: Nonnegative = 0.0
+    ms_method: Literal['net_section', 'local'] = 'net_section'      # 9C.2.3.3: Eq. 9C.18 (recommended) or Eq. 9C.17
+    c_factor: Annotated[float, Field(gt=0, le=1, allow_inf_nan=False)] = 0.85   # Eq. 9C.17 area factor C
+    residual_profile: list[Number] | None = Field(default=None, min_length=5, max_length=5)
+    yield_strength: Positive
+    toughness: Positive
+    deepest_constraint: Literal['plane_strain', 'plane_stress'] = 'plane_strain'
+    tip_constraint: Literal['plane_strain', 'plane_stress'] = 'plane_stress'
+    lr_max: Annotated[float, Field(gt=0, le=1.5, allow_inf_nan=False)] = 1.0
+    source: str = Field(default='', max_length=2000)
+
+    @model_validator(mode='after')
+    def consistent(self):
+        if self.loading == 'polynomial' and self.stress is None:
+            raise ValueError('The polynomial form needs the hoop stress coefficients σ0–σ4 normal to the crack face.')
+        if self.loading == 'pressure' and (self.stress is not None or self.crack_face_pressure):
+            raise ValueError('Stress coefficients and crack-face pressure apply to the polynomial form only (Eqs. 9B.187/9B.188 include the pressure).')
+        if self.loading == 'pressure' and self.pressure <= 0:
+            raise ValueError('The pressure form needs a positive internal pressure.')
+        if self.surface == 'outside' and self.crack_face_pressure:
+            raise ValueError('An outside-surface crack has no crack-face pressure.')
+        return self
+
+
 class Level1Request(BaseModel):
     """Level 1 screening (9.4.2) in input units: US in/°F/ksi, SI mm/°C/MPa."""
     model_config = ConfigDict(extra='forbid')

@@ -123,7 +123,7 @@ class WeightFunctionLimitsTest(unittest.TestCase):
         for kw, message in ((dict(stress_points=[[0.1, 1], [1, 1]]), 'span the full wall'),
                             (dict(stress_points=[[0, 1], [0.5, 1]]), 'span the full wall'),
                             (dict(stress_points=[[0, 1], [0.5, 2], [0.4, 3], [1, 1]]), 'increasing'),
-                            (dict(family='cyl_long_semi', inside_radius=10.0, surface='outside'), 'inside surface only'),
+                            (dict(family='cyl_long_semi', inside_radius=10.0, half_length=0.1), 'outside the cylinder coefficient table'),
                             (dict(family='cyl_circ_360', inside_radius=1.5), 'Ri/t ≥ 2'),
                             (dict(family='plate_semi', stress_points=[[0, -10000], [1, -10000]]), 'Negative|Compressive'),
                             (dict(family='plate_semi', residual_stress=-100), 'Negative')):
