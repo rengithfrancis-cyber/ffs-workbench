@@ -101,7 +101,7 @@ class CoaTests(unittest.TestCase):
             with TestClient(create_app(Path(directory)/'test.sqlite')) as client:
                 ok = client.post('/api/crack-opening-area', json=request(load_ratio=0.45).model_dump())
                 self.assertEqual(ok.status_code, 200); self.assertEqual(ok.json()['disposition'], 'not_evaluated')
-                self.assertEqual(ok.json()['coa_version'], '1.2.0')
+                self.assertEqual(ok.json()['coa_version'], '1.3.0')
                 bad = request().model_dump(); bad['load_ratio'] = 1.3
                 self.assertEqual(client.post('/api/crack-opening-area', json=bad).status_code, 422)
                 thin = request(inside_radius=0.5, thickness=1).model_dump()
@@ -186,6 +186,170 @@ class SphereTests(unittest.TestCase):
             crack_opening_area(request(orientation='sphere_meridional', inside_radius=2, thickness=1, half_length=0.5, modulus=29e6, pressure=1), 'US')
         with self.assertRaisesRegex(Exception, 'circumferential'):
             req(3, moment=10)
+
+
+class ConditionTests(unittest.TestCase):
+    """9E.1 scope and conditions recorded on every result (0.98.3)."""
+
+    def conditions(self, result):
+        return {c['clause']: c for c in result['conditions']}
+
+    def test_scope_and_overview_are_stated_on_every_result(self):
+        for kwargs in ({}, {'orientation': 'circumferential', 'inside_radius': 10, 'half_length': 2},
+                       {'orientation': 'sphere_meridional', 'half_length': 3}):
+            c = self.conditions(crack_opening_area(request(**kwargs), 'US'))
+            self.assertEqual([x for x in c], ['9E.1.1', '9E.1.2.1', '9E.1.2.2', '9E.1.2.3', '9E.1.2.4', '9E.1.2.5', '9E.2.4'])
+            self.assertEqual(c['9E.1.1']['status'], 'stated')
+            self.assertIn('references [2]–[6] are not implemented', c['9E.1.1']['statement'])
+            self.assertEqual(c['9E.2.4']['status'], 'not_applied')
+
+    def test_discontinuity_and_mean_property_declarations(self):
+        c = self.conditions(crack_opening_area(request(), 'US'))
+        self.assertEqual((c['9E.1.2.1']['status'], c['9E.1.2.2']['status']), ('not_declared', 'not_declared'))
+        c = self.conditions(crack_opening_area(request(remote_from_discontinuity=True, mean_properties=False), 'US'))
+        self.assertEqual(c['9E.1.2.1']['status'], 'declared_met')
+        self.assertEqual(c['9E.1.2.2']['status'], 'declared_not_met')
+        self.assertIn('not a best estimate', c['9E.1.2.2']['statement'])
+        c = self.conditions(crack_opening_area(request(remote_from_discontinuity=False, mean_properties=True), 'US'))
+        self.assertIn('model that includes the discontinuity', c['9E.1.2.1']['statement'])
+        self.assertEqual(c['9E.1.2.2']['status'], 'declared_met')
+
+    def test_taper_and_closure_check(self):
+        result = crack_opening_area(request(), 'US')
+        c = self.conditions(result)
+        self.assertEqual(c['9E.1.2.3']['status'], 'checked')
+        self.assertAlmostEqual(result['taper'], result['surfaces']['outside']['coa_elastic']/result['surfaces']['inside']['coa_elastic'], places=14)
+        self.assertIn(f"{result['taper']:.4g}", c['9E.1.2.3']['statement'])
+        self.assertEqual(result['closed_surfaces'], [])
+        one = crack_opening_area(request(pressure=0, membrane=1000, bending=20000), 'US')
+        self.assertEqual(one['closed_surfaces'], ['outside'])
+        self.assertEqual(self.conditions(one)['9E.1.2.3']['status'], 'warning')
+        self.assertIn('leak area is zero', self.conditions(one)['9E.1.2.3']['statement'])
+        both = crack_opening_area(request(pressure=0, membrane=-1000, bending=0), 'US')
+        self.assertEqual(both['closed_surfaces'], ['inside', 'outside']); self.assertIsNone(both['taper'])
+        self.assertEqual(self.conditions(both)['9E.1.2.3']['status'], 'not_met')
+        self.assertIn('cannot be justified', self.conditions(both)['9E.1.2.3']['statement'])
+
+    def test_residual_rotation_statement(self):
+        c = self.conditions(crack_opening_area(request(), 'US'))
+        self.assertEqual(c['9E.1.2.4']['status'], 'not_stated')
+        c = self.conditions(crack_opening_area(request(residual_rotation='PWHT seam; residual rotation judged negligible per reference [8].'), 'US'))
+        self.assertEqual(c['9E.1.2.4']['status'], 'stated')
+        self.assertTrue(c['9E.1.2.4']['statement'].endswith('judged negligible per reference [8].'))
+
+    def test_moment_orientation_check(self):
+        circ = lambda **v: request(orientation='circumferential', inside_radius=10, thickness=1, half_length=2, **v)
+        self.assertEqual(self.conditions(crack_opening_area(request(), 'US'))['9E.1.2.5']['status'], 'not_applicable')
+        self.assertEqual(self.conditions(crack_opening_area(circ(), 'US'))['9E.1.2.5']['status'], 'not_applicable')
+        opening = crack_opening_area(circ(moment=1e6), 'US')
+        self.assertEqual(self.conditions(opening)['9E.1.2.5']['status'], 'checked')
+        closing = crack_opening_area(circ(moment=-1e5), 'US')
+        for s in ('inside', 'outside'):
+            self.assertAlmostEqual(closing['surfaces'][s]['coa_global_bending'], -opening['surfaces'][s]['coa_global_bending']/10, places=15)
+        c = self.conditions(closing)['9E.1.2.5']
+        self.assertEqual(c['status'], 'warning'); self.assertIn('partial closure', c['statement'])
+        shut = crack_opening_area(circ(pressure=1, moment=-1e6), 'US')
+        c = self.conditions(shut)['9E.1.2.5']
+        self.assertEqual(c['status'], 'not_met'); self.assertTrue(shut['closed_surfaces'])
+        self.assertIn('closure at the', c['statement'])
+
+
+class StressDistributionTests(unittest.TestCase):
+    """9E.2.x.2: σ0 and σ1 'determined in accordance with Annex 9B' (0.98.3)."""
+
+    def test_linear_form_equals_membrane_bending_form(self):
+        for kwargs in ({}, {'orientation': 'circumferential', 'inside_radius': 10, 'half_length': 2, 'moment': 5e5},
+                       {'orientation': 'sphere_meridional', 'half_length': 3}):
+            sm, sb = 7000.0, -2500.0
+            direct = crack_opening_area(request(membrane=sm, bending=sb, **kwargs), 'US')
+            linear = crack_opening_area(request(stress_distribution={'form': 'linear', 'coefficients': [sm+sb, -2*sb]}, **kwargs), 'US')
+            for s in ('inside', 'outside'):
+                self.assertAlmostEqual(linear['surfaces'][s]['coa_elastic'], direct['surfaces'][s]['coa_elastic'], places=15)
+                h = direct['surfaces'][s]
+                shape = 2*math.pi*request(**kwargs).half_length**2/29e6
+                self.assertAlmostEqual(linear['surfaces'][s]['coa_membrane_bending'], ((sm+sb)*h['H0'] + (-2*sb)*h['H1'])*shape, places=15)  # Eq. 9E.4/9E.13/9E.25
+            basis = linear['stress_basis']
+            self.assertEqual((basis['form'], basis['membrane'], basis['bending'], basis['sigma0'], basis['sigma1']), ('linear', sm, sb, sm+sb, -2*sb))
+            self.assertEqual(linear['equations'][len(direct['equations'])], {'longitudinal': '9E.4', 'circumferential': '9E.13', 'sphere_meridional': '9E.25'}[linear['orientation']])
+        self.assertEqual(direct['stress_basis']['form'], 'membrane_bending')
+
+    def test_fourth_order_polynomial_uses_eqs_9b_4_and_9b_5(self):
+        coefficients = [1000.0, -400.0, 300.0, -200.0, 50.0]
+        sm = 1000 - 400/2 + 300/3 - 200/4 + 50/5
+        sb = -(-400/2 + 300/2 + 9*(-200)/20 + 6*50/15)
+        result = crack_opening_area(request(stress_distribution={'form': 'fourth_order', 'coefficients': coefficients}), 'US')
+        direct = crack_opening_area(request(membrane=sm, bending=sb), 'US')
+        self.assertAlmostEqual(result['stress_basis']['membrane'], sm, places=12); self.assertAlmostEqual(result['stress_basis']['bending'], sb, places=12)
+        for s in ('inside', 'outside'):
+            self.assertAlmostEqual(result['surfaces'][s]['coa_elastic'], direct['surfaces'][s]['coa_elastic'], places=14)
+        self.assertEqual(result['equations'], ['9E.1', '9E.5', '9E.4', '9B.4', '9B.5'])
+        self.assertIn('EDR-C105', result['stress_basis']['note'])
+        with self.assertRaisesRegex(Exception, 'not both'):
+            request(membrane=10, stress_distribution={'form': 'linear', 'coefficients': [1, 2]})
+        with self.assertRaisesRegex(Exception, 'takes 5 coefficients'):
+            request(stress_distribution={'form': 'fourth_order', 'coefficients': [1, 2]})
+
+
+class LoadRatioTests(unittest.TestCase):
+    """9E.2.4: Lr computed with the Part 9 through-wall reference stress when a yield strength is given (0.98.3)."""
+
+    def test_longitudinal_load_ratio_from_rctcl(self):
+        from backend.ffs.through_wall import folias_mt
+        result = crack_opening_area(request(membrane=2000, bending=500, yield_strength=38000), 'US')
+        lam = 1.818*1.6/math.sqrt(60)
+        pm, pb, mt = 275*60/1 + 2000, 275/2 + 500, folias_mt(lam)
+        ref = (pb + math.sqrt(pb**2 + 9*(mt*pm)**2))/3
+        basis = result['load_ratio_basis']
+        self.assertEqual(basis['branch'], 'RCTCL'); self.assertAlmostEqual(basis['sigma_ref'], ref, places=9)
+        self.assertAlmostEqual(result['load_ratio'], ref/38000, places=12)
+        self.assertAlmostEqual(result['plasticity_factor'], plasticity_factor(ref/38000), places=14)
+        self.assertIn('Computed from the RCTCL', result['load_ratio_source'])
+        self.assertEqual(result['equations'][-4:], ['9C.47', '9C.48', '9C.49', '9C.8'])
+        self.assertEqual({c['clause']: c['status'] for c in result['conditions']}['9E.2.4'], 'applied')
+        high = crack_opening_area(request(yield_strength=5000), 'US')
+        self.assertGreater(high['load_ratio'], 1.2); self.assertIsNone(high['plasticity_factor'])
+        self.assertEqual({c['clause']: c['status'] for c in high['conditions']}['9E.2.4'], 'outside_range')
+        with self.assertRaisesRegex(Exception, 'not both'):
+            request(load_ratio=0.5, yield_strength=38000)
+        with self.assertRaisesRegex(ValueError, 'RCTCL'):
+            crack_opening_area(request(pressure=0, membrane=-100, yield_strength=38000), 'US')
+
+    def test_circumferential_and_sphere_load_ratios(self):
+        from backend.ffs.sphere import mt_sphere, pressure_pm_pb
+        from backend.ffs.through_wall import _circumferential_reference
+        from types import SimpleNamespace
+        circ = request(orientation='circumferential', inside_radius=10, thickness=1, half_length=2, pressure=500, membrane=300, moment=-2e5, yield_strength=38000)
+        result = crack_opening_area(circ, 'US')
+        proxy = SimpleNamespace(inside_radius=10, thickness=1, half_length=2, pressure=500, axial_force=300*math.pi*(121-100), moment=2e5,
+                                yield_strength=38000, membrane_stress=300, bending_stress=0)
+        expected = _circumferential_reference(proxy, True)
+        self.assertEqual(result['load_ratio_basis']['branch'], 'RCTCC2')
+        self.assertAlmostEqual(result['load_ratio'], expected['sigma_ref']/38000, places=12)
+        self.assertIn('moment magnitude', result['load_ratio_basis']['moment_note'])
+        self.assertAlmostEqual(result['load_ratio_basis']['axial_force_equivalent'], 300*math.pi*21, places=9)
+        plain = crack_opening_area(request(orientation='circumferential', inside_radius=10, thickness=1, half_length=2, pressure=0, membrane=4000, bending=1000, yield_strength=38000), 'US')
+        self.assertEqual(plain['load_ratio_basis']['branch'], 'RCTCC1'); self.assertEqual((plain['load_ratio_basis']['pm'], plain['load_ratio_basis']['pb']), (4000, 1000))
+        with self.assertRaisesRegex(ValueError, 'takes no'):
+            crack_opening_area(request(orientation='circumferential', inside_radius=10, thickness=1, half_length=2, pressure=500, bending=100, yield_strength=38000), 'US')
+        sphere = crack_opening_area(request(orientation='sphere_meridional', half_length=3, pressure=100, membrane=200, bending=-50, yield_strength=38000), 'US')
+        lam = 1.818*3/math.sqrt(60)
+        pm0, pb0 = pressure_pm_pb(100, 60, 1)
+        pm, pb, mt = pm0 + 200, pb0 - 50, mt_sphere(lam)
+        self.assertEqual(sphere['load_ratio_basis']['branch'], 'RSTC')
+        self.assertAlmostEqual(sphere['load_ratio_basis']['sigma_ref'], (pb + math.sqrt(pb**2 + 9*(mt*pm)**2))/3, places=9)
+        self.assertEqual(sphere['equations'][-4:], ['9C.47', '9C.109', '9C.110', '9C.15'])
+
+    def test_api_records_conditions_and_computed_lr(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with TestClient(create_app(Path(directory)/'test.sqlite')) as client:
+                body = request(yield_strength=38000, remote_from_discontinuity=True, residual_rotation='none expected').model_dump()
+                ok = client.post('/api/crack-opening-area', json=body)
+                self.assertEqual(ok.status_code, 200, ok.text)
+                data = ok.json()
+                self.assertEqual(data['coa_version'], '1.3.0'); self.assertEqual(data['load_ratio_basis']['branch'], 'RCTCL')
+                self.assertEqual([c['status'] for c in data['conditions']][:2], ['stated', 'declared_met'])
+                bad = request().model_dump(); bad['stress_distribution'] = {'form': 'linear', 'coefficients': [1]}
+                self.assertEqual(client.post('/api/crack-opening-area', json=bad).status_code, 422)
 
 
 if __name__ == '__main__':

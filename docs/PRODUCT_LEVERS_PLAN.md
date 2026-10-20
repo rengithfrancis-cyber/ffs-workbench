@@ -1,5 +1,7 @@
 # Product levers plan — from "not evaluated" prototype to a reviewable engineering tool
 
+**19 October 2026 annex coverage update:** the owner asked to cover Annexes 9A–9F first; [ANNEX_COVERAGE_PLAN.md](ANNEX_COVERAGE_PLAN.md) sequences 0.98.3–0.98.17 and the platform items below resume at 0.99.0.
+
 **18 October 2026 enterprise update:** the owner expanded the product objective to SaaS for engineering consultancies, supported by two PEs. The [enterprise charter and E0–E6 delivery gates](ENTERPRISE_SAAS_OBJECTIVES.md) govern the next priorities. The sequence below is retained as delivery history and feature backlog; its next-version targets do not establish enterprise readiness or override the new access/isolation, report-integrity, engineering-qualification and operations gates. See [the 0.96.0 review](CODEX_ENTERPRISE_REVIEW_0960.md).
 
 Owner decision 2026-10-17: "let's make sure we have a plan to address all. Let's start building." This plan covers every lever
@@ -47,6 +49,7 @@ register, full verification and a frozen manifest. Versions are targets; an incr
 | 0.93.0 | Data and deployment | **Delivered** ([DATA_DEPLOYMENT_0930_INCREMENT.md](DATA_DEPLOYMENT_0930_INCREMENT.md), [DEPLOYMENT.md](DEPLOYMENT.md)): PostgreSQL workspace with a verified SQLite copy, production container and Compose stack with HTTPS, backup and restore, GitHub Actions CI. Queued studies and SSO moved to 0.94.0. **0.93.1:** AWS (owner decision) — Terraform in deploy/aws and deployment from CI ([AWS_0931_INCREMENT.md](AWS_0931_INCREMENT.md)). |
 | 0.94.0 | First-time user journey | **Delivered** ([FIRST_USER_JOURNEY_0940_INCREMENT.md](FIRST_USER_JOURNEY_0940_INCREMENT.md)), inserted at the owner's request before the AWS deployment: assessments from scratch, the step guide, the 23 sample projects. |
 | 0.95.0 | Your own workflow | **Delivered** ([OWN_WORKFLOW_0950_INCREMENT.md](OWN_WORKFLOW_0950_INCREMENT.md)), owner request: own assessment templates and the company checklist. |
+| 0.98.3 | Annex 9E complete coverage; coverage framework | **Delivered** ([ANNEX9E_COVERAGE_0983_INCREMENT.md](ANNEX9E_COVERAGE_0983_INCREMENT.md)): first increment of the [Annex 9A–9F coverage plan](ANNEX_COVERAGE_PLAN.md) (owner decision 2026-10-19); the platform increments resume at 0.99.0 after the plan. |
 | 0.98.2 | Home templates card refresh | **Delivered** ([TEMPLATES_REFRESH_0982_INCREMENT.md](TEMPLATES_REFRESH_0982_INCREMENT.md)): CI-found 0.95.0 race; the card refreshes when the list arrives. |
 | 0.98.1 | Review fixes R-06/R-07 | **Delivered** ([REVIEW_FIXES_0981_INCREMENT.md](REVIEW_FIXES_0981_INCREMENT.md)): save and audit entry in one transaction; unattributed records fail closed; single sign-in design corrected. |
 | 0.98.0 | Review independence and evidence flags (E-04, first increment) | **Delivered** ([REVIEW_INDEPENDENCE_0980_INCREMENT.md](REVIEW_INDEPENDENCE_0980_INCREMENT.md)): policy independence rule enforced and recorded on every review event; evidence flags not acceptable as is; E-04 and E-02 designs ([REVIEW_ISSUANCE_DESIGN.md](REVIEW_ISSUANCE_DESIGN.md), [FIRM_ACCESS_DESIGN.md](FIRM_ACCESS_DESIGN.md)) for the PE/platform review. |

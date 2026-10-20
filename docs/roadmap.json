@@ -109,11 +109,43 @@
     },
     {
      "title": "Circumferential cracks in the engine; through-wall growth; multiple load cases",
-     "status": "next"
+     "status": "done",
+     "versions": "0.42–0.44, 0.87"
     },
     {
-     "title": "Other 9B/9C geometries (spheres, plates, nozzles), leak-rate models",
-     "status": "open"
+     "title": "Other 9B/9C geometries (spheres, plates, nozzles, bars, rings, fillet welds, holes) as tools and in assessments",
+     "status": "done",
+     "versions": "0.45–0.62"
+    },
+    {
+     "title": "Coverage plan (docs/ANNEX_COVERAGE_PLAN.md, owner decision 2026-10-19): coverage modes and the coverage map; Annex 9E complete",
+     "status": "done",
+     "versions": "0.98.3"
+    },
+    {
+     "title": "Stress analysis and surface correction (9B.1–9B.2, 9C.1–9C.2)",
+     "status": "next",
+     "versions": "0.98.4"
+    },
+    {
+     "title": "9B/9C families complete: plates, holes, cylinders, spheres, nozzles/rings/bars/fillet/elbows/sleeves/clad, weight functions",
+     "status": "open",
+     "versions": "0.98.5–0.98.11"
+    },
+    {
+     "title": "Annex 9D complete (applicability, heat input, tee joints, repairs, simulation, figures)",
+     "status": "open",
+     "versions": "0.98.12–0.98.13"
+    },
+    {
+     "title": "Annex 9F complete (Charpy and toughness, toughness estimation, crack growth laws and data)",
+     "status": "open",
+     "versions": "0.98.14–0.98.16"
+    },
+    {
+     "title": "Annex 9A validation records; inventory 2.0.0 with no open annex item",
+     "status": "open",
+     "versions": "0.98.17"
     }
    ]
   },
@@ -498,7 +530,7 @@
     {
      "title": "E-04/E-02 designs applied: study and tool-run flags, administrator role, project membership, issuance bound to record, engine, data, report bytes and policy",
      "status": "next",
-     "versions": "0.98.3–0.99.0"
+     "versions": "0.99.0 onward (after the annex coverage plan)"
     },
     {
      "status": "next",

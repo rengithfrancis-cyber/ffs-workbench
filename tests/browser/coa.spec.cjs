@@ -16,7 +16,26 @@ test('Annex 9E crack opening area tab calculates both surfaces, applies γp and 
   await expect(page.locator('[data-coa-surface="inside"]')).toContainText('9E.1');
   await expect(page.locator('[data-coa-surface="outside"]')).toContainText('9E.2');
   await expect(page.locator('#coa-result')).toContainText('γp = ');
+  // 0.98.3: the 9E.1 conditions are recorded on every result.
+  await expect(page.locator('[data-coa-condition="9E.1.2.3"]')).toContainText('checked');
+  await expect(page.locator('[data-coa-condition="9E.1.2.1"]')).toContainText('not declared');
+  expect(result.conditions.map(c=>c.clause)).toEqual(['9E.1.1','9E.1.2.1','9E.1.2.2','9E.1.2.3','9E.1.2.4','9E.1.2.5','9E.2.4']);
   await testInfo.attach('coa-us',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
+  // Computed through-wall Lr from a yield strength, a declaration and the linear Annex 9B stress form.
+  await page.locator('#coa-load_ratio').fill('');await page.locator('#coa-yield_strength').fill('38000');
+  await page.locator('#coa-remote_from_discontinuity').selectOption('yes');
+  await page.locator('#coa-stress_form').selectOption('linear');
+  await page.locator('#coa-c0').fill('4500');await page.locator('#coa-c1').fill('-1000');
+  const computed=page.waitForResponse(r=>r.url().endsWith('/api/crack-opening-area'));
+  await page.locator('#coa-run').click();const lr=await (await computed).json();
+  expect(lr.load_ratio_basis.branch).toBe('RCTCL');expect(lr.plasticity_factor).not.toBeNull();
+  expect(lr.stress_basis.form).toBe('linear');expect(lr.stress_basis.membrane).toBeCloseTo(4000,9);expect(lr.stress_basis.bending).toBeCloseTo(500,9);
+  expect(lr.equations).toContain('9E.4');
+  await expect(page.locator('[data-coa-condition="9E.1.2.1"]')).toContainText('declared met');
+  await expect(page.locator('[data-coa-condition="9E.2.4"]')).toContainText('applied');
+  await expect(page.locator('#coa-result')).toContainText('Lr from RCTCL');
+  await page.locator('#coa-stress_form').selectOption('membrane_bending');
+  await page.locator('#coa-yield_strength').fill('');await page.locator('#coa-load_ratio').fill('0.45');
   await page.locator('#coa-orientation').selectOption('circumferential');
   await page.locator('#coa-moment').fill('1000000');
   const circ=page.waitForResponse(r=>r.url().endsWith('/api/crack-opening-area'));

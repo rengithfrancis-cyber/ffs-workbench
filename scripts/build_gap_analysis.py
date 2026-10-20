@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STATUS = {'implemented_pending_review': 'Implemented, review pending', 'partial': 'Partial', 'mapping_pending': 'Mapping pending',
           'not_implemented': 'Not implemented', 'reference_only': 'Reference only'}
 ORDER = ['implemented_pending_review', 'partial', 'mapping_pending', 'not_implemented', 'reference_only']
+MODES = ['calculation', 'rule_check', 'guidance', 'data', 'verification', 'figure', 'reference']
 AREAS = {'9': 'Part 9 body', '9A': 'Annex 9A – Technical basis and validation', '9B': 'Annex 9B – Stress intensity factor solutions',
          '9C': 'Annex 9C – Reference stress solutions', '9D': 'Annex 9D – Weld residual stress', '9E': 'Annex 9E – Crack opening areas',
          '9F': 'Annex 9F – Material properties and crack growth'}
@@ -31,7 +32,8 @@ def main():
     out = ['# API 579-1/ASME FFS-1:2021 Part 9 – coverage and gap analysis', '',
            f"Generated from coverage inventory **{data['version']}** (application {data['application_version']}, engine {data['engine_version']}) "
            'by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.', '',
-           '**Short answer: the workbench does not cover all of Part 9.** It implements a source-checked Level 2 path for longitudinal cracks in '
+           '**Short answer: the workbench does not cover all of Part 9.** Annex 9E (crack opening areas) is covered completely pending review '
+           '(0.98.3); the other annexes follow the [Annex 9A–9F coverage plan](ANNEX_COVERAGE_PLAN.md). It implements a source-checked Level 2 path for longitudinal cracks in '
            'cylinders, circumferential surface cracks in cylinders (KCSCCE1/2, KCSCCL1/2, as a tool and in saved assessments), the 9.5.1 remaining-life steps, cracks in spheres (tool and saved assessments), cracks in flat plates (tool and saved assessments), embedded cracks in plates, cylinders and spheres (tool and saved assessments), nozzle corner cracks (tool and saved assessments), round bars and bolts (tool and saved assessments), ring-stiffened cylinders (tool and saved assessments), fillet-weld tee-joint cracks (tool and saved assessments), the eight 9B.14 weight-function arbitrary-stress solutions (tool), cracks at holes in plates (tool), the external ring under vacuum and the sleeve/clad/tee pointer-clause guides, the Level 1 screening procedure, and selected Annex 9D/9E/9F methods. No assessment method is qualified: every implemented item '
            'is pending independent review, and the disposition is always "not evaluated".', '',
            '## Status meanings', '',
@@ -41,7 +43,16 @@ def main():
            '| Mapping pending | Usually an equation inside an implemented method whose individual code/evidence link has not been recorded; not a confirmed gap, not a confirmed implementation. |',
            '| Not implemented | No implementation. |',
            '| Reference only | Nomenclature, references or technical basis; nothing to implement. |', '',
-           '## Summary by area', '',
+           '## Coverage modes (0.98.3, [ANNEX_COVERAGE_PLAN.md](ANNEX_COVERAGE_PLAN.md))', '',
+           'A covered item also carries a **coverage mode** saying how the code reproduces it: `calculation` (computed, with tests), '
+           '`rule_check` (a note or limit checked from the inputs), `guidance` (a general or scope clause stated at the point of use with the '
+           'engineer\'s declaration recorded), `data` (a transcribed table), `verification` (a limit equation used as a test of data), '
+           '`figure` (drawn by the product) or `reference`. The map is `backend/ffs/coverage_map.py`.', '',
+           '| Area | ' + ' | '.join(MODES) + ' |', '|---|' + '---|'*len(MODES)]
+    for area, title in AREAS.items():
+        modes = data['summary'][area].get('coverage_modes', {})
+        out.append(f"| {title} | " + ' | '.join(str(modes.get(m, 0)) for m in MODES) + ' |')
+    out += ['', '## Summary by area', '',
            '| Area | PDF pages | Items | ' + ' | '.join(STATUS[s] for s in ORDER) + ' |', '|---|---|---|' + '---|'*len(ORDER)]
     for area, title in AREAS.items():
         s = data['summary'][area]
@@ -101,10 +112,14 @@ def main():
     for e in entries:
         if e['area'] in ('9D', '9E', '9F') and e['kind'] == 'clause' and e['source_id'].count('.') == 1:
             status, remaining = rolled(e)
-            out.append(f"| {e['source_id']} | {cell(e['title'])} | {status} | {remaining} |")
+            mode = f" ({e['coverage_mode']})" if e.get('coverage_mode') and e['implementation_status'] != 'not_implemented' else ''
+            out.append(f"| {e['source_id']} | {cell(e['title'])} | {status}{mode} | {remaining} |")
     out.append('')
 
     out += ['## Largest gaps and recommended order', '',
+            '**From 0.98.3 the order is the [Annex 9A–9F coverage plan](ANNEX_COVERAGE_PLAN.md)** (owner decision of 19 October 2026): '
+            '9E (done), stress analysis and surface correction (9B.1–9B.2, 9C.1–9C.2), plates, holes, cylinders, spheres, the remaining 9B/9C '
+            'families, weight functions, Annex 9D, Annex 9F in three parts, then the Annex 9A validation records. The earlier order below is kept as history.', '',
             '1. **Cylinder circumferential surface cracks**: KCSCCE1/2 and KCSCCL1/2 are in the tool (0.42.0) and saved assessments/reports (0.43.0); KCSCCE3/KCSCCL3 are in the 9B.14 tool since 0.59.0; remaining are the 9C.14 heavy-wall reference stress and the girth-weld residual profile for a circumferential flaw.',
             '2. **Remaining-life workflow (9.5.1)**: STEPs 1–7 are in saved assessments since 0.44.0 (fatigue, corrosion fatigue, SCC, HAC); remaining are the Level 3 assessment, 9.5.1.3 (VIII-3 KD-4) and the other 9F.5.2 laws.',
             '3. **Spheres**: KSTC, KSSCCL1/2 and KSSCCE1/2 are in the tool (0.45.0) and saved assessments/reports (0.46.0); KSSCCL3/KSSCCE3 are in the 9B.14 tool since 0.59.0; remaining are the 9D.7/9D.8 residual profiles. **Flat plates**: KPTC, KPSCL1 and KPSCE1/2 are in the tool (0.47.0) and saved assessments/reports (0.48.0); KPSCL2/KPSCE3 are in the 9B.14 tool since 0.59.0; remaining are the Table 9B.3 fits.',

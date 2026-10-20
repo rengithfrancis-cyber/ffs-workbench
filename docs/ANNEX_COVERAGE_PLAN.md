@@ -1,0 +1,78 @@
+# Annex 9A–9F coverage plan — owner decision of 19 October 2026
+
+**Decision.** The owner asked on 19 October 2026 to "cover all Annexes 9A–9F first". From 0.98.3 the increments close the
+annex inventory before the platform sequence (PE decisions and study/tool-run flags, administrator role, project membership,
+single sign-in, issuance) resumes at 0.99.0. Unambiguous defects and Codex review findings are still fixed as they arrive.
+Engineering qualification is not claimed by any of this work: every item stays "pending independent review" and every result
+stays `not_evaluated`.
+
+**What the inventory said at 1.81.0 (application 0.98.2).** 1,495 of the 1,652 inventoried items belong to Annexes 9A–9F.
+
+| Annex | Items | Implemented, review pending | Partial | Mapping pending | Not implemented | Reference only |
+|---|---|---|---|---|---|---|
+| 9A | 2 | 0 | 0 | 0 | 0 | 2 |
+| 9B | 600 | 20 | 164 | 263 | 150 | 3 |
+| 9C | 379 | 2 | 151 | 93 | 131 | 2 |
+| 9D | 153 | 0 | 80 | 27 | 35 | 11 |
+| 9E | 60 | 6 | 43 | 0 | 9 | 2 |
+| 9F | 301 | 4 | 76 | 134 | 85 | 2 |
+
+## What "covered" means (EDR-H38)
+
+An inventory item is covered when its status is **implemented, review pending** (or **reference only** for nomenclature,
+references and the 9A technical basis) and it carries a **coverage mode** that says how the code reproduces it:
+
+| Mode | Used for | What the product does |
+|---|---|---|
+| `calculation` | procedures and equations | computes the item with tests against the printed form, hand calculations and the source examples |
+| `rule_check` | notes, limits and applicability statements | checks the stated condition from the inputs and refuses or reports it with the clause |
+| `guidance` | general, scope, overview, data-requirement and alternative-source clauses | states the requirement at the point of use, records the engineer's declaration where one is called for, and prints it in the report |
+| `data` | tables | transcribed, hashed and checked data with its interpolation rule recorded |
+| `verification` | limit and check equations | used as a test of the transcribed data or of another equation, with the test named |
+| `figure` | figures | drawn by the product for the solution or workflow it describes, keyed to the figure number |
+
+A "partial" status stays only where part of a clause is deliberately out of scope by a recorded decision (for example Level 3
+Method C, Annex 9G); its "remaining" text names the decision. "Not implemented" and "mapping pending" are what this plan
+removes from Annexes 9A–9F. The modes are declared in `backend/ffs/coverage_map.py`, applied by
+`scripts/build_coverage_inventory.py`, and `tests/test_coverage_map.py` checks that every declared file and test exists.
+
+## Increments
+
+Each increment is bounded, adds its register entries, regenerates the inventory and gap analysis, freezes a manifest and
+republishes the register page. Counts are the 1.81.0 items the increment closes (clauses + equations + tables + figures).
+
+| Version | Increment | Closes | Scope |
+|---|---|---|---|
+| 0.98.3 | **Annex 9E complete; coverage framework** | 9E: 9 clauses, 32 equations | Coverage modes and the coverage map; 9E.1 applicability as recorded conditions on every COA result (declarations for 9E.1.2.1/9E.1.2.2, the taper and closure check of 9E.1.2.3, the residual-rotation statement of 9E.1.2.4, the moment-orientation check of 9E.1.2.5); the Eqs. 9E.4/9E.13/9E.25 linear form and the Annex 9B fourth-order equivalence (Eqs. 9B.4/9B.5); the through-wall load ratio from the Part 9 reference stress (9E.2.4) when a yield strength is given; the limit equations recorded as data checks. |
+| 0.98.4 | Stress analysis and surface correction (9B.1–9B.2, 9C.1–9C.2) | 9B: 18 clauses, 7 eq.; 9C: 29 clauses, 26 eq.; Figure 9C.1; Table 9B.1 | A stress-distribution module: Eqs. 9B.1/9B.2 and 9C.1/9C.2 (membrane and bending from a general distribution by integration), 9B.3–9B.6 and 9C.3–9C.6 (fourth-order polynomial, equivalents, net-section bending), 9B.7 (misalignment bending); surface correction factors 9C.7–9C.26 (longitudinal, circumferential and sphere through-wall fits; surface-crack methods (a)–(c)); the FAD-regions figure; the solution identifier scheme (9B.1.4/9C.1.5, Table 9B.1) and the alternate-source, approximation and "not included" clauses as guidance in the solution guide; 9B.2.1.3 multiple operating conditions tied to load cases. |
+| 0.98.5 | Plates (9B.3, 9C.3) | 9B.3: 19 clauses, 89 eq., Table 9B.3, Figures 9B.1–9B.6; 9C.3: 19 clauses, 13 eq. | Table 9B.3 fits for KPSCE2; KPSCE1 finite-width forms 9B.41/9B.42 and the note (d) shell modifications; every note's dimensional limit as a rule check; equations 9B.8–9B.96 and 9C.27–9C.40 mapped to functions and tests; the plate figures keyed. |
+| 0.98.6 | Plates with holes (9B.4, 9C.4) | 9B.4: 9 clauses, 60 eq., Figures 9B.7–9B.10; 9C.4: 9 clauses, 6 eq. | Equations 9B.97–9B.156 and 9C.41–9C.46 mapped; notes as rule checks; figures keyed. |
+| 0.98.7 | Cylinders I: through-wall and infinite-length (9B.5.1–9B.5.6, 9C.5.1–9C.5.6) | 9B.5 part; 9C.5 part | Eqs. 9B.157–9B.178 and 9C.47–9C.66 fully mapped (external-crack Pb sign of Eq. 9C.50 included); the remaining notes as rule checks; Figures 9B.11–9B.13. |
+| 0.98.8 | Cylinders II: surface, embedded and heavy wall (9B.5.7–9B.5.19, 9C.5.7–9C.5.19, 9C.14) | 9B.5 rest (23 eq.), 9C.5 rest (38 eq.), Tables 9C.3/9C.4 | KCSCCE2 long-crack interpolation (e); Eqs. 9B.179–9B.202 and 9C.67–9C.108 mapped; heavy-wall Tables 9C.3/9C.4 and outside cracks; the RCSCLE/RCSCCE branches 9C.5.12–9C.5.19 at their full domains; figures. |
+| 0.98.9 | Spheres (9B.6, 9C.6) | 9B.6: 19 clauses, 13 eq.; 9C.6: 19 clauses, 2 eq. | Eqs. 9B.203–9B.215 and 9C.109/9C.110 mapped; notes as rule checks; figures. |
+| 0.98.10 | Nozzles, rings, bars and bolts, fillet welds, elbows, sleeves, clad (9B.7–9B.13, 9C.7–9C.13) | 9B: 22 clauses, 45 eq.; 9C: 24 clauses, 13 eq. | Eqs. 9B.216–9B.260 and 9C.111–9C.123 mapped; the elbow route (cylinder solutions with the elbow stress basis), sleeve and clad pointers recorded as routes; figures. |
+| 0.98.11 | Weight functions (9B.14) | 2 clauses, 26 eq. | 9B.14.4 influence coefficients at any crack-front position; 9B.14.6 numerical integration methods; Eqs. 9B.261–9B.266 and 9B.281–9B.300 mapped. |
+| 0.98.12 | Annex 9D I: applicability, data, heat input, modifying factors, girth and seam welds | 9D.1–9D.6: 19 clauses, 12 eq., Table 9D.1 complete | 9D.1–9D.3 as guidance and declarations; heat input computed from Eqs. 9D.5/9D.6 (Table 9D.1 by process completed); 9D.2.7 alternative solutions and 9D.2.8 simulation results as recorded routes; Eqs. 9D.5–9D.13 and 9D.25–9D.27 mapped. |
+| 0.98.13 | Annex 9D II: tee joints, repairs, simulation, figures | 9D.11–9D.13: 3 clauses, 15 eq.; Figures 9D.1–9D.16 | Eqs. 9D.49–9D.63 mapped; repair welds for every component family (9D.12 beyond the cylinder seam flaw); the 9D.13 simplified simulation-based method; figures keyed. |
+| 0.98.14 | Annex 9F I: Charpy and fracture toughness (9F.2, 9F.3) | 14 clauses, 43 eq., Tables 9F.1 and 9F.3 | 9F.2.1 definition, 9F.2.3 transition-curve fit, 9F.2.4.1 Section VIII rules, 9F.2.4.4 Level 1 reference temperature (Eqs. 9F.30–9F.33), 9F.2.4.5 Part 12; 9F.3 parameters, J/CTOD/K conversions (Eqs. 9F.36–9F.43), sampling and testing guidance, J-R curves; the sub-size Charpy convention applied as the owner decides (EDR-D14). |
+| 0.98.15 | Annex 9F II: toughness estimation (9F.4) | 19 clauses, 58 eq., Tables and figures | 9F.4.3.4 T0 for modern Cr-Mo steels; 9F.4.6 in-service degradation; 9F.4.8 electroslag welds; 9F.4.9 toughness as a function of temperature; 9F.4.10 warm pre-stress; 9F.4.11 brittle-fracture toughness; 9F.4.13 J-R tearing (Method D link); Eqs. 9F.44–9F.133 mapped; overviews as guidance. |
+| 0.98.16 | Annex 9F III: crack growth laws and data (9F.5) | 26 clauses, 33 eq., Tables 9F.6 onward | Trilinear and bilinear, modified Forman, NASGRO, Collipriest and VIII-3 laws; the VIII-3, XI, RSE-M, BS 7910, pipeline and NASGRO data sets; HAC (B31.12, VIII-3) and SCC data; unit conversion 9F.5.7; Eqs. 9F.137–9F.178 mapped; figures. |
+| 0.98.17 | Annex 9A validation records; closure | 9A; Tables/Figures headings | A validation record per implemented method (the source example or hand benchmark, limits, independent checks) under the 9A-VALIDATION package; the annex "Tables" and "Figures" headings as data/figure indexes; inventory 2.0.0 with no "not implemented" or "mapping pending" item in 9A–9F; gap analysis and register updated. |
+
+Seventeen increments were planned because the families differ in size; an increment may split when it exceeds a day's
+work, as 0.33.0–0.36.0 did, without changing the exit criteria.
+
+## Exit criteria
+
+1. Every Annex 9A–9F entry is implemented pending review, reference only, or partial by a recorded decision.
+2. Every equation carries a coverage mode, a file and a named test.
+3. `docs/PART9_GAP_ANALYSIS.md` shows the annex totals with zero "not implemented" and zero "mapping pending".
+4. The engineering decisions register names every interpretation the program introduced, and the owner's open decisions
+   (sub-size Charpy EDR-D14, outside-surface datum, Figure 9.19 note 3) are either taken or carried as partial by decision.
+5. Nothing claims qualification: reports keep the qualification block, results keep `not_evaluated`.
+
+## Interaction with the enterprise gates
+
+The E0–E6 gates ([ENTERPRISE_SAAS_OBJECTIVES.md](ENTERPRISE_SAAS_OBJECTIVES.md)) stand. E-01 and E-03 are delivered pending
+review; E-04 has its first increment; the remaining platform increments are deferred, not cancelled. The hosted evaluation
+stays at 0.97.1 until the owner adds a second approver (see [REVIEW_FIXES_0981_INCREMENT.md](REVIEW_FIXES_0981_INCREMENT.md)).

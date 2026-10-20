@@ -10,7 +10,11 @@
 
 **Commercial planning — 19 October 2026:** competitive landscape and go-to-market strategy written at the owner's request ([GTM_STRATEGY.md](GTM_STRATEGY.md)); it follows the E0–E6 gates and changes no engineering scope.
 
-**Latest frozen implementation — 0.98.2:** Home templates card refresh — GitHub CI on 0.98.1 caught a 0.95.0 race where Home rendered before a template reload answered ([TEMPLATES_REFRESH_0982_INCREMENT.md](TEMPLATES_REFRESH_0982_INCREMENT.md)). The planned sequence shifts by one: 0.98.3 PE decisions and study/tool-run flags, 0.98.4 administrator role, 0.98.5 project membership, 0.98.6 single sign-in, 0.99.0 issuance.
+**Annex coverage first — owner decision 19 October 2026:** cover Annexes 9A–9F before the platform increments. The sequence is [ANNEX_COVERAGE_PLAN.md](ANNEX_COVERAGE_PLAN.md) (0.98.3 Annex 9E … 0.98.17 Annex 9A validation records); the platform sequence (PE decisions and study/tool-run flags, administrator role, project membership, single sign-in, issuance) resumes at 0.99.0. Defects and Codex findings are still fixed as they arrive.
+
+**Latest frozen implementation — 0.98.3:** Annex 9E complete coverage and the coverage framework ([ANNEX9E_COVERAGE_0983_INCREMENT.md](ANNEX9E_COVERAGE_0983_INCREMENT.md), EDR-H38/C104/C105): coverage modes in the inventory, the 9E.1 conditions on every COA result, Annex 9B stress forms and the computed through-wall Lr. Next: 0.98.4, the 9B.1–9B.2 and 9C.1–9C.2 stress analysis and surface-correction clauses.
+
+**0.98.2:** Home templates card refresh — GitHub CI on 0.98.1 caught a 0.95.0 race where Home rendered before a template reload answered ([TEMPLATES_REFRESH_0982_INCREMENT.md](TEMPLATES_REFRESH_0982_INCREMENT.md)). The planned sequence shifts by one: 0.98.3 PE decisions and study/tool-run flags, 0.98.4 administrator role, 0.98.5 project membership, 0.98.6 single sign-in, 0.99.0 issuance.
 
 **0.98.1:** Codex review fixes R-06 (author attribution written in the save's transaction; unattributed records saved after accounts existed fail closed) and R-07 (single sign-in design verifies the ALB-signed header with the ALB key; three-layer logout) ([REVIEW_FIXES_0981_INCREMENT.md](REVIEW_FIXES_0981_INCREMENT.md)). Owner action before upgrading the hosted evaluation: add a second approver (the owner cannot self-accept and the PEs are reviewers). Next: 0.98.2 PE decisions D-1–D-4 and study/tool-run flags, 0.98.3 administrator role, 0.98.4 project membership, 0.98.5 single sign-in, 0.99.0 issuance.
 

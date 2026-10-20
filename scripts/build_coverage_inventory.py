@@ -5,12 +5,16 @@ engineering rules or establish that an indexed procedure has been validated.
 Run from the project root. The source PDF itself is never copied into web assets.
 """
 from collections import Counter
+from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
 import re
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from backend.ffs.coverage_map import COVERAGE, default_mode  # noqa: E402  (0.98.3: coverage modes, docs/ANNEX_COVERAGE_PLAN.md)
 TEXT = ROOT/'.work/references/API 579-ASME-FFS-1_2021.txt'
 PDF = ROOT/'API 579-ASME-FFS-1_2021.pdf'
 SOURCE_HASH = '1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66'
@@ -594,6 +598,11 @@ def main():
             row.update(implementation_status='partial',implementation_files=['backend/ffs/engine.py'],
                        remaining='Endpoint M/N, polynomial superposition and G2-G4 closed forms evaluated at base/edge only; checked against independent weight-function integration. General crack-front positions (9B.14.4) and engineering qualification remain.')
             row['validation_evidence']=['tests/test_pressure_solution.py','docs/CLAUDE_REVIEW_0150.md']
+        # 0.98.3: the coverage map names how each covered item is reproduced (mode, files, tests); unnamed rows get the mode
+        # their status and kind imply. Modes never raise a status above what the map or the rules above gave.
+        if row['id'] in COVERAGE:
+            row.update(deepcopy(COVERAGE[row['id']]))
+        row['coverage_mode']=row.get('coverage_mode') or default_mode(row)
         row['dependencies']=['SOURCE-QUALIFICATION']
         if area=='9B':row['dependencies'].append('matching 9C reference stress and Part 9 applicability')
         if area in ('9B','9C','9D','9E','9F'):row['dependencies'].append('Part 9 input classification, method selection and assessment workflow')
@@ -605,8 +614,9 @@ def main():
     entries=sorted(items.values(),key=lambda r:(list(AREAS).index(r['area']),r['pdf_pages'][0],r['kind'],r['source_id']))
     summary={area:{'pdf_pages':list(bounds),'items':sum(r['area']==area for r in entries),
                    'kinds':dict(Counter(r['kind'] for r in entries if r['area']==area)),
-                   'statuses':dict(Counter(r['implementation_status'] for r in entries if r['area']==area))} for area,bounds in AREAS.items()}
-    document={'id':'api-579-2021-part9-af-coverage','version':'1.81.0','application_version':'0.98.2','engine_version':'0.44.0',
+                   'statuses':dict(Counter(r['implementation_status'] for r in entries if r['area']==area)),
+                   'coverage_modes':dict(Counter(r['coverage_mode'] for r in entries if r['area']==area and r['coverage_mode']))} for area,bounds in AREAS.items()}
+    document={'id':'api-579-2021-part9-af-coverage','version':'1.82.0','application_version':'0.98.3','engine_version':'0.44.0',
               'source':{'filename':PDF.name,'sha256':SOURCE_HASH,'pdf_pages':1478,'publication_status':'unverified','owner_response':'Publication status unknown'},
               'scope':'All Part 9 and Annexes 9A–9F; mandatory dependencies are tracked, not silently excluded.',
               'inventory_status':'source_identifiers_enumerated_engineering_rule_mapping_in_progress',

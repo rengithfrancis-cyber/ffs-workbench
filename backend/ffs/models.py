@@ -655,8 +655,23 @@ class CharacterizationInput(BaseModel):
         return self
 
 
+class CoaStressDistribution(BaseModel):
+    """Annex 9B through-wall stress distribution for the COA (9E.2.x.2): linear [σ0, σ1] (σ0 + σ1·x/t, x from the inside surface)
+    or fourth-order [σ0 … σ4] (Eq. 9B.3), replaced by its equivalent membrane and bending stresses (Eqs. 9B.4/9B.5)."""
+    model_config = ConfigDict(extra='forbid')
+    form: Literal['linear', 'fourth_order']
+    coefficients: list[Number]
+
+    @model_validator(mode='after')
+    def check_length(self):
+        expected = 2 if self.form == 'linear' else 5
+        if len(self.coefficients) != expected:
+            raise ValueError(f'The {self.form} distribution takes {expected} coefficients (σ0 … σ{expected-1}).')
+        return self
+
+
 class CrackOpeningAreaRequest(BaseModel):
-    """Through-wall longitudinal or circumferential crack in a cylinder, Annex 9E.2.1/9E.2.2 (any consistent units)."""
+    """Through-wall crack in a cylinder or sphere, Annex 9E.2.1–9E.2.3 (any consistent units), with the 9E.1 conditions."""
     model_config = ConfigDict(extra='forbid')
     unit_system: Literal['US', 'SI']
     orientation: Literal['longitudinal', 'circumferential', 'sphere_meridional'] = 'longitudinal'
@@ -664,18 +679,27 @@ class CrackOpeningAreaRequest(BaseModel):
     thickness: Positive
     half_length: Positive
     modulus: Positive
-    moment: Number = 0.0  # net-section bending moment for circumferential cracks (lbf·in or N·mm)
+    moment: Number = 0.0  # net-section bending moment for circumferential cracks (lbf·in or N·mm); positive opens the crack (9E.1.2.5)
     pressure: Nonnegative = 0.0
     membrane: Number = 0.0
     bending: Number = 0.0
+    stress_distribution: CoaStressDistribution | None = None   # alternative to membrane/bending (9E.2.x.2, Annex 9B)
     load_ratio: Annotated[float, Field(ge=0, le=1.2, allow_inf_nan=False)] | None = None
     load_ratio_source: str = Field(default='', max_length=2000)
+    yield_strength: Positive | None = None                     # computes the through-wall Lr from the Part 9 reference stress (9E.2.4)
+    remote_from_discontinuity: bool | None = None              # 9E.1.2.1 declaration
+    mean_properties: bool | None = None                        # 9E.1.2.2 declaration
+    residual_rotation: str = Field(default='', max_length=2000)  # 9E.1.2.4 engineer's evaluation
     source: str = Field(default='', max_length=2000)
 
     @model_validator(mode='after')
-    def check_moment(self):
+    def check_inputs(self):
         if self.orientation != 'circumferential' and self.moment != 0:
             raise ValueError('A global bending moment applies only to circumferential cracks (9E.2.2.3).')
+        if self.stress_distribution is not None and (self.membrane or self.bending):
+            raise ValueError('Enter either the membrane and bending stresses or an Annex 9B stress distribution, not both (9E.2.x.2).')
+        if self.load_ratio is not None and self.yield_strength is not None:
+            raise ValueError('Enter either the through-wall load ratio with its basis or a yield strength for the computed Lr (9E.2.4), not both.')
         return self
 
 
