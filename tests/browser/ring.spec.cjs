@@ -13,6 +13,7 @@ test('ring-stiffened cylinder tool covers one and two cracks with Table 9B.21, F
   expect(r.body.solution).toBe('KRCSCCL1 / RRCSCCL1');
   await expect(page.locator('#rg-figure')).toHaveAttribute('data-figure','9B.28(a)');
   await expect(page.locator('#rg-result svg.fad-figure')).toHaveCount(1);
+  await expect(page.locator('[data-rg-limit="9B.9.1.2(c)(1)"]')).toContainText('satisfied');   // 0.98.11: the printed notes are listed
   const one=r.body.points[0];
 
   await page.locator('#rg-cracks').selectOption('both');

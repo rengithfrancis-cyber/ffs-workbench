@@ -22,7 +22,7 @@ from .fad import fad_ordinate
 from .interaction_table import InteractionUnavailable, lookup_xi
 from .plate import newman_raju, plate_reference, width_factor
 
-CALCULATOR_VERSION = '1.1.0'
+CALCULATOR_VERSION = '1.2.0'   # 1.2.0 (0.98.11): the printed notes of 9B.12.1.2/9C.12.1.2 listed and the 9B.12.2/9C.12.1.3 general lists carried with every result
 DATASET = ('table_9b_22_2021.json', '17c159003fa5c8ace480fdccc4b7aa733b39378d760693d5c66639b73af399c0')
 
 
@@ -33,6 +33,33 @@ def _parameters():
     if hashlib.sha256(raw).hexdigest() != expected:
         raise ValueError('Table 9B.22 dataset integrity check failed.')
     return json.loads(raw)['parameters']
+
+
+def _limit(clause, condition, value, satisfied, note=''):
+    return {'clause': clause, 'condition': condition, 'value': value, 'satisfied': bool(satisfied), 'note': note}
+
+
+def solution_limits(spec):
+    """The printed notes of 9B.12.1.2 and 9C.12.1.2 evaluated for the inputs (0.98.11)."""
+    t, a, c = spec.thickness, spec.depth, spec.half_length
+    rw, alpha, length = spec.weld_toe_radius, spec.weld_angle, spec.attachment_length
+    return [_limit('9B.12.1.2(a)', 'component and crack geometry of Figure 9B.33', None, True, 'drawn with the result'),
+            _limit('9B.12.1.2(b)(1)', '0 < a/t < 1.0 (evaluated for a/t ≤ 0.8 as the paired 9B.3.4.1 solution, EDR-C69)', a/t, 0 < a/t <= 0.8 + 1e-12),
+            _limit('9B.12.1.2(b)(2)', '0 < a/c ≤ 1.0', a/c, 0 < a/c <= 1 + 1e-12),
+            _limit('9B.12.1.2(b)(3)', '0.01 ≤ rw/t ≤ 0.07', rw/t, 0.01 - 1e-12 <= rw/t <= 0.07 + 1e-12),
+            _limit('9B.12.1.2(b)(4)', 'π/6 ≤ α ≤ π/3', alpha, math.pi/6 - 1e-9 <= alpha <= math.pi/3 + 1e-9),
+            _limit('9B.12.1.2(b)(5)', '0.16 ≤ L/t ≤ 4.0', length/t, 0.16 - 1e-12 <= length/t <= 4.0 + 1e-12),
+            _limit('9B.12.1.2(c)', 'σm and σb from strength-of-materials equations for the uncracked section', (spec.membrane_stress, spec.bending_stress), True, 'entered by the engineer'),
+            _limit('9C.12.1.1 / 9C.12.1.2(b)', 'the 9C.3.4.1 reference stress with the equivalent Pm and Pb per 9C.2.2.3; the weld-toe concentration is not applied to σref (EDR-C68)',
+                   spec.restraint, True)]
+
+
+GENERAL_SOLUTION = [   # 9B.12.2 / 9C.12.1.3: tee-junction fillet welds in pressurized components, the solutions the code lists for σ(x) of the uncracked junction
+    {'junction': 'Flat plate tee junctions', 'solutions': ['KPTC', 'KPSCE3', 'KPECL', 'KPECE2'], 'implemented': ['KPTC', 'KPSCE3', 'KPECL', 'KPECE2']},
+    {'junction': 'Longitudinal tee junctions in cylinders', 'solutions': ['KCTCL', 'KCSCLL3', 'KCSCLE3', 'KCECLL', 'KCECLE'], 'implemented': ['KCTCL', 'KCSCLL3', 'KCSCLE3', 'KCECLL', 'KCECLE']},
+    {'junction': 'Circumferential tee junctions in cylinders', 'solutions': ['KCTCC1', 'KCTCC2', 'KCSCCL3', 'KCSCCE3', 'KCECCL', 'KCECCE'],
+     'implemented': ['KCTCC1', 'KCTCC2', 'KCSCCL3', 'KCSCCE3', 'KCECCL', 'KCECCE']},
+    {'junction': 'Circumferential tee junctions in spheres', 'solutions': ['KSTC', 'KSSCCL3', 'KSECCL', 'KSECCE'], 'implemented': ['KSTC', 'KSSCCL3', 'KSECCL', 'KSECCE']}]
 
 
 def mk_factor(point, kind, a, c, t, rw, alpha, length):
@@ -145,7 +172,7 @@ def fillet(spec):
               'weld toe) and applied through Mkm·Mm and Mkb·Mb, the same operators as the primary stress (EDR-C67/C87); a uniform value acts through Mkm·Mm.'),
              'The stresses σm and σb are determined from strength-of-materials equations for the uncracked section (9B.12.1.2(c)); the workbench does not compute them.',
              'Applicability, load classification, toughness basis and engineering review are not established by this calculator.']
-    return {'calculator_version': CALCULATOR_VERSION, 'solution': 'KFWSCE1 / RFWSCE1', 'k_equation': '9B.250', 'q': q, 'fw': fw,
+    return {'calculator_version': CALCULATOR_VERSION, 'solution': 'KFWSCE1 / RFWSCE1', 'limits': solution_limits(spec), 'general_solution': GENERAL_SOLUTION, 'k_equation': '9B.250', 'q': q, 'fw': fw,
             'a_over_t': a/t, 'a_over_c': a/c, 'rw_over_t': rw/t, 'l_over_t': length/t, 'weld_angle': alpha,
             'c_over_w': (c/w if w else None), 'points': points,
             'k_unit': 'MPa√m' if si else 'psi√in', 'stress_unit': 'MPa' if si else 'psi', 'length_unit': 'mm' if si else 'in',

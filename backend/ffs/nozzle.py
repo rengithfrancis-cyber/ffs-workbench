@@ -18,18 +18,43 @@ import math
 from .fad import fad_ordinate
 from .interaction_table import InteractionUnavailable, lookup_xi
 
-CALCULATOR_VERSION = '1.0.1'
+CALCULATOR_VERSION = '1.1.0'   # 1.1.0 (0.98.11): the printed notes listed with every result; the 9B.8.3 lists name the weight-function solutions as implemented
 B_CONSTANT = {'sphere': 2.0, 'cylinder': 2.7, 'plate': 3.3}            # Eqs. 9B.220-9B.222
 B_EQUATION = {'sphere': '9B.220', 'cylinder': '9B.221', 'plate': '9B.222'}
 # 9B.8.3 / 9C.8.3: solutions the code lists for the other crack locations of Figure 9B.26, and whether the workbench implements them.
 GENERAL_SOLUTION = [
     {'cracks': 'A', 'location': 'Nozzle neck or branch, circumferential', 'solutions': ['KCTCC1', 'KCTCC2', 'KCSCCL3', 'KCSCCE3', 'KCECCL', 'KCECCE'],
-     'implemented': ['KCTCC1', 'KCTCC2', 'KCECCL', 'KCECCE']},
+     'implemented': ['KCTCC1', 'KCTCC2', 'KCSCCL3', 'KCSCCE3', 'KCECCL', 'KCECCE']},
     {'cracks': 'B', 'location': 'Nozzle neck or branch, longitudinal', 'solutions': ['KCTCL', 'KCSCLL3', 'KCSCLE3', 'KCECLL', 'KCECLE'],
-     'implemented': ['KCTCL', 'KCECLL', 'KCECLE']},
-    {'cracks': 'D and F', 'location': 'Shell or run pipe', 'solutions': ['KPTC', 'KPSCE3', 'KPECL', 'KPECE2'], 'implemented': ['KPTC', 'KPECL', 'KPECE2']},
-    {'cracks': 'E and C', 'location': 'Shell or run pipe', 'solutions': ['KPTC', 'KPSCE3', 'KPECL', 'KPECE2'], 'implemented': ['KPTC', 'KPECL', 'KPECE2']},
+     'implemented': ['KCTCL', 'KCSCLL3', 'KCSCLE3', 'KCECLL', 'KCECLE']},
+    {'cracks': 'D and F', 'location': 'Shell or run pipe', 'solutions': ['KPTC', 'KPSCE3', 'KPECL', 'KPECE2'], 'implemented': ['KPTC', 'KPSCE3', 'KPECL', 'KPECE2']},
+    {'cracks': 'E and C', 'location': 'Shell or run pipe', 'solutions': ['KPTC', 'KPSCE3', 'KPECL', 'KPECE2'], 'implemented': ['KPTC', 'KPSCE3', 'KPECL', 'KPECE2']},
     {'cracks': 'G', 'location': 'Inside corner', 'solutions': ['KNCC1', 'KNCC2'], 'implemented': ['KNCC1', 'KNCC2']}]
+
+
+def _limit(clause, condition, value, satisfied, note=''):
+    return {'clause': clause, 'condition': condition, 'value': value, 'satisfied': bool(satisfied), 'note': note}
+
+
+def solution_limits(spec, reference):
+    """The printed notes of 9B.8.1.2/9B.8.2.2 and 9C.8.1.2/9C.8.2.2 evaluated for the inputs (0.98.11)."""
+    a, t, tn = spec.depth, spec.thickness, spec.nozzle_thickness
+    membrane = spec.loading == 'membrane'
+    out = [_limit('9B.8.1.2(a) / 9B.8.2.2(a)', 'crack G of Figure 9B.26; component and crack geometry of Figure 9B.27', None, True, 'drawn with the result')]
+    if membrane:
+        out += [_limit('9B.8.1.2(b)', 'ktn = σmax/σnom, the theoretical stress concentration factor at the corner (Eq. 9B.223)', spec.scf, spec.scf >= 1, 'entered by the engineer'),
+                _limit('9B.8.1 (no printed limits)', 'a/t and a/tn against the KNCC2 limits of 9B.8.2.2(b) for information', max(a/t, a/tn), True,
+                       'exceeds the KNCC2 range' if (a/t > 0.5 or a/tn > 0.5) else 'within the KNCC2 range')]
+    else:
+        out += [_limit('9B.8.2.2(b)(1)', '0 ≤ a/t ≤ 0.5', a/t, 0 <= a/t <= 0.5 + 1e-12),
+                _limit('9B.8.2.2(b)(2)', '0 ≤ a/tn ≤ 0.5', a/tn, 0 <= a/tn <= 0.5 + 1e-12),
+                _limit('9B.8.2.2(b)(3)', 'φ = π/4 (the bisector)', 'bisector', True, 'one crack-front point'),
+                _limit('9B.8.2.2(c)', 'σ(x) = σ0 + σ1x + σ2x² + σ3x³ along the bisector, x not normalised (Eq. 9B.225)', spec.loading, True, 'supplied by the engineer')]
+    out += [_limit('9C.8.1.2(b) / 9C.8.2.2(b)', 'Pm is the primary membrane stress at the nozzle; the stress concentration is neglected in σref (localized)',
+                   reference['pm_basis'], True, 'Eq. 9C.4 equivalent membrane for the cubic form (EDR-C55)' if not membrane else ''),
+            _limit('9C.8.1.1', 'Eqs. 9C.111–9C.113 with rn = (dn − tn)/2 (dn between the wall mid-planes, EDR-C53)', reference['rn'], reference['net_area'] > 0,
+                   'net area positive')]
+    return out
 
 
 def b_exponent(shell, tn, dn):
@@ -158,7 +183,7 @@ def nozzle(spec):
               'Crack-face pressure pc is added to the stress in K (Eqs. 9B.216/9B.224); it is not part of Pm for the reference stress.',
               'The stress at the corner must come from a stress analysis of the uncracked nozzle (9B.8.3); the workbench does not compute it.',
               'Applicability, load classification, toughness basis and engineering review are not established by this calculator.']
-    return {'calculator_version': CALCULATOR_VERSION, 'solution': solution, 'loading': spec.loading, 'shell': spec.shell, 'k_equation': k_equation,
+    return {'calculator_version': CALCULATOR_VERSION, 'solution': solution, 'limits': solution_limits(spec, reference), 'loading': spec.loading, 'shell': spec.shell, 'k_equation': k_equation,
             'a_over_t': a/t, 'a_over_tn': a/tn, 'points': points,
             'k_unit': 'MPa√m' if si else 'psi√in', 'stress_unit': 'MPa' if si else 'psi', 'length_unit': 'mm' if si else 'in',
             'reference_stress': reference, 'lr': lr, 'lr_max': spec.lr_max, 'fad_status': status, 'governing_point': governing,

@@ -578,3 +578,93 @@ declare('table', ['9B.16', '9B.17', '9B.18', '9B.19', '9B.20'], 'data', ['backen
 declare('figure', ['9B.21', '9B.22', '9B.23'], 'figure', ['backend/figures.py'], [_SP_API], 'Drawn for the sphere tool and saved assessments. ' + _SP_REVIEW)
 declare('figure', ['9B.24', '9B.25'], 'figure', ['backend/figures.py'], [_TSP + 'ApiAndFigureTests::test_embedded_sphere_figures_9b24_9b25_and_versions'],
         'Drawn for the embedded-crack tool when the component is a sphere (0.98.10); the Figure 9B.4 re-characterization is stated in the drawing. ' + _SP_REVIEW)
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Annex 9B.7–9B.13 and 9C.7–9C.13 — nozzles, ring-stiffened cylinders, bars and bolts, fillet welds, elbows, sleeves and clad
+# (0.98.11; docs/ATTACHMENTS_09811_INCREMENT.md)
+# ---------------------------------------------------------------------------------------------------------------------
+_NZ = ['backend/ffs/nozzle.py', 'backend/ffs/nozzle_engine.py']
+_RG = ['backend/ffs/ring.py', 'backend/ffs/ring_engine.py']
+_BR = ['backend/ffs/bar.py', 'backend/ffs/bar_engine.py']
+_FW = ['backend/ffs/fillet.py', 'backend/ffs/fillet_engine.py']
+_GS = ['backend/ffs/general_solutions.py', 'backend/ffs/solution_guide.py']
+_TAT = 'tests/test_attachments_coverage.py::'
+_AT_REVIEW = 'Independent review of the implementation remains.'
+_GS_TESTS = [_TAT + 'GeneralClausesTests::test_every_listed_identifier_is_in_table_9b_1_and_the_pairs_match', _TAT + 'GeneralClausesTests::test_guide_states_the_general_clauses_and_the_api_versions']
+declare('clause', ['9B.7', '9C.7'], 'guidance', _GS, _GS_TESTS,
+        'Stated in the solution guide: the cylinder solutions apply to elbows and pipe bends with the stress at the crack from the bend geometry and loads; no elbow-specific solution (references [48]/[23]) is built in (EDR-C122). ' + _AT_REVIEW)
+declare('clause', ['9B.8.3', '9C.8.3'], 'guidance', _GS + ['backend/ffs/nozzle.py'], _GS_TESTS + [_TAT + 'LimitsTests::test_nozzle_limits_for_both_forms'],
+        'The crack A–G lists of Figure 9B.26 stated with the nozzle result and the solution guide; every listed identifier is in Table 9B.1 and implemented (EDR-C122). ' + _AT_REVIEW)
+declare('clause', ['9B.10', '9C.10'], 'guidance', _GS, _GS_TESTS,
+        'The crack A/B lists for sleeve-reinforced cylinders (Figure 9B.29) stated in the solution guide; every listed identifier is implemented (EDR-C122). ' + _AT_REVIEW)
+declare('clause', ['9B.12.2', '9C.12.1.3'], 'guidance', _GS + ['backend/ffs/fillet.py', 'backend/ffs/engine.py'], _GS_TESTS + [_TAT + 'LimitsTests::test_fillet_limits_and_general_lists',
+        'tests/test_solution_guide.py::GuideTests::test_fillet_tee_joint_lists_both_routes_side_by_side'],
+        'The tee-junction lists stated with the fillet-weld result and the solution guide, and offered as assessment routes (tee_junction declarations, 9B.12.2(a)–(d)); every listed identifier is implemented (EDR-C122). ' + _AT_REVIEW)
+declare('clause', ['9B.13', '9C.13'], 'guidance', _GS + ['backend/ffs/weight_function.py'], _GS_TESTS,
+        'Stated in the solution guide: the 25 % modulus condition, the numerical route beyond it and the weight-function solutions for the thermal interface gradient; the listed KPSCE3/KCSCLL3/KCSCLE3/KSSCCL3/KSSCCE3 are the weight-function tool families (EDR-C122). ' + _AT_REVIEW)
+declare('clause', ['9B.8.1', '9B.8.1.1', '9B.8.2', '9B.8.2.1'], 'calculation', _NZ, ['tests/test_nozzle.py::NozzleTest::test_kncc1_by_hand', 'tests/test_nozzle.py::NozzleTest::test_kncc1_against_kncc2',
+                                                                               'tests/test_nozzle.py::NozzleTest::test_kncc2_by_hand_and_reference_stress'],
+        'KNCC1 (Eqs. 9B.216–9B.223 at the bisector and the wall surfaces) and KNCC2 (Eqs. 9B.224/9B.225) for the corner crack G, by hand (EDR-C53–C56). ' + _AT_REVIEW)
+declare('clause', ['9B.8.1.2', '9B.8.2.2'], 'rule_check', _NZ, [_TAT + 'LimitsTests::test_nozzle_limits_for_both_forms', 'tests/test_nozzle.py::NozzleTest::test_limits_and_refusals'],
+        'Notes listed with every result: the figures, ktn (Eq. 9B.223), the KNCC2 limits a/t, a/tn ≤ 0.5 and φ = π/4 (refused beyond) and the cubic stress form; KNCC1 prints no limits and the KNCC2 range is reported for information. ' + _AT_REVIEW)
+declare('clause', ['9B.9.1', '9B.9.1.1', '9B.9.2', '9B.9.2.1'], 'calculation', _RG, ['tests/test_ring.py::RingSolutionTest::test_k_and_reference_by_hand', 'tests/test_ring.py::RingTableTest::test_interpolation',
+                                                                               'tests/test_ring.py::RingSolutionTest::test_external_ring_vacuum'],
+        'KRCSCCL1/KRCSCCL2 (Eqs. 9B.226/9B.227) with Table 9B.21 Mp, internal ring under pressure and the 9B.9.1.2(f) external-ring vacuum reading (EDR-C63, EDR-C77). ' + _AT_REVIEW)
+declare('clause', ['9B.9.1.2', '9B.9.2.2'], 'rule_check', _RG, [_TAT + 'LimitsTests::test_ring_limits_internal_and_external', 'tests/test_ring.py::RingSolutionTest::test_refusals_and_notes'],
+        'Notes (a)–(f) listed with every result: a/t and Ar/t² refused beyond, Ri/t clamped to 10–300 as printed, the fillet-weld effect included, the internal and external configurations. ' + _AT_REVIEW)
+declare('clause', ['9B.11.1', '9B.11.1.1', '9B.11.2', '9B.11.2.1', '9B.11.3', '9B.11.3.1', '9B.11.4', '9B.11.4.1'], 'calculation', _BR,
+        ['tests/test_bar.py::BarTest::test_factors_by_hand', 'tests/test_bar.py::BarTest::test_limits_against_known_solutions', 'tests/test_bar.py::BarTest::test_force_moment_and_limits'],
+        'KBSCL (Eqs. 9B.228–9B.233), KBSCS (9B.234–9B.239), KBSCC (9B.240–9B.246) and KBSC (9B.247–9B.249), by hand and against known limits (EDR-C58–C60). ' + _AT_REVIEW)
+declare('clause', ['9B.11.1.2', '9B.11.2.2', '9B.11.3.2', '9B.11.4.2'], 'rule_check', _BR, [_TAT + 'LimitsTests::test_bar_and_bolt_limits', 'tests/test_bar.py::BarTest::test_force_moment_and_limits'],
+        'Notes listed with every result: the figures, the ζ ranges (refused beyond), the F/M stress equations and the bolt notes (UNF, thread effect, bar use). ' + _AT_REVIEW)
+declare('clause', ['9B.12.1', '9B.12.1.1'], 'calculation', _FW, ['tests/test_fillet.py::FilletSolutionTest::test_mk_by_hand', 'tests/test_fillet.py::FilletSolutionTest::test_k_equation_and_physics'],
+        'KFWSCE1 (Eq. 9B.250 with the Mk factors of Eqs. 9B.251–9B.260 and Table 9B.22 at both points), by hand (EDR-B18, EDR-C67–C69). ' + _AT_REVIEW)
+declare('clause', ['9B.12.1.2'], 'rule_check', _FW, [_TAT + 'LimitsTests::test_fillet_limits_and_general_lists', 'tests/test_fillet.py::FilletSolutionTest::test_limits_and_refusals'],
+        'Notes (a)–(c) listed with every result; a/c, rw/t, α and L/t refused beyond as printed and a/t ≤ 0.8 as the paired plate solution (EDR-C69). ' + _AT_REVIEW)
+declare('clause', ['9C.8.1', '9C.8.1.1', '9C.8.2', '9C.8.2.1'], 'calculation', _NZ, ['tests/test_nozzle.py::NozzleTest::test_kncc2_by_hand_and_reference_stress'],
+        'RNCC1/RNCC2 by Eqs. 9C.111–9C.113 with Pm entered or the Eq. 9C.4 equivalent membrane of the cubic stress (EDR-C55). ' + _AT_REVIEW)
+declare('clause', ['9C.8.1.2', '9C.8.2.2'], 'rule_check', _NZ, [_TAT + 'LimitsTests::test_nozzle_limits_for_both_forms'],
+        'Notes listed: the figures and the Pm basis with the stress concentration neglected in σref. ' + _AT_REVIEW)
+declare('clause', ['9C.9.1', '9C.9.1.1', '9C.9.2', '9C.9.2.1'], 'calculation', _RG, ['tests/test_ring.py::RingSolutionTest::test_k_and_reference_by_hand', 'tests/test_ring.py::RingSolutionTest::test_vacuum_reference_zero_hoop_with_nonzero_mean_axial_stress'],
+        'RRCSCCL1/RRCSCCL2 by the 9C.5.8.1 reference stress with the equivalent Pm/Pb of Eqs. 9C.114/9C.115 (EDR-C77 for the vacuum configuration). ' + _AT_REVIEW)
+declare('clause', ['9C.9.1.2', '9C.9.2.2'], 'rule_check', _RG, [_TAT + 'LimitsTests::test_ring_limits_internal_and_external'],
+        'Notes listed: the figure and the surface-stress basis of Pm and Pb. ' + _AT_REVIEW)
+declare('clause', ['9C.11.1', '9C.11.1.1', '9C.11.2', '9C.11.2.1', '9C.11.3', '9C.11.3.1', '9C.11.4', '9C.11.4.1'], 'calculation', _BR, ['tests/test_bar.py::BarTest::test_reference_stress_by_hand'],
+        'RBSCL (Eqs. 9C.116–9C.120), RBSCS (9C.121–9C.123), RBSCC as the equivalent straight-front crack and RBSC with Rth, by hand. ' + _AT_REVIEW)
+declare('clause', ['9C.11.1.2', '9C.11.2.2', '9C.11.3.2', '9C.11.4.2'], 'rule_check', _BR, [_TAT + 'LimitsTests::test_bar_and_bolt_limits'],
+        'Notes listed: the figures, the F/M stress equations and the equivalent-flaw statements. ' + _AT_REVIEW)
+declare('clause', ['9C.12.1', '9C.12.1.1'], 'calculation', _FW, ['tests/test_fillet.py::FilletSolutionTest::test_k_equation_and_physics'],
+        'RFWSCE1 by the 9C.3.4.1 reference stress with the entered Pm and Pb; the weld-toe concentration is not applied to σref (EDR-C68). ' + _AT_REVIEW)
+declare('clause', ['9C.12.1.2'], 'rule_check', _FW, [_TAT + 'LimitsTests::test_fillet_limits_and_general_lists'], 'Notes listed: the figure and the Pm/Pb basis. ' + _AT_REVIEW)
+declare('equation', [f'9B.{n}' for n in range(216, 224)], 'calculation', _NZ, ['tests/test_nozzle.py::NozzleTest::test_kncc1_by_hand', 'tests/test_nozzle.py::NozzleTest::test_kncc1_against_kncc2'],
+        'KNCC1: Mf, Mb, kta with B by shell type and ktn, by hand. ' + _AT_REVIEW)
+declare('equation', ['9B.224', '9B.225'], 'calculation', _NZ, ['tests/test_nozzle.py::NozzleTest::test_kncc2_by_hand_and_reference_stress'], 'KNCC2 cubic form, by hand. ' + _AT_REVIEW)
+declare('equation', ['9B.226', '9B.227'], 'calculation', _RG, ['tests/test_ring.py::RingSolutionTest::test_k_and_reference_by_hand'], 'K = p·Mp·√(πa) with Table 9B.21. ' + _AT_REVIEW)
+declare('equation', [f'9B.{n}' for n in range(228, 250)], 'calculation', _BR, ['tests/test_bar.py::BarTest::test_factors_by_hand', 'tests/test_bar.py::BarTest::test_force_moment_and_limits'],
+        'Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. ' + _AT_REVIEW)
+declare('equation', [f'9B.{n}' for n in range(250, 261)], 'calculation', _FW, ['tests/test_fillet.py::FilletSolutionTest::test_mk_by_hand', 'tests/test_fillet.py::FilletSolutionTest::test_k_equation_and_physics'],
+        'KFWSCE1 with the Mkm/Mkb factors of Table 9B.22 at both points, by hand. ' + _AT_REVIEW)
+declare('equation', ['9C.111', '9C.112', '9C.113'], 'calculation', _NZ, ['tests/test_nozzle.py::NozzleTest::test_kncc2_by_hand_and_reference_stress'], 'RNCC1/RNCC2 reference stress, by hand. ' + _AT_REVIEW)
+declare('equation', ['9C.114', '9C.115'], 'calculation', _RG, ['tests/test_ring.py::RingSolutionTest::test_k_and_reference_by_hand'], 'Equivalent Pm and Pb of the ring surface stresses. ' + _AT_REVIEW)
+declare('equation', [f'9C.{n}' for n in range(116, 124)], 'calculation', _BR, ['tests/test_bar.py::BarTest::test_reference_stress_by_hand'], 'RBSCL and RBSCS reference stresses, by hand. ' + _AT_REVIEW)
+declare('table', ['9B.21'], 'data', ['backend/ffs/ring.py', 'backend/ffs/data/table_9b_21_2021.json'], ['tests/test_ring.py::RingTableTest::test_transcription', 'tests/test_ring.py::RingTableTest::test_interpolation'],
+        'Transcribed (PDF 741–747), hashed and trilinearly interpolated; the Ar/t column read as Ar/t² (EDR-C63). Independent review remains.')
+declare('table', ['9B.22'], 'data', ['backend/ffs/fillet.py', 'backend/ffs/data/table_9b_22_2021.json'], ['tests/test_fillet.py::FilletTableTest::test_transcription'],
+        'Transcribed (PDF 748) and hashed (EDR-B18). Independent review remains.')
+declare('figure', ['9B.27'], 'figure', ['backend/figures.py'], ['tests/test_nozzle.py::NozzleTest::test_api'], 'Drawn for the nozzle tool and saved assessments. ' + _AT_REVIEW)
+declare('figure', ['9B.28'], 'figure', ['backend/figures.py'], ['tests/test_ring.py::RingSolutionTest::test_api'], 'Drawn for the ring tool (internal and external configurations) and saved assessments. ' + _AT_REVIEW)
+declare('figure', ['9B.30', '9B.31', '9B.32'], 'figure', ['backend/figures.py'], ['tests/test_bar.py::BarTest::test_api'], 'Drawn for the bar/bolt tool and saved assessments. ' + _AT_REVIEW)
+declare('figure', ['9B.33'], 'figure', ['backend/figures.py'], ['tests/test_fillet.py::FilletSolutionTest::test_api'], 'Drawn for the fillet-weld tool and saved assessments. ' + _AT_REVIEW)
+declare('figure', ['9B.26', '9B.29'], 'guidance', _GS + ['backend/ffs/nozzle.py'], _GS_TESTS,
+        'Not drawn: the crack labels of these location figures (A–G at nozzles, A/B at sleeves) are listed with the general-solution clauses that cite them (EDR-C122). ' + _AT_REVIEW)
+declare('clause', ['9B.6', '9C.6'], 'guidance', ['backend/ffs/sphere.py', 'backend/ffs/embedded.py', 'backend/ffs/weight_function.py'],
+        ['tests/test_spheres_coverage.py::ApiAndFigureTests::test_embedded_sphere_figures_9b24_9b25_and_versions'],
+        'The sphere families: through-wall, 360°, semi-elliptical and embedded solutions as tools and in saved assessments (0.98.10). ' + _AT_REVIEW)
+declare('clause', ['9B.8', '9C.8'], 'guidance', _NZ + _GS, [_TAT + 'LimitsTests::test_nozzle_limits_for_both_forms', 'tests/test_nozzle.py::NozzleTest::test_api'],
+        'Nozzles and piping tees: the corner-crack solutions as a tool and in saved assessments, the other locations by the 9B.8.3 lists. ' + _AT_REVIEW)
+declare('clause', ['9B.9', '9C.9'], 'guidance', _RG, ['tests/test_ring.py::RingSolutionTest::test_api'],
+        'Ring-stiffened cylinders: the one- and two-toe solutions as a tool and in saved assessments. ' + _AT_REVIEW)
+declare('clause', ['9B.11', '9C.11'], 'guidance', _BR, ['tests/test_bar.py::BarTest::test_api'],
+        'Round bars and bolts: the four solutions as a tool and in saved assessments. ' + _AT_REVIEW)
+declare('clause', ['9B.12', '9C.12'], 'guidance', _FW + _GS, ['tests/test_fillet.py::FilletSolutionTest::test_api'],
+        'Cracks at fillet welds: KFWSCE1 as a tool and in saved assessments, the tee-junction general solution as assessment routes. ' + _AT_REVIEW)

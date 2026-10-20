@@ -14,6 +14,7 @@ test('fillet weld crack tool: KFWSCE1 with Figure 9B.33, Mk floors, units, limit
   expect(r.body.points[1].mkm.mk).toBeGreaterThan(1.5);                       // shallow toe crack: amplified surface point
   await expect(page.locator('#fw-figure')).toHaveAttribute('data-figure','9B.33');
   await expect(page.locator('#fw-result svg.fad-figure')).toHaveCount(1);
+  await expect(page.locator('[data-fw-limit="9B.12.1.2(b)(3)"]')).toContainText('satisfied');   // 0.98.11: the printed notes are listed
   const kr=r.body.points[1].fad.kr;
 
   // Editing an input withdraws the result (shared staleTool behaviour).

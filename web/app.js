@@ -3976,7 +3976,7 @@ function fwView(){
     <div class="wide"><label for="fw-source">Input source / notes</label><input id="fw-source" data-fw="source" maxlength="2000" value="${esc(f.source||'')}"></div></div>
     <div class="method-actions"><button type="button" id="fw-run" class="button primary">Calculate</button><button type="button" id="fw-from-assessment" class="button">Use assessment inputs</button></div></div></div>
     <div class="column-stack">${r?`<div class="card figure-card" id="fw-figure-card"><div class="card-head"><h2>Crack geometry</h2><span class="chip">${esc(r.figure.solution+' / '+r.figure.reference_solution)}</span></div><div class="flaw-schematic" id="fw-figure" data-figure="${esc(r.figure.figure_figure)}">${r.figure.svg}</div><div class="schematic-caption"><span>${esc(r.figure.caption)}</span></div></div>`:''}
-    <div class="card" id="fw-result"><div class="card-head"><h2>Result</h2><span class="chip">${r?esc(r.fad_status.replaceAll('_',' ').toUpperCase()):'NOT CALCULATED'}</span></div>${toolSummary('fillet',r)}${r?fwResult(r)+toolSaveBar('fillet'):'<div class="empty-result">Enter the joint geometry and the stresses, then calculate.</div>'}</div>
+    <div class="card" id="fw-result"><div class="card-head"><h2>Result</h2><span class="chip">${r?esc(r.fad_status.replaceAll('_',' ').toUpperCase()):'NOT CALCULATED'}</span></div>${toolSummary('fillet',r)}${r?fwResult(r)+limitsTable('fw-limits','fw',r.limits)+toolSaveBar('fillet'):'<div class="empty-result">Enter the joint geometry and the stresses, then calculate.</div>'}</div>
     ${fwGeneralView()}</div></div>`;
 }
 function fwGeneralView(){
@@ -4088,7 +4088,7 @@ function rgView(){
     <div class="wide"><label for="rg-source">Input source / notes</label><input id="rg-source" data-rg="source" maxlength="2000" value="${esc(f.source||'')}"></div></div>
     <div class="method-actions"><button type="button" id="rg-run" class="button primary">Calculate</button><button type="button" id="rg-from-assessment" class="button">Use assessment inputs</button></div></div></div>
     <div class="column-stack">${r?`<div class="card figure-card" id="rg-figure-card"><div class="card-head"><h2>Crack geometry</h2><span class="chip">${esc(r.figure.solution+' / '+r.figure.reference_solution)}</span></div><div class="flaw-schematic" id="rg-figure" data-figure="${esc(r.figure.figure_figure)}">${r.figure.svg}</div><div class="schematic-caption"><span>${esc(r.figure.caption)}</span></div></div>`:''}
-    <div class="card" id="rg-result"><div class="card-head"><h2>Result</h2><span class="chip">${r?esc(r.fad_status.replaceAll('_',' ').toUpperCase()):'NOT CALCULATED'}</span></div>${toolSummary('ring',r)}${r?rgResult(r)+toolSaveBar('ring'):'<div class="empty-result">Enter the geometry, pressure and ring stresses, then calculate.</div>'}</div></div></div>`;
+    <div class="card" id="rg-result"><div class="card-head"><h2>Result</h2><span class="chip">${r?esc(r.fad_status.replaceAll('_',' ').toUpperCase()):'NOT CALCULATED'}</span></div>${toolSummary('ring',r)}${r?rgResult(r)+limitsTable('rg-limits','rg',r.limits)+toolSaveBar('ring'):'<div class="empty-result">Enter the geometry, pressure and ring stresses, then calculate.</div>'}</div></div></div>`;
 }
 function rgResult(r){
   const fx=(v,d=4)=>exact(v,4),ref=r.reference_stress,p=r.points[0];
@@ -4139,7 +4139,7 @@ function brView(){
     <div class="wide"><label for="br-source">Input source / notes</label><input id="br-source" data-br="source" maxlength="2000" value="${esc(f.source||'')}"></div></div>
     <div class="method-actions"><button type="button" id="br-run" class="button primary">Calculate</button><button type="button" id="br-from-assessment" class="button">Use assessment inputs</button></div></div></div>
     <div class="column-stack">${r?`<div class="card figure-card" id="br-figure-card"><div class="card-head"><h2>Crack geometry</h2><span class="chip">${esc(r.figure.solution+' / '+r.figure.reference_solution)}</span></div><div class="flaw-schematic" id="br-figure" data-figure="${esc(r.figure.figure_figure)}">${r.figure.svg}</div><div class="schematic-caption"><span>${esc(r.figure.caption)}</span></div></div>`:''}
-    <div class="card" id="br-result"><div class="card-head"><h2>Result</h2><span class="chip">${r?esc(r.fad_status.replaceAll('_',' ').toUpperCase()):'NOT CALCULATED'}</span></div>${toolSummary('bar',r)}${r?brResult(r)+toolSaveBar('bar'):'<div class="empty-result">Enter the geometry and loading, then calculate.</div>'}</div></div></div>`;
+    <div class="card" id="br-result"><div class="card-head"><h2>Result</h2><span class="chip">${r?esc(r.fad_status.replaceAll('_',' ').toUpperCase()):'NOT CALCULATED'}</span></div>${toolSummary('bar',r)}${r?brResult(r)+limitsTable('br-limits','br',r.limits)+toolSaveBar('bar'):'<div class="empty-result">Enter the geometry and loading, then calculate.</div>'}</div></div></div>`;
 }
 function brResult(r){
   const fx=(v,d=4)=>exact(v,4),ref=r.reference_stress,p=r.points[0],f=p.factors;
@@ -4192,7 +4192,7 @@ function nzView(){
     <div class="wide"><label for="nz-source">Input source / notes</label><input id="nz-source" data-nz="source" maxlength="2000" value="${esc(f.source||'')}"></div></div>
     <div class="method-actions"><button type="button" id="nz-run" class="button primary">Calculate</button><button type="button" id="nz-from-assessment" class="button">Use assessment inputs</button></div></div></div>
     <div class="column-stack">${r?`<div class="card figure-card" id="nz-figure-card"><div class="card-head"><h2>Crack geometry</h2><span class="chip">${esc(r.figure.solution+' / '+r.figure.reference_solution)}</span></div><div class="flaw-schematic" id="nz-figure" data-figure="${esc(r.figure.figure_figure)}">${r.figure.svg}</div><div class="schematic-caption"><span>${esc(r.figure.caption)}</span></div></div>`:''}
-    <div class="card" id="nz-result"><div class="card-head"><h2>Result</h2><span class="chip">${r?esc(r.fad_status.replaceAll('_',' ').toUpperCase()):'NOT CALCULATED'}</span></div>${toolSummary('nozzle',r)}${r?nzResult(r)+toolSaveBar('nozzle'):'<div class="empty-result">Enter the geometry and the stress at the corner, then calculate.</div>'}</div>
+    <div class="card" id="nz-result"><div class="card-head"><h2>Result</h2><span class="chip">${r?esc(r.fad_status.replaceAll('_',' ').toUpperCase()):'NOT CALCULATED'}</span></div>${toolSummary('nozzle',r)}${r?nzResult(r)+limitsTable('nz-limits','nz',r.limits)+toolSaveBar('nozzle'):'<div class="empty-result">Enter the geometry and the stress at the corner, then calculate.</div>'}</div>
     ${nzGeneralView()}</div></div>`;
 }
 function nzGeneralView(){

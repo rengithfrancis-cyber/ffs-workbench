@@ -13,6 +13,7 @@ test('bar and bolt crack tool covers KBSCS, KBSCC, KBSCL and KBSC with figures, 
   expect(r.body.solution).toBe('KBSCS / RBSCS');
   await expect(page.locator('#br-figure')).toHaveAttribute('data-figure','9B.31');
   await expect(page.locator('#br-result svg.fad-figure')).toHaveCount(1);
+  await expect(page.locator('[data-br-limit="9B.11.2.2(b)"]')).toContainText('satisfied');   // 0.98.11: the printed notes are listed
   const kr=r.body.points[0].fad.kr;
 
   await page.locator('#br-shape').selectOption('semi_circular');r=await calc(page);expect(r.body.solution).toBe('KBSCC / RBSCC');

@@ -20,7 +20,7 @@ from .circumferential import table_9b_11, u_360
 from .fad import fad_ordinate
 from .interaction_table import InteractionUnavailable, lookup_xi
 
-CALCULATOR_VERSION = '1.3.0'
+CALCULATOR_VERSION = '1.4.0'   # 1.4.0 (0.98.11): the printed notes of 9B.9.1.2/9B.9.2.2 and 9C.9.1.2 listed with every result
 DATASET = ('table_9b_21_2021.json', '6d02ef30ade8e9322e0dcce16ade4f1023c71460b979b6c669946a687521e5f1')
 
 
@@ -66,6 +66,28 @@ def table_9b_21(ri_over_t, ar_over_t2, a_over_t):
                 m2 += w*n['mp_2c']
                 corners.append({'ri_over_t': r, 'ar_over_t': ar, 'a_over_t': at, 'weight': w, 'mp_1c': n['mp_1c'], 'mp_2c': n['mp_2c'], 'pdf_page': n['pdf_page']})
     return {'mp_1c': m1, 'mp_2c': m2, 'ri_over_t_used': ri_used, 'corners': corners, 'dataset_sha256': DATASET[1], 'interpolation': data['interpolation']}
+
+
+def _limit(clause, condition, value, satisfied, note=''):
+    return {'clause': clause, 'condition': condition, 'value': value, 'satisfied': bool(satisfied), 'note': note}
+
+
+def solution_limits(spec, lookup, external, both):
+    """The printed notes of 9B.9.1.2 (inherited by 9B.9.2.2(c)) and 9C.9.1.2 (inherited by 9C.9.2.2) evaluated for the inputs (0.98.11)."""
+    ri, t, a = spec.inside_radius, spec.thickness, spec.depth
+    at, rt, ar = a/t, ri/t, spec.ring_area/t**2
+    return [_limit('9B.9.1.2(a)', 'component and crack geometry of Figure 9B.28', 'external ring' if external else 'internal ring', True, 'drawn with the result'),
+            _limit('9B.9.1.2(b) / 9B.9.2.2(b)', 'Mp from Table 9B.21 (Mp²ᶜ for both toes, Mp¹ᶜ for one)', lookup['mp_2c'] if both else lookup['mp_1c'], True, 'trilinear interpolation'),
+            _limit('9B.9.1.2(c)(1)', '0.2 ≤ a/t ≤ 0.8', at, 0.2 - 1e-9 <= at <= 0.8 + 1e-9),
+            _limit('9B.9.1.2(c)(2)', '1.0 ≤ Ar/t ≤ 32.0, read as Ar/t² (EDR-C63)', ar, 1.0 - 1e-9 <= ar <= 32.0 + 1e-9),
+            _limit('9B.9.1.2(c)(3)', '10 ≤ Ri/t ≤ 300; below 10 use 10, above 300 use 300', rt, True,
+                   f"entered at Ri/t = {lookup['ri_over_t_used']:g}" if lookup['ri_over_t_used'] != rt else 'within range'),
+            _limit('9B.9.1.2(d)', 'the fillet-weld effect is included in Mp; no magnification factor', None, True, 'applied'),
+            _limit('9B.9.1.2(e)', 'W, T, L and I sections fillet-welded inside the vessel under positive internal pressure', None, not external, 'internal ring under pressure' if not external else 'not this configuration'),
+            _limit('9B.9.1.2(f)', 'sections fillet-welded outside the vessel under partial or full vacuum (conservative)', None, True, 'applied per EDR-C77' if external else 'not this configuration'),
+            _limit('9C.9.1.2(b)', 'Pm = (σs,ID + σs,OD)/2 and Pb = (σs,ID − σs,OD)/2 of the axial surface stresses at the ring (Eqs. 9C.114/9C.115)',
+                   (spec.stress_id, spec.stress_od), True, 'from a stress analysis of the uncracked cylinder'),
+            _limit('9C.9.1.1', 'the 9C.5.8.1 reference stress (Eqs. 9C.77–9C.84) with the equivalent Pm and Pb', 'RCSCCL2 form', True, 'σmc = 0 for the vacuum configuration (EDR-C77)' if external else '')]
 
 
 def ring_reference(p, ri, t, a, s_id, s_od, external=False):
@@ -150,7 +172,7 @@ def ring(spec):
     point = {'position': 'deepest', 'mp': mp, 'g0_residual': g[0], 'g_residual': list(g), 'residual_profile': residual, 'secondary_profile': secondary, 'kp': kp*kf, 'k_residual': kr*kf, 'k_secondary': ks*kf, 'constraint': spec.constraint,
              'fad': {'effective_length': eff, 'phi0': phi0, 'x': x, 'xi': xi, 'xi_source': source, 'missing': missing, 'phi': phi, 'kr': krat,
                      'kr_limit': limit, 'within_envelope': within}}
-    return {'calculator_version': CALCULATOR_VERSION, 'solution': 'KRCSCCL2 / RRCSCCL2' if both else 'KRCSCCL1 / RRCSCCL1', 'cracks': spec.cracks,
+    return {'calculator_version': CALCULATOR_VERSION, 'solution': 'KRCSCCL2 / RRCSCCL2' if both else 'KRCSCCL1 / RRCSCCL1', 'limits': solution_limits(spec, lookup, external, both), 'cracks': spec.cracks,
             'configuration': 'external_vacuum' if external else 'internal_pressure',
             'k_equation': '9B.227' if both else '9B.226', 'ri_over_t': ri/t, 'ar_over_t2': ar_over_t2, 'a_over_t': a/t, 'points': [point],
             'table_lookup': {k: v for k, v in lookup.items()}, 'residual_lookup': g_lookup,

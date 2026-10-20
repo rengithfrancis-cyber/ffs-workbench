@@ -13,6 +13,7 @@ test('nozzle corner crack tool covers KNCC1 and KNCC2 with Figure 9B.27, units, 
   expect(r.body.solution).toBe('KNCC1 / RNCC1');expect(r.body.points.map(p=>p.position)).toEqual(['bisector','surface']);
   await expect(page.locator('#nz-figure')).toHaveAttribute('data-figure','9B.27');
   await expect(page.locator('#nz-result svg.fad-figure')).toHaveCount(1);
+  await expect(page.locator('[data-nz-limit="9B.8.1.2(b)"]')).toContainText('satisfied');   // 0.98.11: the printed notes are listed
   await expect(page.locator('#nz-general')).toContainText('KPECE2');
   const kr=r.body.points[1].fad.kr;
 

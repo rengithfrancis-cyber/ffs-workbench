@@ -15,11 +15,45 @@ import math
 from .fad import fad_ordinate
 from .interaction_table import InteractionUnavailable, lookup_xi
 
-CALCULATOR_VERSION = '1.0.1'
+CALCULATOR_VERSION = '1.1.0'   # 1.1.0 (0.98.11): the printed notes of 9B.11.x.2 and 9C.11.x.2 listed with every result
 SOLUTIONS = {'360': ('KBSCL / RBSCL', '9B.228', '9B.30'), 'straight': ('KBSCS / RBSCS', '9B.234', '9B.31'),
              'semi_circular': ('KBSCC / RBSCC', '9B.240', '9B.31'), 'bolt': ('KBSC / RBSC', '9B.246', '9B.32')}
 LIMITS = {'360': (0.0, 1.0, 'ζ = 1 − a/Ro < 1 (9B.11.1.2(b))'), 'straight': (0.0625, 0.625, '0.0625 ≤ ζ = a/2Ro ≤ 0.625 (9B.11.2.2(b))'),
           'semi_circular': (0.0, 0.6, 'ζ = a/2Ro ≤ 0.6 (9B.11.3.2(b))'), 'bolt': (0.004, 0.5, '0.004 ≤ ζ = a/2Rth ≤ 0.5 (9B.11.4.2(b))')}
+
+
+CLAUSES = {'360': ('9B.11.1.2', '9C.11.1.2', '9B.30'), 'straight': ('9B.11.2.2', '9C.11.2.2', '9B.31'), 'semi_circular': ('9B.11.3.2', '9C.11.3.2', '9B.31'),
+           'bolt': ('9B.11.4.2', '9C.11.4.2', '9B.32')}
+
+
+def _limit(clause, condition, value, satisfied, note=''):
+    return {'clause': clause, 'condition': condition, 'value': value, 'satisfied': bool(satisfied), 'note': note}
+
+
+def solution_limits(spec, f):
+    """The printed notes of 9B.11.1.2–9B.11.4.2 and 9C.11.1.2–9C.11.4.2 evaluated for the inputs (0.98.11)."""
+    shape = spec.shape
+    k_notes, r_notes, figure = CLAUSES[shape]
+    lo, hi, text = LIMITS[shape]
+    z = f['zeta']
+    out = [_limit(f'{k_notes}(a)', f'component and crack geometry of Figure {figure}', None, True, 'drawn with the result'),
+           _limit(f'{k_notes}(b)', text, z, (0 < z < 1) if shape == '360' else (lo - 1e-12 <= z <= hi + 1e-12))]
+    if shape == 'bolt':
+        out += [_limit('9B.11.4.2(c)', 'UNF bolts; the bending solution does not include the thread effect', None, True, 'stated'),
+                _limit('9B.11.4.2(d)', 'the membrane solution applies to round bars with the exponential term set to zero', f['thread_term'], True, 'thread term kept (bolt)')]
+    else:
+        out.append(_limit(f'{k_notes}(c)', 'σm = F/(πRo²) and σb = 4M/(πRo³) (Eqs. 9B.232/9B.233, 9B.238/9B.239)', spec.loading, True,
+                          'from the entered force and moment' if spec.loading == 'force_moment' else 'stresses entered directly'))
+    out.append(_limit(f'{r_notes}(a)', f'reference-stress geometry of Figure {figure}', None, True))
+    if shape == '360':
+        out.append(_limit('9C.11.1.2(b)', 'Pm = F/(πRo²) and Pbg = 4M/(πRo³) (Eqs. 9C.119/9C.120)', spec.loading, True))
+    elif shape == 'semi_circular':
+        out.append(_limit('9C.11.3.2(b)', 'the semi-circular flaw is evaluated as an equivalent straight-front flaw (RBSCS)', None, True, 'applied'))
+    elif shape == 'bolt':
+        out.append(_limit('9C.11.4.1 / 9C.11.4.2(b)', 'RBSCS with Rth in place of Ro; semi-circular or straight-front crack', None, True, 'applied'))
+    else:
+        out.append(_limit('9C.11.2.2(b)', 'Pm and Pbg per 9C.11.1.2(b)', spec.loading, True))
+    return out
 
 
 def factors(shape, a, r):
@@ -125,7 +159,7 @@ def bar(spec):
     notes += ['Residual stress, if entered, is a uniform value applied through Mm (EDR-C59).',
               'Applicability, load classification, toughness basis and engineering review are not established by this calculator.']
     solution, k_equation, figure = SOLUTIONS[shape]
-    return {'calculator_version': CALCULATOR_VERSION, 'solution': solution, 'shape': shape, 'k_equation': k_equation, 'figure': figure,
+    return {'calculator_version': CALCULATOR_VERSION, 'solution': solution, 'limits': solution_limits(spec, f), 'shape': shape, 'k_equation': k_equation, 'figure': figure,
             'membrane_stress': sm, 'bending_stress': sb, 'a_over_r': a/r, 'points': [point],
             'k_unit': 'MPa√m' if si else 'psi√in', 'stress_unit': 'MPa' if si else 'psi', 'length_unit': 'mm' if si else 'in',
             'reference_stress': reference, 'lr': lr, 'lr_max': spec.lr_max, 'fad_status': status, 'governing_point': 'deepest' if krat is not None else None,

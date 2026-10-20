@@ -1,7 +1,7 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "1.89.0",
-  "application_version": "0.98.10",
+  "version": "1.90.0",
+  "application_version": "0.98.11",
   "engine_version": "0.44.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
@@ -92,19 +92,19 @@
         "figure": 33
       },
       "statuses": {
-        "implemented_pending_review": 408,
-        "partial": 83,
-        "not_implemented": 35,
-        "mapping_pending": 71,
-        "reference_only": 3
+        "implemented_pending_review": 498,
+        "partial": 69,
+        "reference_only": 3,
+        "mapping_pending": 26,
+        "not_implemented": 4
       },
       "coverage_modes": {
-        "guidance": 20,
-        "calculation": 388,
-        "rule_check": 36,
+        "guidance": 32,
+        "calculation": 437,
+        "rule_check": 45,
         "reference": 3,
         "data": 22,
-        "figure": 25
+        "figure": 31
       }
     },
     "9C": {
@@ -121,16 +121,15 @@
         "figure": 1
       },
       "statuses": {
-        "implemented_pending_review": 273,
-        "partial": 65,
-        "not_implemented": 26,
-        "mapping_pending": 13,
-        "reference_only": 2
+        "implemented_pending_review": 323,
+        "partial": 52,
+        "reference_only": 2,
+        "not_implemented": 2
       },
       "coverage_modes": {
-        "guidance": 23,
-        "calculation": 281,
-        "rule_check": 29,
+        "guidance": 33,
+        "calculation": 299,
+        "rule_check": 38,
         "reference": 2,
         "data": 4,
         "figure": 1
@@ -19151,10 +19150,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-SPHERES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The sphere families: through-wall, 360°, semi-elliptical and embedded solutions as tools and in saved assessments (0.98.10). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/sphere.py",
+        "backend/ffs/embedded.py",
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -19163,7 +19166,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_spheres_coverage.py::ApiAndFigureTests::test_embedded_sphere_figures_9b24_9b25_and_versions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -20988,10 +20994,11 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-ELBOWS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "The solution guide states the 9B.7 method (cylinder solutions with the bend stress); no elbow-specific solution exists in the source.",
+      "remaining": "Stated in the solution guide: the cylinder solutions apply to elbows and pipe bends with the stress at the crack from the bend geometry and loads; no elbow-specific solution (references [48]/[23]) is built in (EDR-C122). Independent review of the implementation remains.",
       "implementation_files": [
+        "backend/ffs/general_solutions.py",
         "backend/ffs/solution_guide.py"
       ],
       "validation_required": [
@@ -21002,7 +21009,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_every_listed_identifier_is_in_table_9b_1_and_the_pairs_match",
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_guide_states_the_general_clauses_and_the_api_versions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21021,10 +21032,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Nozzles and piping tees: the corner-crack solutions as a tool and in saved assessments, the other locations by the 9B.8.3 lists. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py",
+        "backend/ffs/general_solutions.py",
+        "backend/ffs/solution_guide.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -21033,7 +21049,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::LimitsTests::test_nozzle_limits_for_both_forms",
+        "tests/test_nozzle.py::NozzleTest::test_api"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21052,11 +21072,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KNCC1 (Eqs. 9B.216-9B.222) at the bisector and the wall surfaces, with ktn and the shell-type exponent B, as a tool and in saved assessments (engine 0.28.0).",
+      "remaining": "KNCC1 (Eqs. 9B.216–9B.223 at the bisector and the wall surfaces) and KNCC2 (Eqs. 9B.224/9B.225) for the corner crack G, by hand (EDR-C53–C56). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/nozzle.py; backend/ffs/nozzle_engine.py"
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -21067,6 +21088,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_by_hand",
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_against_kncc2",
+        "tests/test_nozzle.py::NozzleTest::test_kncc2_by_hand_and_reference_stress"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21085,10 +21111,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "KNCC1 (Eqs. 9B.216–9B.223 at the bisector and the wall surfaces) and KNCC2 (Eqs. 9B.224/9B.225) for the corner crack G, by hand (EDR-C53–C56). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -21097,7 +21126,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_by_hand",
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_against_kncc2",
+        "tests/test_nozzle.py::NozzleTest::test_kncc2_by_hand_and_reference_stress"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21116,10 +21150,13 @@
       "parent_clause": "9B.8.1.1",
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KNCC1: Mf, Mb, kta with B by shell type and ktn, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -21129,7 +21166,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_by_hand",
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_against_kncc2"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21148,10 +21189,13 @@
       "parent_clause": "9B.8.1.1",
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KNCC1: Mf, Mb, kta with B by shell type and ktn, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -21161,7 +21205,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_by_hand",
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_against_kncc2"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21181,10 +21229,13 @@
       "located_by": "body",
       "definition_pdf_page": 557,
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KNCC1: Mf, Mb, kta with B by shell type and ktn, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -21194,7 +21245,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_by_hand",
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_against_kncc2"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21365,10 +21420,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Notes listed with every result: the figures, ktn (Eq. 9B.223), the KNCC2 limits a/t, a/tn ≤ 0.5 and φ = π/4 (refused beyond) and the cubic stress form; KNCC1 prints no limits and the KNCC2 range is reported for information. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -21377,7 +21435,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::LimitsTests::test_nozzle_limits_for_both_forms",
+        "tests/test_nozzle.py::NozzleTest::test_limits_and_refusals"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21396,11 +21458,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KNCC2 (Eqs. 9B.224/9B.225) at the bisector, cubic stress in x along the bisector, a/t and a/tn <= 0.5.",
+      "remaining": "KNCC1 (Eqs. 9B.216–9B.223 at the bisector and the wall surfaces) and KNCC2 (Eqs. 9B.224/9B.225) for the corner crack G, by hand (EDR-C53–C56). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/nozzle.py; backend/ffs/nozzle_engine.py"
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -21411,6 +21474,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_by_hand",
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_against_kncc2",
+        "tests/test_nozzle.py::NozzleTest::test_kncc2_by_hand_and_reference_stress"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21429,10 +21497,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "KNCC1 (Eqs. 9B.216–9B.223 at the bisector and the wall surfaces) and KNCC2 (Eqs. 9B.224/9B.225) for the corner crack G, by hand (EDR-C53–C56). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -21441,7 +21512,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_by_hand",
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_against_kncc2",
+        "tests/test_nozzle.py::NozzleTest::test_kncc2_by_hand_and_reference_stress"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21460,10 +21536,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Notes listed with every result: the figures, ktn (Eq. 9B.223), the KNCC2 limits a/t, a/tn ≤ 0.5 and φ = π/4 (refused beyond) and the cubic stress form; KNCC1 prints no limits and the KNCC2 range is reported for information. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -21472,7 +21551,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::LimitsTests::test_nozzle_limits_for_both_forms",
+        "tests/test_nozzle.py::NozzleTest::test_limits_and_refusals"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21491,10 +21574,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Guide table only: cracks A-F mapped to the listed cylinder/plate solutions and to the workbench tabs that implement them; no stress analysis.",
+      "remaining": "The crack A–G lists of Figure 9B.26 stated with the nozzle result and the solution guide; every listed identifier is in Table 9B.1 and implemented (EDR-C122). Independent review of the implementation remains.",
       "implementation_files": [
+        "backend/ffs/general_solutions.py",
+        "backend/ffs/solution_guide.py",
         "backend/ffs/nozzle.py"
       ],
       "validation_required": [
@@ -21505,7 +21590,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_every_listed_identifier_is_in_table_9b_1_and_the_pairs_match",
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_guide_states_the_general_clauses_and_the_api_versions",
+        "tests/test_attachments_coverage.py::LimitsTests::test_nozzle_limits_for_both_forms"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21525,10 +21615,13 @@
       "located_by": "body",
       "definition_pdf_page": 558,
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KNCC1: Mf, Mb, kta with B by shell type and ktn, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -21538,7 +21631,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_by_hand",
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_against_kncc2"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21557,10 +21654,13 @@
       "parent_clause": "9B.8.1.1",
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KNCC1: Mf, Mb, kta with B by shell type and ktn, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -21570,7 +21670,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_by_hand",
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_against_kncc2"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21589,10 +21693,13 @@
       "parent_clause": "9B.8.1.1",
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KNCC1: Mf, Mb, kta with B by shell type and ktn, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -21602,7 +21709,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_by_hand",
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_against_kncc2"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21621,10 +21732,13 @@
       "parent_clause": "9B.8.1.1",
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KNCC1: Mf, Mb, kta with B by shell type and ktn, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -21634,7 +21748,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_by_hand",
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_against_kncc2"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21653,10 +21771,13 @@
       "parent_clause": "9B.8.1.2",
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KNCC1: Mf, Mb, kta with B by shell type and ktn, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -21666,7 +21787,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_by_hand",
+        "tests/test_nozzle.py::NozzleTest::test_kncc1_against_kncc2"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21686,10 +21811,13 @@
       "located_by": "body",
       "definition_pdf_page": 558,
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KNCC2 cubic form, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -21699,7 +21827,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc2_by_hand_and_reference_stress"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21719,10 +21850,13 @@
       "located_by": "body",
       "definition_pdf_page": 558,
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KNCC2 cubic form, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -21732,7 +21866,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc2_by_hand_and_reference_stress"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21787,10 +21924,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-RING-STIFFENED",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Ring-stiffened cylinders: the one- and two-toe solutions as a tool and in saved assessments. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/ring.py",
+        "backend/ffs/ring_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -21799,7 +21939,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_ring.py::RingSolutionTest::test_api"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21818,11 +21961,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-RING-STIFFENED",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KRCSCCL1 (Eq. 9B.226, Table 9B.21), internal ring under internal pressure, as a tool and in saved assessments (engine 0.30.0); the 9B.9.1.2(f) external ring under vacuum as a tool configuration (EDR-C77).",
+      "remaining": "KRCSCCL1/KRCSCCL2 (Eqs. 9B.226/9B.227) with Table 9B.21 Mp, internal ring under pressure and the 9B.9.1.2(f) external-ring vacuum reading (EDR-C63, EDR-C77). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/ring.py; backend/ffs/ring_engine.py"
+        "backend/ffs/ring.py",
+        "backend/ffs/ring_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -21833,6 +21977,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_ring.py::RingSolutionTest::test_k_and_reference_by_hand",
+        "tests/test_ring.py::RingTableTest::test_interpolation",
+        "tests/test_ring.py::RingSolutionTest::test_external_ring_vacuum"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21851,10 +22000,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-RING-STIFFENED",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "KRCSCCL1/KRCSCCL2 (Eqs. 9B.226/9B.227) with Table 9B.21 Mp, internal ring under pressure and the 9B.9.1.2(f) external-ring vacuum reading (EDR-C63, EDR-C77). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/ring.py",
+        "backend/ffs/ring_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -21863,7 +22015,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_ring.py::RingSolutionTest::test_k_and_reference_by_hand",
+        "tests/test_ring.py::RingTableTest::test_interpolation",
+        "tests/test_ring.py::RingSolutionTest::test_external_ring_vacuum"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21882,10 +22039,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-RING-STIFFENED",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Notes (a)–(f) listed with every result: a/t and Ar/t² refused beyond, Ri/t clamped to 10–300 as printed, the fillet-weld effect included, the internal and external configurations. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/ring.py",
+        "backend/ffs/ring_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -21894,7 +22054,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::LimitsTests::test_ring_limits_internal_and_external",
+        "tests/test_ring.py::RingSolutionTest::test_refusals_and_notes"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21913,10 +22077,13 @@
       "parent_clause": "9B.9.1.1",
       "located_by": "body",
       "work_package": "9BC-RING-STIFFENED",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "K = p·Mp·√(πa) with Table 9B.21. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/ring.py",
+        "backend/ffs/ring_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -21926,7 +22093,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_ring.py::RingSolutionTest::test_k_and_reference_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -21983,11 +22153,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-SLEEVE-REINFORCED",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Guide table only (Arbitrary stress tab): cracks A/B mapped to the listed through-wall, weight-function and embedded solutions; the stress analysis is the user's (EDR-C78).",
+      "remaining": "The crack A/B lists for sleeve-reinforced cylinders (Figure 9B.29) stated in the solution guide; every listed identifier is implemented (EDR-C122). Independent review of the implementation remains.",
       "implementation_files": [
-        "web/app.js"
+        "backend/ffs/general_solutions.py",
+        "backend/ffs/solution_guide.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -21997,7 +22168,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_every_listed_identifier_is_in_table_9b_1_and_the_pairs_match",
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_guide_states_the_general_clauses_and_the_api_versions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22016,10 +22191,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Round bars and bolts: the four solutions as a tool and in saved assessments. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22028,7 +22206,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_api"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22047,11 +22228,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KBSCL (Eqs. 9B.228-9B.233), round bar 360-degree crack, as a tool and in saved assessments (engine 0.29.0).",
+      "remaining": "KBSCL (Eqs. 9B.228–9B.233), KBSCS (9B.234–9B.239), KBSCC (9B.240–9B.246) and KBSC (9B.247–9B.249), by hand and against known limits (EDR-C58–C60). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/bar.py; backend/ffs/bar_engine.py"
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -22062,6 +22244,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_limits_against_known_solutions",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22080,10 +22267,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "KBSCL (Eqs. 9B.228–9B.233), KBSCS (9B.234–9B.239), KBSCC (9B.240–9B.246) and KBSC (9B.247–9B.249), by hand and against known limits (EDR-C58–C60). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22092,7 +22282,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_limits_against_known_solutions",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22111,11 +22306,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-RING-STIFFENED",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KRCSCCL2 (Eq. 9B.227, Table 9B.21).",
+      "remaining": "KRCSCCL1/KRCSCCL2 (Eqs. 9B.226/9B.227) with Table 9B.21 Mp, internal ring under pressure and the 9B.9.1.2(f) external-ring vacuum reading (EDR-C63, EDR-C77). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/ring.py; backend/ffs/ring_engine.py"
+        "backend/ffs/ring.py",
+        "backend/ffs/ring_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -22126,6 +22322,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_ring.py::RingSolutionTest::test_k_and_reference_by_hand",
+        "tests/test_ring.py::RingTableTest::test_interpolation",
+        "tests/test_ring.py::RingSolutionTest::test_external_ring_vacuum"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22144,10 +22345,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-RING-STIFFENED",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "KRCSCCL1/KRCSCCL2 (Eqs. 9B.226/9B.227) with Table 9B.21 Mp, internal ring under pressure and the 9B.9.1.2(f) external-ring vacuum reading (EDR-C63, EDR-C77). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/ring.py",
+        "backend/ffs/ring_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22156,7 +22360,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_ring.py::RingSolutionTest::test_k_and_reference_by_hand",
+        "tests/test_ring.py::RingTableTest::test_interpolation",
+        "tests/test_ring.py::RingSolutionTest::test_external_ring_vacuum"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22175,10 +22384,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-RING-STIFFENED",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Notes (a)–(f) listed with every result: a/t and Ar/t² refused beyond, Ri/t clamped to 10–300 as printed, the fillet-weld effect included, the internal and external configurations. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/ring.py",
+        "backend/ffs/ring_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22187,7 +22399,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::LimitsTests::test_ring_limits_internal_and_external",
+        "tests/test_ring.py::RingSolutionTest::test_refusals_and_notes"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22206,10 +22422,13 @@
       "parent_clause": "9B.9.2.1",
       "located_by": "body",
       "work_package": "9BC-RING-STIFFENED",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "K = p·Mp·√(πa) with Table 9B.21. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/ring.py",
+        "backend/ffs/ring_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22219,7 +22438,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_ring.py::RingSolutionTest::test_k_and_reference_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22238,10 +22460,13 @@
       "parent_clause": "9B.11.1.1",
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22251,7 +22476,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22271,10 +22500,13 @@
       "located_by": "body",
       "definition_pdf_page": 560,
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22284,7 +22516,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22304,10 +22540,13 @@
       "located_by": "body",
       "definition_pdf_page": 560,
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22317,7 +22556,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22336,10 +22579,13 @@
       "parent_clause": "9B.11.1.1",
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22349,7 +22595,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22444,10 +22694,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Notes listed with every result: the figures, the ζ ranges (refused beyond), the F/M stress equations and the bolt notes (UNF, thread effect, bar use). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22456,7 +22709,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::LimitsTests::test_bar_and_bolt_limits",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22475,11 +22732,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KBSCS (Eqs. 9B.234-9B.239), straight-front crack.",
+      "remaining": "KBSCL (Eqs. 9B.228–9B.233), KBSCS (9B.234–9B.239), KBSCC (9B.240–9B.246) and KBSC (9B.247–9B.249), by hand and against known limits (EDR-C58–C60). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/bar.py; backend/ffs/bar_engine.py"
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -22490,6 +22748,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_limits_against_known_solutions",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22508,10 +22771,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "KBSCL (Eqs. 9B.228–9B.233), KBSCS (9B.234–9B.239), KBSCC (9B.240–9B.246) and KBSC (9B.247–9B.249), by hand and against known limits (EDR-C58–C60). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22520,7 +22786,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_limits_against_known_solutions",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22539,10 +22810,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Notes listed with every result: the figures, the ζ ranges (refused beyond), the F/M stress equations and the bolt notes (UNF, thread effect, bar use). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22551,7 +22825,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::LimitsTests::test_bar_and_bolt_limits",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22570,11 +22848,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KBSCC (Eqs. 9B.240-9B.245), semi-circular crack.",
+      "remaining": "KBSCL (Eqs. 9B.228–9B.233), KBSCS (9B.234–9B.239), KBSCC (9B.240–9B.246) and KBSC (9B.247–9B.249), by hand and against known limits (EDR-C58–C60). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/bar.py; backend/ffs/bar_engine.py"
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -22585,6 +22864,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_limits_against_known_solutions",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22603,10 +22887,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "KBSCL (Eqs. 9B.228–9B.233), KBSCS (9B.234–9B.239), KBSCC (9B.240–9B.246) and KBSC (9B.247–9B.249), by hand and against known limits (EDR-C58–C60). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22615,7 +22902,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_limits_against_known_solutions",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22634,10 +22926,13 @@
       "parent_clause": "9B.11.1.2",
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22647,7 +22942,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22666,10 +22965,13 @@
       "parent_clause": "9B.11.1.2",
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22679,7 +22981,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22698,10 +23004,13 @@
       "parent_clause": "9B.11.2.1",
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22711,7 +23020,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22731,10 +23044,13 @@
       "located_by": "body",
       "definition_pdf_page": 561,
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22744,7 +23060,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22764,10 +23084,13 @@
       "located_by": "body",
       "definition_pdf_page": 561,
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22777,7 +23100,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22797,10 +23124,13 @@
       "parent_clause": "9B.11.2.1",
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22810,7 +23140,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22830,10 +23164,13 @@
       "parent_clause": "9B.11.2.2",
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22843,7 +23180,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22863,10 +23204,13 @@
       "parent_clause": "9B.11.2.2",
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22876,7 +23220,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22895,10 +23243,13 @@
       "parent_clause": "9B.11.3.1",
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22908,7 +23259,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22927,10 +23282,13 @@
       "parent_clause": "9B.11.3.1",
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22940,7 +23298,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -22959,10 +23321,13 @@
       "parent_clause": "9B.11.3.1",
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -22972,7 +23337,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23067,10 +23436,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Notes listed with every result: the figures, the ζ ranges (refused beyond), the F/M stress equations and the bolt notes (UNF, thread effect, bar use). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23079,7 +23451,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::LimitsTests::test_bar_and_bolt_limits",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23098,11 +23474,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KBSC (Eqs. 9B.246-9B.249), UNF bolt at the thread root with Rth (EDR-C58).",
+      "remaining": "KBSCL (Eqs. 9B.228–9B.233), KBSCS (9B.234–9B.239), KBSCC (9B.240–9B.246) and KBSC (9B.247–9B.249), by hand and against known limits (EDR-C58–C60). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/bar.py; backend/ffs/bar_engine.py"
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -23113,6 +23490,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_limits_against_known_solutions",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23131,10 +23513,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "KBSCL (Eqs. 9B.228–9B.233), KBSCS (9B.234–9B.239), KBSCC (9B.240–9B.246) and KBSC (9B.247–9B.249), by hand and against known limits (EDR-C58–C60). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23143,7 +23528,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_limits_against_known_solutions",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23162,10 +23552,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Notes listed with every result: the figures, the ζ ranges (refused beyond), the F/M stress equations and the bolt notes (UNF, thread effect, bar use). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23174,7 +23567,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::LimitsTests::test_bar_and_bolt_limits",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23193,10 +23590,13 @@
       "parent_clause": "9B.11.3.1",
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23206,7 +23606,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23225,10 +23629,13 @@
       "parent_clause": "9B.11.3.1",
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23238,7 +23645,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23257,10 +23668,13 @@
       "parent_clause": "9B.11.3.1",
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23270,7 +23684,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23290,10 +23708,13 @@
       "located_by": "body",
       "definition_pdf_page": 562,
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23303,7 +23724,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23322,10 +23747,13 @@
       "parent_clause": "9B.11.4.1",
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23335,7 +23763,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23355,10 +23787,13 @@
       "located_by": "body",
       "definition_pdf_page": 562,
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23368,7 +23803,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23387,10 +23826,13 @@
       "parent_clause": "9B.11.4.1",
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Bar and bolt Mm/Mb factors, ζ definitions and the F/M stress equations, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23400,7 +23842,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_factors_by_hand",
+        "tests/test_bar.py::BarTest::test_force_moment_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23457,10 +23903,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Cracks at fillet welds: KFWSCE1 as a tool and in saved assessments, the tee-junction general solution as assessment routes. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/fillet.py",
+        "backend/ffs/fillet_engine.py",
+        "backend/ffs/general_solutions.py",
+        "backend/ffs/solution_guide.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23469,7 +23920,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_fillet.py::FilletSolutionTest::test_api"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23488,11 +23942,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KFWSCE1 (Eqs. 9B.250-9B.260, Table 9B.22) at the deepest and surface points, as a tool and in saved assessments (engine 0.31.0).",
+      "remaining": "KFWSCE1 (Eq. 9B.250 with the Mk factors of Eqs. 9B.251–9B.260 and Table 9B.22 at both points), by hand (EDR-B18, EDR-C67–C69). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/fillet.py; backend/ffs/fillet_engine.py"
+        "backend/ffs/fillet.py",
+        "backend/ffs/fillet_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -23503,6 +23958,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_fillet.py::FilletSolutionTest::test_mk_by_hand",
+        "tests/test_fillet.py::FilletSolutionTest::test_k_equation_and_physics"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23521,10 +23980,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "KFWSCE1 (Eq. 9B.250 with the Mk factors of Eqs. 9B.251–9B.260 and Table 9B.22 at both points), by hand (EDR-B18, EDR-C67–C69). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/fillet.py",
+        "backend/ffs/fillet_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23533,7 +23995,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_fillet.py::FilletSolutionTest::test_mk_by_hand",
+        "tests/test_fillet.py::FilletSolutionTest::test_k_equation_and_physics"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23552,10 +24018,13 @@
       "parent_clause": "9B.12.1.1",
       "located_by": "body",
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KFWSCE1 with the Mkm/Mkb factors of Table 9B.22 at both points, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/fillet.py",
+        "backend/ffs/fillet_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23565,7 +24034,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_fillet.py::FilletSolutionTest::test_mk_by_hand",
+        "tests/test_fillet.py::FilletSolutionTest::test_k_equation_and_physics"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23584,10 +24057,13 @@
       "parent_clause": "9B.12.1.1",
       "located_by": "body",
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KFWSCE1 with the Mkm/Mkb factors of Table 9B.22 at both points, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/fillet.py",
+        "backend/ffs/fillet_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23597,7 +24073,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_fillet.py::FilletSolutionTest::test_mk_by_hand",
+        "tests/test_fillet.py::FilletSolutionTest::test_k_equation_and_physics"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23616,10 +24096,13 @@
       "parent_clause": "9B.12.1.1",
       "located_by": "body",
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KFWSCE1 with the Mkm/Mkb factors of Table 9B.22 at both points, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/fillet.py",
+        "backend/ffs/fillet_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23629,7 +24112,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_fillet.py::FilletSolutionTest::test_mk_by_hand",
+        "tests/test_fillet.py::FilletSolutionTest::test_k_equation_and_physics"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23649,10 +24136,13 @@
       "located_by": "body",
       "definition_pdf_page": 563,
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KFWSCE1 with the Mkm/Mkb factors of Table 9B.22 at both points, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/fillet.py",
+        "backend/ffs/fillet_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23662,7 +24152,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_fillet.py::FilletSolutionTest::test_mk_by_hand",
+        "tests/test_fillet.py::FilletSolutionTest::test_k_equation_and_physics"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23682,10 +24176,13 @@
       "located_by": "body",
       "definition_pdf_page": 563,
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KFWSCE1 with the Mkm/Mkb factors of Table 9B.22 at both points, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/fillet.py",
+        "backend/ffs/fillet_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23695,7 +24192,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_fillet.py::FilletSolutionTest::test_mk_by_hand",
+        "tests/test_fillet.py::FilletSolutionTest::test_k_equation_and_physics"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23715,10 +24216,13 @@
       "located_by": "body",
       "definition_pdf_page": 563,
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KFWSCE1 with the Mkm/Mkb factors of Table 9B.22 at both points, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/fillet.py",
+        "backend/ffs/fillet_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23728,7 +24232,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_fillet.py::FilletSolutionTest::test_mk_by_hand",
+        "tests/test_fillet.py::FilletSolutionTest::test_k_equation_and_physics"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23748,10 +24256,13 @@
       "located_by": "body",
       "definition_pdf_page": 563,
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KFWSCE1 with the Mkm/Mkb factors of Table 9B.22 at both points, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/fillet.py",
+        "backend/ffs/fillet_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23761,7 +24272,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_fillet.py::FilletSolutionTest::test_mk_by_hand",
+        "tests/test_fillet.py::FilletSolutionTest::test_k_equation_and_physics"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23781,10 +24296,13 @@
       "located_by": "body",
       "definition_pdf_page": 563,
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KFWSCE1 with the Mkm/Mkb factors of Table 9B.22 at both points, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/fillet.py",
+        "backend/ffs/fillet_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23794,7 +24312,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_fillet.py::FilletSolutionTest::test_mk_by_hand",
+        "tests/test_fillet.py::FilletSolutionTest::test_k_equation_and_physics"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23851,10 +24373,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Notes (a)–(c) listed with every result; a/c, rw/t, α and L/t refused beyond as printed and a/t ≤ 0.8 as the paired plate solution (EDR-C69). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/fillet.py",
+        "backend/ffs/fillet_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23863,7 +24388,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::LimitsTests::test_fillet_limits_and_general_lists",
+        "tests/test_fillet.py::FilletSolutionTest::test_limits_and_refusals"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23883,10 +24412,13 @@
       "located_by": "body",
       "definition_pdf_page": 564,
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KFWSCE1 with the Mkm/Mkb factors of Table 9B.22 at both points, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/fillet.py",
+        "backend/ffs/fillet_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23896,7 +24428,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_fillet.py::FilletSolutionTest::test_mk_by_hand",
+        "tests/test_fillet.py::FilletSolutionTest::test_k_equation_and_physics"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23916,10 +24452,13 @@
       "located_by": "body",
       "definition_pdf_page": 564,
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KFWSCE1 with the Mkm/Mkb factors of Table 9B.22 at both points, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/fillet.py",
+        "backend/ffs/fillet_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23929,7 +24468,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_fillet.py::FilletSolutionTest::test_mk_by_hand",
+        "tests/test_fillet.py::FilletSolutionTest::test_k_equation_and_physics"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23949,10 +24492,13 @@
       "located_by": "body",
       "definition_pdf_page": 564,
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KFWSCE1 with the Mkm/Mkb factors of Table 9B.22 at both points, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/fillet.py",
+        "backend/ffs/fillet_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -23962,7 +24508,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_fillet.py::FilletSolutionTest::test_mk_by_hand",
+        "tests/test_fillet.py::FilletSolutionTest::test_k_equation_and_physics"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -23981,10 +24531,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "General solution for tee-junction fillet welds: the user declares the junction, the fillet weld and the uncracked-junction basis of sigma(x); the listed plate, cylinder, circumferential and sphere solutions run in their fourth-order polynomial forms (weight-function forms through the 9B.14 tool only); stiffness condition is a user statement (EDR-C94).",
+      "remaining": "The tee-junction lists stated with the fillet-weld result and the solution guide, and offered as assessment routes (tee_junction declarations, 9B.12.2(a)–(d)); every listed identifier is implemented (EDR-C122). Independent review of the implementation remains.",
       "implementation_files": [
+        "backend/ffs/general_solutions.py",
+        "backend/ffs/solution_guide.py",
+        "backend/ffs/fillet.py",
         "backend/ffs/engine.py"
       ],
       "validation_required": [
@@ -23995,7 +24548,13 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_every_listed_identifier_is_in_table_9b_1_and_the_pairs_match",
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_guide_states_the_general_clauses_and_the_api_versions",
+        "tests/test_attachments_coverage.py::LimitsTests::test_fillet_limits_and_general_lists",
+        "tests/test_solution_guide.py::GuideTests::test_fillet_tee_joint_lists_both_routes_side_by_side"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -24014,11 +24573,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CLAD",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Guide table only (Arbitrary stress tab): clad plates/cylinders/spheres mapped to the ...3 weight-function solutions per the clause (EDR-C78).",
+      "remaining": "Stated in the solution guide: the 25 % modulus condition, the numerical route beyond it and the weight-function solutions for the thermal interface gradient; the listed KPSCE3/KCSCLL3/KCSCLE3/KSSCCL3/KSSCCE3 are the weight-function tool families (EDR-C122). Independent review of the implementation remains.",
       "implementation_files": [
-        "web/app.js"
+        "backend/ffs/general_solutions.py",
+        "backend/ffs/solution_guide.py",
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -24028,7 +24589,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_every_listed_identifier_is_in_table_9b_1_and_the_pairs_match",
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_guide_states_the_general_clauses_and_the_api_versions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -26664,9 +27229,10 @@
       "work_package": "9B-GENERAL",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed from PDF word positions with independent column reads (EDR-B17); trilinear interpolation is a project choice. Independent review remains.",
+      "remaining": "Transcribed (PDF 741–747), hashed and trilinearly interpolated; the Ar/t column read as Ar/t² (EDR-C63). Independent review remains.",
       "implementation_files": [
-        "backend/ffs/ring.py"
+        "backend/ffs/ring.py",
+        "backend/ffs/data/table_9b_21_2021.json"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -26677,6 +27243,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_ring.py::RingTableTest::test_transcription",
+        "tests/test_ring.py::RingTableTest::test_interpolation"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -26697,9 +27267,10 @@
       "work_package": "9B-GENERAL",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed from PDF word positions with an independent column read (EDR-B18). Independent review remains.",
+      "remaining": "Transcribed (PDF 748) and hashed (EDR-B18). Independent review remains.",
       "implementation_files": [
-        "backend/ffs/fillet.py"
+        "backend/ffs/fillet.py",
+        "backend/ffs/data/table_9b_22_2021.json"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -26710,6 +27281,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_fillet.py::FilletTableTest::test_transcription"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -27659,10 +28233,14 @@
       "parent_clause": "9B.18",
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Not drawn: the crack labels of these location figures (A–G at nozzles, A/B at sleeves) are listed with the general-solution clauses that cite them (EDR-C122). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/general_solutions.py",
+        "backend/ffs/solution_guide.py",
+        "backend/ffs/nozzle.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27671,7 +28249,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_every_listed_identifier_is_in_table_9b_1_and_the_pairs_match",
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_guide_states_the_general_clauses_and_the_api_versions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -27690,10 +28272,12 @@
       "parent_clause": "9B.18",
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Drawn for the nozzle tool and saved assessments. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/figures.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27702,7 +28286,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_api"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -27721,10 +28308,12 @@
       "parent_clause": "9B.18",
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Drawn for the ring tool (internal and external configurations) and saved assessments. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/figures.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27733,7 +28322,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_ring.py::RingSolutionTest::test_api"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -27752,10 +28344,14 @@
       "parent_clause": "9B.18",
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Not drawn: the crack labels of these location figures (A–G at nozzles, A/B at sleeves) are listed with the general-solution clauses that cite them (EDR-C122). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/general_solutions.py",
+        "backend/ffs/solution_guide.py",
+        "backend/ffs/nozzle.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27764,7 +28360,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_every_listed_identifier_is_in_table_9b_1_and_the_pairs_match",
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_guide_states_the_general_clauses_and_the_api_versions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -27783,10 +28383,12 @@
       "parent_clause": "9B.18",
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Drawn for the bar/bolt tool and saved assessments. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/figures.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27795,7 +28397,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_api"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -27814,10 +28419,12 @@
       "parent_clause": "9B.18",
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Drawn for the bar/bolt tool and saved assessments. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/figures.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27826,7 +28433,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_api"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -27845,10 +28455,12 @@
       "parent_clause": "9B.18",
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Drawn for the bar/bolt tool and saved assessments. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/figures.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27857,7 +28469,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_api"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -27876,10 +28491,12 @@
       "parent_clause": "9B.18",
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Drawn for the fillet-weld tool and saved assessments. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/figures.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -27888,7 +28505,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_fillet.py::FilletSolutionTest::test_api"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -37935,10 +38555,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-SPHERES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The sphere families: through-wall, 360°, semi-elliptical and embedded solutions as tools and in saved assessments (0.98.10). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/sphere.py",
+        "backend/ffs/embedded.py",
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -37947,7 +38571,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_spheres_coverage.py::ApiAndFigureTests::test_embedded_sphere_figures_9b24_9b25_and_versions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39199,10 +39826,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-ELBOWS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stated in the solution guide: the cylinder solutions apply to elbows and pipe bends with the stress at the crack from the bend geometry and loads; no elbow-specific solution (references [48]/[23]) is built in (EDR-C122). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/general_solutions.py",
+        "backend/ffs/solution_guide.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -39211,7 +39841,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_every_listed_identifier_is_in_table_9b_1_and_the_pairs_match",
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_guide_states_the_general_clauses_and_the_api_versions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39377,10 +40011,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Nozzles and piping tees: the corner-crack solutions as a tool and in saved assessments, the other locations by the 9B.8.3 lists. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py",
+        "backend/ffs/general_solutions.py",
+        "backend/ffs/solution_guide.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -39389,7 +40028,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::LimitsTests::test_nozzle_limits_for_both_forms",
+        "tests/test_nozzle.py::NozzleTest::test_api"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39407,11 +40050,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "RNCC1 (Eqs. 9C.111-9C.113) with Pm = sigma_nom or an entered Pm (EDR-C55).",
+      "remaining": "RNCC1/RNCC2 by Eqs. 9C.111–9C.113 with Pm entered or the Eq. 9C.4 equivalent membrane of the cubic stress (EDR-C55). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/nozzle.py; backend/ffs/nozzle_engine.py"
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -39422,6 +40066,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc2_by_hand_and_reference_stress"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39439,10 +40086,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "RNCC1/RNCC2 by Eqs. 9C.111–9C.113 with Pm entered or the Eq. 9C.4 equivalent membrane of the cubic stress (EDR-C55). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -39451,7 +40101,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc2_by_hand_and_reference_stress"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39469,10 +40122,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Notes listed: the figures and the Pm basis with the stress concentration neglected in σref. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -39481,7 +40137,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::LimitsTests::test_nozzle_limits_for_both_forms"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39499,11 +40158,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "RNCC2 via 9C.8.1 with Pm from Eq. 9C.4 over t or entered (EDR-C55).",
+      "remaining": "RNCC1/RNCC2 by Eqs. 9C.111–9C.113 with Pm entered or the Eq. 9C.4 equivalent membrane of the cubic stress (EDR-C55). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/nozzle.py; backend/ffs/nozzle_engine.py"
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -39514,6 +40174,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc2_by_hand_and_reference_stress"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39531,10 +40194,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "RNCC1/RNCC2 by Eqs. 9C.111–9C.113 with Pm entered or the Eq. 9C.4 equivalent membrane of the cubic stress (EDR-C55). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -39543,7 +40209,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc2_by_hand_and_reference_stress"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39561,10 +40230,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Notes listed: the figures and the Pm basis with the stress concentration neglected in σref. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -39573,7 +40245,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::LimitsTests::test_nozzle_limits_for_both_forms"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39591,10 +40266,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Guide table only (see 9B.8.3).",
+      "remaining": "The crack A–G lists of Figure 9B.26 stated with the nozzle result and the solution guide; every listed identifier is in Table 9B.1 and implemented (EDR-C122). Independent review of the implementation remains.",
       "implementation_files": [
+        "backend/ffs/general_solutions.py",
+        "backend/ffs/solution_guide.py",
         "backend/ffs/nozzle.py"
       ],
       "validation_required": [
@@ -39605,7 +40282,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_every_listed_identifier_is_in_table_9b_1_and_the_pairs_match",
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_guide_states_the_general_clauses_and_the_api_versions",
+        "tests/test_attachments_coverage.py::LimitsTests::test_nozzle_limits_for_both_forms"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39624,10 +40306,13 @@
       "located_by": "body",
       "definition_pdf_page": 796,
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RNCC1/RNCC2 reference stress, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -39637,7 +40322,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc2_by_hand_and_reference_stress"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39656,10 +40344,13 @@
       "located_by": "body",
       "definition_pdf_page": 796,
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RNCC1/RNCC2 reference stress, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -39669,7 +40360,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc2_by_hand_and_reference_stress"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39687,10 +40381,13 @@
       "parent_clause": "9C.8.1.1",
       "located_by": "body",
       "work_package": "9BC-NOZZLES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RNCC1/RNCC2 reference stress, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/nozzle.py",
+        "backend/ffs/nozzle_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -39700,7 +40397,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_nozzle.py::NozzleTest::test_kncc2_by_hand_and_reference_stress"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39792,11 +40492,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-SLEEVE-REINFORCED",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Guide table only (see 9B.10).",
+      "remaining": "The crack A/B lists for sleeve-reinforced cylinders (Figure 9B.29) stated in the solution guide; every listed identifier is implemented (EDR-C122). Independent review of the implementation remains.",
       "implementation_files": [
-        "web/app.js"
+        "backend/ffs/general_solutions.py",
+        "backend/ffs/solution_guide.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -39806,7 +40507,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_every_listed_identifier_is_in_table_9b_1_and_the_pairs_match",
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_guide_states_the_general_clauses_and_the_api_versions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39824,10 +40529,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Round bars and bolts: the four solutions as a tool and in saved assessments. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -39836,7 +40544,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_api"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39854,11 +40565,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "RBSCL (Eqs. 9C.116-9C.120).",
+      "remaining": "RBSCL (Eqs. 9C.116–9C.120), RBSCS (9C.121–9C.123), RBSCC as the equivalent straight-front crack and RBSC with Rth, by hand. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/bar.py; backend/ffs/bar_engine.py"
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -39869,6 +40581,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_reference_stress_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39886,10 +40601,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "RBSCL (Eqs. 9C.116–9C.120), RBSCS (9C.121–9C.123), RBSCC as the equivalent straight-front crack and RBSC with Rth, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -39898,7 +40616,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_reference_stress_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39916,10 +40637,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-RING-STIFFENED",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Ring-stiffened cylinders: the one- and two-toe solutions as a tool and in saved assessments. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/ring.py",
+        "backend/ffs/ring_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -39928,7 +40652,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_ring.py::RingSolutionTest::test_api"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39946,11 +40673,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-RING-STIFFENED",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "RRCSCCL1 via 9C.5.8.1 with Eqs. 9C.114/9C.115 (EDR-C64).",
+      "remaining": "RRCSCCL1/RRCSCCL2 by the 9C.5.8.1 reference stress with the equivalent Pm/Pb of Eqs. 9C.114/9C.115 (EDR-C77 for the vacuum configuration). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/ring.py; backend/ffs/ring_engine.py"
+        "backend/ffs/ring.py",
+        "backend/ffs/ring_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -39961,6 +40689,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_ring.py::RingSolutionTest::test_k_and_reference_by_hand",
+        "tests/test_ring.py::RingSolutionTest::test_vacuum_reference_zero_hoop_with_nonzero_mean_axial_stress"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39978,10 +40710,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-RING-STIFFENED",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "RRCSCCL1/RRCSCCL2 by the 9C.5.8.1 reference stress with the equivalent Pm/Pb of Eqs. 9C.114/9C.115 (EDR-C77 for the vacuum configuration). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/ring.py",
+        "backend/ffs/ring_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -39990,7 +40725,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_ring.py::RingSolutionTest::test_k_and_reference_by_hand",
+        "tests/test_ring.py::RingSolutionTest::test_vacuum_reference_zero_hoop_with_nonzero_mean_axial_stress"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40008,10 +40747,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-RING-STIFFENED",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Notes listed: the figure and the surface-stress basis of Pm and Pb. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/ring.py",
+        "backend/ffs/ring_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40020,7 +40762,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::LimitsTests::test_ring_limits_internal_and_external"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40038,11 +40783,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-RING-STIFFENED",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "RRCSCCL2 via 9C.5.8.1.",
+      "remaining": "RRCSCCL1/RRCSCCL2 by the 9C.5.8.1 reference stress with the equivalent Pm/Pb of Eqs. 9C.114/9C.115 (EDR-C77 for the vacuum configuration). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/ring.py; backend/ffs/ring_engine.py"
+        "backend/ffs/ring.py",
+        "backend/ffs/ring_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -40053,6 +40799,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_ring.py::RingSolutionTest::test_k_and_reference_by_hand",
+        "tests/test_ring.py::RingSolutionTest::test_vacuum_reference_zero_hoop_with_nonzero_mean_axial_stress"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40070,10 +40820,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-RING-STIFFENED",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "RRCSCCL1/RRCSCCL2 by the 9C.5.8.1 reference stress with the equivalent Pm/Pb of Eqs. 9C.114/9C.115 (EDR-C77 for the vacuum configuration). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/ring.py",
+        "backend/ffs/ring_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40082,7 +40835,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_ring.py::RingSolutionTest::test_k_and_reference_by_hand",
+        "tests/test_ring.py::RingSolutionTest::test_vacuum_reference_zero_hoop_with_nonzero_mean_axial_stress"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40100,10 +40857,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-RING-STIFFENED",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Notes listed: the figure and the surface-stress basis of Pm and Pb. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/ring.py",
+        "backend/ffs/ring_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40112,7 +40872,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::LimitsTests::test_ring_limits_internal_and_external"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40130,10 +40893,13 @@
       "parent_clause": "9C.9.1.2",
       "located_by": "body",
       "work_package": "9BC-RING-STIFFENED",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Equivalent Pm and Pb of the ring surface stresses. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/ring.py",
+        "backend/ffs/ring_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40143,7 +40909,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_ring.py::RingSolutionTest::test_k_and_reference_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40161,10 +40930,13 @@
       "parent_clause": "9C.9.1.2",
       "located_by": "body",
       "work_package": "9BC-RING-STIFFENED",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Equivalent Pm and Pb of the ring surface stresses. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/ring.py",
+        "backend/ffs/ring_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40174,7 +40946,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_ring.py::RingSolutionTest::test_k_and_reference_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40193,10 +40968,13 @@
       "located_by": "body",
       "definition_pdf_page": 797,
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RBSCL and RBSCS reference stresses, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40206,7 +40984,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_reference_stress_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40225,10 +41006,13 @@
       "located_by": "body",
       "definition_pdf_page": 797,
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RBSCL and RBSCS reference stresses, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40238,7 +41022,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_reference_stress_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40367,10 +41154,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Notes listed: the figures, the F/M stress equations and the equivalent-flaw statements. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40379,7 +41169,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::LimitsTests::test_bar_and_bolt_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40397,11 +41190,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "RBSCS (Eqs. 9C.121-9C.123).",
+      "remaining": "RBSCL (Eqs. 9C.116–9C.120), RBSCS (9C.121–9C.123), RBSCC as the equivalent straight-front crack and RBSC with Rth, by hand. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/bar.py; backend/ffs/bar_engine.py"
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -40412,6 +41206,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_reference_stress_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40429,10 +41226,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "RBSCL (Eqs. 9C.116–9C.120), RBSCS (9C.121–9C.123), RBSCC as the equivalent straight-front crack and RBSC with Rth, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40441,7 +41241,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_reference_stress_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40459,10 +41262,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Notes listed: the figures, the F/M stress equations and the equivalent-flaw statements. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40471,7 +41277,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::LimitsTests::test_bar_and_bolt_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40489,11 +41298,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "RBSCC via 9C.11.2 (equivalent straight front).",
+      "remaining": "RBSCL (Eqs. 9C.116–9C.120), RBSCS (9C.121–9C.123), RBSCC as the equivalent straight-front crack and RBSC with Rth, by hand. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/bar.py; backend/ffs/bar_engine.py"
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -40504,6 +41314,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_reference_stress_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40521,10 +41334,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "RBSCL (Eqs. 9C.116–9C.120), RBSCS (9C.121–9C.123), RBSCC as the equivalent straight-front crack and RBSC with Rth, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40533,7 +41349,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_reference_stress_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40551,10 +41370,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Notes listed: the figures, the F/M stress equations and the equivalent-flaw statements. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40563,7 +41385,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::LimitsTests::test_bar_and_bolt_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40581,11 +41406,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "RBSC via 9C.11.2 with Rth.",
+      "remaining": "RBSCL (Eqs. 9C.116–9C.120), RBSCS (9C.121–9C.123), RBSCC as the equivalent straight-front crack and RBSC with Rth, by hand. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/bar.py; backend/ffs/bar_engine.py"
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -40596,6 +41422,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_reference_stress_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40613,10 +41442,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "RBSCL (Eqs. 9C.116–9C.120), RBSCS (9C.121–9C.123), RBSCC as the equivalent straight-front crack and RBSC with Rth, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40625,7 +41457,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_reference_stress_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40644,10 +41479,13 @@
       "located_by": "body",
       "definition_pdf_page": 798,
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RBSCL and RBSCS reference stresses, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40657,7 +41495,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_reference_stress_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40675,10 +41516,13 @@
       "parent_clause": "9C.11.1.2",
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RBSCL and RBSCS reference stresses, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40688,7 +41532,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_reference_stress_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40706,10 +41553,13 @@
       "parent_clause": "9C.11.1.2",
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RBSCL and RBSCS reference stresses, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40719,7 +41569,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_reference_stress_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40738,10 +41591,13 @@
       "located_by": "body",
       "definition_pdf_page": 798,
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RBSCL and RBSCS reference stresses, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40751,7 +41607,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_reference_stress_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40770,10 +41629,13 @@
       "located_by": "body",
       "definition_pdf_page": 798,
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RBSCL and RBSCS reference stresses, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40783,7 +41645,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_reference_stress_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40801,10 +41666,13 @@
       "parent_clause": "9C.11.2.1",
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RBSCL and RBSCS reference stresses, by hand. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40814,7 +41682,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_bar.py::BarTest::test_reference_stress_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40943,10 +41814,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-BARS-BOLTS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Notes listed: the figures, the F/M stress equations and the equivalent-flaw statements. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/bar.py",
+        "backend/ffs/bar_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40955,7 +41829,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::LimitsTests::test_bar_and_bolt_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40973,10 +41850,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Cracks at fillet welds: KFWSCE1 as a tool and in saved assessments, the tee-junction general solution as assessment routes. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/fillet.py",
+        "backend/ffs/fillet_engine.py",
+        "backend/ffs/general_solutions.py",
+        "backend/ffs/solution_guide.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40985,7 +41867,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_fillet.py::FilletSolutionTest::test_api"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -41003,11 +41888,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "RFWSCE1 via 9C.3.4.1 with the entered membrane and bending stress (EDR-C68).",
+      "remaining": "RFWSCE1 by the 9C.3.4.1 reference stress with the entered Pm and Pb; the weld-toe concentration is not applied to σref (EDR-C68). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/fillet.py; backend/ffs/fillet_engine.py"
+        "backend/ffs/fillet.py",
+        "backend/ffs/fillet_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -41018,6 +41904,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_fillet.py::FilletSolutionTest::test_k_equation_and_physics"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -41035,10 +41924,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "RFWSCE1 by the 9C.3.4.1 reference stress with the entered Pm and Pb; the weld-toe concentration is not applied to σref (EDR-C68). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/fillet.py",
+        "backend/ffs/fillet_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -41047,7 +41939,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_fillet.py::FilletSolutionTest::test_k_equation_and_physics"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -41065,10 +41960,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Notes listed: the figure and the Pm/Pb basis. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/fillet.py",
+        "backend/ffs/fillet_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -41077,7 +41975,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::LimitsTests::test_fillet_limits_and_general_lists"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -41095,11 +41996,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-FILLET-WELDS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Guide table only (see 9B.12.2).",
+      "remaining": "The tee-junction lists stated with the fillet-weld result and the solution guide, and offered as assessment routes (tee_junction declarations, 9B.12.2(a)–(d)); every listed identifier is implemented (EDR-C122). Independent review of the implementation remains.",
       "implementation_files": [
-        "web/app.js"
+        "backend/ffs/general_solutions.py",
+        "backend/ffs/solution_guide.py",
+        "backend/ffs/fillet.py",
+        "backend/ffs/engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -41109,7 +42013,13 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_every_listed_identifier_is_in_table_9b_1_and_the_pairs_match",
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_guide_states_the_general_clauses_and_the_api_versions",
+        "tests/test_attachments_coverage.py::LimitsTests::test_fillet_limits_and_general_lists",
+        "tests/test_solution_guide.py::GuideTests::test_fillet_tee_joint_lists_both_routes_side_by_side"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -41127,11 +42037,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CLAD",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Guide table only (see 9B.13).",
+      "remaining": "Stated in the solution guide: the 25 % modulus condition, the numerical route beyond it and the weight-function solutions for the thermal interface gradient; the listed KPSCE3/KCSCLL3/KCSCLE3/KSSCCL3/KSSCCE3 are the weight-function tool families (EDR-C122). Independent review of the implementation remains.",
       "implementation_files": [
-        "web/app.js"
+        "backend/ffs/general_solutions.py",
+        "backend/ffs/solution_guide.py",
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -41141,7 +42053,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_every_listed_identifier_is_in_table_9b_1_and_the_pairs_match",
+        "tests/test_attachments_coverage.py::GeneralClausesTests::test_guide_states_the_general_clauses_and_the_api_versions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
