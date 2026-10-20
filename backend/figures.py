@@ -9,7 +9,7 @@ from html import escape
 
 from .ffs.fad import fad_ordinate
 
-FIGURE_VERSION = '2.13.0'   # 2.13.0 (0.98.9): Figures 9B.17–9B.20 for embedded cracks in cylinders; 2.12.0 (0.98.5): Figure 9B.4 variant and the 9B.5/9B.6 inset
+FIGURE_VERSION = '2.14.0'   # 2.14.0 (0.98.10): Figures 9B.24/9B.25 for embedded cracks in spheres; 2.13.0 (0.98.9): Figures 9B.17–9B.20 for cylinders
 
 # Selected crack configuration → code figure and solution identifiers (2021 text: Annex 9B figures PDF 756–759,
 # clause titles 9B.5.1–9B.5.11 and 9C.5.1–9C.5.11).
@@ -40,6 +40,10 @@ FIGURES = {
         'figure': '9B.19', 'title': 'Cylinder – Embedded Crack, Longitudinal Direction, Elliptical Shape', 'pdf_page': 762, 'printed_page': '9B-238'},
     ('embedded', 'cylinder_circumferential_semi_elliptical'): {
         'figure': '9B.20', 'title': 'Cylinder – Embedded Crack, Circumferential Direction, Elliptical Shape', 'pdf_page': 763, 'printed_page': '9B-239'},
+    ('embedded', 'sphere_infinite'): {
+        'figure': '9B.24', 'title': 'Sphere – Embedded Crack, Circumferential Direction, 360 Degrees', 'pdf_page': 766, 'printed_page': '9B-242'},
+    ('embedded', 'sphere_semi_elliptical'): {
+        'figure': '9B.25', 'title': 'Sphere – Embedded Crack, Circumferential Direction, Elliptical Shape', 'pdf_page': 766, 'printed_page': '9B-242'},
     ('hole', 'tc1'): {
         'figure': '9B.7', 'title': 'Plate With Hole – Through-wall Single Edge Crack', 'pdf_page': 753, 'printed_page': '9B-229'},
     ('hole', 'tc2'): {
@@ -195,6 +199,8 @@ def selection(*, method, crack_type='surface', crack_length='finite', surface='i
         # the reversed field is then stated in the drawing (Figure 9B.4 note) instead of replacing the figure.
         if solution.startswith('KC'):
             figure = FIGURES[('embedded', f'cylinder_{orientation}_{shape}')]
+        elif solution.startswith('KS'):
+            figure = FIGURES[('embedded', f'sphere_{shape}')]   # 0.98.10: Figures 9B.24/9B.25 (9B.6.8.2/9B.6.9.2 note (a))
         else:
             figure = FIGURES[('embedded', shape + ('_reversed' if reversed_field else ''))]
         k_clause, reference, r_clause, loading = SOLUTIONS[solution]

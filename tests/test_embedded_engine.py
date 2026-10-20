@@ -120,7 +120,8 @@ class EmbeddedEngineTest(unittest.TestCase):
                     # 0.98.9: cylinders carry Figures 9B.17–9B.20 (9B.5.16.2–9B.5.19.2 note (a)); plates and spheres keep Figure 9B.3.
                     expected = ({'circumferential': 'Figure 9B.18', 'longitudinal': 'Figure 9B.17'}[option.get('orientation', 'longitudinal')] if option.get('shape') == 'infinite'
                                 else {'circumferential': 'Figure 9B.20', 'longitudinal': 'Figure 9B.19'}[option.get('orientation', 'longitudinal')]) if option['component'] == 'cylinder' \
-                        else 'Figure 9B.3(' + ('b' if option.get('shape') == 'infinite' else 'a') + ')'
+                        else ('Figure 9B.24' if option.get('shape') == 'infinite' else 'Figure 9B.25') if option['component'] == 'sphere' \
+                        else 'Figure 9B.3(' + ('b' if option.get('shape') == 'infinite' else 'a') + ')'   # 0.98.10: spheres carry Figures 9B.24/9B.25
                     self.assertIn(expected, report)
                     evidence = client.get(f"/api/assessments/{record['id']}/report").text
                     self.assertIn('Embedded crack solution', evidence)

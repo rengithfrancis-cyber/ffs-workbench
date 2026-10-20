@@ -145,7 +145,7 @@ class SphereSolutionTest(unittest.TestCase):
                 self.assertIn('Sphere crack FAD', body['fad_svg'])
                 self.assertEqual(body['disposition'], 'not_evaluated')
             self.assertEqual(client.post('/api/sphere-crack', json={**BASE, 'shape': '360', 'depth': 1.9}).status_code, 422)
-            self.assertEqual(client.get('/api/development').json().get('versions', {}).get('sphere_crack_calculator', '1.0.0'), '1.0.0')
+            self.assertEqual(client.get('/api/development').json().get('versions', {}).get('sphere_crack_calculator', '1.0.0'), '1.1.0')
 
 
 if __name__ == '__main__':

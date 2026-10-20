@@ -14,6 +14,7 @@ test('sphere crack tool covers KSTC, KSSCCL and KSSCCE with the matching code fi
   await expect(page.locator('#sp-figure')).toHaveAttribute('data-figure','9B.23');
   await expect(page.locator('#sp-summary')).toContainText('RSSCCE1');
   await expect(page.locator('#sp-result svg.fad-figure')).toHaveCount(1);
+  await expect(page.locator('[data-sp-limit="9B.6.5.2(d)(1)"]')).toContainText('satisfied');   // 0.98.10: the printed limits are listed
   const semi=r.body.points[0].fad.kr;
 
   await page.locator('#sp-shape').selectOption('360');

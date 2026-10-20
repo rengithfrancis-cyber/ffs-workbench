@@ -513,3 +513,68 @@ declare('figure', ['9B.15'], 'figure', ['backend/figures.py'], [_T2B + 'LimitsAn
         'Drawn for the longitudinal tool and saved assessments. ' + _LC_REVIEW)
 declare('figure', ['9B.17', '9B.18', '9B.19', '9B.20'], 'figure', ['backend/figures.py'], [_T2B + 'EmbeddedCylinderFigureTests::test_figures_9b17_to_9b20_and_the_cylinder_limit'],
         'Drawn for the embedded-crack tool when the component is a cylinder (0.98.9); the reversed-field re-characterization of Figure 9B.4 is stated in the drawing. ' + _LC_REVIEW)
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Annex 9B.6 and 9C.6 — spheres (0.98.10; docs/SPHERES_09810_INCREMENT.md)
+# ---------------------------------------------------------------------------------------------------------------------
+_SP = ['backend/ffs/sphere.py', 'backend/ffs/sphere_engine.py']
+_TSP = 'tests/test_spheres_coverage.py::'
+_SP_REVIEW = 'Independent review of the implementation remains.'
+_SP_API = 'tests/test_sphere.py::SphereSolutionTest::test_api_figures_and_fad'
+declare('clause', ['9B.6.1', '9B.6.1.1'], 'calculation', _SP, ['tests/test_sphere.py::SphereSolutionTest::test_kstc_and_rstc', _TSP + 'PrintedFormTests::test_kstc_linear_form_eq_9b_204_and_polynomial_forms'],
+        'KSTC by Eqs. 9B.203 (membrane and bending), 9B.204 (σ0 + σ1·x/t, the 0.92.0 adapter) and 9B.205 (pressure) with the Table 9B.16/9B.17 fits at both surfaces. ' + _SP_REVIEW)
+declare('clause', ['9B.6.1.2'], 'rule_check', _SP, [_TSP + 'LimitsTests::test_limits_listed_for_every_shape', 'tests/test_sphere.py::SphereSolutionTest::test_kstc_and_rstc'],
+        'Notes (a) figure and (b) Eqs. 9B.206/9B.207 listed; the per-row project λ limit (EDR-C36) is refused beyond. ' + _SP_REVIEW)
+declare('clause', ['9B.6.2', '9B.6.2.1', '9B.6.3', '9B.6.3.1'], 'calculation', _SP, ['tests/test_sphere.py::SphereSolutionTest::test_pressure_forms_reproduce_the_lame_stress', _TSP + 'PrintedFormTests::test_pressure_brackets_and_prefactors_by_hand'],
+        'KSSCCL1 (Eqs. 9B.208/9B.209, re-evaluated by hand and against a fitted Lamé stress) and KSSCCL2 (Eq. 9B.210) with Table 9B.18. ' + _SP_REVIEW)
+declare('clause', ['9B.6.2.2', '9B.6.3.2'], 'rule_check', _SP, [_TSP + 'LimitsTests::test_limits_listed_for_every_shape', 'tests/test_sphere.py::SphereSolutionTest::test_domain_refusals'],
+        'Notes (a)–(c) listed with every result; a/t ≤ 0.8 and 0.001 < t/Ri ≤ 0.3333 refused beyond. ' + _SP_REVIEW)
+declare('clause', ['9B.6.4', '9B.6.4.1', '9B.6.4.2', '9B.6.7', '9B.6.7.1', '9B.6.7.2'], 'calculation', ['backend/ffs/weight_function.py', 'backend/ffs/sphere.py'],
+        ['tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators', 'tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family'],
+        'KSSCCL3/KSSCCE3 by the 9B.14.5 weight function with G0/G1 from Tables 9B.18–9B.20 (both surfaces); the notes are those of 9B.6.2.2/9B.6.5.2. ' + _SP_REVIEW)
+declare('clause', ['9B.6.5', '9B.6.5.1', '9B.6.6', '9B.6.6.1'], 'calculation', _SP, ['tests/test_sphere.py::SphereSolutionTest::test_pressure_forms_reproduce_the_lame_stress', _TSP + 'PrintedFormTests::test_pressure_brackets_and_prefactors_by_hand',
+                                                                                  _TSP + 'PrintedFormTests::test_kstc_linear_form_eq_9b_204_and_polynomial_forms'],
+        'KSSCCE1 (Eqs. 9B.211/9B.212) and KSSCCE2 (Eq. 9B.215) with Tables 9B.19/9B.20, G2–G4 by 9B.14.3, Q by 9B.15/9B.16 to a/c = 2.0. ' + _SP_REVIEW)
+declare('clause', ['9B.6.5.2', '9B.6.6.2'], 'rule_check', _SP, [_TSP + 'LimitsTests::test_limits_listed_for_every_shape', _TSP + 'LongCrackTests::test_eqs_9b_191_9b_192_blend_with_table_9b_18_and_continuity'],
+        'Notes (a)–(e) listed with every result: the figure, the tables and 9B.14.3, Q, the dimensional limits (refused beyond) and the long-crack interpolation below a/c = 0.03125 (EDR-C121). ' + _SP_REVIEW)
+declare('clause', ['9B.6.8', '9B.6.8.1', '9B.6.9', '9B.6.9.1'], 'calculation', ['backend/ffs/embedded.py', 'backend/ffs/embedded_engine.py'],
+        ['tests/test_embedded.py::EmbeddedSolutionTest::test_shell_identifiers_and_limits', _TSP + 'ApiAndFigureTests::test_embedded_sphere_figures_9b24_9b25_and_versions'],
+        'KSECCL (9B.3.7, Table 9B.4) and KSECCE (9B.3.9, Table 9B.5) with fw = 1 for Ri/t ≥ 5, as the clauses direct. ' + _SP_REVIEW)
+declare('clause', ['9B.6.8.2', '9B.6.9.2'], 'rule_check', ['backend/ffs/embedded.py', 'backend/figures.py'], [_TSP + 'ApiAndFigureTests::test_embedded_sphere_figures_9b24_9b25_and_versions'],
+        'Note (a): Figures 9B.24/9B.25 drawn with the result (0.98.10); note (b): the 9B.3.7.2/9B.3.9.2 notes listed and refused as for the plate. ' + _SP_REVIEW)
+declare('clause', ['9C.6.1', '9C.6.1.1'], 'calculation', _SP, ['tests/test_sphere.py::SphereSolutionTest::test_kstc_and_rstc'],
+        'RSTC by Eq. 9C.47 (9C.5.1.1) with Mt from Eq. 9C.15 (EDR-C38). ' + _SP_REVIEW)
+declare('clause', ['9C.6.1.2'], 'rule_check', _SP, [_TSP + 'LimitsTests::test_limits_listed_for_every_shape', _TSP + 'PrintedFormTests::test_pressure_brackets_and_prefactors_by_hand'],
+        'Notes (a)–(c) listed: Pm/Pb by Eqs. 9C.109/9C.110 for pressure (by hand), Mt per 9C.2.3.2 with the λ ≤ 40 project range. ' + _SP_REVIEW)
+declare('clause', ['9C.6.2', '9C.6.2.1', '9C.6.3', '9C.6.3.1'], 'calculation', _SP, ['tests/test_sphere.py::SphereSolutionTest::test_reference_stress_forms'],
+        'RSSCCL1/RSSCCL2 by Eq. 9C.64 of 9C.5.4.1 with Ms = 1/(1 − a/t) (Eq. 9C.65, EDR-C37). ' + _SP_REVIEW)
+declare('clause', ['9C.6.2.2', '9C.6.3.2'], 'rule_check', _SP, [_TSP + 'LimitsTests::test_limits_listed_for_every_shape'],
+        'Notes (a)–(c) listed: Pm/Pb per 9C.2.2.3 (Eqs. 9C.109/9C.110 under pressure, EDR-C39) and the Ms reading of EDR-C37. ' + _SP_REVIEW)
+declare('clause', ['9C.6.4', '9C.6.4.1', '9C.6.4.2', '9C.6.7', '9C.6.7.1', '9C.6.7.2'], 'calculation', ['backend/ffs/weight_function.py'],
+        ['tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators'],
+        'RSSCCL3 by Eq. 9C.64 and RSSCCE3 by Eq. 9C.85 with Pm/Pb from Eqs. 9C.1/9C.2 of the entered distribution. ' + _SP_REVIEW)
+declare('clause', ['9C.6.5', '9C.6.5.1', '9C.6.6', '9C.6.6.1'], 'calculation', _SP, ['tests/test_sphere.py::SphereSolutionTest::test_reference_stress_forms'],
+        'RSSCCE1/RSSCCE2 by Eq. 9C.85 of 9C.5.10.1 with Ms from Eq. 9C.18 and Mt(λa) from Eq. 9C.15 (EDR-C38). ' + _SP_REVIEW)
+declare('clause', ['9C.6.5.2', '9C.6.6.2'], 'rule_check', _SP, [_TSP + 'LimitsTests::test_limits_listed_for_every_shape'],
+        'Notes (a)–(c) listed: Pm/Pb per 9C.6.1.2(b) (EDR-C39) and Ms per 9C.2.3.3. ' + _SP_REVIEW)
+declare('clause', ['9C.6.8', '9C.6.8.1', '9C.6.9', '9C.6.9.1'], 'calculation', ['backend/ffs/embedded.py', 'backend/ffs/embedded_engine.py'],
+        ['tests/test_embedded.py::EmbeddedSolutionTest::test_reference_stress_9c35', 'tests/test_embedded.py::EmbeddedSolutionTest::test_shell_identifiers_and_limits'],
+        'RSECCL by 9C.3.7.1 and RSECCE by 9C.3.8.1 (Eq. 9C.35 with the nearer-surface ligament, EDR-C50). ' + _SP_REVIEW)
+declare('clause', ['9C.6.8.2', '9C.6.9.2'], 'rule_check', ['backend/ffs/embedded.py', 'backend/figures.py'], [_TSP + 'ApiAndFigureTests::test_embedded_sphere_figures_9b24_9b25_and_versions'],
+        'Notes (a) figures and (b) Pm/Pb per 9C.2.2.3 listed. ' + _SP_REVIEW)
+declare('equation', ['9B.203', '9B.204', '9B.205', '9B.206', '9B.207'], 'calculation', _SP, ['tests/test_sphere.py::SphereSolutionTest::test_kstc_and_rstc', _TSP + 'PrintedFormTests::test_kstc_linear_form_eq_9b_204_and_polynomial_forms'],
+        'KSTC with the Table 9B.16/9B.17 fits (9B.206) in λ (9B.207). ' + _SP_REVIEW)
+declare('equation', ['9B.208', '9B.209', '9B.211', '9B.212'], 'calculation', _SP, [_TSP + 'PrintedFormTests::test_pressure_brackets_and_prefactors_by_hand', 'tests/test_sphere.py::SphereSolutionTest::test_pressure_forms_reproduce_the_lame_stress'],
+        'Pressure forms re-evaluated by hand from the printed coefficients and against a fitted Lamé hoop stress. ' + _SP_REVIEW)
+declare('equation', ['9B.210', '9B.215'], 'calculation', _SP, [_TSP + 'PrintedFormTests::test_kstc_linear_form_eq_9b_204_and_polynomial_forms'],
+        'Polynomial forms with pc for an inside crack. ' + _SP_REVIEW)
+declare('equation', ['9B.213', '9B.214'], 'calculation', _SP, [_TSP + 'LongCrackTests::test_eqs_9b_191_9b_192_blend_with_table_9b_18_and_continuity'],
+        'G0, G1 as the Table 9B.19/9B.20 polynomials in β at β = 1 and β = 0, with the long-crack blend below a/c = 0.03125. ' + _SP_REVIEW)
+declare('equation', ['9C.109', '9C.110'], 'calculation', _SP, [_TSP + 'PrintedFormTests::test_pressure_brackets_and_prefactors_by_hand', 'tests/test_sphere.py::SphereSolutionTest::test_kstc_and_rstc'],
+        'Pm and Pb for internal pressure in a sphere, by hand (EDR-C39). ' + _SP_REVIEW)
+declare('table', ['9B.16', '9B.17', '9B.18', '9B.19', '9B.20'], 'data', ['backend/ffs/sphere.py', 'backend/ffs/data/table_9b_16_17_2021.json', 'backend/ffs/data/table_9b_18_2021.json', 'backend/ffs/data/table_9b_19_2021.json', 'backend/ffs/data/table_9b_20_2021.json'],
+        ['tests/test_sphere.py::SphereTablesTest::test_transcription_counts_and_printed_values', 'tests/test_sphere.py::SphereTablesTest::test_dataset_integrity_is_enforced'],
+        'Transcribed from PDF word positions with independent column reads (EDR-B14), hashed and interpolated (λ fits; bilinear; trilinear); the t/Ri = 0 and a/t = 0 rows equal the cylinder tables. Independent review remains.')
+declare('figure', ['9B.21', '9B.22', '9B.23'], 'figure', ['backend/figures.py'], [_SP_API], 'Drawn for the sphere tool and saved assessments. ' + _SP_REVIEW)
+declare('figure', ['9B.24', '9B.25'], 'figure', ['backend/figures.py'], [_TSP + 'ApiAndFigureTests::test_embedded_sphere_figures_9b24_9b25_and_versions'],
+        'Drawn for the embedded-crack tool when the component is a sphere (0.98.10); the Figure 9B.4 re-characterization is stated in the drawing. ' + _SP_REVIEW)

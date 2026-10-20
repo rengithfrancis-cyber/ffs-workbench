@@ -19,7 +19,8 @@ from .circumferential import g2_g4, membrane_bending, q_factor
 from .fad import fad_ordinate
 from .interaction_table import InteractionUnavailable, lookup_xi
 
-CALCULATOR_VERSION = '1.0.0'
+CALCULATOR_VERSION = '1.1.0'   # 1.1.0 (0.98.10): the 9B.6.5.2(e) long-crack blend with Table 9B.18 and the printed limits with every result
+LONG_CRACK_LIMIT = 0.03125
 DATASETS = {'9B.16/9B.17': ('table_9b_16_17_2021.json', '5e359ad15da7b9b63f2b2afa656dde91f420a3dc004c870a3e61f9d49350126e'),
             '9B.18': ('table_9b_18_2021.json', 'e7cf8bb8424a59177671da70300c585afb37d34fb19852df15e9b7eab28bb509'),
             '9B.19': ('table_9b_19_2021.json', '7f554d3ad92ac709b6f9b57a7f53d261849db98a84fc849d2ccf5c39b87cac43'),
@@ -107,6 +108,14 @@ def table_9b_19_20(surface, t_over_ri, a_over_c, a_over_t):
     table = '9B.19' if surface == 'inside' else '9B.20'
     data = _dataset(table)
     axes = data['axes']
+    long_crack = a_over_c < LONG_CRACK_LIMIT - 1e-12
+    requested_a_over_c = a_over_c
+    if long_crack:
+        # 9B.6.5.2(e): for a/c < 0.03125 interpolate between the table at a/c = 0.03125 and the long-flaw values G^L·(2φ/π)^6 of
+        # 9B.5.10.2(e) (Eqs. 9B.191/9B.192) with G^L from Table 9B.18, linearly in a/c from a/c = 0 (the EDR-C116 reading, EDR-C121).
+        if t_over_ri < 0.001 - 1e-12:
+            raise ValueError('a/c < 0.03125: the long-crack interpolation of 9B.6.5.2(e) needs the Table 9B.18 values, given for 0.001 < t/Ri ≤ 0.3333.')
+        a_over_c = LONG_CRACK_LIMIT
     coefficient = {'a0': [0.0]*7, 'a1': [0.0]*7}
     corners = []
     for t, wt in _bracket(axes[0], t_over_ri, 't/Ri', table):
@@ -119,7 +128,65 @@ def table_9b_19_20(surface, t_over_ri, a_over_c, a_over_t):
                 for k in coefficient:
                     coefficient[k] = [x + w*v for x, v in zip(coefficient[k], node[k])]
                 corners.append({'ratios': [t, c, a], 'weight': w, 'pdf_page': node['pdf_page']})
-    return coefficient, {'table': table, 'surface': surface, 'corners': corners, 'dataset_sha256': DATASETS[table][1], 'interpolation': data['interpolation']}
+    evidence = {'table': table, 'surface': surface, 'corners': corners, 'dataset_sha256': DATASETS[table][1], 'interpolation': data['interpolation']}
+    if long_crack:
+        g_long, long_lookup = table_9b_18(surface, t_over_ri, a_over_t)
+        w = requested_a_over_c/LONG_CRACK_LIMIT
+        for k, gl in (('a0', g_long[0]), ('a1', g_long[1])):
+            coefficient[k] = [w*v for v in coefficient[k]]
+            coefficient[k][6] += (1 - w)*gl
+        evidence['long_crack'] = {'a_over_c': requested_a_over_c, 'weight_table': w, 'g0_long': g_long[0], 'g1_long': g_long[1], 'table_9b_18': long_lookup,
+                                  'equations': ['9B.191', '9B.192'],
+                                  'note': 'a/c < 0.03125: G0 and G1 blended linearly in a/c between the long-flaw values G^L·(2φ/π)^6 (Table 9B.18) at a/c = 0 '
+                                          'and the Table values at a/c = 0.03125 (9B.6.5.2(e); the reading of EDR-C116, EDR-C121).'}
+    return coefficient, evidence
+
+
+def _limit(clause, condition, value, satisfied, note=''):
+    return {'clause': clause, 'condition': condition, 'value': value, 'satisfied': bool(satisfied), 'note': note}
+
+
+def solution_limits(spec, reference, coefficients):
+    """The printed notes of 9B.6.1.2, 9B.6.2.2/9B.6.3.2, 9B.6.5.2/9B.6.6.2 and 9C.6.1.2, 9C.6.2.2, 9C.6.5.2 evaluated for the inputs (0.98.10)."""
+    ri, t = spec.inside_radius, spec.thickness
+    tr = t/ri
+    polynomial = spec.loading in ('polynomial', 'membrane_bending')
+    if spec.shape == 'through_wall':
+        lookups = coefficients['tables_9b_16_17']
+        lam = lookups[0]['lambda']
+        return [_limit('9B.6.1.2(a)', 'component and crack geometry of Figure 9B.21', None, True, 'drawn with the result'),
+                _limit('9B.6.1.2(b)', 'G0, G1, Gp from the Table 9B.16 (inside) / 9B.17 (outside) fits in λ (Eqs. 9B.206/9B.207)', lam, True,
+                       'λ within the per-row project limit λ ≤ %.4g (no λ range is printed; EDR-C36)' % min(l['lambda_max'] for l in lookups)),
+                _limit('9C.6.1.2(b)', 'Pm, Pb per 9C.2.2.3; internal pressure by Eqs. 9C.109/9C.110', reference['branch'], True,
+                       'entered σm, σb' if polynomial else 'Eqs. 9C.109/9C.110 (EDR-C39)'),
+                _limit('9C.6.1.2(c)', 'Mt for a through-wall crack in a sphere per 9C.2.3.2 (Eq. 9C.15, λ ≤ 40 project range)', reference['mt'], True, 'EDR-C38')]
+    a = spec.depth
+    at = a/t
+    if spec.shape == '360':
+        return [_limit('9B.6.2.2(a)', 'component and crack geometry of Figure 9B.22', None, True, 'drawn with the result'),
+                _limit('9B.6.2.2(b)', 'G0–G4 from Table 9B.18', coefficients['table_9b_18']['table'], True),
+                _limit('9B.6.2.2(c)(1)', '0 < a/t ≤ 0.8', at, 0 < at <= 0.8 + 1e-12),
+                _limit('9B.6.2.2(c)(2)', '0.001 < t/Ri ≤ 0.3333', tr, 0.001 - 1e-12 <= tr <= 1/3 + 1e-9, 'Table 9B.18 range without extrapolation'),
+                _limit('9B.6.3.2(b)', 'polynomial coefficients per 9B.2.2.3', spec.loading, True, 'supplied by the engineer' if polynomial else 'not used (pressure form)'),
+                _limit('9C.6.2.2(b)', 'Pm, Pb per 9C.2.2.3; pressure by Eqs. 9C.109/9C.110 (EDR-C39)', reference['branch'], True),
+                _limit('9C.6.2.2(c)', 'Ms for a surface crack in a sphere per 9C.2.3.3: Eq. 9C.65 of the referenced 9C.5.4.1 (EDR-C37)', reference['ms'], True)]
+    c = spec.half_length
+    ac = a/c
+    long_crack = bool(coefficients['tables_9b_19_20'].get('long_crack'))
+    return [_limit('9B.6.5.2(a)', 'component and crack geometry of Figure 9B.23', None, True, 'drawn with the result'),
+            _limit('9B.6.5.2(b)', 'G0, G1 from Table 9B.19 (inside) or 9B.20 (outside) by Eqs. 9B.213/9B.214; G2–G4 by 9B.14.3', coefficients['tables_9b_19_20']['table'], True,
+                   'Eqs. 9B.267–9B.280 at the deepest and surface points'),
+            _limit('9B.6.5.2(c)', 'Q by Eq. 9B.15 (a ≤ c) or 9B.16 (a > c)', ac, True, '9B.16 (a > c)' if ac > 1 else '9B.15'),
+            _limit('9B.6.5.2(d)(1)', '0 ≤ a/t ≤ 0.8', at, 0 <= at <= 0.8 + 1e-12),
+            _limit('9B.6.5.2(d)(2)', '0.03125 ≤ a/c ≤ 2.0 (below 0.03125: the long-crack interpolation of note (e))', ac, ac <= 2.0 + 1e-12,
+                   'long-crack blend applied (EDR-C121)' if long_crack else ''),
+            _limit('9B.6.5.2(d)(3)', 'φ ≤ π/2; K(φ) = K(π − φ) for π/2 < φ ≤ π', 'deepest π/2, surface 0', True, 'both crack tips by symmetry'),
+            _limit('9B.6.5.2(d)(4)', '0 ≤ t/Ri ≤ 0.3333', tr, 0 <= tr <= 1/3 + 1e-9),
+            _limit('9B.6.5.2(e)', 'a/c < 0.03125: interpolate between the tables and G^L·(2φ/π)^6 from Table 9B.18 (Eqs. 9B.191/9B.192)', ac, True,
+                   'applied' if long_crack else 'not needed'),
+            _limit('9B.6.6.2(b)', 'polynomial coefficients per 9B.2.2.3', spec.loading, True, 'supplied by the engineer' if polynomial else 'not used (pressure form)'),
+            _limit('9C.6.5.2(b)', 'Pm, Pb per 9C.6.1.2(b): pressure by Eqs. 9C.109/9C.110 (EDR-C39); polynomial by Eqs. 9C.4/9C.5', reference['branch'], True),
+            _limit('9C.6.5.2(c)', 'Ms for a surface crack in a sphere per 9C.2.3.3: Eq. 9C.18 with Mt(λa) from Eq. 9C.15 (EDR-C38)', reference['ms'], True)]
 
 
 def poly(a, beta):
@@ -201,8 +268,8 @@ def sphere(spec):
             q = None
         else:
             c = spec.half_length
-            if not 0.03125 - 1e-12 <= a/c <= 2.0 + 1e-12:
-                raise ValueError('Tables 9B.19/9B.20 cover 0.03125 ≤ a/c ≤ 2.0 (9B.6.5.2(d)); the long-crack interpolation of 9B.6.5.2(e) is not implemented.')
+            if a/c > 2.0 + 1e-12:
+                raise ValueError('Tables 9B.19/9B.20 cover 0.03125 ≤ a/c ≤ 2.0 (9B.6.5.2(d)); below 0.03125 the long-crack interpolation of note (e) applies.')
             if not 0 <= t_over_ri <= 1/3 + 1e-9:
                 raise ValueError('Tables 9B.19/9B.20 cover 0 ≤ t/Ri ≤ 0.3333 (9B.6.5.2(d)).')
             rows, lookup = table_9b_19_20(spec.surface, t_over_ri, a/c, alpha_t)
@@ -275,7 +342,7 @@ def sphere(spec):
     notes += ['Pressure forms include crack-face pressure for an inside crack (Eqs. 9B.205, 9B.208, 9B.211); an outside crack has none.',
               'Residual stress enters through G0–G4 (surface cracks) or its membrane and bending equivalents (through-wall crack); no crack-face pressure.',
               'Applicability, load classification, toughness basis and engineering review are not established by this calculator.']
-    return {'calculator_version': CALCULATOR_VERSION, 'solution': solution, 'shape': spec.shape, 'surface': spec.surface if spec.shape != 'through_wall' else 'through',
+    return {'calculator_version': CALCULATOR_VERSION, 'solution': solution, 'limits': solution_limits(spec, reference, coefficients), 'shape': spec.shape, 'surface': spec.surface if spec.shape != 'through_wall' else 'through',
             'loading': spec.loading, 'k_equation': k_equation, 'q': q, 't_over_ri': t_over_ri, 'a_over_t': (spec.depth/t if spec.shape != 'through_wall' else None),
             'a_over_c': (spec.depth/spec.half_length if spec.shape == 'semi_elliptical' else None), 'points': points,
             'k_unit': 'MPa√m' if si else 'psi√in', 'stress_unit': 'MPa' if si else 'psi', 'length_unit': 'mm' if si else 'in',
