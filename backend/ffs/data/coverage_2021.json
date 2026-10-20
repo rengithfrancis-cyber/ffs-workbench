@@ -1,7 +1,7 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "1.92.0",
-  "application_version": "0.98.13",
+  "version": "1.93.0",
+  "application_version": "0.98.14",
   "engine_version": "0.44.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
@@ -147,17 +147,15 @@
         "table": 2
       },
       "statuses": {
-        "implemented_pending_review": 53,
-        "reference_only": 11,
-        "partial": 53,
-        "not_implemented": 21,
-        "mapping_pending": 15
+        "implemented_pending_review": 140,
+        "reference_only": 13
       },
       "coverage_modes": {
-        "guidance": 13,
-        "reference": 11,
-        "calculation": 91,
-        "data": 2
+        "guidance": 25,
+        "reference": 13,
+        "calculation": 106,
+        "data": 2,
+        "figure": 7
       }
     },
     "9E": {
@@ -44751,11 +44749,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Spheres and heads, circumferential weld: 9D.7.1 uses the 9D.5.1 equations (attenuation with rc as the entered mean radius), 9D.7.2 the 9D.5.2 equations; selected by shell = sphere. Position of the weld within the head (rc) is a user statement.",
+      "remaining": "Spheres and heads: the girth equations (9D.5.1/9D.5.2) for circumferential welds with the chord radius rc in the 9D.5.1(c) attenuation, the seam equations (9D.6.1/9D.6.2) for meridional welds, each clause labelled with its cylinder source. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -44766,6 +44766,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SphereTankTests::test_sphere_and_tank_readings_use_the_cylinder_equations",
+        "tests/test_residual_basis.py::ButtWeldTests::test_sphere_and_tank_clause_readings"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -44783,11 +44787,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.5.1(b) distribution by heat input with the 9D.5.1(c) attenuation using rc (circumferential flaw in a sphere).",
+      "remaining": "Spheres and heads: the girth equations (9D.5.1/9D.5.2) for circumferential welds with the chord radius rc in the 9D.5.1(c) attenuation, the seam equations (9D.6.1/9D.6.2) for meridional welds, each clause labelled with its cylinder source. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -44798,6 +44804,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SphereTankTests::test_sphere_and_tank_readings_use_the_cylinder_equations",
+        "tests/test_residual_basis.py::ButtWeldTests::test_sphere_and_tank_clause_readings"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -44815,11 +44825,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.5.2 distribution and attenuation (meridional flaw in a sphere).",
+      "remaining": "Spheres and heads: the girth equations (9D.5.1/9D.5.2) for circumferential welds with the chord radius rc in the 9D.5.1(c) attenuation, the seam equations (9D.6.1/9D.6.2) for meridional welds, each clause labelled with its cylinder source. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -44830,6 +44842,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SphereTankTests::test_sphere_and_tank_readings_use_the_cylinder_equations",
+        "tests/test_residual_basis.py::ButtWeldTests::test_sphere_and_tank_clause_readings"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -44950,11 +44966,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Corner joints at nozzles: Eq. 9D.28 (perpendicular) / 9D.36 (parallel) with the set-in, set-on and reinforcing-pad attenuations (EDR-C79).",
+      "remaining": "Corner joints at nozzles: Eq. 9D.28 (perpendicular) and 9D.36 (parallel) with the set-in, set-on and reinforcing-pad attenuations (9D.29–9D.44, Ls by 9D.31–9D.33); the pad sum rule of 9D.10.3.1(b) stated; the 9D.11 alternative for thick shells not applied (EDR-C53 family). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -44965,6 +44983,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_eq_9d_28_shape",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -44982,11 +45005,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Set-in nozzle: Eq. 9D.28; shell attenuation 9D.29-9D.33 (Ls from rs/ts), nozzle neck 9D.34/9D.35.",
+      "remaining": "Corner joints at nozzles: Eq. 9D.28 (perpendicular) and 9D.36 (parallel) with the set-in, set-on and reinforcing-pad attenuations (9D.29–9D.44, Ls by 9D.31–9D.33); the pad sum rule of 9D.10.3.1(b) stated; the 9D.11 alternative for thick shells not applied (EDR-C53 family). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -44997,6 +45022,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_eq_9d_28_shape",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45014,11 +45044,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eq. 9D.28 with attenuation 9D.29-9D.33 (shell) / 9D.34-9D.35 (nozzle neck).",
+      "remaining": "Corner joints at nozzles: Eq. 9D.28 (perpendicular) and 9D.36 (parallel) with the set-in, set-on and reinforcing-pad attenuations (9D.29–9D.44, Ls by 9D.31–9D.33); the pad sum rule of 9D.10.3.1(b) stated; the 9D.11 alternative for thick shells not applied (EDR-C53 family). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45029,6 +45061,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_eq_9d_28_shape",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45046,11 +45083,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Spheres and heads, meridional seam: 9D.8.1 uses the 9D.6.1 equations and 9D.8.2 the 9D.6.2 equations; selected by shell = sphere.",
+      "remaining": "Spheres and heads: the girth equations (9D.5.1/9D.5.2) for circumferential welds with the chord radius rc in the 9D.5.1(c) attenuation, the seam equations (9D.6.1/9D.6.2) for meridional welds, each clause labelled with its cylinder source. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45061,6 +45100,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SphereTankTests::test_sphere_and_tank_readings_use_the_cylinder_equations",
+        "tests/test_residual_basis.py::ButtWeldTests::test_sphere_and_tank_clause_readings"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45078,11 +45121,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eq. 9D.22 with attenuation 9D.23/9D.24 (meridional flaw in a sphere).",
+      "remaining": "Spheres and heads: the girth equations (9D.5.1/9D.5.2) for circumferential welds with the chord radius rc in the 9D.5.1(c) attenuation, the seam equations (9D.6.1/9D.6.2) for meridional welds, each clause labelled with its cylinder source. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45093,6 +45138,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SphereTankTests::test_sphere_and_tank_readings_use_the_cylinder_equations",
+        "tests/test_residual_basis.py::ButtWeldTests::test_sphere_and_tank_clause_readings"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45110,11 +45159,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eq. 9D.25 with attenuation 9D.26/9D.27 (circumferential flaw in a sphere).",
+      "remaining": "Spheres and heads: the girth equations (9D.5.1/9D.5.2) for circumferential welds with the chord radius rc in the 9D.5.1(c) attenuation, the seam equations (9D.6.1/9D.6.2) for meridional welds, each clause labelled with its cylinder source. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45125,6 +45176,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SphereTankTests::test_sphere_and_tank_readings_use_the_cylinder_equations",
+        "tests/test_residual_basis.py::ButtWeldTests::test_sphere_and_tank_clause_readings"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45167,11 +45222,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Storage tanks: the 9D.6 seam distributions for vertical and horizontal course welds (shell = storage tank); the tank must be modelled as a cylinder or plate crack.",
+      "remaining": "Storage tanks: the 9D.6 seam distributions for every course weld, vertical and horizontal. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45182,6 +45239,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SphereTankTests::test_sphere_and_tank_readings_use_the_cylinder_equations",
+        "tests/test_residual_basis.py::ButtWeldTests::test_sphere_and_tank_clause_readings"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45202,11 +45263,13 @@
       "located_by": "body",
       "definition_pdf_page": 827,
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Corner-joint distributions perpendicular (quartic) and parallel (uniform). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45218,6 +45281,10 @@
       ],
       "definition_status": "standalone_label_located",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_eq_9d_28_shape"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45235,11 +45302,13 @@
       "parent_clause": "9D.10.1.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Corner-joint attenuations with Ls by rs/ts. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45251,6 +45320,10 @@
       ],
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45269,11 +45342,13 @@
       "located_by": "body",
       "definition_pdf_page": 827,
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Corner-joint attenuations with Ls by rs/ts. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45285,6 +45360,10 @@
       ],
       "definition_status": "standalone_label_located",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45302,11 +45381,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eq. 9D.36 (uniform at the effective yield) with attenuation 9D.37-9D.40.",
+      "remaining": "Corner joints at nozzles: Eq. 9D.28 (perpendicular) and 9D.36 (parallel) with the set-in, set-on and reinforcing-pad attenuations (9D.29–9D.44, Ls by 9D.31–9D.33); the pad sum rule of 9D.10.3.1(b) stated; the 9D.11 alternative for thick shells not applied (EDR-C53 family). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45317,6 +45398,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_eq_9d_28_shape",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45334,11 +45420,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Set-on nozzle: same through-wall distributions; nozzle-neck attenuation 9D.41/9D.42.",
+      "remaining": "Corner joints at nozzles: Eq. 9D.28 (perpendicular) and 9D.36 (parallel) with the set-in, set-on and reinforcing-pad attenuations (9D.29–9D.44, Ls by 9D.31–9D.33); the pad sum rule of 9D.10.3.1(b) stated; the 9D.11 alternative for thick shells not applied (EDR-C53 family). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45349,6 +45437,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_eq_9d_28_shape",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45366,11 +45459,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eq. 9D.28; shell attenuation per 9D.10.1.1(b), nozzle neck 9D.41/9D.42.",
+      "remaining": "Corner joints at nozzles: Eq. 9D.28 (perpendicular) and 9D.36 (parallel) with the set-in, set-on and reinforcing-pad attenuations (9D.29–9D.44, Ls by 9D.31–9D.33); the pad sum rule of 9D.10.3.1(b) stated; the 9D.11 alternative for thick shells not applied (EDR-C53 family). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45381,6 +45476,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_eq_9d_28_shape",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45398,11 +45498,13 @@
       "parent_clause": "9D.10.1.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Corner-joint attenuations with Ls by rs/ts. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45414,6 +45516,10 @@
       ],
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45432,11 +45538,13 @@
       "located_by": "body",
       "definition_pdf_page": 828,
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Corner-joint attenuations with Ls by rs/ts. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45448,6 +45556,10 @@
       ],
       "definition_status": "standalone_label_located",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45465,11 +45577,13 @@
       "parent_clause": "9D.10.1.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Corner-joint attenuations with Ls by rs/ts. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45481,6 +45595,10 @@
       ],
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45498,11 +45616,13 @@
       "parent_clause": "9D.10.1.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Corner-joint attenuations with Ls by rs/ts. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45514,6 +45634,10 @@
       ],
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45532,11 +45656,13 @@
       "located_by": "body",
       "definition_pdf_page": 828,
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Corner-joint attenuations with Ls by rs/ts. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45548,6 +45674,10 @@
       ],
       "definition_status": "standalone_label_located",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45566,11 +45696,13 @@
       "parent_clause": "9D.10.1.2",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Corner-joint distributions perpendicular (quartic) and parallel (uniform). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45582,6 +45714,10 @@
       ],
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_eq_9d_28_shape"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45599,11 +45735,13 @@
       "parent_clause": "9D.10.1.2",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Corner-joint attenuations with Ls by rs/ts. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45615,6 +45753,10 @@
       ],
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45633,11 +45775,13 @@
       "located_by": "body",
       "definition_pdf_page": 828,
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Corner-joint attenuations with Ls by rs/ts. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45649,6 +45793,10 @@
       ],
       "definition_status": "standalone_label_located",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45666,11 +45814,13 @@
       "parent_clause": "9D.10.1.2",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Corner-joint attenuations with Ls by rs/ts. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45682,6 +45832,10 @@
       ],
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45700,11 +45854,13 @@
       "located_by": "body",
       "definition_pdf_page": 828,
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Corner-joint attenuations with Ls by rs/ts. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45716,6 +45872,10 @@
       ],
       "definition_status": "standalone_label_located",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45733,11 +45893,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eq. 9D.36 with the 9D.10.1.2(b) attenuation.",
+      "remaining": "Corner joints at nozzles: Eq. 9D.28 (perpendicular) and 9D.36 (parallel) with the set-in, set-on and reinforcing-pad attenuations (9D.29–9D.44, Ls by 9D.31–9D.33); the pad sum rule of 9D.10.3.1(b) stated; the 9D.11 alternative for thick shells not applied (EDR-C53 family). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45748,6 +45910,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_eq_9d_28_shape",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45765,11 +45932,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reinforcing-pad shell fillet weld: Eqs. 9D.28/9D.36 with attenuation 9D.43/9D.44; the sum-of-contributions note is recorded, the 9D.11 thick-shell alternative is not applied.",
+      "remaining": "Corner joints at nozzles: Eq. 9D.28 (perpendicular) and 9D.36 (parallel) with the set-in, set-on and reinforcing-pad attenuations (9D.29–9D.44, Ls by 9D.31–9D.33); the pad sum rule of 9D.10.3.1(b) stated; the 9D.11 alternative for thick shells not applied (EDR-C53 family). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45780,6 +45949,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_eq_9d_28_shape",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45797,11 +45971,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eq. 9D.28 with attenuation 9D.43/9D.44 (1.0w to 2.0w).",
+      "remaining": "Corner joints at nozzles: Eq. 9D.28 (perpendicular) and 9D.36 (parallel) with the set-in, set-on and reinforcing-pad attenuations (9D.29–9D.44, Ls by 9D.31–9D.33); the pad sum rule of 9D.10.3.1(b) stated; the 9D.11 alternative for thick shells not applied (EDR-C53 family). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45812,6 +45988,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_eq_9d_28_shape",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45829,11 +46010,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eq. 9D.36 with the 9D.10.1.2(b) attenuation.",
+      "remaining": "Corner joints at nozzles: Eq. 9D.28 (perpendicular) and 9D.36 (parallel) with the set-in, set-on and reinforcing-pad attenuations (9D.29–9D.44, Ls by 9D.31–9D.33); the pad sum rule of 9D.10.3.1(b) stated; the 9D.11 alternative for thick shells not applied (EDR-C53 family). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45844,6 +46027,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_eq_9d_28_shape",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45861,11 +46049,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Piping branch connections: Eqs. 9D.45-9D.48 (ferritic quartics from the outside surface, austenitic uniform) with the corner-joint attenuations.",
+      "remaining": "Piping branch connections: the ferritic quartics 9D.45/9D.47 printed from the fillet toe and re-expressed from the inside, the austenitic uniform 9D.46/9D.48, attenuation per 9D.10.1.1(b)/9D.10.2.1(b). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45876,6 +46066,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_branch_connection_eqs_9d_45_to_9d_48",
+        "tests/test_residual_9d.py::CornerJointTests::test_branch_connection_frames"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45893,11 +46087,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eqs. 9D.45/9D.46, re-expressed from the inside surface.",
+      "remaining": "Piping branch connections: the ferritic quartics 9D.45/9D.47 printed from the fillet toe and re-expressed from the inside, the austenitic uniform 9D.46/9D.48, attenuation per 9D.10.1.1(b)/9D.10.2.1(b). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45908,6 +46104,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_branch_connection_eqs_9d_45_to_9d_48",
+        "tests/test_residual_9d.py::CornerJointTests::test_branch_connection_frames"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45925,11 +46125,13 @@
       "parent_clause": "9D.10.2.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Corner-joint attenuations with Ls by rs/ts. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45941,6 +46143,10 @@
       ],
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45959,11 +46165,13 @@
       "located_by": "body",
       "definition_pdf_page": 829,
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Corner-joint attenuations with Ls by rs/ts. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -45975,6 +46183,10 @@
       ],
       "definition_status": "standalone_label_located",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -45992,11 +46204,13 @@
       "parent_clause": "9D.10.3.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Corner-joint attenuations with Ls by rs/ts. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -46008,6 +46222,10 @@
       ],
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46025,11 +46243,13 @@
       "parent_clause": "9D.10.3.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Corner-joint attenuations with Ls by rs/ts. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -46041,6 +46261,10 @@
       ],
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::CornerJointTests::test_attenuations"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46060,11 +46284,13 @@
       "located_by": "body",
       "definition_pdf_page": 830,
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Branch-connection distributions, ferritic quartics and austenitic uniform. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -46076,6 +46302,10 @@
       ],
       "definition_status": "standalone_label_located",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_branch_connection_eqs_9d_45_to_9d_48",
+        "tests/test_residual_9d.py::CornerJointTests::test_branch_connection_frames"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46094,11 +46324,13 @@
       "parent_clause": "9D.10.4.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Branch-connection distributions, ferritic quartics and austenitic uniform. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -46110,6 +46342,10 @@
       ],
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_branch_connection_eqs_9d_45_to_9d_48",
+        "tests/test_residual_9d.py::CornerJointTests::test_branch_connection_frames"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46128,10 +46364,14 @@
       "parent_clause": "9D.10.3.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Weld-location, stress-direction and attenuation figures: their content is the weld, member and direction choices and the attenuation rules of the Annex 9D record, stated with every result; not drawn (EDR-C125). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -46140,7 +46380,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SphereTankTests::test_sphere_and_tank_readings_use_the_cylinder_equations",
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46158,11 +46403,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eqs. 9D.47/9D.48.",
+      "remaining": "Piping branch connections: the ferritic quartics 9D.45/9D.47 printed from the fillet toe and re-expressed from the inside, the austenitic uniform 9D.46/9D.48, attenuation per 9D.10.1.1(b)/9D.10.2.1(b). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -46173,6 +46420,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_branch_connection_eqs_9d_45_to_9d_48",
+        "tests/test_residual_9d.py::CornerJointTests::test_branch_connection_frames"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46216,11 +46467,13 @@
       "located_by": "body",
       "definition_pdf_page": 830,
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Branch-connection distributions, ferritic quartics and austenitic uniform. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -46232,6 +46485,10 @@
       ],
       "definition_status": "standalone_label_located",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_branch_connection_eqs_9d_45_to_9d_48",
+        "tests/test_residual_9d.py::CornerJointTests::test_branch_connection_frames"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46249,11 +46506,13 @@
       "parent_clause": "9D.10.4.2",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9D.10 corner-joint / branch-connection distribution or attenuation term (EDR-C79); independent review remains.",
+      "remaining": "Branch-connection distributions, ferritic quartics and austenitic uniform. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -46265,6 +46524,10 @@
       ],
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_branch_connection_eqs_9d_45_to_9d_48",
+        "tests/test_residual_9d.py::CornerJointTests::test_branch_connection_frames"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46282,11 +46545,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Tee joints: main plate (9D.11.1) and stay plate (9D.11.2) distributions with the 9D.58/9D.59 attenuation; applied to fillet-weld toe cracks (through equivalent membrane and bending, EDR-C87), ring-stiffener toe cracks (G0-G4, EDR-C88), plate and plate-embedded cracks.",
+      "remaining": "Tee joints: main plate Eqs. 9D.49–9D.57 (two-piece, fitted over the thickness or the crack face) and stay plate 9D.60–9D.63 by thickness, the same distribution parallel to the weld, attenuation 9D.58/9D.59. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -46297,6 +46562,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_two_piece_distribution_is_continuous_and_hits_the_printed_values",
+        "tests/test_residual_basis.py::TeeJointTests::test_main_plate_values_by_thickness"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46314,11 +46584,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Main plate: Eqs. 9D.49/9D.50 with sigma_i, sigma_m, sigma_o by thickness band (9D.51-9D.57, t* by 9D.19); the two-piece line is represented by a fourth-order fit over the whole thickness (preserving membrane and bending) or over the crack face, with the recorded deviation.",
+      "remaining": "Tee joints: main plate Eqs. 9D.49–9D.57 (two-piece, fitted over the thickness or the crack face) and stay plate 9D.60–9D.63 by thickness, the same distribution parallel to the weld, attenuation 9D.58/9D.59. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -46329,6 +46601,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_two_piece_distribution_is_continuous_and_hits_the_printed_values",
+        "tests/test_residual_basis.py::TeeJointTests::test_main_plate_values_by_thickness"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46346,11 +46623,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Perpendicular to the weld: Eqs. 9D.49-9D.57, attenuation 9D.58/9D.59 by distance from the plate face.",
+      "remaining": "Tee joints: main plate Eqs. 9D.49–9D.57 (two-piece, fitted over the thickness or the crack face) and stay plate 9D.60–9D.63 by thickness, the same distribution parallel to the weld, attenuation 9D.58/9D.59. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -46361,6 +46640,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_two_piece_distribution_is_continuous_and_hits_the_printed_values",
+        "tests/test_residual_basis.py::TeeJointTests::test_main_plate_values_by_thickness"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46378,11 +46662,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Parallel to the weld: the 9D.11.1.1 distribution and attenuation, as the clause states.",
+      "remaining": "Tee joints: main plate Eqs. 9D.49–9D.57 (two-piece, fitted over the thickness or the crack face) and stay plate 9D.60–9D.63 by thickness, the same distribution parallel to the weld, attenuation 9D.58/9D.59. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -46393,6 +46679,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_two_piece_distribution_is_continuous_and_hits_the_printed_values",
+        "tests/test_residual_basis.py::TeeJointTests::test_main_plate_values_by_thickness"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46410,10 +46701,14 @@
       "parent_clause": "9D.11.1.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Tee-joint main-plate distribution, values by thickness and attenuation. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -46423,7 +46718,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_two_piece_distribution_is_continuous_and_hits_the_printed_values"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46441,10 +46740,14 @@
       "parent_clause": "9D.11.1.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Tee-joint main-plate distribution, values by thickness and attenuation. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -46454,7 +46757,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_two_piece_distribution_is_continuous_and_hits_the_printed_values"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46473,10 +46780,14 @@
       "located_by": "body",
       "definition_pdf_page": 831,
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Tee-joint main-plate distribution, values by thickness and attenuation. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -46486,7 +46797,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_two_piece_distribution_is_continuous_and_hits_the_printed_values"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46504,10 +46819,14 @@
       "parent_clause": "9D.11.1.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Tee-joint main-plate distribution, values by thickness and attenuation. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -46517,7 +46836,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_two_piece_distribution_is_continuous_and_hits_the_printed_values"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46535,10 +46858,14 @@
       "parent_clause": "9D.11.1.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Tee-joint main-plate distribution, values by thickness and attenuation. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -46548,7 +46875,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_two_piece_distribution_is_continuous_and_hits_the_printed_values"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46566,10 +46897,14 @@
       "parent_clause": "9D.11.1.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Tee-joint main-plate distribution, values by thickness and attenuation. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -46579,7 +46914,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_two_piece_distribution_is_continuous_and_hits_the_printed_values"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46597,10 +46936,14 @@
       "parent_clause": "9D.11.1.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Tee-joint main-plate distribution, values by thickness and attenuation. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -46610,7 +46953,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_two_piece_distribution_is_continuous_and_hits_the_printed_values"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46628,10 +46975,14 @@
       "parent_clause": "9D.11.1.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Tee-joint main-plate distribution, values by thickness and attenuation. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -46641,7 +46992,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_two_piece_distribution_is_continuous_and_hits_the_printed_values"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46659,10 +47014,14 @@
       "parent_clause": "9D.11.1.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Tee-joint main-plate distribution, values by thickness and attenuation. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -46672,7 +47031,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_two_piece_distribution_is_continuous_and_hits_the_printed_values"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46690,10 +47053,14 @@
       "parent_clause": "9D.11.1.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Tee-joint main-plate distribution, values by thickness and attenuation. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -46703,7 +47070,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_two_piece_distribution_is_continuous_and_hits_the_printed_values"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46721,10 +47092,14 @@
       "parent_clause": "9D.11.1.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Tee-joint main-plate distribution, values by thickness and attenuation. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -46734,7 +47109,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_two_piece_distribution_is_continuous_and_hits_the_printed_values"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46752,11 +47131,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Stay plate: Eq. 9D.60 with beta by thickness (9D.61-9D.63); attenuation per 9D.11.1.1(b).",
+      "remaining": "Tee joints: main plate Eqs. 9D.49–9D.57 (two-piece, fitted over the thickness or the crack face) and stay plate 9D.60–9D.63 by thickness, the same distribution parallel to the weld, attenuation 9D.58/9D.59. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -46767,6 +47148,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_two_piece_distribution_is_continuous_and_hits_the_printed_values",
+        "tests/test_residual_basis.py::TeeJointTests::test_main_plate_values_by_thickness"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46784,11 +47170,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Perpendicular to the weld: Eqs. 9D.60-9D.63.",
+      "remaining": "Tee joints: main plate Eqs. 9D.49–9D.57 (two-piece, fitted over the thickness or the crack face) and stay plate 9D.60–9D.63 by thickness, the same distribution parallel to the weld, attenuation 9D.58/9D.59. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -46799,6 +47187,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_two_piece_distribution_is_continuous_and_hits_the_printed_values",
+        "tests/test_residual_basis.py::TeeJointTests::test_main_plate_values_by_thickness"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46816,11 +47209,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Parallel to the weld: the 9D.11.2.1 distribution, as the clause states.",
+      "remaining": "Tee joints: main plate Eqs. 9D.49–9D.57 (two-piece, fitted over the thickness or the crack face) and stay plate 9D.60–9D.63 by thickness, the same distribution parallel to the weld, attenuation 9D.58/9D.59. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -46831,6 +47226,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_two_piece_distribution_is_continuous_and_hits_the_printed_values",
+        "tests/test_residual_basis.py::TeeJointTests::test_main_plate_values_by_thickness"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46875,10 +47275,14 @@
       "located_by": "body",
       "definition_pdf_page": 832,
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Stay-plate quartic with β by thickness. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -46888,7 +47292,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_profile_record_and_clause_labels"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46906,10 +47314,14 @@
       "parent_clause": "9D.11.2.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Stay-plate quartic with β by thickness. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -46919,7 +47331,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_profile_record_and_clause_labels"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46937,10 +47353,14 @@
       "parent_clause": "9D.11.2.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Stay-plate quartic with β by thickness. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -46950,7 +47370,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_profile_record_and_clause_labels"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -46969,10 +47393,14 @@
       "parent_clause": "9D.11.2.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Stay-plate quartic with β by thickness. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -46982,7 +47410,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand",
+        "tests/test_residual_basis.py::TeeJointTests::test_profile_record_and_clause_labels"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47000,11 +47432,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Repair welds for a longitudinal inside-surface cylinder flaw: Eqs. 9D.64/9D.65 when the repair dominates, or the original seam/girth profile modified by yield over the repair depth (shallow repair or flaw opposite, project reading max(original, yield)); attenuation by the original joint; other components remain.",
+      "remaining": "Repair welds: Eqs. 9D.64/9D.65 from the last repair pass for a dominant repair, the original distribution modified by yield over the repair depth otherwise, attenuation of the original joint; the same distribution parallel to the weld. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -47015,6 +47449,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_repair_eqs_9d_64_9d_65",
+        "tests/test_repair_weld.py::RepairProfileTests::test_equations_9d64_9d65",
+        "tests/test_repair_weld.py::OriginalModifiedTests::test_flaw_opposite_the_repair_and_girth_original"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47032,11 +47471,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Through-thickness profile from the last repair pass (Eqs. 9D.64/9D.65), fourth-order fit over the crack face or uniform upper bound (project choices); flaws opposite the repair use the original distribution modified by yield; attenuation per the original seam/girth guidance.",
+      "remaining": "Repair welds: Eqs. 9D.64/9D.65 from the last repair pass for a dominant repair, the original distribution modified by yield over the repair depth otherwise, attenuation of the original joint; the same distribution parallel to the weld. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -47047,6 +47488,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_repair_eqs_9d_64_9d_65",
+        "tests/test_repair_weld.py::RepairProfileTests::test_equations_9d64_9d65",
+        "tests/test_repair_weld.py::OriginalModifiedTests::test_flaw_opposite_the_repair_and_girth_original"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47064,11 +47510,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Same distribution as 9D.12.1(a) for stress parallel to the repair; selected by the user statement of flaw orientation relative to the repair.",
+      "remaining": "Repair welds: Eqs. 9D.64/9D.65 from the last repair pass for a dominant repair, the original distribution modified by yield over the repair depth otherwise, attenuation of the original joint; the same distribution parallel to the weld. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -47079,6 +47527,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_repair_eqs_9d_64_9d_65",
+        "tests/test_repair_weld.py::RepairProfileTests::test_equations_9d64_9d65",
+        "tests/test_repair_weld.py::OriginalModifiedTests::test_flaw_opposite_the_repair_and_girth_original"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47121,11 +47574,13 @@
       "parent_clause": "9D.12.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated for a repair-weld profile at a longitudinal inside-surface cylinder flaw; the fourth-order representation over the crack face and engineering qualification remain.",
+      "remaining": "Repair-weld distribution from the last pass. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -47137,8 +47592,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_repair_weld.py",
-        "docs/REPAIR_WELD_INCREMENT.md"
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_repair_eqs_9d_64_9d_65",
+        "tests/test_repair_weld.py::RepairProfileTests::test_equations_9d64_9d65"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -47159,11 +47614,13 @@
       "located_by": "body",
       "definition_pdf_page": 833,
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated for a repair-weld profile at a longitudinal inside-surface cylinder flaw; the fourth-order representation over the crack face and engineering qualification remain.",
+      "remaining": "Repair-weld distribution from the last pass. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -47175,8 +47632,8 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_repair_weld.py",
-        "docs/REPAIR_WELD_INCREMENT.md"
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_repair_eqs_9d_64_9d_65",
+        "tests/test_repair_weld.py::RepairProfileTests::test_equations_9d64_9d65"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -47196,10 +47653,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The verification, validation and simplified-method conditions of 9D.13 are stated with every simulation-based residual profile (basis welding_simulation) and printed in the report; the product performs no simulation (EDR-C125). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -47208,7 +47670,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SimulationGuidanceTests::test_simulation_based_profile_carries_the_9d_13_conditions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47226,10 +47691,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The verification, validation and simplified-method conditions of 9D.13 are stated with every simulation-based residual profile (basis welding_simulation) and printed in the report; the product performs no simulation (EDR-C125). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -47238,7 +47708,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SimulationGuidanceTests::test_simulation_based_profile_carries_the_9d_13_conditions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47256,10 +47729,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The verification, validation and simplified-method conditions of 9D.13 are stated with every simulation-based residual profile (basis welding_simulation) and printed in the report; the product performs no simulation (EDR-C125). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -47268,7 +47746,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SimulationGuidanceTests::test_simulation_based_profile_carries_the_9d_13_conditions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47361,10 +47842,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Section headings for the Annex tables and figures (covered under their own identifiers).",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -47373,7 +47858,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SimulationGuidanceTests::test_simulation_based_profile_carries_the_9d_13_conditions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47467,10 +47955,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Section headings for the Annex tables and figures (covered under their own identifiers).",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -47479,7 +47971,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SimulationGuidanceTests::test_simulation_based_profile_carries_the_9d_13_conditions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47497,10 +47992,14 @@
       "parent_clause": "9D.17",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Weld-location, stress-direction and attenuation figures: their content is the weld, member and direction choices and the attenuation rules of the Annex 9D record, stated with every result; not drawn (EDR-C125). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -47509,7 +48008,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SphereTankTests::test_sphere_and_tank_readings_use_the_cylinder_equations",
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47527,10 +48031,15 @@
       "parent_clause": "9D.17",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The through-wall distributions these figures plot are drawn by the product as the resolved residual profile chart of the Material & stress view and listed in the report for every Annex 9D record (EDR-C125). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py",
+        "web/app.js"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -47539,7 +48048,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::EngineTests::test_report_lists_the_annex_9d_record"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47557,10 +48070,14 @@
       "parent_clause": "9D.17",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Weld-location, stress-direction and attenuation figures: their content is the weld, member and direction choices and the attenuation rules of the Annex 9D record, stated with every result; not drawn (EDR-C125). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -47569,7 +48086,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SphereTankTests::test_sphere_and_tank_readings_use_the_cylinder_equations",
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47587,10 +48109,15 @@
       "parent_clause": "9D.17",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The through-wall distributions these figures plot are drawn by the product as the resolved residual profile chart of the Material & stress view and listed in the report for every Annex 9D record (EDR-C125). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py",
+        "web/app.js"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -47599,7 +48126,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::EngineTests::test_report_lists_the_annex_9d_record"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47617,10 +48148,14 @@
       "parent_clause": "9D.17",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Weld-location, stress-direction and attenuation figures: their content is the weld, member and direction choices and the attenuation rules of the Annex 9D record, stated with every result; not drawn (EDR-C125). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -47629,7 +48164,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SphereTankTests::test_sphere_and_tank_readings_use_the_cylinder_equations",
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47647,10 +48187,14 @@
       "parent_clause": "9D.17",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Weld-location, stress-direction and attenuation figures: their content is the weld, member and direction choices and the attenuation rules of the Annex 9D record, stated with every result; not drawn (EDR-C125). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -47659,7 +48203,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SphereTankTests::test_sphere_and_tank_readings_use_the_cylinder_equations",
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47677,10 +48226,14 @@
       "parent_clause": "9D.17",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Weld-location, stress-direction and attenuation figures: their content is the weld, member and direction choices and the attenuation rules of the Annex 9D record, stated with every result; not drawn (EDR-C125). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -47689,7 +48242,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SphereTankTests::test_sphere_and_tank_readings_use_the_cylinder_equations",
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47707,10 +48265,14 @@
       "parent_clause": "9D.17",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Weld-location, stress-direction and attenuation figures: their content is the weld, member and direction choices and the attenuation rules of the Annex 9D record, stated with every result; not drawn (EDR-C125). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -47719,7 +48281,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SphereTankTests::test_sphere_and_tank_readings_use_the_cylinder_equations",
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47737,10 +48304,15 @@
       "parent_clause": "9D.17",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The through-wall distributions these figures plot are drawn by the product as the resolved residual profile chart of the Material & stress view and listed in the report for every Annex 9D record (EDR-C125). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py",
+        "web/app.js"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -47749,7 +48321,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::EngineTests::test_report_lists_the_annex_9d_record"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47767,10 +48343,15 @@
       "parent_clause": "9D.17",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The through-wall distributions these figures plot are drawn by the product as the resolved residual profile chart of the Material & stress view and listed in the report for every Annex 9D record (EDR-C125). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py",
+        "web/app.js"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -47779,7 +48360,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::EngineTests::test_report_lists_the_annex_9d_record"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47797,10 +48382,14 @@
       "parent_clause": "9D.17",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Weld-location, stress-direction and attenuation figures: their content is the weld, member and direction choices and the attenuation rules of the Annex 9D record, stated with every result; not drawn (EDR-C125). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -47809,7 +48398,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SphereTankTests::test_sphere_and_tank_readings_use_the_cylinder_equations",
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47827,10 +48421,15 @@
       "parent_clause": "9D.17",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The through-wall distributions these figures plot are drawn by the product as the resolved residual profile chart of the Material & stress view and listed in the report for every Annex 9D record (EDR-C125). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py",
+        "web/app.js"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -47839,7 +48438,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::EngineTests::test_report_lists_the_annex_9d_record"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47857,10 +48460,15 @@
       "parent_clause": "9D.17",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The through-wall distributions these figures plot are drawn by the product as the resolved residual profile chart of the Material & stress view and listed in the report for every Annex 9D record (EDR-C125). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py",
+        "web/app.js"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -47869,7 +48477,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::EngineTests::test_report_lists_the_annex_9d_record"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47887,10 +48499,14 @@
       "parent_clause": "9D.17",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Weld-location, stress-direction and attenuation figures: their content is the weld, member and direction choices and the attenuation rules of the Annex 9D record, stated with every result; not drawn (EDR-C125). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -47899,7 +48515,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::SphereTankTests::test_sphere_and_tank_readings_use_the_cylinder_equations",
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_annex9d2_coverage.py::TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47917,10 +48538,15 @@
       "parent_clause": "9D.17",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The through-wall distributions these figures plot are drawn by the product as the resolved residual profile chart of the Material & stress view and listed in the report for every Annex 9D record (EDR-C125). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py",
+        "web/app.js"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -47929,7 +48555,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_annex9d2_coverage.py::CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand",
+        "tests/test_residual_9d.py::EngineTests::test_report_lists_the_annex_9d_record"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"

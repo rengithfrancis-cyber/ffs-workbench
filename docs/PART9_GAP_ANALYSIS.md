@@ -1,6 +1,6 @@
 # API 579-1/ASME FFS-1:2021 Part 9 – coverage and gap analysis
 
-Generated from coverage inventory **1.92.0** (application 0.98.13, engine 0.44.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
+Generated from coverage inventory **1.93.0** (application 0.98.14, engine 0.44.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
 
 **Short answer: the workbench does not cover all of Part 9.** Annex 9E (crack opening areas) is covered completely pending review (0.98.3); the other annexes follow the [Annex 9A–9F coverage plan](ANNEX_COVERAGE_PLAN.md). It implements a source-checked Level 2 path for longitudinal cracks in cylinders, circumferential surface cracks in cylinders (KCSCCE1/2, KCSCCL1/2, as a tool and in saved assessments), the 9.5.1 remaining-life steps, cracks in spheres (tool and saved assessments), cracks in flat plates (tool and saved assessments), embedded cracks in plates, cylinders and spheres (tool and saved assessments), nozzle corner cracks (tool and saved assessments), round bars and bolts (tool and saved assessments), ring-stiffened cylinders (tool and saved assessments), fillet-weld tee-joint cracks (tool and saved assessments), the eight 9B.14 weight-function arbitrary-stress solutions (tool), cracks at holes in plates (tool), the external ring under vacuum and the sleeve/clad/tee pointer-clause guides, the Level 1 screening procedure, and selected Annex 9D/9E/9F methods. No assessment method is qualified: every implemented item is pending independent review, and the disposition is always "not evaluated".
 
@@ -24,7 +24,7 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 | Annex 9A – Technical basis and validation | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | Annex 9B – Stress intensity factor solutions | 464 | 45 | 33 | 22 | 0 | 31 | 3 |
 | Annex 9C – Reference stress solutions | 299 | 38 | 33 | 4 | 0 | 1 | 2 |
-| Annex 9D – Weld residual stress | 91 | 0 | 13 | 2 | 0 | 0 | 11 |
+| Annex 9D – Weld residual stress | 106 | 0 | 25 | 2 | 0 | 7 | 13 |
 | Annex 9E – Crack opening areas | 23 | 2 | 6 | 7 | 20 | 0 | 2 |
 | Annex 9F – Material properties and crack growth | 74 | 0 | 0 | 6 | 0 | 0 | 2 |
 
@@ -36,10 +36,10 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 | Annex 9A – Technical basis and validation | 521–524 | 2 | 0 | 0 | 0 | 0 | 2 |
 | Annex 9B – Stress intensity factor solutions | 525–772 | 600 | 524 | 71 | 0 | 2 | 3 |
 | Annex 9C – Reference stress solutions | 773–818 | 379 | 323 | 52 | 0 | 2 | 2 |
-| Annex 9D – Weld residual stress | 819–858 | 153 | 53 | 53 | 15 | 21 | 11 |
+| Annex 9D – Weld residual stress | 819–858 | 153 | 140 | 0 | 0 | 0 | 13 |
 | Annex 9E – Crack opening areas | 859–870 | 60 | 58 | 0 | 0 | 0 | 2 |
 | Annex 9F – Material properties and crack growth | 871–936 | 301 | 4 | 76 | 134 | 85 | 2 |
-| **All** | | **1652** | **979** | **288** | **163** | **198** | **24** |
+| **All** | | **1652** | **1066** | **235** | **148** | **177** | **26** |
 
 ## Part 9 body: procedures
 
@@ -260,8 +260,24 @@ Each crack geometry needs a K solution (9B) and its paired reference-stress solu
 | 9C | Table 9C.3 | Reference Stress Geometry Factor – 360° Circumferential Surface Crack in a Cylinder | Implemented, review pending |
 | 9C | Table 9C.4 | Reference Stress Geometry Factor – Semi-Elliptical Circumferential Surface Crack | Implemented, review pending |
 | 9C | Figure 9C.1 | Failure Regions on the Failure Assessment Diagram | Implemented, review pending |
+| 9D | Figure 9D.10 | ): | Implemented, review pending |
 | 9D | Table 9D.1 | Heat Input Based on Welding Process | Implemented, review pending |
 | 9D | Table 9D.1M | Heat Input Based on Welding Process | Implemented, review pending |
+| 9D | Figure 9D.1 | Weld Locations and Stress Directions in a Cylindrical Shell | Implemented, review pending |
+| 9D | Figure 9D.2 | Residual Stress Through-Wall Distributions for Full Penetration Circumferential Welds in | Implemented, review pending |
+| 9D | Figure 9D.3 | Residual Stress Variation for Full Penetration Circumferential Welds in Piping and | Implemented, review pending |
+| 9D | Figure 9D.4 | Residual Stress Through-Wall Distributions for Full Penetration Longitudinal Welds | Implemented, review pending |
+| 9D | Figure 9D.5 | Residual Stress Variation for Full Penetration Longitudinal Welds in Piping | Implemented, review pending |
+| 9D | Figure 9D.6 | Weld Locations and Stress Directions in a Spherical Shell or Formed Head | Implemented, review pending |
+| 9D | Figure 9D.7 | Corner Joint (Nozzle Attachment) Illustration and Stress Direction Definitions | Implemented, review pending |
+| 9D | Figure 9D.8 | Corner Joint (Nozzle Attachment) Weld Locations | Implemented, review pending |
+| 9D | Figure 9D.9 | Residual Stress Through-Wall Distributions for Corner Joint Weld Locations | Implemented, review pending |
+| 9D | Figure 9D.11 | Residual Stress Through-Wall Distributions for Piping Branch Connections | Implemented, review pending |
+| 9D | Figure 9D.12 | Weld Locations and Stress Directions in a Tee Joint | Implemented, review pending |
+| 9D | Figure 9D.13 | Residual Stress Through-Wall Distributions for Fillet Welds at a Tee Joint – Main Plate | Implemented, review pending |
+| 9D | Figure 9D.14 | Residual Stress Through-Wall Distributions for Fillet Welds at a Tee Joint – Stay Plate | Implemented, review pending |
+| 9D | Figure 9D.15 | Residual Stress Variation for Fillet Welds at a Tee Joint with Distance from Weld | Implemented, review pending |
+| 9D | Figure 9D.16 | Residual Stress Through-Wall Distributions for Repair Welds | Implemented, review pending |
 | 9E | Table 9E.1 | Fitting Coefficients for Non-Dimensional COA for a Through-Wall Axial Crack | Implemented, review pending |
 | 9E | Table 9E.2 | Fitting Coefficients for Non-Dimensional COA for a Through-Wall Axial Crack | Implemented, review pending |
 | 9E | Table 9E.3 | Fitting Coefficients for Non-Dimensional COA for a Through-Wall Circumferential | Implemented, review pending |
@@ -275,7 +291,7 @@ Each crack geometry needs a K solution (9B) and its paired reference-stress solu
 | 9F | Table 9F.5 | Constants for Crack Growth Equations for Welded Joints (see reference [24]) | Implemented, review pending |
 | 9F | Table 9F.5M | Constants for Crack Growth Equations for Welded Joints (see reference [24]) | Implemented, review pending |
 
-Annex tables and figures not listed above: 9D not implemented 16, 9F not implemented 23.
+Annex tables and figures not listed above: 9F not implemented 23.
 
 ## Annexes 9D, 9E and 9F by clause
 
@@ -287,17 +303,17 @@ Annex tables and figures not listed above: 9D not implemented 16, 9F not impleme
 | 9D.4 | Residual Stress Distribution Modifying Factors | Implemented, review pending (calculation) | Uniform PWHT values 0.2σys_r (perpendicular, 9D.3) and 0.3σys_r (parallel, 9D.4) for every joint; as-welded unless PWHT is established; PWHT and pressure test never combined. Independent review of the implementation remains. |
 | 9D.5 | Full Penetration Circumferential Welds in Piping & Pressure Vessel Cylindrical Shells | Implemented, review pending (calculation) | Girth weld, stress perpendicular to the seam: the heat-input class from q = I·V/u (9D.5/9D.6), q entered or Table 9D.1, the three distributions (9D.7–9D.9) and the attenuation of 9D.5.1(c) with the thin-wall reversal (9D.10–9D.13). Independent review of the implementation remains. |
 | 9D.6 | Full Penetration Longitudinal Welds in Piping & Pressure Vessel Cylindrical Shells | Implemented, review pending (calculation) | Longitudinal seam: Eq. 9D.22 perpendicular with the 9D.23/9D.24 attenuation, Eq. 9D.25 parallel with 9D.26/9D.27. Independent review of the implementation remains. |
-| 9D.7 | Full Penetration Circumferential Welds in Spheres and Pressure Vessel Heads | Partial (calculation) | Spheres and heads, circumferential weld: 9D.7.1 uses the 9D.5.1 equations (attenuation with rc as the entered mean radius), 9D.7.2 the 9D.5.2 equations; selected by shell = sphere. Position of the weld within the head (rc) is a user statement. |
-| 9D.10 | Full Penetration Welds at Corner Joints (Nozzles or Piping Branch Connections) | Partial (calculation) | Corner joints at nozzles: Eq. 9D.28 (perpendicular) / 9D.36 (parallel) with the set-in, set-on and reinforcing-pad attenuations (EDR-C79). |
-| 9D.8 | Full Penetration Meridional (Seam) Welds in Spheres and Pressure Vessel Heads | Partial (calculation) | Spheres and heads, meridional seam: 9D.8.1 uses the 9D.6.1 equations and 9D.8.2 the 9D.6.2 equations; selected by shell = sphere. |
-| 9D.9 | Full Penetration Welds in Storage Tanks | Partial (calculation) | Storage tanks: the 9D.6 seam distributions for vertical and horizontal course welds (shell = storage tank); the tank must be modelled as a cylinder or plate crack. |
-| 9D.11 | Full Penetration and Fillet Welds at a Tee Joint | Partial (calculation) | Tee joints: main plate (9D.11.1) and stay plate (9D.11.2) distributions with the 9D.58/9D.59 attenuation; applied to fillet-weld toe cracks (through equivalent membrane and bending, EDR-C87), ring-stiffener toe cracks (G0-G4, EDR-C88), plate and plate-embedded cracks. |
-| 9D.12 | Repair Welds | Partial (calculation) | Repair welds for a longitudinal inside-surface cylinder flaw: Eqs. 9D.64/9D.65 when the repair dominates, or the original seam/girth profile modified by yield over the repair depth (shallow repair or flaw opposite, project reading max(original, yield)); attenuation by the original joint; other components remain. |
-| 9D.13 | Welding Simulation-Based Stress Distributions | Not implemented | No implementation. |
+| 9D.7 | Full Penetration Circumferential Welds in Spheres and Pressure Vessel Heads | Implemented, review pending (calculation) | Spheres and heads: the girth equations (9D.5.1/9D.5.2) for circumferential welds with the chord radius rc in the 9D.5.1(c) attenuation, the seam equations (9D.6.1/9D.6.2) for meridional welds, each clause labelled with its cylinder source. Independent review of the implementation remains. |
+| 9D.10 | Full Penetration Welds at Corner Joints (Nozzles or Piping Branch Connections) | Implemented, review pending (calculation) | Corner joints at nozzles: Eq. 9D.28 (perpendicular) and 9D.36 (parallel) with the set-in, set-on and reinforcing-pad attenuations (9D.29–9D.44, Ls by 9D.31–9D.33); the pad sum rule of 9D.10.3.1(b) stated; the 9D.11 alternative for thick shells not applied (EDR-C53 family). Independent review of the implementation remains. |
+| 9D.8 | Full Penetration Meridional (Seam) Welds in Spheres and Pressure Vessel Heads | Implemented, review pending (calculation) | Spheres and heads: the girth equations (9D.5.1/9D.5.2) for circumferential welds with the chord radius rc in the 9D.5.1(c) attenuation, the seam equations (9D.6.1/9D.6.2) for meridional welds, each clause labelled with its cylinder source. Independent review of the implementation remains. |
+| 9D.9 | Full Penetration Welds in Storage Tanks | Implemented, review pending (calculation) | Storage tanks: the 9D.6 seam distributions for every course weld, vertical and horizontal. Independent review of the implementation remains. |
+| 9D.11 | Full Penetration and Fillet Welds at a Tee Joint | Implemented, review pending (calculation) | Tee joints: main plate Eqs. 9D.49–9D.57 (two-piece, fitted over the thickness or the crack face) and stay plate 9D.60–9D.63 by thickness, the same distribution parallel to the weld, attenuation 9D.58/9D.59. Independent review of the implementation remains. |
+| 9D.12 | Repair Welds | Implemented, review pending (calculation) | Repair welds: Eqs. 9D.64/9D.65 from the last repair pass for a dominant repair, the original distribution modified by yield over the repair depth otherwise, attenuation of the original joint; the same distribution parallel to the weld. Independent review of the implementation remains. |
+| 9D.13 | Welding Simulation-Based Stress Distributions | Implemented, review pending (guidance) | The verification, validation and simplified-method conditions of 9D.13 are stated with every simulation-based residual profile (basis welding_simulation) and printed in the report; the product performs no simulation (EDR-C125). Independent review of the implementation remains. |
 | 9D.14 | Nomenclature | Reference only (reference) | Link technical basis, symbols and references to the procedures that use them; validate their use. |
 | 9D.15 | References | Reference only (reference) | Link technical basis, symbols and references to the procedures that use them; validate their use. |
-| 9D.16 | Tables | Not implemented | No implementation. |
-| 9D.17 | Figures | Not implemented | No implementation. |
+| 9D.16 | Tables | Reference only (reference) | Section headings for the Annex tables and figures (covered under their own identifiers). |
+| 9D.17 | Figures | Reference only (reference) | Section headings for the Annex tables and figures (covered under their own identifiers). |
 | 9E.1 | Introduction | Implemented, review pending (guidance) | Scope (elastic and plastic COA for cylinders and spheres under membrane, bending and pressure, reference [1]) and the overview are stated on every result; the alternative methods of references [2]–[6] are not implemented. Independent review of the implementation and of the Ri/t interpolation (EDR-B06–B08) remains. |
 | 9F.1 | General | Not implemented | No implementation. |
 | 9F.2 | Charpy V-Notch Impact Energy | Partial (in sub-items) | Implemented in part: 9F.2.2, 9F.2.4, 9F.2.4.2, 9F.2.4.3. The rest has no implementation. |

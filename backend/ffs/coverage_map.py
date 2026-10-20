@@ -743,3 +743,47 @@ declare('equation', ['9D.22', '9D.23', '9D.24', '9D.25', '9D.26', '9D.27'], 'cal
         'Seam distributions and attenuation. ' + _9D_REVIEW)
 declare('table', ['9D.1', '9D.1M'], 'data', _R9D, [_T9D + 'DataAndHeatInputTests::test_table_9d_1_and_9d_1m_match_the_printed_tables', 'tests/test_cutoff_basis.py::HeatInputTests::test_table_9d_1_by_process'],
         'Heat input by welding process (SMAW, SAW, GTAW, GMAW; ferritic and stainless; average and upper bound) in kJ/in and J/mm, every printed value asserted; used when the procedure is unknown (9D.5.1(a)). Independent review remains.')
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Annex 9D.7–9D.13, Tables and Figures — spheres and heads, storage tanks, corner joints, tee joints, repair welds, welding simulation
+# (0.98.14; docs/ANNEX9D2_09814_INCREMENT.md)
+# ---------------------------------------------------------------------------------------------------------------------
+_T9D2 = 'tests/test_annex9d2_coverage.py::'
+_RB = 'tests/test_residual_basis.py::'
+declare('clause', ['9D.7', '9D.7.1', '9D.7.2', '9D.8', '9D.8.1', '9D.8.2'], 'calculation', _R9D, [_T9D2 + 'SphereTankTests::test_sphere_and_tank_readings_use_the_cylinder_equations', _RB + 'ButtWeldTests::test_sphere_and_tank_clause_readings'],
+        'Spheres and heads: the girth equations (9D.5.1/9D.5.2) for circumferential welds with the chord radius rc in the 9D.5.1(c) attenuation, the seam equations (9D.6.1/9D.6.2) for meridional welds, each clause labelled with its cylinder source. ' + _9D_REVIEW)
+declare('clause', ['9D.9'], 'calculation', _R9D, [_T9D2 + 'SphereTankTests::test_sphere_and_tank_readings_use_the_cylinder_equations', _RB + 'ButtWeldTests::test_sphere_and_tank_clause_readings'],
+        'Storage tanks: the 9D.6 seam distributions for every course weld, vertical and horizontal. ' + _9D_REVIEW)
+declare('clause', ['9D.10', '9D.10.1', '9D.10.1.1', '9D.10.1.2', '9D.10.2', '9D.10.2.1', '9D.10.2.2', '9D.10.3', '9D.10.3.1', '9D.10.3.2'], 'calculation', _R9D,
+        [_T9D2 + 'CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand', 'tests/test_residual_9d.py::CornerJointTests::test_eq_9d_28_shape', 'tests/test_residual_9d.py::CornerJointTests::test_attenuations'],
+        'Corner joints at nozzles: Eq. 9D.28 (perpendicular) and 9D.36 (parallel) with the set-in, set-on and reinforcing-pad attenuations (9D.29–9D.44, Ls by 9D.31–9D.33); the pad sum rule of 9D.10.3.1(b) stated; the 9D.11 alternative for thick shells not applied (EDR-C53 family). ' + _9D_REVIEW)
+declare('clause', ['9D.10.4', '9D.10.4.1', '9D.10.4.2'], 'calculation', _R9D, [_T9D2 + 'CornerJointTests::test_branch_connection_eqs_9d_45_to_9d_48', 'tests/test_residual_9d.py::CornerJointTests::test_branch_connection_frames'],
+        'Piping branch connections: the ferritic quartics 9D.45/9D.47 printed from the fillet toe and re-expressed from the inside, the austenitic uniform 9D.46/9D.48, attenuation per 9D.10.1.1(b)/9D.10.2.1(b). ' + _9D_REVIEW)
+declare('clause', ['9D.11', '9D.11.1', '9D.11.1.1', '9D.11.1.2', '9D.11.2', '9D.11.2.1', '9D.11.2.2'], 'calculation', _R9D,
+        [_T9D2 + 'TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand', _RB + 'TeeJointTests::test_two_piece_distribution_is_continuous_and_hits_the_printed_values', _RB + 'TeeJointTests::test_main_plate_values_by_thickness'],
+        'Tee joints: main plate Eqs. 9D.49–9D.57 (two-piece, fitted over the thickness or the crack face) and stay plate 9D.60–9D.63 by thickness, the same distribution parallel to the weld, attenuation 9D.58/9D.59. ' + _9D_REVIEW)
+declare('clause', ['9D.12', '9D.12.1', '9D.12.2'], 'calculation', _R9D, [_T9D2 + 'TeeAndRepairTests::test_repair_eqs_9d_64_9d_65', 'tests/test_repair_weld.py::RepairProfileTests::test_equations_9d64_9d65',
+                                                                   'tests/test_repair_weld.py::OriginalModifiedTests::test_flaw_opposite_the_repair_and_girth_original'],
+        'Repair welds: Eqs. 9D.64/9D.65 from the last repair pass for a dominant repair, the original distribution modified by yield over the repair depth otherwise, attenuation of the original joint; the same distribution parallel to the weld. ' + _9D_REVIEW)
+declare('clause', ['9D.13', '9D.13.1', '9D.13.2'], 'guidance', _R9D + ['backend/engineering_report.py'], [_T9D2 + 'SimulationGuidanceTests::test_simulation_based_profile_carries_the_9d_13_conditions'],
+        'The verification, validation and simplified-method conditions of 9D.13 are stated with every simulation-based residual profile (basis welding_simulation) and printed in the report; the product performs no simulation (EDR-C125). ' + _9D_REVIEW)
+declare('clause', ['9D.16', '9D.17'], 'reference', _R9D, [_T9D2 + 'SimulationGuidanceTests::test_simulation_based_profile_carries_the_9d_13_conditions'],
+        'Section headings for the Annex tables and figures (covered under their own identifiers).', status='reference_only')
+declare('equation', ['9D.28', '9D.36'], 'calculation', _R9D, [_T9D2 + 'CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand', 'tests/test_residual_9d.py::CornerJointTests::test_eq_9d_28_shape'],
+        'Corner-joint distributions perpendicular (quartic) and parallel (uniform). ' + _9D_REVIEW)
+declare('equation', [f'9D.{n}' for n in (29, 30, 31, 32, 33, 34, 35, 37, 38, 39, 40, 41, 42, 43, 44)], 'calculation', _R9D, [_T9D2 + 'CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand', 'tests/test_residual_9d.py::CornerJointTests::test_attenuations'],
+        'Corner-joint attenuations with Ls by rs/ts. ' + _9D_REVIEW)
+declare('equation', ['9D.45', '9D.46', '9D.47', '9D.48'], 'calculation', _R9D, [_T9D2 + 'CornerJointTests::test_branch_connection_eqs_9d_45_to_9d_48', 'tests/test_residual_9d.py::CornerJointTests::test_branch_connection_frames'],
+        'Branch-connection distributions, ferritic quartics and austenitic uniform. ' + _9D_REVIEW)
+declare('equation', [f'9D.{n}' for n in range(49, 60)], 'calculation', _R9D, [_T9D2 + 'TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand', _RB + 'TeeJointTests::test_two_piece_distribution_is_continuous_and_hits_the_printed_values'],
+        'Tee-joint main-plate distribution, values by thickness and attenuation. ' + _9D_REVIEW)
+declare('equation', ['9D.60', '9D.61', '9D.62', '9D.63'], 'calculation', _R9D, [_T9D2 + 'TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand', _RB + 'TeeJointTests::test_profile_record_and_clause_labels'],
+        'Stay-plate quartic with β by thickness. ' + _9D_REVIEW)
+declare('equation', ['9D.64', '9D.65'], 'calculation', _R9D, [_T9D2 + 'TeeAndRepairTests::test_repair_eqs_9d_64_9d_65', 'tests/test_repair_weld.py::RepairProfileTests::test_equations_9d64_9d65'],
+        'Repair-weld distribution from the last pass. ' + _9D_REVIEW)
+declare('figure', ['9D.2', '9D.4', '9D.9', '9D.11', '9D.13', '9D.14', '9D.16'], 'figure', _R9D + ['web/app.js'],
+        [_T9D2 + 'CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand', 'tests/test_residual_9d.py::EngineTests::test_report_lists_the_annex_9d_record'],
+        'The through-wall distributions these figures plot are drawn by the product as the resolved residual profile chart of the Material & stress view and listed in the report for every Annex 9D record (EDR-C125). ' + _9D_REVIEW)
+declare('figure', ['9D.1', '9D.3', '9D.5', '9D.6', '9D.7', '9D.8', '9D.10', '9D.12', '9D.15'], 'guidance', _R9D,
+        [_T9D2 + 'SphereTankTests::test_sphere_and_tank_readings_use_the_cylinder_equations', _T9D2 + 'CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand', _T9D2 + 'TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand'],
+        'Weld-location, stress-direction and attenuation figures: their content is the weld, member and direction choices and the attenuation rules of the Annex 9D record, stated with every result; not drawn (EDR-C125). ' + _9D_REVIEW)

@@ -2536,6 +2536,8 @@ def profile_basis_rows(key, p, u, *, welded=True):
                 ('Basis', text(p['source']) if p.get('source') else '<span class="warn">No source recorded — engineering review.</span>')]
         if p.get('basis'):   # 0.98.13: the 9D.2.7 / 9D.2.8 route of an alternative residual stress distribution
             rows.append((f"Annex 9D route ({p.get('basis_clause', '')})", text(p['basis'].replace('_', ' ')) + ' · ' + text(p.get('basis_note', ''))))
+            for g in p.get('simulation_guidance') or []:   # 0.98.14: the 9D.13 conditions of a simulation-based distribution
+                rows.append((f"9D.13 condition ({g['clause']})", text(g['statement'])))
         return rows
     if mode == 'weld_9_5':
         return [('Input type', 'Example 9.5 weld branch (as-welded longitudinal seam, parallel flaw)'),

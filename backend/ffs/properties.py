@@ -348,6 +348,9 @@ def resolve_properties(request, values, method):
                 # 0.98.13 (EDR-C124): the 9D.2.7 alternative-solution route or a 9D.2.8 welding simulation, recorded with the clause's conditions.
                 record['basis'] = basis
                 record['basis_clause'] = '9D.2.8' if basis == 'welding_simulation' else '9D.2.7'
+                if basis == 'welding_simulation':
+                    from .residual_9d import SIMULATION_GUIDANCE   # 0.98.14: the 9D.13 conditions stated with the record
+                    record['simulation_guidance'] = [dict(g) for g in SIMULATION_GUIDANCE]
                 record['basis_note'] = ('9D.2.8: welding-simulation results are to be interpreted conservatively with respect to the flaw position in the '
                                         'simulated stress field and the overall magnitude; 9D.13 gives the guidance.' if basis == 'welding_simulation' else
                                         '9D.2.7: every assumption behind the alternative residual stress distribution is to be documented with the assessment; '

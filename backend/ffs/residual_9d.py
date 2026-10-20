@@ -170,6 +170,26 @@ HEAT_INPUT_NOTE = {'high': 'q/t > 120 J/mm² (77.4 kJ/in²), ferritic and austen
                    'low': 'q/t ≤ 50 J/mm² (32.3 kJ/in²), ferritic and medium/low heat input austenitic welds; the conservative bound'}
 TEE_BREAK = 0.275   # x/t where Eq. 9D.49 hands over to Eq. 9D.50
 
+# 9D.13 (PDF 834–836): the conditions a welding simulation must meet before its distribution is used, stated with any
+# simulation-based residual profile (0.98.14, EDR-C125). The product performs no simulation.
+SIMULATION_GUIDANCE = [
+    {'clause': '9D.13.1', 'statement': 'Any welding simulation applied to FFS employs established verification and validation guidance (reference [32]); '
+                                       'verification of the mathematical model is always required.'},
+    {'clause': '9D.13.1', 'statement': 'Simplified methods give the shape of the through-wall distribution and its attenuation; the trends are referenced to '
+                                       'the nominal yield σys_r of this Annex, and simulation is not used to justify maximum values below σys_r without an '
+                                       'accompanying experimental program.'},
+    {'clause': '9D.13.1', 'statement': 'When the simplified method is used for trends only, enough validation is performed to show the results are suitable '
+                                       '(comparison with published results or with the Annex distributions at common locations).'},
+    {'clause': '9D.13.2(a)', 'statement': 'Two-dimensional axisymmetric or generalized plane-strain analysis, valid for trends.'},
+    {'clause': '9D.13.2(b)', 'statement': 'Austenitic stainless material properties may be assumed irrespective of the actual material (conservative; no solid-state '
+                                          'phase transformation).'},
+    {'clause': '9D.13.2(c)', 'statement': 'Uniform assigned-temperature thermal analysis of each pass (preheat of several seconds, assigned temperature above melting).'},
+    {'clause': '9D.13.2(d)', 'statement': 'A cutoff temperature, typically 0.8 Tm (K), above which stress and strain are not computed; the weld metal is stress-free '
+                                          'at the cutoff and accumulated plastic strain is annealed there.'},
+    {'clause': '9D.13.2(e)', 'statement': 'Isotropic hardening with annealing gives meaningful trends; a multiple-backstress kinematic model is the more accurate '
+                                          'option; equivalent plastic strain is reset at the melting or cutoff temperature.'},
+]
+
 
 def tee_main_plate_values(sigma_r, thickness_in):
     """Eqs. 9D.51–9D.57: σi, σm, σo of the main-plate distribution by thickness band (t* = t·Cul in mm, Eq. 9D.19)."""
