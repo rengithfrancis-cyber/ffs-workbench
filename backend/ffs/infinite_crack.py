@@ -19,7 +19,7 @@ from .fad import fad_ordinate
 from .interaction_table import InteractionUnavailable, lookup_xi
 from .pressure import FULL_PRESSURE
 
-CALCULATOR_VERSION = '1.1.0'
+CALCULATOR_VERSION = '1.2.0'   # 1.2.0 (0.98.7): the printed notes and limits recorded with every result
 DATASETS = {'9B.10': ('table_9b_10_2021.json', '2154003702e39475063b50b4eb155cf58d27200a7cedb40edb428981ff418e22'),
             '9C.1': ('table_9c_1_2021.json', '98d3285a3378691cc341761d22aed554e05a19418724c10bd0e953433c392972')}
 
@@ -138,6 +138,21 @@ def solve(spec):
             'k_equation': k_equation, 'bracket': bracket, 'kp': kp, 'k_residual': k_residual, 'reference': reference, 'sigma_ref': ref}
 
 
+def _limit(clause, condition, value, satisfied, note=''):
+    return {'clause': clause, 'condition': condition, 'value': value, 'satisfied': bool(satisfied), 'note': note}
+
+
+def solution_limits(spec, polynomial, t_over_ri, a_over_t, reference):
+    """The printed notes of 9B.5.4–9B.5.6 and 9C.5.4–9C.5.6 evaluated for the entered inputs (0.98.7)."""
+    return [_limit('9B.5.4.2(c)(1)', '0 ≤ a/t ≤ 0.8', a_over_t, 0 <= a_over_t <= 0.8 + 1e-12),
+            _limit('9B.5.4.2(c)(2)', '0.001 ≤ t/Ri ≤ 3.0', t_over_ri, 0.001 - 1e-12 <= t_over_ri <= 3.0 + 1e-12, 'Table 9B.10 range without extrapolation'),
+            _limit('9B.5.4.2(b)', 'G0–G4 from Table 9B.10 (bilinear interpolation, project choice EDR-B14)', None, True),
+            _limit('9B.5.5.2(b)', 'polynomial coefficients per 9B.2.2.3 (x from the cracked surface)', spec.loading, True,
+                   'supplied by the engineer, not fitted here' if polynomial else 'not used (pressure form Eqs. 9B.176/9B.177)'),
+            _limit('9C.5.4.2 / 9C.5.5.2', 'Pm, Pb: pressure Eqs. 9C.48–9C.50 (Pb = +p/2 inside, −p/2 outside) or Eqs. 9C.4/9C.5 for the polynomial; heavy-wall Table 9C.1 for 1 ≤ t/Ri ≤ 3 under pressure',
+                   reference['branch'], True, 'shell/heavy-wall split at t/Ri = 1 (EDR-C27)' if not polynomial else 'shell formula at every t/Ri (pressure-only heavy-wall tables)')]
+
+
 def infinite_crack(spec):
     si = spec.unit_system == 'SI'
     a = spec.depth
@@ -176,6 +191,7 @@ def infinite_crack(spec):
     if not all(math.isfinite(v) for v in (kp, k_residual, ref, lr)):
         raise ValueError('Inputs exceed the supported numerical range.')
     return {'calculator_version': CALCULATOR_VERSION, 'solution': 'KCSCLL2 / RCSCLL2' if polynomial else 'KCSCLL1 / RCSCLL1',
+            'limits': solution_limits(spec, polynomial, t_over_ri, a_over_t, reference),
             'loading': spec.loading, 'surface': spec.surface, 'residual_profile': residual,
             't_over_ri': t_over_ri, 'a_over_t': a_over_t, 'g': g, 'g_lookup': g_lookup, 'k_equation': k_equation,
             'bracket': bracket, 'kp': kp*kf, 'k_residual': k_residual*kf, 'k_unit': k_unit, 'reference_stress': reference,

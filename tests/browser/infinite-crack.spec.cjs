@@ -22,6 +22,7 @@ test('infinite-length crack calculator uses Table 9B.10, the paired reference st
   const heavy=await calculate(page);
   expect(heavy.reference_stress.branch).toBe('heavy_wall_9c124');expect(heavy.reference_stress.f_ref).toBe(1.425);
   await expect(page.locator('#inf-result')).toContainText('read as a/t');
+  await expect(page.locator('[data-inf-limit="9B.5.4.2(c)(1)"]')).toContainText('satisfied');   // 0.98.7: the printed limits are listed
   await page.locator('#inf-surface').selectOption('outside');
   const outside=await calculate(page);
   expect(outside.k_equation).toBe('9B.177');

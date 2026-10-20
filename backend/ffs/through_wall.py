@@ -18,7 +18,7 @@ from pathlib import Path
 from .fad import fad_ordinate
 from .interaction_table import InteractionUnavailable, lookup_xi
 
-CALCULATOR_VERSION = '1.1.0'
+CALCULATOR_VERSION = '1.2.0'   # 1.2.0 (0.98.7): the printed notes and limits recorded with every result
 DATASETS = {'longitudinal': ('table_9b_6_7_2021.json', 'bf6c37f43e126d69b9b3133ca19b264c008e57268f6cc933773c0db17d1ced5a',
                              ('9B.6', '9B.7'), ('G0', 'G1', 'Gp')),
             'circumferential': ('table_9b_8_9_2021.json', '94ca8a99db108e5674441c253314c7787d181812db06fdafdd57003456344bab',
@@ -140,6 +140,35 @@ def _circumferential_reference(spec, pressure_mode):
     return record
 
 
+def _limit(clause, condition, value, satisfied, note=''):
+    return {'clause': clause, 'condition': condition, 'value': value, 'satisfied': bool(satisfied), 'note': note}
+
+
+def solution_limits(spec, orientation, pressure_mode, moment, lam, limit):
+    """The printed notes of 9B.5.1–9B.5.3 and 9C.5.1–9C.5.3 evaluated for the entered inputs (0.98.7)."""
+    ri, t = spec.inside_radius, spec.thickness
+    linear = getattr(spec, 'linear_stress', None) is not None
+    if orientation == 'longitudinal':
+        return [_limit('9B.5.1.2(b)', 'G0, G1, Gp by Eq. 9B.160 with the Table 9B.6/9B.7 constants; λ by Eq. 9B.161', lam, lam <= limit*(1 + 1e-12),
+                       f'tables interpolated in t/Ri (project choice); project limit λ ≤ {limit:g}'),
+                _limit('9B.5.1.1', 'membrane/bending form Eq. 9B.157, linear form Eq. 9B.158 (σ0 + σ1·x/t) or pressure form Eq. 9B.159', spec.loading,
+                       True, 'linear form entered (σm = σ0 + σ1/2, σb = −σ1/2, EDR-C103)' if linear else ('pressure form' if pressure_mode else 'membrane and bending form')),
+                _limit('9C.5.1.2(b)', 'Pm, Pb per 9C.2.2.3; for pressure Pm = pRi/t (9C.48), Pb = p/2 (9C.49; −p/2 for an external crack, 9C.50)', None, True,
+                       'pressure: Pm = pRi/t, Pb = +p/2 (through-wall crack, internal reading)' if pressure_mode else 'entered Pm, Pb'),
+                _limit('9C.5.1.2(c)', 'Mt per 9C.2.3 (Eq. 9C.8 data fit recommended)', None, True)]
+    out = [_limit('9B.5.2.2(b) / 9B.5.3.2(b)', 'G0, G1 (and G5) by Eq. 9B.165/9B.171 with the Table 9B.8/9B.9 constants; λ by Eq. 9B.166/9B.172', lam,
+                  lam <= limit*(1 + 1e-12), f'tables interpolated in t/Ri (project choice); per-row project limit λ ≤ {limit:g}'),
+           _limit('9B.5.2.1 / 9B.5.3.1', 'membrane/bending form Eq. 9B.162, linear form Eq. 9B.163, pressure forms Eqs. 9B.164 and 9B.170', spec.loading, True,
+                  'linear form entered (EDR-C103)' if linear else ('pressure form' + (' with net-section bending (KCTCC2)' if moment else '') if pressure_mode else 'membrane and bending form')),
+           _limit('9B.5.2.2(c) / 9B.5.3.2(c)', 'pressure with a net-section axial force: σm by Eq. 9B.167/9B.173, σb = 0 (9B.168/9B.174), σgb by Eq. 9B.175', None, True,
+                  'applied' if pressure_mode else 'not used (membrane and bending entered)'),
+           _limit('θ = c/Rm < π', 'the crack is shorter than half the mean circumference', spec.half_length/(ri + t/2)/math.pi, spec.half_length < math.pi*(ri + t/2)),
+           _limit('9C.5.2.2(b)/(c)', 'Pm, Pb per 9C.2.2.3; with pressure and axial force Pm = U·Pm,eq (Eqs. 9C.57–9C.60), U per 9C.5.13.1 at a/t = 1 (project reading)', None, True,
+                  'applied' if pressure_mode else 'entered Pm, Pb'),
+           _limit('9C.5.3.2(b)', 'zero net-section moment: the 9C.5.2 solution', spec.moment, True, 'RCTCC2 term added' if moment else 'RCTCC1 used')]
+    return out
+
+
 def through_wall(spec):
     si = spec.unit_system == 'SI'
     orientation = getattr(spec, 'orientation', 'longitudinal')
@@ -251,6 +280,7 @@ def through_wall(spec):
     notes.append('Applicability, load classification, toughness basis and engineering review are not established by this calculator.')
     return {'calculator_version': CALCULATOR_VERSION, 'solution': solution, 'orientation': orientation, 'loading': spec.loading,
             't_over_ri': t_over_ri, 'lambda': lam, 'lambda_max': lambda_limit(t_over_ri, orientation), 'points': points,
+            'limits': solution_limits(spec, orientation, pressure_mode, moment, lam, lambda_limit(t_over_ri, orientation)),
             'k_unit': 'MPa√m' if si else 'psi√in', 'stress_unit': 'MPa' if si else 'psi',
             'reference_stress': reference, 'lr': lr, 'lr_max': spec.lr_max, 'fad_status': status, 'governing_surface': governing,
             'constraint': spec.constraint, 'disposition': 'not_evaluated', 'notes': notes,

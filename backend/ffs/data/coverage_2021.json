@@ -1,7 +1,7 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "1.85.0",
-  "application_version": "0.98.6",
+  "version": "1.86.0",
+  "application_version": "0.98.7",
   "engine_version": "0.44.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
@@ -92,19 +92,19 @@
         "figure": 33
       },
       "statuses": {
-        "implemented_pending_review": 249,
-        "partial": 148,
-        "not_implemented": 93,
-        "mapping_pending": 107,
+        "implemented_pending_review": 293,
+        "partial": 112,
+        "not_implemented": 87,
+        "mapping_pending": 105,
         "reference_only": 3
       },
       "coverage_modes": {
-        "guidance": 19,
-        "calculation": 334,
-        "rule_check": 12,
+        "guidance": 20,
+        "calculation": 333,
+        "rule_check": 17,
         "reference": 3,
         "data": 22,
-        "figure": 10
+        "figure": 13
       }
     },
     "9C": {
@@ -121,16 +121,16 @@
         "figure": 1
       },
       "statuses": {
-        "implemented_pending_review": 120,
-        "partial": 131,
-        "not_implemented": 73,
+        "implemented_pending_review": 159,
+        "partial": 96,
+        "not_implemented": 69,
         "mapping_pending": 53,
         "reference_only": 2
       },
       "coverage_modes": {
-        "guidance": 22,
-        "calculation": 222,
-        "rule_check": 4,
+        "guidance": 23,
+        "calculation": 221,
+        "rule_check": 8,
         "reference": 2,
         "data": 2,
         "figure": 1
@@ -14225,10 +14225,19 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The cylinder families: through-wall, infinite-length, 360°, semi-elliptical and embedded solutions as tools and in saved assessments. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py",
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py",
+        "backend/ffs/engine.py",
+        "backend/ffs/circumferential.py",
+        "backend/ffs/embedded.py",
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -14237,7 +14246,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_cylinders1_coverage.py::InfiniteCrackLimitsTests::test_api_versions_and_figures"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -14256,11 +14268,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Longitudinal through-wall crack: K at inside and outside surfaces by Eqs. 9B.157/9B.159 with Tables 9B.6/9B.7 (linear in t/Ri, project limit lambda <= 9); stateless calculator and engine crack_type = through_wall for inside templates (saved runs, reports, studies).",
+      "remaining": "KCTCL: Eqs. 9B.157 (membrane/bending), 9B.158 (linear form, entered as σ0, σ1; EDR-C103) and 9B.159 (pressure) with Tables 9B.6/9B.7. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -14271,6 +14284,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_through_wall.py::CalculatorTests::test_pressure_k_and_reference_stress_by_hand",
+        "tests/test_through_wall.py::CalculatorTests::test_membrane_bending_eq_9b157_and_sign",
+        "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_eq_9b_158_linear_form_equals_eq_9b_157"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -14289,11 +14307,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Membrane/bending with crack-face pressure (9B.157) and internal pressure (9B.159); 9B.158 polynomial form not offered.",
+      "remaining": "KCTCL: Eqs. 9B.157 (membrane/bending), 9B.158 (linear form, entered as σ0, σ1; EDR-C103) and 9B.159 (pressure) with Tables 9B.6/9B.7. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -14304,6 +14323,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_through_wall.py::CalculatorTests::test_pressure_k_and_reference_stress_by_hand",
+        "tests/test_through_wall.py::CalculatorTests::test_membrane_bending_eq_9b157_and_sign",
+        "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_eq_9b_158_linear_form_equals_eq_9b_157"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -14513,11 +14537,12 @@
       "located_by": "body",
       "definition_pdf_page": 545,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless through-wall longitudinal crack calculator; engine integration and engineering qualification remain.",
+      "remaining": "KCTCL. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -14529,8 +14554,8 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CalculatorTests::test_pressure_k_and_reference_stress_by_hand",
+        "tests/test_through_wall.py::CalculatorTests::test_membrane_bending_eq_9b157_and_sign"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -14552,10 +14577,13 @@
       "located_by": "body",
       "definition_pdf_page": 545,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Linear form, entered as σ0 and σ1 and identical to Eq. 9B.157 with σm = σ0 + σ1/2, σb = −σ1/2 (EDR-C103). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -14565,7 +14593,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_eq_9b_158_linear_form_equals_eq_9b_157"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -14622,11 +14653,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eqs. 9B.160/9B.161 with seven constants A0-A6 as printed (the note names A1-A6).",
+      "remaining": "Eqs. 9B.160/9B.161 with the Table 9B.6/9B.7 constants (seven constants as printed, EDR-C29); the λ project limit refused beyond and listed. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -14636,7 +14668,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_longitudinal_limits_and_forms",
+        "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_circumferential_limits_and_eq_9b_163",
+        "tests/test_through_wall.py::TableTests::test_interpolation_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -14655,11 +14692,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Circumferential through-wall crack: K at both surfaces by Eqs. 9B.162/9B.164 (pressure with end-cap and axial-force membrane, 9B.167) with Tables 9B.8/9B.9 and per-row lambda project limits; stateless calculator.",
+      "remaining": "KCTCC1/KCTCC2: Eqs. 9B.162 (membrane/bending), 9B.163 (linear form), 9B.164 (pressure), 9B.169/9B.170 (with net-section bending) and Tables 9B.8/9B.9. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -14670,6 +14708,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand",
+        "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_circumferential_limits_and_eq_9b_163"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -14688,11 +14730,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eqs. 9B.162 and 9B.164; 9B.163 polynomial form not offered.",
+      "remaining": "KCTCC1/KCTCC2: Eqs. 9B.162 (membrane/bending), 9B.163 (linear form), 9B.164 (pressure), 9B.169/9B.170 (with net-section bending) and Tables 9B.8/9B.9. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -14703,6 +14746,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand",
+        "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_circumferential_limits_and_eq_9b_163"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -14721,11 +14768,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eqs. 9B.165-9B.168 with seven constants A0-A6 as printed.",
+      "remaining": "Eqs. 9B.165–9B.168 and 9B.171–9B.175 (σm with the end-cap and axial-force terms, σb = 0, σgb); the per-row λ project limits and θ < π refused beyond and listed. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -14735,7 +14783,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_longitudinal_limits_and_forms",
+        "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_circumferential_limits_and_eq_9b_163",
+        "tests/test_through_wall.py::CircumferentialTests::test_dataset_rows_limits_and_notes"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -14754,11 +14807,12 @@
       "parent_clause": "9B.5.1.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless through-wall longitudinal crack calculator; engine integration and engineering qualification remain.",
+      "remaining": "KCTCL. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -14770,8 +14824,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CalculatorTests::test_pressure_k_and_reference_stress_by_hand",
+        "tests/test_through_wall.py::CalculatorTests::test_membrane_bending_eq_9b157_and_sign"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -14793,11 +14847,12 @@
       "located_by": "body",
       "definition_pdf_page": 546,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless through-wall longitudinal crack calculator; engine integration and engineering qualification remain.",
+      "remaining": "KCTCL. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -14809,8 +14864,8 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CalculatorTests::test_pressure_k_and_reference_stress_by_hand",
+        "tests/test_through_wall.py::CalculatorTests::test_membrane_bending_eq_9b157_and_sign"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -14831,11 +14886,12 @@
       "parent_clause": "9B.5.1.2",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless through-wall longitudinal crack calculator; engine integration and engineering qualification remain.",
+      "remaining": "KCTCL. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -14847,8 +14903,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CalculatorTests::test_pressure_k_and_reference_stress_by_hand",
+        "tests/test_through_wall.py::CalculatorTests::test_membrane_bending_eq_9b157_and_sign"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -14870,11 +14926,12 @@
       "located_by": "body",
       "definition_pdf_page": 546,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "KCTCC1/KCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -14886,8 +14943,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -14909,10 +14965,13 @@
       "located_by": "body",
       "definition_pdf_page": 546,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Linear form for the circumferential crack (as 9B.158). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -14922,7 +14981,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_circumferential_limits_and_eq_9b_163"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -14942,11 +15004,12 @@
       "located_by": "body",
       "definition_pdf_page": 546,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "KCTCC1/KCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -14958,8 +15021,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -14981,11 +15043,12 @@
       "located_by": "body",
       "definition_pdf_page": 546,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "KCTCC1/KCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -14997,8 +15060,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -15019,11 +15081,12 @@
       "parent_clause": "9B.5.2.2",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "KCTCC1/KCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -15035,8 +15098,7 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -15058,11 +15120,12 @@
       "located_by": "body",
       "definition_pdf_page": 546,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "KCTCC1/KCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -15074,8 +15137,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -15134,11 +15196,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KCTCC2: net-section bending sigma_gb*G5 (Eqs. 9B.169/9B.170, 9B.175) with pressure and axial force (9B.173).",
+      "remaining": "KCTCC1/KCTCC2: Eqs. 9B.162 (membrane/bending), 9B.163 (linear form), 9B.164 (pressure), 9B.169/9B.170 (with net-section bending) and Tables 9B.8/9B.9. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -15149,6 +15212,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand",
+        "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_circumferential_limits_and_eq_9b_163"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -15167,11 +15234,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eqs. 9B.169/9B.170.",
+      "remaining": "KCTCC1/KCTCC2: Eqs. 9B.162 (membrane/bending), 9B.163 (linear form), 9B.164 (pressure), 9B.169/9B.170 (with net-section bending) and Tables 9B.8/9B.9. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -15182,6 +15250,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand",
+        "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_circumferential_limits_and_eq_9b_163"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -15200,11 +15272,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eqs. 9B.171-9B.175.",
+      "remaining": "Eqs. 9B.165–9B.168 and 9B.171–9B.175 (σm with the end-cap and axial-force terms, σb = 0, σgb); the per-row λ project limits and θ < π refused beyond and listed. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -15214,7 +15287,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_longitudinal_limits_and_forms",
+        "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_circumferential_limits_and_eq_9b_163",
+        "tests/test_through_wall.py::CircumferentialTests::test_dataset_rows_limits_and_notes"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -15233,11 +15311,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Infinite-length longitudinal surface crack under internal pressure: deepest-point K by Eqs. 9B.176/9B.177 with interpolated Table 9B.10; stateless calculator and engine (inside templates, crack_length=infinite); full applicability remains.",
+      "remaining": "KCSCLL1/KCSCLL2: Eqs. 9B.176/9B.177 (pressure, inside and outside) and 9B.178 (polynomial) with Table 9B.10. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -15248,6 +15327,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand",
+        "tests/test_infinite_crack.py::CalculatorTests::test_outside_surface_and_negative_bending",
+        "tests/test_infinite_crack.py::CalculatorTests::test_polynomial_mode_eq_9b178_and_9c4_9c5_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -15266,11 +15350,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Pressure K at inside and outside surfaces (9B.176/9B.177); residual stress (uniform or polynomial) uses the 9B.5.5 form.",
+      "remaining": "KCSCLL1/KCSCLL2: Eqs. 9B.176/9B.177 (pressure, inside and outside) and 9B.178 (polynomial) with Table 9B.10. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -15281,6 +15366,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand",
+        "tests/test_infinite_crack.py::CalculatorTests::test_outside_surface_and_negative_bending",
+        "tests/test_infinite_crack.py::CalculatorTests::test_polynomial_mode_eq_9b178_and_9c4_9c5_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -15299,11 +15389,12 @@
       "parent_clause": "9B.5.2.2",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "KCTCC1/KCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -15315,8 +15406,7 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -15338,11 +15428,12 @@
       "located_by": "body",
       "definition_pdf_page": 547,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "KCTCC1/KCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -15354,8 +15445,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -15376,11 +15466,12 @@
       "parent_clause": "9B.5.3.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "KCTCC1/KCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -15392,8 +15483,7 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -15415,11 +15505,12 @@
       "located_by": "body",
       "definition_pdf_page": 547,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "KCTCC1/KCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -15431,8 +15522,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -15453,11 +15543,12 @@
       "parent_clause": "9B.5.3.2",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "KCTCC1/KCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -15469,8 +15560,7 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -15492,11 +15582,12 @@
       "located_by": "body",
       "definition_pdf_page": 547,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "KCTCC1/KCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -15508,8 +15599,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -15530,11 +15620,12 @@
       "parent_clause": "9B.5.3.2",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "KCTCC1/KCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -15546,8 +15637,7 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -15569,11 +15659,12 @@
       "located_by": "body",
       "definition_pdf_page": 547,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "KCTCC1/KCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -15585,8 +15676,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -15608,11 +15698,12 @@
       "located_by": "body",
       "definition_pdf_page": 547,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the infinite-length longitudinal crack calculator (KCSCLL1 pressure, KCSCLL2 polynomial with crack-face pressure; tensile branch); engineering qualification remains.",
+      "remaining": "KCSCLL1/KCSCLL2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -15624,8 +15715,8 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_infinite_crack.py",
-        "docs/INFINITE_CRACK_INCREMENT.md"
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand",
+        "tests/test_infinite_crack.py::CalculatorTests::test_polynomial_mode_eq_9b178_and_9c4_9c5_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -15722,11 +15813,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Domain checks 0 < a/t <= 0.8 and Table 9B.10 t/Ri range without extrapolation; bilinear interpolation is a project choice.",
+      "remaining": "a/t ≤ 0.8 and the Table 9B.10 t/Ri range refused beyond and listed; the polynomial coefficients per 9B.2.2.3 are supplied. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -15736,7 +15828,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders1_coverage.py::InfiniteCrackLimitsTests::test_limits_for_pressure_and_polynomial",
+        "tests/test_infinite_crack.py::CalculatorTests::test_thin_wall_shallow_limit"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -15755,11 +15851,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KCSCLL2: Eq. 9B.178 for a supplied fourth-order primary stress with crack-face pressure and a residual polynomial; the curve fit of a general distribution (9B.2.2.3) is a user step. Also selectable in the engine for the inside polynomial templates.",
+      "remaining": "KCSCLL1/KCSCLL2: Eqs. 9B.176/9B.177 (pressure, inside and outside) and 9B.178 (polynomial) with Table 9B.10. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -15770,6 +15867,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand",
+        "tests/test_infinite_crack.py::CalculatorTests::test_outside_surface_and_negative_bending",
+        "tests/test_infinite_crack.py::CalculatorTests::test_polynomial_mode_eq_9b178_and_9c4_9c5_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -15788,11 +15890,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eq. 9B.178 at the deepest point with Table 9B.10 G0-G4 (inside/outside columns).",
+      "remaining": "KCSCLL1/KCSCLL2: Eqs. 9B.176/9B.177 (pressure, inside and outside) and 9B.178 (polynomial) with Table 9B.10. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -15803,6 +15906,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand",
+        "tests/test_infinite_crack.py::CalculatorTests::test_outside_surface_and_negative_bending",
+        "tests/test_infinite_crack.py::CalculatorTests::test_polynomial_mode_eq_9b178_and_9c4_9c5_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -15821,11 +15929,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9B.5.4.2 domain applied; polynomial coefficients per 9B.2.2.3 are supplied, not fitted.",
+      "remaining": "a/t ≤ 0.8 and the Table 9B.10 t/Ri range refused beyond and listed; the polynomial coefficients per 9B.2.2.3 are supplied. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -15835,7 +15944,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders1_coverage.py::InfiniteCrackLimitsTests::test_limits_for_pressure_and_polynomial",
+        "tests/test_infinite_crack.py::CalculatorTests::test_thin_wall_shallow_limit"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -15854,9 +15967,9 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KCSCLL3 via 9B.14 with Table 9B.10 (inside surface).",
+      "remaining": "KCSCLL3 by the 9B.14.5 weight function with G0/G1 from Table 9B.10 (inside surface); limits as 9B.5.4.2. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -15869,6 +15982,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -15887,10 +16003,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "KCSCLL3 by the 9B.14.5 weight function with G0/G1 from Table 9B.10 (inside surface); limits as 9B.5.4.2. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -15899,7 +16017,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -15918,10 +16039,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "KCSCLL3 by the 9B.14.5 weight function with G0/G1 from Table 9B.10 (inside surface); limits as 9B.5.4.2. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -15930,7 +16053,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -16014,11 +16140,12 @@
       "located_by": "body",
       "definition_pdf_page": 548,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the infinite-length longitudinal crack calculator (KCSCLL1 pressure, KCSCLL2 polynomial with crack-face pressure; tensile branch); engineering qualification remains.",
+      "remaining": "KCSCLL1/KCSCLL2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -16030,8 +16157,8 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_infinite_crack.py",
-        "docs/INFINITE_CRACK_INCREMENT.md"
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand",
+        "tests/test_infinite_crack.py::CalculatorTests::test_polynomial_mode_eq_9b178_and_9c4_9c5_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -16053,11 +16180,12 @@
       "located_by": "body",
       "definition_pdf_page": 548,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the infinite-length longitudinal crack calculator (KCSCLL1 pressure, KCSCLL2 polynomial with crack-face pressure; tensile branch); engineering qualification remains.",
+      "remaining": "KCSCLL1/KCSCLL2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -16069,8 +16197,8 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_infinite_crack.py",
-        "docs/INFINITE_CRACK_INCREMENT.md"
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand",
+        "tests/test_infinite_crack.py::CalculatorTests::test_polynomial_mode_eq_9b178_and_9c4_9c5_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -26262,10 +26390,12 @@
       "parent_clause": "9B.18",
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Drawn for the through-wall and infinite-crack tools and saved assessments. Independent review remains.",
+      "implementation_files": [
+        "backend/figures.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26274,7 +26404,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_cylinders1_coverage.py::InfiniteCrackLimitsTests::test_api_versions_and_figures"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -26293,10 +26426,12 @@
       "parent_clause": "9B.18",
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Drawn for the through-wall and infinite-crack tools and saved assessments. Independent review remains.",
+      "implementation_files": [
+        "backend/figures.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26305,7 +26440,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_cylinders1_coverage.py::InfiniteCrackLimitsTests::test_api_versions_and_figures"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -26324,10 +26462,12 @@
       "parent_clause": "9B.18",
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Drawn for the through-wall and infinite-crack tools and saved assessments. Independent review remains.",
+      "implementation_files": [
+        "backend/figures.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26336,7 +26476,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_cylinders1_coverage.py::InfiniteCrackLimitsTests::test_api_versions_and_figures"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -31673,10 +31816,19 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The cylinder families: through-wall, infinite-length, 360°, semi-elliptical and embedded solutions as tools and in saved assessments. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py",
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py",
+        "backend/ffs/engine.py",
+        "backend/ffs/circumferential.py",
+        "backend/ffs/embedded.py",
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -31685,7 +31837,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_cylinders1_coverage.py::InfiniteCrackLimitsTests::test_api_versions_and_figures"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -31703,11 +31858,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reference stress Eq. 9C.47 with Mt from Eq. 9C.8; pressure Pm = pRi/t, Pb = p/2 (9C.48/9C.49).",
+      "remaining": "RCTCL, Eq. 9C.47 with Mt (Eq. 9C.8). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -31718,6 +31874,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_through_wall.py::CalculatorTests::test_pressure_k_and_reference_stress_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -31735,11 +31894,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eq. 9C.47 evaluated with Mt (9C.8).",
+      "remaining": "RCTCL, Eq. 9C.47 with Mt (Eq. 9C.8). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -31750,6 +31910,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_through_wall.py::CalculatorTests::test_pressure_k_and_reference_stress_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -31767,11 +31930,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Pm/Pb per 9C.48/9C.49 for pressure; supplied membrane/bending otherwise; Mt per 9C.2.3.2(a)(1).",
+      "remaining": "Pm = pRi/t and Pb = p/2 (Eqs. 9C.48/9C.49; the −p/2 external reading of 9C.50 noted) and Mt per 9C.2.3, listed. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -31781,7 +31945,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_longitudinal_limits_and_forms",
+        "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_circumferential_limits_and_eq_9b_163"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -31799,11 +31967,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "RCTCC1: Eq. 9C.51 with Z (9C.52-9C.56); pressure uses Pm = U*Pm,eq (9C.57-9C.60) with U from 9C.99/9C.100 evaluated at a/t = 1 (project reading).",
+      "remaining": "RCTCC1/RCTCC2, Eqs. 9C.51–9C.56 and 9C.61–9C.63. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -31814,6 +31983,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -31831,11 +32003,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eqs. 9C.51-9C.56.",
+      "remaining": "RCTCC1/RCTCC2, Eqs. 9C.51–9C.56 and 9C.61–9C.63. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -31846,6 +32019,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -31901,11 +32077,14 @@
       "parent_clause": "9C.5.1.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless through-wall longitudinal crack calculator; engine integration and engineering qualification remain.",
+      "remaining": "RCTCL and the pressure Pm/Pb. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py",
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -31917,8 +32096,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CalculatorTests::test_pressure_k_and_reference_stress_by_hand",
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -31938,11 +32117,13 @@
       "parent_clause": "9C.5.1.2",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Mapped and numerically checked in explicit inside-pressure mode at base/edge, t/Ri < 1. Full equation domains, alternative branches and independent engineering qualification remain.",
+      "remaining": "RCTCL and the pressure Pm/Pb. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/pressure.py",
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py",
+        "backend/ffs/infinite_crack.py",
         "backend/ffs/engine.py"
       ],
       "validation_required": [
@@ -31955,8 +32136,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_pressure_solution.py",
-        "docs/PRESSURE_SOLUTION_INCREMENT.md"
+        "tests/test_through_wall.py::CalculatorTests::test_pressure_k_and_reference_stress_by_hand",
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -31976,11 +32157,13 @@
       "parent_clause": "9C.5.1.2",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Mapped and numerically checked in explicit inside-pressure mode at base/edge, t/Ri < 1. Full equation domains, alternative branches and independent engineering qualification remain.",
+      "remaining": "RCTCL and the pressure Pm/Pb. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/pressure.py",
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py",
+        "backend/ffs/infinite_crack.py",
         "backend/ffs/engine.py"
       ],
       "validation_required": [
@@ -31993,8 +32176,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_pressure_solution.py",
-        "docs/PRESSURE_SOLUTION_INCREMENT.md"
+        "tests/test_through_wall.py::CalculatorTests::test_pressure_k_and_reference_stress_by_hand",
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -32014,11 +32197,12 @@
       "parent_clause": "9C.5.1.2",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the infinite-length longitudinal crack calculator (KCSCLL1 pressure, KCSCLL2 polynomial with crack-face pressure; tensile branch); engineering qualification remains.",
+      "remaining": "Pb = −p/2 for an external crack. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32030,8 +32214,7 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_infinite_crack.py",
-        "docs/INFINITE_CRACK_INCREMENT.md"
+        "tests/test_infinite_crack.py::CalculatorTests::test_outside_surface_and_negative_bending"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -32052,11 +32235,12 @@
       "located_by": "body",
       "definition_pdf_page": 785,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "RCTCC1/RCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32068,8 +32252,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -32200,11 +32383,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Pm/Pb from 9C.57-9C.60 for pressure; supplied membrane/bending otherwise.",
+      "remaining": "Pm = U·Pm,eq (Eqs. 9C.57–9C.60, U at a/t = 1 per EDR-C30) and the zero-moment rule of 9C.5.3.2(b), listed. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32214,7 +32398,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_longitudinal_limits_and_forms",
+        "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_circumferential_limits_and_eq_9b_163",
+        "tests/test_through_wall.py::CircumferentialTests::test_u_factor_and_z_limit"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -32232,11 +32421,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "RCTCC2: Eq. 9C.61 moment term added to the 9C.5.2 reference stress, with beta (9C.62) and theta (9C.63).",
+      "remaining": "RCTCC1/RCTCC2, Eqs. 9C.51–9C.56 and 9C.61–9C.63. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32247,6 +32437,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -32264,11 +32457,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eqs. 9C.61-9C.63; zero moment uses 9C.5.2 as 9C.5.3.2(b) requires.",
+      "remaining": "RCTCC1/RCTCC2, Eqs. 9C.51–9C.56 and 9C.61–9C.63. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32279,6 +32473,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -32297,11 +32494,12 @@
       "located_by": "body",
       "definition_pdf_page": 786,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "RCTCC1/RCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32313,8 +32511,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -32334,11 +32531,12 @@
       "parent_clause": "9C.5.2.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "RCTCC1/RCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32350,8 +32548,7 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -32372,11 +32569,12 @@
       "located_by": "body",
       "definition_pdf_page": 786,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "RCTCC1/RCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32388,8 +32586,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -32409,11 +32606,12 @@
       "parent_clause": "9C.5.2.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "RCTCC1/RCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32425,8 +32623,7 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -32446,11 +32643,12 @@
       "parent_clause": "9C.5.2.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "RCTCC1/RCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32462,8 +32660,7 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -32484,11 +32681,12 @@
       "located_by": "body",
       "definition_pdf_page": 786,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "RCTCC1/RCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32500,8 +32698,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -32521,11 +32718,12 @@
       "parent_clause": "9C.5.2.2",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "RCTCC1/RCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32537,8 +32735,7 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -32558,11 +32755,12 @@
       "parent_clause": "9C.5.2.2",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "RCTCC1/RCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32574,8 +32772,7 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -32595,11 +32792,12 @@
       "parent_clause": "9C.5.2.2",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "RCTCC1/RCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32611,8 +32809,7 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -32633,11 +32830,12 @@
       "located_by": "body",
       "definition_pdf_page": 786,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "RCTCC1/RCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32649,8 +32847,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -32707,10 +32904,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Pm = U·Pm,eq (Eqs. 9C.57–9C.60, U at a/t = 1 per EDR-C30) and the zero-moment rule of 9C.5.3.2(b), listed. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -32719,7 +32919,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_longitudinal_limits_and_forms",
+        "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_circumferential_limits_and_eq_9b_163",
+        "tests/test_through_wall.py::CircumferentialTests::test_u_factor_and_z_limit"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -32737,11 +32942,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Infinite-length longitudinal crack reference stress: Eq. 9C.64 with pressure Pm/Pb for t/Ri < 1; heavy-wall Table 9C.1 for 1 <= t/Ri <= 3. General membrane/bending inputs remain.",
+      "remaining": "RCSCLL1/2/3, Eqs. 9C.64–9C.66 (shell) and the heavy-wall Table 9C.1 route for 1 ≤ t/Ri ≤ 3 under pressure (EDR-C27). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py",
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32752,6 +32959,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand",
+        "tests/test_infinite_crack.py::CalculatorTests::test_heavy_wall_branch_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -32769,11 +32980,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eqs. 9C.64-9C.66 with Pm = pRi/t and Pb = +/-p/2 (9C.48-9C.50).",
+      "remaining": "RCSCLL1/2/3, Eqs. 9C.64–9C.66 (shell) and the heavy-wall Table 9C.1 route for 1 ≤ t/Ri ≤ 3 under pressure (EDR-C27). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py",
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32784,6 +32997,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand",
+        "tests/test_infinite_crack.py::CalculatorTests::test_heavy_wall_branch_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -32801,11 +33018,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Shell/heavy-wall split at t/Ri = 1 (as in the semi-elliptical mode); the discontinuity at the switch is recorded, not resolved.",
+      "remaining": "The Pm/Pb basis and the shell/heavy-wall split listed with every result. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32815,7 +33033,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders1_coverage.py::InfiniteCrackLimitsTests::test_limits_for_pressure_and_polynomial"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -32833,11 +33054,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "RCSCLL2: 9C.5.4 reference stress with Pm/Pb from Eqs. 9C.4/9C.5 at every t/Ri (heavy-wall tables are pressure-only); applicability for t/Ri >= 1 is not established.",
+      "remaining": "RCSCLL1/2/3, Eqs. 9C.64–9C.66 (shell) and the heavy-wall Table 9C.1 route for 1 ≤ t/Ri ≤ 3 under pressure (EDR-C27). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py",
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32848,6 +33071,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand",
+        "tests/test_infinite_crack.py::CalculatorTests::test_heavy_wall_branch_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -32865,11 +33092,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eq. 9C.64 used as the 9C.5.4 reference stress.",
+      "remaining": "RCSCLL1/2/3, Eqs. 9C.64–9C.66 (shell) and the heavy-wall Table 9C.1 route for 1 ≤ t/Ri ≤ 3 under pressure (EDR-C27). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py",
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32880,6 +33109,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand",
+        "tests/test_infinite_crack.py::CalculatorTests::test_heavy_wall_branch_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -32897,11 +33130,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9C.5.4.2 notes applied; tensile Pm only.",
+      "remaining": "RCSCLL1/2/3, Eqs. 9C.64–9C.66 (shell) and the heavy-wall Table 9C.1 route for 1 ≤ t/Ri ≤ 3 under pressure (EDR-C27). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py",
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -32912,6 +33147,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand",
+        "tests/test_infinite_crack.py::CalculatorTests::test_heavy_wall_branch_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -32929,10 +33168,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "RCSCLL3 via 9C.5.4.1 (Eq. 9C.64).",
+      "remaining": "RCSCLL1/2/3, Eqs. 9C.64–9C.66 (shell) and the heavy-wall Table 9C.1 route for 1 ≤ t/Ri ≤ 3 under pressure (EDR-C27). Independent review of the implementation remains.",
       "implementation_files": [
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py",
         "backend/ffs/weight_function.py"
       ],
       "validation_required": [
@@ -32944,6 +33185,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand",
+        "tests/test_infinite_crack.py::CalculatorTests::test_heavy_wall_branch_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -32961,10 +33206,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "RCSCLL1/2/3, Eqs. 9C.64–9C.66 (shell) and the heavy-wall Table 9C.1 route for 1 ≤ t/Ri ≤ 3 under pressure (EDR-C27). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py",
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -32973,7 +33222,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand",
+        "tests/test_infinite_crack.py::CalculatorTests::test_heavy_wall_branch_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -32991,10 +33244,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "RCSCLL1/2/3, Eqs. 9C.64–9C.66 (shell) and the heavy-wall Table 9C.1 route for 1 ≤ t/Ri ≤ 3 under pressure (EDR-C27). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py",
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -33003,7 +33260,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand",
+        "tests/test_infinite_crack.py::CalculatorTests::test_heavy_wall_branch_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -33022,11 +33283,12 @@
       "located_by": "body",
       "definition_pdf_page": 787,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "RCTCC1/RCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -33038,8 +33300,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -33059,11 +33320,12 @@
       "parent_clause": "9C.5.3.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the stateless circumferential through-wall calculator (9C.99/9C.100 at a/t = 1); engine integration and engineering qualification remain.",
+      "remaining": "RCTCC1/RCTCC2. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/through_wall.py"
+        "backend/ffs/through_wall.py",
+        "backend/ffs/through_wall_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -33075,8 +33337,7 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_through_wall.py",
-        "docs/CIRC_THROUGH_WALL_INCREMENT.md"
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -33097,11 +33358,12 @@
       "located_by": "body",
       "definition_pdf_page": 787,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the infinite-length longitudinal crack calculator (KCSCLL1 pressure, KCSCLL2 polynomial with crack-face pressure; tensile branch); engineering qualification remains.",
+      "remaining": "RCSCLL1. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -33113,8 +33375,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_infinite_crack.py",
-        "docs/INFINITE_CRACK_INCREMENT.md"
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -33135,11 +33396,12 @@
       "located_by": "body",
       "definition_pdf_page": 787,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the infinite-length longitudinal crack calculator (KCSCLL1 pressure, KCSCLL2 polynomial with crack-face pressure; tensile branch); engineering qualification remains.",
+      "remaining": "RCSCLL1. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -33151,8 +33413,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_infinite_crack.py",
-        "docs/INFINITE_CRACK_INCREMENT.md"
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -33172,11 +33433,12 @@
       "parent_clause": "9C.5.4.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated in the infinite-length longitudinal crack calculator (KCSCLL1 pressure, KCSCLL2 polynomial with crack-face pressure; tensile branch); engineering qualification remains.",
+      "remaining": "RCSCLL1. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/infinite_crack.py"
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -33188,8 +33450,7 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_infinite_crack.py",
-        "docs/INFINITE_CRACK_INCREMENT.md"
+        "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand"
       ],
       "coverage_mode": "calculation",
       "dependencies": [

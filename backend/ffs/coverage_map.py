@@ -305,3 +305,66 @@ declare('equation', ['9C.41', '9C.42', '9C.46'], 'calculation', _PH, ['tests/tes
 declare('equation', ['9C.43', '9C.44', '9C.45'], 'calculation', _PH, ['tests/test_hole.py::SurfaceCrackTest::test_sc1_by_hand_and_bore_concentration'], 'RPHSC1. ' + _PH_REVIEW)
 declare('figure', ['9B.7', '9B.8', '9B.9', '9B.10'], 'figure', ['backend/figures.py'], ['tests/test_hole.py::HoleApiTest::test_api_and_figures'],
         'Drawn for the hole tool (single and double edge through-wall cracks, bore surface crack, corner crack). Independent review remains.')
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Annex 9B.5.1–9B.5.6 and 9C.5.1–9C.5.6 — cylinders I: through-wall and infinite-length (0.98.7; docs/CYLINDERS1_0987_INCREMENT.md)
+# ---------------------------------------------------------------------------------------------------------------------
+_TW = ['backend/ffs/through_wall.py', 'backend/ffs/through_wall_engine.py']
+_INF = ['backend/ffs/infinite_crack.py', 'backend/ffs/engine.py']
+_CY_REVIEW = 'Independent review of the implementation remains.'
+_T_TW_LIMITS = ['tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_longitudinal_limits_and_forms',
+                'tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_circumferential_limits_and_eq_9b_163']
+declare('clause', ['9B.5', '9C.5'], 'guidance', _TW + _INF + ['backend/ffs/engine.py', 'backend/ffs/circumferential.py', 'backend/ffs/embedded.py', 'backend/ffs/weight_function.py'],
+        ['tests/test_cylinders1_coverage.py::InfiniteCrackLimitsTests::test_api_versions_and_figures'],
+        'The cylinder families: through-wall, infinite-length, 360°, semi-elliptical and embedded solutions as tools and in saved assessments. ' + _CY_REVIEW)
+declare('clause', ['9B.5.1', '9B.5.1.1'], 'calculation', _TW, ['tests/test_through_wall.py::CalculatorTests::test_pressure_k_and_reference_stress_by_hand',
+                                                           'tests/test_through_wall.py::CalculatorTests::test_membrane_bending_eq_9b157_and_sign',
+                                                           'tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_eq_9b_158_linear_form_equals_eq_9b_157'],
+        'KCTCL: Eqs. 9B.157 (membrane/bending), 9B.158 (linear form, entered as σ0, σ1; EDR-C103) and 9B.159 (pressure) with Tables 9B.6/9B.7. ' + _CY_REVIEW)
+declare('clause', ['9B.5.1.2'], 'rule_check', _TW, _T_TW_LIMITS + ['tests/test_through_wall.py::TableTests::test_interpolation_and_limits'],
+        'Eqs. 9B.160/9B.161 with the Table 9B.6/9B.7 constants (seven constants as printed, EDR-C29); the λ project limit refused beyond and listed. ' + _CY_REVIEW)
+declare('clause', ['9B.5.2', '9B.5.2.1', '9B.5.3', '9B.5.3.1'], 'calculation', _TW, ['tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand',
+                                                                                 'tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_circumferential_limits_and_eq_9b_163'],
+        'KCTCC1/KCTCC2: Eqs. 9B.162 (membrane/bending), 9B.163 (linear form), 9B.164 (pressure), 9B.169/9B.170 (with net-section bending) and Tables 9B.8/9B.9. ' + _CY_REVIEW)
+declare('clause', ['9B.5.2.2', '9B.5.3.2'], 'rule_check', _TW, _T_TW_LIMITS + ['tests/test_through_wall.py::CircumferentialTests::test_dataset_rows_limits_and_notes'],
+        'Eqs. 9B.165–9B.168 and 9B.171–9B.175 (σm with the end-cap and axial-force terms, σb = 0, σgb); the per-row λ project limits and θ < π refused beyond and listed. ' + _CY_REVIEW)
+declare('clause', ['9B.5.4', '9B.5.4.1', '9B.5.5', '9B.5.5.1'], 'calculation', _INF, ['tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand',
+                                                                                  'tests/test_infinite_crack.py::CalculatorTests::test_outside_surface_and_negative_bending',
+                                                                                  'tests/test_infinite_crack.py::CalculatorTests::test_polynomial_mode_eq_9b178_and_9c4_9c5_by_hand'],
+        'KCSCLL1/KCSCLL2: Eqs. 9B.176/9B.177 (pressure, inside and outside) and 9B.178 (polynomial) with Table 9B.10. ' + _CY_REVIEW)
+declare('clause', ['9B.5.4.2', '9B.5.5.2'], 'rule_check', _INF, ['tests/test_cylinders1_coverage.py::InfiniteCrackLimitsTests::test_limits_for_pressure_and_polynomial',
+                                                             'tests/test_infinite_crack.py::CalculatorTests::test_thin_wall_shallow_limit'],
+        'a/t ≤ 0.8 and the Table 9B.10 t/Ri range refused beyond and listed; the polynomial coefficients per 9B.2.2.3 are supplied. ' + _CY_REVIEW)
+declare('clause', ['9B.5.6', '9B.5.6.1', '9B.5.6.2'], 'calculation', ['backend/ffs/weight_function.py'],
+        ['tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family'],
+        'KCSCLL3 by the 9B.14.5 weight function with G0/G1 from Table 9B.10 (inside surface); limits as 9B.5.4.2. ' + _CY_REVIEW)
+declare('clause', ['9C.5.1', '9C.5.1.1'], 'calculation', _TW, ['tests/test_through_wall.py::CalculatorTests::test_pressure_k_and_reference_stress_by_hand'],
+        'RCTCL, Eq. 9C.47 with Mt (Eq. 9C.8). ' + _CY_REVIEW)
+declare('clause', ['9C.5.1.2'], 'rule_check', _TW, _T_TW_LIMITS, 'Pm = pRi/t and Pb = p/2 (Eqs. 9C.48/9C.49; the −p/2 external reading of 9C.50 noted) and Mt per 9C.2.3, listed. ' + _CY_REVIEW)
+declare('clause', ['9C.5.2', '9C.5.2.1', '9C.5.3', '9C.5.3.1'], 'calculation', _TW, ['tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand'],
+        'RCTCC1/RCTCC2, Eqs. 9C.51–9C.56 and 9C.61–9C.63. ' + _CY_REVIEW)
+declare('clause', ['9C.5.2.2', '9C.5.3.2'], 'rule_check', _TW, _T_TW_LIMITS + ['tests/test_through_wall.py::CircumferentialTests::test_u_factor_and_z_limit'],
+        'Pm = U·Pm,eq (Eqs. 9C.57–9C.60, U at a/t = 1 per EDR-C30) and the zero-moment rule of 9C.5.3.2(b), listed. ' + _CY_REVIEW)
+declare('clause', ['9C.5.4', '9C.5.4.1', '9C.5.5', '9C.5.5.1', '9C.5.5.2', '9C.5.6', '9C.5.6.1', '9C.5.6.2'], 'calculation', _INF + ['backend/ffs/weight_function.py'],
+        ['tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand', 'tests/test_infinite_crack.py::CalculatorTests::test_heavy_wall_branch_and_limits'],
+        'RCSCLL1/2/3, Eqs. 9C.64–9C.66 (shell) and the heavy-wall Table 9C.1 route for 1 ≤ t/Ri ≤ 3 under pressure (EDR-C27). ' + _CY_REVIEW)
+declare('clause', ['9C.5.4.2'], 'rule_check', _INF, ['tests/test_cylinders1_coverage.py::InfiniteCrackLimitsTests::test_limits_for_pressure_and_polynomial'],
+        'The Pm/Pb basis and the shell/heavy-wall split listed with every result. ' + _CY_REVIEW)
+declare('equation', ['9B.157', '9B.159', '9B.160', '9B.161'], 'calculation', _TW, ['tests/test_through_wall.py::CalculatorTests::test_pressure_k_and_reference_stress_by_hand',
+                                                                                  'tests/test_through_wall.py::CalculatorTests::test_membrane_bending_eq_9b157_and_sign'], 'KCTCL. ' + _CY_REVIEW)
+declare('equation', ['9B.158'], 'calculation', _TW, ['tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_eq_9b_158_linear_form_equals_eq_9b_157'],
+        'Linear form, entered as σ0 and σ1 and identical to Eq. 9B.157 with σm = σ0 + σ1/2, σb = −σ1/2 (EDR-C103). ' + _CY_REVIEW)
+declare('equation', ['9B.163'], 'calculation', _TW, ['tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_circumferential_limits_and_eq_9b_163'],
+        'Linear form for the circumferential crack (as 9B.158). ' + _CY_REVIEW)
+declare('equation', [f'9B.{n}' for n in (162, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175)], 'calculation', _TW,
+        ['tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand'], 'KCTCC1/KCTCC2. ' + _CY_REVIEW)
+declare('equation', ['9B.176', '9B.177', '9B.178'], 'calculation', _INF, ['tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand',
+                                                                        'tests/test_infinite_crack.py::CalculatorTests::test_polynomial_mode_eq_9b178_and_9c4_9c5_by_hand'], 'KCSCLL1/KCSCLL2. ' + _CY_REVIEW)
+declare('equation', ['9C.47', '9C.48', '9C.49'], 'calculation', _TW + _INF, ['tests/test_through_wall.py::CalculatorTests::test_pressure_k_and_reference_stress_by_hand',
+                                                                           'tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand'], 'RCTCL and the pressure Pm/Pb. ' + _CY_REVIEW)
+declare('equation', ['9C.50'], 'calculation', _INF, ['tests/test_infinite_crack.py::CalculatorTests::test_outside_surface_and_negative_bending'], 'Pb = −p/2 for an external crack. ' + _CY_REVIEW)
+declare('equation', [f'9C.{n}' for n in range(51, 64)], 'calculation', _TW, ['tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand'], 'RCTCC1/RCTCC2. ' + _CY_REVIEW)
+declare('equation', ['9C.64', '9C.65', '9C.66'], 'calculation', _INF, ['tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand'], 'RCSCLL1. ' + _CY_REVIEW)
+declare('figure', ['9B.11', '9B.12', '9B.13'], 'figure', ['backend/figures.py'], ['tests/test_cylinders1_coverage.py::InfiniteCrackLimitsTests::test_api_versions_and_figures'],
+        'Drawn for the through-wall and infinite-crack tools and saved assessments. Independent review remains.')
