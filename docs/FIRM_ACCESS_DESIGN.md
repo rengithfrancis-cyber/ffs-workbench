@@ -155,9 +155,9 @@ record.
 
 | Increment | Content | Evidence |
 |---|---|---|
-| 0.98.3 | Administrator role separate from approver (§4) | Role tests; access matrix; upgrade test that existing approvers keep both |
-| 0.98.4 | Project membership and visibility (§3); every record route checks the project; audit and lists filtered | Access matrix column; a cross-project test for every route (anonymous, non-member, member, lead); browser test |
-| 0.98.5 | Single sign-in from the ALB identity header and the three-layer logout (§5) | Signed-header tests with a test ALB key pair and `signer` checks; a deployed check on the PE stack |
+| 0.98.4 | Administrator role separate from approver (§4) | Role tests; access matrix; upgrade test that existing approvers keep both |
+| 0.98.5 | Project membership and visibility (§3); every record route checks the project; audit and lists filtered | Access matrix column; a cross-project test for every route (anonymous, non-member, member, lead); browser test |
+| 0.98.6 | Single sign-in from the ALB identity header and the three-layer logout (§5) | Signed-header tests with a test ALB key pair and `signer` checks; a deployed check on the PE stack |
 | Infrastructure | Terraform `firm` workspace, per-firm pool, alarms, credential refresh on rotation (§6) | `terraform validate` in CI; a second stack provisioned beside `ffs-pe-eval` |
 | Independent review | Codex reviews each increment; the platform/security owner reviews the isolation design and a staging deployment | Review notes with finding IDs |
 

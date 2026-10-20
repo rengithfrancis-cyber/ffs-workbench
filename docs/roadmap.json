@@ -491,9 +491,14 @@
      "versions": "0.98.1"
     },
     {
+     "title": "Home templates card refreshes when the list arrives (race found by CI)",
+     "status": "done",
+     "versions": "0.98.2"
+    },
+    {
      "title": "E-04/E-02 designs applied: study and tool-run flags, administrator role, project membership, issuance bound to record, engine, data, report bytes and policy",
      "status": "next",
-     "versions": "0.98.2–0.99.0"
+     "versions": "0.98.3–0.99.0"
     },
     {
      "status": "next",

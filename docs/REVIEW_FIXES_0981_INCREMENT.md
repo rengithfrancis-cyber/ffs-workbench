@@ -27,8 +27,8 @@ three-account rule is available once a firm confirms its procedure.
 
 ## Plan renumbering
 
-0.98.1 is this fix. The designs' delivery rows move by one: 0.98.2 PE decisions and study/tool-run flags; 0.98.3 administrator role;
-0.98.4 project membership; 0.98.5 single sign-in and three-layer logout; 0.99.0 issuance.
+0.98.1 is this fix (0.98.2 became a CI-found screen fix). The designs' delivery rows now read: 0.98.3 PE decisions and study/tool-run flags; 0.98.4
+administrator role; 0.98.5 project membership; 0.98.6 single sign-in and three-layer logout; 0.99.0 issuance.
 
 ## Verification
 

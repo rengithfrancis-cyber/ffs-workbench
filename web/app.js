@@ -1667,7 +1667,9 @@ function bindSamplePanel(){
 }
 // ---- 0.95.0: the user's own workflow (EDR-H32). Own assessment templates (save the route and set-up of an assessment; start a new
 // one from it) and the company checklist from the workspace policy (confirmations and required basis fields, shown as a step).
-async function loadTemplates(){try{state.templates=await api('/api/templates');}catch(e){state.templates=[];}}
+async function loadTemplates(){try{state.templates=await api('/api/templates');}catch(e){state.templates=[];}
+  // 0.98.2 (CI on 0.98.1): a Home view rendered while the list was loading showed the old list; refresh the card in place when the list arrives.
+  const card=$('#templates-card');if(card){card.outerHTML=templatesCard();bindTemplatesCard($('#home'));}}
 function templateById(id){return (state.templates||[]).find(t=>t.id===id);}
 const TEMPLATE_STEPS=[['geometry','Geometry and flaw size'],['loads','Loads'],['material','Material and toughness'],['residual','Weld residual stress'],['basis','Basis wording (purpose and evidence text)']];
 function openTemplateDialog(){
