@@ -97,15 +97,14 @@ independence rule is unaffected: it compares accounts, not roles.
 | Layer | Pilot (as deployed for the PE evaluation) | Proposed next | Later |
 |---|---|---|---|
 | Who may reach the service | Cognito user pool at the ALB, self-registration off, authenticator MFA required, 15-minute ALB session | Same, one pool per firm (§2) | Federation of the firm's own identity provider (SAML/OIDC) through the firm's pool; SCIM provisioning if buyers require it |
-| Who the application knows | Separate Workbench account and password; sign-in limits (0.97.2) | **Single sign-in:** the application validates the ALB's signed `x-amzn-oidc-data` header (ES256, Cognito public keys) and maps the subject to the Workbench account by its e-mail or stored subject; no second password; an unmapped identity is refused and audited | Direct OIDC in the application for deployments without an ALB |
-| Sign-out | Application logout revokes the application session only; the ALB/Cognito session (≤ 15 minutes) is not cleared — a recorded gap | Logout also redirects to the ALB `/oauth2/logout`-style termination and the Cognito logout endpoint, so both layers end | — |
+| Who the application knows | Separate Workbench account and password; sign-in limits (0.97.2) | **Single sign-in:** the application validates the `x-amzn-oidc-data` header the **load balancer** signs (ES256): it fetches the public key named by the JWT header's `kid` from the regional endpoint `https://public-keys.auth.elb.<region>.amazonaws.com/<kid>`, checks that the header's `signer` is the expected ALB ARN, that `exp` has not passed and that the request arrived through that ALB, then maps the claims' subject to the Workbench account by its stored subject or e-mail; no second password; an unmapped identity is refused and audited. The header is not verified with Cognito's keys: Cognito signs the ID token, the ALB signs this header (Codex review R-07). | Direct OIDC in the application for deployments without an ALB |
+| Sign-out | Application logout revokes the application session only; the ALB/Cognito session (≤ 15 minutes) is not cleared — a recorded gap | Logout revokes the application session, **expires the ALB authentication session cookies** (`AWSELBAuthSessionCookie-0`, `-1`, expiry set in the past) and redirects the browser to **Cognito's `/logout` endpoint** with the client id and the firm's sign-in page as the return address, so all three layers end (AWS documents this sequence; there is no ALB-side logout endpoint). | — |
 | MFA inside the application | None (Cognito provides it) | None needed while every path to the application passes the ALB; a direct-to-task path is blocked by the task security group (ALB group only) | TOTP in the application for non-AWS deployments, if ever needed |
 | Account lifecycle | Operator one-off task creates accounts; administrator disables | Administrator invites (Cognito) and creates the mapped Workbench account in one step; disabling in either layer ends access (application sessions end on disable today) | SCIM |
 
 Sign-in limits, the loopback-only local mode and the server-side first administrator (0.97.x) stay.
 
-**Decision for the platform owner (P-3).** Approve the single sign-in mapping (application trusts the ALB header only when
-`FFS_TRUSTED_OIDC_ISSUER` names the firm's pool and the request arrived through the ALB) and the two-layer logout.
+**Decision for the platform owner (P-3).** Approve the single sign-in mapping (the application trusts the header only when its `signer` is the ALB ARN configured as `FFS_TRUSTED_ALB_ARN`, its signature verifies against the ALB regional public key and the `iss` claim names the firm's pool) and the three-layer logout above. Source: [AWS ALB authentication guidance](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-authenticate-users.html).
 **(P-4)** Which firms need SSO federation in the first year? This decides whether federation is designed now.
 
 ## 6. Support and operator access
@@ -156,9 +155,9 @@ record.
 
 | Increment | Content | Evidence |
 |---|---|---|
-| 0.98.2 | Administrator role separate from approver (§4) | Role tests; access matrix; upgrade test that existing approvers keep both |
-| 0.98.3 | Project membership and visibility (§3); every record route checks the project; audit and lists filtered | Access matrix column; a cross-project test for every route (anonymous, non-member, member, lead); browser test |
-| 0.98.4 | Single sign-in from the ALB identity header and two-layer logout (§5) | Signed-header tests with Cognito test keys; a deployed check on the PE stack |
+| 0.98.3 | Administrator role separate from approver (§4) | Role tests; access matrix; upgrade test that existing approvers keep both |
+| 0.98.4 | Project membership and visibility (§3); every record route checks the project; audit and lists filtered | Access matrix column; a cross-project test for every route (anonymous, non-member, member, lead); browser test |
+| 0.98.5 | Single sign-in from the ALB identity header and the three-layer logout (§5) | Signed-header tests with a test ALB key pair and `signer` checks; a deployed check on the PE stack |
 | Infrastructure | Terraform `firm` workspace, per-firm pool, alarms, credential refresh on rotation (§6) | `terraform validate` in CI; a second stack provisioned beside `ffs-pe-eval` |
 | Independent review | Codex reviews each increment; the platform/security owner reviews the isolation design and a staging deployment | Review notes with finding IDs |
 

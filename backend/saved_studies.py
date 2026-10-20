@@ -23,7 +23,7 @@ class SaveStudyRequest(BaseModel):
     idempotency_key: UUID
 
 
-def save_study(store: Store, request: SaveStudyRequest):
+def save_study(store: Store, request: SaveStudyRequest, audit=None):
     """Return (immutable record, created); successful retries never recalculate."""
     command = json.dumps(request.model_dump(mode='json'), sort_keys=True,
                          separators=(',', ':'), allow_nan=False)
@@ -39,4 +39,4 @@ def save_study(store: Store, request: SaveStudyRequest):
                                'Preview the study again before saving; no study was saved.')
     return store.save_study(preview, record_version=ARCHIVE_VERSION,
                             project_id=request.project_id, source_study_id=request.source_study_id,
-                            idempotency_key=retry_key, command_hash=command_hash)
+                            idempotency_key=retry_key, command_hash=command_hash, audit=audit)

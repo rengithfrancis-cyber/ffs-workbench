@@ -324,15 +324,36 @@ class Store:
         with self.connect() as db:
             db.execute('UPDATE sessions SET revoked_at=? WHERE token_hash=? AND revoked_at IS NULL', (now(), token_hash))
 
-    def audit(self, actor, action, record_type=None, record_id=None, detail=None):
+    def _audit_row(self, db, actor, action, record_type=None, record_id=None, detail=None):
+        """Insert one audit entry on an open connection (0.98.1, Codex R-06: a save and its `*_saved` entry share one transaction)."""
         label = f"{actor['display_name']} ({actor['role']})" if actor else 'open workspace'
         row = {'at': now(), 'user_id': actor['id'] if actor else None, 'actor': label, 'action': action,
                'record_type': record_type, 'record_id': record_id, 'detail': detail or {}}
-        with self.connect() as db:
-            cur = db.execute('INSERT INTO audit_log (at, user_id, actor, action, record_type, record_id, detail) VALUES (?,?,?,?,?,?,?) RETURNING id',
-                             (row['at'], row['user_id'], label, action, record_type, record_id, encode(row['detail'])))
-            row['id'] = cur.fetchone()[0]
+        cur = db.execute('INSERT INTO audit_log (at, user_id, actor, action, record_type, record_id, detail) VALUES (?,?,?,?,?,?,?) RETURNING id',
+                         (row['at'], row['user_id'], label, action, record_type, record_id, encode(row['detail'])))
+        row['id'] = cur.fetchone()[0]
         return row
+
+    def audit(self, actor, action, record_type=None, record_id=None, detail=None):
+        with self.connect() as db:
+            return self._audit_row(db, actor, action, record_type, record_id, detail)
+
+    def _save_audit(self, db, audit, record_type, record_id):
+        """The `*_saved` entry of a save, written in the save's own transaction so a record never exists without its author."""
+        if audit is not None:
+            self._audit_row(db, audit.get('actor'), audit['action'], record_type, record_id, audit.get('detail'))
+
+    def first_account_at(self):
+        """When the first account was created (ISO UTC), or None in an open workspace (0.98.1)."""
+        with self.connect() as db:
+            row = db.execute('SELECT MIN(created_at) AS at FROM users').fetchone()
+        return row['at'] if row else None
+
+    def record_created_at(self, record_type, record_id):
+        table = {'assessment': 'assessments', 'tool_run': 'tool_runs', 'study': 'studies'}[record_type]
+        with self.connect() as db:
+            row = db.execute(f'SELECT created_at FROM {table} WHERE id=?', (record_id,)).fetchone()
+        return row['created_at'] if row else None
 
     def sign_in_failures(self, key, since):
         """0.97.2 (R-02): times of the failed sign-ins for an account name since `since` and after its last successful sign-in,
@@ -467,9 +488,11 @@ class Store:
                     context.get('draft_id') if context else None))
         return row
 
-    def save(self, name, request, result):
+    def save(self, name, request, result, audit=None):
         with self.connect() as db:
-            return self._insert_run(db,name,request,result)
+            row = self._insert_run(db,name,request,result)
+            self._save_audit(db, audit, 'assessment', row['id'])
+            return row
 
     @staticmethod
     def _study_retry(db, idempotency_key, command_hash):
@@ -487,7 +510,7 @@ class Store:
             return self._study_retry(db, idempotency_key, command_hash)
 
     def save_study(self, preview, *, record_version, project_id, source_study_id,
-                   idempotency_key, command_hash):
+                   idempotency_key, command_hash, audit=None):
         with self.connect() as db:
             db.execute('BEGIN IMMEDIATE')
             # A concurrent request may have saved while this one calculated.
@@ -517,6 +540,7 @@ class Store:
                  save_request_hash, payload, summary_payload) VALUES (?,?,?,?,?,?,?,?,?)''',
                        (record['id'], record['name'], record['created_at'], project_id, source_study_id,
                         idempotency_key, command_hash, encode(record), encode(summary)))
+            self._save_audit(db, audit, 'study', record['id'])
             return record, True
 
     def study(self, study_id):
@@ -559,7 +583,7 @@ class Store:
         with self.connect() as db:
             return self._tool_run_retry(db, idempotency_key, command_hash)
 
-    def save_tool_run(self, record, summary, *, idempotency_key, command_hash):
+    def save_tool_run(self, record, summary, *, idempotency_key, command_hash, audit=None):
         """Insert one immutable tool-run record; an identical concurrent retry returns the stored record."""
         with self.connect() as db:
             db.execute('BEGIN IMMEDIATE')
@@ -576,6 +600,7 @@ class Store:
                 VALUES (?,?,?,?,?,?,?,?,?)''',
                        (record['id'], record['project_id'], record['tool'], record['title'], record['created_at'],
                         idempotency_key, command_hash, encode(record), encode(summary)))
+            self._save_audit(db, audit, 'tool_run', record['id'])
             return record, True
 
     def tool_run(self, run_id):
@@ -750,7 +775,7 @@ class Store:
             db.execute('INSERT INTO draft_revisions VALUES (?,?,?)',(draft_id,row['revision'],encode(row)))
             return row
 
-    def save_draft_run(self, draft_id, expected_revision, result):
+    def save_draft_run(self, draft_id, expected_revision, result, audit=None):
         # Recheck the revision after calculation, in the same transaction as the save.
         with self.connect() as db:
             db.execute('BEGIN IMMEDIATE')
@@ -763,4 +788,6 @@ class Store:
             project=dict(db.execute('SELECT * FROM projects WHERE id=?',(draft['project_id'],)).fetchone())
             context={'project_id':project['id'],'project_name':project['name'],'draft_id':draft_id,
                      'draft_revision':expected_revision,'basis':draft['basis']}
-            return self._insert_run(db,draft['title'],draft['calculation'],result,context)
+            row=self._insert_run(db,draft['title'],draft['calculation'],result,context)
+            self._save_audit(db, audit, 'assessment', row['id'])
+            return row

@@ -53,7 +53,7 @@ def validate_review(state, dispositions, flags):
     return cleaned
 
 
-def check_independence(rule, state, actor, author_user_id, history, policy_name=''):
+def check_independence(rule, state, actor, author_user_id, history, policy_name='', author_required=False):
     """The independence record of a review event (0.98.0). `actor` is the signed-in account (None in an open workspace),
     `author_user_id` the account that saved the record (None for an open-workspace save or a record saved before 0.84.0) and
     `history` the record's earlier review events. Raises ValueError when the rule in force refuses the event."""
@@ -80,6 +80,9 @@ def check_independence(rule, state, actor, author_user_id, history, policy_name=
             raise ValueError(f'The workspace policy "{policy_name}" requires a review by a third engineer (neither the author nor the '
                              f'accepting approver) before acceptance; none is recorded.')
         out['checker_user_id'], out['checker_name'] = checkers[-1]['user_id'], checkers[-1]['reviewer_name']
+    if author_user_id is None and author_required:   # 0.98.1 (Codex R-06): fail closed rather than let an unknown author accept
+        raise ValueError('This record carries no author attribution although it was saved after accounts existed; it cannot be reviewed or '
+                         'accepted. Save it again as a new run.')
     if author_user_id is None:
         out['statement'] = ('Not verifiable: the record was saved without an account, so the separation from its author cannot be checked.'
                             + (f' Reviewed by {out["checker_name"]} before acceptance.' if out.get('checker_name') else ''))

@@ -486,9 +486,14 @@
      "versions": "0.98.0"
     },
     {
+     "title": "Codex review fixes R-06/R-07: save and audit entry in one transaction, unattributed records fail closed, single sign-in design corrected",
+     "status": "done",
+     "versions": "0.98.1"
+    },
+    {
      "title": "E-04/E-02 designs applied: study and tool-run flags, administrator role, project membership, issuance bound to record, engine, data, report bytes and policy",
      "status": "next",
-     "versions": "0.98.1–0.99.0"
+     "versions": "0.98.2–0.99.0"
     },
     {
      "status": "next",

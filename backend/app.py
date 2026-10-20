@@ -49,7 +49,7 @@ from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_
 from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.98.0'
+APP_VERSION = '0.98.1'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
@@ -184,6 +184,10 @@ def create_app(db_path=None, access=None):
 
     def audit(http, action, record_type=None, record_id=None, **detail):
         return store.audit(actor_of(http), action, record_type, record_id, detail)
+
+    def save_audit(http, action, **detail):
+        """0.98.1 (Codex R-06): the `*_saved` entry a store save writes in its own transaction, so no record exists without its author."""
+        return {'actor': actor_of(http), 'action': action, 'detail': detail}
 
     def set_session(response, user):
         token = new_token()
@@ -574,10 +578,8 @@ def create_app(db_path=None, access=None):
 
     @app.post('/api/studies', status_code=201, responses={200: {'description': 'Identical save retry'}})
     def archive_study(request: SaveStudyRequest, response: Response, http: Request):
-        record, created = save_study(store, request)
+        record, created = save_study(store, request, audit=save_audit(http, 'study_saved', name=request.study.name))
         response.status_code = 201 if created else 200
-        if created:
-            audit(http, 'study_saved', 'study', record['id'], name=(record.get('preview') or {}).get('name') or record.get('name'))
         return record
 
     @app.get('/api/studies')
@@ -611,9 +613,7 @@ def create_app(db_path=None, access=None):
     def save(request: SaveRequest, http: Request):
         calc_request = CalculationRequest.model_validate(request.model_dump(exclude={'name'}))
         refuse_if_policy_blocks(calc_request.model_dump(), {})
-        saved = store.save(request.name, calc_request.model_dump(), run(calc_request))
-        audit(http, 'run_saved', 'assessment', saved['id'], name=request.name)
-        return saved
+        return store.save(request.name, calc_request.model_dump(), run(calc_request), audit=save_audit(http, 'run_saved', name=request.name))
 
     @app.get("/api/assessments")
     def history():
@@ -624,6 +624,12 @@ def create_app(db_path=None, access=None):
             current = store.current_review('assessment', row['id'])
             row['review_state'] = current['state'] if current else 'unreviewed'
         return rows
+
+    def saved_with_accounts(record_type, record_id):
+        """0.98.1 (Codex R-06): a record saved after the first account existed must carry its author; one that does not fails closed."""
+        first = store.first_account_at()
+        created = store.record_created_at(record_type, record_id)
+        return bool(first and created and created >= first)
 
     def flags_for_record(record_type, record_id):
         if record_type == 'assessment':
@@ -657,7 +663,7 @@ def create_app(db_path=None, access=None):
         history = store.reviews(record_type, record_id)
         try:   # 0.98.0 (E-04): the account that saved the record cannot review or accept it; the stricter rule also needs a checker.
             independence = check_independence(independence_rule(policy), request.state, actor, store.author_user_id(record_type, record_id),
-                                              history, policy.get('name', ''))
+                                              history, policy.get('name', ''), author_required=saved_with_accounts(record_type, record_id))
         except ValueError as exc:
             raise HTTPException(403, str(exc)) from exc
         flags = flags_for_record(record_type, record_id)
@@ -965,13 +971,11 @@ def create_app(db_path=None, access=None):
     @app.post('/api/tool-runs', status_code=201, responses={200: {'description': 'Identical save retry'}})
     def archive_tool_run(request: SaveToolRunRequest, response: Response, http: Request):
         try:
-            record, created = save_tool_run(store, tool_registry, request,
-                                            app_version=APP_VERSION, versions=development_versions())
+            record, created = save_tool_run(store, tool_registry, request, app_version=APP_VERSION, versions=development_versions(),
+                                            audit=save_audit(http, 'tool_run_saved', tool=request.tool, title=request.title))
         except ValueError as exc:  # unknown tool or a request the tool's own model refuses
             raise HTTPException(422, str(exc)) from exc
         response.status_code = 201 if created else 200
-        if created:
-            audit(http, 'tool_run_saved', 'tool_run', record['id'], tool=record.get('tool'), title=record.get('title'))
         return record
 
     @app.get('/api/tool-runs')
@@ -1117,9 +1121,8 @@ def create_app(db_path=None, access=None):
             raise RevisionConflict('This draft changed in another session. Reload it before running.')
         refuse_if_policy_blocks(saved_draft['calculation'], saved_draft.get('basis') or {})
         result = run(CalculationRequest.model_validate(saved_draft['calculation']))
-        saved = store.save_draft_run(draft_id, request.expected_revision, result)
-        audit(http, 'run_saved', 'assessment', saved['id'], draft_id=draft_id, revision=request.expected_revision)
-        return saved
+        return store.save_draft_run(draft_id, request.expected_revision, result,
+                                    audit=save_audit(http, 'run_saved', draft_id=draft_id, revision=request.expected_revision))
 
     @app.post('/api/input-relevance')
     def input_relevance_endpoint(request: dict):

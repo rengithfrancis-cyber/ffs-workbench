@@ -49,7 +49,7 @@ class SaveToolRunRequest(BaseModel):
     source: str = ''
 
 
-def save_tool_run(store, registry, save_request, *, app_version, versions):
+def save_tool_run(store, registry, save_request, *, app_version, versions, audit=None):
     """Return (immutable record, created). Retries with the same key and content never recalculate."""
     if save_request.tool not in registry:
         raise ValueError(f"Unknown tool '{save_request.tool}'. Saved tools: {', '.join(sorted(registry))}.")
@@ -80,4 +80,4 @@ def save_tool_run(store, registry, save_request, *, app_version, versions):
                                             'app_version', 'record_version')}
     fad = response.get('fad')
     summary['fad_status'] = response.get('fad_status') or (fad.get('status') if isinstance(fad, dict) else None)
-    return store.save_tool_run(record, summary, idempotency_key=retry_key, command_hash=command_hash)
+    return store.save_tool_run(record, summary, idempotency_key=retry_key, command_hash=command_hash, audit=audit)

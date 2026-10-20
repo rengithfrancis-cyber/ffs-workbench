@@ -163,6 +163,63 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(self.clients['checker'].put('/api/policy', json={**DEFAULT_POLICY, 'review_independence': 'none'}).status_code, 403)
 
 
+class AttributionTests(ApiTests):
+    """0.98.1 (Codex review R-06): a record's `*_saved` audit entry is written in the save's transaction, so a failed audit write leaves no
+    record; a record saved after accounts existed without an author fails closed; records saved before the first account stay reviewable."""
+
+    def test_a_failed_audit_write_leaves_no_record(self):
+        from unittest import mock
+        from backend.storage import Store
+        from test_saved_studies import command as study_command
+        from test_tool_runs import ENDPOINTS, PAYLOADS, save_body
+        author = self.clients['author']
+        project = author.post('/api/projects', json={'name': 'P'}).json()
+        before = {'runs': len(author.get('/api/assessments').json()), 'audit': self.admin.get('/api/audit').json()['total']}
+        tool = author.post(ENDPOINTS['plate'], json=PAYLOADS['plate']).json()
+        study_body, _ = study_command(project_id=project['id'])
+        with mock.patch.object(Store, '_audit_row', side_effect=RuntimeError('audit store unavailable')):
+            for path, body in (('/api/assessments', {**full_pressure(), 'name': 'orphan'}),
+                               ('/api/tool-runs', save_body('plate', tool, project['id'])),
+                               ('/api/studies', study_body)):
+                with self.assertRaises(RuntimeError):
+                    author.post(path, json=body)
+        self.assertEqual(len(author.get('/api/assessments').json()), before['runs'])
+        self.assertEqual(author.get('/api/tool-runs').json()['total'], 0)
+        self.assertEqual(author.get('/api/studies').json()['total'], 0)
+        self.assertEqual(self.admin.get('/api/audit').json()['total'], before['audit'])
+        # a normal save writes the record and its entry together
+        saved = author.post('/api/assessments', json={**full_pressure(), 'name': 'kept'}).json()
+        entry = self.admin.get('/api/audit', params={'record_type': 'assessment', 'record_id': saved['id']}).json()['items'][-1]
+        self.assertEqual((entry['action'], entry['user_id']), ('run_saved', self.ids['author']))
+
+    def test_a_record_without_attribution_saved_after_accounts_fails_closed(self):
+        from backend.storage import Store
+        store = Store(self.database)
+        orphan = store.save('no audit entry', full_pressure(), self.clients['author'].post('/api/calculate', json=full_pressure()).json())
+        info = self.clients['approver'].get(f"/api/reviews/assessment/{orphan['id']}").json()['independence']
+        self.assertIsNone(info['author_user_id']); self.assertFalse(info['verifiable'])
+        for state in ('reviewed', 'accepted'):
+            refused = self.review('approver', orphan, state)
+            self.assertEqual(refused.status_code, 403, refused.text); self.assertIn('no author attribution', refused.json()['detail'])
+        self.assertEqual(self.review('author', orphan, 'submitted').status_code, 201)
+        self.set_policy('none')   # the single-engineer rule does not require attribution
+        self.assertEqual(self.review('approver', orphan, 'reviewed').status_code, 201)
+
+
+class LegacyRecordTests(unittest.TestCase):
+    def test_a_record_saved_before_the_first_account_stays_reviewable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            client = TestClient(create_app(Path(tmp)/'legacy.sqlite'))
+            saved = client.post('/api/assessments', json={**full_pressure(), 'name': 'before accounts'}).json()
+            created = client.post('/api/users', json={'username': 'first.approver', 'display_name': 'F. Approver', 'role': 'approver', 'password': 'first-pass-2026!'})
+            self.assertEqual(created.status_code, 201, created.text)
+            self.assertEqual(client.post('/api/auth/login', json={'username': 'first.approver', 'password': 'first-pass-2026!'}).status_code, 200)
+            reviewed = client.post(f"/api/reviews/assessment/{saved['id']}", json={'state': 'reviewed', 'reviewer_name': 'x'})
+            self.assertEqual(reviewed.status_code, 201, reviewed.text)
+            self.assertIn('saved without an account', reviewed.json()['independence']['statement'])
+            client.close()
+
+
 class OpenWorkspaceTests(unittest.TestCase):
     def test_a_typed_review_records_that_independence_is_not_verifiable(self):
         with tempfile.TemporaryDirectory() as tmp:

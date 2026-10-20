@@ -79,7 +79,7 @@ Rule: an **evidence** flag cannot be dispositioned `accepted_as_is`. The reviewe
 returns the record so the author saves a new run with the basis recorded. A **confirmation** flag may still be accepted as is,
 because the record already carries the engineer's choice and the flag only asks for confirmation.
 
-**Decision for the PEs (D-1).** Is "justified with a note" an acceptable way to supply a missing mandatory basis at review, or must an
+**Decision for the PEs (D-1).** Codex's review of 0.98.0 recommends the stricter reading (a new saved run with the basis recorded) plus a documented exception path if the PEs need one. Is "justified with a note" an acceptable way to supply a missing mandatory basis at review, or must an
 evidence flag block acceptance outright so the basis is recorded on a new run? The second is stricter and is a one-line change; it
 would also stop the browser example records (which carry flags by design) from ever being accepted without a basis.
 **(D-2)** Is `cutoff_entered` rightly a confirmation flag? **(D-3)** Are there missing flags — for example a Level 2 record without a
@@ -153,9 +153,9 @@ in an open workspace is not verified and the report says so.
 
 | Increment | Content | Evidence |
 |---|---|---|
-| **0.98.0 (done)** | Independence rule with three options, default author–approver; evidence flags cannot be accepted as is; independence recorded on every event and printed | `tests/test_review_independence.py`, `tests/test_reviews.py`, browser `access.spec.cjs`; manifest `docs/evidence/reviewindep-0980.json` |
-| 0.98.1 | PE decisions D-1–D-4 applied: flag kinds confirmed or changed; study and tool-run flags (§5 items 1–3); optional basis on tool runs and studies (schema 11, additive) | Focused tests per record type; demo exemplar rule unchanged |
-| 0.98.2 | Administrator role separate from engineering approver (with [FIRM_ACCESS_DESIGN.md](FIRM_ACCESS_DESIGN.md) §4) | Access matrix regenerated; role tests |
+| **0.98.0 (done)**, 0.98.1 fixes R-06/R-07 ([REVIEW_FIXES_0981_INCREMENT.md](REVIEW_FIXES_0981_INCREMENT.md)) | Independence rule with three options, default author–approver; evidence flags cannot be accepted as is; independence recorded on every event and printed | `tests/test_review_independence.py`, `tests/test_reviews.py`, browser `access.spec.cjs`; manifest `docs/evidence/reviewindep-0980.json` |
+| 0.98.2 | PE decisions D-1–D-4 applied: flag kinds confirmed or changed; study and tool-run flags (§5 items 1–3); optional basis on tool runs and studies (schema 11, additive) | Focused tests per record type; demo exemplar rule unchanged |
+| 0.98.3 | Administrator role separate from engineering approver (with [FIRM_ACCESS_DESIGN.md](FIRM_ACCESS_DESIGN.md) §4) | Access matrix regenerated; role tests |
 | 0.99.0 | Issuance (§6) with stored bytes, supersession and the ISSUED / RENDITION / SUPERSEDED marks; project report lists issuances | Byte-identity tests across HTML and PDF; policy-freeze tests; independent review requested |
 
 Codex is asked to review each increment; the PEs are asked to confirm D-1–D-8 in the first working session.
