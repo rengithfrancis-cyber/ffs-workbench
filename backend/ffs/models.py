@@ -742,6 +742,96 @@ class CollapseSpec(BaseModel):
     cracked_section_collapse_load: Positive | None = None
 
 
+class SubsizeCharpySpec(BaseModel):
+    """9F.2.2(b): plate sub-size specimen (C_V-ss, transition temperature TT_ss, thickness t_ss in mm or in)."""
+    model_config = ConfigDict(extra='forbid')
+    cv_ss: Positive
+    tt_ss: Number
+    t_ss: Positive
+
+
+class PipelineCharpySpec(BaseModel):
+    """9F.2.2(c): pipeline sub-size procedure in ft·lb, in and °F as printed; at least two of cv_ss, cv_us_ss, sa_ss (fraction) and tc_ss."""
+    model_config = ConfigDict(extra='forbid')
+    specimen_size: Literal['1/4', '1/3', '1/2', '2/3', 'full'] = '1/2'
+    t_ss: Positive
+    t_std: Positive = 0.394
+    t_nwt: Positive
+    temperature: Number
+    cv_ss: Positive | None = None
+    cv_us_ss: Positive | None = None
+    sa_ss: Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)] | None = None
+    tc_ss: Number | None = None
+
+
+class TransitionFitSpec(BaseModel):
+    """9F.2.3: (T, C_V) points for the tanh fit; target_cv asks for the temperature of a given energy (Eqs. 9F.19–9F.21)."""
+    model_config = ConfigDict(extra='forbid')
+    points: list[Annotated[list[Number], Field(min_length=2, max_length=2)]] = Field(min_length=4, max_length=500)
+    target_cv: Positive | None = None
+    epsilon_cvn: Annotated[float, Field(gt=0, lt=0.5, allow_inf_nan=False)] = 0.05
+
+
+class ExemptionSpec(BaseModel):
+    """9F.2.4.2–9F.2.4.5: exemption curve, specified minimum yield (psi or MPa), steel family, sulfur class for the printed shelves."""
+    model_config = ConfigDict(extra='forbid')
+    curve: Literal['A', 'B', 'C', 'D']
+    specified_yield: Positive
+    steel_type: Literal['carbon', 'low_alloy'] = 'carbon'
+    sulfur: Literal['low', 'high'] = 'low'
+    charpy_energy: Positive | None = None
+
+
+class ToughnessParameterSpec(BaseModel):
+    """9F.3.2: J_crit (in·lb/in² or kJ/m²) and/or CTOD (in or mm) with m_CTOD, the yield and tensile strengths (psi or MPa), E and ν."""
+    model_config = ConfigDict(extra='forbid')
+    j: Positive | None = None
+    ctod: Positive | None = None
+    m_ctod: Annotated[float, Field(gt=0, le=3, allow_inf_nan=False)] = 1.5
+    yield_strength: Positive | None = None
+    tensile_strength: Positive | None = None
+    modulus: Positive
+    poisson: Annotated[float, Field(gt=0, lt=0.5, allow_inf_nan=False)] = 0.3
+
+
+class ViiiToughnessSpec(BaseModel):
+    """9F.3.5: K_Id and K_IC at a temperature (°F or °C) for an exemption curve and specified minimum yield (psi or MPa)."""
+    model_config = ConfigDict(extra='forbid')
+    curve: Literal['A', 'B', 'C', 'D']
+    specified_yield: Positive
+    temperature: Number
+
+
+class MinimumOfThreeSpec(BaseModel):
+    """Table 9F.1: 3 to 30 toughness results (K or J) → the equivalent to the minimum of three."""
+    model_config = ConfigDict(extra='forbid')
+    values: list[Positive] = Field(min_length=3, max_length=30)
+    kind: Literal['K', 'J'] = 'K'
+
+
+class CharpyToughnessRequest(BaseModel):
+    """Annex 9F.2 / 9F.3 helpers (0.98.15): any combination of the blocks."""
+    model_config = ConfigDict(extra='forbid')
+    unit_system: Literal['US', 'SI'] = 'US'
+    subsize_plate: SubsizeCharpySpec | None = None
+    subsize_pipeline: PipelineCharpySpec | None = None
+    transition: TransitionFitSpec | None = None
+    exemption: ExemptionSpec | None = None
+    parameters: ToughnessParameterSpec | None = None
+    viii: ViiiToughnessSpec | None = None
+    minimum_of_three: MinimumOfThreeSpec | None = None
+    include_jr_table: bool = False
+    source: str = Field(default='', max_length=2000)
+
+    @model_validator(mode='after')
+    def something(self):
+        if all(getattr(self, k) is None for k in ('subsize_plate', 'subsize_pipeline', 'transition', 'exemption', 'parameters', 'viii', 'minimum_of_three')) and not self.include_jr_table:
+            raise ValueError('Select at least one block.')
+        if self.subsize_pipeline is not None and self.unit_system != 'US':
+            raise ValueError('The 9F.2.2(c) pipeline procedure is printed in ft·lb, in and °F: use US units for that block.')
+        return self
+
+
 class StressAnalysisRequest(BaseModel):
     """Annex 9B.2 / 9C.2 stress analysis helpers (0.98.4): any combination of a stress distribution, a shell surface-correction
     block and a load-ratio / collapse block; consistent units (US in, psi; SI mm, MPa)."""

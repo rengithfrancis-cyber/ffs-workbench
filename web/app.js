@@ -607,6 +607,77 @@ function bindLc(){
     state.lcResult=await api('/api/longitudinal-crack',{method:'POST',body:JSON.stringify(body)});render();
   });
 }
+function chForm(){
+  const i=state.inputs;
+  if(!state.chForm)state.chForm={unit_system:i.unit_system,use_transition:true,points:'-40, 5\n-20, 8\n0, 14\n20, 26\n40, 40\n60, 50\n80, 56\n100, 58',target_cv:15,epsilon_cvn:0.05,
+    use_exemption:true,curve:'A',specified_yield:i.yield_strength,steel_type:'carbon',sulfur:'low',charpy_energy:null,
+    use_subsize_plate:false,cv_ss:null,tt_ss:null,t_ss:null,use_subsize_pipeline:false,specimen_size:'1/2',p_t_ss:0.197,p_t_std:0.394,t_nwt:null,p_temperature:null,p_cv_ss:null,p_cv_us_ss:null,p_sa_ss:null,p_tc_ss:null,
+    use_parameters:false,j:null,ctod:null,m_ctod:1.5,p_yield:i.yield_strength,p_tensile:null,modulus:i.unit_system==='SI'?200000:29000000,poisson:0.3,
+    use_viii:false,v_curve:'A',v_yield:i.yield_strength,v_temperature:i.temperature,use_min3:false,min3_values:'',min3_kind:'K',include_jr_table:false,source:''};
+  return state.chForm;
+}
+function chPoints(text){return String(text||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>l.split(/[,\s;]+/).map(Number));}
+function chView(){
+  const f=chForm(),r=state.chResult,si=f.unit_system==='SI',L=si?'mm':'in',S=si?'MPa':'psi',E=si?'J':'ft·lb',T=si?'°C':'°F',J=si?'kJ/m²':'in·lb/in²';
+  const num=(k,label,unit)=>`<div><label for="ch-${k}">${esc(label)}${unit?` (${esc(unit)})`:''}</label><input id="ch-${k}" data-ch="${k}" type="number" step="any" value="${f[k]??''}"></div>`;
+  const sel=(k,label,options)=>`<div><label for="ch-${k}">${esc(label)}</label><select id="ch-${k}" data-ch-select="${k}">${options.map(([v,l])=>`<option value="${v}" ${String(f[k])===v?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`;
+  const chk=(k,label)=>`<div class="wide"><label><input type="checkbox" id="ch-${k}" data-ch-check="${k}" ${f[k]?'checked':''}> ${esc(label)}</label></div>`;
+  const curves=[['A','Exemption curve A'],['B','Curve B'],['C','Curve C'],['D','Curve D']];
+  const trans=f.use_transition?`<div class="wide"><label for="ch-points">CVN points "T, C_V" per line (${esc(T)}, ${esc(E)}; at least four)</label><textarea id="ch-points" data-ch="points" rows="5">${esc(f.points||'')}</textarea></div>${num('target_cv','Energy whose temperature is wanted (Eqs. 9F.19–9F.21; blank = none)',E)}${num('epsilon_cvn','ε_CVN for the shelf values (Eqs. 9F.20/9F.21)','')}`:'';
+  const exem=f.use_exemption?`${sel('curve','ASME exemption curve',curves)}${num('specified_yield','Specified minimum yield, σys',S)}${sel('steel_type','Steel family',[['carbon','Carbon (20 J / 15 ft·lb)'],['low_alloy','Low alloy (27 J / 20 ft·lb)']])}${sel('sulfur','Sulfur class for the printed shelves (9F.64–9F.67)',[['low','Low sulfur (≤ 0.01 %)'],['high','High sulfur (> 0.01 %)']])}${num('charpy_energy','C_V for T_ref (blank = the 9F.2.4.3 default)',E)}`:'';
+  const plate=f.use_subsize_plate?`${num('cv_ss','Sub-size energy, C_V-ss',E)}${num('tt_ss','Sub-size transition temperature, TT_ss',T)}${num('t_ss','Sub-size thickness, t_ss',L)}`:'';
+  const pipe=f.use_subsize_pipeline?`${sel('specimen_size','Specimen size (STEP 1)',[['1/4','1/4'],['1/3','1/3'],['1/2','1/2'],['2/3','2/3'],['full','Full']])}${num('p_t_ss','t_ss (in)','in')}${num('p_t_std','t_std (in)','in')}${num('t_nwt','Nominal wall thickness, t_NWT (in)','in')}${num('p_temperature','Temperature, T (°F)','°F')}${num('p_cv_ss','C_V-ss (ft·lb)','ft·lb')}${num('p_cv_us_ss','C_V-US-ss (ft·lb)','ft·lb')}${num('p_sa_ss','SA_ss (fraction 0–1)','')}${num('p_tc_ss','T_c-ss (°F)','°F')}`:'';
+  const pars=f.use_parameters?`${num('j','J_crit',J)}${num('ctod','CTOD, δ_crit',L)}${num('m_ctod','m_CTOD (Eq. 9F.37)','')}${num('p_yield','Yield strength at temperature, σysT',S)}${num('p_tensile','Tensile strength at temperature, σutsT',S)}${num('modulus','Elastic modulus, E',S)}${num('poisson','Poisson ratio, ν','')}`:'';
+  const viii=f.use_viii?`${sel('v_curve','ASME exemption curve',curves)}${num('v_yield','Specified minimum yield, σys',S)}${num('v_temperature','Temperature',T)}`:'';
+  const min3=f.use_min3?`<div class="wide"><label for="ch-min3_values">Fracture toughness results (3 to 30, comma separated)</label><input id="ch-min3_values" data-ch="min3_values" value="${esc(f.min3_values||'')}"></div>${sel('min3_kind','Parameter',[['K','K values'],['J','J values']])}`:'';
+  return `<div class="assessment-grid"><div class="card"><div class="card-head"><h2>Charpy &amp; toughness · Annex 9F.2 / 9F.3</h2><span class="chip amber">HELPERS · NO FFS DISPOSITION</span></div><div class="card-body basis-form">
+    <div class="plain-note" id="ch-basis"><p class="method-line">Charpy V-notch data (sub-size corrections, the tanh transition curve, the ASME exemption-curve reference temperatures) and the fracture toughness relationships of 9F.3. Nothing here sets the assessment toughness.</p><details class="method-notes"><summary>Method notes &amp; limitations</summary><p>9F.2.2(b) plate sub-size corrections (Eqs. 9F.1–9F.4, as printed with the open sign question EDR-D13) and the 9F.2.2(c) pipeline procedure (Eqs. 9F.5–9F.13, ft·lb, in, °F); 9F.2.3 hyperbolic-tangent transition curve fitted by least squares (Eqs. 9F.14–9F.21, EDR-C126); 9F.2.4 exemption-curve transition (Eqs. 9F.22–9F.28), T_ref (9F.29) and the Level 1 and Part 12 reference temperatures (9F.30–9F.35) with the Part 9 Table 9.2 comparison; 9F.3.2 K from J and CTOD (9F.36–9F.39); 9F.3.5 ASME VIII K_Id/K_IC (9F.40–9F.43); Table 9F.1 equivalent to the minimum of three tests; Table 9F.3 J-R data. The 9F.1, 9F.2.1, 9F.2.4.1, 9F.3.1, 9F.3.3 and 9F.3.4 statements are recorded with every result.</p></details></div>
+    <div class="field-grid">${sel('unit_system','Units',[['US','US customary'],['SI','SI']])}${chk('use_transition','Transition curve fit (9F.2.3)')}${trans}${chk('use_exemption','Exemption-curve reference temperatures (9F.2.4)')}${exem}
+    ${chk('use_subsize_plate','Sub-size Charpy, plates (9F.2.2(b))')}${plate}${chk('use_subsize_pipeline','Sub-size Charpy, pipeline procedure (9F.2.2(c), US units)')}${pipe}
+    ${chk('use_parameters','Toughness parameters J / CTOD / K (9F.3.2)')}${pars}${chk('use_viii','ASME VIII toughness (9F.3.5)')}${viii}${chk('use_min3','Equivalent to the minimum of three tests (Table 9F.1)')}${min3}${chk('include_jr_table','List the Table 9F.3 J-R curve data (9F.3.3.3)')}
+    <div class="wide"><label for="ch-source">Input source / notes</label><input id="ch-source" data-ch="source" maxlength="2000" value="${esc(f.source||'')}"></div></div>
+    <div class="method-actions"><button type="button" id="ch-run" class="button primary">Calculate</button><button type="button" id="ch-from-assessment" class="button">Use assessment inputs</button></div></div></div>
+    <div class="column-stack"><div class="card" id="ch-result"><div class="card-head"><h2>Result</h2><span class="chip">${r?'CALCULATED':'NOT CALCULATED'}</span></div>${r?chResult(r,f)+toolSaveBar('charpy'):'<div class="empty-result">Tick the blocks you need, enter their inputs, then calculate.</div>'}</div></div></div>`;
+}
+function chCurveSvg(fit,points){
+  const W=430,H=230,Lm=46,R=14,Tm=12,B=34,ts=points.map(p=>p[0]),cs=points.map(p=>p[1]);
+  const tmin=Math.min(...ts),tmax=Math.max(...ts),cmax=Math.max(fit.cv_upper_shelf,...cs)*1.1,cmin=Math.min(0,fit.cv_lower_shelf,...cs);
+  const x=v=>Lm+(W-Lm-R)*(v-tmin)/((tmax-tmin)||1),y=v=>H-B-(H-Tm-B)*(v-cmin)/((cmax-cmin)||1);
+  const curve=[];for(let i=0;i<=80;i++){const t=tmin+(tmax-tmin)*i/80;curve.push(`${x(t).toFixed(1)},${y(fit.A+fit.B*Math.tanh((t-fit.D)/fit.C)).toFixed(1)}`);}
+  return `<svg id="ch-fit-curve" viewBox="0 0 ${W} ${H}" role="img" aria-label="Charpy transition curve fit, Figure 9F.1 convention"><rect x="${Lm}" y="${Tm}" width="${W-Lm-R}" height="${H-Tm-B}" fill="none" stroke="#d2d2d7"/><polyline fill="none" stroke="#0a66ff" stroke-width="2" points="${curve.join(' ')}"/>${points.map(p=>`<circle cx="${x(p[0]).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="3.5" fill="#c46a3a"/>`).join('')}<line x1="${x(fit.D).toFixed(1)}" y1="${Tm}" x2="${x(fit.D).toFixed(1)}" y2="${H-B}" stroke="#9bc23c" stroke-dasharray="4 3"/><g font-size="9" font-family="sans-serif" fill="#6e6e73"><text x="${W/2}" y="${H-4}" text-anchor="middle">Temperature (D = ${fit.D.toFixed(1)})</text><text x="${Lm-4}" y="${y(fit.cv_upper_shelf)+3}" text-anchor="end">${fit.cv_upper_shelf.toFixed(1)}</text><text x="${Lm-4}" y="${y(fit.cv_lower_shelf)+3}" text-anchor="end">${fit.cv_lower_shelf.toFixed(1)}</text></g></svg>`;
+}
+function chResult(r,f){
+  const fx=(v,d=4)=>v==null?'—':exact(v,d);
+  let html='<div class="card-body">';
+  if(r.transition){const t=r.transition;html+=`<p class="plain-note" id="ch-transition"><b>Transition curve (Eq. 9F.14):</b> A = ${fx(t.A,5)}, B = ${fx(t.B,5)}, C = ${fx(t.C,5)}, D = ${fx(t.D,5)} · C<sub>V-US</sub> = ${fx(t.cv_upper_shelf,5)}, C<sub>V-LS</sub> = ${fx(t.cv_lower_shelf,5)} · rms error ${fx(t.rms_error,3)} (${t.points} points)${t.temperature_for_target!=null?`<br>T at C<sub>V</sub> = ${fx(t.target_cv,4)}: ${fx(t.temperature_for_target,4)} (Eq. ${esc(t.temperature_equation)})`:''}</p><div class="chart-wrap">${chCurveSvg(t,chPoints(f.points))}</div>`;}
+  if(r.exemption){const e=r.exemption,t92=e.table_9_2||{};html+=`<p class="plain-note" id="ch-exemption"><b>Exemption-curve transition (curve ${esc(e.tref_detail.exemption_curve)}):</b> C<sub>V-US</sub> = ${fx(e.tref_detail.cv_upper,4)}, C<sub>V-LS</sub> = ${fx(e.tref_detail.cv_lower,4)} ${esc(e.energy_unit)} (Eqs. 9F.22–9F.26) · D = ${fx(e.tref_detail.D,3)}, C = ${fx(e.tref_detail.C,3)} (9F.27/9F.28) · T<sub>ref</sub> = ${fx(e.tref,4)} ${esc(e.temperature_unit)} (9F.29, C<sub>V</sub> = ${fx(e.tref_detail.cv,3)})<br><b>Level 1 (Eq. ${esc(e.level1_equation)}, ${fx(e.level1_energy,2)} ${esc(e.energy_unit)}):</b> ${fx(e.level1_reference_temperature,4)} ${esc(e.temperature_unit)} as printed (shelves ${fx(e.shelves_as_printed.cv_lower,3)} / ${fx(e.shelves_as_printed.cv_upper,3)}, C = ${fx(e.shelves_as_printed.C,3)}, ${esc(e.shelves_as_printed.sulfur)} sulfur)${t92.value!=null?` · Table 9.2 prints ${fx(t92.value,3)} (difference ${fx(t92.difference_as_printed,3)}); reproduced as ${fx(t92.reproduction,3)} with ${esc(t92.reproduction_basis)} (EDR-C126)`:t92.unavailable?` · Table 9.2: ${esc(t92.unavailable)}`:''}<br><b>Part 12 (Eq. ${esc(e.part12_equation)}, ${fx(e.part12_energy,2)} ${esc(e.energy_unit)}):</b> ${fx(e.part12_reference_temperature,4)} ${esc(e.temperature_unit)}</p>`;}
+  if(r.subsize_plate){const s=r.subsize_plate;html+=`<p class="plain-note" id="ch-plate"><b>Sub-size Charpy, plates:</b> C<sub>V-std</sub> = ${fx(s.cv_std,4)} (9F.1) · T<sub>shift</sub> = ${fx(s.t_shift,4)} → TT<sub>std</sub> = ${fx(s.tt_std,4)} (Eqs. ${esc(s.equations.join(', '))})<br>${esc(s.caution)}</p>`;}
+  if(r.subsize_pipeline){const p=r.subsize_pipeline;html+=`<p class="plain-note" id="ch-pipeline"><b>Sub-size Charpy, pipeline procedure:</b> C<sub>A</sub> = ${p.c_a}, C<sub>B</sub> = ${p.c_b} · sub-size C<sub>V-ss</sub> ${fx(p.cv_ss,4)}, C<sub>V-US-ss</sub> ${fx(p.cv_us_ss,4)}, SA<sub>ss</sub> ${fx(p.sa_ss,4)}, T<sub>c-ss</sub> ${fx(p.tc_ss,4)}${p.derived.length?` (derived: ${p.derived.map(d=>esc(d[0]+' by '+d[1])).join(', ')})`:''}<br>Full size: T<sub>c</sub> = ${fx(p.tc_full,4)} °F (9F.9) · SA = ${fx(p.sa_full,4)} (9F.10) · C<sub>V-US</sub> = ${fx(p.cv_us_full,4)} ft·lb (9F.11) · C<sub>V</sub> = ${fx(p.cv_full,4)} ft·lb (Eq. ${esc(p.cv_equation)})<br>${p.notes.map(esc).join('<br>')}</p>`;}
+  if(r.parameters){const p=r.parameters;html+=`<p class="plain-note" id="ch-parameters"><b>Toughness parameters:</b> ${p.k_jc!=null?`K<sub>JC</sub> = ${fx(p.k_jc,5)} ${esc(p.k_unit)} (9F.36)`:''}${p.k_dc!=null?` · σ<sub>fT</sub> = ${fx(p.flow_stress,5)} (9F.39) · J from CTOD = ${fx(p.j_from_ctod,5)} (9F.37) · K<sub>δC</sub> = ${fx(p.k_dc,5)} ${esc(p.k_unit)} (9F.38)`:''}</p>`;}
+  if(r.viii){const v=r.viii;html+=`<p class="plain-note" id="ch-viii"><b>ASME VIII toughness:</b> K<sub>Id</sub> = ${fx(v.dynamic.k,5)} (Eq. ${esc(v.dynamic.equation)}), K<sub>IC</sub> = ${fx(v.static.k,5)} ${esc(v.k_unit)} (Eq. ${esc(v.static.equation)})</p>`;}
+  if(r.minimum_of_three){const m=r.minimum_of_three;html+=`<p class="plain-note" id="ch-min3"><b>Table 9F.1:</b> ${m.count} tests → the ${m.rank}${m.rank===1?'st':m.rank===2?'nd':m.rank===3?'rd':'th'} lowest value ${fx(m.equivalent_minimum,5)} is the equivalent to the minimum of three${m.scatter_note?`<br>${esc(m.scatter_note)}`:''}<br>${esc(m.note)}</p>`;}
+  if(r.jr_table){const j=r.jr_table;html+=`<div class="scroll-table"><table class="trace-table" id="ch-jr"><thead><tr><th>Table ${esc(j.table)} material</th><th>T (${esc(j.units.temperature)})</th><th>t (${esc(j.units.thickness)})</th><th>J<sub>i</sub> (${esc(j.units.j)})</th><th>C<sub>R</sub></th><th>n<sub>R</sub></th></tr></thead><tbody>${j.rows.map(x=>`<tr><td>${esc(x.material)}</td><td class="mono">${x.temperature}</td><td class="mono">${x.thickness}</td><td class="mono">${x.j_initiation}</td><td class="mono">${x.c_r}</td><td class="mono">${x.n_r}</td></tr>`).join('')}</tbody></table></div><p class="plain-note">${esc(j.form)} · ${esc(j.note)}</p>`;}
+  html+=`<div class="source-note">Eqs. ${esc(r.equations.join(', '))}<br>${r.notes.map(esc).join('<br>')}</div><details class="method-notes" id="ch-guidance"><summary>Annex 9F.1–9F.3 statements recorded with this result</summary><p>${r.guidance.map(g=>`<b>${esc(g.clause)}</b> ${esc(g.statement)}`).join('<br>')}</p></details></div>`;
+  return html;
+}
+function bindCh(){
+  const f=chForm();
+  document.querySelectorAll('[data-ch]').forEach(el=>el.oninput=()=>{const k=el.dataset.ch;f[k]=(el.tagName==='TEXTAREA'||k==='min3_values'||k==='source')?el.value:toolValue(el,f);staleTool('chResult');});
+  document.querySelectorAll('[data-ch-select]').forEach(el=>el.onchange=()=>{f[el.dataset.chSelect]=el.value;state.chResult=null;render();});
+  document.querySelectorAll('[data-ch-check]').forEach(el=>el.onchange=()=>{f[el.dataset.chCheck]=el.checked;state.chResult=null;render();});
+  $('#ch-from-assessment').onclick=()=>{state.chForm=null;state.chResult=null;render();};
+  $('#ch-run').onclick=()=>perform(async()=>{
+    const body={unit_system:f.unit_system,source:f.source||'',include_jr_table:!!f.include_jr_table};
+    if(f.use_transition){body.transition={points:chPoints(f.points),epsilon_cvn:f.epsilon_cvn??0.05,...(f.target_cv!=null?{target_cv:f.target_cv}:{})};}
+    if(f.use_exemption){body.exemption={curve:f.curve,specified_yield:f.specified_yield,steel_type:f.steel_type,sulfur:f.sulfur,...(f.charpy_energy!=null?{charpy_energy:f.charpy_energy}:{})};}
+    if(f.use_subsize_plate){body.subsize_plate={cv_ss:f.cv_ss,tt_ss:f.tt_ss,t_ss:f.t_ss};}
+    if(f.use_subsize_pipeline){body.subsize_pipeline={specimen_size:f.specimen_size,t_ss:f.p_t_ss,t_std:f.p_t_std,t_nwt:f.t_nwt,temperature:f.p_temperature,...(f.p_cv_ss!=null?{cv_ss:f.p_cv_ss}:{}),...(f.p_cv_us_ss!=null?{cv_us_ss:f.p_cv_us_ss}:{}),...(f.p_sa_ss!=null?{sa_ss:f.p_sa_ss}:{}),...(f.p_tc_ss!=null?{tc_ss:f.p_tc_ss}:{})};}
+    if(f.use_parameters){body.parameters={modulus:f.modulus,poisson:f.poisson??0.3,m_ctod:f.m_ctod??1.5,...(f.j!=null?{j:f.j}:{}),...(f.ctod!=null?{ctod:f.ctod}:{}),...(f.p_yield!=null?{yield_strength:f.p_yield}:{}),...(f.p_tensile!=null?{tensile_strength:f.p_tensile}:{})};}
+    if(f.use_viii){body.viii={curve:f.v_curve,specified_yield:f.v_yield,temperature:f.v_temperature};}
+    if(f.use_min3){body.minimum_of_three={values:String(f.min3_values||'').split(/[,\s;]+/).filter(Boolean).map(Number),kind:f.min3_kind};}
+    state.chResult=await api('/api/charpy-toughness',{method:'POST',body:JSON.stringify(body)});render();status('Charpy and toughness helpers calculated · nothing evaluated');
+  });
+}
 function lbbView() {
   const f=lbbForm(),u=unitLabels(f.unit_system),r=state.lbbResult,pressure=f.loading==='pressure',area=u.length+'²',circ=f.orientation==='circumferential',force=u.length==='mm'?'N':'lbf',mom=u.length==='mm'?'N·mm':'lbf·in';
   const num=(key,label,unit)=>`<div><label for="lbb-${key}">${esc(label)}${unit?` (${esc(unit)})`:''}</label><input id="lbb-${key}" data-lbb="${key}" type="number" step="any" value="${f[key]??''}"></div>`;
@@ -825,7 +896,7 @@ function render() {
   if(state.tab!=='studies'&&state.savedOpenBusy)cancelSavedOpen();
   updateHeader();
   document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===state.tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});
-  $('#view').innerHTML=(journeyStrip()+samplePanel()+({assessment:assessmentView,applicability:applicabilityView,basis:basisView,toolruns:toolRunsView,method:methodView,properties:()=>propertiesView()+componentView(),level1:level1View,longitudinal:lcView,circumferential:circView,sphere:sphView,plate:plView,hole:phView,embedded:emView,nozzle:nzView,bar:brView,ring:rgView,fillet:fwView,weightfn:wfView,stressanalysis:saView,trace:traceView,compare:compareView,studies:studiesView,remaining:remainingLifeView,coa:coaView,growth:growthView,infinite:infiniteView,throughwall:throughWallView,lbb:lbbView,library:libraryView,plan:planView}[state.tab])());
+  $('#view').innerHTML=(journeyStrip()+samplePanel()+({assessment:assessmentView,applicability:applicabilityView,basis:basisView,toolruns:toolRunsView,method:methodView,properties:()=>propertiesView()+componentView(),level1:level1View,charpy:chView,longitudinal:lcView,circumferential:circView,sphere:sphView,plate:plView,hole:phView,embedded:emView,nozzle:nzView,bar:brView,ring:rgView,fillet:fwView,weightfn:wfView,stressanalysis:saView,trace:traceView,compare:compareView,studies:studiesView,remaining:remainingLifeView,coa:coaView,growth:growthView,infinite:infiniteView,throughwall:throughWallView,lbb:lbbView,library:libraryView,plan:planView}[state.tab])());
   if (state.tab==='assessment') {bindForm();bindPrimaryProfile();loadFlawFigure();}
   if (state.tab==='applicability') bindApplicability();
   if (state.tab==='basis') bindBasis();
@@ -841,6 +912,7 @@ function render() {
   if (state.tab==='throughwall') {bindThroughWall();loadFigure('tw-figure');}
   if (state.tab==='lbb') bindLbb();
   if (state.tab==='level1') bindLevel1();
+  if (state.tab==='charpy') bindCh();
   if (state.tab==='longitudinal') bindLc();
   if (state.tab==='circumferential') bindCirc();
   if (state.tab==='sphere') bindSph();
@@ -3804,7 +3876,7 @@ function bindToolRuns(){
 }
 
 const STALE_TARGETS={multipleFlawResult:['multiple-flaw-result'],growthResult:['growth-result'],throughWallResult:['tw-result'],level1Result:['l1-result'],
-  circResult:['cc-result','cc-figure-card'],lcResult:['lc-result','lc-figure-card'],lbbResult:['lbb-result'],infiniteResult:['inf-result'],coaResult:['coa-result'],sphResult:['sp-result','sp-figure-card'],
+  circResult:['cc-result','cc-figure-card'],lcResult:['lc-result','lc-figure-card'],chResult:['ch-result'],lbbResult:['lbb-result'],infiniteResult:['inf-result'],coaResult:['coa-result'],sphResult:['sp-result','sp-figure-card'],
   plResult:['pl-result','pl-figure-card'],phResult:['ph-result','ph-figure-card'],brResult:['br-result','br-figure-card'],rgResult:['rg-result','rg-figure-card'],fwResult:['fw-result','fw-figure-card'],wfResult:['wf-result','wf-figure-card'],saResult:['sa-result'],nzResult:['nz-result','nz-figure-card'],emResult:['em-result','em-figure-card']};
 function staleTool(key){
   state[key]=null;

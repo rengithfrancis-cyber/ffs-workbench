@@ -1,7 +1,7 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "1.93.0",
-  "application_version": "0.98.14",
+  "version": "1.94.0",
+  "application_version": "0.98.15",
   "engine_version": "0.44.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
@@ -195,16 +195,19 @@
         "figure": 10
       },
       "statuses": {
-        "not_implemented": 85,
-        "partial": 76,
-        "mapping_pending": 134,
-        "reference_only": 2,
-        "implemented_pending_review": 4
+        "implemented_pending_review": 71,
+        "partial": 71,
+        "not_implemented": 66,
+        "mapping_pending": 91,
+        "reference_only": 2
       },
       "coverage_modes": {
-        "calculation": 74,
+        "guidance": 11,
+        "calculation": 121,
         "reference": 2,
-        "data": 6
+        "rule_check": 1,
+        "data": 8,
+        "figure": 1
       }
     }
   },
@@ -50702,10 +50705,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every Charpy & toughness result; the Master Curve fit of more than ten results is Annex 9F.4 (0.98.16).",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -50714,7 +50721,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::GuidanceTests::test_statements_cover_the_scope_definition_sampling_testing_and_estimation_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -50732,10 +50742,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Section heading; the 9F.2.1–9F.2.4 items are declared separately.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -50744,7 +50758,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::GuidanceTests::test_statements_cover_the_scope_definition_sampling_testing_and_estimation_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -50762,10 +50779,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every Charpy & toughness result; the Master Curve fit of more than ten results is Annex 9F.4 (0.98.16).",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -50774,7 +50795,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::GuidanceTests::test_statements_cover_the_scope_definition_sampling_testing_and_estimation_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -50792,11 +50816,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Sub-size Charpy correction 9F.1-9F.4 as printed (plates); the printed shift sign conflicts with 9F.2.2(a)(2) and the owner workbook (EDR-D13); 9F.5-9F.10 pipeline procedure remains.",
+      "remaining": "(a) stated, (b) as printed with the EDR-D13 sign question open, (c) the pipeline correlation in ft·lb, in and °F with the lower-shelf condition read as recorded in EDR-C126.",
       "implementation_files": [
-        "backend/ffs/toughness_9f.py"
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -50807,6 +50833,12 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_plate_corrections_as_printed",
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_steps_1_to_6_by_hand",
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_derives_the_missing_quantities",
+        "tests/test_workbook_options.py::ToughnessTests::test_subsize_as_printed_with_the_open_question"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -50824,10 +50856,14 @@
       "parent_clause": "9F.2.2",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -50837,7 +50873,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_plate_corrections_as_printed",
+        "tests/test_workbook_options.py::ToughnessTests::test_subsize_as_printed_with_the_open_question"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -50855,10 +50895,14 @@
       "parent_clause": "9F.2.2",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -50868,7 +50912,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_plate_corrections_as_printed",
+        "tests/test_workbook_options.py::ToughnessTests::test_subsize_as_printed_with_the_open_question"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -50887,10 +50935,14 @@
       "located_by": "body",
       "definition_pdf_page": 874,
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -50900,7 +50952,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_steps_1_to_6_by_hand",
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_derives_the_missing_quantities"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -50919,10 +50975,14 @@
       "located_by": "body",
       "definition_pdf_page": 874,
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -50932,7 +50992,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_plate_corrections_as_printed",
+        "tests/test_workbook_options.py::ToughnessTests::test_subsize_as_printed_with_the_open_question"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -50950,10 +51014,14 @@
       "parent_clause": "9F.2.2",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -50963,7 +51031,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_plate_corrections_as_printed",
+        "tests/test_workbook_options.py::ToughnessTests::test_subsize_as_printed_with_the_open_question"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -50981,10 +51053,14 @@
       "parent_clause": "9F.2.2",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -50994,7 +51070,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_steps_1_to_6_by_hand",
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_derives_the_missing_quantities"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51013,10 +51093,14 @@
       "located_by": "body",
       "definition_pdf_page": 874,
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51026,7 +51110,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_steps_1_to_6_by_hand",
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_derives_the_missing_quantities"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51045,10 +51133,14 @@
       "located_by": "body",
       "definition_pdf_page": 874,
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51058,7 +51150,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_steps_1_to_6_by_hand",
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_derives_the_missing_quantities"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51076,10 +51172,14 @@
       "parent_clause": "9F.2.2",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51089,7 +51189,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_steps_1_to_6_by_hand",
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_derives_the_missing_quantities"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51108,10 +51212,14 @@
       "located_by": "body",
       "definition_pdf_page": 874,
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51121,7 +51229,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_steps_1_to_6_by_hand",
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_derives_the_missing_quantities"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51139,10 +51251,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Least-squares fit is the project method (the annex names no fitting procedure, EDR-C126).",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py",
+        "web/app.js"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51151,7 +51268,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::TransitionCurveTests::test_fit_recovers_an_exact_tanh_curve",
+        "tests/test_annex9f1_coverage.py::TransitionCurveTests::test_inverse_temperatures_9f_19_to_9f_21"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51170,10 +51291,14 @@
       "located_by": "body",
       "definition_pdf_page": 875,
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51183,7 +51308,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_steps_1_to_6_by_hand",
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_derives_the_missing_quantities"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51201,10 +51330,14 @@
       "parent_clause": "9F.2.2",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51214,7 +51347,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_steps_1_to_6_by_hand",
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_derives_the_missing_quantities"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51233,10 +51370,14 @@
       "located_by": "body",
       "definition_pdf_page": 875,
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51246,7 +51387,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_steps_1_to_6_by_hand",
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_derives_the_missing_quantities"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51265,10 +51410,14 @@
       "located_by": "body",
       "definition_pdf_page": 875,
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51278,7 +51427,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::TransitionCurveTests::test_fit_recovers_an_exact_tanh_curve",
+        "tests/test_annex9f1_coverage.py::TransitionCurveTests::test_inverse_temperatures_9f_19_to_9f_21"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51296,10 +51449,14 @@
       "parent_clause": "9F.2.3",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51309,7 +51466,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::TransitionCurveTests::test_fit_recovers_an_exact_tanh_curve",
+        "tests/test_annex9f1_coverage.py::TransitionCurveTests::test_inverse_temperatures_9f_19_to_9f_21"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51327,10 +51488,14 @@
       "parent_clause": "9F.2.3",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51340,7 +51505,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::TransitionCurveTests::test_fit_recovers_an_exact_tanh_curve",
+        "tests/test_annex9f1_coverage.py::TransitionCurveTests::test_inverse_temperatures_9f_19_to_9f_21"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51359,10 +51528,14 @@
       "located_by": "body",
       "definition_pdf_page": 875,
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51372,7 +51545,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::TransitionCurveTests::test_fit_recovers_an_exact_tanh_curve",
+        "tests/test_annex9f1_coverage.py::TransitionCurveTests::test_inverse_temperatures_9f_19_to_9f_21"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51392,10 +51569,14 @@
       "located_by": "body",
       "definition_pdf_page": 875,
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51405,7 +51586,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::TransitionCurveTests::test_fit_recovers_an_exact_tanh_curve",
+        "tests/test_annex9f1_coverage.py::TransitionCurveTests::test_inverse_temperatures_9f_19_to_9f_21"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51423,10 +51608,14 @@
       "parent_clause": "9F.2.3",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51436,7 +51625,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::TransitionCurveTests::test_fit_recovers_an_exact_tanh_curve",
+        "tests/test_annex9f1_coverage.py::TransitionCurveTests::test_inverse_temperatures_9f_19_to_9f_21"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51454,10 +51647,14 @@
       "parent_clause": "9F.2.3",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51467,7 +51664,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::TransitionCurveTests::test_fit_recovers_an_exact_tanh_curve",
+        "tests/test_annex9f1_coverage.py::TransitionCurveTests::test_inverse_temperatures_9f_19_to_9f_21"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51485,11 +51686,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Charpy transition consistent with the ASME VIII exemption curves (9F.22-9F.28) and T_ref by 9F.29 for the indexed curves; 9F.30-9F.33 (Table 9.2 values) remain tabulated in Level 1.",
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
       "implementation_files": [
-        "backend/ffs/toughness_9f.py"
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -51499,7 +51702,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::GuidanceTests::test_statements_cover_the_scope_definition_sampling_testing_and_estimation_clauses",
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51517,10 +51724,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51529,7 +51740,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::GuidanceTests::test_statements_cover_the_scope_definition_sampling_testing_and_estimation_clauses",
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51547,11 +51762,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "C_V-US 9F.22/9F.23, C_V-LS 9F.24/9F.25 with K_Id-LS 9F.26, D 9F.27, C 9F.28.",
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
       "implementation_files": [
-        "backend/ffs/toughness_9f.py"
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -51562,6 +51779,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms",
+        "tests/test_workbook_options.py::ToughnessTests::test_charpy_transition_and_tref"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51579,10 +51800,14 @@
       "parent_clause": "9F.2.3",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51592,7 +51817,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::TransitionCurveTests::test_fit_recovers_an_exact_tanh_curve",
+        "tests/test_annex9f1_coverage.py::TransitionCurveTests::test_inverse_temperatures_9f_19_to_9f_21"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51611,10 +51840,14 @@
       "parent_clause": "9F.2.4.2",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51624,7 +51857,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms",
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_table_9_2_is_reproduced_by_the_recorded_combination"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51642,10 +51879,14 @@
       "parent_clause": "9F.2.4.2",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51655,7 +51896,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms",
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_table_9_2_is_reproduced_by_the_recorded_combination"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51674,10 +51919,14 @@
       "located_by": "body",
       "definition_pdf_page": 876,
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51687,7 +51936,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms",
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_table_9_2_is_reproduced_by_the_recorded_combination"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51705,10 +51958,14 @@
       "parent_clause": "9F.2.4.2",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51718,7 +51975,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms",
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_table_9_2_is_reproduced_by_the_recorded_combination"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51736,10 +51997,14 @@
       "parent_clause": "9F.2.4.2",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51749,7 +52014,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms",
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_table_9_2_is_reproduced_by_the_recorded_combination"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51767,11 +52036,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "T_ref by 9F.29 with C_V defaulting to 20 J / 15 ft-lb (carbon) or 27 J / 20 ft-lb (low alloy).",
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
       "implementation_files": [
-        "backend/ffs/toughness_9f.py"
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -51782,6 +52053,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms",
+        "tests/test_workbook_options.py::ToughnessTests::test_charpy_transition_and_tref"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51799,10 +52074,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Printed form (shelves by 9F.61 and 9F.64–9F.67) does not reproduce Part 9 Table 9.2; the combination that does is recorded beside it (EDR-C126) for independent review.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py",
+        "backend/ffs/level1.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51811,7 +52091,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms",
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_table_9_2_is_reproduced_by_the_recorded_combination"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51829,10 +52113,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Printed form (shelves by 9F.61 and 9F.64–9F.67) does not reproduce Part 9 Table 9.2; the combination that does is recorded beside it (EDR-C126) for independent review.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py",
+        "backend/ffs/level1.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51841,7 +52130,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms",
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_table_9_2_is_reproduced_by_the_recorded_combination"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51862,10 +52155,14 @@
       "located_by": "body",
       "definition_pdf_page": 877,
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51875,7 +52172,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms",
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_table_9_2_is_reproduced_by_the_recorded_combination"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51894,10 +52195,14 @@
       "parent_clause": "9F.2.4.2",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51907,7 +52212,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms",
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_table_9_2_is_reproduced_by_the_recorded_combination"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51925,10 +52234,14 @@
       "parent_clause": "9F.2.4.3",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51938,7 +52251,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms",
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_table_9_2_is_reproduced_by_the_recorded_combination"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51956,10 +52273,14 @@
       "parent_clause": "9F.2.4.4",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -51969,7 +52290,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms",
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_table_9_2_is_reproduced_by_the_recorded_combination"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -51987,10 +52312,14 @@
       "parent_clause": "9F.2.4.4",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52000,7 +52329,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms",
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_table_9_2_is_reproduced_by_the_recorded_combination"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52018,10 +52351,14 @@
       "parent_clause": "9F.2.4.4",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52031,7 +52368,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms",
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_table_9_2_is_reproduced_by_the_recorded_combination"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52049,10 +52390,14 @@
       "parent_clause": "9F.2.4.4",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52062,7 +52407,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms",
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_table_9_2_is_reproduced_by_the_recorded_combination"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52277,10 +52626,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52289,7 +52642,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ParameterTests::test_k_from_j_and_ctod_9f_36_to_9f_39",
+        "tests/test_annex9f1_coverage.py::GuidanceTests::test_statements_cover_the_scope_definition_sampling_testing_and_estimation_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52307,10 +52664,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every Charpy & toughness result; the Master Curve fit of more than ten results is Annex 9F.4 (0.98.16).",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52319,7 +52680,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::GuidanceTests::test_statements_cover_the_scope_definition_sampling_testing_and_estimation_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52337,10 +52701,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52349,7 +52717,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ParameterTests::test_k_from_j_and_ctod_9f_36_to_9f_39",
+        "tests/test_annex9f1_coverage.py::GuidanceTests::test_statements_cover_the_scope_definition_sampling_testing_and_estimation_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52367,10 +52739,14 @@
       "parent_clause": "9F.2.4.5",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52380,7 +52756,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms",
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_table_9_2_is_reproduced_by_the_recorded_combination"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52398,10 +52778,14 @@
       "parent_clause": "9F.2.4.5",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52411,7 +52795,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms",
+        "tests/test_annex9f1_coverage.py::ExemptionTests::test_table_9_2_is_reproduced_by_the_recorded_combination"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52431,10 +52819,14 @@
       "located_by": "body",
       "definition_pdf_page": 878,
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52444,7 +52836,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ParameterTests::test_k_from_j_and_ctod_9f_36_to_9f_39"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52462,10 +52857,14 @@
       "parent_clause": "9F.3.2",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52475,7 +52874,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ParameterTests::test_k_from_j_and_ctod_9f_36_to_9f_39"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52494,10 +52896,14 @@
       "located_by": "body",
       "definition_pdf_page": 878,
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52507,7 +52913,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ParameterTests::test_k_from_j_and_ctod_9f_36_to_9f_39"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52525,10 +52934,14 @@
       "parent_clause": "9F.3.2",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52538,7 +52951,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ParameterTests::test_k_from_j_and_ctod_9f_36_to_9f_39"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52556,10 +52972,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every Charpy & toughness result; the Master Curve fit of more than ten results is Annex 9F.4 (0.98.16).",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52568,7 +52988,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::GuidanceTests::test_statements_cover_the_scope_definition_sampling_testing_and_estimation_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52586,10 +53009,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every Charpy & toughness result; the Master Curve fit of more than ten results is Annex 9F.4 (0.98.16).",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52598,7 +53025,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::GuidanceTests::test_statements_cover_the_scope_definition_sampling_testing_and_estimation_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52616,10 +53046,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every Charpy & toughness result; the Master Curve fit of more than ten results is Annex 9F.4 (0.98.16).",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52628,7 +53062,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::GuidanceTests::test_statements_cover_the_scope_definition_sampling_testing_and_estimation_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52646,10 +53083,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every Charpy & toughness result; the Master Curve fit of more than ten results is Annex 9F.4 (0.98.16).",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52658,7 +53099,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::GuidanceTests::test_statements_cover_the_scope_definition_sampling_testing_and_estimation_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52676,10 +53120,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Statements recorded with every Charpy & toughness result; the Master Curve fit of more than ten results is Annex 9F.4 (0.98.16).",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52688,7 +53136,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::GuidanceTests::test_statements_cover_the_scope_definition_sampling_testing_and_estimation_clauses"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52706,11 +53157,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "K_Id and K_IC consistent with the ASME VIII Div 1/2 exemption curves, Eqs. 9F.40-9F.43, as a toughness method.",
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
       "implementation_files": [
-        "backend/ffs/toughness_9f.py"
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -52721,6 +53174,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ParameterTests::test_viii_toughness_9f_40_to_9f_43",
+        "tests/test_workbook_options.py::ToughnessTests::test_asme_viii_test_data_and_upper_shelf_b"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52738,10 +53195,14 @@
       "parent_clause": "9F.3.5",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52751,7 +53212,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ParameterTests::test_viii_toughness_9f_40_to_9f_43",
+        "tests/test_workbook_options.py::ToughnessTests::test_asme_viii_test_data_and_upper_shelf_b"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52769,10 +53234,14 @@
       "parent_clause": "9F.3.5",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52782,7 +53251,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ParameterTests::test_viii_toughness_9f_40_to_9f_43",
+        "tests/test_workbook_options.py::ToughnessTests::test_asme_viii_test_data_and_upper_shelf_b"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52800,10 +53273,14 @@
       "parent_clause": "9F.3.5",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52813,7 +53290,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ParameterTests::test_viii_toughness_9f_40_to_9f_43",
+        "tests/test_workbook_options.py::ToughnessTests::test_asme_viii_test_data_and_upper_shelf_b"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -52831,10 +53312,14 @@
       "parent_clause": "9F.3.5",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -52844,7 +53329,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ParameterTests::test_viii_toughness_9f_40_to_9f_43",
+        "tests/test_workbook_options.py::ToughnessTests::test_asme_viii_test_data_and_upper_shelf_b"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59418,10 +59907,14 @@
       "parent_clause": "9F.8",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Selection by count and the note 2 scatter check for three tests; similarity of the results (note 1) is the engineer's judgement.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59430,7 +59923,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ParameterTests::test_table_9f_1_equivalent_minimum_of_three"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59512,10 +60008,15 @@
       "parent_clause": "9F.8",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Typical values; actual J-R data are entered on the tearing tool when available.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py",
+        "backend/ffs/tearing.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59524,7 +60025,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ParameterTests::test_table_9f_3_listing_matches_the_tearing_module",
+        "tests/test_level3.py::TableTests::test_table_9f3_us_and_si_rows_agree"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -59542,10 +60047,15 @@
       "parent_clause": "9F.8",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Typical values; actual J-R data are entered on the tearing tool when available.",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py",
+        "backend/ffs/tearing.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -59554,7 +60064,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::ParameterTests::test_table_9f_3_listing_matches_the_tearing_module",
+        "tests/test_level3.py::TableTests::test_table_9f3_us_and_si_rows_agree"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -60030,10 +60544,15 @@
       "parent_clause": "9F.9",
       "located_by": "body",
       "work_package": "9F-MATERIALS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Drawn as the fitted curve with the entered points and the D marker (Figure 9F.1 convention).",
+      "implementation_files": [
+        "backend/ffs/charpy_9f.py",
+        "backend/ffs/toughness_9f.py",
+        "backend/ffs/models.py",
+        "web/app.js"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -60042,7 +60561,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_annex9f1_coverage.py::TransitionCurveTests::test_fit_recovers_an_exact_tanh_curve"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"

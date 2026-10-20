@@ -787,3 +787,36 @@ declare('figure', ['9D.2', '9D.4', '9D.9', '9D.11', '9D.13', '9D.14', '9D.16'], 
 declare('figure', ['9D.1', '9D.3', '9D.5', '9D.6', '9D.7', '9D.8', '9D.10', '9D.12', '9D.15'], 'guidance', _R9D,
         [_T9D2 + 'SphereTankTests::test_sphere_and_tank_readings_use_the_cylinder_equations', _T9D2 + 'CornerJointTests::test_eqs_9d_28_to_9d_44_by_hand', _T9D2 + 'TeeAndRepairTests::test_tee_values_beta_and_attenuation_by_hand'],
         'Weld-location, stress-direction and attenuation figures: their content is the weld, member and direction choices and the attenuation rules of the Annex 9D record, stated with every result; not drawn (EDR-C125). ' + _9D_REVIEW)
+
+# ---------------------------------------------------------------------------------------------------------------------
+# 0.98.15 — Annex 9F part I: Charpy V-notch data and fracture toughness parameters (9F.1–9F.3; EDR-C126)
+# ---------------------------------------------------------------------------------------------------------------------
+_CH = ['backend/ffs/charpy_9f.py', 'backend/ffs/toughness_9f.py', 'backend/ffs/models.py']
+_TCH = 'tests/test_annex9f1_coverage.py::'
+declare('clause', ['9F.1', '9F.2.1', '9F.3.1', '9F.3.3', '9F.3.3.1', '9F.3.3.2', '9F.3.3.3', '9F.3.4'], 'guidance', _CH, [_TCH + 'GuidanceTests::test_statements_cover_the_scope_definition_sampling_testing_and_estimation_clauses'],
+        remaining='Statements recorded with every Charpy & toughness result; the Master Curve fit of more than ten results is Annex 9F.4 (0.98.16).')
+declare('clause', ['9F.2'], 'guidance', _CH, [_TCH + 'GuidanceTests::test_statements_cover_the_scope_definition_sampling_testing_and_estimation_clauses'],
+        remaining='Section heading; the 9F.2.1–9F.2.4 items are declared separately.')
+declare('clause', ['9F.2.2'], 'calculation', _CH, [_TCH + 'SubsizeTests::test_plate_corrections_as_printed', _TCH + 'SubsizeTests::test_pipeline_procedure_steps_1_to_6_by_hand',
+                                                 _TCH + 'SubsizeTests::test_pipeline_procedure_derives_the_missing_quantities', 'tests/test_workbook_options.py::ToughnessTests::test_subsize_as_printed_with_the_open_question'],
+        remaining='(a) stated, (b) as printed with the EDR-D13 sign question open, (c) the pipeline correlation in ft·lb, in and °F with the lower-shelf condition read as recorded in EDR-C126.')
+declare('equation', ['9F.1', '9F.2', '9F.3', '9F.4'], 'calculation', _CH, [_TCH + 'SubsizeTests::test_plate_corrections_as_printed', 'tests/test_workbook_options.py::ToughnessTests::test_subsize_as_printed_with_the_open_question'], remaining='Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.')
+declare('equation', [f'9F.{n}' for n in range(5, 14)], 'calculation', _CH, [_TCH + 'SubsizeTests::test_pipeline_procedure_steps_1_to_6_by_hand', _TCH + 'SubsizeTests::test_pipeline_procedure_derives_the_missing_quantities'], remaining='Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.')
+declare('clause', ['9F.2.3'], 'calculation', _CH + ['web/app.js'], [_TCH + 'TransitionCurveTests::test_fit_recovers_an_exact_tanh_curve', _TCH + 'TransitionCurveTests::test_inverse_temperatures_9f_19_to_9f_21'],
+        remaining='Least-squares fit is the project method (the annex names no fitting procedure, EDR-C126).')
+declare('equation', [f'9F.{n}' for n in range(14, 22)], 'calculation', _CH, [_TCH + 'TransitionCurveTests::test_fit_recovers_an_exact_tanh_curve', _TCH + 'TransitionCurveTests::test_inverse_temperatures_9f_19_to_9f_21'], remaining='Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.')
+declare('figure', ['9F.1'], 'figure', _CH + ['web/app.js'], [_TCH + 'TransitionCurveTests::test_fit_recovers_an_exact_tanh_curve'],
+        remaining='Drawn as the fitted curve with the entered points and the D marker (Figure 9F.1 convention).')
+declare('clause', ['9F.2.4', '9F.2.4.1'], 'guidance', _CH, [_TCH + 'GuidanceTests::test_statements_cover_the_scope_definition_sampling_testing_and_estimation_clauses', _TCH + 'ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms'], remaining='Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.')
+declare('clause', ['9F.2.4.2', '9F.2.4.3'], 'calculation', _CH, [_TCH + 'ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms', 'tests/test_workbook_options.py::ToughnessTests::test_charpy_transition_and_tref'], remaining='Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.')
+declare('clause', ['9F.2.4.4', '9F.2.4.5'], 'calculation', _CH + ['backend/ffs/level1.py'], [_TCH + 'ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms', _TCH + 'ExemptionTests::test_table_9_2_is_reproduced_by_the_recorded_combination'],
+        remaining='Printed form (shelves by 9F.61 and 9F.64–9F.67) does not reproduce Part 9 Table 9.2; the combination that does is recorded beside it (EDR-C126) for independent review.')
+declare('equation', [f'9F.{n}' for n in range(22, 36)], 'calculation', _CH, [_TCH + 'ExemptionTests::test_tref_and_the_printed_level1_and_part12_forms', _TCH + 'ExemptionTests::test_table_9_2_is_reproduced_by_the_recorded_combination'], remaining='Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.')
+declare('clause', ['9F.3', '9F.3.2'], 'calculation', _CH, [_TCH + 'ParameterTests::test_k_from_j_and_ctod_9f_36_to_9f_39', _TCH + 'GuidanceTests::test_statements_cover_the_scope_definition_sampling_testing_and_estimation_clauses'], remaining='Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.')
+declare('equation', ['9F.36', '9F.37', '9F.38', '9F.39'], 'calculation', _CH, [_TCH + 'ParameterTests::test_k_from_j_and_ctod_9f_36_to_9f_39'], remaining='Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.')
+declare('clause', ['9F.3.5'], 'calculation', _CH, [_TCH + 'ParameterTests::test_viii_toughness_9f_40_to_9f_43', 'tests/test_workbook_options.py::ToughnessTests::test_asme_viii_test_data_and_upper_shelf_b'], remaining='Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.')
+declare('equation', ['9F.40', '9F.41', '9F.42', '9F.43'], 'calculation', _CH, [_TCH + 'ParameterTests::test_viii_toughness_9f_40_to_9f_43', 'tests/test_workbook_options.py::ToughnessTests::test_asme_viii_test_data_and_upper_shelf_b'], remaining='Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.')
+declare('table', ['9F.1'], 'rule_check', _CH, [_TCH + 'ParameterTests::test_table_9f_1_equivalent_minimum_of_three'],
+        remaining='Selection by count and the note 2 scatter check for three tests; similarity of the results (note 1) is the engineer\'s judgement.')
+declare('table', ['9F.3', '9F.3M'], 'data', _CH + ['backend/ffs/tearing.py'], [_TCH + 'ParameterTests::test_table_9f_3_listing_matches_the_tearing_module', 'tests/test_level3.py::TableTests::test_table_9f3_us_and_si_rows_agree'],
+        remaining='Typical values; actual J-R data are entered on the tearing tool when available.')

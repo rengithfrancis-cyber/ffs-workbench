@@ -1,0 +1,35 @@
+const {test,expect,openExample,tab}=require('./fixtures.cjs');
+
+test('Charpy and toughness tool fits the transition curve, derives the exemption-curve reference temperatures and the 9F.3 parameters',async({page})=>{
+  await openExample(page);
+  await tab(page,'Charpy & toughness · 9F.2/9F.3');
+  let response=page.waitForResponse(r=>r.url().endsWith('/api/charpy-toughness'));
+  await page.locator('#ch-run').click();
+  let res=await response;let r=await res.json();expect(res.status(),JSON.stringify(r)).toBe(200);
+  expect(r.transition.cv_upper_shelf).toBeGreaterThan(r.transition.cv_lower_shelf);expect(r.transition.temperature_equation).toBe('9F.19');
+  expect(r.exemption.level1_equation).toBe('9F.31');expect(r.exemption.table_9_2.value).toBeGreaterThan(85);expect(Math.abs(r.exemption.table_9_2.reproduction_difference)).toBeLessThan(0.5);
+  await expect(page.locator('#ch-fit-curve')).toHaveCount(1);
+  await expect(page.locator('#ch-exemption')).toContainText('Table 9.2 prints');
+  await expect(page.locator('#ch-guidance')).toContainText('9F.3.3.2');
+  await page.locator('#ch-use_parameters').check();await page.locator('#ch-use_viii').check();await page.locator('#ch-use_min3').check();await page.locator('#ch-include_jr_table').check();
+  await page.locator('#ch-j').fill('800');await page.locator('#ch-ctod').fill('0.004');await page.locator('#ch-p_tensile').fill('58000');
+  await page.locator('#ch-min3_values').fill('90, 100, 120');
+  response=page.waitForResponse(r=>r.url().endsWith('/api/charpy-toughness'));
+  await page.locator('#ch-run').click();
+  r=await (await response).json();
+  expect(r.parameters.k_jc).toBeGreaterThan(0);expect(r.viii.dynamic.equation).toBe('9F.41');expect(r.minimum_of_three.rank).toBe(1);expect(r.jr_table.rows.length).toBe(9);
+  await expect(page.locator('#ch-jr tbody tr')).toHaveCount(9);
+  await page.locator('#ch-unit_system').selectOption('SI');
+  await page.locator('#ch-points').fill('-40, 7\n-20, 11\n0, 19\n20, 35\n40, 54\n60, 68\n80, 76\n100, 79');
+  await page.locator('#ch-specified_yield').fill('260');await page.locator('#ch-v_yield').fill('260');await page.locator('#ch-v_temperature').fill('-20');
+  await page.locator('#ch-j').fill('100');await page.locator('#ch-ctod').fill('0.1');await page.locator('#ch-p_yield').fill('260');await page.locator('#ch-p_tensile').fill('400');await page.locator('#ch-modulus').fill('200000');
+  response=page.waitForResponse(r=>r.url().endsWith('/api/charpy-toughness'));
+  await page.locator('#ch-run').click();
+  res=await response;r=await res.json();expect(res.status(),JSON.stringify(r)).toBe(200);expect(r.exemption.level1_equation).toBe('9F.30');expect(r.viii.dynamic.equation).toBe('9F.40');expect(r.jr_table.table).toBe('9F.3M');
+  await page.locator('#ch-points').fill('10, 20\n20, 20');
+  response=page.waitForResponse(r=>r.url().endsWith('/api/charpy-toughness'));
+  await page.locator('#ch-run').click();
+  expect((await response).status()).toBe(422);
+  await page.setViewportSize({width:390,height:844});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
+});
