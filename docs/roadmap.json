@@ -1,5 +1,5 @@
 {
- "updated": "2026-10-18",
+ "updated": "2026-10-19",
  "note": "Maintained with each increment. Status values: done, in_progress, next, open. Engineering acceptance is not claimed for any item.",
  "phases": [
   {
@@ -479,6 +479,16 @@
      "status": "done",
      "title": "Sign-in limit race: recorded failures read under the limiter's lock",
      "versions": "0.97.3"
+    },
+    {
+     "title": "Review independence rule enforced and recorded on every review event; evidence flags not acceptable as is (E-04, first increment); E-04 and E-02 designs for the PE/platform review",
+     "status": "done",
+     "versions": "0.98.0"
+    },
+    {
+     "title": "E-04/E-02 designs applied: study and tool-run flags, administrator role, project membership, issuance bound to record, engine, data, report bytes and policy",
+     "status": "next",
+     "versions": "0.98.1–0.99.0"
     },
     {
      "status": "next",

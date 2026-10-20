@@ -2970,6 +2970,10 @@ def review_block(review, history=(), saved_by=None, policy=None):
             ('Reviewer', f'{text(review["reviewer_name"])} ({text(review["reviewer_role"])}) · {text(review["created_at"][:19].replace("T", " "))} UTC'
              if review.get('reviewer_name') else '<span class="na">None recorded</span>'),
             ('Review events', str(len(history)) if history else '0')]
+    if review.get('reviewer_name'):   # 0.98.0 (E-04): the independence check recorded with the event
+        independence = review.get('independence')
+        rows.append(('Independence', (('<span class="ok">' if independence['verified'] else '<span class="warn">') + text(independence['statement']) + '</span>')
+                     if independence else '<span class="na">Not recorded (review event before 0.98.0)</span>'))
     if review.get('notes'):
         rows.append(('Reviewer notes', text(review['notes'])))
     for d in review.get('dispositions') or []:

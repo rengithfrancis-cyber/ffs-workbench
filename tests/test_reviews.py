@@ -21,7 +21,11 @@ class ValidationTests(unittest.TestCase):
 
     def test_acceptance_needs_every_flag_dispositioned(self):
         with self.assertRaisesRegex(ValueError, 'missing: cutoff_entered'):
-            validate_review('accepted', [{'code': 'residual_not_sourced', 'disposition': 'accepted_as_is'}], self.flags)
+            validate_review('accepted', [{'code': 'residual_not_sourced', 'disposition': 'justified', 'note': 'remote from welds'}], self.flags)
+        # 0.98.0 (E-04): an evidence flag cannot be accepted as is; a confirmation flag can (the 0.82.0 assertion used accepted_as_is here)
+        with self.assertRaisesRegex(ValueError, 'cannot be accepted as is'):
+            validate_review('reviewed', [{'code': 'residual_not_sourced', 'disposition': 'accepted_as_is'}], self.flags)
+        self.assertEqual(validate_review('reviewed', [{'code': 'cutoff_entered', 'disposition': 'accepted_as_is'}], self.flags)[0]['disposition'], 'accepted_as_is')
         ok = validate_review('accepted', [{'code': 'residual_not_sourced', 'disposition': 'justified', 'note': 'remote from welds'},
                                           {'code': 'cutoff_entered', 'disposition': 'accepted_as_is'}], self.flags)
         self.assertEqual(ok[0]['note'], 'remote from welds')

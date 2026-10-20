@@ -6,6 +6,16 @@ against what was recorded. The demo workspace must carry none (the demo exemplar
 """
 
 WELDED = ('cylinder', 'sphere', 'plate', 'embedded', 'nozzle', 'ring', 'fillet')
+# 0.98.0 (enterprise review E-04): a flag is either a missing mandatory *evidence* requirement of the record (the standard says the
+# input shall come from data or an Annex, and the record carries no basis for it) or a *confirmation* the engineer owes about a
+# recorded choice. An evidence flag cannot be dispositioned "accepted as is": the reviewer states the evidence in a justification
+# note or returns the record. The classification is a project reading for the PEs to confirm (EDR-H37).
+EVIDENCE_FLAGS = ('residual_not_sourced', 'residual_zero', 'load_evidence_missing', 'toughness_evidence_missing', 'inspection_evidence_missing')
+FLAGS_VERSION = '1.1.0'
+
+
+def kind_of(code):
+    return 'evidence' if code in EVIDENCE_FLAGS else 'confirmation'
 
 
 def geometry_of(request):
@@ -21,7 +31,7 @@ def review_flags(request, basis=None):
     flags = []
 
     def flag(code, step, title, detail):
-        flags.append({'code': code, 'step': step, 'title': title, 'detail': detail})
+        flags.append({'code': code, 'step': step, 'title': title, 'detail': detail, 'kind': kind_of(code)})
 
     geometry = geometry_of(request)
     profiles = request.get('stress_profiles') or {}

@@ -20,12 +20,12 @@ from .ffs.through_wall import through_wall
 from .ffs.lbb import lbb
 from .ffs.multiple_flaws import evaluate_flaw_group
 from .review_flags import review_flags
-from .reviews import DISPOSITIONS, RECORD_TYPES, ROLES, STATES, unreviewed, validate_review
+from .reviews import DISPOSITIONS, INDEPENDENCE, INDEPENDENCE_TITLES, RECORD_TYPES, REVIEW_VERSION, ROLES, STATES, check_independence, unreviewed, validate_review
 from .comments import summary as comment_summary, threads as comment_threads
 from .materials import LIBRARY_VERSION, TABLE_2E7, groups as material_groups, provenance_text, strength_2e7
 from .pdf import PDF_VERSION, PdfUnavailable, find_browser, html_to_pdf
 from .rerun import RERUN_VERSION, compare as rerun_compare, rerun_html, summary_rows as rerun_summary
-from .policy import acceptance_refusal, BASIS_FIELDS, DEFAULT_POLICY, OPTIONS as POLICY_OPTIONS, POLICY_VERSION, blocking as policy_blocking, default_record as default_policy_record, evaluate as evaluate_policy, refusal as policy_refusal
+from .policy import acceptance_refusal, BASIS_FIELDS, DEFAULT_POLICY, OPTIONS as POLICY_OPTIONS, POLICY_VERSION, blocking as policy_blocking, default_record as default_policy_record, evaluate as evaluate_policy, independence_rule, refusal as policy_refusal
 from .identity import IDENTITY_VERSION, ROLES as ACCOUNT_ROLES, SESSION_COOKIE, SESSION_HOURS, SignInLimiter, hash_password, sign_in_client, sign_in_key, sign_in_window_start, is_mutation, may_manage_accounts, may_review, new_token, public, session_expiry, token_hash, verify_password
 from .ffs.models import SolutionDeclaration, CircumferentialRequest, SphereRequest, PlateRequest, EmbeddedRequest, NozzleRequest, BarRequest, RingRequest, FilletRequest, WeightFunctionRequest, HoleRequest, Level1Request, PrimaryProfileRequest, CalculationRequest, CharacterizationPreview, CrackGrowthRequest, CrackOpeningAreaRequest, InfiniteCrackRequest, MultipleFlawPreview, RainflowRequest, SaveRequest, ThroughWallRequest, LbbRequest
 from .ffs.source_registry import GOVERNING_SOURCE
@@ -49,7 +49,7 @@ from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_
 from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.97.3'
+APP_VERSION = '0.98.0'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
@@ -62,6 +62,7 @@ def development_versions():
             'coa_calculator': coa.COA_VERSION, 'crack_growth_calculator': growth.GROWTH_VERSION, 'rainflow_counter': rainflow_module.RAINFLOW_VERSION,
             'infinite_crack_calculator': infinite.CALCULATOR_VERSION, 'through_wall_calculator': tw.CALCULATOR_VERSION, 'lbb_calculator': lbb_module.LBB_VERSION,
             'access_control': ACCESS_VERSION, 'run_report_template': RUN_REPORT_VERSION, 'report_qualification': QUALIFICATION_VERSION, 'rerun_comparison': RERUN_VERSION,
+            'review_record': REVIEW_VERSION, 'workspace_policy': POLICY_VERSION,
             'governing_source': dict(GOVERNING_SOURCE)}
 
 
@@ -631,13 +632,19 @@ def create_app(db_path=None, access=None):
         return []   # tool runs and studies carry no STEP flags yet (0.81.0 scope)
 
     @app.get('/api/reviews/{record_type}/{record_id}')
-    def reviews_for(record_type: str, record_id: str):
+    def reviews_for(record_type: str, record_id: str, http: Request):
         if record_type not in RECORD_TYPES or not store.record_exists(record_type, record_id):
             raise HTTPException(404, 'Record not found.')
         history = store.reviews(record_type, record_id)
         current = history[-1] if history else unreviewed()
+        # 0.98.0 (E-04): the independence rule in force and whether the signed-in account saved this record.
+        actor, author = actor_of(http), store.author_user_id(record_type, record_id)
+        rule = independence_rule(current_policy()['policy'])
+        independence = {'rule': rule, 'title': INDEPENDENCE_TITLES[rule], 'author_user_id': author, 'saved_by': store.saved_by(record_type, record_id),
+                        'self': bool(actor and author and actor['id'] == author), 'verifiable': bool(actor and author)}
         return {'record_type': record_type, 'record_id': record_id, 'current': current, 'history': history,
-                'open_flags': flags_for_record(record_type, record_id), 'states': list(STATES), 'dispositions': list(DISPOSITIONS), 'roles': list(ROLES)}
+                'open_flags': flags_for_record(record_type, record_id), 'states': list(STATES), 'dispositions': list(DISPOSITIONS), 'roles': list(ROLES),
+                'independence': independence}
 
     @app.post('/api/reviews/{record_type}/{record_id}', status_code=201)
     def add_review(record_type: str, record_id: str, request: ReviewCreate, http: Request):
@@ -646,6 +653,13 @@ def create_app(db_path=None, access=None):
         actor = actor_of(http)
         if actor and not may_review(actor['role'], request.state):
             raise HTTPException(403, f'A {actor["role"]} cannot record the outcome "{request.state}"; only an approver accepts, reviewers and approvers review or return.')
+        policy = current_policy()['policy']
+        history = store.reviews(record_type, record_id)
+        try:   # 0.98.0 (E-04): the account that saved the record cannot review or accept it; the stricter rule also needs a checker.
+            independence = check_independence(independence_rule(policy), request.state, actor, store.author_user_id(record_type, record_id),
+                                              history, policy.get('name', ''))
+        except ValueError as exc:
+            raise HTTPException(403, str(exc)) from exc
         flags = flags_for_record(record_type, record_id)
         if request.state == 'accepted' and record_type == 'assessment':
             message = acceptance_refusal(current_policy()['policy'], (load(record_id).get('context') or {}).get('basis') or {})
@@ -661,11 +675,11 @@ def create_app(db_path=None, access=None):
             raise HTTPException(422, str(exc)) from exc
         payload = {'state': request.state, 'reviewer_name': actor['display_name'] if actor else request.reviewer_name,
                    'reviewer_role': actor['role'] if actor else request.reviewer_role, 'notes': request.notes,
-                   'dispositions': dispositions, 'open_flags': [f['code'] for f in flags], 'review_version': '1.0.0'}
+                   'dispositions': dispositions, 'open_flags': [f['code'] for f in flags], 'independence': independence, 'review_version': REVIEW_VERSION}
         if actor:
             payload['user_id'] = actor['id']
         review = store.add_review(record_type, record_id, payload)
-        audit(http, 'review_added', record_type, record_id, state=request.state)
+        audit(http, 'review_added', record_type, record_id, state=request.state, independence=independence['rule'], independence_verified=independence['verified'])
         return review
 
     @app.get('/api/comments/{record_type}/{record_id}')

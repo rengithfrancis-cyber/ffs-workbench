@@ -1,4 +1,4 @@
-const {test,expect}=require('./fixtures.cjs');
+const {test,expect,runCurrent,tab,saveSnapshot}=require('./fixtures.cjs');
 const {request}=require('@playwright/test');
 
 // 0.97.0 (enterprise review E-01): in the accounts mode the browser shows only the sign-in dialog until a user signs in; no
@@ -61,4 +61,43 @@ test.describe('session check failure',()=>{
     await expect(page.locator('#signin-dialog')).toBeVisible();
     expect(calls.filter(p=>p!=='/api/auth/session')).toEqual([]);
   });
+});
+
+// 0.98.0 (enterprise review E-04): the account that saved a record cannot accept it; the review card says so before the attempt and
+// the server's refusal is shown inline. An evidence flag offers no "accepted as is" disposition.
+test.describe('review independence',()=>{
+// one rule only: Playwright reads a two-element array passed to test.use as a [value, options] pair
+test.use({expectedResourceErrors:[{pattern:'^/api/reviews/assessment/[^/]+$',code:'403'}]});
+test('the approver who saved a run cannot accept it, and evidence flags cannot be accepted as is',async({page})=>{
+  await page.goto('/');
+  await page.locator('#signin-username').fill('admin.one');await page.locator('#signin-password').fill(PASSWORD);
+  await Promise.all([page.waitForEvent('load'),page.locator('#signin-form button[type="submit"]').click()]);
+  await expect(page.locator('#home')).toBeVisible();await expect(page.locator('body')).toHaveAttribute('aria-busy','false');
+  await page.locator('#project-nav [data-example="sample-9-5"]').click();
+  await expect(page.locator('.results-row')).toBeVisible();
+  await runCurrent(page);
+  const saved=await saveSnapshot(page,'Run I saved myself');
+  await page.locator(`#history [data-snapshot="${saved.id}"]`).click();
+  await expect(page.locator('body')).toHaveAttribute('aria-busy','false');
+  await tab(page,'Basis & revisions');
+  await expect(page.locator('#review-independence')).toContainText('You saved this record');
+  await expect(page.locator('#review-independence')).toContainText('Test administrator (approver)');
+  // the evidence flags offer only "justified" or "needs change"; the confirmation flag (Lr cut-off entered) keeps "accepted as is"
+  const flagRows=page.locator('[data-dispo]');expect(await flagRows.count()).toBeGreaterThan(1);
+  await expect(page.locator('[data-dispo] option[value="accepted_as_is"]')).toHaveCount(1);
+  await expect(page.locator('[data-dispo="cutoff_entered"] option[value="accepted_as_is"]')).toHaveCount(1);
+  const n=await flagRows.count();
+  for(let i=0;i<n;i++){await flagRows.nth(i).selectOption('justified');}
+  const notes=page.locator('[data-dispo-note]');
+  for(let i=0;i<n;i++){await notes.nth(i).fill('Evidence stated for the browser check');}
+  await page.locator('#review-state').selectOption('accepted');
+  await page.locator('#review-submit').click();
+  await expect(page.locator('#review-error')).toContainText('You saved this record');
+  await expect(page.locator('#review-state-card .chip')).toContainText('UNREVIEWED');
+  // submitting for review is allowed; the event records that the rule does not apply to it
+  await page.locator('#review-state').selectOption('submitted');
+  await page.locator('#review-submit').click();
+  await expect(page.locator('#review-state-card .chip')).toContainText('SUBMITTED');
+  await expect(page.locator('#review-independence')).toContainText('Not applicable to a "submitted" event');
+});
 });

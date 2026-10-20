@@ -175,6 +175,7 @@ class PolicyDocument(BaseModel):
     save_with_open_flags: Literal['allow', 'block'] = 'allow'
     accept_with_open_comments: Literal['allow', 'block'] = 'allow'
     print_unaccepted: Literal['mark', 'block'] = 'mark'
+    review_independence: Literal['author_approver', 'author_checker_approver', 'none'] = 'author_approver'   # 0.98.0 (E-04)
     require_sign_in: bool = False
     notes: Annotated[str, StringConstraints(strip_whitespace=True, max_length=4000)] = ''
     procedure_steps: list['ProcedureStep'] = Field(default_factory=list, max_length=30)

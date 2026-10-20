@@ -363,6 +363,13 @@ class Store:
                              (record_type, record_id)).fetchone()
         return f"{row['actor']}, {row['at'][:16].replace('T', ' ')} UTC" if row else None
 
+    def author_user_id(self, record_type, record_id):
+        """0.98.0: the account that saved a record, or None for an open-workspace save or a record saved before 0.84.0."""
+        with self.connect() as db:
+            row = db.execute("SELECT user_id FROM audit_log WHERE record_type=? AND record_id=? AND action LIKE '%_saved' ORDER BY id LIMIT 1",
+                             (record_type, record_id)).fetchone()
+        return row['user_id'] if row else None
+
     # ---- comments (0.83.0)
     def comments(self, record_type, record_id):
         with self.connect() as db:

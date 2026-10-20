@@ -11,8 +11,9 @@ function expectedResourceError(message, location, allowed=[]) {
   if(/status of 422\b/.test(message))return true;
   let pathname;
   try {pathname=new URL(location).pathname;} catch {return false;}
-  const code=message.match(/status of (401|404|409)\b/)?.[1]||(/net::ERR_FAILED\b/.test(message)?'ERR_FAILED':null);
-  return code!==null&&allowed.some(rule=>rule.pathname===pathname&&rule.code===code);
+  const code=message.match(/status of (401|403|404|409)\b/)?.[1]||(/net::ERR_FAILED\b/.test(message)?'ERR_FAILED':null);
+  // a rule names an exact pathname or, for paths carrying a record id, a pattern string (0.98.0; options must be plain data)
+  return code!==null&&allowed.some(rule=>(rule.pattern?new RegExp(rule.pattern).test(pathname):rule.pathname===pathname)&&rule.code===code);
 }
 
 // One actual FastAPI process and temporary SQLite database per test. No running
