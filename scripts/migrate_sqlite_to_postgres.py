@@ -23,13 +23,18 @@ from backend.storage import SCHEMA_VERSION, Store  # noqa: E402
 
 # Parents before children, so every foreign key resolves as rows arrive; rowid order keeps a study's source ahead of its copy.
 TABLES = ('projects', 'project_archive', 'project_events', 'drafts', 'draft_revisions', 'assessments', 'studies', 'tool_runs',
-          'reviews', 'comments', 'users', 'sessions', 'audit_log', 'policies', 'library_items')
+          'reviews', 'comments', 'users', 'sessions', 'audit_log', 'policies', 'library_items', 'issuances', 'issuance_files')
 IDENTITY = {'project_events': 'id', 'audit_log': 'id', 'library_items': 'row_id'}
+
+
+def _plain(value):
+    """Binary columns (0.99.0 issuance_files.content) hash by their hex so SQLite bytes and PostgreSQL bytea compare equal."""
+    return {'__bytes__': bytes(value).hex()} if isinstance(value, (bytes, bytearray, memoryview)) else value
 
 
 def digest(rows):
     h = hashlib.sha256()
-    for row in sorted(json.dumps(list(r)) for r in rows):
+    for row in sorted(json.dumps([_plain(v) for v in r]) for r in rows):
         h.update(row.encode()); h.update(b'\n')
     return h.hexdigest()
 

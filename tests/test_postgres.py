@@ -61,7 +61,7 @@ class PostgresTests(unittest.TestCase):
         import psycopg
         for table in tables:
             message = APPEND_ONLY[table].rstrip('.')
-            column = 'at' if table in ('project_events', 'audit_log') else 'created_at'
+            column = 'at' if table in ('project_events', 'audit_log') else 'sha256' if table == 'issuance_files' else 'created_at'
             for sql in (f'UPDATE {table} SET {column} = {column}', f'DELETE FROM {table}', f'TRUNCATE {table} CASCADE'):
                 with self.subTest(sql=sql), self.assertRaisesRegex(psycopg.IntegrityError, message):
                     with store.connect() as db:
@@ -114,6 +114,17 @@ class PostgresTests(unittest.TestCase):
                                    ('/api/tool-runs', save_body('ring', client.post(ENDPOINTS['ring'], json=PAYLOADS['ring']).json(), run['project_id']))):
                     response = client.post(path, json=body)
                     self.assertEqual(response.status_code, 201, response.text)
+            # 0.99.0: an issuance with its stored package bytes, so the schema-11 tables travel too (written at the store with a complete
+            # payload; no acceptance is needed for the copy).
+            from backend.issuance import independence_statement, payload as issuance_payload
+            from backend.app import development_versions
+            body = issuance_payload(record_type='assessment', record_id=run['id'], record_label=run['name'], fingerprint=run.get('input_hash') or run['id'],
+                                    versions=development_versions(), template_version='test', acceptance={'accepted_sequence': 1, 'accepted_at': 'x', 'accepted_by': 'A',
+                                    'accepted_user_id': None, 'history_length': 1, 'independence': None}, policy_record={'policy': {'name': 'p'}, 'sequence': 1},
+                                    policy_checks=[], comments_summary={'count': 0, 'threads': 0, 'open': 0}, basis={}, actor=None, issuer_name='A', firm_reference='',
+                                    conclusion='other', conclusion_text='copy test', independence=independence_statement(None, None, 'none'))
+            body['pdf_note'] = None
+            Store(source).add_issuance('assessment', run['id'], body, {'html': b'<html>issued package bytes for the copy test</html>', 'pdf': b'%PDF-1.4 test'})
         fingerprint = hashlib.sha256(source.read_bytes()).hexdigest()
         migrate = runpy.run_path(str(ROOT/'scripts/migrate_sqlite_to_postgres.py'))['migrate']
         report = migrate(source, URL, self.schema)

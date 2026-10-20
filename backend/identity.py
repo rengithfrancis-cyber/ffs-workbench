@@ -20,7 +20,7 @@ SIGN_IN_WINDOW_MINUTES = 15
 ACCOUNT_FAILURE_LIMIT = 5
 CLIENT_FAILURE_LIMIT = 20
 _MUTATION_PREFIXES = ('/api/templates', '/api/studies', '/api/assessments', '/api/reviews/', '/api/comments/', '/api/tool-runs', '/api/projects',
-                      '/api/drafts', '/api/users', '/api/policy', '/api/library/')
+                      '/api/drafts', '/api/users', '/api/policy', '/api/library/', '/api/issuances/')
 _EXEMPT = ('/api/studies/preview', '/api/auth/login', '/api/auth/logout', '/api/policy/check')
 _EXEMPT_SUFFIXES = ('/strength',)
 

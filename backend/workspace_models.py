@@ -115,6 +115,18 @@ class ReviewCreate(BaseModel):
     dispositions: list[ReviewDisposition] = []
 
 
+class IssuanceCreate(BaseModel):
+    """An issuance of an accepted record (0.99.0, design §6): the engineer's conclusion, the firm reference and, when superseding an
+    earlier issuance, the reason. Append-only; the record itself is untouched. `issuer_name` is used only in an open workspace."""
+    model_config = ConfigDict(extra='forbid')
+    conclusion: Literal['fit_for_service', 'fit_with_conditions', 'not_fit', 'further_assessment', 'other']
+    conclusion_text: Annotated[str, StringConstraints(strip_whitespace=True, max_length=4000)] = ''
+    firm_reference: Annotated[str, StringConstraints(strip_whitespace=True, max_length=200)] = ''
+    issuer_name: Annotated[str, StringConstraints(strip_whitespace=True, max_length=120)] = ''
+    supersedes: Annotated[str, StringConstraints(strip_whitespace=True, max_length=64)] | None = None
+    supersede_reason: Annotated[str, StringConstraints(strip_whitespace=True, max_length=2000)] = ''
+
+
 class Provenance(BaseModel):
     model_config = ConfigDict(extra='forbid')
     source: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]

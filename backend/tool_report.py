@@ -11,9 +11,9 @@ import html
 import json
 
 from .report_qualification import qualification_table
-from .reports import comments_appendix, review_line
+from .reports import comments_appendix, issuance_line, review_line
 
-TOOL_REPORT_VERSION = '1.3.0'  # 1.3.0: source and method qualification block (0.96.1, E-03)
+TOOL_REPORT_VERSION = '1.4.0'  # 1.4.0: issuance line (0.99.0); 1.3.0: source and method qualification block (0.96.1, E-03)
 
 # Column captions for arrays of fixed-width numeric rows whose meaning the key makes clear.
 PAIR_HEADERS = {'stress_points': ('Position (distance from the cracked surface)', 'Stress'),
@@ -91,7 +91,7 @@ def _rows(mapping):
     return ''.join(out)
 
 
-def tool_run_report(record, review=None, comments=(), saved_by=None):
+def tool_run_report(record, review=None, comments=(), saved_by=None, issuance=None, rendition=None):
     result = record.get('result', {})
     request = record.get('request') or {}
     fad = result.get('fad')
@@ -127,7 +127,7 @@ ol.nest{{margin:0;padding-left:18px}} .na{{color:#8e8e93}} th.wide-key{{width:au
 .notes p{{margin:4px 0;color:#3a3a3c}} .mono{{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11.5px;white-space:pre-wrap;color:#6e6e73}}
 @media print{{body{{margin:0 auto}} .scroll{{overflow:visible}} td.wide td,td.wide th{{white-space:normal;font-size:9.5px}}}}
 </style></head><body>
-<h1>{_esc(record.get('title'))}</h1>{review_line(review, saved_by)}
+<h1>{_esc(record.get('title'))}</h1>{review_line(review, saved_by)}{issuance_line(issuance, rendition)}
 <p class="sub">Tool-run record · template {TOOL_REPORT_VERSION} · rendered from the stored record without recalculation.</p>
 <div class="caveat"><b>Disposition: not evaluated.</b> This record is a numerical tool result with its original scope;
 it is not a fitness-for-service assessment, an applicability determination or an engineering approval.</div>

@@ -24,7 +24,7 @@ from .review_flags import review_flags
 from .comments import appendix_html as comments_appendix, threads as comment_threads
 from .reviews import label as review_label, mark as review_mark, unreviewed as review_unreviewed
 
-ENGINEERING_REPORT_VERSION = '2.24.0'  # 2.24.0: source and method qualification band (0.96.1, E-03)
+ENGINEERING_REPORT_VERSION = '2.25.0'  # 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
 TOLERANCE = 1e-6
 
 # Page geometry (CSS px at 96 dpi): letter, 0.5 in margins → 7.5 in × 10 in printable.
@@ -3036,15 +3036,34 @@ def qualification_band(generated=None):
                 [(text(label), text(value)) for label, value in qualification_rows('engineering report', ENGINEERING_REPORT_VERSION, generated=generated)])
 
 
-def render_engineering_report(record, review=None, history=(), comments=(), saved_by=None, policy=None):
+def issuance_band(issuance):
+    """Issuance of the record (0.99.0, design §6): what the issued package is bound to; nothing recalculated."""
+    from .issuance import band_rows
+    return band('Issuance', [(text(label), text(value)) for label, value in band_rows(issuance)])
+
+
+def insert_issuance(blocks, issuance):
+    if issuance:
+        at = next((i for i, b in enumerate(blocks) if getattr(b, 'title', None) == 'Engineering Review'), None)
+        blocks.insert(at + 1 if at is not None else len(blocks), issuance_band(issuance))
+    return blocks
+
+
+def render_engineering_report(record, review=None, history=(), comments=(), saved_by=None, policy=None, issuance=None, rendition=None):
+    """`issuance` (0.99.0) prints the Issuance band and the ISSUED mark and fixes the generation time to the issuance; `rendition`
+    turns the mark into RENDITION (identical or differing) for a later print of an issued record."""
+    from .issuance import mark as issuance_mark
     blocks, _ = flaw_blocks(record, prototype=True)
     insert_review(blocks, review, history, saved_by, policy)
+    insert_issuance(blocks, issuance)
     insert_comments(blocks, comments)
-    blocks.append(qualification_band())
+    generated = (issuance['created_at'][:16].replace('T', ' ') + ' UTC') if issuance else None
+    blocks.append(qualification_band(generated))
     blocks.append(note(f'Engineering report template {ENGINEERING_REPORT_VERSION} · figures {FIGURE_VERSION}. '
                        'Rendered from the immutable saved run; no calculation was rerun.'))
     pages, _ = paginate([('flaw-1', f'Crack-Like Flaw #{text(record["name"])}', blocks)])
-    html, _ = render_pages(record['name'], pages, mark=review_mark(review))
+    footer = issuance_mark(issuance, rendition=rendition) if issuance else review_mark(review)
+    html, _ = render_pages(record['name'], pages, mark=footer)
     return report_document(record['name'] + ' · Engineering report', _toolbar() + html, extra_style=STYLE)
 
 
@@ -3064,7 +3083,7 @@ def _study_matches(study, record):
             and (case.get('fillet') or {}).get('restraint') == (request.get('fillet') or {}).get('restraint'))
 
 
-def render_project_report(project, runs, studies, *, versions=None, generated=None, reviews=None, comments=None):
+def render_project_report(project, runs, studies, *, versions=None, generated=None, reviews=None, comments=None, issuances=None):
     """Cover and contents, then one section per component, per draft (its latest run) and per saved study; paginated."""
     generated = generated or datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
     latest = {}
@@ -3121,6 +3140,7 @@ def render_project_report(project, runs, studies, *, versions=None, generated=No
              f'<dt>Generated</dt><dd>{text(generated)}</dd>'
              f'<dt>Software</dt><dd>FFS Workbench {text(versions.get("application", ""))} · engine {text(versions.get("engine", ""))} · '
              f'report template {ENGINEERING_REPORT_VERSION}</dd>'
+             f'<dt>Issued packages</dt><dd>{sum((issuances or {}).get(r["id"], 0) for r in flaws)} issued package(s) across the flaw records (0.99.0 issuances; superseded packages counted)</dd>'
              f'<dt>Engineering review</dt><dd>{accepted} of {len(flaws)} flaw records accepted'
              + (' — <span class="ok">all accepted</span>' if flaws and accepted == len(flaws) else ' — <span class="warn">unaccepted records print UNREVIEWED</span>' if flaws else '') + '</dd>'
              f'<dt>Status</dt><dd><span class="warn">Calculation record — not an equipment acceptance</span></dd></dl></div>')

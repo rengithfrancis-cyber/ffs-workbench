@@ -2,10 +2,10 @@
 from urllib.parse import quote
 
 from .report_qualification import qualification_table
-from .reports import calculation_evidence, comments_appendix, input_rows, number, report_document, review_line, table, text
+from .reports import calculation_evidence, comments_appendix, input_rows, issuance_line, number, report_document, review_line, table, text
 
 
-STUDY_REPORT_VERSION = '1.2.0'  # 1.2.0: source and method qualification block (0.96.1, E-03)
+STUDY_REPORT_VERSION = '1.3.0'  # 1.3.0: issuance line (0.99.0); 1.2.0: source and method qualification block (0.96.1, E-03)
 STUDY_STYLE = '''
 .study-overview{table-layout:fixed}.study-overview th:first-child{width:28%}
 .study-case{border-top:2px solid #9db8aa;margin-top:40px;padding-top:12px}
@@ -59,7 +59,7 @@ def _extremum(observation, *, position=False):
     return f"{number(observation['value'])} — {observation['label']} ({observation['case_id']}{point})"
 
 
-def render_study_report(record, review=None, comments=(), saved_by=None):
+def render_study_report(record, review=None, comments=(), saved_by=None, issuance=None, rendition=None):
     preview = record['preview']
     paired = _paired_cases(preview)
     summary = preview['summary']
@@ -126,7 +126,7 @@ def render_study_report(record, review=None, comments=(), saved_by=None):
         limitations.append(f'<li>{prefix}{text(limitation)}</li>')
     url = '/api/studies/' + quote(record['id'], safe='')
     body = f'''<div class="toolbar"><a href="/">Back to workspace</a> · <a href="{text(url)}" target="_blank" rel="noopener">Exact archived JSON</a> · Use your browser’s Print / Save as PDF command.</div>
-<p class="eyebrow">FFS WORKBENCH / SAVED IMMUTABLE STUDY</p><h1>{text(preview['name'])}</h1>{review_line(review, saved_by)}
+<p class="eyebrow">FFS WORKBENCH / SAVED IMMUTABLE STUDY</p><h1>{text(preview['name'])}</h1>{review_line(review, saved_by)}{issuance_line(issuance, rendition)}
 <p class="notice"><strong>Partial numerical study — fitness-for-service acceptance NOT EVALUATED.</strong><br>
 Only the explicitly supplied cases were evaluated. This report does not determine a governing engineering case, safe operating limit, maximum acceptable flaw or remaining life.</p>
 <h2>Study provenance</h2>{table(('Field', 'Recorded value'), metadata)}

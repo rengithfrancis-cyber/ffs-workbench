@@ -1,3 +1,5 @@
+import hashlib
+from uuid import uuid4
 import os
 from pathlib import Path
 from typing import Literal
@@ -37,7 +39,7 @@ from .engineering_report import ENGINEERING_REPORT_VERSION, render_engineering_r
 from .figures import BASE_COLOR, FIGURE_VERSION, fad_chart, figure_payload, selection as figure_selection
 from .reports import RUN_REPORT_VERSION, render_report
 from .report_qualification import QUALIFICATION_VERSION
-from .study_reports import render_study_report
+from .study_reports import render_study_report, STUDY_REPORT_VERSION
 from .saved_studies import ARCHIVE_VERSION, SaveStudyRequest, save_study
 from .tool_runs import SaveToolRunRequest, TOOL_RUN_VERSION, save_tool_run, with_fingerprint
 from .tool_report import TOOL_REPORT_VERSION, tool_run_report
@@ -45,11 +47,12 @@ from .access import ACCESS_VERSION, LOCAL_ONLY, LOOPBACK_HOSTS, MODES as ACCESS_
 from .db import is_postgres_url, with_password
 from .templates import KIND as TEMPLATE_KIND, build as build_template
 from .storage import SCHEMA_VERSION, RecordNotFound, RevisionConflict, Store
+from .issuance import ISSUANCE_VERSION, MAX_PACKAGE_BYTES, CONCLUSIONS as ISSUANCE_CONCLUSIONS, CONCLUSION_TITLES, check_issuable as issuance_check, independence_statement as issuance_independence, payload as issuance_payload, with_supersession, now as now_iso
 from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_study
-from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate
+from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate, IssuanceCreate
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.98.18'
+APP_VERSION = '0.99.0'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
@@ -62,7 +65,7 @@ def development_versions():
             'coa_calculator': coa.COA_VERSION, 'stress_analysis_calculator': stress_analysis_module.STRESS_ANALYSIS_VERSION, 'crack_growth_calculator': growth.GROWTH_VERSION, 'rainflow_counter': rainflow_module.RAINFLOW_VERSION,
             'infinite_crack_calculator': infinite.CALCULATOR_VERSION, 'through_wall_calculator': tw.CALCULATOR_VERSION, 'longitudinal_crack_calculator': longitudinal_module.CALCULATOR_VERSION, 'charpy_toughness_calculator': charpy_module.CHARPY_VERSION, 'toughness_estimation_calculator': estimation_module.ESTIMATION_VERSION, 'growth_laws_calculator': laws_module.LAWS_VERSION, 'lbb_calculator': lbb_module.LBB_VERSION,
             'access_control': ACCESS_VERSION, 'run_report_template': RUN_REPORT_VERSION, 'report_qualification': QUALIFICATION_VERSION, 'rerun_comparison': RERUN_VERSION,
-            'review_record': REVIEW_VERSION, 'workspace_policy': POLICY_VERSION,
+            'review_record': REVIEW_VERSION, 'workspace_policy': POLICY_VERSION, 'issuance_record': ISSUANCE_VERSION,
             'governing_source': dict(GOVERNING_SOURCE)}
 
 
@@ -628,11 +631,13 @@ def create_app(db_path=None, access=None):
         return store.study(study_id)
 
     @app.get('/api/studies/{study_id}/report', response_class=HTMLResponse)
-    def saved_study_report(study_id: str):
+    def saved_study_report(study_id: str, issuance: str | None = None):
         record = store.study(study_id)
         report_policy('study', study_id, store.current_review('study', study_id))
         try:
-            return HTMLResponse(render_study_report(record, review=store.current_review('study', study_id), comments=store.comments('study', study_id), saved_by=store.saved_by('study', study_id)), headers=REPORT_HEADERS)
+            iss, rendition = issuance_for('study', study_id, issuance)
+            return HTMLResponse(render_study_report(record, review=store.current_review('study', study_id), comments=store.comments('study', study_id),
+                                                    saved_by=store.saved_by('study', study_id), issuance=iss, rendition=rendition), headers=REPORT_HEADERS)
         except ValueError as exc:
             raise HTTPException(409, str(exc)) from exc
 
@@ -768,19 +773,149 @@ def create_app(db_path=None, access=None):
         calc = validated_calculation(request.calculation)
         return {'review_flags': review_flags(calc.model_dump(), request.basis or {}), 'record_version': '1.0.0'}
 
+    # ---- Issuance (0.99.0, review-and-issuance design §6, EDR-H39) ----
+    def render_package(record_type, record_id, issuance, rendition=None):
+        """The package HTML of a record as issued (`rendition` None) or as a later print of it."""
+        review, comments, saved_by = store.current_review(record_type, record_id), store.comments(record_type, record_id), store.saved_by(record_type, record_id)
+        if record_type == 'assessment':
+            record = load(record_id)
+            policy = {**policy_checks(record.get('request') or {}, (record.get('context') or {}).get('basis') or {}), 'print_unaccepted': current_policy()['policy'].get('print_unaccepted')}
+            return render_engineering_report(record, review=review, history=store.reviews(record_type, record_id), comments=comments, saved_by=saved_by,
+                                             policy=policy, issuance=issuance, rendition=rendition)
+        if record_type == 'tool_run':
+            return tool_run_report(store.tool_run(record_id), review=review, comments=comments, saved_by=saved_by, issuance=issuance, rendition=rendition)
+        return render_study_report(store.study(record_id), review=review, comments=comments, saved_by=saved_by, issuance=issuance, rendition=rendition)
+
+    def issuance_for(record_type, record_id, issuance_id=None):
+        """(issuance with supersession, rendition check) for the latest issuance of a record, or for `issuance_id`; (None, None) when none."""
+        rows = with_supersession(store.issuances(record_type, record_id))
+        if not rows:
+            return None, None
+        if issuance_id is not None:
+            chosen = next((r for r in rows if r['id'] == issuance_id), None)
+            if chosen is None:
+                raise HTTPException(404, 'Issuance not found for this record.')
+        else:
+            chosen = rows[-1]
+        as_issued = render_package(record_type, record_id, {**chosen, 'superseded_by': None}).encode('utf-8')
+        identical = hashlib.sha256(as_issued).hexdigest() == chosen['html_sha256']
+        return chosen, {'identical': identical, 'issued_sha256': chosen['html_sha256'], 'rendered_sha256': hashlib.sha256(as_issued).hexdigest(),
+                        'statement': ('A re-render of the issued package under the current template, policy and data is byte-identical to the issued package.' if identical
+                                      else 'A re-render of the issued package differs from the issued bytes: the template, the policy revision or the stored data changed after issuance.')}
+
+    def record_fingerprint(record_type, record_id):
+        if record_type == 'assessment':
+            return load(record_id)['result']['input_hash']
+        if record_type == 'tool_run':
+            rec = store.tool_run(record_id)
+            return rec.get('fingerprint') or (rec.get('result') or {}).get('fingerprint') or rec.get('save_request_hash')
+        rec = store.study(record_id)
+        return (rec.get('preview') or {}).get('fingerprint') or rec.get('save_request_hash')
+
+    def record_label(record_type, record_id):
+        if record_type == 'assessment':
+            return load(record_id)['name']
+        if record_type == 'tool_run':
+            return store.tool_run(record_id).get('title')
+        return store.study(record_id)['preview']['name']
+
+    def record_basis(record_type, record_id):
+        if record_type == 'assessment':
+            return (load(record_id).get('context') or {}).get('basis') or {}
+        return {}
+
+    def record_template(record_type):
+        return {'assessment': ENGINEERING_REPORT_VERSION, 'tool_run': TOOL_REPORT_VERSION, 'study': STUDY_REPORT_VERSION}[record_type]
+
+    @app.get('/api/issuances/{record_type}/{record_id}')
+    def issuances_for(record_type: str, record_id: str):
+        if record_type not in RECORD_TYPES or not store.record_exists(record_type, record_id):
+            raise HTTPException(404, 'Record not found.')
+        rows = with_supersession(store.issuances(record_type, record_id))
+        latest, rendition = issuance_for(record_type, record_id) if rows else (None, None)
+        return {'record_type': record_type, 'record_id': record_id, 'issuances': rows, 'current': latest, 'rendition': rendition,
+                'conclusions': [{'code': c, 'title': CONCLUSION_TITLES[c]} for c in ISSUANCE_CONCLUSIONS], 'issuance_version': ISSUANCE_VERSION}
+
+    @app.post('/api/issuances/{record_type}/{record_id}', status_code=201)
+    def add_issuance(record_type: str, record_id: str, request: IssuanceCreate, http: Request):
+        if record_type not in RECORD_TYPES or not store.record_exists(record_type, record_id):
+            raise HTTPException(404, 'Record not found.')
+        actor = actor_of(http)
+        if actor is None and not request.issuer_name:
+            raise HTTPException(422, 'An open workspace needs the issuer name.')
+        policy_record = current_policy()
+        policy = policy_record['policy']
+        rule = independence_rule(policy)
+        review, history = store.current_review(record_type, record_id), store.reviews(record_type, record_id)
+        comments_summary = comment_summary(store.comments(record_type, record_id))
+        try:
+            acceptance = issuance_check(review, history, actor, store.author_user_id(record_type, record_id), rule, policy, comments_summary)
+        except ValueError as exc:
+            status = 409 if 'Only an accepted' in str(exc) else 403 if ('cannot issue' in str(exc) or 'You saved' in str(exc)) else 422
+            raise HTTPException(status, str(exc)) from exc
+        rows = store.issuances(record_type, record_id)
+        if request.supersedes is not None:
+            if not any(r['id'] == request.supersedes for r in rows):
+                raise HTTPException(404, 'The issuance to supersede does not belong to this record.')
+            if not request.supersede_reason:
+                raise HTTPException(422, 'Superseding an issuance needs the reason.')
+        elif rows:
+            raise HTTPException(422, 'This record already has an issuance; name it in "supersedes" with the reason to issue again.')
+        basis = record_basis(record_type, record_id)
+        checks = policy_checks(load(record_id).get('request') or {}, basis)['checks'] if record_type == 'assessment' else []
+        issuance_id, created_at = str(uuid4()), now_iso()
+        body = issuance_payload(record_type=record_type, record_id=record_id, record_label=record_label(record_type, record_id), fingerprint=record_fingerprint(record_type, record_id),
+                                versions=development_versions(), template_version=record_template(record_type), acceptance=acceptance, policy_record=policy_record,
+                                policy_checks=checks, comments_summary=comments_summary, basis=basis, actor=actor, issuer_name=actor['display_name'] if actor else request.issuer_name,
+                                firm_reference=request.firm_reference, conclusion=request.conclusion, conclusion_text=request.conclusion_text,
+                                independence=issuance_independence(actor, store.author_user_id(record_type, record_id), rule),
+                                supersedes=request.supersedes, supersede_reason=request.supersede_reason)
+        body.update(id=issuance_id, created_at=created_at)
+        html = render_package(record_type, record_id, {**body, 'superseded_by': None}).encode('utf-8')
+        files = {'html': html}
+        try:
+            files['pdf'] = html_to_pdf(html.decode('utf-8'))
+            body['pdf_note'] = None
+        except PdfUnavailable as exc:
+            body['pdf_note'] = str(exc)
+        body['pdf_sha256'] = hashlib.sha256(files['pdf']).hexdigest() if 'pdf' in files else None
+        if sum(len(v) for v in files.values()) > MAX_PACKAGE_BYTES:
+            raise HTTPException(413, 'The issued package exceeds the stored-package size limit.')
+        row = store.add_issuance(record_type, record_id, body, files, audit=save_audit(http, 'issuance_created', issuance_id=issuance_id, conclusion=request.conclusion,
+                                                                                       supersedes=request.supersedes, independence=body['independence']['statement']))
+        return {**row, 'superseded_by': None, 'current': True}
+
+    @app.get('/api/issued/{issuance_id}/package.html', response_class=HTMLResponse)
+    def issuance_package_html(issuance_id: str):
+        stored = store.issuance_file(issuance_id, 'html')
+        if stored is None:
+            raise HTTPException(404, 'Issuance not found.')
+        return Response(content=stored[1], media_type='text/html; charset=utf-8', headers={**REPORT_HEADERS, 'X-Issuance-SHA256': stored[0]})
+
+    @app.get('/api/issued/{issuance_id}/package.pdf')
+    def issuance_package_pdf(issuance_id: str):
+        stored = store.issuance_file(issuance_id, 'pdf')
+        if stored is None:
+            raise HTTPException(404, 'No PDF was produced for this issuance (the renderer was unavailable at issuance), or the issuance does not exist.')
+        return Response(content=stored[1], media_type='application/pdf', headers={'Content-Disposition': f'inline; filename="issued-{issuance_id[:8]}.pdf"',
+                                                                                 'X-Content-Type-Options': 'nosniff', 'X-Issuance-SHA256': stored[0]})
+
     @app.get('/api/assessments/{assessment_id}/report', response_class=HTMLResponse)
-    def report(assessment_id: str):
+    def report(assessment_id: str, issuance: str | None = None):
         report_policy('assessment', assessment_id, store.current_review('assessment', assessment_id))
-        return HTMLResponse(render_report(load(assessment_id), review=store.current_review('assessment', assessment_id), comments=store.comments('assessment', assessment_id), saved_by=store.saved_by('assessment', assessment_id)), headers=REPORT_HEADERS)
+        iss, rendition = issuance_for('assessment', assessment_id, issuance)
+        return HTMLResponse(render_report(load(assessment_id), review=store.current_review('assessment', assessment_id), comments=store.comments('assessment', assessment_id),
+                                          saved_by=store.saved_by('assessment', assessment_id), issuance=iss, rendition=rendition), headers=REPORT_HEADERS)
 
     @app.get('/api/assessments/{assessment_id}/engineering-report', response_class=HTMLResponse)
-    def engineering_report(assessment_id: str):
+    def engineering_report(assessment_id: str, issuance: str | None = None):
         record = load(assessment_id)
         review = store.current_review('assessment', assessment_id)
         rec = report_policy('assessment', assessment_id, review)
         policy = {**policy_checks(record.get('request') or {}, (record.get('context') or {}).get('basis') or {}), 'print_unaccepted': rec['policy']['print_unaccepted']}
+        iss, rendition = issuance_for('assessment', assessment_id, issuance)
         return HTMLResponse(render_engineering_report(record, review=review, history=store.reviews('assessment', assessment_id), comments=store.comments('assessment', assessment_id),
-                                                      saved_by=store.saved_by('assessment', assessment_id), policy=policy), headers=REPORT_HEADERS)
+                                                      saved_by=store.saved_by('assessment', assessment_id), policy=policy, issuance=iss, rendition=rendition), headers=REPORT_HEADERS)
 
     @app.post('/api/circumferential-crack')
     def circumferential_crack(request: CircumferentialRequest):
@@ -1050,9 +1185,11 @@ def create_app(db_path=None, access=None):
         return store.tool_run(run_id)
 
     @app.get('/api/tool-runs/{run_id}/report', response_class=HTMLResponse)
-    def saved_tool_run_report(run_id: str):
+    def saved_tool_run_report(run_id: str, issuance: str | None = None):
         report_policy('tool_run', run_id, store.current_review('tool_run', run_id))
-        return HTMLResponse(tool_run_report(store.tool_run(run_id), review=store.current_review('tool_run', run_id), comments=store.comments('tool_run', run_id), saved_by=store.saved_by('tool_run', run_id)), headers=REPORT_HEADERS)
+        iss, rendition = issuance_for('tool_run', run_id, issuance)
+        return HTMLResponse(tool_run_report(store.tool_run(run_id), review=store.current_review('tool_run', run_id), comments=store.comments('tool_run', run_id),
+                                            saved_by=store.saved_by('tool_run', run_id), issuance=iss, rendition=rendition), headers=REPORT_HEADERS)
 
     @app.post('/api/primary-profile')
     def primary_profile(request: PrimaryProfileRequest):
@@ -1137,7 +1274,7 @@ def create_app(db_path=None, access=None):
             for r in runs:
                 report_policy('assessment', r['id'], store.current_review('assessment', r['id']))
             html = render_project_report(project, runs, studies, versions=development_versions(), reviews={r['id']: store.current_review('assessment', r['id']) for r in runs},
-                                         comments={r['id']: store.comments('assessment', r['id']) for r in runs})
+                                         comments={r['id']: store.comments('assessment', r['id']) for r in runs}, issuances=store.issuance_counts('assessment', [r['id'] for r in runs]))
         except ValueError as exc:
             raise HTTPException(409, str(exc)) from exc
         return HTMLResponse(html, headers=REPORT_HEADERS)

@@ -109,7 +109,7 @@ Proposal:
 **Decision for the PEs (D-4).** Do tool runs (single-calculator records) need the same review as an assessment, or a lighter
 "checked" state? Today they take the full state machine.
 
-## 6. Issuance — proposed, not implemented
+## 6. Issuance — implemented in 0.99.0 ([ISSUANCE_0990_INCREMENT.md](ISSUANCE_0990_INCREMENT.md), EDR-H39; D-5–D-8 applied provisionally, pending the PEs)
 
 An **issuance** fixes a deliverable. It is an append-only row bound to everything that produced it:
 
@@ -156,6 +156,6 @@ in an open workspace is not verified and the report says so.
 | **0.98.0 (done)**, 0.98.1 fixes R-06/R-07 ([REVIEW_FIXES_0981_INCREMENT.md](REVIEW_FIXES_0981_INCREMENT.md)) | Independence rule with three options, default author–approver; evidence flags cannot be accepted as is; independence recorded on every event and printed | `tests/test_review_independence.py`, `tests/test_reviews.py`, browser `access.spec.cjs`; manifest `docs/evidence/reviewindep-0980.json` |
 | 0.98.3 | PE decisions D-1–D-4 applied: flag kinds confirmed or changed; study and tool-run flags (§5 items 1–3); optional basis on tool runs and studies (schema 11, additive) | Focused tests per record type; demo exemplar rule unchanged |
 | 0.98.4 | Administrator role separate from engineering approver (with [FIRM_ACCESS_DESIGN.md](FIRM_ACCESS_DESIGN.md) §4) | Access matrix regenerated; role tests |
-| 0.99.0 | Issuance (§6) with stored bytes, supersession and the ISSUED / RENDITION / SUPERSEDED marks; project report lists issuances | Byte-identity tests across HTML and PDF; policy-freeze tests; independent review requested |
+| **0.99.0 (done)** | Issuance (§6) with stored bytes, supersession and the ISSUED / RENDITION / SUPERSEDED marks; project report lists issuances | `tests/test_issuance.py` (byte identity of the served package, rendition after a policy revision, supersession, refusals), browser `issuance.spec.cjs`; manifest `docs/evidence/issuance-0990.json`; independent review requested |
 
 Codex is asked to review each increment; the PEs are asked to confirm D-1–D-8 in the first working session.

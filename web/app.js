@@ -1491,6 +1491,7 @@ async function refreshReviewCard() {
     host.innerHTML=`<div class="card" id="review-state-card"><div class="card-head"><h2>Engineering review</h2><span class="chip ${cur.state==='accepted'?'':'amber'}">${esc((REVIEW_STATE_LABEL[cur.state]||cur.state).toUpperCase())}</span></div><div class="card-body basis-form">
       <p class="plain-note">${cur.state==='accepted'?`Accepted by ${esc(cur.reviewer_name)} (${esc(cur.reviewer_role)}) on ${esc(String(cur.created_at).slice(0,10))}. Reports print the acceptance in the footer; the application's disposition stays "not evaluated".`:'No accepted review: reports print UNREVIEWED in the footer until a reviewer accepts the record. Reviews are appended; the record never changes.'}</p>${indNote}
       ${history?`<h3 class="section-title">History</h3><ul class="review-history">${history}</ul>`:''}
+      <div id="issuance-block" data-type="${esc(type)}" data-id="${esc(id)}" data-accepted="${cur.state==='accepted'?'1':''}"></div>
       <h3 class="section-title">Add a review event</h3><div class="field-grid">
         <div><label for="review-state">Outcome</label><select id="review-state">${['submitted','reviewed','returned','accepted'].map(v=>`<option value="${v}" ${draft.state===v?'selected':''}>${esc(REVIEW_STATE_LABEL[v])}</option>`).join('')}</select></div>
         ${actorFields('review')||`<div><label for="review-role">Reviewer role</label><select id="review-role">${['author','reviewer','approver','other'].map(v=>`<option value="${v}" ${draft.reviewer_role===v?'selected':''}>${esc(v)}</option>`).join('')}</select></div>
@@ -1504,10 +1505,43 @@ async function refreshReviewCard() {
     if($('#review-name'))$('#review-name').oninput=e=>{draft.reviewer_name=e.target.value;};$('#review-notes').oninput=e=>{draft.notes=e.target.value;};
     host.querySelectorAll('[data-dispo]').forEach(el=>el.onchange=()=>{draft.dispositions[el.dataset.dispo]={...(draft.dispositions[el.dataset.dispo]||{}),disposition:el.value};});
     host.querySelectorAll('[data-dispo-note]').forEach(el=>el.oninput=()=>{draft.dispositions[el.dataset.dispoNote]={...(draft.dispositions[el.dataset.dispoNote]||{}),note:el.value};});
+    refreshIssuanceBlock();
     $('#review-submit').onclick=async()=>{
       const dispositions=Object.entries(draft.dispositions).filter(([,d])=>d.disposition).map(([code,d])=>({code,disposition:d.disposition,note:d.note||''}));
       try{await api(`/api/reviews/${type}/${id}`,{method:'POST',body:JSON.stringify({state:draft.state,reviewer_name:draft.reviewer_name,reviewer_role:draft.reviewer_role,notes:draft.notes,dispositions})});state.reviewDraft=null;status('Review recorded');if(type==='assessment')await refreshWorkspace();refreshReviewCard();}
       catch(e){$('#review-error').textContent=e.message||String(e);}
+    };
+  }catch(e){host.innerHTML='';}
+}
+async function refreshIssuanceBlock(){
+  const host=$('#issuance-block');if(!host||!host.dataset)return;
+  const type=host.dataset.type,id=host.dataset.id,accepted=!!host.dataset.accepted;
+  try{
+    const r=await api(`/api/issuances/${type}/${id}`);
+    const rows=(r.issuances||[]).slice().reverse();
+    const list=rows.length?`<ul class="review-history" id="issuance-list">${rows.map(i=>`<li><b>${i.superseded_by?'SUPERSEDED':'ISSUED'} ${esc(i.id.slice(0,8).toUpperCase())}</b> · ${esc(i.conclusion_title)} · ${esc(i.issuer_name)} (${esc(i.issuer_role)}) · ${esc(String(i.created_at).slice(0,19).replace('T',' '))} UTC${i.firm_reference?` · ref ${esc(i.firm_reference)}`:''}${i.supersedes?`<br><small>supersedes ${esc(i.supersedes.slice(0,8).toUpperCase())}: ${esc(i.supersede_reason||'')}</small>`:''}<br><small>HTML SHA-256 ${esc(i.html_sha256.slice(0,16))}… ${i.pdf_sha256?`· PDF ${esc(i.pdf_sha256.slice(0,16))}…`:'· no PDF at issuance'}</small><br><a href="/api/issued/${encodeURIComponent(i.id)}/package.html" target="_blank" rel="noopener">Issued package ↗</a>${i.pdf_sha256?` · <a href="/api/issued/${encodeURIComponent(i.id)}/package.pdf" target="_blank" rel="noopener">PDF ↓</a>`:''}</li>`).join('')}</ul>`:'';
+    const rend=r.rendition?`<p class="plain-note" id="issuance-rendition">${r.rendition.identical?'A print of this record today is byte-identical to the issued package (RENDITION, identical).':'A print of this record today differs from the issued package (template, policy revision or data changed); the issued bytes are unchanged.'}</p>`:'';
+    const draft=state.issuanceDraft&&state.issuanceDraft.id===id?state.issuanceDraft:{id,conclusion:'fit_with_conditions',conclusion_text:'',firm_reference:'',issuer_name:'',supersede_reason:''};
+    state.issuanceDraft=draft;const current=r.current;const actor=state.session&&state.session.user;
+    const form=accepted?`<h3 class="section-title">${current?'Issue again (supersedes the current package)':'Issue the package'}</h3><div class="field-grid">
+      <div><label for="issuance-conclusion">Engineer's conclusion</label><select id="issuance-conclusion">${(r.conclusions||[]).map(c=>`<option value="${esc(c.code)}" ${draft.conclusion===c.code?'selected':''}>${esc(c.title)}</option>`).join('')}</select></div>
+      <div><label for="issuance-ref">Firm reference</label><input id="issuance-ref" maxlength="200" value="${esc(draft.firm_reference)}"></div>
+      <div class="wide"><label for="issuance-text">Conclusion text (printed verbatim as the engineer's statement)</label><textarea id="issuance-text" rows="2" maxlength="4000">${esc(draft.conclusion_text)}</textarea></div>
+      ${actor?'':`<div class="wide"><label for="issuance-issuer">Issuer name (open workspace: recorded as typed, not verifiable)</label><input id="issuance-issuer" maxlength="120" value="${esc(draft.issuer_name)}"></div>`}
+      ${current?`<div class="wide"><label for="issuance-reason">Reason for superseding ${esc(current.id.slice(0,8).toUpperCase())}</label><input id="issuance-reason" maxlength="2000" value="${esc(draft.supersede_reason)}"></div>`:''}
+      <div class="wide method-actions"><button type="button" class="button primary" id="issuance-submit">Issue package</button><span id="issuance-error" class="field-help"></span></div></div>
+      <p class="field-help">An issuance binds the record, engine, source, template, review, policy and comments to stored package bytes; the application's disposition stays "not evaluated" and the conclusion is the engineer's.</p>`
+      :'<p class="plain-note">Issuance needs an accepted record (design §6).</p>';
+    host.innerHTML=`<h3 class="section-title">Issuance</h3>${list||'<p class="plain-note">No issued package yet.</p>'}${rend}${form}`;
+    if($('#issuance-conclusion'))$('#issuance-conclusion').onchange=e=>{draft.conclusion=e.target.value;};
+    if($('#issuance-ref'))$('#issuance-ref').oninput=e=>{draft.firm_reference=e.target.value;};
+    if($('#issuance-text'))$('#issuance-text').oninput=e=>{draft.conclusion_text=e.target.value;};
+    if($('#issuance-issuer'))$('#issuance-issuer').oninput=e=>{draft.issuer_name=e.target.value;};
+    if($('#issuance-reason'))$('#issuance-reason').oninput=e=>{draft.supersede_reason=e.target.value;};
+    if($('#issuance-submit'))$('#issuance-submit').onclick=async()=>{
+      const body={conclusion:draft.conclusion,conclusion_text:draft.conclusion_text,firm_reference:draft.firm_reference,...(actor?{}:{issuer_name:draft.issuer_name}),...(current?{supersedes:current.id,supersede_reason:draft.supersede_reason}:{})};
+      try{await api(`/api/issuances/${type}/${id}`,{method:'POST',body:JSON.stringify(body)});state.issuanceDraft=null;status('Package issued');refreshIssuanceBlock();}
+      catch(e){$('#issuance-error').textContent=e.message||String(e);}
     };
   }catch(e){host.innerHTML='';}
 }

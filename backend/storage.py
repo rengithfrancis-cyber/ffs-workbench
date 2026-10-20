@@ -1,4 +1,5 @@
 """Workspace store: SQLite (a local file) or PostgreSQL (a URL, 0.93.0). Existing v0.1 snapshots migrate without rewriting payloads."""
+import hashlib
 import json
 import sqlite3
 from contextlib import contextmanager
@@ -8,7 +9,7 @@ from uuid import uuid4
 
 from .db import is_postgres_url, postgres_connection, redact
 
-SCHEMA_VERSION = 10
+SCHEMA_VERSION = 11
 
 
 def now():
@@ -30,7 +31,8 @@ class RecordNotFound(Exception):
 APPEND_ONLY = {
     'project_events': 'Project events are append-only.', 'studies': 'Saved studies are immutable.', 'tool_runs': 'Saved tool runs are immutable.',
     'reviews': 'Reviews are append-only.', 'comments': 'Comments are append-only.', 'audit_log': 'The audit log is append-only.',
-    'policies': 'Policy revisions are append-only.', 'library_items': 'Library revisions are append-only.'}
+    'policies': 'Policy revisions are append-only.', 'library_items': 'Library revisions are append-only.',
+    'issuances': 'Issuances are append-only.', 'issuance_files': 'Issued package bytes are immutable.'}
 
 # PostgreSQL schema 10 (0.93.0): the same tables, columns, keys and indexes as SQLite schema 10. Timestamps and payloads stay TEXT so
 # records, their ordering and their hashes are identical in both; SQLite AUTOINCREMENT keys become identity columns.
@@ -76,7 +78,19 @@ POSTGRES_SCHEMA = [
         BEGIN RAISE EXCEPTION '%', TG_ARGV[0] USING ERRCODE = 'integrity_constraint_violation'; END $$''',
 ] + [f"CREATE TRIGGER {table}_no_{op.lower()} BEFORE {op} ON {table} FOR EACH {'STATEMENT' if op == 'TRUNCATE' else 'ROW'} "
      f"EXECUTE FUNCTION ffs_refuse_change('{message}')"
-     for table, message in APPEND_ONLY.items() for op in ('UPDATE', 'DELETE', 'TRUNCATE')]
+     for table, message in APPEND_ONLY.items() if table not in ('issuances', 'issuance_files') for op in ('UPDATE', 'DELETE', 'TRUNCATE')]
+# Schema 11 (0.99.0): issuances of reviewed records and the bytes of their packages. Additive only; applied to fresh databases and
+# as the migration of a schema-10 PostgreSQL workspace.
+POSTGRES_SCHEMA_11 = [
+    '''CREATE TABLE issuances (id TEXT PRIMARY KEY, record_type TEXT NOT NULL, record_id TEXT NOT NULL, sequence INTEGER NOT NULL,
+        created_at TEXT NOT NULL, payload TEXT NOT NULL)''',
+    'CREATE INDEX issuances_record_idx ON issuances(record_type, record_id, sequence)',
+    '''CREATE TABLE issuance_files (issuance_id TEXT NOT NULL REFERENCES issuances(id), kind TEXT NOT NULL, sha256 TEXT NOT NULL,
+        size INTEGER NOT NULL, content BYTEA NOT NULL, PRIMARY KEY (issuance_id, kind))''',
+] + [f"CREATE TRIGGER {table}_no_{op.lower()} BEFORE {op} ON {table} FOR EACH {'STATEMENT' if op == 'TRUNCATE' else 'ROW'} "
+     f"EXECUTE FUNCTION ffs_refuse_change('{APPEND_ONLY[table]}')"
+     for table in ('issuances', 'issuance_files') for op in ('UPDATE', 'DELETE', 'TRUNCATE')]
+POSTGRES_SCHEMA = POSTGRES_SCHEMA + POSTGRES_SCHEMA_11
 
 
 class Store:
@@ -166,6 +180,18 @@ class Store:
             for operation in ('UPDATE', 'DELETE'):
                 db.execute(f'''CREATE TRIGGER IF NOT EXISTS library_items_no_{operation.lower()} BEFORE {operation} ON library_items
                     BEGIN SELECT RAISE(ABORT, 'Library revisions are append-only.'); END''')
+            # Schema 11 (0.99.0): issuances of reviewed records and the bytes of their packages (append-only; design §6). Additive only.
+            db.execute('''CREATE TABLE IF NOT EXISTS issuances (
+                id TEXT PRIMARY KEY, record_type TEXT NOT NULL, record_id TEXT NOT NULL, sequence INTEGER NOT NULL,
+                created_at TEXT NOT NULL, payload TEXT NOT NULL)''')
+            db.execute('CREATE INDEX IF NOT EXISTS issuances_record_idx ON issuances(record_type, record_id, sequence)')
+            db.execute('''CREATE TABLE IF NOT EXISTS issuance_files (
+                issuance_id TEXT NOT NULL REFERENCES issuances(id), kind TEXT NOT NULL, sha256 TEXT NOT NULL, size INTEGER NOT NULL,
+                content BLOB NOT NULL, PRIMARY KEY (issuance_id, kind))''')
+            for table, message in (('issuances', 'Issuances are append-only.'), ('issuance_files', 'Issued package bytes are immutable.')):
+                for operation in ('UPDATE', 'DELETE'):
+                    db.execute(f'''CREATE TRIGGER IF NOT EXISTS {table}_no_{operation.lower()} BEFORE {operation} ON {table}
+                        BEGIN SELECT RAISE(ABORT, '{message}'); END''')
             db.execute(f'PRAGMA user_version = {SCHEMA_VERSION}')
 
     def _init_postgres(self):
@@ -179,6 +205,11 @@ class Store:
             if version > SCHEMA_VERSION:
                 raise RuntimeError(f'Workspace schema {version} is newer than supported schema {SCHEMA_VERSION}.')
             if version == SCHEMA_VERSION:
+                return
+            if version == 10:   # 0.99.0: additive migration to schema 11 (issuances); nothing existing is altered
+                for statement in POSTGRES_SCHEMA_11:
+                    db.execute(statement)
+                db.execute("UPDATE ffs_meta SET value=? WHERE key='schema_version'", (str(SCHEMA_VERSION),))
                 return
             if version:
                 raise RuntimeError(f'PostgreSQL workspace schema {version} has no migration to {SCHEMA_VERSION}.')
@@ -436,6 +467,46 @@ class Store:
             row = {'id': str(uuid4()), 'record_type': record_type, 'record_id': record_id, 'sequence': seq, 'created_at': now(), **payload}
             db.execute('INSERT INTO reviews (id, record_type, record_id, sequence, state, created_at, payload) VALUES (?,?,?,?,?,?,?)',
                        (row['id'], record_type, record_id, seq, row['state'], row['created_at'], encode(row)))
+            return row
+
+    # ---- Issuances (0.99.0, schema 11): append-only rows and immutable package bytes ----
+    def issuances(self, record_type, record_id):
+        with self.connect() as db:
+            return [json.loads(r['payload']) for r in db.execute(
+                'SELECT payload FROM issuances WHERE record_type=? AND record_id=? ORDER BY sequence', (record_type, record_id))]
+
+    def issuance(self, issuance_id):
+        with self.connect() as db:
+            row = db.execute('SELECT payload FROM issuances WHERE id=?', (issuance_id,)).fetchone()
+            return json.loads(row['payload']) if row else None
+
+    def issuance_file(self, issuance_id, kind):
+        with self.connect() as db:
+            row = db.execute('SELECT sha256, content FROM issuance_files WHERE issuance_id=? AND kind=?', (issuance_id, kind)).fetchone()
+            return (row['sha256'], bytes(row['content'])) if row else None
+
+    def issuance_counts(self, record_type, record_ids):
+        if not record_ids:
+            return {}
+        with self.connect() as db:
+            marks = ','.join('?' for _ in record_ids)
+            return {r['record_id']: r['n'] for r in db.execute(
+                f'SELECT record_id, COUNT(*) AS n FROM issuances WHERE record_type=? AND record_id IN ({marks}) GROUP BY record_id', (record_type, *record_ids))}
+
+    def add_issuance(self, record_type, record_id, payload, files, audit=None):
+        """Insert the issuance row and its package bytes in one transaction; `files` maps kind → bytes."""
+        with self.connect() as db:
+            seq = db.execute('SELECT COALESCE(MAX(sequence), 0) + 1 FROM issuances WHERE record_type=? AND record_id=?', (record_type, record_id)).fetchone()[0]
+            row = {'id': str(uuid4()), 'record_type': record_type, 'record_id': record_id, 'sequence': seq, **payload}
+            row.setdefault('created_at', now())
+            for kind, data in files.items():
+                row[f'{kind}_sha256'] = hashlib.sha256(data).hexdigest()
+                row[f'{kind}_size'] = len(data)
+            db.execute('INSERT INTO issuances (id, record_type, record_id, sequence, created_at, payload) VALUES (?,?,?,?,?,?)',
+                       (row['id'], record_type, record_id, seq, row['created_at'], encode(row)))
+            for kind, data in files.items():
+                db.execute('INSERT INTO issuance_files (issuance_id, kind, sha256, size, content) VALUES (?,?,?,?,?)', (row['id'], kind, row[f'{kind}_sha256'], len(data), data))
+            self._save_audit(db, audit, record_type, record_id)
             return row
 
     @staticmethod

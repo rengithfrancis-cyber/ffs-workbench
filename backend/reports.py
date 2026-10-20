@@ -3,7 +3,7 @@ from html import escape
 
 from .report_qualification import qualification_table
 
-RUN_REPORT_VERSION = '1.1.0'  # 1.1.0: source and method qualification block (0.96.1, E-03); earlier saved-run reports carried no version
+RUN_REPORT_VERSION = '1.2.0'  # 1.2.0: issuance line (0.99.0); 1.1.0: source and method qualification block (0.96.1, E-03)
 
 
 # Display labels for recorded paired reference-stress evidence; keys stay as archived.
@@ -732,7 +732,18 @@ def review_line(review, saved_by=None):
             + (f' · Saved by {text(saved_by)}' if saved_by else '') + '</p>')
 
 
-def render_report(record, review=None, comments=(), saved_by=None):
+def issuance_line(issuance, rendition=None):
+    """0.99.0: the ISSUED / RENDITION / SUPERSEDED line and the binding of an issued package, printed under the review line."""
+    if not issuance:
+        return ''
+    from .issuance import band_rows, mark
+    rows = ''.join(f'<tr><th>{text(label)}</th><td>{text(value)}</td></tr>' for label, value in band_rows(issuance) if label != '__note__')
+    note_text = next((value for label, value in band_rows(issuance) if label == '__note__'), '')
+    return (f'<p class="review-line"><b class="ok">{text(mark(issuance, rendition=rendition))}</b></p>'
+            f'<details class="issuance" open><summary>Issuance</summary><table>{rows}</table><p class="muted">{text(note_text)}</p></details>')
+
+
+def render_report(record, review=None, comments=(), saved_by=None, issuance=None, rendition=None):
     result, request = record['result'], record['request']
     context = record.get('context', {})
     metadata = [
@@ -746,7 +757,7 @@ def render_report(record, review=None, comments=(), saved_by=None):
     basis = context.get('basis', {})
     basis_rows = [(key.replace('_', ' ').capitalize(), value or 'Not recorded') for key, value in basis.items()]
     body = f'''<div class="toolbar"><a href="/">Back to workspace</a> · Use your browser’s Print / Save as PDF command.</div>
-<p class="eyebrow">FFS WORKBENCH / SAVED CALCULATION RECORD</p><h1>{text(record['name'])}</h1>{review_line(review, saved_by)}
+<p class="eyebrow">FFS WORKBENCH / SAVED CALCULATION RECORD</p><h1>{text(record['name'])}</h1>{review_line(review, saved_by)}{issuance_line(issuance, rendition)}
 <p class="notice"><strong>Partial calculation — fitness-for-service acceptance NOT EVALUATED.</strong><br>
 This record evaluates a selected cylinder solution branch using recorded coefficient inputs. It is not a complete Part 9 assessment. A numerical FAD comparison does not establish code applicability or equipment acceptance.</p>
 <h2>Run provenance</h2>{table(('Field','Recorded value'), metadata)}
