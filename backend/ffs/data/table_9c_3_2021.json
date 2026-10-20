@@ -1,0 +1,219 @@
+{
+ "id": "api-579-2021-table-9c.3",
+ "version": "1.0.0",
+ "table": "9C.3",
+ "title": "Reference Stress Geometry Factor – 360° Circumferential Surface Crack in a Cylinder",
+ "source": {
+  "filename": "API 579-ASME-FFS-1_2021.pdf",
+  "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
+  "publication_status": "unverified",
+  "pdf_pages": [
+   811
+  ]
+ },
+ "quantity": "F_ref, dimensionless; sigma_ref = F_ref * p (Eq. 9C.124). F_ref includes crack-face pressure for an inside crack and zero crack-face pressure for an outside crack (9C.14.1).",
+ "domain": "1 <= t/Ri <= 3 (9C.14 heading); tabulated 0.2 <= a/t <= 0.8. No extrapolation.",
+ "axis_order": [
+  "t_over_ri",
+  "a_over_t"
+ ],
+ "axes": [
+  [
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0
+  ],
+  [
+   0.2,
+   0.4,
+   0.6,
+   0.8
+  ]
+ ],
+ "interpolation": "Bilinear interpolation over adjacent nodes; the source gives no rule (project choice).",
+ "verification": "Transcribed from the text layer of PDF 811 (0.98.8), 20 rows parsed as \"t/Ri a/t F_int F_ext\"; the printed second column is headed a/c and read as a/t for the 360° crack (as Table 9C.1, EDR-B17). Independent review remains.",
+ "nodes": [
+  {
+   "ratios": [
+    1.0,
+    0.2
+   ],
+   "internal": 1.163,
+   "external": 1.398,
+   "pdf_page": 811
+  },
+  {
+   "ratios": [
+    1.0,
+    0.4
+   ],
+   "internal": 1.202,
+   "external": 1.533,
+   "pdf_page": 811
+  },
+  {
+   "ratios": [
+    1.0,
+    0.6
+   ],
+   "internal": 1.442,
+   "external": 1.796,
+   "pdf_page": 811
+  },
+  {
+   "ratios": [
+    1.0,
+    0.8
+   ],
+   "internal": 3.367,
+   "external": 2.626,
+   "pdf_page": 811
+  },
+  {
+   "ratios": [
+    1.5,
+    0.2
+   ],
+   "internal": 0.904,
+   "external": 1.123,
+   "pdf_page": 811
+  },
+  {
+   "ratios": [
+    1.5,
+    0.4
+   ],
+   "internal": 0.904,
+   "external": 1.215,
+   "pdf_page": 811
+  },
+  {
+   "ratios": [
+    1.5,
+    0.6
+   ],
+   "internal": 1.114,
+   "external": 1.414,
+   "pdf_page": 811
+  },
+  {
+   "ratios": [
+    1.5,
+    0.8
+   ],
+   "internal": 2.75,
+   "external": 1.992,
+   "pdf_page": 811
+  },
+  {
+   "ratios": [
+    2.0,
+    0.2
+   ],
+   "internal": 0.792,
+   "external": 1.006,
+   "pdf_page": 811
+  },
+  {
+   "ratios": [
+    2.0,
+    0.4
+   ],
+   "internal": 0.8,
+   "external": 1.067,
+   "pdf_page": 811
+  },
+  {
+   "ratios": [
+    2.0,
+    0.6
+   ],
+   "internal": 0.941,
+   "external": 1.215,
+   "pdf_page": 811
+  },
+  {
+   "ratios": [
+    2.0,
+    0.8
+   ],
+   "internal": 2.429,
+   "external": 1.667,
+   "pdf_page": 811
+  },
+  {
+   "ratios": [
+    2.5,
+    0.2
+   ],
+   "internal": 0.759,
+   "external": 0.941,
+   "pdf_page": 811
+  },
+  {
+   "ratios": [
+    2.5,
+    0.4
+   ],
+   "internal": 0.759,
+   "external": 0.987,
+   "pdf_page": 811
+  },
+  {
+   "ratios": [
+    2.5,
+    0.6
+   ],
+   "internal": 0.848,
+   "external": 1.088,
+   "pdf_page": 811
+  },
+  {
+   "ratios": [
+    2.5,
+    0.8
+   ],
+   "internal": 2.229,
+   "external": 1.467,
+   "pdf_page": 811
+  },
+  {
+   "ratios": [
+    3.0,
+    0.2
+   ],
+   "internal": 0.728,
+   "external": 0.903,
+   "pdf_page": 811
+  },
+  {
+   "ratios": [
+    3.0,
+    0.4
+   ],
+   "internal": 0.734,
+   "external": 0.937,
+   "pdf_page": 811
+  },
+  {
+   "ratios": [
+    3.0,
+    0.6
+   ],
+   "internal": 0.777,
+   "external": 1.012,
+   "pdf_page": 811
+  },
+  {
+   "ratios": [
+    3.0,
+    0.8
+   ],
+   "internal": 2.103,
+   "external": 1.332,
+   "pdf_page": 811
+  }
+ ]
+}

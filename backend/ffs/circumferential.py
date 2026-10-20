@@ -19,7 +19,7 @@ from pathlib import Path
 from .fad import fad_ordinate
 from .interaction_table import InteractionUnavailable, lookup_xi
 
-CALCULATOR_VERSION = '1.0.0'
+CALCULATOR_VERSION = '1.1.0'   # 1.1.0 (0.98.8): heavy-wall Tables 9C.3/9C.4, the 9B.5.14.2(e) long-crack blend, the printed limits
 DATASETS = {'9B.11': ('table_9b_11_2021.json', 'a6df58436fb42d6a9ce4f39e02dd9fa0cd9a69a6d4c29664bf779bafc642b511'),
             '9B.14': ('table_9b_14_2021.json', '179c5f46f6d172efee74173411daac996be61d3ad66dd0a9a9ba0a25eea1e6ec'),
             '9B.15': ('table_9b_15_2021.json', 'c251b2071c1673bad6b2b5a7c80943e2bab284f2138676a396b6f7ca2a34025b')}
@@ -67,9 +67,13 @@ def table_9b_14_15(surface, t_over_ri, a_over_c, a_over_t):
     table = '9B.14' if surface == 'inside' else '9B.15'
     data = _dataset(table)
     axes = data['axes']
-    if a_over_c < axes[1][0] - 1e-12:
-        raise ValueError(f'a/c = {a_over_c:.6g} is below Table {table} (0.03125). The long-crack interpolation of 9B.5.14.2(e) is not implemented; '
-                         'use the 360° solution for a very long crack.')
+    long_crack = a_over_c < axes[1][0] - 1e-12
+    requested_a_over_c = a_over_c
+    if long_crack:
+        # 9B.5.14.2(e): for a/c < 0.03125 interpolate between the table at a/c = 0.03125 and the long-flaw values G^L·(2φ/π)^6
+        # (Eqs. 9B.191/9B.192 with G^L from Table 9B.11), linearly in a/c from a/c = 0 (EDR-C116). With β = 2φ/π the long-flaw
+        # term is G^L·β^6, so the blend is a coefficient row; G5/G6 have no long-flaw values and keep the table row.
+        a_over_c = axes[1][0]
     corners, coefficient = [], {k: [0.0]*7 for k in ('a0', 'a1', 'a5', 'a6')}
     for t, wt in _bracket(axes[0], t_over_ri, 't/Ri', table):
         for c, wc in _bracket(axes[1], a_over_c, 'a/c', table):
@@ -82,8 +86,19 @@ def table_9b_14_15(surface, t_over_ri, a_over_c, a_over_t):
                 for k in coefficient:
                     coefficient[k] = [x + w*v for x, v in zip(coefficient[k], node[k])]
                 corners.append({'ratios': [t, c, a], 'weight': w, 'pdf_page': node['pdf_page']})
-    return coefficient, {'table': table, 'surface': surface, 'corners': corners, 'dataset_sha256': DATASETS[table][1],
-                         'interpolation': data['interpolation'], 'label_discrepancies': data['label_discrepancies']}
+    evidence = {'table': table, 'surface': surface, 'corners': corners, 'dataset_sha256': DATASETS[table][1],
+                'interpolation': data['interpolation'], 'label_discrepancies': data['label_discrepancies']}
+    if long_crack:
+        g_long, long_lookup = table_9b_11(surface, t_over_ri, a_over_t)
+        w = requested_a_over_c/axes[1][0]
+        for k, gl in (('a0', g_long[0]), ('a1', g_long[1])):
+            coefficient[k] = [w*v for v in coefficient[k]]
+            coefficient[k][6] += (1 - w)*gl
+        evidence.update(long_crack={'a_over_c': requested_a_over_c, 'weight_table': w, 'g0_long': g_long[0], 'g1_long': g_long[1],
+                                    'table_9b_11': long_lookup, 'equations': ['9B.191', '9B.192'],
+                                    'note': 'a/c < 0.03125: G0 and G1 blended linearly in a/c between the long-flaw values G^L·(2φ/π)^6 (Table 9B.11) '
+                                            'at a/c = 0 and the Table values at a/c = 0.03125 (9B.5.14.2(e), EDR-C116); G5 and G6 keep the 0.03125 row.'})
+    return coefficient, evidence
 
 
 def q_factor(a, c):
@@ -116,7 +131,7 @@ def membrane_bending(s):
 def u_semi(a_over_t, ri_over_t):
     """Eqs. 9C.99/9C.100; Ri/t > 20 uses 20; 1 < Ri/t < 2 interpolates between Ri/t = 1 and 2."""
     if ri_over_t < 1 - 1e-12:
-        raise ValueError('Ri/t < 1 needs the heavy-wall reference stress of 9C.14 for a circumferential crack (Tables 9C.3/9C.4), which is not implemented.')
+        raise ValueError('Ri/t < 1: Eqs. 9C.99/9C.100 are given for Ri/t ≥ 1; the heavy-wall reference stress of 9C.14 (Table 9C.4) applies to pressure loading.')
     u2 = lambda r: 1.3068 - 0.495*a_over_t + (0.055*a_over_t - 0.026)*r
     u1 = 1.601 - 0.550*a_over_t
     r = min(ri_over_t, 20.0)
@@ -176,6 +191,61 @@ def rcscce2_moment(spec, base, c, moment):
             'equations': base['equations'] + [equation, '9C.102' if equation == '9C.101' else '9C.106', '9C.103' if spec.surface == 'inside' else '9C.104']}
 
 
+def heavy_wall_reference(spec, table, c=None):
+    """9C.14 for a circumferential crack under pressure only: σref = F_ref·p from Table 9C.3 (360°) or 9C.4 (semi-elliptical), 1 ≤ t/Ri ≤ 3 (0.98.8)."""
+    from .heavy_wall import lookup_f_ref_circumferential
+    ri, t, a, p = spec.inside_radius, spec.thickness, spec.depth, spec.pressure
+    if spec.loading != 'pressure' or spec.axial_force or spec.moment or getattr(spec, 'moment_x', 0) or getattr(spec, 'moment_y', 0):
+        raise ValueError('The heavy-wall reference stress of 9C.14 (Tables 9C.3/9C.4) is given for internal pressure only (σref = F_ref·p); '
+                         'with an axial force, a moment or a polynomial stress the thick-wall circumferential crack is outside the solutions implemented here.')
+    if p <= 0:
+        raise ValueError('The heavy-wall reference stress of 9C.14 needs a positive internal pressure.')
+    ratios = {'t_over_ri': t/ri, 'a_over_t': a/t} if table == '9C.3' else {'t_over_ri': t/ri, 'a_over_c': a/c, 'a_over_t': a/t}
+    f_ref, lookup = lookup_f_ref_circumferential(table, ratios, spec.surface)
+    return {'branch': f'heavy_wall_9c124 (Table {table})', 'f_ref': f_ref, 'sigma_ref': f_ref*p, 'equations': ['9C.124', f'Table {table}'], 'lookup': lookup,
+            'note': 'σref = F_ref·p (Eq. 9C.124); F_ref includes the crack-face pressure for an inside crack and none for an outside crack (9C.14.1).'}
+
+
+def _heavy_at_ri_t_1(spec, table, c=None):
+    """The 9C.14 value at Ri/t = 1 for the entered a/t (and a/c): the table row t/Ri = 1 (9C.5.7.1 bullet, EDR-C117)."""
+    from .heavy_wall import lookup_f_ref_circumferential
+    a, t = spec.depth, spec.thickness
+    ratios = {'t_over_ri': 1.0, 'a_over_t': a/t} if table == '9C.3' else {'t_over_ri': 1.0, 'a_over_c': a/c, 'a_over_t': a/t}
+    f_ref, lookup = lookup_f_ref_circumferential(table, ratios, spec.surface)
+    return {'f_ref': f_ref, 'sigma_ref': f_ref*spec.pressure, 'lookup': lookup}
+
+
+def _limit(clause, condition, value, satisfied, note=''):
+    return {'clause': clause, 'condition': condition, 'value': value, 'satisfied': bool(satisfied), 'note': note}
+
+
+def solution_limits(spec, polynomial, reference, lookup):
+    """The printed notes of 9B.5.7.2/9B.5.14.2 and 9C.5.7.2/9C.5.8/9C.5.13.2/9C.5.14.2 evaluated for the entered inputs (0.98.8)."""
+    ri, t, a = spec.inside_radius, spec.thickness, spec.depth
+    at, tr, rt = a/t, t/ri, ri/t
+    out = []
+    if spec.shape == '360':
+        out += [_limit('9B.5.7.2(c)(1)', '0 ≤ a/t ≤ 0.8', at, 0 <= at <= 0.8 + 1e-12),
+                _limit('9B.5.7.2(c)(2)', '0.001 ≤ t/Ri ≤ 3.0', tr, 0.001 - 1e-12 <= tr <= 3.0 + 1e-12, 'Table 9B.11 range without extrapolation'),
+                _limit('9B.5.7.2(d)', 'K is the maximum on the section at the location of maximum bending stress', None, True, 'stated; the moment term gives that location'),
+                _limit('9B.5.8.2(b)', 'polynomial coefficients per 9B.2.2.3', spec.loading, True, 'supplied by the engineer' if polynomial else 'not used (pressure form Eq. 9B.179)'),
+                _limit('9C.5.7.2 / 9C.5.8 bullets', 'U at Ri/t = 20 beyond; Ri/t = 1 by 9C.5.13 with 2c = 2πR; 1 < Ri/t < 2 interpolated; Ri/t < 1 by 9C.14 (pressure only)', rt, True,
+                       reference['branch'])]
+    else:
+        c = spec.half_length
+        out += [_limit('9B.5.14.2(d)(1)', '0 ≤ a/t ≤ 0.8', at, 0 <= at <= 0.8 + 1e-12),
+                _limit('9B.5.14.2(d)(2)', '0.03125 ≤ a/c ≤ 2.0 (below 0.03125: the long-crack interpolation of note (e))', a/c, a/c <= 2.0 + 1e-12,
+                       'long-crack blend applied (EDR-C116)' if lookup.get('long_crack') else ''),
+                _limit('9B.5.14.2(d)(3)/(4)', 'G0–G4: φ ≤ π/2 with K(φ) = K(π − φ); G5, G6: 0 ≤ φ ≤ π', 'deepest π/2, tips 0 and π', True, 'tips by symmetry (EDR-C28)'),
+                _limit('9B.5.14.2(d)(5)', '0 ≤ t/Ri ≤ 3.0', tr, 0 <= tr <= 3.0 + 1e-12),
+                _limit('9B.5.14.2(g)/(h)', 'σ5, σ6 from the net-section moments (Eqs. 9B.201/9B.202); omit G5/G6 terms when the polynomial already includes them',
+                       (getattr(spec, 'moment_x', 0.0), getattr(spec, 'moment_y', 0.0)), True, 'moments entered' if (getattr(spec, 'moment_x', 0) or getattr(spec, 'moment_y', 0)) else 'no net-section moment'),
+                _limit('9C.5.13.2(b) / 9C.5.14.2(b)-(c)', 'Pm, Pb per 9C.2.2.3; pressure and axial force by the equivalent membrane stress; zero moment uses 9C.5.13',
+                       reference['branch'], True, reference.get('note', '')),
+                _limit('9C.5.13.2(c) / 9C.5.14.2(d)', 'heavy-wall 9C.14 (Table 9C.4) for Ri/t < 1 under pressure', rt, True, 'applied' if 'heavy_wall' in reference['branch'] else 'not needed')]
+    return out
+
+
 def circumferential(spec):
     si = spec.unit_system == 'SI'
     kf = 1/math.sqrt(1000) if si else 1.0
@@ -223,7 +293,8 @@ def circumferential(spec):
                              'sigma_ref_ri_t_2': ref2, 'weight': w, 'sigma_ref': ref, 'equations': ['9C.77', '9C.87 (2c = 2πR)', 'linear interpolation in Ri/t']}
                 notes.append('1 ≤ Ri/t < 2: σref interpolated between 9C.5.13 at Ri/t = 1 (2c = 2πR) and 9C.77 at Ri/t = 2 (9C.5.8 note; register EDR-C27).')
             else:
-                raise ValueError('Ri/t < 1 needs the heavy-wall reference stress of 9C.14 (Tables 9C.3/9C.4), which is not implemented.')
+                raise ValueError('Ri/t < 1 with a polynomial stress: the heavy-wall reference stress of 9C.14 (Table 9C.3) is given for internal pressure only; '
+                                 'use the pressure form (KCSCCL1) for a thick-wall cylinder under pressure.')
         else:
             sigma_m = p*ri**2/(ro**2 - ri**2) + spec.axial_force/area + 2*spec.moment*(ro + ri)/(math.pi*(ro**4 - ri**4))   # 9B.184
             sigma_b = 2*spec.moment*(ro - ri)/(math.pi*(ro**4 - ri**4))                                                       # 9B.185
@@ -231,9 +302,6 @@ def circumferential(spec):
             pc = p if inside else 0.0
             kp = (g[0]*(s0 + pc) + g[1]*s1*(a/t))*root                                                                        # 9B.179
             k_equation, sigma = '9B.179', {'sigma_m': sigma_m, 'sigma_b': sigma_b, 'sigma_0': s0, 'sigma_1': s1, 'crack_face_pressure': pc}
-            if ri_over_t < 2 - 1e-12:
-                raise ValueError('RCSCCL1 is given for 2 ≤ Ri/t (Eq. 9C.69); 1 < Ri/t < 2 interpolates with the heavy-wall 9C.14 tables, which are not '
-                                 'implemented. Use the polynomial (KCSCCL2) form or a thinner geometry.')
             sigma_ml = p*ri**2/(ro**2 - ri**2) + spec.axial_force/area                                                          # 9C.74
             sigma_mc = p*ri/t                                                                                                   # 9C.75
             pbg = spec.moment*ro/(0.25*math.pi*(ro**4 - ri**4))                                                                 # 9C.76
@@ -243,20 +311,38 @@ def circumferential(spec):
             else:
                 sig_ml = sigma_ml*(ro**2 - ri**2)/((ro - a)**2 - ri**2)                                                         # 9C.72
                 mr = pbg*3*math.pi/16*(ro**4 - ri**4)/(ro*(ro - a)**3 - ri**4)                                                  # 9C.73
-            u = u_360(a/t, ri_over_t)
+            u = u_360(a/t, max(ri_over_t, 2.0))                                                                                 # 9C.69 (2 ≤ Ri/t ≤ 20)
             nr = u*math.sqrt(((sigma_mc - sig_ml)**2 + sigma_mc**2 + sig_ml**2)/2)                                              # 9C.68
             ref = mr/2 + math.sqrt(nr**2 + mr**2/4)                                                                             # 9C.67
             reference = {'branch': 'RCSCCL1', 'sigma_ml': sigma_ml, 'sigma_mc': sigma_mc, 'pbg': pbg, 'Sigma_ml': sig_ml, 'mr': mr, 'nr': nr,
                          'u': u, 'sigma_ref': ref, 'equations': ['9C.67', '9C.68', '9C.69', '9C.70/9C.71' if inside else '9C.72/9C.73', '9C.74', '9C.75', '9C.76']}
+            if ri_over_t < 1 + 1e-12:
+                # 9C.5.7.2(c): heavy-wall cylinder, Table 9C.3 (pressure only).
+                reference = heavy_wall_reference(spec, '9C.3')
+                notes.append('Ri/t ≤ 1: the 9C.14 heavy-wall reference stress σref = F_ref·p with Table 9C.3 (9C.5.7.2(c)); pressure only.')
+            elif ri_over_t < 2 - 1e-12:
+                # 9C.5.7.1 bullet: for 1 < Ri/t < 2 and pressure only, interpolate between σref of 9C.14 (at Ri/t = 1) and σref at Ri/t = 2 (EDR-C117).
+                if spec.axial_force or spec.moment:
+                    raise ValueError('1 < Ri/t < 2: the 9C.5.7 interpolation with the heavy-wall reference stress is given for pressure loading only; '
+                                     'an axial force or moment is outside the solutions implemented here.')
+                heavy = _heavy_at_ri_t_1(spec, '9C.3')
+                w = ri_over_t - 1
+                ref = heavy['sigma_ref']*(1 - w) + reference['sigma_ref']*w
+                reference = {'branch': 'RCSCCL1 (1 < Ri/t < 2)', 'sigma_ref_ri_t_1': heavy['sigma_ref'], 'f_ref_ri_t_1': heavy['f_ref'],
+                             'sigma_ref_ri_t_2': reference['sigma_ref'], 'weight': w, 'sigma_ref': ref, 'u_at_2': u,
+                             'equations': ['9C.124 (Table 9C.3 at t/Ri = 1)', '9C.67 (U at Ri/t = 2, entered geometry)', 'linear interpolation in Ri/t'],
+                             'note': '9C.5.7.1: pressure only; σref at Ri/t = 1 from Table 9C.3 (t/Ri = 1 at the entered a/t) and σref at Ri/t = 2 from Eq. 9C.67 '
+                                     'with U at Ri/t = 2 and the entered geometry (EDR-C117).'}
+                notes.append('1 < Ri/t < 2: σref interpolated between the 9C.14 value at Ri/t = 1 (Table 9C.3) and Eq. 9C.67 at Ri/t = 2 (9C.5.7.1, EDR-C117).')
         k_residual = sum(g[i]*residual[i]*(a/t)**i for i in range(5))*root
         points = [{'position': 'deepest', 'beta': None, 'g': {f'G{i}': g[i] for i in range(5)}, 'kp': kp, 'k_residual': k_residual, 'fad_length': a}]
-        solution = ('KCSCCL2' if polynomial else 'KCSCCL1') + ' / ' + reference['branch'].split(' ')[0]
+        solution = 'KCSCCL2 / RCSCCL2' if polynomial else 'KCSCCL1 / RCSCCL1'
         coefficients = {'table_9b_11': lookup}
         q = None
     else:
         c = spec.half_length
-        if not 0.03125 - 1e-12 <= a/c <= 2.0 + 1e-12:
-            raise ValueError('Tables 9B.14/9B.15 cover 0.03125 ≤ a/c ≤ 2.0 (9B.5.14.2(d)).')
+        if a/c > 2.0 + 1e-12:
+            raise ValueError('Tables 9B.14/9B.15 cover 0.03125 ≤ a/c ≤ 2.0 (9B.5.14.2(d)); below 0.03125 the long-crack interpolation of note (e) applies.')
         if not 0 <= t_over_ri <= 3.0:
             raise ValueError('Tables 9B.14/9B.15 cover 0 ≤ t/Ri ≤ 3.0.')
         rows, lookup = table_9b_14_15(spec.surface, t_over_ri, a/c, a/t)
@@ -300,8 +386,14 @@ def circumferential(spec):
             sigma = {'pressure_term': (p*ro**2 if inside else p*ri**2)/(ro**2 - ri**2), 'axial_term': spec.axial_force/area}
             if spec.moment_x or spec.moment_y:
                 raise ValueError('The pressure solution KCSCCE1 has no net-section moment; use the polynomial form (KCSCCE2) with σ5/σ6.')
-            reference = rcscce1(spec, p*ri**2/(ro**2 - ri**2) + spec.axial_force/area, p*ri/t, 0.0, c)   # Pb = 0 for pressure and axial force (EDR-C24)
-        solution = ('KCSCCE2' if polynomial else 'KCSCCE1') + ' / ' + reference['branch'].split(' ')[0]
+            if ri_over_t < 1 - 1e-12:
+                reference = heavy_wall_reference(spec, '9C.4', c)                      # 9C.5.13.2(c): heavy-wall cylinder, Table 9C.4 (pressure only)
+                notes.append('Ri/t < 1: the 9C.14 heavy-wall reference stress σref = F_ref·p with Table 9C.4 (9C.5.13.2(c)); pressure only.')
+            else:
+                reference = rcscce1(spec, p*ri**2/(ro**2 - ri**2) + spec.axial_force/area, p*ri/t, 0.0, c)   # Pb = 0 for pressure and axial force (EDR-C24)
+        if lookup.get('long_crack') and (spec.moment_x or spec.moment_y):
+            raise ValueError('a/c < 0.03125: the long-crack interpolation of 9B.5.14.2(e) gives no G5/G6 values; enter no net-section moment for a very long crack.')
+        solution = ('KCSCCE2 / ' + reference['branch'].split(' ')[0]) if polynomial else 'KCSCCE1 / RCSCCE1'
         coefficients = {'table_9b_14_15': lookup}
     if any(pt['kp'] < 0 or pt['k_residual'] < 0 for pt in points):
         raise ValueError('Negative primary or residual stress intensity at a crack-front point is outside the tensile interaction branch implemented here.')
@@ -346,7 +438,7 @@ def circumferential(spec):
               '360° crack: K at the deepest point at the location of maximum bending stress (9B.5.7.2(d)).',
               'Residual stress enters through G0–G4 only (no crack-face pressure, no net-section bending).',
               'Applicability, load classification, toughness basis and engineering review are not established by this calculator.']
-    return {'calculator_version': CALCULATOR_VERSION, 'solution': solution, 'shape': spec.shape, 'surface': spec.surface, 'loading': spec.loading,
+    return {'calculator_version': CALCULATOR_VERSION, 'solution': solution, 'limits': solution_limits(spec, polynomial, reference, lookup), 'shape': spec.shape, 'surface': spec.surface, 'loading': spec.loading,
             'k_equation': k_equation, 'q': q, 't_over_ri': t_over_ri, 'a_over_t': a/t, 'a_over_c': (a/spec.half_length if spec.shape != '360' else None),
             'points': points, 'k_unit': 'MPa√m' if si else 'psi√in', 'stress_unit': 'MPa' if si else 'psi', 'length_unit': 'mm' if si else 'in',
             'stresses': sigma, 'reference_stress': reference, 'lr': lr, 'lr_max': spec.lr_max, 'fad_status': status, 'governing_point': governing,

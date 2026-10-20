@@ -140,8 +140,9 @@ class SolutionTests(unittest.TestCase):
                      stress=[100, -20, 0, 0, 0], yield_strength=300, toughness=100)
         r = run(**thick)
         self.assertIn('1 ≤ Ri/t < 2', r['reference_stress']['branch'])
-        with self.assertRaisesRegex(ValueError, '9C.14'):
-            run(**{**thick, 'loading': 'pressure', 'stress': None, 'pressure': 10})
+        # 0.98.8: 1 < Ri/t < 2 under pressure interpolates with the heavy-wall Table 9C.3 value (9C.5.7.1 bullet, EDR-C117).
+        thick_pressure = run(**{**thick, 'loading': 'pressure', 'stress': None, 'pressure': 10})
+        self.assertIn('1 < Ri/t < 2', thick_pressure['reference_stress']['branch'])
         with self.assertRaisesRegex(ValueError, 'Ri/t < 1'):
             run(**{**thick, 'inside_radius': 8.0})
         with self.assertRaisesRegex(ValueError, '>360°'):

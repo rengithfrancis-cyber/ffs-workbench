@@ -11,6 +11,7 @@ test('circumferential surface crack tool reproduces PTB-14 Examples 9.6 and 9.7 
   await expect(page.locator('#cc-figure')).toHaveAttribute('data-figure','9B.16');
   await expect(page.locator('#cc-result')).toContainText('σref = 121.9 MPa');
   await expect(page.locator('#cc-result svg.fad-figure')).toHaveCount(1);
+  await expect(page.locator('[data-cc-limit="9B.5.14.2(d)(1)"]')).toContainText('satisfied');   // 0.98.8: the printed limits are listed
   await page.locator('[data-cc-example="9.6"]').click();
   response=page.waitForResponse(r=>r.url().endsWith('/api/circumferential-crack'));
   await page.locator('#cc-run').click();

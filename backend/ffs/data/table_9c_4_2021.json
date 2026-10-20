@@ -1,0 +1,1453 @@
+{
+ "id": "api-579-2021-table-9c.4",
+ "version": "1.0.0",
+ "table": "9C.4",
+ "title": "Reference Stress Geometry Factor – Semi-Elliptical Circumferential Surface Crack in a Cylinder",
+ "source": {
+  "filename": "API 579-ASME-FFS-1_2021.pdf",
+  "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
+  "publication_status": "unverified",
+  "pdf_pages": [
+   812,
+   813,
+   814,
+   815,
+   816
+  ]
+ },
+ "quantity": "F_ref, dimensionless; sigma_ref = F_ref * p (Eq. 9C.124). F_ref includes crack-face pressure for an inside crack and zero crack-face pressure for an outside crack (9C.14.1).",
+ "domain": "1 <= t/Ri <= 3 (9C.14 heading); tabulated 0.03125 <= a/c <= 2 and 0.2 <= a/t <= 0.8; nodes printed \"NA\" have no value and no interpolation is made across them.",
+ "axis_order": [
+  "t_over_ri",
+  "a_over_c",
+  "a_over_t"
+ ],
+ "axes": [
+  [
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0
+  ],
+  [
+   0.03125,
+   0.0625,
+   0.125,
+   0.25,
+   0.5,
+   1.0,
+   2.0
+  ],
+  [
+   0.2,
+   0.4,
+   0.6,
+   0.8
+  ]
+ ],
+ "interpolation": "Trilinear interpolation over adjacent nodes when all eight carry a value; otherwise refused (project choice).",
+ "verification": "Transcribed from the text layer of PDF 812–816 (0.98.8), 140 rows parsed as \"t/Ri a/c a/t F_int F_ext\" with 74 internal and 43 external NA entries kept as null. Independent review remains.",
+ "nodes": [
+  {
+   "ratios": [
+    1.0,
+    0.03125,
+    0.2
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    0.03125,
+    0.4
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    0.03125,
+    0.6
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    0.03125,
+    0.8
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    0.0625,
+    0.2
+   ],
+   "internal": null,
+   "external": 1.381,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    0.0625,
+    0.4
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    0.0625,
+    0.6
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    0.0625,
+    0.8
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    0.125,
+    0.2
+   ],
+   "internal": 1.172,
+   "external": 1.379,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    0.125,
+    0.4
+   ],
+   "internal": null,
+   "external": 1.485,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    0.125,
+    0.6
+   ],
+   "internal": null,
+   "external": 1.711,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    0.125,
+    0.8
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    0.25,
+    0.2
+   ],
+   "internal": 1.175,
+   "external": 1.376,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    0.25,
+    0.4
+   ],
+   "internal": 1.196,
+   "external": 1.437,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    0.25,
+    0.6
+   ],
+   "internal": 1.273,
+   "external": 1.572,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    0.25,
+    0.8
+   ],
+   "internal": null,
+   "external": 1.922,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    0.5,
+    0.2
+   ],
+   "internal": 1.19,
+   "external": 1.362,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    0.5,
+    0.4
+   ],
+   "internal": 1.181,
+   "external": 1.407,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    0.5,
+    0.6
+   ],
+   "internal": 1.22,
+   "external": 1.468,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    0.5,
+    0.8
+   ],
+   "internal": 1.793,
+   "external": 1.564,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    1.0,
+    0.2
+   ],
+   "internal": 1.18,
+   "external": 1.353,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    1.0,
+    0.4
+   ],
+   "internal": 1.189,
+   "external": 1.385,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    1.0,
+    0.6
+   ],
+   "internal": 1.194,
+   "external": 1.411,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    1.0,
+    0.8
+   ],
+   "internal": 1.289,
+   "external": 1.427,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    2.0,
+    0.2
+   ],
+   "internal": 1.221,
+   "external": 1.341,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    2.0,
+    0.4
+   ],
+   "internal": 1.2,
+   "external": 1.356,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    2.0,
+    0.6
+   ],
+   "internal": 1.205,
+   "external": 1.369,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.0,
+    2.0,
+    0.8
+   ],
+   "internal": 1.219,
+   "external": 1.381,
+   "pdf_page": 812
+  },
+  {
+   "ratios": [
+    1.5,
+    0.03125,
+    0.2
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    0.03125,
+    0.4
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    0.03125,
+    0.6
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    0.03125,
+    0.8
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    0.0625,
+    0.2
+   ],
+   "internal": null,
+   "external": 1.119,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    0.0625,
+    0.4
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    0.0625,
+    0.6
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    0.0625,
+    0.8
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    0.125,
+    0.2
+   ],
+   "internal": 0.904,
+   "external": 1.121,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    0.125,
+    0.4
+   ],
+   "internal": null,
+   "external": 1.191,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    0.125,
+    0.6
+   ],
+   "internal": null,
+   "external": 1.369,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    0.125,
+    0.8
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    0.25,
+    0.2
+   ],
+   "internal": 0.904,
+   "external": 1.118,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    0.25,
+    0.4
+   ],
+   "internal": 0.911,
+   "external": 1.166,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    0.25,
+    0.6
+   ],
+   "internal": null,
+   "external": 1.275,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    0.25,
+    0.8
+   ],
+   "internal": null,
+   "external": 1.581,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    0.5,
+    0.2
+   ],
+   "internal": 0.904,
+   "external": 1.122,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    0.5,
+    0.4
+   ],
+   "internal": 0.907,
+   "external": 1.156,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    0.5,
+    0.6
+   ],
+   "internal": 0.932,
+   "external": 1.202,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    0.5,
+    0.8
+   ],
+   "internal": 1.83,
+   "external": 1.276,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    1.0,
+    0.2
+   ],
+   "internal": 0.904,
+   "external": 1.107,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    1.0,
+    0.4
+   ],
+   "internal": 0.906,
+   "external": 1.131,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    1.0,
+    0.6
+   ],
+   "internal": 0.913,
+   "external": 1.156,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    1.0,
+    0.8
+   ],
+   "internal": 1.079,
+   "external": 1.174,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    2.0,
+    0.2
+   ],
+   "internal": 0.904,
+   "external": 1.102,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    2.0,
+    0.4
+   ],
+   "internal": 0.906,
+   "external": 1.109,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    2.0,
+    0.6
+   ],
+   "internal": 0.909,
+   "external": 1.121,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    1.5,
+    2.0,
+    0.8
+   ],
+   "internal": 0.93,
+   "external": 1.129,
+   "pdf_page": 813
+  },
+  {
+   "ratios": [
+    2.0,
+    0.03125,
+    0.2
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    0.03125,
+    0.4
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    0.03125,
+    0.6
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    0.03125,
+    0.8
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    0.0625,
+    0.2
+   ],
+   "internal": null,
+   "external": 1.01,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    0.0625,
+    0.4
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    0.0625,
+    0.6
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    0.0625,
+    0.8
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    0.125,
+    0.2
+   ],
+   "internal": null,
+   "external": 1.006,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    0.125,
+    0.4
+   ],
+   "internal": null,
+   "external": 1.051,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    0.125,
+    0.6
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    0.125,
+    0.8
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    0.25,
+    0.2
+   ],
+   "internal": 0.792,
+   "external": 1.001,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    0.25,
+    0.4
+   ],
+   "internal": null,
+   "external": 1.04,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    0.25,
+    0.6
+   ],
+   "internal": null,
+   "external": 1.121,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    0.25,
+    0.8
+   ],
+   "internal": null,
+   "external": 1.386,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    0.5,
+    0.2
+   ],
+   "internal": 0.792,
+   "external": 1.007,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    0.5,
+    0.4
+   ],
+   "internal": 0.792,
+   "external": 1.032,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    0.5,
+    0.6
+   ],
+   "internal": 0.815,
+   "external": 1.065,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    0.5,
+    0.8
+   ],
+   "internal": null,
+   "external": 1.134,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    1.0,
+    0.2
+   ],
+   "internal": 0.792,
+   "external": 0.994,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    1.0,
+    0.4
+   ],
+   "internal": 0.792,
+   "external": 1.009,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    1.0,
+    0.6
+   ],
+   "internal": 0.792,
+   "external": 1.03,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    1.0,
+    0.8
+   ],
+   "internal": 1.072,
+   "external": 1.047,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    2.0,
+    0.2
+   ],
+   "internal": 0.792,
+   "external": 0.99,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    2.0,
+    0.4
+   ],
+   "internal": 0.792,
+   "external": 0.994,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    2.0,
+    0.6
+   ],
+   "internal": 0.792,
+   "external": 1.003,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.0,
+    2.0,
+    0.8
+   ],
+   "internal": 0.814,
+   "external": 1.012,
+   "pdf_page": 814
+  },
+  {
+   "ratios": [
+    2.5,
+    0.03125,
+    0.2
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    0.03125,
+    0.4
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    0.03125,
+    0.6
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    0.03125,
+    0.8
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    0.0625,
+    0.2
+   ],
+   "internal": null,
+   "external": 0.955,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    0.0625,
+    0.4
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    0.0625,
+    0.6
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    0.0625,
+    0.8
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    0.125,
+    0.2
+   ],
+   "internal": null,
+   "external": 0.947,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    0.125,
+    0.4
+   ],
+   "internal": null,
+   "external": 0.975,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    0.125,
+    0.6
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    0.125,
+    0.8
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    0.25,
+    0.2
+   ],
+   "internal": 0.752,
+   "external": 0.944,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    0.25,
+    0.4
+   ],
+   "internal": null,
+   "external": 0.968,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    0.25,
+    0.6
+   ],
+   "internal": null,
+   "external": 1.03,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    0.25,
+    0.8
+   ],
+   "internal": null,
+   "external": 1.256,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    0.5,
+    0.2
+   ],
+   "internal": 0.752,
+   "external": 0.939,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    0.5,
+    0.4
+   ],
+   "internal": 0.752,
+   "external": 0.962,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    0.5,
+    0.6
+   ],
+   "internal": 0.752,
+   "external": 0.984,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    0.5,
+    0.8
+   ],
+   "internal": null,
+   "external": 1.05,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    1.0,
+    0.2
+   ],
+   "internal": 0.752,
+   "external": 0.931,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    1.0,
+    0.4
+   ],
+   "internal": 0.752,
+   "external": 0.943,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    1.0,
+    0.6
+   ],
+   "internal": 0.746,
+   "external": 0.96,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    1.0,
+    0.8
+   ],
+   "internal": 1.148,
+   "external": 0.974,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    2.0,
+    0.2
+   ],
+   "internal": 0.746,
+   "external": 0.928,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    2.0,
+    0.4
+   ],
+   "internal": 0.746,
+   "external": 0.933,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    2.0,
+    0.6
+   ],
+   "internal": 0.746,
+   "external": 0.939,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    2.5,
+    2.0,
+    0.8
+   ],
+   "internal": 0.746,
+   "external": 0.945,
+   "pdf_page": 815
+  },
+  {
+   "ratios": [
+    3.0,
+    0.03125,
+    0.2
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    0.03125,
+    0.4
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    0.03125,
+    0.6
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    0.03125,
+    0.8
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    0.0625,
+    0.2
+   ],
+   "internal": null,
+   "external": 0.92,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    0.0625,
+    0.4
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    0.0625,
+    0.6
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    0.0625,
+    0.8
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    0.125,
+    0.2
+   ],
+   "internal": null,
+   "external": 0.912,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    0.125,
+    0.4
+   ],
+   "internal": null,
+   "external": 0.928,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    0.125,
+    0.6
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    0.125,
+    0.8
+   ],
+   "internal": null,
+   "external": null,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    0.25,
+    0.2
+   ],
+   "internal": 0.722,
+   "external": 0.908,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    0.25,
+    0.4
+   ],
+   "internal": null,
+   "external": 0.924,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    0.25,
+    0.6
+   ],
+   "internal": null,
+   "external": 0.97,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    0.25,
+    0.8
+   ],
+   "internal": null,
+   "external": 1.163,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    0.5,
+    0.2
+   ],
+   "internal": 0.722,
+   "external": 0.902,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    0.5,
+    0.4
+   ],
+   "internal": 0.722,
+   "external": 0.917,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    0.5,
+    0.6
+   ],
+   "internal": null,
+   "external": 0.934,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    0.5,
+    0.8
+   ],
+   "internal": null,
+   "external": 0.992,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    1.0,
+    0.2
+   ],
+   "internal": 0.722,
+   "external": 0.897,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    1.0,
+    0.4
+   ],
+   "internal": 0.722,
+   "external": 0.904,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    1.0,
+    0.6
+   ],
+   "internal": 0.716,
+   "external": 0.916,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    1.0,
+    0.8
+   ],
+   "internal": 1.236,
+   "external": 0.928,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    2.0,
+    0.2
+   ],
+   "internal": 0.722,
+   "external": 0.895,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    2.0,
+    0.4
+   ],
+   "internal": 0.722,
+   "external": 0.896,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    2.0,
+    0.6
+   ],
+   "internal": 0.716,
+   "external": 0.901,
+   "pdf_page": 816
+  },
+  {
+   "ratios": [
+    3.0,
+    2.0,
+    0.8
+   ],
+   "internal": 0.716,
+   "external": 0.908,
+   "pdf_page": 816
+  }
+ ]
+}

@@ -524,7 +524,7 @@ function circView(){
     <div class="wide"><label for="cc-source">Input source / notes</label><input id="cc-source" data-cc="source" maxlength="2000" value="${esc(f.source||'')}"></div></div>
     <div class="method-actions"><button type="button" id="cc-run" class="button primary">Calculate</button><button type="button" id="cc-from-assessment" class="button">Use assessment inputs</button></div></div></div>
     <div class="column-stack">${r?`<div class="card figure-card" id="cc-figure-card"><div class="card-head"><h2>Crack geometry</h2><span class="chip">${esc(r.figure.solution+' / '+r.figure.reference_solution)}</span></div><div class="flaw-schematic" id="cc-figure" data-figure="${esc(r.figure.figure_figure)}">${r.figure.svg}</div><div class="schematic-caption"><span>${esc(r.figure.caption)}</span></div></div>`:''}
-    <div class="card" id="cc-result"><div class="card-head"><h2>Result</h2><span class="chip">${r?esc(r.fad_status.replaceAll('_',' ').toUpperCase()):'NOT CALCULATED'}</span></div>${toolSummary('circumferential',r)}${r?circResult(r)+toolSaveBar('circumferential'):'<div class="empty-result">Enter the geometry and loading and calculate, or load a PTB-14 example.</div>'}</div></div></div>`;
+    <div class="card" id="cc-result"><div class="card-head"><h2>Result</h2><span class="chip">${r?esc(r.fad_status.replaceAll('_',' ').toUpperCase()):'NOT CALCULATED'}</span></div>${toolSummary('circumferential',r)}${r?circResult(r)+limitsTable('cc-limits','cc',r.limits)+toolSaveBar('circumferential'):'<div class="empty-result">Enter the geometry and loading and calculate, or load a PTB-14 example.</div>'}</div></div></div>`;
 }
 function circResult(r){
   const fx=(v,d=4)=>exact(v,4),ref=r.reference_stress;

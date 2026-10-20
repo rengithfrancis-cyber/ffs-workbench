@@ -1,7 +1,7 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "1.86.0",
-  "application_version": "0.98.7",
+  "version": "1.87.0",
+  "application_version": "0.98.8",
   "engine_version": "0.44.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
@@ -92,19 +92,19 @@
         "figure": 33
       },
       "statuses": {
-        "implemented_pending_review": 293,
-        "partial": 112,
-        "not_implemented": 87,
-        "mapping_pending": 105,
+        "implemented_pending_review": 330,
+        "partial": 106,
+        "mapping_pending": 88,
+        "not_implemented": 73,
         "reference_only": 3
       },
       "coverage_modes": {
         "guidance": 20,
-        "calculation": 333,
-        "rule_check": 17,
+        "calculation": 357,
+        "rule_check": 22,
         "reference": 3,
         "data": 22,
-        "figure": 13
+        "figure": 15
       }
     },
     "9C": {
@@ -121,18 +121,18 @@
         "figure": 1
       },
       "statuses": {
-        "implemented_pending_review": 159,
-        "partial": 96,
-        "not_implemented": 69,
-        "mapping_pending": 53,
+        "implemented_pending_review": 216,
+        "partial": 90,
+        "not_implemented": 54,
+        "mapping_pending": 17,
         "reference_only": 2
       },
       "coverage_modes": {
         "guidance": 23,
-        "calculation": 221,
-        "rule_check": 8,
+        "calculation": 263,
+        "rule_check": 15,
         "reference": 2,
-        "data": 2,
+        "data": 4,
         "figure": 1
       }
     },
@@ -16075,11 +16075,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KCSCCL1 (Eqs. 9B.179-9B.185) with Table 9B.11, inside and outside, as a tool and in saved assessments (engine 0.23.0).",
+      "remaining": "KCSCCL1/KCSCCL2, Eqs. 9B.179–9B.186 with Table 9B.11 (PTB-14 Example 9.6 reproduced). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/circumferential.py; backend/ffs/circumferential_engine.py"
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -16090,6 +16091,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack",
+        "tests/test_circumferential.py::SolutionTests::test_360_stress_split_and_inside_crack_face_pressure"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -16108,10 +16113,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "KCSCCL1/KCSCCL2, Eqs. 9B.179–9B.186 with Table 9B.11 (PTB-14 Example 9.6 reproduced). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -16120,7 +16128,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack",
+        "tests/test_circumferential.py::SolutionTests::test_360_stress_split_and_inside_crack_face_pressure"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -16219,10 +16231,13 @@
       "parent_clause": "9B.5.7.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KCSCCL1/KCSCCL2. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -16232,7 +16247,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_360_stress_split_and_inside_crack_face_pressure",
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -16251,10 +16270,13 @@
       "parent_clause": "9B.5.7.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KCSCCL1/KCSCCL2. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -16264,7 +16286,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_360_stress_split_and_inside_crack_face_pressure",
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -16284,10 +16310,13 @@
       "located_by": "body",
       "definition_pdf_page": 548,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KCSCCL1/KCSCCL2. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -16297,7 +16326,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_360_stress_split_and_inside_crack_face_pressure",
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -16430,10 +16463,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "a/t ≤ 0.8 and the Table 9B.11 t/Ri range refused beyond and listed; the maximum-bending-location statement and the 9B.2.2.3 coefficients stated. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -16442,7 +16478,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders2_coverage.py::LimitsAndApiTests::test_limits_listed_and_api"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -16461,11 +16500,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KCSCCL2 (Eq. 9B.186) with Table 9B.11.",
+      "remaining": "KCSCCL1/KCSCCL2, Eqs. 9B.179–9B.186 with Table 9B.11 (PTB-14 Example 9.6 reproduced). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/circumferential.py; backend/ffs/circumferential_engine.py"
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -16476,6 +16516,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack",
+        "tests/test_circumferential.py::SolutionTests::test_360_stress_split_and_inside_crack_face_pressure"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -16494,10 +16538,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "KCSCCL1/KCSCCL2, Eqs. 9B.179–9B.186 with Table 9B.11 (PTB-14 Example 9.6 reproduced). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -16506,7 +16553,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack",
+        "tests/test_circumferential.py::SolutionTests::test_360_stress_split_and_inside_crack_face_pressure"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -16525,10 +16576,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "a/t ≤ 0.8 and the Table 9B.11 t/Ri range refused beyond and listed; the maximum-bending-location statement and the 9B.2.2.3 coefficients stated. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -16537,7 +16591,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders2_coverage.py::LimitsAndApiTests::test_limits_listed_and_api"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -16556,9 +16613,9 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KCSCCL3 via 9B.14 with Table 9B.11.",
+      "remaining": "KCSCCL3/KCSCCE3 by the 9B.14.5 weight function with G0/G1 from Tables 9B.11 and 9B.14/9B.15. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -16571,6 +16628,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -16589,10 +16649,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "KCSCCL3/KCSCCE3 by the 9B.14.5 weight function with G0/G1 from Tables 9B.11 and 9B.14/9B.15. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -16601,7 +16663,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -16620,10 +16685,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "a/t ≤ 0.8 and the Table 9B.11 t/Ri range refused beyond and listed; the maximum-bending-location statement and the 9B.2.2.3 coefficients stated. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -16632,7 +16700,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders2_coverage.py::LimitsAndApiTests::test_limits_listed_and_api"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -16652,10 +16723,13 @@
       "located_by": "body",
       "definition_pdf_page": 549,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KCSCCL1/KCSCCL2. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -16665,7 +16739,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_360_stress_split_and_inside_crack_face_pressure",
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -16685,10 +16763,13 @@
       "located_by": "body",
       "definition_pdf_page": 549,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KCSCCL1/KCSCCL2. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -16698,7 +16779,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_360_stress_split_and_inside_crack_face_pressure",
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -16718,10 +16803,13 @@
       "located_by": "body",
       "definition_pdf_page": 549,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KCSCCL1/KCSCCL2. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -16731,7 +16819,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_360_stress_split_and_inside_crack_face_pressure",
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -16751,10 +16843,13 @@
       "located_by": "body",
       "definition_pdf_page": 549,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KCSCCL1/KCSCCL2. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -16764,7 +16859,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_360_stress_split_and_inside_crack_face_pressure",
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -16784,10 +16883,13 @@
       "located_by": "body",
       "definition_pdf_page": 549,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KCSCCL1/KCSCCL2. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -16797,7 +16899,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_360_stress_split_and_inside_crack_face_pressure",
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -17440,11 +17546,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KCSCCE1 (Eqs. 9B.194/9B.195) with G0 from Tables 9B.14/9B.15.",
+      "remaining": "KCSCCE1/KCSCCE2, Eqs. 9B.194–9B.202 with Tables 9B.14/9B.15 and the long-crack blend of note (e) (PTB-14 Example 9.7 reproduced). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/circumferential.py; backend/ffs/circumferential_engine.py"
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -17455,6 +17562,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack",
+        "tests/test_cylinders2_coverage.py::LongCrackBlendTests::test_eqs_9b_191_9b_192_blend_is_continuous_and_tends_to_the_long_flaw"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -17473,10 +17584,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "KCSCCE1/KCSCCE2, Eqs. 9B.194–9B.202 with Tables 9B.14/9B.15 and the long-crack blend of note (e) (PTB-14 Example 9.7 reproduced). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -17485,7 +17599,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack",
+        "tests/test_cylinders2_coverage.py::LongCrackBlendTests::test_eqs_9b_191_9b_192_blend_is_continuous_and_tends_to_the_long_flaw"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -17504,10 +17622,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Limits (d) refused beyond and listed; the long-crack interpolation (e) (EDR-C116); σ5/σ6 and the (h) omission stated; the tip symmetry (EDR-C28). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -17516,7 +17637,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders2_coverage.py::LimitsAndApiTests::test_limits_listed_and_api",
+        "tests/test_cylinders2_coverage.py::LongCrackBlendTests::test_eqs_9b_191_9b_192_blend_is_continuous_and_tends_to_the_long_flaw"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -17569,10 +17694,13 @@
       "located_by": "body",
       "definition_pdf_page": 551,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KCSCCE1/KCSCCE2 with the Table 9B.14/9B.15 polynomials in β and σ5/σ6. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -17582,7 +17710,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack",
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -17602,10 +17734,13 @@
       "located_by": "body",
       "definition_pdf_page": 551,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KCSCCE1/KCSCCE2 with the Table 9B.14/9B.15 polynomials in β and σ5/σ6. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -17615,7 +17750,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack",
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -17748,11 +17887,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KCSCCE2 (Eq. 9B.196, G0/G1/G5/G6 from Tables 9B.14/9B.15, G2-G4 from 9B.14.3, sigma5/sigma6 from Eqs. 9B.201/9B.202); long-crack interpolation (e) not implemented.",
+      "remaining": "KCSCCE1/KCSCCE2, Eqs. 9B.194–9B.202 with Tables 9B.14/9B.15 and the long-crack blend of note (e) (PTB-14 Example 9.7 reproduced). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/circumferential.py; backend/ffs/circumferential_engine.py"
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -17763,6 +17903,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack",
+        "tests/test_cylinders2_coverage.py::LongCrackBlendTests::test_eqs_9b_191_9b_192_blend_is_continuous_and_tends_to_the_long_flaw"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -17781,10 +17925,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "KCSCCE1/KCSCCE2, Eqs. 9B.194–9B.202 with Tables 9B.14/9B.15 and the long-crack blend of note (e) (PTB-14 Example 9.7 reproduced). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -17793,7 +17940,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack",
+        "tests/test_cylinders2_coverage.py::LongCrackBlendTests::test_eqs_9b_191_9b_192_blend_is_continuous_and_tends_to_the_long_flaw"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -17812,10 +17963,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Limits (d) refused beyond and listed; the long-crack interpolation (e) (EDR-C116); σ5/σ6 and the (h) omission stated; the tip symmetry (EDR-C28). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -17824,7 +17978,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders2_coverage.py::LimitsAndApiTests::test_limits_listed_and_api",
+        "tests/test_cylinders2_coverage.py::LongCrackBlendTests::test_eqs_9b_191_9b_192_blend_is_continuous_and_tends_to_the_long_flaw"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -17845,10 +18003,13 @@
       "located_by": "body",
       "definition_pdf_page": 552,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KCSCCE1/KCSCCE2 with the Table 9B.14/9B.15 polynomials in β and σ5/σ6. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -17858,7 +18019,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack",
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -17877,10 +18042,13 @@
       "parent_clause": "9B.5.14.2",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KCSCCE1/KCSCCE2 with the Table 9B.14/9B.15 polynomials in β and σ5/σ6. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -17890,7 +18058,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack",
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -17909,10 +18081,13 @@
       "parent_clause": "9B.5.14.2",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KCSCCE1/KCSCCE2 with the Table 9B.14/9B.15 polynomials in β and σ5/σ6. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -17922,7 +18097,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack",
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -17941,10 +18120,13 @@
       "parent_clause": "9B.5.14.2",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KCSCCE1/KCSCCE2 with the Table 9B.14/9B.15 polynomials in β and σ5/σ6. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -17954,7 +18136,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack",
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -17973,10 +18159,13 @@
       "parent_clause": "9B.5.14.2",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KCSCCE1/KCSCCE2 with the Table 9B.14/9B.15 polynomials in β and σ5/σ6. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -17986,7 +18175,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack",
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -18043,9 +18236,9 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KCSCCE3 via 9B.14 with Tables 9B.14/9B.15.",
+      "remaining": "KCSCCL3/KCSCCE3 by the 9B.14.5 weight function with G0/G1 from Tables 9B.11 and 9B.14/9B.15. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -18058,6 +18251,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -18076,10 +18272,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "KCSCCL3/KCSCCE3 by the 9B.14.5 weight function with G0/G1 from Tables 9B.11 and 9B.14/9B.15. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -18088,7 +18286,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -18107,10 +18308,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "KCSCCL3/KCSCCE3 by the 9B.14.5 weight function with G0/G1 from Tables 9B.11 and 9B.14/9B.15. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -18119,7 +18322,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -18424,10 +18630,13 @@
       "located_by": "body",
       "definition_pdf_page": 553,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KCSCCE1/KCSCCE2 with the Table 9B.14/9B.15 polynomials in β and σ5/σ6. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -18437,7 +18646,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack",
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -18457,10 +18670,13 @@
       "located_by": "body",
       "definition_pdf_page": 553,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "KCSCCE1/KCSCCE2 with the Table 9B.14/9B.15 polynomials in β and σ5/σ6. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -18470,7 +18686,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack",
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -26498,10 +26718,12 @@
       "parent_clause": "9B.18",
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Drawn for the circumferential tool and saved assessments. Independent review remains.",
+      "implementation_files": [
+        "backend/figures.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26510,7 +26732,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_api_returns_figure_and_fad"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -26560,10 +26785,12 @@
       "parent_clause": "9B.18",
       "located_by": "body",
       "work_package": "9B-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Drawn for the circumferential tool and saved assessments. Independent review remains.",
+      "implementation_files": [
+        "backend/figures.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26572,7 +26799,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_api_returns_figure_and_fad"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -33581,11 +33811,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "RCSCCL1 (Eqs. 9C.67-9C.76) for 2 <= Ri/t; the 1 < Ri/t < 2 heavy-wall interpolation (9C.14) is refused.",
+      "remaining": "RCSCCL1, Eqs. 9C.67–9C.73 with U (9C.69) and, under pressure, the heavy-wall Table 9C.3 for Ri/t ≤ 1 and the 1 < Ri/t < 2 interpolation (EDR-C117). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/circumferential.py; backend/ffs/circumferential_engine.py"
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
+        "backend/ffs/heavy_wall.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -33596,6 +33828,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack",
+        "tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_360_pressure_heavy_wall_and_interpolation"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -33613,10 +33849,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "RCSCCL1, Eqs. 9C.67–9C.73 with U (9C.69) and, under pressure, the heavy-wall Table 9C.3 for Ri/t ≤ 1 and the 1 < Ri/t < 2 interpolation (EDR-C117). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
+        "backend/ffs/heavy_wall.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -33625,7 +33865,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack",
+        "tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_360_pressure_heavy_wall_and_interpolation"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -33643,10 +33887,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "σml, σmc, Pbg by Eqs. 9C.74–9C.76; the 9C.14 heavy-wall route stated and listed. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -33655,7 +33902,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders2_coverage.py::LimitsAndApiTests::test_limits_listed_and_api"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -33674,10 +33924,14 @@
       "located_by": "body",
       "definition_pdf_page": 788,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCL1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
+        "backend/ffs/heavy_wall.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -33687,7 +33941,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack",
+        "tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_360_pressure_heavy_wall_and_interpolation"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -33705,10 +33963,14 @@
       "parent_clause": "9C.5.7.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCL1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
+        "backend/ffs/heavy_wall.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -33718,7 +33980,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack",
+        "tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_360_pressure_heavy_wall_and_interpolation"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -33736,10 +34002,14 @@
       "parent_clause": "9C.5.7.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCL1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
+        "backend/ffs/heavy_wall.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -33749,7 +34019,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack",
+        "tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_360_pressure_heavy_wall_and_interpolation"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -33768,10 +34042,14 @@
       "located_by": "body",
       "definition_pdf_page": 788,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCL1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
+        "backend/ffs/heavy_wall.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -33781,7 +34059,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack",
+        "tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_360_pressure_heavy_wall_and_interpolation"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -33800,10 +34082,14 @@
       "located_by": "body",
       "definition_pdf_page": 788,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCL1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
+        "backend/ffs/heavy_wall.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -33813,7 +34099,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack",
+        "tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_360_pressure_heavy_wall_and_interpolation"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -33832,10 +34122,14 @@
       "located_by": "body",
       "definition_pdf_page": 788,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCL1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
+        "backend/ffs/heavy_wall.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -33845,7 +34139,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack",
+        "tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_360_pressure_heavy_wall_and_interpolation"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -33864,10 +34162,14 @@
       "located_by": "body",
       "definition_pdf_page": 788,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCL1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
+        "backend/ffs/heavy_wall.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -33877,7 +34179,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack",
+        "tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_360_pressure_heavy_wall_and_interpolation"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -33896,10 +34202,14 @@
       "located_by": "body",
       "definition_pdf_page": 788,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCL1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
+        "backend/ffs/heavy_wall.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -33909,7 +34219,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack",
+        "tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_360_pressure_heavy_wall_and_interpolation"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -33927,10 +34241,14 @@
       "parent_clause": "9C.5.7.2",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCL1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
+        "backend/ffs/heavy_wall.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -33940,7 +34258,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack",
+        "tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_360_pressure_heavy_wall_and_interpolation"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -33995,11 +34317,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "RCSCCL2 (Eqs. 9C.77-9C.84) including the Ri/t = 1 (9C.5.13 with 2c = 2*pi*R) and 1 < Ri/t < 2 interpolation notes.",
+      "remaining": "RCSCCL2/RCSCCL3, Eqs. 9C.77–9C.84 with the Ri/t = 1 and 1 < Ri/t < 2 bullets (EDR-C27). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/circumferential.py; backend/ffs/circumferential_engine.py"
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -34010,6 +34334,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -34027,10 +34354,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "RCSCCL2/RCSCCL3, Eqs. 9C.77–9C.84 with the Ri/t = 1 and 1 < Ri/t < 2 bullets (EDR-C27). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -34039,7 +34370,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -34057,10 +34391,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "σml, σmc, Pbg by Eqs. 9C.74–9C.76; the 9C.14 heavy-wall route stated and listed. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -34069,7 +34406,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders2_coverage.py::LimitsAndApiTests::test_limits_listed_and_api"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -34088,10 +34428,14 @@
       "located_by": "body",
       "definition_pdf_page": 789,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCL1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
+        "backend/ffs/heavy_wall.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -34101,7 +34445,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack",
+        "tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_360_pressure_heavy_wall_and_interpolation"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -34120,10 +34468,13 @@
       "located_by": "body",
       "definition_pdf_page": 789,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCL2. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -34133,7 +34484,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -34151,10 +34505,13 @@
       "parent_clause": "9C.5.8.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCL2. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -34164,7 +34521,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -34182,10 +34542,13 @@
       "parent_clause": "9C.5.8.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCL2. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -34195,7 +34558,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -34213,10 +34579,13 @@
       "parent_clause": "9C.5.8.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCL2. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -34226,7 +34595,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -34244,10 +34616,13 @@
       "parent_clause": "9C.5.8.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCL2. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -34257,7 +34632,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -34275,10 +34653,13 @@
       "parent_clause": "9C.5.8.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCL2. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -34288,7 +34669,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -34306,10 +34690,13 @@
       "parent_clause": "9C.5.8.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCL2. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -34319,7 +34706,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -34337,10 +34727,13 @@
       "parent_clause": "9C.5.8.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCL2. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -34350,7 +34743,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -34689,11 +35085,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "RCSCCE1 (Eqs. 9C.87-9C.100) for Ri/t >= 1 with U interpolation 1 < Ri/t < 2.",
+      "remaining": "RCSCCE1/RCSCCE3, Eqs. 9C.87–9C.100 with the U interpolation and, under pressure, the heavy-wall Table 9C.4 for Ri/t < 1. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/circumferential.py; backend/ffs/circumferential_engine.py"
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
+        "backend/ffs/heavy_wall.py",
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -34704,6 +35103,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack",
+        "tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_semi_elliptical_pressure_heavy_wall"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -34721,10 +35124,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "RCSCCE1/RCSCCE3, Eqs. 9C.87–9C.100 with the U interpolation and, under pressure, the heavy-wall Table 9C.4 for Ri/t < 1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
+        "backend/ffs/heavy_wall.py",
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -34733,7 +35141,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack",
+        "tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_semi_elliptical_pressure_heavy_wall"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -34751,10 +35163,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "RCSCCL3 via 9C.5.8 (Ri/t >= 2, EDR-C72).",
+      "remaining": "RCSCCL2/RCSCCL3, Eqs. 9C.77–9C.84 with the Ri/t = 1 and 1 < Ri/t < 2 bullets (EDR-C27). Independent review of the implementation remains.",
       "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
         "backend/ffs/weight_function.py"
       ],
       "validation_required": [
@@ -34766,6 +35180,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -34783,10 +35200,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "RCSCCL2/RCSCCL3, Eqs. 9C.77–9C.84 with the Ri/t = 1 and 1 < Ri/t < 2 bullets (EDR-C27). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -34795,7 +35216,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -34813,10 +35237,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "σml, σmc, Pbg by Eqs. 9C.74–9C.76; the 9C.14 heavy-wall route stated and listed. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -34825,7 +35252,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders2_coverage.py::LimitsAndApiTests::test_limits_listed_and_api"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -34923,10 +35353,13 @@
       "located_by": "body",
       "definition_pdf_page": 790,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCE1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -34936,7 +35369,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35139,10 +35575,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The equivalent-membrane basis, the zero-moment rule and the 9C.14 route listed with every result. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35151,7 +35590,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders2_coverage.py::LimitsAndApiTests::test_limits_listed_and_api",
+        "tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_semi_elliptical_pressure_heavy_wall"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35207,10 +35650,13 @@
       "located_by": "body",
       "definition_pdf_page": 791,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCE1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35220,7 +35666,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35238,10 +35687,13 @@
       "parent_clause": "9C.5.13.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCE1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35251,7 +35703,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35269,10 +35724,13 @@
       "parent_clause": "9C.5.13.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCE1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35282,7 +35740,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35300,10 +35761,13 @@
       "parent_clause": "9C.5.13.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCE1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35313,7 +35777,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35331,10 +35798,13 @@
       "parent_clause": "9C.5.13.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCE1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35344,7 +35814,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35363,10 +35836,13 @@
       "located_by": "body",
       "definition_pdf_page": 791,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCE1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35376,7 +35852,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35395,10 +35874,13 @@
       "located_by": "body",
       "definition_pdf_page": 791,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCE1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35408,7 +35890,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35426,10 +35911,13 @@
       "parent_clause": "9C.5.13.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCE1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35439,7 +35927,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35457,10 +35948,13 @@
       "parent_clause": "9C.5.13.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCE1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35470,7 +35964,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35488,10 +35985,13 @@
       "parent_clause": "9C.5.13.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCE1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35501,7 +36001,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35519,10 +36022,13 @@
       "parent_clause": "9C.5.13.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCE1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35532,7 +36038,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35587,11 +36096,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "RCSCCE2 (Eqs. 9C.101-9C.106) with the resultant net-section moment.",
+      "remaining": "RCSCCE2, Eqs. 9C.101–9C.106 with the resultant net-section moment (EDR-C26). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/circumferential.py; backend/ffs/circumferential_engine.py"
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -35602,6 +36112,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35619,10 +36132,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "RCSCCE2, Eqs. 9C.101–9C.106 with the resultant net-section moment (EDR-C26). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35631,7 +36147,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35649,10 +36168,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The equivalent-membrane basis, the zero-moment rule and the 9C.14 route listed with every result. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35661,7 +36183,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders2_coverage.py::LimitsAndApiTests::test_limits_listed_and_api",
+        "tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_semi_elliptical_pressure_heavy_wall"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35680,10 +36206,13 @@
       "located_by": "body",
       "definition_pdf_page": 792,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCE2 moment term. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35693,7 +36222,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35712,10 +36244,13 @@
       "located_by": "body",
       "definition_pdf_page": 792,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCE2 moment term. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35725,7 +36260,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35743,10 +36281,13 @@
       "parent_clause": "9C.5.14.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCE2 moment term. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35756,7 +36297,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35774,10 +36318,13 @@
       "parent_clause": "9C.5.14.1",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCE2 moment term. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35787,7 +36334,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35806,10 +36356,13 @@
       "located_by": "body",
       "definition_pdf_page": 792,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCE2 moment term. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35819,7 +36372,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35838,10 +36394,13 @@
       "located_by": "body",
       "definition_pdf_page": 792,
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "RCSCCE2 moment term. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35851,7 +36410,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35906,10 +36468,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "RCSCCE3 via 9C.5.13.1.",
+      "remaining": "RCSCCE1/RCSCCE3, Eqs. 9C.87–9C.100 with the U interpolation and, under pressure, the heavy-wall Table 9C.4 for Ri/t < 1. Independent review of the implementation remains.",
       "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
+        "backend/ffs/heavy_wall.py",
         "backend/ffs/weight_function.py"
       ],
       "validation_required": [
@@ -35921,6 +36486,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack",
+        "tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_semi_elliptical_pressure_heavy_wall"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35938,10 +36507,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "RCSCCE1/RCSCCE3, Eqs. 9C.87–9C.100 with the U interpolation and, under pressure, the heavy-wall Table 9C.4 for Ri/t < 1. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
+        "backend/ffs/heavy_wall.py",
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35950,7 +36524,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack",
+        "tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_semi_elliptical_pressure_heavy_wall"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -35968,10 +36546,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The equivalent-membrane basis, the zero-moment rule and the 9C.14 route listed with every result. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -35980,7 +36561,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders2_coverage.py::LimitsAndApiTests::test_limits_listed_and_api",
+        "tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_semi_elliptical_pressure_heavy_wall"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39820,10 +40405,16 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9C-HEAVY-WALL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Tables 9C.1–9C.4 and their figures identified per crack type and orientation; the circumferential tables used by the circumferential tool, Tables 9C.1/9C.2 by the infinite-crack tool and the assessment engine. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/heavy_wall.py",
+        "backend/ffs/circumferential.py",
+        "backend/ffs/circumferential_engine.py",
+        "backend/ffs/infinite_crack.py",
+        "backend/ffs/engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -39832,7 +40423,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_cylinders2_coverage.py::HeavyWallTableTests::test_lookup_interpolation_and_na_refusal"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -39998,10 +40592,13 @@
       "parent_clause": "9C.17",
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Transcribed from the text layer of PDF 811 (20 rows) and hashed; bilinear interpolation is a project choice. Independent review remains.",
+      "implementation_files": [
+        "backend/ffs/heavy_wall.py",
+        "backend/ffs/data/table_9c_3_2021.json"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40010,7 +40607,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_cylinders2_coverage.py::HeavyWallTableTests::test_tables_9c3_and_9c4_structure_and_printed_values"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -40032,10 +40632,13 @@
       "parent_clause": "9C.17",
       "located_by": "body",
       "work_package": "9C-GENERAL",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Transcribed from the text layer of PDF 812–816 (140 rows, 117 \"NA\" entries kept as missing) and hashed; trilinear interpolation across available nodes only. Independent review remains.",
+      "implementation_files": [
+        "backend/ffs/heavy_wall.py",
+        "backend/ffs/data/table_9c_4_2021.json"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -40044,7 +40647,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_cylinders2_coverage.py::HeavyWallTableTests::test_tables_9c3_and_9c4_structure_and_printed_values"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"

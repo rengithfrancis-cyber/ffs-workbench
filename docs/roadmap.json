@@ -128,24 +128,24 @@
      "versions": "0.98.4"
     },
     {
-     "title": "9B/9C families complete: plates (0.98.5), holes (0.98.6), cylinders I (0.98.7), cylinders II, spheres, nozzles/rings/bars/fillet/elbows/sleeves/clad, weight functions",
+     "title": "9B/9C families complete: plates (0.98.5), holes (0.98.6), cylinders I (0.98.7), cylinders II-a circumferential (0.98.8), cylinders II-b, spheres, nozzles/rings/bars/fillet/elbows/sleeves/clad, weight functions",
      "status": "next",
-     "versions": "0.98.5–0.98.11"
+     "versions": "0.98.5–0.98.12"
     },
     {
      "title": "Annex 9D complete (applicability, heat input, tee joints, repairs, simulation, figures)",
      "status": "open",
-     "versions": "0.98.12–0.98.13"
+     "versions": "0.98.13–0.98.14"
     },
     {
      "title": "Annex 9F complete (Charpy and toughness, toughness estimation, crack growth laws and data)",
      "status": "open",
-     "versions": "0.98.14–0.98.16"
+     "versions": "0.98.15–0.98.17"
     },
     {
      "title": "Annex 9A validation records; inventory 2.0.0 with no open annex item",
      "status": "open",
-     "versions": "0.98.17"
+     "versions": "0.98.18"
     }
    ]
   },

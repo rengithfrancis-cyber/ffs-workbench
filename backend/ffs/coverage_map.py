@@ -368,3 +368,63 @@ declare('equation', [f'9C.{n}' for n in range(51, 64)], 'calculation', _TW, ['te
 declare('equation', ['9C.64', '9C.65', '9C.66'], 'calculation', _INF, ['tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand'], 'RCSCLL1. ' + _CY_REVIEW)
 declare('figure', ['9B.11', '9B.12', '9B.13'], 'figure', ['backend/figures.py'], ['tests/test_cylinders1_coverage.py::InfiniteCrackLimitsTests::test_api_versions_and_figures'],
         'Drawn for the through-wall and infinite-crack tools and saved assessments. Independent review remains.')
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Annex 9B.5.7–9B.5.9, 9B.5.13–9B.5.15, 9C.5.7–9C.5.9, 9C.5.13–9C.5.15 and the 9C.14 circumferential tables — cylinders II-a (0.98.8;
+# docs/CYLINDERS2A_0988_INCREMENT.md)
+# ---------------------------------------------------------------------------------------------------------------------
+_CC = ['backend/ffs/circumferential.py', 'backend/ffs/circumferential_engine.py']
+_HW = ['backend/ffs/heavy_wall.py']
+_CC_REVIEW = 'Independent review of the implementation remains.'
+declare('clause', ['9B.5.7', '9B.5.7.1', '9B.5.8', '9B.5.8.1'], 'calculation', _CC, ['tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack',
+                                                                                 'tests/test_circumferential.py::SolutionTests::test_360_stress_split_and_inside_crack_face_pressure'],
+        'KCSCCL1/KCSCCL2, Eqs. 9B.179–9B.186 with Table 9B.11 (PTB-14 Example 9.6 reproduced). ' + _CC_REVIEW)
+declare('clause', ['9B.5.7.2', '9B.5.8.2', '9B.5.9.2'], 'rule_check', _CC, ['tests/test_cylinders2_coverage.py::LimitsAndApiTests::test_limits_listed_and_api'],
+        'a/t ≤ 0.8 and the Table 9B.11 t/Ri range refused beyond and listed; the maximum-bending-location statement and the 9B.2.2.3 coefficients stated. ' + _CC_REVIEW)
+declare('clause', ['9B.5.9', '9B.5.9.1', '9B.5.15', '9B.5.15.1', '9B.5.15.2'], 'calculation', ['backend/ffs/weight_function.py'],
+        ['tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family'],
+        'KCSCCL3/KCSCCE3 by the 9B.14.5 weight function with G0/G1 from Tables 9B.11 and 9B.14/9B.15. ' + _CC_REVIEW)
+declare('clause', ['9B.5.13', '9B.5.13.1', '9B.5.14', '9B.5.14.1'], 'calculation', _CC, ['tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack',
+                                                                                     'tests/test_cylinders2_coverage.py::LongCrackBlendTests::test_eqs_9b_191_9b_192_blend_is_continuous_and_tends_to_the_long_flaw'],
+        'KCSCCE1/KCSCCE2, Eqs. 9B.194–9B.202 with Tables 9B.14/9B.15 and the long-crack blend of note (e) (PTB-14 Example 9.7 reproduced). ' + _CC_REVIEW)
+declare('clause', ['9B.5.13.2', '9B.5.14.2'], 'rule_check', _CC, ['tests/test_cylinders2_coverage.py::LimitsAndApiTests::test_limits_listed_and_api',
+                                                               'tests/test_cylinders2_coverage.py::LongCrackBlendTests::test_eqs_9b_191_9b_192_blend_is_continuous_and_tends_to_the_long_flaw'],
+        'Limits (d) refused beyond and listed; the long-crack interpolation (e) (EDR-C116); σ5/σ6 and the (h) omission stated; the tip symmetry (EDR-C28). ' + _CC_REVIEW)
+declare('clause', ['9C.5.7', '9C.5.7.1'], 'calculation', _CC + _HW, ['tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack',
+                                                                     'tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_360_pressure_heavy_wall_and_interpolation'],
+        'RCSCCL1, Eqs. 9C.67–9C.73 with U (9C.69) and, under pressure, the heavy-wall Table 9C.3 for Ri/t ≤ 1 and the 1 < Ri/t < 2 interpolation (EDR-C117). ' + _CC_REVIEW)
+declare('clause', ['9C.5.7.2', '9C.5.8.2', '9C.5.9.2'], 'rule_check', _CC, ['tests/test_cylinders2_coverage.py::LimitsAndApiTests::test_limits_listed_and_api'],
+        'σml, σmc, Pbg by Eqs. 9C.74–9C.76; the 9C.14 heavy-wall route stated and listed. ' + _CC_REVIEW)
+declare('clause', ['9C.5.8', '9C.5.8.1', '9C.5.9', '9C.5.9.1'], 'calculation', _CC + ['backend/ffs/weight_function.py'],
+        ['tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits'],
+        'RCSCCL2/RCSCCL3, Eqs. 9C.77–9C.84 with the Ri/t = 1 and 1 < Ri/t < 2 bullets (EDR-C27). ' + _CC_REVIEW)
+declare('clause', ['9C.5.13', '9C.5.13.1', '9C.5.15', '9C.5.15.1'], 'calculation', _CC + _HW + ['backend/ffs/weight_function.py'],
+        ['tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack',
+         'tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_semi_elliptical_pressure_heavy_wall'],
+        'RCSCCE1/RCSCCE3, Eqs. 9C.87–9C.100 with the U interpolation and, under pressure, the heavy-wall Table 9C.4 for Ri/t < 1. ' + _CC_REVIEW)
+declare('clause', ['9C.5.13.2', '9C.5.14.2', '9C.5.15.2'], 'rule_check', _CC, ['tests/test_cylinders2_coverage.py::LimitsAndApiTests::test_limits_listed_and_api',
+                                                                            'tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_semi_elliptical_pressure_heavy_wall'],
+        'The equivalent-membrane basis, the zero-moment rule and the 9C.14 route listed with every result. ' + _CC_REVIEW)
+declare('clause', ['9C.5.14', '9C.5.14.1'], 'calculation', _CC, ['tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits'],
+        'RCSCCE2, Eqs. 9C.101–9C.106 with the resultant net-section moment (EDR-C26). ' + _CC_REVIEW)
+declare('clause', ['9C.14.2'], 'rule_check', _HW + _CC + ['backend/ffs/infinite_crack.py', 'backend/ffs/engine.py'],
+        ['tests/test_cylinders2_coverage.py::HeavyWallTableTests::test_lookup_interpolation_and_na_refusal'],
+        'Tables 9C.1–9C.4 and their figures identified per crack type and orientation; the circumferential tables used by the circumferential tool, Tables 9C.1/9C.2 by the '
+        'infinite-crack tool and the assessment engine. ' + _CC_REVIEW)
+declare('equation', [f'9B.{n}' for n in range(179, 187)], 'calculation', _CC, ['tests/test_circumferential.py::SolutionTests::test_360_stress_split_and_inside_crack_face_pressure',
+                                                                              'tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack'], 'KCSCCL1/KCSCCL2. ' + _CC_REVIEW)
+declare('equation', ['9B.194', '9B.195', '9B.196', '9B.197', '9B.198', '9B.199', '9B.200', '9B.201', '9B.202'], 'calculation', _CC,
+        ['tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack', 'tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits'],
+        'KCSCCE1/KCSCCE2 with the Table 9B.14/9B.15 polynomials in β and σ5/σ6. ' + _CC_REVIEW)
+declare('equation', [f'9C.{n}' for n in range(67, 77)], 'calculation', _CC + _HW, ['tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_6_360_degree_outside_crack',
+                                                                                  'tests/test_cylinders2_coverage.py::HeavyWallRouteTests::test_360_pressure_heavy_wall_and_interpolation'], 'RCSCCL1. ' + _CC_REVIEW)
+declare('equation', [f'9C.{n}' for n in range(77, 85)], 'calculation', _CC, ['tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits'], 'RCSCCL2. ' + _CC_REVIEW)
+declare('equation', [f'9C.{n}' for n in range(87, 99)], 'calculation', _CC, ['tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack'], 'RCSCCE1. ' + _CC_REVIEW)
+declare('equation', [f'9C.{n}' for n in range(101, 107)], 'calculation', _CC, ['tests/test_circumferential.py::SolutionTests::test_reference_stress_options_and_limits'], 'RCSCCE2 moment term. ' + _CC_REVIEW)
+declare('table', ['9C.3'], 'data', _HW + ['backend/ffs/data/table_9c_3_2021.json'], ['tests/test_cylinders2_coverage.py::HeavyWallTableTests::test_tables_9c3_and_9c4_structure_and_printed_values'],
+        'Transcribed from the text layer of PDF 811 (20 rows) and hashed; bilinear interpolation is a project choice. Independent review remains.')
+declare('table', ['9C.4'], 'data', _HW + ['backend/ffs/data/table_9c_4_2021.json'], ['tests/test_cylinders2_coverage.py::HeavyWallTableTests::test_tables_9c3_and_9c4_structure_and_printed_values'],
+        'Transcribed from the text layer of PDF 812–816 (140 rows, 117 "NA" entries kept as missing) and hashed; trilinear interpolation across available nodes only. Independent review remains.')
+declare('figure', ['9B.14', '9B.16'], 'figure', ['backend/figures.py'], ['tests/test_circumferential.py::SolutionTests::test_api_returns_figure_and_fad'],
+        'Drawn for the circumferential tool and saved assessments. Independent review remains.')
