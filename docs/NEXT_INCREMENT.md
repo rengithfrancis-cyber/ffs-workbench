@@ -14,6 +14,8 @@
 
 **Latest frozen implementation — 0.99.1:** administrator role separate from engineering approval (firm-access design §4): accounts and policy are the administrator's, acceptance and issuance the approver's, both may be held, legacy approvers keep both on upgrade ([ADMIN_ROLE_0991_INCREMENT.md](ADMIN_ROLE_0991_INCREMENT.md), EDR-H40). Next: project membership and visibility (design §3) and the PEs' decisions D-1–D-8, M-1/M-2.
 
+**Independent review requested (owner, 20 October 2026):** [CODEX_REVIEW_REQUEST_0982_0991.md](CODEX_REVIEW_REQUEST_0982_0991.md) asks Codex to review every change since its last review, 0.98.2 through 0.99.1 (the annex coverage plan and the first two platform increments). Claude remains the implementation owner and will fix confirmed findings.
+
 **0.99.0:** issuance of reviewed records (design §6): append-only issuances with stored package bytes and hashes, ISSUED / RENDITION / SUPERSEDED marks, review-card issuance, project report count ([ISSUANCE_0990_INCREMENT.md](ISSUANCE_0990_INCREMENT.md), EDR-H39). Next: the PEs' decisions D-1–D-8, then study/tool-run flags, the administrator role and project membership per the two designs.
 
 **0.98.18:** Annex 9A validation records (generated per work package from the inventory and the register) and closure of the Annex 9A–9F coverage plan; inventory 2.0.0 with no open annex item ([ANNEX9A_09818_INCREMENT.md](ANNEX9A_09818_INCREMENT.md), EDR-C129). Next: platform increments resume at 0.99.0 per [PRODUCT_LEVERS_PLAN.md](PRODUCT_LEVERS_PLAN.md); the Part 9 open items stay in the gap analysis.
