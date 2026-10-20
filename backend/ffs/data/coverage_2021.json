@@ -1,7 +1,7 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "1.91.0",
-  "application_version": "0.98.12",
+  "version": "1.92.0",
+  "application_version": "0.98.13",
   "engine_version": "0.44.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
@@ -147,14 +147,16 @@
         "table": 2
       },
       "statuses": {
-        "not_implemented": 35,
+        "implemented_pending_review": 53,
         "reference_only": 11,
-        "partial": 80,
-        "mapping_pending": 27
+        "partial": 53,
+        "not_implemented": 21,
+        "mapping_pending": 15
       },
       "coverage_modes": {
+        "guidance": 13,
         "reference": 11,
-        "calculation": 78,
+        "calculation": 91,
         "data": 2
       }
     },
@@ -42767,10 +42769,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Scope stated at the point of use: the Annex 9D distribution is the residual-stress input of the Part 9 assessment and feeds the plasticity interaction factor Φ through the residual K (9.4.3.2). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -42779,7 +42786,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_residual_9d.py::EngineTests::test_report_lists_the_annex_9d_record",
+        "tests/test_residual_9d.py::EngineTests::test_sif_equals_the_equivalent_polynomial_profile"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -42797,10 +42808,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Scope stated at the point of use: the Annex 9D distribution is the residual-stress input of the Part 9 assessment and feeds the plasticity interaction factor Φ through the residual K (9.4.3.2). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -42809,7 +42825,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_residual_9d.py::EngineTests::test_report_lists_the_annex_9d_record",
+        "tests/test_residual_9d.py::EngineTests::test_sif_equals_the_equivalent_polynomial_profile"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -42827,10 +42847,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Scope stated at the point of use: the Annex 9D distribution is the residual-stress input of the Part 9 assessment and feeds the plasticity interaction factor Φ through the residual K (9.4.3.2). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -42839,7 +42864,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_residual_9d.py::EngineTests::test_report_lists_the_annex_9d_record",
+        "tests/test_residual_9d.py::EngineTests::test_sif_equals_the_equivalent_polynomial_profile"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -42857,10 +42886,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The six joint configurations of 9D.2.1 (cylinder, sphere/head, storage tank, corner, tee, repair) are the selectable welds of the Annex 9D profile (9D.5–9D.12), for in-service and new joints alike. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -42869,7 +42902,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_residual_9d.py::ProfileTests::test_longitudinal_seam_eq_9d_22_with_effective_yield",
+        "tests/test_residual_9d.py::CornerJointTests::test_engine_and_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -42887,10 +42924,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The six joint configurations of 9D.2.1 (cylinder, sphere/head, storage tank, corner, tee, repair) are the selectable welds of the Annex 9D profile (9D.5–9D.12), for in-service and new joints alike. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -42899,7 +42940,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_residual_9d.py::ProfileTests::test_longitudinal_seam_eq_9d_22_with_effective_yield",
+        "tests/test_residual_9d.py::CornerJointTests::test_engine_and_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -42942,10 +42987,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Ferritic and stainless weldments (the weld material selects the heat-input reading of 9D.5.1(b)); single and double V joints without distinction; through-wall distributions with the in-plane attenuation of each clause applied by distance from the weld. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -42954,7 +43003,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DataAndHeatInputTests::test_eqs_9d_5_9d_6_classes_at_the_printed_thresholds",
+        "tests/test_residual_9d.py::ProfileTests::test_attenuation_with_distance_from_the_weld"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -42972,10 +43025,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Ferritic and stainless weldments (the weld material selects the heat-input reading of 9D.5.1(b)); single and double V joints without distinction; through-wall distributions with the in-plane attenuation of each clause applied by distance from the weld. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -42984,7 +43041,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DataAndHeatInputTests::test_eqs_9d_5_9d_6_classes_at_the_printed_thresholds",
+        "tests/test_residual_9d.py::ProfileTests::test_attenuation_with_distance_from_the_weld"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43002,10 +43063,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Ferritic and stainless weldments (the weld material selects the heat-input reading of 9D.5.1(b)); single and double V joints without distinction; through-wall distributions with the in-plane attenuation of each clause applied by distance from the weld. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -43014,7 +43079,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DataAndHeatInputTests::test_eqs_9d_5_9d_6_classes_at_the_printed_thresholds",
+        "tests/test_residual_9d.py::ProfileTests::test_attenuation_with_distance_from_the_weld"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43032,11 +43101,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Profile reference side recorded (inside/outside) and re-expressed from the inside surface; branch-connection and tee references remain.",
+      "remaining": "The clause coordinate starts opposite the last pass (reference_surface) and is reflected through the wall into the assessment frame when needed; branch connections and tee welds from the weld toe. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -43047,6 +43118,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_residual_9d.py::ProfileTests::test_outside_reference_surface_mirrors_the_profile",
+        "tests/test_residual_9d.py::CornerJointTests::test_branch_connection_frames"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43064,10 +43139,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "An alternative residual stress distribution (literature, measurement, experimental or numerical analysis) or a welding simulation is entered as a polynomial profile with its source and its route recorded; the clause conditions (documented assumptions, confirmation of a single literature source, conservative interpretation of a simulation) are printed with the record (EDR-C124). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -43076,7 +43156,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::AlternativeRouteTests::test_polynomial_residual_records_the_9d_2_7_or_9d_2_8_route"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43094,10 +43177,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "An alternative residual stress distribution (literature, measurement, experimental or numerical analysis) or a welding simulation is entered as a polynomial profile with its source and its route recorded; the clause conditions (documented assumptions, confirmation of a single literature source, conservative interpretation of a simulation) are printed with the record (EDR-C124). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -43106,7 +43194,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::AlternativeRouteTests::test_polynomial_residual_records_the_9d_2_7_or_9d_2_8_route"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43124,10 +43215,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Required data (material, yield, thickness, weld type and joint configuration) are the inputs of the Annex 9D profile; the optional data (heat input, PWHT, pressure test) refine it when entered. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -43136,7 +43231,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DataAndHeatInputTests::test_eqs_9d_5_9d_6_classes_at_the_printed_thresholds",
+        "tests/test_cutoff_basis.py::HeatInputTests::test_table_9d_1_by_process"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43154,10 +43253,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Required data (material, yield, thickness, weld type and joint configuration) are the inputs of the Annex 9D profile; the optional data (heat input, PWHT, pressure test) refine it when entered. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -43166,7 +43269,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DataAndHeatInputTests::test_eqs_9d_5_9d_6_classes_at_the_printed_thresholds",
+        "tests/test_cutoff_basis.py::HeatInputTests::test_table_9d_1_by_process"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43184,10 +43291,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Required data (material, yield, thickness, weld type and joint configuration) are the inputs of the Annex 9D profile; the optional data (heat input, PWHT, pressure test) refine it when entered. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -43196,7 +43307,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DataAndHeatInputTests::test_eqs_9d_5_9d_6_classes_at_the_printed_thresholds",
+        "tests/test_cutoff_basis.py::HeatInputTests::test_table_9d_1_by_process"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43214,11 +43329,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eqs. 9D.1/9D.2 effective yield or actual yield for every Annex 9D profile (cylinder, sphere, tank, corner, repair and tee joint); Example 9.5 branch retained.",
+      "remaining": "σys_r = σys + 69 MPa / 10 ksi (Eqs. 9D.1/9D.2) from the specified minimum, or the actual yield when supplied. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -43229,6 +43346,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_effective_yield_pwht_and_seam_equations",
+        "tests/test_residual_9d.py::EngineTests::test_us_si_equivalence_with_actual_yield"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43246,10 +43367,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Uniform PWHT values 0.2σys_r (perpendicular, 9D.3) and 0.3σys_r (parallel, 9D.4) for every joint; as-welded unless PWHT is established; PWHT and pressure test never combined. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -43258,7 +43383,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_effective_yield_pwht_and_seam_equations",
+        "tests/test_residual_9d.py::ProfileTests::test_pwht_uniform_values"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43276,11 +43405,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Uniform PWHT values 9D.3/9D.4 by stress direction for the butt-weld, corner-joint and tee-joint profiles; local or uncontrolled PWHT is not modelled.",
+      "remaining": "Uniform PWHT values 0.2σys_r (perpendicular, 9D.3) and 0.3σys_r (parallel, 9D.4) for every joint; as-welded unless PWHT is established; PWHT and pressure test never combined. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -43291,6 +43422,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_effective_yield_pwht_and_seam_equations",
+        "tests/test_residual_9d.py::ProfileTests::test_pwht_uniform_values"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43309,11 +43444,13 @@
       "located_by": "body",
       "definition_pdf_page": 822,
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated for a longitudinal flaw at a cylinder seam or girth weld; other joints, pressure-test reduction and engineering qualification remain.",
+      "remaining": "Effective yield in SI and US. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -43325,8 +43462,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_residual_9d.py",
-        "docs/RESIDUAL_9D_INCREMENT.md"
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_effective_yield_pwht_and_seam_equations"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -43347,11 +43483,13 @@
       "located_by": "body",
       "definition_pdf_page": 822,
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated for a longitudinal flaw at a cylinder seam or girth weld; other joints, pressure-test reduction and engineering qualification remain.",
+      "remaining": "Effective yield in SI and US. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -43363,8 +43501,7 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_residual_9d.py",
-        "docs/RESIDUAL_9D_INCREMENT.md"
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_effective_yield_pwht_and_seam_equations"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -43384,11 +43521,13 @@
       "parent_clause": "9D.4.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated for a longitudinal flaw at a cylinder seam or girth weld; other joints, pressure-test reduction and engineering qualification remain.",
+      "remaining": "Uniform PWHT values. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -43400,8 +43539,7 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_residual_9d.py",
-        "docs/RESIDUAL_9D_INCREMENT.md"
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_effective_yield_pwht_and_seam_equations"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -43421,11 +43559,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "User-quantified pressure-test factor on the as-welded Annex 9D distribution, not combined with PWHT and only for a flaw formed after the test (EDR-E05).",
+      "remaining": "A quantified pressure-test reduction (factor and basis) applied to the as-welded distribution for a flaw that formed after the test; refused in combination with PWHT (EDR-E05). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/properties.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -43436,6 +43576,9 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_levers_0890.py::ResidualAndCutoffTests::test_pressure_test_reduction"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43453,11 +43596,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Girth-weld distributions perpendicular (9D.5.1, by heat input class) and parallel (9D.5.2) to the weld with their attenuations; heat input is a user class, not computed from Eqs. 9D.5/9D.6.",
+      "remaining": "Girth weld, stress perpendicular to the seam: the heat-input class from q = I·V/u (9D.5/9D.6), q entered or Table 9D.1, the three distributions (9D.7–9D.9) and the attenuation of 9D.5.1(c) with the thin-wall reversal (9D.10–9D.13). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -43468,6 +43613,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DataAndHeatInputTests::test_eqs_9d_5_9d_6_classes_at_the_printed_thresholds",
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_girth_parallel_by_thickness_and_perpendicular_attenuation_branches",
+        "tests/test_cutoff_basis.py::HeatInputTests::test_class_from_parameters_us_and_si"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43485,11 +43635,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Stress perpendicular to a girth weld (circumferential flaw): Eqs. 9D.7/9D.8/9D.9 by heat input class, entered or computed from q = I*V/u (Eq. 9D.5, J/mm) or 0.06*I*V/u (Eq. 9D.6, kJ/in) against q/t = 50 and 120 J/mm2 (32.3 and 77.4 kJ/in2), austenitic medium -> low; attenuation 9D.10-9D.13 with 2 sqrt(rt) from the entered mean radius, including the thin-section reversal. Table 9D.1 averages are not looked up by process.",
+      "remaining": "Girth weld, stress perpendicular to the seam: the heat-input class from q = I·V/u (9D.5/9D.6), q entered or Table 9D.1, the three distributions (9D.7–9D.9) and the attenuation of 9D.5.1(c) with the thin-wall reversal (9D.10–9D.13). Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -43500,6 +43652,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DataAndHeatInputTests::test_eqs_9d_5_9d_6_classes_at_the_printed_thresholds",
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_girth_parallel_by_thickness_and_perpendicular_attenuation_branches",
+        "tests/test_cutoff_basis.py::HeatInputTests::test_class_from_parameters_us_and_si"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43517,11 +43674,13 @@
       "parent_clause": "9D.4.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated for a longitudinal flaw at a cylinder seam or girth weld; other joints, pressure-test reduction and engineering qualification remain.",
+      "remaining": "Uniform PWHT values. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -43533,8 +43692,7 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_residual_9d.py",
-        "docs/RESIDUAL_9D_INCREMENT.md"
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_effective_yield_pwht_and_seam_equations"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -43554,10 +43712,14 @@
       "parent_clause": "9D.5.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Linear heat input in SI (J/mm with mm/s) and US (kJ/in with in/min), by hand, with the class thresholds. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -43567,7 +43729,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DataAndHeatInputTests::test_eqs_9d_5_9d_6_classes_at_the_printed_thresholds",
+        "tests/test_cutoff_basis.py::HeatInputTests::test_class_from_parameters_us_and_si"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43585,10 +43751,14 @@
       "parent_clause": "9D.5.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Linear heat input in SI (J/mm with mm/s) and US (kJ/in with in/min), by hand, with the class thresholds. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -43598,7 +43768,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DataAndHeatInputTests::test_eqs_9d_5_9d_6_classes_at_the_printed_thresholds",
+        "tests/test_cutoff_basis.py::HeatInputTests::test_class_from_parameters_us_and_si"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43618,10 +43792,14 @@
       "located_by": "body",
       "definition_pdf_page": 824,
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "The high, medium and low heat-input distributions as printed. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -43631,7 +43809,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DataAndHeatInputTests::test_eqs_9d_5_9d_6_classes_at_the_printed_thresholds",
+        "tests/test_cutoff_basis.py::HeatInputTests::test_class_from_parameters_us_and_si"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43651,10 +43833,14 @@
       "located_by": "body",
       "definition_pdf_page": 824,
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "The high, medium and low heat-input distributions as printed. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -43664,7 +43850,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DataAndHeatInputTests::test_eqs_9d_5_9d_6_classes_at_the_printed_thresholds",
+        "tests/test_cutoff_basis.py::HeatInputTests::test_class_from_parameters_us_and_si"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43684,10 +43874,14 @@
       "located_by": "body",
       "definition_pdf_page": 824,
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "The high, medium and low heat-input distributions as printed. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -43697,7 +43891,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DataAndHeatInputTests::test_eqs_9d_5_9d_6_classes_at_the_printed_thresholds",
+        "tests/test_cutoff_basis.py::HeatInputTests::test_class_from_parameters_us_and_si"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43715,11 +43913,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Girth weld, stress parallel to the weld (longitudinal flaw): Eqs. 9D.14-9D.19 with attenuation 9D.20/9D.21; read as 9D.7.2 for spheres.",
+      "remaining": "Girth weld, stress parallel to the seam: Eqs. 9D.14–9D.19 by thickness with the 9D.20/9D.21 attenuation. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -43730,6 +43930,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_girth_parallel_by_thickness_and_perpendicular_attenuation_branches",
+        "tests/test_residual_9d.py::ProfileTests::test_girth_weld_inside_value_by_thickness"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43748,10 +43952,14 @@
       "located_by": "body",
       "definition_pdf_page": 824,
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "The 9D.5.1(c) attenuation: full to w, linear to zero at 2√(rt) for t > 9.525 mm, or to −0.5σ at 2w and then to zero for thinner walls. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -43761,7 +43969,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_girth_parallel_by_thickness_and_perpendicular_attenuation_branches"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43780,10 +43991,14 @@
       "located_by": "body",
       "definition_pdf_page": 824,
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "The 9D.5.1(c) attenuation: full to w, linear to zero at 2√(rt) for t > 9.525 mm, or to −0.5σ at 2w and then to zero for thinner walls. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -43793,7 +44008,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_girth_parallel_by_thickness_and_perpendicular_attenuation_branches"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43812,10 +44030,14 @@
       "located_by": "body",
       "definition_pdf_page": 824,
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "The 9D.5.1(c) attenuation: full to w, linear to zero at 2√(rt) for t > 9.525 mm, or to −0.5σ at 2w and then to zero for thinner walls. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -43825,7 +44047,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_girth_parallel_by_thickness_and_perpendicular_attenuation_branches"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43844,10 +44069,14 @@
       "located_by": "body",
       "definition_pdf_page": 824,
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "The 9D.5.1(c) attenuation: full to w, linear to zero at 2√(rt) for t > 9.525 mm, or to −0.5σ at 2w and then to zero for thinner walls. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -43857,7 +44086,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_girth_parallel_by_thickness_and_perpendicular_attenuation_branches"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -43877,11 +44109,13 @@
       "located_by": "body",
       "definition_pdf_page": 824,
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated for a longitudinal flaw at a cylinder seam or girth weld; other joints, pressure-test reduction and engineering qualification remain.",
+      "remaining": "Girth weld parallel distribution by t* = t·Cul with its attenuation. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -43893,8 +44127,8 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_residual_9d.py",
-        "docs/RESIDUAL_9D_INCREMENT.md"
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_girth_parallel_by_thickness_and_perpendicular_attenuation_branches",
+        "tests/test_residual_9d.py::ProfileTests::test_girth_weld_inside_value_by_thickness"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -43918,11 +44152,13 @@
       "located_by": "body",
       "definition_pdf_page": 825,
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated for a longitudinal flaw at a cylinder seam or girth weld; other joints, pressure-test reduction and engineering qualification remain.",
+      "remaining": "Girth weld parallel distribution by t* = t·Cul with its attenuation. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -43934,8 +44170,8 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_residual_9d.py",
-        "docs/RESIDUAL_9D_INCREMENT.md"
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_girth_parallel_by_thickness_and_perpendicular_attenuation_branches",
+        "tests/test_residual_9d.py::ProfileTests::test_girth_weld_inside_value_by_thickness"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -43980,11 +44216,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Seam distributions perpendicular (9D.6.1) and parallel (9D.6.2) to the weld with their attenuations.",
+      "remaining": "Longitudinal seam: Eq. 9D.22 perpendicular with the 9D.23/9D.24 attenuation, Eq. 9D.25 parallel with 9D.26/9D.27. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -43995,6 +44233,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_effective_yield_pwht_and_seam_equations",
+        "tests/test_residual_9d.py::ProfileTests::test_longitudinal_seam_eq_9d_22_with_effective_yield",
+        "tests/test_residual_9d.py::ProfileTests::test_attenuation_with_distance_from_the_weld"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -44012,11 +44255,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Longitudinal seam, stress perpendicular to the weld: Eq. 9D.22 with attenuation 9D.23/9D.24; Example 9.5 uniform-maximum branch retained; read as 9D.8.1 for spheres and 9D.9 for tank courses.",
+      "remaining": "Longitudinal seam: Eq. 9D.22 perpendicular with the 9D.23/9D.24 attenuation, Eq. 9D.25 parallel with 9D.26/9D.27. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -44027,6 +44272,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_effective_yield_pwht_and_seam_equations",
+        "tests/test_residual_9d.py::ProfileTests::test_longitudinal_seam_eq_9d_22_with_effective_yield",
+        "tests/test_residual_9d.py::ProfileTests::test_attenuation_with_distance_from_the_weld"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -44044,11 +44294,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Stress parallel to a longitudinal seam (circumferential flaw): uniform effective yield (Eq. 9D.25) with attenuation 9D.26/9D.27; read as 9D.8.2 for spheres and 9D.9 for tank courses.",
+      "remaining": "Longitudinal seam: Eq. 9D.22 perpendicular with the 9D.23/9D.24 attenuation, Eq. 9D.25 parallel with 9D.26/9D.27. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -44059,6 +44311,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_effective_yield_pwht_and_seam_equations",
+        "tests/test_residual_9d.py::ProfileTests::test_longitudinal_seam_eq_9d_22_with_effective_yield",
+        "tests/test_residual_9d.py::ProfileTests::test_attenuation_with_distance_from_the_weld"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -44077,11 +44334,13 @@
       "located_by": "body",
       "definition_pdf_page": 825,
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated for a longitudinal flaw at a cylinder seam or girth weld; other joints, pressure-test reduction and engineering qualification remain.",
+      "remaining": "Girth weld parallel distribution by t* = t·Cul with its attenuation. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -44093,8 +44352,8 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_residual_9d.py",
-        "docs/RESIDUAL_9D_INCREMENT.md"
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_girth_parallel_by_thickness_and_perpendicular_attenuation_branches",
+        "tests/test_residual_9d.py::ProfileTests::test_girth_weld_inside_value_by_thickness"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -44114,11 +44373,13 @@
       "parent_clause": "9D.5.2",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated for a longitudinal flaw at a cylinder seam or girth weld; other joints, pressure-test reduction and engineering qualification remain.",
+      "remaining": "Girth weld parallel distribution by t* = t·Cul with its attenuation. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -44130,8 +44391,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_residual_9d.py",
-        "docs/RESIDUAL_9D_INCREMENT.md"
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_girth_parallel_by_thickness_and_perpendicular_attenuation_branches",
+        "tests/test_residual_9d.py::ProfileTests::test_girth_weld_inside_value_by_thickness"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -44151,11 +44412,13 @@
       "parent_clause": "9D.5.2",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated for a longitudinal flaw at a cylinder seam or girth weld; other joints, pressure-test reduction and engineering qualification remain.",
+      "remaining": "Girth weld parallel distribution by t* = t·Cul with its attenuation. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -44167,8 +44430,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_residual_9d.py",
-        "docs/RESIDUAL_9D_INCREMENT.md"
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_girth_parallel_by_thickness_and_perpendicular_attenuation_branches",
+        "tests/test_residual_9d.py::ProfileTests::test_girth_weld_inside_value_by_thickness"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -44188,11 +44451,13 @@
       "parent_clause": "9D.5.2",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated for a longitudinal flaw at a cylinder seam or girth weld; other joints, pressure-test reduction and engineering qualification remain.",
+      "remaining": "Girth weld parallel distribution by t* = t·Cul with its attenuation. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -44204,8 +44469,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_residual_9d.py",
-        "docs/RESIDUAL_9D_INCREMENT.md"
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_girth_parallel_by_thickness_and_perpendicular_attenuation_branches",
+        "tests/test_residual_9d.py::ProfileTests::test_girth_weld_inside_value_by_thickness"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -44225,11 +44490,13 @@
       "parent_clause": "9D.5.2",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated for a longitudinal flaw at a cylinder seam or girth weld; other joints, pressure-test reduction and engineering qualification remain.",
+      "remaining": "Girth weld parallel distribution by t* = t·Cul with its attenuation. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -44241,8 +44508,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_residual_9d.py",
-        "docs/RESIDUAL_9D_INCREMENT.md"
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_girth_parallel_by_thickness_and_perpendicular_attenuation_branches",
+        "tests/test_residual_9d.py::ProfileTests::test_girth_weld_inside_value_by_thickness"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -44262,11 +44529,13 @@
       "parent_clause": "9D.5.2",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated for a longitudinal flaw at a cylinder seam or girth weld; other joints, pressure-test reduction and engineering qualification remain.",
+      "remaining": "Girth weld parallel distribution by t* = t·Cul with its attenuation. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -44278,8 +44547,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_residual_9d.py",
-        "docs/RESIDUAL_9D_INCREMENT.md"
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_girth_parallel_by_thickness_and_perpendicular_attenuation_branches",
+        "tests/test_residual_9d.py::ProfileTests::test_girth_weld_inside_value_by_thickness"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -44300,11 +44569,13 @@
       "located_by": "body",
       "definition_pdf_page": 825,
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated for a longitudinal flaw at a cylinder seam or girth weld; other joints, pressure-test reduction and engineering qualification remain.",
+      "remaining": "Seam distributions and attenuation. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -44316,8 +44587,8 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_residual_9d.py",
-        "docs/RESIDUAL_9D_INCREMENT.md"
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_effective_yield_pwht_and_seam_equations",
+        "tests/test_residual_9d.py::ProfileTests::test_attenuation_with_distance_from_the_weld"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -44337,11 +44608,13 @@
       "parent_clause": "9D.6.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated for a longitudinal flaw at a cylinder seam or girth weld; other joints, pressure-test reduction and engineering qualification remain.",
+      "remaining": "Seam distributions and attenuation. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -44353,8 +44626,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_residual_9d.py",
-        "docs/RESIDUAL_9D_INCREMENT.md"
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_effective_yield_pwht_and_seam_equations",
+        "tests/test_residual_9d.py::ProfileTests::test_attenuation_with_distance_from_the_weld"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -44374,11 +44647,13 @@
       "parent_clause": "9D.6.1",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated for a longitudinal flaw at a cylinder seam or girth weld; other joints, pressure-test reduction and engineering qualification remain.",
+      "remaining": "Seam distributions and attenuation. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -44390,8 +44665,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_residual_9d.py",
-        "docs/RESIDUAL_9D_INCREMENT.md"
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_effective_yield_pwht_and_seam_equations",
+        "tests/test_residual_9d.py::ProfileTests::test_attenuation_with_distance_from_the_weld"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -44412,10 +44687,14 @@
       "parent_clause": "9D.6.2",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Seam distributions and attenuation. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -44425,7 +44704,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_effective_yield_pwht_and_seam_equations",
+        "tests/test_residual_9d.py::ProfileTests::test_attenuation_with_distance_from_the_weld"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -44589,10 +44872,14 @@
       "parent_clause": "9D.6.2",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Seam distributions and attenuation. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -44602,7 +44889,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_effective_yield_pwht_and_seam_equations",
+        "tests/test_residual_9d.py::ProfileTests::test_attenuation_with_distance_from_the_weld"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -44620,10 +44911,14 @@
       "parent_clause": "9D.6.2",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Seam distributions and attenuation. Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -44633,7 +44928,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DistributionTests::test_effective_yield_pwht_and_seam_equations",
+        "tests/test_residual_9d.py::ProfileTests::test_attenuation_with_distance_from_the_weld"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47092,11 +47391,13 @@
       "parent_clause": "9D.16",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Heat input by welding process (SMAW/SAW/GTAW/GMAW, ferritic or stainless, average or upper bound) for the 9D.5.1 class when the procedure is unknown; the electrode/travel-speed notes are not modelled. Independent transcription check remains.",
+      "remaining": "Heat input by welding process (SMAW, SAW, GTAW, GMAW; ferritic and stainless; average and upper bound) in kJ/in and J/mm, every printed value asserted; used when the procedure is unknown (9D.5.1(a)). Independent review remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -47107,6 +47408,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DataAndHeatInputTests::test_table_9d_1_and_9d_1m_match_the_printed_tables",
+        "tests/test_cutoff_basis.py::HeatInputTests::test_table_9d_1_by_process"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"
@@ -47124,11 +47429,13 @@
       "parent_clause": "9D.16",
       "located_by": "body",
       "work_package": "9D-PROFILES",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Heat input by welding process (SMAW/SAW/GTAW/GMAW, ferritic or stainless, average or upper bound) for the 9D.5.1 class when the procedure is unknown; the electrode/travel-speed notes are not modelled. Independent transcription check remains.",
+      "remaining": "Heat input by welding process (SMAW, SAW, GTAW, GMAW; ferritic and stainless; average and upper bound) in kJ/in and J/mm, every printed value asserted; used when the procedure is unknown (9D.5.1(a)). Independent review remains.",
       "implementation_files": [
-        "backend/ffs/residual_9d.py"
+        "backend/ffs/residual_9d.py",
+        "backend/ffs/properties.py",
+        "backend/ffs/models.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -47139,6 +47446,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_annex9d1_coverage.py::DataAndHeatInputTests::test_table_9d_1_and_9d_1m_match_the_printed_tables",
+        "tests/test_cutoff_basis.py::HeatInputTests::test_table_9d_1_by_process"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "Part 9 input classification, method selection and assessment workflow"

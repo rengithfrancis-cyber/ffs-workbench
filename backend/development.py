@@ -102,7 +102,7 @@ CHANGELOG_LINE = re.compile(r'^\*\*(\d+\.\d+\.\d+)\s+(.+?)(?:\s+\(([^()]*(?:\([^
 LINK = re.compile(r'\[([^\]]+)\]\(([^)]+)\)')
 
 
-def changelog(limit=40):
+def changelog(limit=80):   # 0.98.13: the README now carries more than 40 per-version paragraphs
     """What's new (P2-4): the README's per-version paragraphs, newest first, with the increment record they link to."""
     items = []
     for line in (ROOT/'README.md').read_text().splitlines():

@@ -696,3 +696,50 @@ declare('equation', [f'9B.{n}' for n in range(267, 281)], 'calculation', _WF, [_
         'M/N from G0/G1, the polynomial superposition and the G2–G4 closed forms, checked against the weight-function integrals and the tabulated-family calculators. ' + _WF_REVIEW)
 declare('equation', [f'9B.{n}' for n in range(281, 301)], 'calculation', _WF, [_TWF + 'CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded', _TWF + 'CrackFrontTests::test_integrator_against_an_independent_quadrature'],
         'Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).', status='partial')
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Annex 9D.1–9D.6 — residual stress: scope, applicability, data, modifying factors, girth and seam welds (0.98.13; docs/ANNEX9D1_09813_INCREMENT.md)
+# ---------------------------------------------------------------------------------------------------------------------
+_R9D = ['backend/ffs/residual_9d.py', 'backend/ffs/properties.py', 'backend/ffs/models.py']
+_T9D = 'tests/test_annex9d1_coverage.py::'
+_9D_REVIEW = 'Independent review of the implementation remains.'
+declare('clause', ['9D.1', '9D.1.1', '9D.1.2'], 'guidance', _R9D + ['backend/engineering_report.py'], ['tests/test_residual_9d.py::EngineTests::test_report_lists_the_annex_9d_record', 'tests/test_residual_9d.py::EngineTests::test_sif_equals_the_equivalent_polynomial_profile'],
+        'Scope stated at the point of use: the Annex 9D distribution is the residual-stress input of the Part 9 assessment and feeds the plasticity interaction factor Φ through the residual K (9.4.3.2). ' + _9D_REVIEW)
+declare('clause', ['9D.2', '9D.2.1'], 'guidance', _R9D, ['tests/test_residual_9d.py::ProfileTests::test_longitudinal_seam_eq_9d_22_with_effective_yield', 'tests/test_residual_9d.py::CornerJointTests::test_engine_and_report'],
+        'The six joint configurations of 9D.2.1 (cylinder, sphere/head, storage tank, corner, tee, repair) are the selectable welds of the Annex 9D profile (9D.5–9D.12), for in-service and new joints alike. ' + _9D_REVIEW)
+declare('clause', ['9D.2.3', '9D.2.4', '9D.2.5'], 'guidance', _R9D, [_T9D + 'DataAndHeatInputTests::test_eqs_9d_5_9d_6_classes_at_the_printed_thresholds', 'tests/test_residual_9d.py::ProfileTests::test_attenuation_with_distance_from_the_weld'],
+        'Ferritic and stainless weldments (the weld material selects the heat-input reading of 9D.5.1(b)); single and double V joints without distinction; through-wall distributions with the in-plane attenuation of each clause applied by distance from the weld. ' + _9D_REVIEW)
+declare('clause', ['9D.2.6'], 'calculation', _R9D, ['tests/test_residual_9d.py::ProfileTests::test_outside_reference_surface_mirrors_the_profile', 'tests/test_residual_9d.py::CornerJointTests::test_branch_connection_frames'],
+        'The clause coordinate starts opposite the last pass (reference_surface) and is reflected through the wall into the assessment frame when needed; branch connections and tee welds from the weld toe. ' + _9D_REVIEW)
+declare('clause', ['9D.2.7', '9D.2.8'], 'guidance', _R9D + ['backend/engineering_report.py'], [_T9D + 'AlternativeRouteTests::test_polynomial_residual_records_the_9d_2_7_or_9d_2_8_route'],
+        'An alternative residual stress distribution (literature, measurement, experimental or numerical analysis) or a welding simulation is entered as a polynomial profile with its source and its route recorded; the clause conditions (documented assumptions, confirmation of a single literature source, conservative interpretation of a simulation) are printed with the record (EDR-C124). ' + _9D_REVIEW)
+declare('clause', ['9D.3', '9D.3.1', '9D.3.2'], 'guidance', _R9D, [_T9D + 'DataAndHeatInputTests::test_eqs_9d_5_9d_6_classes_at_the_printed_thresholds', 'tests/test_cutoff_basis.py::HeatInputTests::test_table_9d_1_by_process'],
+        'Required data (material, yield, thickness, weld type and joint configuration) are the inputs of the Annex 9D profile; the optional data (heat input, PWHT, pressure test) refine it when entered. ' + _9D_REVIEW)
+declare('clause', ['9D.3.3'], 'calculation', _R9D, [_T9D + 'DistributionTests::test_effective_yield_pwht_and_seam_equations', 'tests/test_residual_9d.py::EngineTests::test_us_si_equivalence_with_actual_yield'],
+        'σys_r = σys + 69 MPa / 10 ksi (Eqs. 9D.1/9D.2) from the specified minimum, or the actual yield when supplied. ' + _9D_REVIEW)
+declare('clause', ['9D.4', '9D.4.1'], 'calculation', _R9D, [_T9D + 'DistributionTests::test_effective_yield_pwht_and_seam_equations', 'tests/test_residual_9d.py::ProfileTests::test_pwht_uniform_values'],
+        'Uniform PWHT values 0.2σys_r (perpendicular, 9D.3) and 0.3σys_r (parallel, 9D.4) for every joint; as-welded unless PWHT is established; PWHT and pressure test never combined. ' + _9D_REVIEW)
+declare('clause', ['9D.4.2'], 'calculation', _R9D, ['tests/test_levers_0890.py::ResidualAndCutoffTests::test_pressure_test_reduction'],
+        'A quantified pressure-test reduction (factor and basis) applied to the as-welded distribution for a flaw that formed after the test; refused in combination with PWHT (EDR-E05). ' + _9D_REVIEW)
+declare('clause', ['9D.5', '9D.5.1'], 'calculation', _R9D, [_T9D + 'DataAndHeatInputTests::test_eqs_9d_5_9d_6_classes_at_the_printed_thresholds', _T9D + 'DistributionTests::test_girth_parallel_by_thickness_and_perpendicular_attenuation_branches',
+                                                        'tests/test_cutoff_basis.py::HeatInputTests::test_class_from_parameters_us_and_si'],
+        'Girth weld, stress perpendicular to the seam: the heat-input class from q = I·V/u (9D.5/9D.6), q entered or Table 9D.1, the three distributions (9D.7–9D.9) and the attenuation of 9D.5.1(c) with the thin-wall reversal (9D.10–9D.13). ' + _9D_REVIEW)
+declare('clause', ['9D.5.2'], 'calculation', _R9D, [_T9D + 'DistributionTests::test_girth_parallel_by_thickness_and_perpendicular_attenuation_branches', 'tests/test_residual_9d.py::ProfileTests::test_girth_weld_inside_value_by_thickness'],
+        'Girth weld, stress parallel to the seam: Eqs. 9D.14–9D.19 by thickness with the 9D.20/9D.21 attenuation. ' + _9D_REVIEW)
+declare('clause', ['9D.6', '9D.6.1', '9D.6.2'], 'calculation', _R9D, [_T9D + 'DistributionTests::test_effective_yield_pwht_and_seam_equations', 'tests/test_residual_9d.py::ProfileTests::test_longitudinal_seam_eq_9d_22_with_effective_yield',
+                                                              'tests/test_residual_9d.py::ProfileTests::test_attenuation_with_distance_from_the_weld'],
+        'Longitudinal seam: Eq. 9D.22 perpendicular with the 9D.23/9D.24 attenuation, Eq. 9D.25 parallel with 9D.26/9D.27. ' + _9D_REVIEW)
+declare('equation', ['9D.1', '9D.2'], 'calculation', _R9D, [_T9D + 'DistributionTests::test_effective_yield_pwht_and_seam_equations'], 'Effective yield in SI and US. ' + _9D_REVIEW)
+declare('equation', ['9D.3', '9D.4'], 'calculation', _R9D, [_T9D + 'DistributionTests::test_effective_yield_pwht_and_seam_equations'], 'Uniform PWHT values. ' + _9D_REVIEW)
+declare('equation', ['9D.5', '9D.6'], 'calculation', _R9D, [_T9D + 'DataAndHeatInputTests::test_eqs_9d_5_9d_6_classes_at_the_printed_thresholds', 'tests/test_cutoff_basis.py::HeatInputTests::test_class_from_parameters_us_and_si'],
+        'Linear heat input in SI (J/mm with mm/s) and US (kJ/in with in/min), by hand, with the class thresholds. ' + _9D_REVIEW)
+declare('equation', ['9D.7', '9D.8', '9D.9'], 'calculation', _R9D, [_T9D + 'DataAndHeatInputTests::test_eqs_9d_5_9d_6_classes_at_the_printed_thresholds', 'tests/test_cutoff_basis.py::HeatInputTests::test_class_from_parameters_us_and_si'],
+        'The high, medium and low heat-input distributions as printed. ' + _9D_REVIEW)
+declare('equation', ['9D.10', '9D.11', '9D.12', '9D.13'], 'calculation', _R9D, [_T9D + 'DistributionTests::test_girth_parallel_by_thickness_and_perpendicular_attenuation_branches'],
+        'The 9D.5.1(c) attenuation: full to w, linear to zero at 2√(rt) for t > 9.525 mm, or to −0.5σ at 2w and then to zero for thinner walls. ' + _9D_REVIEW)
+declare('equation', [f'9D.{n}' for n in range(14, 22)], 'calculation', _R9D, [_T9D + 'DistributionTests::test_girth_parallel_by_thickness_and_perpendicular_attenuation_branches', 'tests/test_residual_9d.py::ProfileTests::test_girth_weld_inside_value_by_thickness'],
+        'Girth weld parallel distribution by t* = t·Cul with its attenuation. ' + _9D_REVIEW)
+declare('equation', ['9D.22', '9D.23', '9D.24', '9D.25', '9D.26', '9D.27'], 'calculation', _R9D, [_T9D + 'DistributionTests::test_effective_yield_pwht_and_seam_equations', 'tests/test_residual_9d.py::ProfileTests::test_attenuation_with_distance_from_the_weld'],
+        'Seam distributions and attenuation. ' + _9D_REVIEW)
+declare('table', ['9D.1', '9D.1M'], 'data', _R9D, [_T9D + 'DataAndHeatInputTests::test_table_9d_1_and_9d_1m_match_the_printed_tables', 'tests/test_cutoff_basis.py::HeatInputTests::test_table_9d_1_by_process'],
+        'Heat input by welding process (SMAW, SAW, GTAW, GMAW; ferritic and stainless; average and upper bound) in kJ/in and J/mm, every printed value asserted; used when the procedure is unknown (9D.5.1(a)). Independent review remains.')

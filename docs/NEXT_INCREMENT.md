@@ -12,7 +12,9 @@
 
 **Annex coverage first — owner decision 19 October 2026:** cover Annexes 9A–9F before the platform increments. The sequence is [ANNEX_COVERAGE_PLAN.md](ANNEX_COVERAGE_PLAN.md) (0.98.3 Annex 9E … 0.98.17 Annex 9A validation records); the platform sequence (PE decisions and study/tool-run flags, administrator role, project membership, single sign-in, issuance) resumes at 0.99.0. Defects and Codex findings are still fixed as they arrive.
 
-**Latest frozen implementation — 0.98.12:** weight functions (9B.14): the identities and closed forms checked, the 9B.14.4 crack-front forms as a diagnostic outside the FAD with the discrepancy recorded for source review ([WEIGHTFN_09812_INCREMENT.md](WEIGHTFN_09812_INCREMENT.md), EDR-C123). Next: 0.98.13 Annex 9D I (applicability, data, heat input, modifying factors, girth and seam welds).
+**Latest frozen implementation — 0.98.13:** Annex 9D part I (9D.1–9D.6): guidance, heat input and Table 9D.1, PWHT and pressure test, girth and seam distributions mapped; the 9D.2.7/9D.2.8 routes recorded on the polynomial residual profile ([ANNEX9D1_09813_INCREMENT.md](ANNEX9D1_09813_INCREMENT.md), EDR-C124). Next: 0.98.14 Annex 9D part II (9D.7–9D.13 and Figures 9D.1–9D.16).
+
+**0.98.12:** weight functions (9B.14): the identities and closed forms checked, the 9B.14.4 crack-front forms as a diagnostic outside the FAD with the discrepancy recorded for source review ([WEIGHTFN_09812_INCREMENT.md](WEIGHTFN_09812_INCREMENT.md), EDR-C123). Next: 0.98.13 Annex 9D I (applicability, data, heat input, modifying factors, girth and seam welds).
 
 **0.98.11:** nozzles, rings, bars and bolts, fillet welds, elbows, sleeves and clad (9B.7–9B.13, 9C.7–9C.13): limits with every attachment result, the general-solution clauses stated and checked ([ATTACHMENTS_09811_INCREMENT.md](ATTACHMENTS_09811_INCREMENT.md), EDR-C122). Next: 0.98.12 weight functions (9B.14 completion: 9B.14.4, 9B.14.6).
 

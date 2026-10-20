@@ -343,6 +343,15 @@ def resolve_properties(request, values, method):
         elif option.mode == 'polynomial':
             vector = [v/sf for v in option.coefficients]
             record['source'] = option.source
+            basis = getattr(option, 'basis', None)
+            if basis is not None and kind == 'residual':
+                # 0.98.13 (EDR-C124): the 9D.2.7 alternative-solution route or a 9D.2.8 welding simulation, recorded with the clause's conditions.
+                record['basis'] = basis
+                record['basis_clause'] = '9D.2.8' if basis == 'welding_simulation' else '9D.2.7'
+                record['basis_note'] = ('9D.2.8: welding-simulation results are to be interpreted conservatively with respect to the flaw position in the '
+                                        'simulated stress field and the overall magnitude; 9D.13 gives the guidance.' if basis == 'welding_simulation' else
+                                        '9D.2.7: every assumption behind the alternative residual stress distribution is to be documented with the assessment; '
+                                        'a distribution from a single literature source needs specific information confirming its accuracy.')
         elif option.mode == 'annex_9d':
             vector, detail = annex_9d_profile(option, values['thickness'], si, depth_in=values['depth'], length_factor=lf)
             check_annex_9d_target(request, option, detail)

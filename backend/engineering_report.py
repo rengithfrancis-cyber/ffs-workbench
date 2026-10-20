@@ -2532,8 +2532,11 @@ def profile_basis_rows(key, p, u, *, welded=True):
                 rows.append(('Basis', '<span class="warn">Zero residual stress supplied. 9.3.4.3(c) requires the welding residual stress per Annex 9D unless the flaw is remote from all welds — engineering review.</span>'))
         return rows
     if mode == 'polynomial':
-        return [('Input type', '4th Order Polynomial'), poly, ('Coordinate', text(p.get('coordinate', ''))),
+        rows = [('Input type', '4th Order Polynomial'), poly, ('Coordinate', text(p.get('coordinate', ''))),
                 ('Basis', text(p['source']) if p.get('source') else '<span class="warn">No source recorded — engineering review.</span>')]
+        if p.get('basis'):   # 0.98.13: the 9D.2.7 / 9D.2.8 route of an alternative residual stress distribution
+            rows.append((f"Annex 9D route ({p.get('basis_clause', '')})", text(p['basis'].replace('_', ' ')) + ' · ' + text(p.get('basis_note', ''))))
+        return rows
     if mode == 'weld_9_5':
         return [('Input type', 'Example 9.5 weld branch (as-welded longitudinal seam, parallel flaw)'),
                 ('Uniform maximum, 1.230·σ<sub>ys</sub><sup>r</sup> × attenuation', f'{fv(round(p.get("maximum_stress", 0)*p.get("attenuation", 1), 4))} {S}'),

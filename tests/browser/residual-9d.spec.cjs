@@ -18,6 +18,15 @@ test('Annex 9D seam and girth profiles calculate in full pressure mode, convert 
   expect(record.annex_9d.clause).toBe('9D.6.1');
   expect(record.coefficients[0]).toBeCloseTo(1.230*48000,9);
   expect(seam.applicability.checks.find(c=>c.id==='residual_profile_basis').status).toBe('requires_review');
+  // 0.98.13: a polynomial residual profile records its Annex 9D route (9D.2.7 alternative solutions / 9D.2.8 welding simulation).
+  await tab(page,'Material & stress');await page.locator('#residual-mode').selectOption('polynomial');
+  await page.locator('#property-residual-source').fill('Weld simulation report WS-7, conservatively enveloped');
+  await page.locator('#property-residual-basis').selectOption('welding_simulation');
+  const poly=await runCurrent(page);
+  expect(poly.stress_profiles.residual.basis).toBe('welding_simulation');expect(poly.stress_profiles.residual.basis_clause).toBe('9D.2.8');
+  await page.locator('#residual-mode').selectOption('annex_9d');
+  await page.locator('#property-yield_strength').fill('38000');await page.locator('#property-residual-source').fill('WPS-12');
+  await page.locator('#property-residual-applicability_note').fill('As-welded longitudinal seam; last pass outside');
   await tab(page,'Material & stress');
   await page.locator('#property-residual-weld').selectOption('circumferential_girth');
   const girth=await runCurrent(page);

@@ -402,10 +402,20 @@ class NoSecondary(BaseModel):
 
 
 class PolynomialProfile(BaseModel):
+    """A fourth-order residual or secondary profile entered directly. For a residual profile the optional basis records the 9D.2.7
+    alternative route (literature, measurement, experimental or numerical analysis) or a 9D.2.8 welding simulation (0.98.13, EDR-C124)."""
     model_config = ConfigDict(extra='forbid')
     mode: Literal['polynomial'] = 'polynomial'
     coefficients: list[Number] = Field(min_length=5, max_length=5)
     source: SourceNote
+    basis: Literal['literature', 'measurement', 'experimental_analysis', 'numerical_analysis', 'welding_simulation', 'other'] | None = None
+
+    @model_serializer(mode='wrap')
+    def _drop_empty_basis(self, handler):
+        data = handler(self)
+        if self.basis is None:
+            data.pop('basis', None)
+        return data
 
 
 class ExampleWeldResidual(BaseModel):
