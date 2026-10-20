@@ -3882,7 +3882,7 @@ const WF_FAMILIES=[['plate_semi','Plate · semi-elliptical · KPSCE3'],['plate_i
 function wfForm(){
   const i=state.inputs;
   if(!state.wfForm)state.wfForm={unit_system:i.unit_system,family:'plate_semi',surface:'inside',inside_radius:i.inside_radius,thickness:i.thickness,
-    depth:i.depth,half_length:i.half_length,half_width:null,pressure:0,restraint:'pin_jointed',plate_coefficients:'table_9b_12',
+    depth:i.depth,half_length:i.half_length,half_width:null,pressure:0,restraint:'pin_jointed',plate_coefficients:'table_9b_12',crack_front_angle:null,
     rows:[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0]],residual_stress:0,
     yield_strength:i.yield_strength,toughness:i.toughness,deepest_constraint:'plane_strain',tip_constraint:'plane_stress',lr_max:1,source:''};
   return state.wfForm;
@@ -3904,6 +3904,7 @@ function wfView(){
     ${circ?num('pressure','Internal pressure for σmc (reference stress only)',S):''}
     ${fam==='plate_semi'?sel('restraint','Bending restraint (9C.3.4)',[['pin_jointed','Pin-jointed · Eq. 9C.31'],['bending_restraint','Bending restraint · Eq. 9C.30'],['normal_restraint','Normal restraint · g = 1']]):''}
     ${fam==='plate_semi'?sel('plate_coefficients','KPSCE3 weight function',[['table_9b_12','9B.14.3 with G0/G1 from Table 9B.12 at t/Ri = 0'],['closed_form','9B.3.6 closed form, Eqs. 9B.49–9B.70 (0.1 < a/c ≤ 1, a/t ≤ 0.8)']],true):''}
+    ${semi&&!(fam==='plate_semi'&&f.plate_coefficients==='closed_form')?num('crack_front_angle','Crack-front angle φ for the 9B.14.4 diagnostic (degrees, 0–90 exclusive; blank = none)',''):''}
     ${num('residual_stress','Residual stress (uniform, optional)',S)}${num('yield_strength','Yield strength',S)}${kmatNum('wf',f)}
     ${sel('deepest_constraint','Deepest point',[['plane_strain','Plane strain · 1/(6π)'],['plane_stress','Plane stress · 1/(2π)']])}${semi?sel('tip_constraint','Surface point',[['plane_strain','Plane strain · 1/(6π)'],['plane_stress','Plane stress · 1/(2π)']]):''}${num('lr_max','Lr cut-off (Lr,max)','')}
     </div>
@@ -3927,6 +3928,7 @@ function wfResult(r){
   return `<div class="card-body"><p class="plain-note" id="wf-summary">${esc(r.solution)} · K by Eq. ${esc(r.k_equation)} (h per 9B.262/9B.263) · a/t = ${fx(r.a_over_t,4)}${r.a_over_c!=null?` · a/c = ${fx(r.a_over_c,4)}`:''} · Q = ${fx(r.q,5)} · fw = ${fx(r.fw,5)}<br>Pm = ${fx(r.pm,6)}, Pb = ${fx(r.pb,6)} ${esc(r.stress_unit)} (Eqs. 9C.1/9C.2) · σref = ${fx(ref.sigma_ref,6)} ${esc(r.stress_unit)} (${esc(ref.branch)}) · Lr = ${fx(r.lr,4)}</p>
     <div class="chart-wrap">${r.fad_svg}</div></div><div class="scroll-table"><table class="trace-table"><thead><tr><th>Point</th><th>G<sub>0</sub> / G<sub>1</sub></th><th>M/N<sub>1..3</sub></th><th>K<sub>I</sub><sup>P</sup> (${esc(kLabel(r.k_unit))})</th><th>K<sub>I</sub><sup>R</sup></th><th>Φ</th><th>K<sub>r</sub></th></tr></thead><tbody>
     ${r.points.map(p=>`<tr><td>${names[p.position]}</td><td class="mono">${fx(p.g0,5)} / ${fx(p.g1,5)}</td><td class="mono">${fx(p.wf.m1,4)}, ${fx(p.wf.m2,4)}, ${fx(p.wf.m3,4)}</td><td class="mono">${kShow(p.kp,r.k_unit)}</td><td class="mono">${kShow(p.k_residual,r.k_unit)}</td><td class="mono">${fx(p.fad.phi,5)}</td><td class="mono">${fx(p.fad.kr,4)}${p.fad.within_envelope===false?' ✗':''}</td></tr>`).join('')}</tbody></table></div>
+    ${r.crack_front?`<div class="card-body" id="wf-crack-front"><p class="plain-note"><b>Crack-front angle φ = ${fx(r.crack_front.angle_degrees,3)}° (9B.14.4 / 9B.14.5(c), diagnostic — not in the FAD):</b> G0 = ${fx(r.crack_front.g0,5)}, G1 = ${fx(r.crack_front.g1,5)} at β = 2φ/π · M1–M4 = ${['m1','m2','m3','m4'].map(k=>fx(r.crack_front.wf[k],4)).join(', ')} (Eqs. 9B.290–9B.293) · G2–G4 printed ${r.crack_front.g2_g4_printed.map(v=>fx(v,4)).join(', ')} (Eqs. 9B.281–9B.289), integrated ${r.crack_front.g2_g4_integrated.map(v=>fx(v,4)).join(', ')}<br>K by Eq. 9B.300 = ${kShow(r.crack_front.k_weight_function,r.k_unit)}${r.crack_front.k_polynomial_9b_274!=null?` · K by Eq. 9B.274 with the quartic fit = ${kShow(r.crack_front.k_polynomial_9b_274,r.k_unit)}`:''} · identity ratios: uniform ${fx(r.crack_front.identity.uniform_ratio,4)}, linear ${fx(r.crack_front.identity.linear_ratio,4)} (1.000 expected; EDR-C123)</p></div>`:''}
     <div class="source-note">${r.notes.map(esc).join('<br>')}</div>`;
 }
 function bindWf(){
@@ -3947,7 +3949,7 @@ function bindWf(){
     const body={unit_system:f.unit_system,family:fam,surface:f.surface,
       ...(shell?{inside_radius:f.inside_radius}:{}),thickness:f.thickness,depth:f.depth,...(semi?{half_length:f.half_length}:{}),
       ...(fam==='plate_semi'&&f.half_width?{half_width:f.half_width}:{}),...(fam==='plate_semi'?{plate_coefficients:f.plate_coefficients||'table_9b_12'}:{}),pressure:f.pressure||0,restraint:f.restraint,
-      stress_points:f.rows,residual_stress:f.residual_stress||0,yield_strength:f.yield_strength,toughness:f.toughness,
+      ...(f.crack_front_angle!=null&&f.crack_front_angle!==''?{crack_front_angle:f.crack_front_angle}:{}),stress_points:f.rows,residual_stress:f.residual_stress||0,yield_strength:f.yield_strength,toughness:f.toughness,
       deepest_constraint:f.deepest_constraint,tip_constraint:f.tip_constraint,lr_max:f.lr_max,source:f.source||''};
     state.wfResult=await api('/api/weight-function',{method:'POST',body:JSON.stringify(body)});render();
   });

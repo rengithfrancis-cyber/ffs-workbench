@@ -24,7 +24,7 @@ from .plate import g_infinite, plate_reference, width_factor
 from .sphere import mt_sphere, table_9b_18, table_9b_19_20
 from .through_wall import folias_mt
 
-CALCULATOR_VERSION = '1.2.0'   # 1.2.0 (0.98.9): KCSCLL3/KCSCLE3 on the outside surface too (Tables 9B.10/9B.13, EDR-C120); 1.1.0 (0.98.5): the 9B.3.6 closed form
+CALCULATOR_VERSION = '1.3.0'   # 1.3.0 (0.98.12): K at any crack-front angle φ by 9B.14.4/9B.14.5(c) (Eqs. 9B.281–9B.300, EDR-C123); 1.2.0 (0.98.9): outside longitudinal families
 FAMILIES = {
     'plate_infinite': ('KPSCL2', 'RPSCL2', '9B.3.3 / 9C.3.3'),
     'plate_semi': ('KPSCE3', 'RPSCE3', '9B.3.6 / 9C.3.6'),
@@ -74,6 +74,94 @@ def wf_coefficients(g0, g1, q, deepest):
                 'm3': 6*math.pi/math.sqrt(2*q)*(g0 - 2*g1) + 8/5}
     return {'m1': 3*math.pi/math.sqrt(q)*(2*g0 - 5*g1) - 8, 'm2': 15*math.pi/math.sqrt(q)*(3*g1 - g0) + 15,
             'm3': 3*math.pi/math.sqrt(q)*(3*g0 - 10*g1) - 8}
+
+
+def crack_front_coefficients(g0, g1, q, phi):
+    """9B.14.4: M1–M4 (Eqs. 9B.290–9B.293) from G0/G1 at the crack-front angle φ, with z = sin φ, δ = √(1 + z), ω = √(1 − z), η = √(1/z − 1)
+    (Eqs. 9B.294–9B.297); 0 < φ < π/2 (the endpoints use 9B.14.3)."""
+    z = math.sin(phi)
+    if not 0 < z < 1:
+        raise ValueError('The 9B.14.4 crack-front coefficients are given for 0 < φ < π/2; use the 9B.14.3 forms at φ = 0 and φ = π/2.')
+    rq = math.sqrt(q)
+    delta, omega, eta = math.sqrt(1 + z), math.sqrt(1 - z), math.sqrt(1/z - 1)
+    m1 = ((-1050*math.pi*g1 + 105*math.pi*g0*(3 + 7*z) - 4*rq*(35 - 70*z + 35*z**2 + 189*delta*z**0.5 + 61*delta*z**1.5))
+          / (rq*(168 + 152*z)*z**0.5*delta))                                                                                 # 9B.290
+    m2 = (m1 - 3)/3                                                                                                           # 9B.291
+    m3 = 2*(-105*math.pi*g1 + 45*math.pi*g0*z + rq*(28 + 24*z - 52*z**2 + 44*delta*z**1.5))/(rq*(-21 + 2*z + 19*z**2)*eta)    # 9B.292
+    m4 = (1 + m3*eta)*z/(z - 1)                                                                                                # 9B.293
+    return {'m1': m1, 'm2': m2, 'm3': m3, 'm4': m4, 'z': z, 'delta': delta, 'omega': omega, 'eta': eta}
+
+
+def g2_g4_at_phi(m, q):
+    """9B.14.4: G2, G3, G4 at the angle φ from M1 and M3 (Eqs. 9B.281–9B.289)."""
+    z, d, w, e, m1, m3 = m['z'], m['delta'], m['omega'], m['eta'], m['m1'], m['m3']
+    rq = math.sqrt(q)
+    g21 = 108 + 180*z + 576*z**2 - 864*z**3 + (1056 + 128*m1)*d*z**2.5                                                      # 9B.281
+    g22 = m3*(45*e + 54*e*z + 72*e*z**2 - 315*w*z**2.5 + 144*e*z**3)                                                         # 9B.282
+    g2 = rq/(945*math.pi)*(g21 + g22)                                                                                         # 9B.283
+    g31 = 880 + 1232*z + 2112*z**2 + 7040*z**3 - 11264*z**4 + (13056 + 1280*m1)*d*z**3.5                                     # 9B.284
+    g32 = m3*(385*e + 440*e*z + 528*e*z**2 + 704*e*z**3 - 3465*w*z**3.5 + 1408*e*z**4)                                       # 9B.285
+    g3 = rq/(13860*math.pi)*(g31 + g32)                                                                                       # 9B.286
+    g41 = 1820 + 2340*z + 3328*z**2 + 5824*z**3 + 19968*z**4 - 33280*z**5 + (37376 + 3072*m1)*d*z**4.5                       # 9B.287
+    g42 = m3*(819*e + 909*e*z + 1040*e*z**2 + 1248*e*z**3 + 1664*e*z**4 - 9009*w*z**4.5 + 3328*e*z**5)                       # 9B.288
+    g4 = rq/(45045*math.pi)*(g41 + g42)                                                                                       # 9B.289
+    return [g2, g3, g4]
+
+
+def wf_integrate_at_phi(points_xt, a, t, m, phi):
+    """Eq. 9B.300: K = ∫0^(a sin φ) h1 σ dx + ∫(a sin φ)^a h2 σ dx with h1/h2 from Eqs. 9B.298/9B.299, the piecewise-linear σ integrated in
+    closed form. With s = sin φ: u = 1 − x/(a s) on the first part (h1 = √(s+1)/√(π a s u)·[1 + M1 u + M2 u²]) and v = x/(a s) − 1 on the
+    second (h2 = √(1−s)/√(π a s v)·[1 + M3 v^½ + M4 v])."""
+    s = m['z']
+    xs = a*s
+    total = 0.0
+    scale1 = math.sqrt((1 + s)*a*s/math.pi)
+    scale2 = math.sqrt((1 - s)*a*s/math.pi)
+    for (x1t, s1), (x2t, s2) in zip(points_xt, points_xt[1:]):
+        x1, x2 = x1t*t, x2t*t
+        if x1 >= a - 1e-15:
+            break
+        aa, bb = _segment_stress(x1, s1, x2, s2)                                      # σ(x) = aa + bb·x on the segment
+        # first part: x in [x1, min(x2, xs)] → u from 1 − x/xs
+        lo, hi = x1, min(x2, xs)
+        if hi > lo + 1e-15:
+            u_hi, u_lo = 1 - lo/xs, 1 - hi/xs                                       # u decreases with x
+            cu, su = aa + bb*xs, -bb*xs                                               # σ(u) = aa + bb·xs(1 − u)
+            total += scale1*sum(c*_power_integral(pw, u_lo, u_hi, cu, su) for c, pw in ((1.0, -0.5), (m['m1'], 0.5), (m['m2'], 1.5)))
+        # second part: x in [max(x1, xs), min(x2, a)] → v = x/xs − 1
+        lo, hi = max(x1, xs), min(x2, a)
+        if hi > lo + 1e-15:
+            v_lo, v_hi = lo/xs - 1, hi/xs - 1
+            cv, sv = aa + bb*xs, bb*xs                                                # σ(v) = aa + bb·xs(1 + v)
+            total += scale2*sum(c*_power_integral(pw, v_lo, v_hi, cv, sv) for c, pw in ((1.0, -0.5), (m['m3'], 0.0), (m['m4'], 0.5)))
+    return total
+
+
+def crack_front_block(points_xt, a, t, q, fw, phi_deg, g0, g1):
+    """0.98.12: the 9B.14.4 / 9B.14.5(c) forms at the angle φ, as printed, with the identity ratios that an independent reviewer needs (EDR-C123)."""
+    phi = math.radians(phi_deg)
+    m = crack_front_coefficients(g0, g1, q, phi)                                                    # 9B.290–9B.297
+    g234 = g2_g4_at_phi(m, q)                                                                       # 9B.281–9B.289
+    root = math.sqrt(math.pi*a/q)
+    k_wf = wf_integrate_at_phi(points_xt, a, t, m, phi)*fw                                          # 9B.298–9B.300
+    uniform = wf_integrate_at_phi([(0.0, 1.0), (1.0, 1.0)], a, t, m, phi)/(g0*root)
+    linear = wf_integrate_at_phi([(0.0, 0.0), (1.0, 1.0)], a, t, m, phi)/(g1*(a/t)*root)
+    g_int = [wf_integrate_at_phi([(i/400, (i/400)**k) for i in range(401)], a, t, m, phi)/((a/t)**k*root) for k in (2, 3, 4)]
+    pm, pb = equivalent_membrane_bending(points_xt, t)
+    # Eq. 9B.274 with the entered σ(x) reduced to a fourth-order fit is not attempted; the comparison uses the uniform-plus-linear part of σ(x)
+    # (Pm, Pb → σ0 = Pm + Pb, σ1 = −2Pb) with the tabulated G0/G1 and the printed G2–G4 for the remaining terms of a least-squares quartic.
+    from .residual_9d import fit_quartic
+    coeffs = list(fit_quartic([(x, s) for x, s in points_xt])) if len(points_xt) >= 5 else None
+    k_poly = None
+    if coeffs is not None:
+        gs = [g0, g1, *g234]
+        k_poly = sum(gs[i]*coeffs[i]*(a/t)**i for i in range(5))*root*fw                            # 9B.274
+    return {'angle_degrees': phi_deg, 'beta': phi_deg/90, 'g0': g0, 'g1': g1, 'wf': m, 'g2_g4_printed': g234, 'g2_g4_integrated': g_int,
+            'k_weight_function': k_wf, 'k_polynomial_9b_274': k_poly, 'quartic_fit': coeffs,
+            'identity': {'uniform_ratio': uniform, 'linear_ratio': linear},
+            'equations': ['9B.281', '9B.282', '9B.283', '9B.284', '9B.285', '9B.286', '9B.287', '9B.288', '9B.289', '9B.290', '9B.291', '9B.292', '9B.293',
+                          '9B.294', '9B.295', '9B.296', '9B.297', '9B.298', '9B.299', '9B.300'],
+            'status': 'diagnostic_not_in_fad'}
 
 
 def _power_integral(p, lo, hi, const, slope):
@@ -160,7 +248,7 @@ def _family_g(spec, points_needed):
         q = q_factor(a, c)
         fw = width_factor(c, a, t, spec.half_width)
         a0, a1, lookup = lookup_coefficients('inside', {'t_over_ri': 0.0, 'a_over_c': ac, 'a_over_t': at})
-        return {'deepest': (sum(a0), sum(a1)), 'surface': (a0[0], a1[0])}, q, fw, {'table_9b_12_t_over_ri_0': lookup}, c
+        return {'deepest': (sum(a0), sum(a1)), 'surface': (a0[0], a1[0])}, q, fw, {'table_9b_12_t_over_ri_0': lookup, 'rows': (a0, a1)}, c
     ri = spec.inside_radius
     if family == 'cyl_long_infinite':
         g, lookup = infinite_lookup('9B.10', spec.surface, t/ri, at)
@@ -172,13 +260,13 @@ def _family_g(spec, points_needed):
         c = spec.half_length
         q = q_factor(a, c)
         a0, a1, lookup = lookup_coefficients(spec.surface, {'t_over_ri': t/ri, 'a_over_c': a/c, 'a_over_t': at})
-        return {'deepest': (sum(a0), sum(a1)), 'surface': (a0[0], a1[0])}, q, 1.0, {'table_9b_12_13': lookup}, c
+        return {'deepest': (sum(a0), sum(a1)), 'surface': (a0[0], a1[0])}, q, 1.0, {'table_9b_12_13': lookup, 'rows': (a0, a1)}, c
     if family == 'cyl_circ_semi':
         c = spec.half_length
         q = q_factor(a, c)
         rows, lookup = table_9b_14_15(spec.surface, t/ri, a/c, at)
         return {'deepest': (beta_poly(rows['a0'], 1.0), beta_poly(rows['a1'], 1.0)),
-                'surface': (beta_poly(rows['a0'], 0.0), beta_poly(rows['a1'], 0.0))}, q, 1.0, {'table_9b_14_15': lookup}, c
+                'surface': (beta_poly(rows['a0'], 0.0), beta_poly(rows['a1'], 0.0))}, q, 1.0, {'table_9b_14_15': lookup, 'rows': (rows['a0'], rows['a1'])}, c
     if family == 'sphere_360':
         g, lookup = table_9b_18(spec.surface, t/ri, at)
         return {'deepest': (g[0], g[1])}, 1.0, 1.0, {'table_9b_18': lookup}, None
@@ -186,7 +274,7 @@ def _family_g(spec, points_needed):
     q = q_factor(a, c)
     rows, lookup = table_9b_19_20(spec.surface, t/ri, a/c, at)
     return {'deepest': (beta_poly(rows['a0'], 1.0), beta_poly(rows['a1'], 1.0)),
-            'surface': (beta_poly(rows['a0'], 0.0), beta_poly(rows['a1'], 0.0))}, q, 1.0, {'tables_9b_19_20': lookup}, c
+            'surface': (beta_poly(rows['a0'], 0.0), beta_poly(rows['a1'], 0.0))}, q, 1.0, {'tables_9b_19_20': lookup, 'rows': (rows['a0'], rows['a1'])}, c
 
 
 def _reference(spec, pm, pb):
@@ -260,6 +348,19 @@ def weight_function(spec):
             raise ValueError('This family needs the inside radius.')
     gpts, q, fw, lookups, c = _family_g(spec, None)
     root = math.sqrt(math.pi*a/q)
+    phi_deg = getattr(spec, 'crack_front_angle', None)
+    rows = lookups.pop('rows', None)
+    crack_front = None
+    if phi_deg is not None:
+        # 0.98.12 (EDR-C123): the 9B.14.4 / 9B.14.5(c) forms at an intermediate crack-front angle, reported as a diagnostic block that does not
+        # enter the FAD: in this transcription the printed M1–M4 do not reproduce the uniform and linear reference loads through the printed
+        # weight functions, nor the printed G2–G4 closed forms, so the block prints both K estimates and the identity ratios for review.
+        if rows is None:
+            raise ValueError('A crack-front angle applies to the semi-elliptical families with tabulated G0/G1 polynomials in β = 2φ/π '
+                             '(not to the infinite-length families or the 9B.3.6 closed form).')
+        if not 0 < phi_deg < 90:
+            raise ValueError('The crack-front angle must lie strictly between 0° and 90°; the endpoints are the surface and deepest points.')
+        crack_front = crack_front_block(pts, a, t, q, fw, phi_deg, beta_poly(rows[0], phi_deg/90), beta_poly(rows[1], phi_deg/90))
     residual = spec.residual_stress
     secondary = getattr(spec, 'secondary_stress', 0.0) or 0.0
     points = []
@@ -323,6 +424,11 @@ def weight_function(spec):
     else:
         status = 'within_envelope'
     governing = max(points, key=lambda pt: pt['fad']['kr'] or 0)['position'] if status != 'incomplete' else None
+    if crack_front is not None:
+        notes.append(f"Crack-front angle φ = {phi_deg:g}° (diagnostic, not in the FAD): G0/G1 from the family polynomials at β = 2φ/π; M1–M4 by Eqs. 9B.290–9B.293; "
+                     "K by Eq. 9B.300 with the weight functions of Eqs. 9B.298/9B.299 and, for comparison, by Eq. 9B.274 with the printed G2–G4 of Eqs. 9B.281–9B.289. "
+                     f"As transcribed, the printed forms reproduce the uniform load at {crack_front['identity']['uniform_ratio']:.3f} and the linear load at "
+                     f"{crack_front['identity']['linear_ratio']:.3f} of the tabulated G0/G1 (the identities would give 1.000): the block is for independent review of the source (EDR-C123).")
     notes += [f'{method}: K = ∫h(x,a)σ(x)dx (Eq. 9B.261) with h from Eqs. 9B.262/9B.263 and M/N from Eqs. 9B.267–9B.272 using the '
               f"family's tabulated G0/G1 ({clause}). The entered σ(x) is piecewise linear and each segment is integrated in closed form (EDR-C71).",
               'A uniform entered stress reproduces σ0·G0·√(πa/Q) exactly, and a linear stress σ1·G1·(a/t)·√(πa/Q) exactly (the weight-function identities).',
@@ -332,7 +438,7 @@ def weight_function(spec):
               'Applicability, load classification, toughness basis and engineering review are not established by this calculator.']
     if family == 'cyl_long_infinite' and t/spec.inside_radius >= 1:
         notes.append('t/Ri ≥ 1: heavy-wall applicability of the shell reference formula is not established (as RCSCLL2).')
-    return {'calculator_version': CALCULATOR_VERSION, 'solution': f'{method} / {rmethod}', 'family': family, 'clause': clause,
+    return {'calculator_version': CALCULATOR_VERSION, 'solution': f'{method} / {rmethod}', 'family': family, 'clause': clause, 'crack_front': crack_front,
             'k_equation': '9B.261', 'q': q, 'fw': fw, 'a_over_t': a/t, 'a_over_c': (a/c if c else None), 'points': points,
             'pm': pm, 'pb': pb, 'stress_points': pts,
             'k_unit': 'MPa√m' if si else 'psi√in', 'stress_unit': 'MPa' if si else 'psi', 'length_unit': 'mm' if si else 'in',

@@ -1,7 +1,7 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "1.90.0",
-  "application_version": "0.98.11",
+  "version": "1.91.0",
+  "application_version": "0.98.12",
   "engine_version": "0.44.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
@@ -92,15 +92,14 @@
         "figure": 33
       },
       "statuses": {
-        "implemented_pending_review": 498,
-        "partial": 69,
+        "implemented_pending_review": 524,
+        "partial": 71,
         "reference_only": 3,
-        "mapping_pending": 26,
-        "not_implemented": 4
+        "not_implemented": 2
       },
       "coverage_modes": {
-        "guidance": 32,
-        "calculation": 437,
+        "guidance": 33,
+        "calculation": 464,
         "rule_check": 45,
         "reference": 3,
         "data": 22,
@@ -24612,11 +24611,11 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "G2-G4 derived at the two endpoints only; general integration and crack-front procedures remain.",
+      "remaining": "K = ∫h(x,a)σ(x)dx (9B.261) with the endpoint weight functions (9B.262/9B.263), M/N from G0/G1 (9B.267–9B.272), the polynomial superposition (9B.273/9B.274) and the G2–G4 closed forms (9B.275–9B.280) for the eight …3 families; the uniform and linear identities (9B.264–9B.266) hold to 1e-10 and the closed forms equal the integrals. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/engine.py"
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -24627,6 +24626,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family",
+        "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -24645,9 +24649,9 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eqs. 9B.261-9B.263.",
+      "remaining": "K = ∫h(x,a)σ(x)dx (9B.261) with the endpoint weight functions (9B.262/9B.263), M/N from G0/G1 (9B.267–9B.272), the polynomial superposition (9B.273/9B.274) and the G2–G4 closed forms (9B.275–9B.280) for the eight …3 families; the uniform and linear identities (9B.264–9B.266) hold to 1e-10 and the closed forms equal the integrals. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -24660,6 +24664,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family",
+        "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -24680,10 +24689,12 @@
       "parent_clause": "9B.14.1",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "The weight-function integral, the endpoint weight functions and the uniform/linear reference solutions (identities to 1e-10). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -24693,7 +24704,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -24712,11 +24727,11 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Derives endpoint M/N coefficients from G0/G1; complete weight-function procedure remains.",
+      "remaining": "K = ∫h(x,a)σ(x)dx (9B.261) with the endpoint weight functions (9B.262/9B.263), M/N from G0/G1 (9B.267–9B.272), the polynomial superposition (9B.273/9B.274) and the G2–G4 closed forms (9B.275–9B.280) for the eight …3 families; the uniform and linear identities (9B.264–9B.266) hold to 1e-10 and the closed forms equal the integrals. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/engine.py"
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -24727,6 +24742,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family",
+        "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -24748,10 +24768,12 @@
       "located_by": "body",
       "definition_pdf_page": 566,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "The weight-function integral, the endpoint weight functions and the uniform/linear reference solutions (identities to 1e-10). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -24761,7 +24783,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -24783,10 +24809,12 @@
       "located_by": "body",
       "definition_pdf_page": 566,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "The weight-function integral, the endpoint weight functions and the uniform/linear reference solutions (identities to 1e-10). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -24796,7 +24824,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -24815,10 +24847,12 @@
       "parent_clause": "9B.14.2",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "The weight-function integral, the endpoint weight functions and the uniform/linear reference solutions (identities to 1e-10). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -24828,7 +24862,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -24848,10 +24886,12 @@
       "located_by": "body",
       "definition_pdf_page": 566,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "The weight-function integral, the endpoint weight functions and the uniform/linear reference solutions (identities to 1e-10). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -24861,7 +24901,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -24881,10 +24925,12 @@
       "located_by": "body",
       "definition_pdf_page": 566,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "The weight-function integral, the endpoint weight functions and the uniform/linear reference solutions (identities to 1e-10). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -24894,7 +24940,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -24914,11 +24964,11 @@
       "parent_clause": "9B.14.2",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Endpoint M/N, polynomial superposition and G2-G4 closed forms evaluated at base/edge only; checked against independent weight-function integration. General crack-front positions (9B.14.4) and engineering qualification remain.",
+      "remaining": "M/N from G0/G1, the polynomial superposition and the G2–G4 closed forms, checked against the weight-function integrals and the tabulated-family calculators. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/engine.py"
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -24930,8 +24980,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_pressure_solution.py",
-        "docs/CLAUDE_REVIEW_0150.md"
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -24953,11 +25003,11 @@
       "parent_clause": "9B.14.2",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Endpoint M/N, polynomial superposition and G2-G4 closed forms evaluated at base/edge only; checked against independent weight-function integration. General crack-front positions (9B.14.4) and engineering qualification remain.",
+      "remaining": "M/N from G0/G1, the polynomial superposition and the G2–G4 closed forms, checked against the weight-function integrals and the tabulated-family calculators. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/engine.py"
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -24969,8 +25019,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_pressure_solution.py",
-        "docs/CLAUDE_REVIEW_0150.md"
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -24992,11 +25042,11 @@
       "parent_clause": "9B.14.2",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Endpoint M/N, polynomial superposition and G2-G4 closed forms evaluated at base/edge only; checked against independent weight-function integration. General crack-front positions (9B.14.4) and engineering qualification remain.",
+      "remaining": "M/N from G0/G1, the polynomial superposition and the G2–G4 closed forms, checked against the weight-function integrals and the tabulated-family calculators. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/engine.py"
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -25008,8 +25058,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_pressure_solution.py",
-        "docs/CLAUDE_REVIEW_0150.md"
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -25031,11 +25081,11 @@
       "parent_clause": "9B.14.2",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Endpoint M/N, polynomial superposition and G2-G4 closed forms evaluated at base/edge only; checked against independent weight-function integration. General crack-front positions (9B.14.4) and engineering qualification remain.",
+      "remaining": "M/N from G0/G1, the polynomial superposition and the G2–G4 closed forms, checked against the weight-function integrals and the tabulated-family calculators. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/engine.py"
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -25047,8 +25097,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_pressure_solution.py",
-        "docs/CLAUDE_REVIEW_0150.md"
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -25070,11 +25120,11 @@
       "parent_clause": "9B.14.2",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Endpoint M/N, polynomial superposition and G2-G4 closed forms evaluated at base/edge only; checked against independent weight-function integration. General crack-front positions (9B.14.4) and engineering qualification remain.",
+      "remaining": "M/N from G0/G1, the polynomial superposition and the G2–G4 closed forms, checked against the weight-function integrals and the tabulated-family calculators. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/engine.py"
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -25086,8 +25136,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_pressure_solution.py",
-        "docs/CLAUDE_REVIEW_0150.md"
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -25108,11 +25158,11 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluates polynomial loading using endpoint influence factors; full supported solution/domain coverage remains.",
+      "remaining": "K = ∫h(x,a)σ(x)dx (9B.261) with the endpoint weight functions (9B.262/9B.263), M/N from G0/G1 (9B.267–9B.272), the polynomial superposition (9B.273/9B.274) and the G2–G4 closed forms (9B.275–9B.280) for the eight …3 families; the uniform and linear identities (9B.264–9B.266) hold to 1e-10 and the closed forms equal the integrals. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/engine.py"
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -25123,6 +25173,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family",
+        "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -25141,10 +25196,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Eqs. 9B.281–9B.297 transcribed as printed and evaluated at any 0 < φ < π/2 as a diagnostic that does not enter the FAD: in this transcription the printed M1–M4 reproduce the uniform and linear reference loads through the printed weight functions at only 0.66–0.85 and 0.84–0.96, and the printed G2–G4 differ from the weight-function integrals by 3–10 %; the ratios are printed with every result for independent review of the source (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25153,7 +25210,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -25173,11 +25234,11 @@
       "parent_clause": "9B.14.2",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Endpoint M/N, polynomial superposition and G2-G4 closed forms evaluated at base/edge only; checked against independent weight-function integration. General crack-front positions (9B.14.4) and engineering qualification remain.",
+      "remaining": "M/N from G0/G1, the polynomial superposition and the G2–G4 closed forms, checked against the weight-function integrals and the tabulated-family calculators. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/engine.py"
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -25189,8 +25250,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_pressure_solution.py",
-        "docs/CLAUDE_REVIEW_0150.md"
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -25212,11 +25273,11 @@
       "located_by": "body",
       "definition_pdf_page": 567,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Endpoint M/N, polynomial superposition and G2-G4 closed forms evaluated at base/edge only; checked against independent weight-function integration. General crack-front positions (9B.14.4) and engineering qualification remain.",
+      "remaining": "M/N from G0/G1, the polynomial superposition and the G2–G4 closed forms, checked against the weight-function integrals and the tabulated-family calculators. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/engine.py"
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -25228,8 +25289,8 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_pressure_solution.py",
-        "docs/CLAUDE_REVIEW_0150.md"
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -25251,11 +25312,11 @@
       "located_by": "body",
       "definition_pdf_page": 567,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Endpoint M/N, polynomial superposition and G2-G4 closed forms evaluated at base/edge only; checked against independent weight-function integration. General crack-front positions (9B.14.4) and engineering qualification remain.",
+      "remaining": "M/N from G0/G1, the polynomial superposition and the G2–G4 closed forms, checked against the weight-function integrals and the tabulated-family calculators. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/engine.py"
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -25267,8 +25328,8 @@
       ],
       "definition_status": "standalone_label_located",
       "validation_evidence": [
-        "tests/test_pressure_solution.py",
-        "docs/CLAUDE_REVIEW_0150.md"
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -25289,11 +25350,11 @@
       "parent_clause": "9B.14.3",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Endpoint M/N, polynomial superposition and G2-G4 closed forms evaluated at base/edge only; checked against independent weight-function integration. General crack-front positions (9B.14.4) and engineering qualification remain.",
+      "remaining": "M/N from G0/G1, the polynomial superposition and the G2–G4 closed forms, checked against the weight-function integrals and the tabulated-family calculators. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/engine.py"
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -25305,8 +25366,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_pressure_solution.py",
-        "docs/CLAUDE_REVIEW_0150.md"
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -25327,11 +25388,11 @@
       "parent_clause": "9B.14.3",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Endpoint M/N, polynomial superposition and G2-G4 closed forms evaluated at base/edge only; checked against independent weight-function integration. General crack-front positions (9B.14.4) and engineering qualification remain.",
+      "remaining": "M/N from G0/G1, the polynomial superposition and the G2–G4 closed forms, checked against the weight-function integrals and the tabulated-family calculators. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/engine.py"
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -25343,8 +25404,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_pressure_solution.py",
-        "docs/CLAUDE_REVIEW_0150.md"
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -25365,11 +25426,11 @@
       "parent_clause": "9B.14.3",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Endpoint M/N, polynomial superposition and G2-G4 closed forms evaluated at base/edge only; checked against independent weight-function integration. General crack-front positions (9B.14.4) and engineering qualification remain.",
+      "remaining": "M/N from G0/G1, the polynomial superposition and the G2–G4 closed forms, checked against the weight-function integrals and the tabulated-family calculators. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/engine.py"
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -25381,8 +25442,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_pressure_solution.py",
-        "docs/CLAUDE_REVIEW_0150.md"
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -25403,11 +25464,11 @@
       "parent_clause": "9B.14.3",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Endpoint M/N, polynomial superposition and G2-G4 closed forms evaluated at base/edge only; checked against independent weight-function integration. General crack-front positions (9B.14.4) and engineering qualification remain.",
+      "remaining": "M/N from G0/G1, the polynomial superposition and the G2–G4 closed forms, checked against the weight-function integrals and the tabulated-family calculators. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/engine.py"
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -25419,8 +25480,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_pressure_solution.py",
-        "docs/CLAUDE_REVIEW_0150.md"
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -25441,11 +25502,11 @@
       "parent_clause": "9B.14.3",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Endpoint M/N, polynomial superposition and G2-G4 closed forms evaluated at base/edge only; checked against independent weight-function integration. General crack-front positions (9B.14.4) and engineering qualification remain.",
+      "remaining": "M/N from G0/G1, the polynomial superposition and the G2–G4 closed forms, checked against the weight-function integrals and the tabulated-family calculators. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/engine.py"
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -25457,8 +25518,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_pressure_solution.py",
-        "docs/CLAUDE_REVIEW_0150.md"
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -25479,11 +25540,11 @@
       "parent_clause": "9B.14.3",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Endpoint M/N, polynomial superposition and G2-G4 closed forms evaluated at base/edge only; checked against independent weight-function integration. General crack-front positions (9B.14.4) and engineering qualification remain.",
+      "remaining": "M/N from G0/G1, the polynomial superposition and the G2–G4 closed forms, checked against the weight-function integrals and the tabulated-family calculators. Independent review of the implementation remains.",
       "implementation_files": [
-        "backend/ffs/engine.py"
+        "backend/ffs/weight_function.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -25495,8 +25556,8 @@
       ],
       "definition_status": "definition_location_review_required",
       "validation_evidence": [
-        "tests/test_pressure_solution.py",
-        "docs/CLAUDE_REVIEW_0150.md"
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators"
       ],
       "coverage_mode": "calculation",
       "dependencies": [
@@ -25518,10 +25579,12 @@
       "located_by": "body",
       "definition_pdf_page": 568,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25531,7 +25594,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -25551,10 +25618,12 @@
       "located_by": "body",
       "definition_pdf_page": 568,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25564,7 +25633,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -25583,10 +25656,12 @@
       "parent_clause": "9B.14.4",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25596,7 +25671,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -25616,10 +25695,12 @@
       "located_by": "body",
       "definition_pdf_page": 568,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25629,7 +25710,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -25648,10 +25733,12 @@
       "parent_clause": "9B.14.4",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25661,7 +25748,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -25680,10 +25771,12 @@
       "parent_clause": "9B.14.4",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25693,7 +25786,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -25713,10 +25810,12 @@
       "located_by": "body",
       "definition_pdf_page": 568,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25726,7 +25825,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -25745,10 +25848,12 @@
       "parent_clause": "9B.14.4",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25758,7 +25863,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -25777,10 +25886,12 @@
       "parent_clause": "9B.14.4",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25790,7 +25901,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -25811,10 +25926,12 @@
       "located_by": "body",
       "definition_pdf_page": 568,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25824,7 +25941,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -25844,10 +25965,12 @@
       "parent_clause": "9B.14.4",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25857,7 +25980,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -25878,10 +26005,12 @@
       "located_by": "body",
       "definition_pdf_page": 568,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25891,7 +26020,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -25912,10 +26045,12 @@
       "located_by": "body",
       "definition_pdf_page": 568,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25925,7 +26060,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -25944,10 +26083,12 @@
       "parent_clause": "9B.14.4",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25957,7 +26098,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -25976,10 +26121,12 @@
       "parent_clause": "9B.14.4",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -25989,7 +26136,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -26008,10 +26159,12 @@
       "parent_clause": "9B.14.4",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26021,7 +26174,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -26040,10 +26197,12 @@
       "parent_clause": "9B.14.4",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26053,7 +26212,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -26072,9 +26235,9 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "The recommended use for arbitrary distributions: the eight ...3 solutions below.",
+      "remaining": "K = ∫h(x,a)σ(x)dx (9B.261) with the endpoint weight functions (9B.262/9B.263), M/N from G0/G1 (9B.267–9B.272), the polynomial superposition (9B.273/9B.274) and the G2–G4 closed forms (9B.275–9B.280) for the eight …3 families; the uniform and linear identities (9B.264–9B.266) hold to 1e-10 and the closed forms equal the integrals. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -26087,6 +26250,11 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms",
+        "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family",
+        "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -26105,10 +26273,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stated: numerical integration methods are in the cited references [42]/[43]; this product integrates the entered piecewise-linear σ(x) in closed form segment by segment, which the quadrature check and the identities confirm (EDR-C71). Independent review of the implementation remains.",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26117,7 +26287,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -26163,10 +26336,12 @@
       "located_by": "body",
       "definition_pdf_page": 569,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26176,7 +26351,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -26196,10 +26375,12 @@
       "located_by": "body",
       "definition_pdf_page": 569,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26209,7 +26390,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",
@@ -26228,10 +26413,12 @@
       "parent_clause": "9B.14.5",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "implementation_files": [
+        "backend/ffs/weight_function.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -26241,7 +26428,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
         "matching 9C reference stress and Part 9 applicability",

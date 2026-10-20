@@ -1604,6 +1604,7 @@ class WeightFunctionRequest(BaseModel):
     pressure: Nonnegative = 0.0
     stress_points: list[Annotated[list[Number], Field(min_length=2, max_length=2)]] = Field(min_length=2, max_length=5001)
     plate_coefficients: Literal['table_9b_12', 'closed_form'] = 'table_9b_12'   # KPSCE3: Table 9B.12 at t/Ri = 0 or Eqs. 9B.49-9B.70 (0.98.5, EDR-C112)
+    crack_front_angle: Annotated[float, Field(gt=0, lt=90, allow_inf_nan=False)] | None = None   # 0.98.12: K at φ (degrees) by 9B.14.4/9B.14.5(c), semi families (EDR-C123)
     residual_stress: Number = 0.0
     restraint: Literal['pin_jointed', 'bending_restraint', 'normal_restraint'] = 'pin_jointed'
     yield_strength: Positive
@@ -1619,6 +1620,8 @@ class WeightFunctionRequest(BaseModel):
             raise ValueError('The semi-elliptical families need the half-length c.')
         if (self.family.startswith('cyl') or self.family.startswith('sphere')) and self.inside_radius is None:
             raise ValueError('The shell families need the inside radius.')
+        if self.crack_front_angle is not None and (not self.family.endswith('semi') or self.plate_coefficients == 'closed_form'):
+            raise ValueError('A crack-front angle applies to the semi-elliptical families with tabulated G0/G1 (not the closed-form plate weight function).')
         return self
 
 

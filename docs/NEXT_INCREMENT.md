@@ -12,7 +12,9 @@
 
 **Annex coverage first — owner decision 19 October 2026:** cover Annexes 9A–9F before the platform increments. The sequence is [ANNEX_COVERAGE_PLAN.md](ANNEX_COVERAGE_PLAN.md) (0.98.3 Annex 9E … 0.98.17 Annex 9A validation records); the platform sequence (PE decisions and study/tool-run flags, administrator role, project membership, single sign-in, issuance) resumes at 0.99.0. Defects and Codex findings are still fixed as they arrive.
 
-**Latest frozen implementation — 0.98.11:** nozzles, rings, bars and bolts, fillet welds, elbows, sleeves and clad (9B.7–9B.13, 9C.7–9C.13): limits with every attachment result, the general-solution clauses stated and checked ([ATTACHMENTS_09811_INCREMENT.md](ATTACHMENTS_09811_INCREMENT.md), EDR-C122). Next: 0.98.12 weight functions (9B.14 completion: 9B.14.4, 9B.14.6).
+**Latest frozen implementation — 0.98.12:** weight functions (9B.14): the identities and closed forms checked, the 9B.14.4 crack-front forms as a diagnostic outside the FAD with the discrepancy recorded for source review ([WEIGHTFN_09812_INCREMENT.md](WEIGHTFN_09812_INCREMENT.md), EDR-C123). Next: 0.98.13 Annex 9D I (applicability, data, heat input, modifying factors, girth and seam welds).
+
+**0.98.11:** nozzles, rings, bars and bolts, fillet welds, elbows, sleeves and clad (9B.7–9B.13, 9C.7–9C.13): limits with every attachment result, the general-solution clauses stated and checked ([ATTACHMENTS_09811_INCREMENT.md](ATTACHMENTS_09811_INCREMENT.md), EDR-C122). Next: 0.98.12 weight functions (9B.14 completion: 9B.14.4, 9B.14.6).
 
 **0.98.10:** spheres (9B.6, 9C.6): limits with every sphere result, the long-crack interpolation with Table 9B.18, Figures 9B.24/9B.25 ([SPHERES_09810_INCREMENT.md](SPHERES_09810_INCREMENT.md), EDR-C121). Next: 0.98.11 nozzles, rings, bars, fillet welds, elbows, sleeves and clad (9B.7–9B.13, 9C.7–9C.13).
 

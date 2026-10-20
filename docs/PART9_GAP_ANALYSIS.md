@@ -1,6 +1,6 @@
 # API 579-1/ASME FFS-1:2021 Part 9 – coverage and gap analysis
 
-Generated from coverage inventory **1.90.0** (application 0.98.11, engine 0.44.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
+Generated from coverage inventory **1.91.0** (application 0.98.12, engine 0.44.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
 
 **Short answer: the workbench does not cover all of Part 9.** Annex 9E (crack opening areas) is covered completely pending review (0.98.3); the other annexes follow the [Annex 9A–9F coverage plan](ANNEX_COVERAGE_PLAN.md). It implements a source-checked Level 2 path for longitudinal cracks in cylinders, circumferential surface cracks in cylinders (KCSCCE1/2, KCSCCL1/2, as a tool and in saved assessments), the 9.5.1 remaining-life steps, cracks in spheres (tool and saved assessments), cracks in flat plates (tool and saved assessments), embedded cracks in plates, cylinders and spheres (tool and saved assessments), nozzle corner cracks (tool and saved assessments), round bars and bolts (tool and saved assessments), ring-stiffened cylinders (tool and saved assessments), fillet-weld tee-joint cracks (tool and saved assessments), the eight 9B.14 weight-function arbitrary-stress solutions (tool), cracks at holes in plates (tool), the external ring under vacuum and the sleeve/clad/tee pointer-clause guides, the Level 1 screening procedure, and selected Annex 9D/9E/9F methods. No assessment method is qualified: every implemented item is pending independent review, and the disposition is always "not evaluated".
 
@@ -22,7 +22,7 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 |---|---|---|---|---|---|---|---|
 | Part 9 body | 36 | 0 | 0 | 3 | 0 | 14 | 2 |
 | Annex 9A – Technical basis and validation | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
-| Annex 9B – Stress intensity factor solutions | 437 | 45 | 32 | 22 | 0 | 31 | 3 |
+| Annex 9B – Stress intensity factor solutions | 464 | 45 | 33 | 22 | 0 | 31 | 3 |
 | Annex 9C – Reference stress solutions | 299 | 38 | 33 | 4 | 0 | 1 | 2 |
 | Annex 9D – Weld residual stress | 78 | 0 | 0 | 2 | 0 | 0 | 11 |
 | Annex 9E – Crack opening areas | 23 | 2 | 6 | 7 | 20 | 0 | 2 |
@@ -34,12 +34,12 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 |---|---|---|---|---|---|---|---|
 | Part 9 body | 455–520 | 157 | 17 | 36 | 14 | 88 | 2 |
 | Annex 9A – Technical basis and validation | 521–524 | 2 | 0 | 0 | 0 | 0 | 2 |
-| Annex 9B – Stress intensity factor solutions | 525–772 | 600 | 498 | 69 | 26 | 4 | 3 |
+| Annex 9B – Stress intensity factor solutions | 525–772 | 600 | 524 | 71 | 0 | 2 | 3 |
 | Annex 9C – Reference stress solutions | 773–818 | 379 | 323 | 52 | 0 | 2 | 2 |
 | Annex 9D – Weld residual stress | 819–858 | 153 | 0 | 80 | 27 | 35 | 11 |
 | Annex 9E – Crack opening areas | 859–870 | 60 | 58 | 0 | 0 | 0 | 2 |
 | Annex 9F – Material properties and crack growth | 871–936 | 301 | 4 | 76 | 134 | 85 | 2 |
-| **All** | | **1652** | **900** | **313** | **201** | **214** | **24** |
+| **All** | | **1652** | **926** | **315** | **175** | **212** | **24** |
 
 ## Part 9 body: procedures
 
