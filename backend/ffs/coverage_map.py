@@ -324,7 +324,7 @@ declare('clause', ['9B.5.1', '9B.5.1.1'], 'calculation', _TW, ['tests/test_throu
         'KCTCL: Eqs. 9B.157 (membrane/bending), 9B.158 (linear form, entered as σ0, σ1; EDR-C103) and 9B.159 (pressure) with Tables 9B.6/9B.7. ' + _CY_REVIEW)
 declare('clause', ['9B.5.1.2'], 'rule_check', _TW, _T_TW_LIMITS + ['tests/test_through_wall.py::TableTests::test_interpolation_and_limits'],
         'Eqs. 9B.160/9B.161 with the Table 9B.6/9B.7 constants (seven constants as printed, EDR-C29); the λ project limit refused beyond and listed. ' + _CY_REVIEW)
-declare('clause', ['9B.5.2', '9B.5.2.1', '9B.5.3', '9B.5.3.1'], 'calculation', _TW, ['tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand',
+declare('clause', ['9B.5.2', '9B.5.2.1', '9B.5.3', '9B.5.3.1'], 'calculation', _TW, ['tests/test_circ_through_wall.py::CircThroughWallTests::test_the_route_reproduces_the_through_wall_calculator', 'tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand',
                                                                                  'tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_circumferential_limits_and_eq_9b_163'],
         'KCTCC1/KCTCC2: Eqs. 9B.162 (membrane/bending), 9B.163 (linear form), 9B.164 (pressure), 9B.169/9B.170 (with net-section bending) and Tables 9B.8/9B.9. ' + _CY_REVIEW)
 declare('clause', ['9B.5.2.2', '9B.5.3.2'], 'rule_check', _TW, _T_TW_LIMITS + ['tests/test_through_wall.py::CircumferentialTests::test_dataset_rows_limits_and_notes'],
@@ -342,7 +342,7 @@ declare('clause', ['9B.5.6', '9B.5.6.1', '9B.5.6.2'], 'calculation', ['backend/f
 declare('clause', ['9C.5.1', '9C.5.1.1'], 'calculation', _TW, ['tests/test_through_wall.py::CalculatorTests::test_pressure_k_and_reference_stress_by_hand'],
         'RCTCL, Eq. 9C.47 with Mt (Eq. 9C.8). ' + _CY_REVIEW)
 declare('clause', ['9C.5.1.2'], 'rule_check', _TW, _T_TW_LIMITS, 'Pm = pRi/t and Pb = p/2 (Eqs. 9C.48/9C.49; the −p/2 external reading of 9C.50 noted) and Mt per 9C.2.3, listed. ' + _CY_REVIEW)
-declare('clause', ['9C.5.2', '9C.5.2.1', '9C.5.3', '9C.5.3.1'], 'calculation', _TW, ['tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand'],
+declare('clause', ['9C.5.2', '9C.5.2.1', '9C.5.3', '9C.5.3.1'], 'calculation', _TW, ['tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand', 'tests/test_circ_through_wall.py::CircThroughWallTests::test_the_route_reproduces_the_through_wall_calculator'],
         'RCTCC1/RCTCC2, Eqs. 9C.51–9C.56 and 9C.61–9C.63. ' + _CY_REVIEW)
 declare('clause', ['9C.5.2.2', '9C.5.3.2'], 'rule_check', _TW, _T_TW_LIMITS + ['tests/test_through_wall.py::CircumferentialTests::test_u_factor_and_z_limit'],
         'Pm = U·Pm,eq (Eqs. 9C.57–9C.60, U at a/t = 1 per EDR-C30) and the zero-moment rule of 9C.5.3.2(b), listed. ' + _CY_REVIEW)

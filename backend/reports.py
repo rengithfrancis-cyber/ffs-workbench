@@ -398,22 +398,28 @@ def calculation_evidence(request, result):
                     display = value
                 rows.append((key.replace('_', ' ').capitalize(), display))
             property_html += '<h2>'+text(title)+'</h2>'+table(('Field', 'Resolved value / evidence'), rows)
-    if provider and provider['mode'] == 'table_9b_6_7':
+    if provider and provider['mode'] in ('table_9b_6_7', 'table_9b_8_9'):
+        circ = provider['mode'] == 'table_9b_8_9'                       # 0.99.7: circumferential through-wall KCTCC1/2 (Tables 9B.8/9B.9, G0/G1/G5)
         solution = result.get('through_wall_solution', {})
         reference = solution.get('reference_stress', {})
+        third = 'G5' if circ else 'Gp'
         provider_html = '<h2>Through-wall crack influence coefficients</h2>'+table(('Field', 'Recorded value'), [
-            ('Mode', 'Automatic Tables 9B.6/9B.7 lookup'), ('Method', provider['method']), ('Source', provider['source']),
+            ('Mode', 'Automatic Tables 9B.8/9B.9 lookup' if circ else 'Automatic Tables 9B.6/9B.7 lookup'), ('Method', provider['method']), ('Source', provider['source']),
             ('Verification', provider['verification']), *[(key, number(value)) for key, value in provider['geometry'].items()],
             ('λ project limit', number(solution.get('lambda_max', 0)))])
-        provider_html += table(('Surface', 'Table', 't/Ri', 'Label', 'PDF page', 'Weight', 'G0', 'G1', 'Gp'), [
+        provider_html += table(('Surface', 'Table', 't/Ri', 'Label', 'PDF page', 'Weight', 'G0', 'G1', third), [
             (lookup['surface'], lookup['table'], number(corner['t_over_ri']), corner['label'], corner['pdf_page'], number(corner['weight']),
-             number(corner['G0']), number(corner['G1']), number(corner['Gp']))
+             number(corner['G0']), number(corner['G1']), number(corner[third]))
             for lookup in provider['through_wall_lookup'] for corner in lookup['corners']],
             numeric_columns=(2, 4, 5, 6, 7, 8), class_name='coefficient-lookup-table')
+        su = reference.get('stress_unit', '')
+        extra = ([('Z (9C.52)', number(reference.get('z', 0))), ('θ, α (9C.55/9C.56)', number(reference.get('theta', 0))+', '+number(reference.get('alpha', 0)))]
+                 + ([('U (9C.99/9C.100 at a/t = 1)', number(reference['u']))] if reference.get('u') is not None else [])
+                 + ([('σgb (9B.175)', number(reference['sigma_gb'])+' '+su)] if reference.get('sigma_gb') else [])) if circ else [('Mt (9C.8)', number(reference.get('mt', 0)))]
         provider_html += '<h3>Reference stress</h3>'+table(('Field', 'Recorded value'), [
-            ('Equations', ', '.join(reference.get('equations', []))), ('Pm', number(reference.get('pm', 0))+' '+reference.get('stress_unit', '')),
-            ('Pb', number(reference.get('pb', 0))+' '+reference.get('stress_unit', '')), ('Mt (9C.8)', number(reference.get('mt', 0))),
-            ('σref', number(reference.get('sigma_ref', 0))+' '+reference.get('stress_unit', '')),
+            ('Equations', ', '.join(reference.get('equations', []))), ('Pm', number(reference.get('pm', 0))+' '+su),
+            ('Pb', number(reference.get('pb', 0))+' '+su), *extra,
+            ('σref', number(reference.get('sigma_ref', 0))+' '+su),
             ('Calculator version', solution.get('calculator_version', ''))])
     elif provider and provider['mode'] in ('table_9b_11', 'table_9b_14_15'):
         lookup = provider['table_lookup']

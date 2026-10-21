@@ -24,7 +24,7 @@ from .review_flags import review_flags
 from .comments import appendix_html as comments_appendix, threads as comment_threads
 from .reviews import label as review_label, mark as review_mark, unreviewed as review_unreviewed
 
-ENGINEERING_REPORT_VERSION = '2.27.0'  # 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
+ENGINEERING_REPORT_VERSION = '2.28.0'  # 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
 TOLERANCE = 1e-6
 
 # Page geometry (CSS px at 96 dpi): letter, 0.5 in margins → 7.5 in × 10 in printable.
@@ -871,6 +871,103 @@ def derive_infinite(request, result, u, w):
               sub=f'{method} Cylinder Surface Crack, Longitudinal Direction, Infinite Length — Deepest Point'))
     residual_secondary_blocks(result, u, w, a=a, t=t, root=root, root_symbol='(πa)', root_expr=f'(π·{fi(a_k)})', equation='9B.178')
     return {'base': ('a', a)}, lr, sy
+
+
+def derive_circ_through_wall(request, result, u, w):
+    """KCTCC1/KCTCC2 with RCTCC1/RCTCC2 (0.99.7): the circumferential through-wall crack of 9B.5.2/9B.5.3 and 9C.5.2/9C.5.3."""
+    i, o = request['inputs'], request['circumferential']
+    r, t, c, sy, p = i['inside_radius'], i['thickness'], i['half_length'], i['yield_strength'], i['pressure']
+    st, K = u['stress'], u['k']
+    F, Mu = ('N', 'N·mm') if u['si'] else ('lbf', 'lbf·in')
+    solution = result['through_wall_solution']
+    rec = solution['reference_stress']
+    pressure_mode = o.get('loading', 'pressure') == 'pressure'
+    force, moment = (o.get('axial_force', 0.0) if pressure_mode else 0.0), o.get('moment', 0.0)
+    ro, rm = r + t, r + t/2
+    lam = w.check(1.818*c/math.sqrt(r*t), solution['lambda'])
+    rows = [('λ = 1.818c/(R<sub>i</sub>t)<sup>1/2</sup>', '9B.166/9B.172'), (f'λ = 1.818·{fi(c)}/({fi(r)}·{fi(t)})<sup>1/2</sup> =', fr(lam))]
+    theta = w.check(c/rm, rec['theta']); alpha = w.check(c/(math.pi*rm), rec['alpha']); tau = w.check(t/ro, rec['tau'])
+    psi = w.check(math.acos(math.sin(theta)/2), rec['psi'])
+    z = w.check(math.pi*(ro**2 - r**2)/((2 - tau)*ro*t*(2*psi - theta)), rec['z'])
+    area = math.pi*(ro**2 - r**2)
+    rows += [('θ = c/R<sub>m</sub>; α = c/(πR<sub>m</sub>); τ = t/R<sub>o</sub>; ψ = arccos(sin θ / 2)', '9C.53–9C.56'),
+             (f'θ = {fr(theta)}; α = {fr(alpha)}; τ = {fr(tau)}; ψ = {fr(psi)}', 'rad / ratio'),
+             ('Z = π(R<sub>o</sub><sup>2</sup> − R<sub>i</sub><sup>2</sup>) / [(2 − τ)R<sub>o</sub>t(2ψ − θ)]', '9C.52'), ('Z =', fr(z))]
+    if pressure_mode:
+        sml = p*r**2/(ro**2 - r**2) + force/area
+        smc = p*r/t
+        pm_eq = math.sqrt(((smc - sml)**2 + smc**2 + sml**2)/2)
+        from .ffs.through_wall import u_factor
+        uf = w.check(u_factor(r/t), rec['u'])
+        pm, pb = uf*pm_eq, 0.0
+        rows += [('σ<sub>ml</sub> = pR<sub>i</sub><sup>2</sup>/(R<sub>o</sub><sup>2</sup> − R<sub>i</sub><sup>2</sup>) + F/A; σ<sub>mc</sub> = pR<sub>i</sub>/t', '9C.57/9C.58'),
+                 (f'σ<sub>ml</sub> = {fs(sml)}, σ<sub>mc</sub> = {fs(smc)}', st),
+                 ('P<sub>m,eq</sub> = {[(σ<sub>mc</sub> − σ<sub>ml</sub>)<sup>2</sup> + σ<sub>mc</sub><sup>2</sup> + σ<sub>ml</sub><sup>2</sup>]/2}<sup>1/2</sup>', '9C.59'), (f'P<sub>m,eq</sub> =', f'{fs(pm_eq)} {st}'),
+                 ('U from Eqs. 9C.99/9C.100 at a/t = 1 (project reading, EDR-C30); P<sub>m</sub> = U·P<sub>m,eq</sub>, P<sub>b</sub> = 0', '9C.60'), (f'U = {fr(uf)}; P<sub>m</sub> =', f'{fs(pm)} {st}')]
+    else:
+        s_ = list(o['axial_stress'])
+        pm, pb = poly_pm_pb(s_)
+        rows += poly_rows(s_, pm, pb, st, '9B.4', '9B.5')
+    ss = u['trace_stress_scale']                                      # the record's reference stresses are in the display unit (ksi / MPa)
+    w.check(pm, rec['pm']*ss); w.check(pb, rec['pb']*ss)
+    ref = (pb + math.sqrt(pb**2 + 9*(z*pm*(1 - alpha)**2)**2))/(3*(1 - alpha)**2)
+    rows += [('σ<sub>ref</sub> = {P<sub>b</sub> + [P<sub>b</sub><sup>2</sup> + 9(ZP<sub>m</sub>(1 − α)<sup>2</sup>)<sup>2</sup>]<sup>1/2</sup>} / [3(1 − α)<sup>2</sup>]', '9C.51'),
+             (f'σ<sub>ref</sub> = {{{fs(pb)} + [{fs(pb)}<sup>2</sup> + 9({fr(z)}·{fs(pm)}·(1 − {fr(alpha)})<sup>2</sup>)<sup>2</sup>]<sup>1/2</sup>}} / [3(1 − {fr(alpha)})<sup>2</sup>] =', f'{fs(ref)} {st}')]
+    if moment:
+        beta = w.check((sy*rm*t*theta + force/2)/(2*sy*rm*t - p*rm**2), rec['beta'])
+        denominator = w.check(2*sy*rm**2*t*(2*math.cos(beta) - math.sin(theta)) - 2*p*rm**3*math.cos(beta), rec['moment_denominator'])
+        ref_m = moment/denominator*sy
+        ref += ref_m
+        rows += [('β = (σ<sub>ys</sub>R<sub>m</sub>tθ + F/2) / (2σ<sub>ys</sub>R<sub>m</sub>t − pR<sub>m</sub><sup>2</sup>)', '9C.62'), ('β =', fr(beta)),
+                 ('σ<sub>ref</sub> += M·σ<sub>ys</sub> / [2σ<sub>ys</sub>R<sub>m</sub><sup>2</sup>t(2cos β − sin θ) − 2pR<sub>m</sub><sup>3</sup>cos β]  (RCTCC2)', '9C.61'),
+                 (f'moment term = {fi(moment)}·{fi(sy)} / {fr(denominator)} =', f'{fs(ref_m)} {st}')]
+    w.check(ref, rec['sigma_ref']*ss)
+    w.check(ref, trace_value(result, 'σref')*u['trace_stress_scale'])
+    lr = w.check(ref/sy, result['lr'])
+    rmethod = solution['reference_method']
+    w.add(step(6), eqs(f"Reference Stress Solution, {'9C.5.3' if moment else '9C.5.2'}", rows, sub=f'{rmethod} Cylinder Through-Wall Crack, Circumferential Direction'),
+          step(7), lr_block(ref, sy, lr, st), step(8))
+    lookups = (result.get('coefficient_provenance') or {}).get('through_wall_lookup', [])
+    w.add(grid('Influence Coefficients from Tables 9B.8/9B.9 at λ', ['Surface', 'Table', 't/R<sub>i</sub>', 'Weight', 'G<sub>0</sub>', 'G<sub>1</sub>', 'G<sub>5</sub>'],
+               [(lk['surface'].capitalize(), lk['table'], f'{cn["t_over_ri"]:g}', f'{cn["weight"]:.4f}', f'{cn["G0"]:.5f}', f'{cn["G1"]:.5f}', f'{cn["G5"]:.5f}')
+                for lk in lookups for cn in lk['corners']]))
+    c_k = c*u['k_length_scale']
+    root = math.sqrt(math.pi*c_k)
+    pc = result['primary_loading']['crack_face_pressure']
+    sigma_gb = w.check(moment*ro/(0.25*math.pi*(ro**4 - r**4)), rec.get('sigma_gb', 0.0)*ss) if moment else 0.0
+    k_rows = []
+    for pt in result['points']:
+        g0, g1, g5 = pt['gi']
+        P = 'Base' if pt['position'] == 'base' else 'Edge'
+        recorded = pt['kp']*u['k_scale']
+        k_rows.append(('__sub__', 'Inside Surface (reported as base)' if P == 'Base' else 'Outside Surface (reported as edge)'))
+        if pressure_mode:
+            sm = p*r**2/(ro**2 - r**2) + force/area
+            kp = w.check(((sm + p)*g0 + sigma_gb*g5)*root, recorded)
+            k_rows += [(f'K<sub>I</sub><sup>P-{P}</sup> = [(σ<sub>m</sub> + p)G<sub>0</sub>' + (' + σ<sub>gb</sub>G<sub>5</sub>' if moment else '') + ']·(πc)<sup>1/2</sup>; σ<sub>m</sub> = pR<sub>i</sub><sup>2</sup>/(R<sub>o</sub><sup>2</sup> − R<sub>i</sub><sup>2</sup>) + F/A',
+                        '9B.170 / 9B.173 / 9B.175' if moment else '9B.164 / 9B.167'),
+                       (f'K<sub>I</sub><sup>P-{P}</sup> = [({fs(sm)} + {fi(p)})·{fr(g0)}' + (f' + {fs(sigma_gb)}·{fr(g5)}' if moment else '') + f']·(π·{fi(c_k)})<sup>1/2</sup> =', f'{fk(kp)} {K}')]
+        else:
+            kp = w.check(((pm + pc)*g0 + pb*(g0 - 2*g1))*root, recorded)
+            k_rows += [(f'K<sub>I</sub><sup>P-{P}</sup> = [(σ<sub>m</sub> + p<sub>c</sub>)G<sub>0</sub> + σ<sub>b</sub>(G<sub>0</sub> − 2G<sub>1</sub>)]·(πc)<sup>1/2</sup>', '9B.162'),
+                       (f'K<sub>I</sub><sup>P-{P}</sup> = [({fs(pm)} + {fi(pc)})·{fr(g0)} + {fs(pb)}·({fr(g0)} − 2·{fr(g1)})]·(π·{fi(c_k)})<sup>1/2</sup> =', f'{fk(kp)} {K}')]
+    w.add(eqs(f"Stress Intensity Factor for Primary Stress, {'9B.5.3' if moment else '9B.5.2'}", k_rows, sub=f"{solution['method']} Cylinder Through-Wall Crack, Circumferential Direction"))
+    w.add(step(9))
+    for key, label in (('residual', 'Residual Stress'), ('secondary', 'Secondary Stress')):
+        coefficients = result['stress_profiles'][key]['coefficients']
+        if key == 'secondary' and not any(coefficients):
+            continue
+        sm_, sb_ = poly_pm_pb(coefficients)
+        rows = [('σ<sub>m</sub> = σ<sub>0</sub> + σ<sub>1</sub>/2 + σ<sub>2</sub>/3 + σ<sub>3</sub>/4 + σ<sub>4</sub>/5; σ<sub>b</sub> = −σ<sub>1</sub>/2 − σ<sub>2</sub>/2 − 9σ<sub>3</sub>/20 − 6σ<sub>4</sub>/15', '9B.4/9B.5'),
+                (f'σ<sub>m</sub> = {fs(sm_)}, σ<sub>b</sub> = {fs(sb_)}', st)]
+        for pt in result['points']:
+            g0, g1, _ = pt['gi']
+            P = 'Base' if pt['position'] == 'base' else 'Edge'
+            recorded_k = (pt['k_residual'] if key == 'residual' else pt.get('k_secondary', 0))*u['k_scale']
+            val = w.check((sm_*g0 + sb_*(g0 - 2*g1))*root, recorded_k)
+            rows.append((f'K<sub>I</sub><sup>{key[0].upper()}-{P}</sup> = [{fs(sm_)}·{fr(g0)} + {fs(sb_)}·({fr(g0)} − 2·{fr(g1)})]·(π·{fi(c_k)})<sup>1/2</sup> =', f'{fk(val)} {K}'))
+        w.add(eqs(f'Stress Intensity Factor for {label} (membrane and bending equivalents)', rows))
+    return {'base': ('c', c), 'edge': ('c', c)}, lr, sy
 
 
 def derive_through_wall(request, result, u, w):
@@ -2043,6 +2140,8 @@ def derive(request, result, basis=None):
             lengths, lr, sy = derive_plate(request, result, u, w)
         elif result.get('component_geometry') == 'sphere':
             lengths, lr, sy = derive_sphere(request, result, u, w)
+        elif result.get('crack_orientation') == 'circumferential' and result.get('crack_type') == 'through_wall':
+            lengths, lr, sy = derive_circ_through_wall(request, result, u, w)
         elif result.get('crack_orientation') == 'circumferential':
             lengths, lr, sy = derive_circumferential(request, result, u, w)
         elif result.get('crack_type') == 'through_wall':

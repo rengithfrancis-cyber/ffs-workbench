@@ -196,13 +196,13 @@ PARTIAL = {
     '9C.5.1': ('backend/ffs/through_wall.py','Reference stress Eq. 9C.47 with Mt from Eq. 9C.8; pressure Pm = pRi/t, Pb = p/2 (9C.48/9C.49).'),
     '9C.5.1.1': ('backend/ffs/through_wall.py','Eq. 9C.47 evaluated with Mt (9C.8).'),
     '9C.5.1.2': ('backend/ffs/through_wall.py','Pm/Pb per 9C.48/9C.49 for pressure; supplied membrane/bending otherwise; Mt per 9C.2.3.2(a)(1).'),
-    '9B.5.2': ('backend/ffs/through_wall.py','Circumferential through-wall crack: K at both surfaces by Eqs. 9B.162/9B.164 (pressure with end-cap and axial-force membrane, 9B.167) with Tables 9B.8/9B.9 and per-row lambda project limits; stateless calculator.'),
+    '9B.5.2': ('backend/ffs/through_wall.py','Circumferential through-wall crack: K at both surfaces by Eqs. 9B.162/9B.164 (pressure with end-cap and axial-force membrane, 9B.167) with Tables 9B.8/9B.9 and per-row lambda project limits; stateless calculator and, since 0.99.7, saved assessments through the circumferential through-wall shape (EDR-H46).'),
     '9B.5.2.1': ('backend/ffs/through_wall.py','Eqs. 9B.162 and 9B.164; 9B.163 polynomial form not offered.'),
     '9B.5.2.2': ('backend/ffs/through_wall.py','Eqs. 9B.165-9B.168 with seven constants A0-A6 as printed.'),
-    '9B.5.3': ('backend/ffs/through_wall.py','KCTCC2: net-section bending sigma_gb*G5 (Eqs. 9B.169/9B.170, 9B.175) with pressure and axial force (9B.173).'),
+    '9B.5.3': ('backend/ffs/through_wall.py','KCTCC2: net-section bending sigma_gb*G5 (Eqs. 9B.169/9B.170, 9B.175) with pressure and axial force (9B.173); tool and saved assessments (0.99.7).'),
     '9B.5.3.1': ('backend/ffs/through_wall.py','Eqs. 9B.169/9B.170.'),
     '9B.5.3.2': ('backend/ffs/through_wall.py','Eqs. 9B.171-9B.175.'),
-    '9C.5.2': ('backend/ffs/through_wall.py','RCTCC1: Eq. 9C.51 with Z (9C.52-9C.56); pressure uses Pm = U*Pm,eq (9C.57-9C.60) with U from 9C.99/9C.100 evaluated at a/t = 1 (project reading).'),
+    '9C.5.2': ('backend/ffs/through_wall.py','RCTCC1: Eq. 9C.51 with Z (9C.52-9C.56); pressure uses Pm = U*Pm,eq (9C.57-9C.60) with U from 9C.99/9C.100 evaluated at a/t = 1 (project reading); tool and saved assessments (0.99.7).'),
     '9C.5.2.1': ('backend/ffs/through_wall.py','Eqs. 9C.51-9C.56.'),
     '9C.5.2.2': ('backend/ffs/through_wall.py','Pm/Pb from 9C.57-9C.60 for pressure; supplied membrane/bending otherwise.'),
     '9C.5.3': ('backend/ffs/through_wall.py','RCTCC2: Eq. 9C.61 moment term added to the 9C.5.2 reference stress, with beta (9C.62) and theta (9C.63).'),
@@ -437,7 +437,7 @@ def main():
             elif identifier in ['KCTCC1','RCTCC1','KCTCC2','RCTCC2']:
                 row.update(implementation_status='partial',implementation_files=['backend/ffs/through_wall.py'],remaining='Stateless calculator (pressure with axial force and net-section moment, or membrane/bending; FAD at both surfaces) and circumferential LBB; engine integration and applicability remain.')
             elif identifier in ['KCTCL','RCTCL']:
-                row.update(implementation_status='partial',implementation_files=['backend/ffs/through_wall.py'],remaining='Stateless calculator and engine selection for the cylinder templates and families (pressure or polynomial membrane/bending equivalents, FAD at both surfaces); circumferential engine use, growth and applicability remain.')
+                row.update(implementation_status='partial',implementation_files=['backend/ffs/through_wall.py'],remaining='Stateless calculator and engine selection for the cylinder templates and families (pressure or polynomial membrane/bending equivalents, FAD at both surfaces); the circumferential KCTCC1/KCTCC2 in saved assessments since 0.99.7 (EDR-H46); growth and applicability remain.')
             elif identifier in ['KCSCCL1','RCSCCL1','KCSCCL2','RCSCCL2','KCSCCE1','RCSCCE1','KCSCCE2','RCSCCE2']:
                 row.update(implementation_status='partial',implementation_files=['backend/ffs/circumferential.py'],remaining='Stateless calculator (Tables 9B.11/9B.14/9B.15, K at the deepest point and both tips, paired reference stress, FAD per point), validated against PTB-14 Examples 9.6 and 9.7, and in saved assessments and reports since 0.43.0; long cracks a/c < 0.03125, heavy-wall 9C.14 branches and the weight-function forms (KCSCCL3/KCSCCE3) remain.')
             elif identifier in ['KSTC','RSTC','KSSCCL1','RSSCCL1','KSSCCL2','RSSCCL2','KSSCCE1','RSSCCE1','KSSCCE2','RSSCCE2']:
@@ -616,7 +616,7 @@ def main():
                    'kinds':dict(Counter(r['kind'] for r in entries if r['area']==area)),
                    'statuses':dict(Counter(r['implementation_status'] for r in entries if r['area']==area)),
                    'coverage_modes':dict(Counter(r['coverage_mode'] for r in entries if r['area']==area and r['coverage_mode']))} for area,bounds in AREAS.items()}
-    document={'id':'api-579-2021-part9-af-coverage','version':'2.0.4','application_version':'0.99.6','engine_version':'0.46.0',
+    document={'id':'api-579-2021-part9-af-coverage','version':'2.0.5','application_version':'0.99.7','engine_version':'0.47.0',
               'source':{'filename':PDF.name,'sha256':SOURCE_HASH,'pdf_pages':1478,'publication_status':'unverified','owner_response':'Publication status unknown'},
               'scope':'All Part 9 and Annexes 9A–9F; mandatory dependencies are tracked, not silently excluded.',
               'inventory_status':'annexes_9a_to_9f_mapped_pending_independent_review_part_9_mapping_in_progress',

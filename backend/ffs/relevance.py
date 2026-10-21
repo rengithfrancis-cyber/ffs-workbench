@@ -21,7 +21,7 @@ def input_relevance(req):
     ex = ROUTES.get(req.get('example_id'), {})
     material = (req.get('material') or {}).get('mode', 'supplied')
     residual = ((req.get('stress_profiles') or {}).get('residual') or {}).get('mode', 'uniform')
-    through_wall = (g == 'cylinder' and req.get('crack_type') == 'through_wall') or (g in ('plate', 'sphere') and opt.get('shape') == 'through_wall')
+    through_wall = (g == 'cylinder' and req.get('crack_type') == 'through_wall') or (g in ('plate', 'sphere', 'circumferential') and opt.get('shape') == 'through_wall')
     full = ((g == 'cylinder' and req.get('crack_length') == 'infinite') or (g in ('circumferential', 'sphere') and opt.get('shape') == '360')
             or (g in ('plate', 'embedded') and opt.get('shape') == 'infinite') or g in ('nozzle', 'bar', 'ring'))
     label = {'cylinder': 'the cylinder template', 'circumferential': 'the circumferential crack', 'sphere': 'the sphere crack', 'plate': 'the flat plate',

@@ -130,11 +130,11 @@ function sphPayload() {
 }
 // Only the fields of the selected circumferential form are submitted (models.CircumferentialOptions).
 function circPayload() {
-  const c=state.circumferential,semi=c.shape!=='360',poly=c.loading==='polynomial';
-  return {shape:c.shape,surface:c.surface,loading:c.loading,axial_force:c.axial_force??0,...(!semi&&!poly?{moment:c.moment??0}:{}),...(semi&&poly?{moment_x:c.moment_x??0,moment_y:c.moment_y??0}:{}),
+  const c=state.circumferential,tw=c.shape==='through_wall',semi=c.shape!=='360'&&!tw,poly=c.loading==='polynomial';
+  return {shape:c.shape,surface:tw?'inside':c.surface,loading:c.loading,axial_force:poly&&tw?0:(c.axial_force??0),...((!semi)&&!poly?{moment:c.moment??0}:{}),...(semi&&poly?{moment_x:c.moment_x??0,moment_y:c.moment_y??0}:{}),
     ...(poly?{axial_stress:clone(c.axial_stress),polynomial_includes_axial:c.polynomial_includes_axial!==false,stress_source:c.stress_source||''}:{})};
 }
-function circMethod() {const c=state.circumferential,p=c.loading==='pressure';return c.shape==='360'?(p?'KCSCCL1':'KCSCCL2'):(p?'KCSCCE1':'KCSCCE2');}
+function circMethod() {const c=state.circumferential,p=c.loading==='pressure';if(c.shape==='through_wall')return p&&Number(c.moment)>0?'KCTCC2':'KCTCC1';return c.shape==='360'?(p?'KCSCCL1':'KCSCCL2'):(p?'KCSCCE1':'KCSCCE2');}
 
 function renderNav() {
   $('#project-nav').innerHTML = ['Demethanizer','Sample pressure vessel'].map(project => `<div class="project-group"><div class="project-title"><span class="folder">▱</span>${esc(project)}</div>${state.catalog.examples.filter(e=>e.project===project).map(e=>`<button class="case-button ${!state.draft&&!state.snapshot&&state.example?.id===e.id?'active':''}" data-example="${e.id}"><span>${esc(e.name)}<small>${esc(e.component)}</small></span></button>`).join('')}${project==='Demethanizer'?`<p class="soon-note">${state.catalog.demethanizer_cases.length} source cases · outside-surface cases use bounded report reproduction</p>`:''}</div>`).join('');
@@ -1002,7 +1002,7 @@ function flawFigureRequest(){
   if(plt)return {method:pltMethod(),component:'plate',crack_type:plt.shape==='through_wall'?'through_wall':'surface',crack_length:plt.shape==='infinite'?'infinite':'finite',surface:'outside',inside_radius:plt.shape==='infinite'?null:figureDim(plt.half_width),thickness:figureDim(i.thickness),depth:plt.shape==='through_wall'?null:figureDim(i.depth),half_length:plt.shape==='infinite'?null:figureDim(i.half_length),unit:i.unit_system==='SI'?'mm':'in'};
   const sph=state.sphere;
   if(sph)return {method:sphMethod(),component:'sphere',crack_type:sph.shape==='through_wall'?'through_wall':'surface',crack_length:sph.shape==='360'?'infinite':'finite',surface:sph.shape==='through_wall'?'inside':sph.surface,inside_radius:figureDim(i.inside_radius),thickness:figureDim(i.thickness),depth:sph.shape==='through_wall'?null:figureDim(i.depth),half_length:sph.shape==='360'?null:figureDim(i.half_length),unit:i.unit_system==='SI'?'mm':'in'};
-  if(c)return {method:circMethod(),orientation:'circumferential',crack_length:c.shape==='360'?'infinite':'finite',surface:c.surface,inside_radius:figureDim(i.inside_radius),thickness:figureDim(i.thickness),depth:figureDim(i.depth),half_length:c.shape==='360'?null:figureDim(i.half_length),unit:i.unit_system==='SI'?'mm':'in'};
+  if(c)return {method:circMethod(),orientation:'circumferential',crack_type:c.shape==='through_wall'?'through_wall':'surface',crack_length:c.shape==='360'?'infinite':'finite',surface:c.surface,inside_radius:figureDim(i.inside_radius),thickness:figureDim(i.thickness),depth:figureDim(i.depth),half_length:c.shape==='360'?null:figureDim(i.half_length),unit:i.unit_system==='SI'?'mm':'in'};
   return {method:state.example.method,crack_type:state.crackType==='through_wall'?'through_wall':'surface',crack_length:state.crackLength==='infinite'?'infinite':'finite',
     surface:state.example.surface==='outside'?'outside':'inside',inside_radius:figureDim(i.inside_radius),thickness:figureDim(i.thickness),depth:figureDim(i.depth),half_length:figureDim(i.half_length),unit:i.unit_system==='SI'?'mm':'in'};
 }
@@ -1762,7 +1762,7 @@ function familyFor(c,d){
 function routeDeclarations(){
   if(isFwj())return fwjDeclarations();if(isRng())return ringDeclarations();if(isBar())return barDeclarations();if(isNoz())return nozzleDeclarations();
   if(isEmb())return embeddedDeclarations();if(isPlt())return {component:'plate',...plateDeclarations()};if(isSph())return {component:'sphere',...sphereDeclarations()};
-  if(isCirc()){const c=state.circumferential;return {component:'cylinder',orientation:'circumferential',crack_surface:c.surface,crack_shape:c.shape==='360'?'full_circumference':'semi_elliptical'};}
+  if(isCirc()){const c=state.circumferential,tw=c.shape==='through_wall';return {component:'cylinder',orientation:'circumferential',crack_surface:tw?'through_wall':c.surface,crack_shape:c.shape==='360'?'full_circumference':tw?'through_wall':'semi_elliptical'};}
   const tw=state.crackType==='through_wall';
   return {component:'cylinder',orientation:'longitudinal',crack_surface:tw?'through_wall':(state.example?.surface||'inside'),crack_shape:tw?'through_wall':state.crackLength==='infinite'?'infinite_length':'semi_elliptical'};
 }
@@ -2730,13 +2730,13 @@ function orientationView() {
   const c=state.circumferential,u=units(),si=state.inputs.unit_system==='SI',F=si?'N':'lbf',M=si?'N·mm':'lbf·in';
   const head=`<label for="crack-orientation" style="margin-top:18px">Crack orientation</label><select id="crack-orientation"><option value="longitudinal" ${c?'':'selected'}>Longitudinal · Table 9B solutions</option><option value="circumferential" ${c?'selected':''}>Circumferential · Tables 9B.11 / 9B.14 / 9B.15</option></select>`;
   if(!c)return head+'<p class="field-help">The crack lies along the cylinder axis (opened by hoop stress). Select circumferential for a crack around the circumference (opened by axial stress).</p>';
-  const semi=c.shape!=='360',poly=c.loading==='polynomial';
+  const tw=c.shape==='through_wall',semi=c.shape!=='360'&&!tw,poly=c.loading==='polynomial';
   const sel=(k,label,opts)=>`<div><label for="cc-opt-${k}">${esc(label)}</label><select id="cc-opt-${k}" data-circ-select="${k}">${opts.map(([v,l])=>`<option value="${v}" ${c[k]===v?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`;
   const num=(k,label,unit,v=c[k])=>`<div><label for="cc-opt-${k}">${esc(label)} (${esc(unit)})</label><input id="cc-opt-${k}" data-circ="${k}" type="number" step="any" value="${v??''}"></div>`;
-  return head+`<div class="field-grid" id="circ-options" style="margin-top:12px">${sel('shape','Crack shape',[['semi_elliptical','Semi-elliptical · KCSCCE1/2'],['360','360° · KCSCCL1/2']])}${sel('surface','Cracked surface',[['inside','Inside surface'],['outside','Outside surface']])}${sel('loading','Primary loading',[['pressure','Pressure and net-section loads'],['polynomial','Axial stress polynomial']])}
-    ${num('axial_force','Net-section axial force, F',F)}${!semi&&!poly?num('moment','Net-section moment, M',M):''}${semi&&poly?num('moment_x','Net-section moment, Mx (σ5)',M)+num('moment_y','Net-section moment, My (σ6)',M):''}
+  return head+`<div class="field-grid" id="circ-options" style="margin-top:12px">${sel('shape','Crack shape',[['semi_elliptical','Semi-elliptical · KCSCCE1/2'],['360','360° · KCSCCL1/2'],['through_wall','Through-wall · KCTCC1/2']])}${tw?'':sel('surface','Cracked surface',[['inside','Inside surface'],['outside','Outside surface']])}${sel('loading','Primary loading',[['pressure',tw?'Pressure, axial force and moment · KCTCC1/2':'Pressure and net-section loads'],['polynomial',tw?'Axial stress polynomial (σm, σb equivalents) · KCTCC1':'Axial stress polynomial']])}
+    ${tw&&poly?'':num('axial_force','Net-section axial force, F',F)}${!semi&&!poly?num('moment','Net-section moment, M',M):''}${semi&&poly?num('moment_x','Net-section moment, Mx (σ5)',M)+num('moment_y','Net-section moment, My (σ6)',M):''}
     ${poly?(c.axial_stress||[0,0,0,0,0]).map((v,i)=>`<div><label for="cc-opt-s${i}">Axial stress σ${i} (${esc(u.stress)})</label><input id="cc-opt-s${i}" data-circ-stress="${i}" type="number" step="any" value="${v??''}"></div>`).join('')+`<div class="wide"><label for="cc-opt-stress_source">Axial stress source</label><input id="cc-opt-stress_source" data-circ-text="stress_source" maxlength="2000" value="${esc(c.stress_source||'')}"></div>`+(semi?`<div class="wide"><label class="inline-check" for="cc-opt-includes"><input id="cc-opt-includes" type="checkbox" ${c.polynomial_includes_axial!==false?'checked':''}> The polynomial includes the end-cap and axial-force stress (Eq. 9C.88, register EDR-C25)</label></div>`:''):''}</div>
-  <p id="circ-note" class="field-help">${semi?(poly?'Eq. 9B.196 with the axial stress polynomial σ0–σ4 (x from the cracked surface), σ5/σ6 from Mx/My (Eqs. 9B.201/9B.202) and crack-face pressure p for an inside crack; reference stress 9C.5.14 (RCSCCE2).':'Eqs. 9B.194/9B.195 from pressure and axial force; reference stress 9C.5.13 (RCSCCE1) with Pb = 0.')+' Deepest point (base) and the governing surface tip of φ = 0 and φ = π (edge).':(poly?'Eq. 9B.186 with the axial stress polynomial; reference stress 9C.5.8 (RCSCCL2).':'Eq. 9B.179 from pressure, axial force and net-section moment; reference stress 9C.5.7 (RCSCCL1), Ri/t ≥ 2.')+' Deepest point only; c is not used.'} G from Tables ${semi?'9B.14 (inside) / 9B.15 (outside)':'9B.11'}. The cylinder hoop-stress polynomial and A0/A1 are not used; residual and secondary profiles are applied as axial stress (EDR-C30).</p>`;
+  <p id="circ-note" class="field-help">${tw?(poly?'Through-wall crack (0.99.7): Eq. 9B.162 with the membrane and bending equivalents of the axial polynomial (Eqs. 9B.4/9B.5) and crack-face pressure p; reference stress 9C.5.2 (Eq. 9C.51 with Z). Include any axial force in σ0.':'Through-wall crack (0.99.7): Eq. 9B.164 from pressure (end-cap axial stress, crack-face pressure included) and the axial force F (Eq. 9B.167); a net-section moment M adds σgb·G5 (Eqs. 9B.170/9B.175, KCTCC2) and the Eq. 9C.61 term; reference stress 9C.5.2 with Pm = U·Pm,eq, Pb = 0.')+' K and FAD at the inside surface (base) and outside surface (edge); the depth is not used.':semi?(poly?'Eq. 9B.196 with the axial stress polynomial σ0–σ4 (x from the cracked surface), σ5/σ6 from Mx/My (Eqs. 9B.201/9B.202) and crack-face pressure p for an inside crack; reference stress 9C.5.14 (RCSCCE2).':'Eqs. 9B.194/9B.195 from pressure and axial force; reference stress 9C.5.13 (RCSCCE1) with Pb = 0.')+' Deepest point (base) and the governing surface tip of φ = 0 and φ = π (edge).':(poly?'Eq. 9B.186 with the axial stress polynomial; reference stress 9C.5.8 (RCSCCL2).':'Eq. 9B.179 from pressure, axial force and net-section moment; reference stress 9C.5.7 (RCSCCL1), Ri/t ≥ 2.')+' Deepest point only; c is not used.'} G from Tables ${semi?'9B.14 (inside) / 9B.15 (outside)':'9B.11'}. The cylinder hoop-stress polynomial and A0/A1 are not used; residual and secondary profiles are applied as axial stress (EDR-C30).</p>`;
 }
 function crackTypeView() {
   if(outsideReproduction())return '';
@@ -3103,7 +3103,8 @@ function bindMethod() {
   };
   document.querySelectorAll('[data-circ-select]').forEach(el=>el.onchange=()=>{
     const c=state.circumferential,k=el.dataset.circSelect,d=state.applicability.declarations;c[k]=el.value;
-    if(k==='shape'&&d.crack_shape&&d.crack_shape!=='unknown')d.crack_shape=el.value==='360'?'full_circumference':'semi_elliptical';
+    if(k==='shape'&&d.crack_shape&&d.crack_shape!=='unknown')d.crack_shape=el.value==='360'?'full_circumference':el.value==='through_wall'?'through_wall':'semi_elliptical';
+    if(k==='shape'&&d.crack_surface&&d.crack_surface!=='unknown')d.crack_surface=el.value==='through_wall'?'through_wall':c.surface;
     if(k==='surface'&&d.crack_surface&&d.crack_surface!=='unknown')d.crack_surface=el.value;
     invalidate();render();loadFlawFigure(0);
   });

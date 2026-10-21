@@ -113,8 +113,13 @@ def candidates_for(d):
                           {'orientation': 'longitudinal', 'crack_type': 'through_wall', 'tee_junction': None},
                           {'pressure': (['KCTCL'], {}), 'membrane_bending': (['KCTCL'], {})}))
         elif crack == 'through_wall':
-            out.append(_c('cyl_circ_through', 'Cylinder, circumferential through-wall crack', 'cylinder', {}, {}, status='tool_only', listed=['KCTCC1', 'KCTCC2'],
-                          note='Available in the through-wall crack tool (Tools), not as an assessment route.'))
+            # 0.99.7 (EDR-H46): an assessment route; the circumferential options carry the through-wall shape (crack_type stays 'surface' at the request level).
+            out.append(_c('cyl_circ_through', 'Cylinder, circumferential through-wall crack', 'cylinder',
+                          {'orientation': 'circumferential', 'crack_type': 'through_wall', 'shape': 'through_wall', 'tee_junction': None},
+                          {'pressure': (['KCTCC1', 'KCTCC2'], {'loading': 'pressure'}), 'membrane_bending': (['KCTCC1'], {'loading': 'polynomial'}),
+                           'polynomial': (['KCTCC1'], {'loading': 'polynomial'})},
+                          note='Pressure with the end-cap axial stress, a net-section axial force and, with a net-section moment, KCTCC2 (Eqs. 9B.164/9B.170); '
+                               'a membrane/bending or polynomial axial stress enters as σm, σb with crack-face pressure (Eq. 9B.162, KCTCC1).'))
         elif crack == 'embedded':
             shape = 'infinite' if extent == 'full' else 'elliptical'
             code = {('longitudinal', 'elliptical'): 'KCECLE', ('longitudinal', 'infinite'): 'KCECLL', ('circumferential', 'elliptical'): 'KCECCE',
@@ -287,7 +292,7 @@ def route_of(request):
     r['geometry'] = 'cylinder'
     if request.circumferential is not None:
         c = request.circumferential
-        r.update(orientation='circumferential', crack_type='surface', shape=c.shape, surface=c.surface, loading=c.loading)
+        r.update(orientation='circumferential', crack_type='through_wall' if c.shape == 'through_wall' else 'surface', shape=c.shape, surface=c.surface, loading=c.loading)
     else:
         ex = ROUTES[request.example_id]
         r.update(orientation='longitudinal', crack_type=request.crack_type, crack_length=request.crack_length, surface=ex['surface'], template_method=ex['method'])

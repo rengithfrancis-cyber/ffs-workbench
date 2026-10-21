@@ -202,9 +202,9 @@ def evaluate_applicability(request, result=None):
     fwj = request.fillet
     requirements = [('assessment_level', 'Assessment level', 'level_2'),
                     ('component', 'Component geometry', 'fillet_tee' if fwj else 'ring_stiffened' if rng else ('bolt' if bar.shape == 'bolt' else 'bar') if bar else 'nozzle' if noz else emb.component if emb else 'plate' if plt else 'sphere' if sph else 'cylinder'),
-                    ('crack_surface', 'Crack surface', circ.surface if circ else 'through_wall' if request.crack_type == 'through_wall' else example['surface']),
+                    ('crack_surface', 'Crack surface', ('through_wall' if circ.shape == 'through_wall' else circ.surface) if circ else 'through_wall' if request.crack_type == 'through_wall' else example['surface']),
                     ('orientation', 'Crack orientation', 'circumferential' if circ else 'longitudinal'),
-                    ('crack_shape', 'Crack shape', ('full_circumference' if circ.shape == '360' else 'semi_elliptical') if circ else
+                    ('crack_shape', 'Crack shape', ('full_circumference' if circ.shape == '360' else 'through_wall' if circ.shape == 'through_wall' else 'semi_elliptical') if circ else
                      'through_wall' if request.crack_type == 'through_wall' else
                      'infinite_length' if request.crack_length == 'infinite' else 'semi_elliptical')]
     if sph:

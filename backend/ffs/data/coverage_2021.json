@@ -1,8 +1,8 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "2.0.4",
-  "application_version": "0.99.6",
-  "engine_version": "0.46.0",
+  "version": "2.0.5",
+  "application_version": "0.99.7",
+  "engine_version": "0.47.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
     "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
@@ -14629,7 +14629,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator and engine selection for the cylinder templates and families (pressure or polynomial membrane/bending equivalents, FAD at both surfaces); circumferential engine use, growth and applicability remain.",
+      "remaining": "Stateless calculator and engine selection for the cylinder templates and families (pressure or polynomial membrane/bending equivalents, FAD at both surfaces); the circumferential KCTCC1/KCTCC2 in saved assessments since 0.99.7 (EDR-H46); growth and applicability remain.",
       "implementation_files": [
         "backend/ffs/through_wall.py"
       ],
@@ -14721,6 +14721,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_circ_through_wall.py::CircThroughWallTests::test_the_route_reproduces_the_through_wall_calculator",
         "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand",
         "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_circumferential_limits_and_eq_9b_163"
       ],
@@ -14759,6 +14760,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_circ_through_wall.py::CircThroughWallTests::test_the_route_reproduces_the_through_wall_calculator",
         "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand",
         "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_circumferential_limits_and_eq_9b_163"
       ],
@@ -15225,6 +15227,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_circ_through_wall.py::CircThroughWallTests::test_the_route_reproduces_the_through_wall_calculator",
         "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand",
         "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_circumferential_limits_and_eq_9b_163"
       ],
@@ -15263,6 +15266,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_circ_through_wall.py::CircThroughWallTests::test_the_route_reproduces_the_through_wall_calculator",
         "tests/test_through_wall.py::CircumferentialTests::test_pressure_axial_force_and_moment_k_by_hand",
         "tests/test_cylinders1_coverage.py::ThroughWallLimitsTests::test_circumferential_limits_and_eq_9b_163"
       ],
@@ -33622,7 +33626,8 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand",
+        "tests/test_circ_through_wall.py::CircThroughWallTests::test_the_route_reproduces_the_through_wall_calculator"
       ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
@@ -33658,7 +33663,8 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand",
+        "tests/test_circ_through_wall.py::CircThroughWallTests::test_the_route_reproduces_the_through_wall_calculator"
       ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
@@ -33949,7 +33955,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator and engine selection for the cylinder templates and families (pressure or polynomial membrane/bending equivalents, FAD at both surfaces); circumferential engine use, growth and applicability remain.",
+      "remaining": "Stateless calculator and engine selection for the cylinder templates and families (pressure or polynomial membrane/bending equivalents, FAD at both surfaces); the circumferential KCTCC1/KCTCC2 in saved assessments since 0.99.7 (EDR-H46); growth and applicability remain.",
       "implementation_files": [
         "backend/ffs/through_wall.py"
       ],
@@ -34076,7 +34082,8 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand",
+        "tests/test_circ_through_wall.py::CircThroughWallTests::test_the_route_reproduces_the_through_wall_calculator"
       ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
@@ -34112,7 +34119,8 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand"
+        "tests/test_through_wall.py::CircumferentialTests::test_reference_stress_9c51_and_9c61_by_hand",
+        "tests/test_circ_through_wall.py::CircThroughWallTests::test_the_route_reproduces_the_through_wall_calculator"
       ],
       "dependencies": [
         "SOURCE-QUALIFICATION",

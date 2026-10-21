@@ -292,6 +292,8 @@ def _calculate(request: CalculationRequest):
     if request.sphere is not None:
         return _calculate_sphere(request, example, values, material, profiles, property_warnings)
     if request.circumferential is not None:
+        if request.circumferential.shape == 'through_wall':        # 0.99.7 (EDR-H46): KCTCC1/KCTCC2 through the through-wall calculator
+            return _calculate_circ_through_wall(request, example, values, material, profiles, property_warnings)
         return _calculate_circumferential(request, example, values, material, profiles, property_warnings)
     if request.crack_type == 'through_wall':
         return _calculate_through_wall(request, example, values, material, profiles, property_warnings)
@@ -675,6 +677,127 @@ def request_record(request):
     if entered is not None and entered.inputs != request.inputs and request.example_id == entered.example_id:
         request = request.model_copy(update={'inputs': entered.inputs})
     return request.model_dump(exclude=default_option_keys(request) or None)
+
+
+def _calculate_circ_through_wall(request, example, values, material, profiles, property_warnings):
+    """KCTCC1/KCTCC2 with RCTCC1/RCTCC2 (9B.5.2/9B.5.3, 9C.5.2/9C.5.3): a circumferential through-wall crack of half-length c, K and FAD at
+    the inside (base) and outside (edge) surfaces, through the through-wall calculator in the assessment's units (0.99.7, EDR-H46)."""
+    from types import SimpleNamespace
+    si = request.inputs.unit_system == 'SI'
+    option, i, fad = request.circumferential, request.inputs, request.fad
+    sf = MPA_PER_PSI if si else 1.0
+    k_display = 1.0 if si else 0.001                 # calculator psi√in → engine ksi√in; MPa√m unchanged
+    factor = MPA_ROOT_M_PER_PSI_ROOT_IN if si else 0.001
+    polynomial = option.loading == 'polynomial'
+    rm, rb = membrane_bending([v*sf for v in values['residual_profile']])
+    sm, sb = membrane_bending([v*sf for v in values['secondary_profile']])
+    if polynomial:
+        pm, pb = membrane_bending(list(option.axial_stress))
+        loading_fields = dict(loading='membrane_bending', pressure=0.0, membrane_stress=pm, bending_stress=pb, crack_face_pressure=i.pressure, axial_force=0.0, moment=0.0)
+    else:
+        loading_fields = dict(loading='pressure', pressure=i.pressure, membrane_stress=0.0, bending_stress=0.0, crack_face_pressure=0.0,
+                              axial_force=option.axial_force, moment=option.moment)
+    spec = SimpleNamespace(unit_system=i.unit_system, orientation='circumferential', inside_radius=i.inside_radius, thickness=i.thickness,
+                           half_length=i.half_length, residual_membrane=rm, residual_bending=rb, yield_strength=values['yield_strength']*sf,
+                           toughness=values['toughness']*(MPA_ROOT_M_PER_PSI_ROOT_IN if si else 1.0),
+                           constraint=fad.base_constraint if fad else 'plane_strain', lr_max=fad.lr_max if fad else 1.0, **loading_fields)
+    solved = through_wall_solution.through_wall(spec)
+    reference = solved['reference_stress']
+    root = math.sqrt(math.pi*i.half_length)
+    stress_unit = 'MPa' if si else 'ksi'
+    trace_scale = 1.0 if si else 0.001
+    points = []
+    for point, position in zip(solved['points'], ('base', 'edge')):
+        g = point['g']
+        secondary = (sm*g['G0'] + sb*(g['G0'] - 2*g['G1']))*root
+        if not math.isfinite(secondary):
+            raise ValueError('Inputs exceed the supported numerical range.')
+        if secondary < 0:
+            raise ValueError('Negative secondary or residual stress intensity is outside the selected tensile interaction branch.')
+        kp, kr = point['kp']/(1/math.sqrt(1000) if si else 1.0), point['k_residual']/(1/math.sqrt(1000) if si else 1.0)   # back to calculator stress·√length
+        points.append({'position': position, 'angle': None, 'location': point['surface'] + '_surface', 'fad_length': i.half_length*(1/25.4 if si else 1.0),   # the FAD works in US inches
+                       'gi': [g['G0'], g['G1'], g['G5']], 'kp': point['kp']*(1.0 if si else 0.001), 'k_residual': point['k_residual']*(1.0 if si else 0.001),
+                       'k_secondary': secondary*(1/math.sqrt(1000) if si else 0.001), 'k_sr': point['k_residual']*(1.0 if si else 0.001) + secondary*(1/math.sqrt(1000) if si else 0.001)})
+    lr = solved['lr']
+    method, reference_method = solved['solution'].split(' / ')
+    loading = {'surface': 'through_wall', 'crack_orientation': 'circumferential', 'stress_coordinate': 'crack_surface_x_over_t', 'crack_type': 'through_wall',
+               'crack_face_pressure': loading_fields['crack_face_pressure'] if polynomial else i.pressure, 'pressure_unit': 'MPa' if si else 'psi',
+               'equation': solved['points'][0]['equation'],
+               'description': (('Circumferential through-wall crack under internal pressure: Eq. 9B.164 with the end-cap axial stress and the net-section axial force '
+                                '(Eq. 9B.167), crack-face pressure included' + (', plus the net-section bending σgb·G5 (Eqs. 9B.170/9B.175).' if option.moment else '.')
+                                + ' Tables 9B.8/9B.9 G0, G1' + (', G5' if option.moment else '') + '. The entered depth and the template hoop polynomial are unused.') if not polynomial else
+                               ('Circumferential through-wall crack: Eq. 9B.162 with the membrane and bending equivalents of the axial stress polynomial (Eqs. 9B.4/9B.5) '
+                                'and crack-face pressure p. The entered depth and the template hoop polynomial are unused.'))}
+    trace = [{'name': 'Thickness / inside radius', 'symbol': 't/Ri', 'value': i.thickness/i.inside_radius, 'unit': 'ratio', 'reference': 'Geometry; Tables 9B.8/9B.9 axis'},
+             {'name': 'Shell parameter', 'symbol': 'λ', 'value': solved['lambda'], 'unit': 'ratio', 'reference': 'Eqs. 9B.166/9B.172, 1.818c/√(Ri·t)'},
+             {'name': 'Primary crack-face pressure', 'symbol': 'pc', 'value': loading['crack_face_pressure'], 'unit': loading['pressure_unit'],
+              'reference': '9B.164 (already included)' if not polynomial else '9B.162'},
+             {'name': 'Primary membrane stress', 'symbol': 'Pm', 'value': reference['pm']*trace_scale, 'unit': stress_unit, 'reference': '9C.60, U·Pm,eq' if not polynomial else '9B.4 / 9C.4'},
+             {'name': 'Primary bending stress', 'symbol': 'Pb', 'value': reference['pb']*trace_scale, 'unit': stress_unit, 'reference': '9C.5.2.2(c), 0' if not polynomial else '9B.5 / 9C.5'},
+             {'name': 'Crack half-angle', 'symbol': 'θ', 'value': reference['theta'], 'unit': 'rad', 'reference': '9C.55'},
+             {'name': 'Reference-stress flaw parameter', 'symbol': 'α', 'value': reference['alpha'], 'unit': 'ratio', 'reference': '9C.56'},
+             {'name': 'Net-section factor', 'symbol': 'Z', 'value': reference['z'], 'unit': 'ratio', 'reference': '9C.52'}]
+    if not polynomial:
+        trace.append({'name': 'Membrane factor', 'symbol': 'U', 'value': reference['u'], 'unit': 'ratio', 'reference': '9C.99/9C.100 at a/t = 1 (project reading, EDR-C30)'})
+    if option.moment:
+        trace.append({'name': 'Net-section bending stress', 'symbol': 'σgb', 'value': reference['sigma_gb']*trace_scale, 'unit': stress_unit, 'reference': '9B.175'})
+    trace += [{'name': 'Reference stress', 'symbol': 'σref', 'value': reference['sigma_ref']*trace_scale, 'unit': stress_unit,
+               'reference': '9C.51' + (' + 9C.61 (moment term)' if option.moment else '')},
+              {'name': 'Load ratio', 'symbol': 'Lr', 'value': lr, 'unit': 'ratio', 'reference': 'σref / σys'},
+              {'name': 'Resolved fracture toughness', 'symbol': 'Kmat', 'value': values['toughness']*factor, 'unit': 'MPa√m' if si else 'ksi√in',
+               'reference': material.get('equation', material['source'])}]
+    provenance = {'mode': 'table_9b_8_9', 'method': method, 'surface': 'through_wall', 'table': '9B.8/9B.9',
+                  'source': 'Supplied API 579-1/ASME FFS-1:2021 Tables 9B.8/9B.9 (PDF 593–594), G0, G1, G5 at the inside and outside surfaces; '
+                            'linear interpolation in t/Ri and per-row λ project limits; publication status unverified.',
+                  'verification': 'transcribed_pending_review', 'entered_by': 'Automatic table lookup',
+                  'geometry': {'t_over_ri': i.thickness/i.inside_radius, 'lambda': solved['lambda']},
+                  'through_wall_lookup': [p['lookup'] for p in solved['points']]}
+    scaled_reference = {**reference, 'stress_unit': stress_unit,
+                        **{k: reference[k]*trace_scale for k in ('pm', 'pb', 'sigma_ref', 'sigma_gb', 'sigma_ml', 'sigma_mc', 'pm_eq', 'sigma_ref_9c52', 'sigma_ref_moment') if k in reference}}
+    solution = {'method': method, 'reference_method': reference_method, 'orientation': 'circumferential', 'loading': option.loading,
+                'axial_force': option.axial_force, 'moment': option.moment, 'lambda': solved['lambda'], 'lambda_max': solved['lambda_max'],
+                'reference_stress': scaled_reference, 'lr': lr, 'stress_unit': stress_unit,
+                'points': [{'surface': p['surface'], 'equation': p['equation'], 'g': p['g'], 'kp': p['kp'], 'k_residual': p['k_residual']} for p in solved['points']],
+                'notes': solved['notes'], 'limits': solved['limits'], 'calculator_version': through_wall_solution.CALCULATOR_VERSION}
+    payload = {'request': request_record(request), 'engine_version': ENGINE_VERSION, 'standard': STANDARD, 'edition': EDITION,
+               'coefficients': {k: v for k, v in provenance.items() if k != 'through_wall_lookup'}, 'material': material,
+               'stress_profiles': profiles, 'primary_loading': loading, 'through_wall_solution': solution}
+    result = {
+        'status': 'partial', 'disposition': 'not_evaluated', 'engine_version': ENGINE_VERSION, 'standard': STANDARD, 'edition': EDITION,
+        'points': points, 'trace': trace, 'lr': lr, 'sif_unit': 'MPa√m' if si else 'ksi√in',
+        'source': (f'Circumferential through-wall crack {method}/{reference_method}: supplied API 579-1/ASME FFS-1:2021 9B.5.2/9B.5.3 and 9C.5.2/9C.5.3 '
+                   f"(PDF {', '.join(str(n) for n in solved['source_pdf_pages'])}), Tables 9B.8/9B.9 (PDF 593–594). Starting input template: {example['source']}"),
+        'coefficient_source': provenance['source'], 'coefficient_provenance': provenance, 'method': method, 'crack_type': 'through_wall',
+        'crack_orientation': 'circumferential',
+        'reference_stress_basis': ('Eq. 9C.51 with Z (9C.52–9C.56) and Pm = U·Pm,eq from pressure and axial force (9C.57–9C.60), Pb = 0' if not polynomial else
+                                   'Eq. 9C.51 with Z (9C.52–9C.56) and Pm/Pb from the axial polynomial (Eqs. 9B.4/9B.5)') + ('; the net-section moment adds the Eq. 9C.61 term (RCTCC2).' if option.moment else '.'),
+        'primary_loading': loading, 'material': material, 'stress_profiles': profiles, 'through_wall_solution': solution,
+        'resolved_inputs_us': {'toughness': values['toughness'], 'residual_profile': values['residual_profile'], 'secondary_profile': values['secondary_profile']},
+        'limitations': [
+            'Circumferential through-wall crack: K and FAD at the inside surface (reported as the base position) and the outside surface (reported as the edge position). '
+            'The entered depth a and the cracked-surface choice are not used.',
+            'Gi from Tables 9B.8/9B.9 with linear interpolation in t/Ri and the per-row λ project limits (no λ range is printed); transcription pending independent review.',
+            loading['description'],
+            'Residual and secondary profiles are reduced to membrane and bending equivalents (Eqs. 9B.4/9B.5) as the axial stress normal to the crack plane; negative SIF branches are not implemented.',
+            'U is evaluated at a/t = 1 for the through-wall crack (project reading, EDR-C30). Code applicability and final FFS acceptance are not established.',
+        ] + property_warnings,
+    }
+    characterization = characterization_record(request)
+    if characterization is not None:
+        result['characterization'] = characterization
+    if request.fad is not None:
+        result['fad'] = evaluate_fad(request, example, values, points, lr, factor)
+        payload['resolved_interaction'] = [{'position': p['position'], 'xi': p['xi'], 'source': p['xi_source']}
+                                          | ({'lookup': p['xi_lookup']} if 'xi_lookup' in p else {})
+                                          for p in result['fad']['points']]
+        if not result['fad']['complete']:
+            result['limitations'].append('The FAD calculation is incomplete: see the missing interaction inputs for each point.')
+    else:
+        result['limitations'].append('Current-input FAD calculation was not requested.')
+    result['applicability'] = evaluate_applicability(request, result)
+    payload['applicability'] = result['applicability']
+    result['input_hash'] = hashlib.sha256(json.dumps(payload, sort_keys=True, allow_nan=False).encode()).hexdigest()
+    return result
 
 
 def _calculate_infinite(request, example, values, material, profiles, property_warnings):

@@ -1,15 +1,15 @@
 {
   "record_version": "1.0.0",
-  "id": "6624ed6d-442d-4bf9-963c-3fa4a5be0880",
+  "id": "d414eb84-ff16-4169-b98e-60ebc24d5248",
   "name": "Example 9.5 explicit trial cases",
-  "created_at": "2026-10-21T02:07:44.317834+00:00",
+  "created_at": "2026-10-21T02:26:48.444043+00:00",
   "project_id": null,
   "project_name": null,
   "source_study_id": null,
   "saved_to_workspace": true,
   "preview": {
     "study_version": "0.1.0",
-    "engine_version": "0.46.0",
+    "engine_version": "0.47.0",
     "standard": "API 579-1 / ASME FFS-1",
     "edition": "2021",
     "name": "Example 9.5 explicit trial cases",
@@ -297,7 +297,7 @@
         "result": {
           "status": "partial",
           "disposition": "not_evaluated",
-          "engine_version": "0.46.0",
+          "engine_version": "0.47.0",
           "standard": "API 579-1 / ASME FFS-1",
           "edition": "2021",
           "points": [
@@ -554,7 +554,7 @@
           },
           "applicability": {
             "register_version": "0.20.0",
-            "scope_fingerprint": "7ab9f390774472173fb4deb27b42639d3b442508f5d6a4a2e332cd4d78265d17",
+            "scope_fingerprint": "e8d07d94d474c2fa9334dc8e2c702bc864e58ba76460b380ca9e32617ccf93d6",
             "status": "requires_review",
             "calculation_allowed": true,
             "blocking_checks": [],
@@ -855,7 +855,7 @@
             },
             "scope": "Selected cylinder screening register. Full governing applicability and final FFS acceptance remain unestablished."
           },
-          "input_hash": "3df9fe3d3e1af2a3f9ae9ccbe424aadfdfc3a0fd1a7fe0ce73ebc551b01936d8"
+          "input_hash": "f52bbb7cf483d6a1b5586452d5fffdac27be03dd00d5efdb34c093e03a17f615"
         },
         "error": null
       },
@@ -866,7 +866,7 @@
         "result": {
           "status": "partial",
           "disposition": "not_evaluated",
-          "engine_version": "0.46.0",
+          "engine_version": "0.47.0",
           "standard": "API 579-1 / ASME FFS-1",
           "edition": "2021",
           "points": [
@@ -1124,7 +1124,7 @@
           },
           "applicability": {
             "register_version": "0.20.0",
-            "scope_fingerprint": "18c0f26a30af41ccefee4a16d0051f378967d3af7d39772eeddf630a5172e8c2",
+            "scope_fingerprint": "e8d3ea6e931a770a606f00bea83d6d65a101dd13c0586da8d1ebdd71c7fefc2d",
             "status": "requires_review",
             "calculation_allowed": true,
             "blocking_checks": [],
@@ -1425,7 +1425,7 @@
             },
             "scope": "Selected cylinder screening register. Full governing applicability and final FFS acceptance remain unestablished."
           },
-          "input_hash": "57acd9ac6cb16b10da6a9847e53db2ac6f2802bf9b68f836e72028575c9673ce"
+          "input_hash": "4f803273a00960281c71703f6d19ccaf39ab64ddf149bb540fcbcc73f29db8b7"
         },
         "error": null
       },
@@ -1467,6 +1467,6 @@
       "Each case retains its own coefficient, interaction and applicability evidence requirements. Full code applicability and equipment acceptance remain unevaluated.",
       "This preview is not saved to the workspace database. Export its JSON to retain the inputs and results."
     ],
-    "study_hash": "bff30876a5b53041efd98def0f734cb109a6d843d9086e7d94bfa14936797d1b"
+    "study_hash": "1bf073b3bc666c532f30b19edb3de893977e7aa7887c600ada6bb348e90cce27"
   }
 }

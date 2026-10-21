@@ -1486,11 +1486,14 @@ class CircumferentialOptions(BaseModel):
     the assessment's units: US lbf, lbf·in, psi; SI N, N·mm, MPa. The axial stress polynomial is normal to the crack plane with x
     measured from the cracked surface (Eqs. 9B.186/9B.196); the template's hoop polynomial is not used."""
     model_config = ConfigDict(extra='forbid')
-    shape: Literal['semi_elliptical', '360'] = 'semi_elliptical'
+    # 0.99.7 (EDR-H46): 'through_wall' is the KCTCC1/KCTCC2 through-wall crack (9B.5.2/9B.5.3 with 9C.5.2/9C.5.3): pressure with the
+    # end-cap axial stress, the net-section axial force F and the net-section moment M (KCTCC2), or the axial polynomial reduced to its
+    # membrane and bending equivalents (Eqs. 9B.4/9B.5) with crack-face pressure p (Eq. 9B.162). The surface and depth are not used.
+    shape: Literal['semi_elliptical', '360', 'through_wall'] = 'semi_elliptical'
     surface: Literal['inside', 'outside'] = 'inside'
     loading: Literal['pressure', 'polynomial'] = 'pressure'
     axial_force: Number = 0.0
-    moment: Nonnegative = 0.0           # 360° pressure form (KCSCCL1/RCSCCL1)
+    moment: Nonnegative = 0.0           # 360° pressure form (KCSCCL1/RCSCCL1) and the through-wall pressure form (KCTCC2)
     moment_x: Number = 0.0              # semi-elliptical polynomial form: σ5 (Eq. 9B.201)
     moment_y: Number = 0.0              # σ6 (Eq. 9B.202)
     axial_stress: list[Number] | None = Field(default=None, min_length=5, max_length=5)
@@ -1510,6 +1513,11 @@ class CircumferentialOptions(BaseModel):
             raise ValueError('A 360° crack uses the net-section moment M (pressure form) or a polynomial that includes bending.')
         if self.shape == 'semi_elliptical' and self.moment:
             raise ValueError('For a semi-elliptical crack enter the net-section moments as Mx and My (polynomial form).')
+        if self.shape == 'through_wall':
+            if self.moment_x or self.moment_y:
+                raise ValueError('A through-wall circumferential crack takes one net-section moment M with the pressure form (KCTCC2, Eq. 9B.170).')
+            if self.loading == 'polynomial' and self.axial_force:
+                raise ValueError('In the polynomial form of a through-wall crack include the axial force in the membrane stress σ0 (Eq. 9B.162).')
         if self.loading == 'polynomial' and self.moment:
             raise ValueError('The net-section moment M belongs to the 360° pressure form; include bending in the polynomial instead.')
         return self
