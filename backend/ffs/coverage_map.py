@@ -1092,3 +1092,10 @@ declare('clause', ['9.4.3.5'], 'calculation', ['backend/ffs/limiting_flaw.py'],
 declare('figure', ['9.10', '9.11'], 'calculation', _LVF, [_LV + 'LevelOutcomeTests::test_criterion_and_actions'],
         'The flow of Figures 9.10/9.11 is the journey (characterize, Level 1/2/3, criterion, actions) with the level outcome and recorded next action; '
         'blend grinding to Part 5 and rerating are the engineer\'s actions. ' + _P9_REVIEW)
+
+# Annex 9I (0.99.19, EDR-H58): 9.4.3.4.
+declare('clause', ['9.4.3.4'], 'calculation', ['backend/ffs/annex_9i.py', 'backend/ffs/engine.py'],
+        ['tests/test_annex_9i.py::Annex9ITests::test_k_by_hand', 'tests/test_annex_9i.py::Annex9ITests::test_closed_form_average_equals_numerical_integration'],
+        'Annex 9I.1.3.1 crack-front averaged K for the longitudinal cylinder semi-elliptical surface routes (Tables 9B.12/9B.13 β-polynomials), recorded with '
+        'its own Kr beside the peak-value FAD; refused elsewhere. 9I.1.3.2 (general profiles by numerical integration over the crack front) is not implemented: '
+        'K at an arbitrary crack-front position (9B.14.4/9B.14.5) is not available. ' + _P9_REVIEW)

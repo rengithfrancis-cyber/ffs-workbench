@@ -1,6 +1,6 @@
 # API 579-1/ASME FFS-1:2021 Part 9 – coverage and gap analysis
 
-Generated from coverage inventory **2.0.15** (application 0.99.18, engine 0.55.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
+Generated from coverage inventory **2.0.16** (application 0.99.19, engine 0.56.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
 
 **Short answer: the workbench does not cover all of Part 9.** Annex 9E (crack opening areas) is covered completely pending review (0.98.3); the other annexes follow the [Annex 9A–9F coverage plan](ANNEX_COVERAGE_PLAN.md). It implements a source-checked Level 2 path for longitudinal cracks in cylinders, circumferential surface cracks in cylinders (KCSCCE1/2, KCSCCL1/2, as a tool and in saved assessments), the 9.5.1 remaining-life steps, cracks in spheres (tool and saved assessments), cracks in flat plates (tool and saved assessments), embedded cracks in plates, cylinders and spheres (tool and saved assessments), nozzle corner cracks (tool and saved assessments), round bars and bolts (tool and saved assessments), ring-stiffened cylinders (tool and saved assessments), fillet-weld tee-joint cracks (tool and saved assessments), the eight 9B.14 weight-function arbitrary-stress solutions (tool), cracks at holes in plates (tool), the external ring under vacuum and the sleeve/clad/tee pointer-clause guides, the Level 1 screening procedure, and selected Annex 9D/9E/9F methods. No assessment method is qualified: every implemented item is pending independent review, and the disposition is always "not evaluated".
 
@@ -20,7 +20,7 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 
 | Area | calculation | rule_check | guidance | data | verification | figure | reference |
 |---|---|---|---|---|---|---|---|
-| Part 9 body | 61 | 25 | 11 | 4 | 0 | 16 | 20 |
+| Part 9 body | 62 | 25 | 11 | 4 | 0 | 16 | 20 |
 | Annex 9A – Technical basis and validation | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | Annex 9B – Stress intensity factor solutions | 464 | 45 | 33 | 22 | 0 | 31 | 5 |
 | Annex 9C – Reference stress solutions | 299 | 38 | 33 | 4 | 0 | 1 | 4 |
@@ -32,14 +32,14 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 
 | Area | PDF pages | Items | Implemented, review pending | Partial | Mapping pending | Not implemented | Reference only |
 |---|---|---|---|---|---|---|---|
-| Part 9 body | 455–520 | 157 | 100 | 17 | 0 | 20 | 20 |
+| Part 9 body | 455–520 | 157 | 101 | 17 | 0 | 19 | 20 |
 | Annex 9A – Technical basis and validation | 521–524 | 2 | 0 | 0 | 0 | 0 | 2 |
 | Annex 9B – Stress intensity factor solutions | 525–772 | 600 | 524 | 71 | 0 | 0 | 5 |
 | Annex 9C – Reference stress solutions | 773–818 | 379 | 323 | 52 | 0 | 0 | 4 |
 | Annex 9D – Weld residual stress | 819–858 | 153 | 140 | 0 | 0 | 0 | 13 |
 | Annex 9E – Crack opening areas | 859–870 | 60 | 58 | 0 | 0 | 0 | 2 |
 | Annex 9F – Material properties and crack growth | 871–936 | 301 | 297 | 0 | 0 | 0 | 4 |
-| **All** | | **1652** | **1442** | **140** | **0** | **20** | **50** |
+| **All** | | **1652** | **1443** | **140** | **0** | **19** | **50** |
 
 ## Part 9 body: procedures
 
@@ -97,6 +97,7 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 | 9.4.3.1 | The Level 2 Assessment is applicable to components and loading conditions that satisfy the conditions | Partial | Literal cross-reference to the 9.2.2(e)(1) geometry limits is checked and reported. Its interpretation for Level 2 is unresolved; failures are non-blocking and cannot be closed by review. |
 | 9.4.3.2 | The following procedure can be used to determine the acceptability of a crack-like flaw using a Level 2 | Implemented, review pending | STEPs 1–12 run for every route; STEP 12.2 is reported as the numerical criterion at every crack-front point evaluated (the deepest and surface points or the solution's points), never as acceptance (disposition not evaluated, owner policy). STEPs 8/9 set a negative K to zero; the engine still refuses negative K (plan 0.99.22+). Independent review and engineering qualification remain. |
 | 9.4.3.3 | Constraint effects for surface flaws may be included in the assessment using Annex 9H by modifying | Implemented, review pending | Annex 9H constraint-modified toughness in STEP 11 (0.90.1, EDR-C102; R-20/R-21 fixes). Independent review and engineering qualification remain. |
+| 9.4.3.4 | Calculation of the Mode I stress intensity factors in STEPs 8 and 9 of paragraph 9.4.3.2 may be modified | Implemented, review pending | Annex 9I.1.3.1 crack-front averaged K for the longitudinal cylinder semi-elliptical surface routes (Tables 9B.12/9B.13 β-polynomials), recorded with its own Kr beside the peak-value FAD; refused elsewhere. 9I.1.3.2 (general profiles by numerical integration over the crack front) is not implemented: K at an arbitrary crack-front position (9B.14.4/9B.14.5) is not available. Independent review and engineering qualification remain. |
 | 9.4.3.5 | A limiting flaw size can be established using the following procedure. Determination of the limiting flaw | Implemented, review pending | Proportional increments by the aspect ratio (c only through-wall, a only unbounded), expansion then bisection to a bracket ≤ 0.01 %; the solution domain ending first is reported. The SIF-ratio proportioning option of 9.4.3.5(a) is not offered. Independent review and engineering qualification remain. |
 | 9.4.3.6 | If the component does not meet the Level 2 Assessment requirements, then the following actions, or | Implemented, review pending | When the criterion is not met the actions are listed with the run and report; the engineer records the action taken in the basis. Independent review and engineering qualification remain. |
 | 9.4.4 | Level 3 Assessment | Partial | Level 3 record: method A, B or D, uncertainty treatment and documentation; C and E out of scope. |

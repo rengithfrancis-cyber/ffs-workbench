@@ -1,8 +1,8 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "2.0.15",
-  "application_version": "0.99.18",
-  "engine_version": "0.55.0",
+  "version": "2.0.16",
+  "application_version": "0.99.19",
+  "engine_version": "0.56.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
     "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
@@ -50,15 +50,15 @@
       },
       "statuses": {
         "reference_only": 20,
-        "implemented_pending_review": 100,
+        "implemented_pending_review": 101,
         "partial": 17,
-        "not_implemented": 20
+        "not_implemented": 19
       },
       "coverage_modes": {
         "reference": 20,
         "guidance": 11,
         "rule_check": 25,
-        "calculation": 61,
+        "calculation": 62,
         "figure": 16,
         "data": 4
       }
@@ -3624,10 +3624,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-FAD",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Annex 9I.1.3.1 crack-front averaged K for the longitudinal cylinder semi-elliptical surface routes (Tables 9B.12/9B.13 β-polynomials), recorded with its own Kr beside the peak-value FAD; refused elsewhere. 9I.1.3.2 (general profiles by numerical integration over the crack front) is not implemented: K at an arbitrary crack-front position (9B.14.4/9B.14.5) is not available. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/annex_9i.py",
+        "backend/ffs/engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -3636,7 +3639,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_annex_9i.py::Annex9ITests::test_k_by_hand",
+        "tests/test_annex_9i.py::Annex9ITests::test_closed_form_average_equals_numerical_integration"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]

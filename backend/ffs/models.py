@@ -2328,6 +2328,23 @@ class EmbeddedOptions(BaseModel):
         return self
 
 
+class Annex9IOptions(BaseModel):
+    """9.4.3.4 / Annex 9I (0.99.19, EDR-H58): crack-front averaged K for Kr, with the 9I.1.2 statements and, for a pressure route, the supplied
+    primary linearisation (input stress unit)."""
+    model_config = ConfigDict(extra='forbid')
+    material_note: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
+    linearity_note: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
+    primary_membrane: Number | None = None
+    primary_bending: Number | None = None
+    primary_basis: str | None = Field(default=None, max_length=2000)
+
+    @model_validator(mode='after')
+    def basis_with_values(self):
+        if self.primary_membrane is not None and not (self.primary_basis or '').strip():
+            raise ValueError('A supplied primary linearisation for Annex 9I needs its basis.')
+        return self
+
+
 class LimitingFlawOptions(BaseModel):
     """9.4.3.5 limiting flaw size (0.99.18): proportional increments by the aspect ratio up to max_scale times the inspected size."""
     model_config = ConfigDict(extra='forbid')
@@ -2464,6 +2481,7 @@ class CalculationRequest(BaseModel):
     ductile_tearing: DuctileTearing | None = None
     level3: Level3Record | None = None
     limiting_flaw: LimitingFlawOptions | None = None   # 0.99.18 (EDR-H57): 9.4.3.5
+    annex_9i: Annex9IOptions | None = None             # 0.99.19 (EDR-H58): 9.4.3.4
     component: ComponentOptions | None = None
     primary_profile: PrimaryProfileBasis | None = None
     characterization: CharacterizationInput | None = None

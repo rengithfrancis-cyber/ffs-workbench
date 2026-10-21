@@ -337,6 +337,11 @@ def _calculate(request: CalculationRequest):
     enforce_declared_scope(request)
     example = ROUTES[request.example_id]
     validate_single_component(request)                                # 0.99.12 (R-23): before properties are resolved
+    if getattr(request, 'annex_9i', None) is not None:                # 0.99.19 (EDR-H58): refused on routes it does not cover, never ignored
+        from .annex_9i import eligible as annex_9i_eligible
+        annex_9i_eligible(request, example)
+        if request.fad is None:
+            raise ValueError('Annex 9I modifies the K values of the FAD assessment (9.4.3.4); enable the FAD evaluation.')
     values = to_us(request.inputs)
     material, profiles, property_warnings = resolve_properties(request, values, example['method'])
     validate_through_wall_selection(request, example)
@@ -577,6 +582,19 @@ def _calculate(request: CalculationRequest):
         payload['resolved_interaction'] = [{'position': p['position'], 'xi': p['xi'], 'source': p['xi_source']}
                                           | ({'lookup': p['xi_lookup']} if 'xi_lookup' in p else {})
                                           for p in result['fad']['points']]
+        if getattr(request, 'annex_9i', None) is not None:
+            # 0.99.19 (EDR-H58): Annex 9I crack-front averaged K for Kr, evaluated beside the peak-value FAD (which stays the engine's FAD).
+            from .annex_9i import annex_9i_record
+            rec = annex_9i_record(request, example, values, coefficients, q, crack_pressure)
+            kp9, ksr9 = max(rec['kp_psi'], 0.0), max(rec['ksr_psi'], 0.0)       # STEPs 8/9: a negative K is set to zero
+            avg = [{'position': 'base', 'kp': kp9*factor, 'k_sr': ksr9*factor, 'k_residual': ksr9*factor, 'k_secondary': 0.0}]
+            fad9 = evaluate_fad(request, example, values, avg, lr, factor)
+            rec.update(kp=kp9*factor, ksr=ksr9*factor, sif_unit=result['sif_unit'], kr=fad9['points'][0]['kr'], status=fad9['status'],
+                       phi=fad9['points'][0]['phi'], negative_set_to_zero=rec['kp_psi'] < 0 or rec['ksr_psi'] < 0,
+                       peak_kr=max((p['kr'] for p in result['fad']['points'] if p.get('kr') is not None), default=None))
+            result['annex_9i'] = rec
+            payload['annex_9i'] = {k: rec[k] for k in ('g0_average', 'g1_average', 'kp', 'ksr', 'kr', 'status')}
+            result['limitations'].append('Annex 9I crack-front averaged Kr recorded beside the peak-value FAD (9.4.3.4); the 9I.1.2 limits are the engineer\'s statements.')
         if request.fad.interaction_mode == 'table_9_3':
             result['limitations'].append('Automatic ξ uses Table 9.3 from the supplied copy with unverified publication status. '
                                         'Bilinear interpolation is an explicit implementation choice pending independent review. '

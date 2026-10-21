@@ -181,6 +181,8 @@ def default_option_keys(request):
         keys.add('level3')
     if getattr(request, 'limiting_flaw', None) is None:
         keys.add('limiting_flaw')
+    if getattr(request, 'annex_9i', None) is None:
+        keys.add('annex_9i')
     if request.primary_profile is None:
         keys.add('primary_profile')
     if request.circumferential is None:

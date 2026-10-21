@@ -1,15 +1,15 @@
 {
   "record_version": "1.0.0",
-  "id": "3baa8ac1-3f12-49be-84cf-0902a3ba8cf5",
+  "id": "3e76253e-f3bc-4b60-a832-7369d2ae39cf",
   "name": "Example 9.5 explicit trial cases",
-  "created_at": "2026-10-21T16:04:54.902548+00:00",
+  "created_at": "2026-10-21T16:18:43.813928+00:00",
   "project_id": null,
   "project_name": null,
   "source_study_id": null,
   "saved_to_workspace": true,
   "preview": {
     "study_version": "0.1.0",
-    "engine_version": "0.55.0",
+    "engine_version": "0.56.0",
     "standard": "API 579-1 / ASME FFS-1",
     "edition": "2021",
     "name": "Example 9.5 explicit trial cases",
@@ -75,6 +75,7 @@
             "ductile_tearing": null,
             "level3": null,
             "limiting_flaw": null,
+            "annex_9i": null,
             "component": null,
             "primary_profile": null,
             "characterization": null,
@@ -168,6 +169,7 @@
             "ductile_tearing": null,
             "level3": null,
             "limiting_flaw": null,
+            "annex_9i": null,
             "component": null,
             "primary_profile": null,
             "characterization": null,
@@ -261,6 +263,7 @@
             "ductile_tearing": null,
             "level3": null,
             "limiting_flaw": null,
+            "annex_9i": null,
             "component": null,
             "primary_profile": null,
             "characterization": null,
@@ -306,7 +309,7 @@
         "result": {
           "status": "partial",
           "disposition": "not_evaluated",
-          "engine_version": "0.55.0",
+          "engine_version": "0.56.0",
           "standard": "API 579-1 / ASME FFS-1",
           "edition": "2021",
           "points": [
@@ -563,7 +566,7 @@
           },
           "applicability": {
             "register_version": "0.21.0",
-            "scope_fingerprint": "90541f5adcca194fb74cce7e7e7c87a603586bbfa7ed5f18a31b45f1dac70f38",
+            "scope_fingerprint": "97538548117551452156060c0de6563274e43b1a79280c148c7e0c79d97fb971",
             "status": "requires_review",
             "calculation_allowed": true,
             "blocking_checks": [],
@@ -922,7 +925,7 @@
             ],
             "scope": "Selected cylinder screening register. Full governing applicability and final FFS acceptance remain unestablished."
           },
-          "input_hash": "0c4b32a8e53a6462176c9437ef784306a6436b4d93dae5b4b748c1253498875b",
+          "input_hash": "d4429e60f92424cd3e869c3fec2dcf77e34ae3f2fbcd4876147d6a38fc695584",
           "level_outcome": {
             "level": 2,
             "criterion": "met",
@@ -954,7 +957,7 @@
         "result": {
           "status": "partial",
           "disposition": "not_evaluated",
-          "engine_version": "0.55.0",
+          "engine_version": "0.56.0",
           "standard": "API 579-1 / ASME FFS-1",
           "edition": "2021",
           "points": [
@@ -1212,7 +1215,7 @@
           },
           "applicability": {
             "register_version": "0.21.0",
-            "scope_fingerprint": "396ee834d7ce88a15420957c7543db3ec37965c30d1541ee2277fa52b204d129",
+            "scope_fingerprint": "b51f0b16e363e7fffc491b528c78be05702de0c12d5099fdaec746ce1f2e2302",
             "status": "requires_review",
             "calculation_allowed": true,
             "blocking_checks": [],
@@ -1571,7 +1574,7 @@
             ],
             "scope": "Selected cylinder screening register. Full governing applicability and final FFS acceptance remain unestablished."
           },
-          "input_hash": "7c8b9aa1fb842023fd88241d7942a911fd8ff7da794a3a43a57d2bd690ac8334",
+          "input_hash": "de4ac0086e517e71894a71211c85e21a2162e8759b31fbf6dd81f141725cc2ee",
           "level_outcome": {
             "level": 2,
             "criterion": "incomplete",
@@ -1634,6 +1637,6 @@
       "Each case retains its own coefficient, interaction and applicability evidence requirements. Full code applicability and equipment acceptance remain unevaluated.",
       "This preview is not saved to the workspace database. Export its JSON to retain the inputs and results."
     ],
-    "study_hash": "069c55f47de686d43dc63cecc8ea9d7d9fbb2a0379b3a81c184ccc7776d2a260"
+    "study_hash": "e21615b6248b65adf2e6a18c06216c7f3775742df38c56992befcb1a4f32bf27"
   }
 }

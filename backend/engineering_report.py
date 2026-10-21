@@ -27,7 +27,7 @@ from .review_flags import review_flags
 from .comments import appendix_html as comments_appendix, threads as comment_threads
 from .reviews import label as review_label, mark as review_mark, unreviewed as review_unreviewed
 
-ENGINEERING_REPORT_VERSION = '2.35.0'  # 2.35.0: assessment level outcome and the limiting flaw size (0.99.18); 2.34.0: Table 9.1 datasheet and 9.3 data-requirements band (0.99.16); 2.33.0: Part 9 scope and basis band (0.99.15); 2.32.0: Eq. 9.23 FAD option and the Figure 9.20(a) tearing locus (0.99.14); 2.31.0: through-wall flaws in every representation never format the blank depth (KCTCC1/2, KPHTC1/2) and the Method D extension row (0.99.12, Codex R-26/R-27); 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
+ENGINEERING_REPORT_VERSION = '2.36.0'  # 2.36.0: Annex 9I averaged-K band (0.99.19); 2.35.0: assessment level outcome and the limiting flaw size (0.99.18); 2.34.0: Table 9.1 datasheet and 9.3 data-requirements band (0.99.16); 2.33.0: Part 9 scope and basis band (0.99.15); 2.32.0: Eq. 9.23 FAD option and the Figure 9.20(a) tearing locus (0.99.14); 2.31.0: through-wall flaws in every representation never format the blank depth (KCTCC1/2, KPHTC1/2) and the Method D extension row (0.99.12, Codex R-26/R-27); 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
 TOLERANCE = 1e-6
 
 # Page geometry (CSS px at 96 dpi): letter, 0.5 in margins → 7.5 in × 10 in printable.
@@ -3153,6 +3153,19 @@ def level_outcome_blocks(record):
             rows.append(('Recorded next action', text(act['action'].replace('_', ' ')) + (' — ' + text(act['note']) if act.get('note') else '')))
         rows.append(('Disposition', '<span class="warn">Not evaluated</span> — a numerical criterion is not an acceptance (engineering review required).'))
         blocks.append(band('Assessment Level Outcome (9.4.2, 9.4.3, Figures 9.10/9.11)', rows))
+    a9 = result.get('annex_9i')
+    if a9:
+        rows = [('Average influence coefficients (Eqs. 9I.7, 9I.8, 9I.10)', f'Ḡ<sub>0</sub> = {fr(a9["g0_average"])}, Ḡ<sub>1</sub> = {fr(a9["g1_average"])}, '
+                                                                          f'Ḡ<sub>b</sub> = Ḡ<sub>0</sub> − 2(a/t)Ḡ<sub>1</sub> = {fr(a9["gb_average"])}'),
+                ('Primary σ<sub>m</sub>, σ<sub>b</sub> over 0 ≤ x ≤ a (Eqs. 9I.1/9I.2)', f'{fv(a9["primary"]["membrane"])}, {fv(a9["primary"]["bending"])} psi · {text(a9["primary"]["basis"])}'),
+                ('Secondary + residual σ<sub>m</sub>, σ<sub>b</sub>', f'{fv(a9["secondary_residual"]["membrane"])}, {fv(a9["secondary_residual"]["bending"])} psi'),
+                ('Averaged K (Eqs. 9I.11/9I.12)', f'K̄<sub>I</sub><sup>P</sup> = {fv(a9["kp"])}, K̄<sub>I</sub><sup>SR</sup> = {fv(a9["ksr"])} {text(a9["sif_unit"])}'
+                                                  + (' (a negative value set to zero, STEPs 8/9)' if a9.get('negative_set_to_zero') else '')),
+                ('K<sub>r</sub> with Annex 9I', (fr(a9['kr']) if a9.get('kr') is not None else '—') + (f' (peak-value K<sub>r</sub> {fr(a9["peak_kr"])})' if a9.get('peak_kr') is not None else '')
+                                                 + ' · ' + text(str(a9.get('status', '')).replace('_', ' '))),
+                ('Statements (9I.1.2)', text(a9['statements']['material']) + ' · ' + text(a9['statements']['linearity'])),
+                ('__note__', text(a9['limits']) + ' The engine\'s FAD above keeps the peak values.')]
+        blocks.append(band('Crack-Front Averaged K, Annex 9I (9.4.3.4)', rows))
     lf = result.get('limiting_flaw')
     if lf:
         L = lf['length_unit']
