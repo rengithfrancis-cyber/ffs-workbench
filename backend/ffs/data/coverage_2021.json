@@ -1,7 +1,7 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "2.0.1",
-  "application_version": "0.99.2",
+  "version": "2.0.2",
+  "application_version": "0.99.3",
   "engine_version": "0.44.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
@@ -7006,7 +7006,7 @@
       "work_package": "9BC-PLATES",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (KPTC closed form, KPSCL1 Table 9B.2 equation form, KPSCE1 Newman-Raju, KPSCE2 via Table 9B.12 at t/Ri = 0 per 9B.3.5.2(h) with fw; paired reference stresses with the restraint options; FAD per point). Checked against the Griffith limit, the edge-crack limit and Newman-Raju versus Table 9B.12; no published worked example. In saved assessments, reports, studies and remaining life since 0.48.0 (backend/ffs/plate_engine.py); Table 9B.3 fits, the 9B.41/9B.42 width forms and the weight-function forms (KPSCL2/KPSCE3) remain.",
+      "remaining": "Stateless calculator (KPTC closed form, KPSCL1 Table 9B.2 equation form, KPSCE1 Newman-Raju, KPSCE2 via Table 9B.12 at t/Ri = 0 per 9B.3.5.2(h) with fw; paired reference stresses with the restraint options; FAD per point). Checked against the Griffith limit, the edge-crack limit and Newman-Raju versus Table 9B.12; no published worked example. In saved assessments, reports, studies and remaining life since 0.48.0 (backend/ffs/plate_engine.py). The Table 9B.3 fits, the 9B.41/9B.42 width forms and the 9B.3.4.2(d) shell modification are in the plate tool since 0.98.5 but not in the saved-assessment model (PlateOptions) — coverage integration plan 0.99.5; the arbitrary-stress forms are the KPSCL2/KPSCE3 weight-function tool.",
       "implementation_files": [
         "backend/ffs/plate.py"
       ],
@@ -7597,7 +7597,7 @@
       "work_package": "9BC-PLATES",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (KPTC closed form, KPSCL1 Table 9B.2 equation form, KPSCE1 Newman-Raju, KPSCE2 via Table 9B.12 at t/Ri = 0 per 9B.3.5.2(h) with fw; paired reference stresses with the restraint options; FAD per point). Checked against the Griffith limit, the edge-crack limit and Newman-Raju versus Table 9B.12; no published worked example. In saved assessments, reports, studies and remaining life since 0.48.0 (backend/ffs/plate_engine.py); Table 9B.3 fits, the 9B.41/9B.42 width forms and the weight-function forms (KPSCL2/KPSCE3) remain.",
+      "remaining": "Stateless calculator (KPTC closed form, KPSCL1 Table 9B.2 equation form, KPSCE1 Newman-Raju, KPSCE2 via Table 9B.12 at t/Ri = 0 per 9B.3.5.2(h) with fw; paired reference stresses with the restraint options; FAD per point). Checked against the Griffith limit, the edge-crack limit and Newman-Raju versus Table 9B.12; no published worked example. In saved assessments, reports, studies and remaining life since 0.48.0 (backend/ffs/plate_engine.py). The Table 9B.3 fits, the 9B.41/9B.42 width forms and the 9B.3.4.2(d) shell modification are in the plate tool since 0.98.5 but not in the saved-assessment model (PlateOptions) — coverage integration plan 0.99.5; the arbitrary-stress forms are the KPSCL2/KPSCE3 weight-function tool.",
       "implementation_files": [
         "backend/ffs/plate.py"
       ],
@@ -7635,7 +7635,7 @@
       "work_package": "9BC-PLATES",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (KPTC closed form, KPSCL1 Table 9B.2 equation form, KPSCE1 Newman-Raju, KPSCE2 via Table 9B.12 at t/Ri = 0 per 9B.3.5.2(h) with fw; paired reference stresses with the restraint options; FAD per point). Checked against the Griffith limit, the edge-crack limit and Newman-Raju versus Table 9B.12; no published worked example. In saved assessments, reports, studies and remaining life since 0.48.0 (backend/ffs/plate_engine.py); Table 9B.3 fits, the 9B.41/9B.42 width forms and the weight-function forms (KPSCL2/KPSCE3) remain.",
+      "remaining": "Stateless calculator (KPTC closed form, KPSCL1 Table 9B.2 equation form, KPSCE1 Newman-Raju, KPSCE2 via Table 9B.12 at t/Ri = 0 per 9B.3.5.2(h) with fw; paired reference stresses with the restraint options; FAD per point). Checked against the Griffith limit, the edge-crack limit and Newman-Raju versus Table 9B.12; no published worked example. In saved assessments, reports, studies and remaining life since 0.48.0 (backend/ffs/plate_engine.py). The Table 9B.3 fits, the 9B.41/9B.42 width forms and the 9B.3.4.2(d) shell modification are in the plate tool since 0.98.5 but not in the saved-assessment model (PlateOptions) — coverage integration plan 0.99.5; the arbitrary-stress forms are the KPSCL2/KPSCE3 weight-function tool.",
       "implementation_files": [
         "backend/ffs/plate.py"
       ],
@@ -8922,7 +8922,7 @@
       "work_package": "9BC-PLATES",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (KPTC closed form, KPSCL1 Table 9B.2 equation form, KPSCE1 Newman-Raju, KPSCE2 via Table 9B.12 at t/Ri = 0 per 9B.3.5.2(h) with fw; paired reference stresses with the restraint options; FAD per point). Checked against the Griffith limit, the edge-crack limit and Newman-Raju versus Table 9B.12; no published worked example. In saved assessments, reports, studies and remaining life since 0.48.0 (backend/ffs/plate_engine.py); Table 9B.3 fits, the 9B.41/9B.42 width forms and the weight-function forms (KPSCL2/KPSCE3) remain.",
+      "remaining": "Stateless calculator (KPTC closed form, KPSCL1 Table 9B.2 equation form, KPSCE1 Newman-Raju, KPSCE2 via Table 9B.12 at t/Ri = 0 per 9B.3.5.2(h) with fw; paired reference stresses with the restraint options; FAD per point). Checked against the Griffith limit, the edge-crack limit and Newman-Raju versus Table 9B.12; no published worked example. In saved assessments, reports, studies and remaining life since 0.48.0 (backend/ffs/plate_engine.py). The Table 9B.3 fits, the 9B.41/9B.42 width forms and the 9B.3.4.2(d) shell modification are in the plate tool since 0.98.5 but not in the saved-assessment model (PlateOptions) — coverage integration plan 0.99.5; the arbitrary-stress forms are the KPSCL2/KPSCE3 weight-function tool.",
       "implementation_files": [
         "backend/ffs/plate.py"
       ],
@@ -31422,7 +31422,7 @@
       "work_package": "9BC-PLATES",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (KPTC closed form, KPSCL1 Table 9B.2 equation form, KPSCE1 Newman-Raju, KPSCE2 via Table 9B.12 at t/Ri = 0 per 9B.3.5.2(h) with fw; paired reference stresses with the restraint options; FAD per point). Checked against the Griffith limit, the edge-crack limit and Newman-Raju versus Table 9B.12; no published worked example. In saved assessments, reports, studies and remaining life since 0.48.0 (backend/ffs/plate_engine.py); Table 9B.3 fits, the 9B.41/9B.42 width forms and the weight-function forms (KPSCL2/KPSCE3) remain.",
+      "remaining": "Stateless calculator (KPTC closed form, KPSCL1 Table 9B.2 equation form, KPSCE1 Newman-Raju, KPSCE2 via Table 9B.12 at t/Ri = 0 per 9B.3.5.2(h) with fw; paired reference stresses with the restraint options; FAD per point). Checked against the Griffith limit, the edge-crack limit and Newman-Raju versus Table 9B.12; no published worked example. In saved assessments, reports, studies and remaining life since 0.48.0 (backend/ffs/plate_engine.py). The Table 9B.3 fits, the 9B.41/9B.42 width forms and the 9B.3.4.2(d) shell modification are in the plate tool since 0.98.5 but not in the saved-assessment model (PlateOptions) — coverage integration plan 0.99.5; the arbitrary-stress forms are the KPSCL2/KPSCE3 weight-function tool.",
       "implementation_files": [
         "backend/ffs/plate.py"
       ],
@@ -31459,7 +31459,7 @@
       "work_package": "9BC-PLATES",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (KPTC closed form, KPSCL1 Table 9B.2 equation form, KPSCE1 Newman-Raju, KPSCE2 via Table 9B.12 at t/Ri = 0 per 9B.3.5.2(h) with fw; paired reference stresses with the restraint options; FAD per point). Checked against the Griffith limit, the edge-crack limit and Newman-Raju versus Table 9B.12; no published worked example. In saved assessments, reports, studies and remaining life since 0.48.0 (backend/ffs/plate_engine.py); Table 9B.3 fits, the 9B.41/9B.42 width forms and the weight-function forms (KPSCL2/KPSCE3) remain.",
+      "remaining": "Stateless calculator (KPTC closed form, KPSCL1 Table 9B.2 equation form, KPSCE1 Newman-Raju, KPSCE2 via Table 9B.12 at t/Ri = 0 per 9B.3.5.2(h) with fw; paired reference stresses with the restraint options; FAD per point). Checked against the Griffith limit, the edge-crack limit and Newman-Raju versus Table 9B.12; no published worked example. In saved assessments, reports, studies and remaining life since 0.48.0 (backend/ffs/plate_engine.py). The Table 9B.3 fits, the 9B.41/9B.42 width forms and the 9B.3.4.2(d) shell modification are in the plate tool since 0.98.5 but not in the saved-assessment model (PlateOptions) — coverage integration plan 0.99.5; the arbitrary-stress forms are the KPSCL2/KPSCE3 weight-function tool.",
       "implementation_files": [
         "backend/ffs/plate.py"
       ],
@@ -31533,7 +31533,7 @@
       "work_package": "9BC-PLATES",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (KPTC closed form, KPSCL1 Table 9B.2 equation form, KPSCE1 Newman-Raju, KPSCE2 via Table 9B.12 at t/Ri = 0 per 9B.3.5.2(h) with fw; paired reference stresses with the restraint options; FAD per point). Checked against the Griffith limit, the edge-crack limit and Newman-Raju versus Table 9B.12; no published worked example. In saved assessments, reports, studies and remaining life since 0.48.0 (backend/ffs/plate_engine.py); Table 9B.3 fits, the 9B.41/9B.42 width forms and the weight-function forms (KPSCL2/KPSCE3) remain.",
+      "remaining": "Stateless calculator (KPTC closed form, KPSCL1 Table 9B.2 equation form, KPSCE1 Newman-Raju, KPSCE2 via Table 9B.12 at t/Ri = 0 per 9B.3.5.2(h) with fw; paired reference stresses with the restraint options; FAD per point). Checked against the Griffith limit, the edge-crack limit and Newman-Raju versus Table 9B.12; no published worked example. In saved assessments, reports, studies and remaining life since 0.48.0 (backend/ffs/plate_engine.py). The Table 9B.3 fits, the 9B.41/9B.42 width forms and the 9B.3.4.2(d) shell modification are in the plate tool since 0.98.5 but not in the saved-assessment model (PlateOptions) — coverage integration plan 0.99.5; the arbitrary-stress forms are the KPSCL2/KPSCE3 weight-function tool.",
       "implementation_files": [
         "backend/ffs/plate.py"
       ],
@@ -31943,7 +31943,7 @@
       "work_package": "9BC-PLATES",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (KPTC closed form, KPSCL1 Table 9B.2 equation form, KPSCE1 Newman-Raju, KPSCE2 via Table 9B.12 at t/Ri = 0 per 9B.3.5.2(h) with fw; paired reference stresses with the restraint options; FAD per point). Checked against the Griffith limit, the edge-crack limit and Newman-Raju versus Table 9B.12; no published worked example. In saved assessments, reports, studies and remaining life since 0.48.0 (backend/ffs/plate_engine.py); Table 9B.3 fits, the 9B.41/9B.42 width forms and the weight-function forms (KPSCL2/KPSCE3) remain.",
+      "remaining": "Stateless calculator (KPTC closed form, KPSCL1 Table 9B.2 equation form, KPSCE1 Newman-Raju, KPSCE2 via Table 9B.12 at t/Ri = 0 per 9B.3.5.2(h) with fw; paired reference stresses with the restraint options; FAD per point). Checked against the Griffith limit, the edge-crack limit and Newman-Raju versus Table 9B.12; no published worked example. In saved assessments, reports, studies and remaining life since 0.48.0 (backend/ffs/plate_engine.py). The Table 9B.3 fits, the 9B.41/9B.42 width forms and the 9B.3.4.2(d) shell modification are in the plate tool since 0.98.5 but not in the saved-assessment model (PlateOptions) — coverage integration plan 0.99.5; the arbitrary-stress forms are the KPSCL2/KPSCE3 weight-function tool.",
       "implementation_files": [
         "backend/ffs/plate.py"
       ],
