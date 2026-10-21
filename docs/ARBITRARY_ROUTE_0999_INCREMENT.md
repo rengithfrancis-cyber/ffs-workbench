@@ -33,7 +33,7 @@ coverage audit gap 1 closed). Implementation verification by the implementing au
 `tests/test_arbitrary_route.py` (4 tests): every family reproduces the weight-function calculator to the last digit in K, Lr, residual K
 (uniform profile) and Kr; profiles enter through the weight function and the worked equations re-derive every family in US and SI; a tampered
 M1 fails the check; the linear-profile identity; the model refusals; the single-route refusal; relevance, the guide (five declarations), route
-selection, applicability and templates; saved runs and both reports. Guide and matrix tests updated. `tests/browser/arbitrary-route.spec.cjs`:
+selection, applicability and templates; saved runs and both reports. Guide and matrix tests updated, and the solution-guide browser spec now expects "LOADING NOT OFFERED" for the arbitrary candidate under a declared pressure (it failed in the first ver67 run, after the code commit had been pushed; the manifest followed in a second commit). `tests/browser/arbitrary-route.spec.cjs`:
 the component in the form, a KCSCLE3 run with five stress points, the saved record, the engineering report and a KCSCCL3 run. Engine 0.49.0:
 current study fixtures regenerated in a disposable database. Inventory 2.0.7, coverage-map evidence, gap analysis, matrix (**50 routes, no
 standalone-only solution, 18 sampled**) and validation records regenerated.
