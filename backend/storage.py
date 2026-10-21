@@ -271,8 +271,9 @@ class Store:
         return [self._library_row(r) for r in rows]
 
     def add_library_item(self, kind, payload, created_by=None, item_id=None, retired=False):
-        """Create an item (new id, revision 1) or append a revision to an existing id."""
+        """Create an item (new id, revision 1) or append a revision to an existing id (under the writer lock, 0.99.4)."""
         with self.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
             if item_id is None:
                 item_id, revision = str(uuid4()), 1
             else:
@@ -297,6 +298,7 @@ class Store:
 
     def set_policy(self, policy, created_by=None):
         with self.connect() as db:
+            db.execute('BEGIN IMMEDIATE')                                     # R-19: same lock as issuance (see add_review)
             seq = db.execute('SELECT COALESCE(MAX(sequence), 0) + 1 FROM policies').fetchone()[0]
             row = {'id': str(uuid4()), 'sequence': seq, 'created_at': now(), 'created_by': created_by, 'payload': encode(policy)}
             db.execute('INSERT INTO policies (id, sequence, created_at, created_by, payload) VALUES (?,?,?,?,?)',
@@ -447,6 +449,7 @@ class Store:
 
     def add_comment(self, record_type, record_id, payload):
         with self.connect() as db:
+            db.execute('BEGIN IMMEDIATE')                                     # R-19: same lock as issuance (see add_review)
             if payload.get('parent_id') and not db.execute('SELECT 1 FROM comments WHERE id=? AND record_type=? AND record_id=?',
                                                            (payload['parent_id'], record_type, record_id)).fetchone():
                 raise ValueError('The parent comment is not on this record.')
@@ -478,7 +481,13 @@ class Store:
             return json.loads(row['payload']) if row else None
 
     def add_review(self, record_type, record_id, payload):
+        """Append a review state under the writer lock (0.99.4, Codex R-19). `Store.add_issuance` checks the record's review, comments and
+        the policy under `BEGIN IMMEDIATE` and then inserts the package; on PostgreSQL that statement is the advisory writer lock, which only
+        protects against writers that also take it. Reviews, comments, policy revisions and library revisions therefore take the same lock
+        before reading their sequence, so none of them can commit between an issuance's eligibility checks and its commit (they wait for it),
+        and no two of them can read the same next sequence."""
         with self.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
             seq = db.execute('SELECT COALESCE(MAX(sequence), 0) + 1 FROM reviews WHERE record_type=? AND record_id=?',
                              (record_type, record_id)).fetchone()[0]
             row = {'id': str(uuid4()), 'record_type': record_type, 'record_id': record_id, 'sequence': seq, 'created_at': now(), **payload}
