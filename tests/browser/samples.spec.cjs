@@ -21,9 +21,12 @@ for(const [n,group] of groups.entries()){
       for(let guard=0;guard<12;guard++){
         if(await page.locator('#sample-fill').count()){await page.locator('#sample-fill').click();await busy(page);}
         await page.waitForLoadState('networkidle');await busy(page);
-        const runButton=page.locator('#journey [data-journey-run]');
+        // Wait for the step's own control (the run button or the next-step link) before choosing, so a slow render cannot be read as
+        // "no run button" and leave the loop waiting for a next-step link that the run step does not have.
+        const runButton=page.locator('#journey [data-journey-run]'),nextStep=page.locator('#journey .journey-help [data-step]');
+        await expect(runButton.or(nextStep).first()).toBeVisible();
         if(await runButton.count()){await runButton.click();break;}
-        await page.locator('#journey .journey-help [data-step]').click();await busy(page);
+        await nextStep.click();await busy(page);
       }
       await busy(page);
       await expect(page.locator('#sample-verdict'),s.name).toContainText('Your result matches the sample');

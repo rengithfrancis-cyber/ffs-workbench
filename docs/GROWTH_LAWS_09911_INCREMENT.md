@@ -26,6 +26,15 @@ laws tool's constant checks, the unchanged record shape; a trilinear remaining-l
 `tests/browser/annex-growth-law.spec.cjs`: a trilinear growth run in the fatigue tab and a NASGRO remaining-life run. Engine 0.50.0: study
 fixtures regenerated. Inventory 2.0.8 and coverage-map texts, gap analysis, matrix and validation records regenerated.
 
+**0.99.10 CI incident, fixed here.** The 0.99.10 CI browser job failed two sample-replay groups by timeout (locally every group passes in
+about 7 s). The CI snapshots show the guide already on the Run and save step: the replay loop counted the run button before the slower
+runner had rendered it, then waited for a next-step link that the run step does not have. `tests/browser/samples.spec.cjs` now waits
+for either control to be visible before choosing. A test race, not an application defect.
+
+**Evidence note.** `docs/evidence/growthlaws-09911.json` was frozen from ver69 before this spec fix. The fixed suite was then rerun into
+the ver69 directory, which overwrote the browser log that manifest hashes (both runs: 162 passed). The authoritative evidence for the
+committed tree is therefore `docs/evidence/growthlaws-09911-cifix.json`, frozen from a complete fresh run (ver70) on top of the first.
+
 Manifest `docs/evidence/growthlaws-09911.json`: Python on SQLite and local PostgreSQL, JavaScript units, API contracts and the full browser
 suite. Register row EDR-H50.
 
