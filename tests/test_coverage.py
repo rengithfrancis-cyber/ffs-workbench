@@ -61,14 +61,10 @@ class CoverageInventoryTests(unittest.TestCase):
 
     def test_partial_parents_do_not_claim_unimplemented_child_procedures(self):
         clauses={r['source_id']:r for r in coverage_export()['entries'] if r['kind']=='clause'}
-        pending=[
-                 '9.8.1','9.8.3','9.8.4']
-        for identifier in pending:
-            with self.subTest(clause=identifier):
-                self.assertEqual(clauses[identifier]['implementation_status'],'not_implemented')
-                self.assertEqual(clauses[identifier]['implementation_files'],[])
-        for identifier in ['9.8','9.8.2','9B.14.4']:
-            self.assertEqual(clauses[identifier]['implementation_status'],'partial',identifier)
+        # 0.99.21 (EDR-H60): the Part 9 procedure has no unimplemented clause left; 9.8.x are mapped to the documentation checks.
+        for identifier in ['9.8','9.8.1','9.8.2','9.8.3','9.8.4']:
+            self.assertEqual(clauses[identifier]['implementation_status'],'implemented_pending_review',identifier)
+        self.assertEqual(clauses['9B.14.4']['implementation_status'],'partial')
         # 0.16.0 maps these clauses to their own eligibility code, not by inheritance.
         self.assertEqual(clauses['9.4.3.1']['implementation_status'],'partial')
         for identifier in ['9.4.3','9.4.3.2','9.4.3.3','9.4.3.4','9.4.3.5','9.4.3.6']:      # 0.99.18/0.99.19 (EDR-H57/H58)

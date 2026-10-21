@@ -12,7 +12,9 @@
 
 **Annex coverage first — owner decision 19 October 2026:** cover Annexes 9A–9F before the platform increments. The sequence is [ANNEX_COVERAGE_PLAN.md](ANNEX_COVERAGE_PLAN.md) (0.98.3 Annex 9E … 0.98.17 Annex 9A validation records); the platform sequence (PE decisions and study/tool-run flags, administrator role, project membership, single sign-in, issuance) resumes at 0.99.0. Defects and Codex findings are still fixed as they arrive.
 
-**Latest frozen implementation — 0.99.20:** remaining life and leak-before-break ([PART9_LBB_LIFE_09920_INCREMENT.md](PART9_LBB_LIFE_09920_INCREMENT.md), EDR-H59); engine 0.57.0, inventory 2.0.17. Next: 0.99.21 remediation, monitoring and documentation (9.6–9.8).
+**Latest frozen implementation — 0.99.21:** remediation, monitoring and documentation ([PART9_REMEDIATION_09921_INCREMENT.md](PART9_REMEDIATION_09921_INCREMENT.md), EDR-H60); inventory 2.0.18; no Part 9 item remains not implemented. Next: 0.99.22 Level 3 Methods C and E, then the partial solutions (item 4).
+
+**0.99.20:** remaining life and leak-before-break ([PART9_LBB_LIFE_09920_INCREMENT.md](PART9_LBB_LIFE_09920_INCREMENT.md), EDR-H59); engine 0.57.0, inventory 2.0.17.
 
 **0.99.19:** Annex 9I crack-front averaged K ([PART9_ANNEX9I_09919_INCREMENT.md](PART9_ANNEX9I_09919_INCREMENT.md), EDR-H58); engine 0.56.0, inventory 2.0.16.
 

@@ -47,6 +47,37 @@ class NextAction(BaseModel):
     note: Text = ''
 
 
+class RemediationMethod(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    method: Literal['removal_or_repair', 'crack_arrest', 'process_change', 'barrier_lining', 'injection', 'weld_overlay', 'leak_monitoring']
+    reason: Text = ''
+
+
+class RemediationPlan(BaseModel):
+    """0.99.21 (EDR-H60): 9.6.2 methods with the reason for each (9.8.3)."""
+    model_config = ConfigDict(extra='forbid')
+    methods: list[RemediationMethod] = Field(default_factory=list, max_length=7)
+
+
+class MonitoringDocuments(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    specification: Text = ''
+    installation: Text = ''
+    validation_calibration: Text = ''
+    recording: Text = ''
+    data_location: Text = ''
+
+
+class MonitoringPlan(BaseModel):
+    """0.99.21 (EDR-H60): 9.7 in-service monitoring and the 9.8.4 documents (sizing allowance in the assessment length unit)."""
+    model_config = ConfigDict(extra='forbid')
+    nde_method: Text = ''
+    interval: Text = ''
+    validation: Text = ''
+    sizing_allowance: Annotated[float, Field(ge=0, allow_inf_nan=False)] | None = None
+    documents: MonitoringDocuments | None = None
+
+
 class AssessmentBasis(BaseModel):
     model_config = ConfigDict(extra="forbid")
     equipment_tag: str = Field(default="", max_length=120)
@@ -61,6 +92,8 @@ class AssessmentBasis(BaseModel):
     procedure: dict[Annotated[str, StringConstraints(pattern=r'^[a-z0-9_-]{1,40}$')], ProcedureConfirmation] = Field(default_factory=dict, max_length=30)
     datasheet: Table91Datasheet | None = None      # 0.99.16 (EDR-H55)
     next_action: NextAction | None = None           # 0.99.18 (EDR-H57)
+    remediation_plan: RemediationPlan | None = None  # 0.99.21 (EDR-H60)
+    monitoring_plan: MonitoringPlan | None = None    # 0.99.21 (EDR-H60)
 
     @model_serializer(mode='wrap')
     def _without_empty_procedure(self, handler):
@@ -77,8 +110,9 @@ class AssessmentBasis(BaseModel):
                 data.pop('datasheet')
         else:
             data.pop('datasheet', None)
-        if data.get('next_action') is None:
-            data.pop('next_action', None)
+        for key in ('next_action', 'remediation_plan', 'monitoring_plan'):
+            if data.get(key) is None:
+                data.pop(key, None)
         return data
 
 

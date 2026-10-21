@@ -1124,3 +1124,18 @@ declare('figure', ['9.21', '9.22', '9.23'], 'guidance', ['backend/ffs/remaining_
         [_LB + 'RemainingLifeTests::test_step_six_and_statements', _LB + 'LeakBeforeBreakTests::test_circumferential_surface_flaw'],
         'The growing-crack evaluation (9.21) and growth-analysis method (9.22) are the remaining-life workflow; 9.23 (LBB pitfalls near stress '
         'concentrations) is the 9.5.2.2(b) declaration and note. ' + _P9_REVIEW)
+
+# Remediation, monitoring and documentation (0.99.21, EDR-H60): 9.6–9.8.
+_RM = 'tests/test_part9_remediation.py::'
+_RMF = ['backend/remediation.py', 'backend/workspace_models.py', 'backend/engineering_report.py']
+declare('clause', ['9.6.1', '9.6.2', '9.6.2.1', '9.6.2.2', '9.6.2.3', '9.6.2.4', '9.6.2.5', '9.6.2.6', '9.6.2.7'], 'guidance', _RMF,
+        [_RM + 'RemediationTests::test_methods_monitoring_and_documents', _RM + 'RemediationTests::test_report'],
+        'The objective and the seven methods are stated; the methods applied are recorded with their reasons and the Part 4/Part 5 references; '
+        'designing the remediation is the engineer\'s. ' + _P9_REVIEW)
+declare('clause', ['9.7.1', '9.7.2'], 'rule_check', _RMF, [_RM + 'RemediationTests::test_methods_monitoring_and_documents'],
+        'Monitoring method, interval, validation and sizing allowance recorded; notes when growth is permitted without monitoring or a method is not '
+        'validated; the limiting depth less the sizing allowance is shown when the 9.4.3.5 search ran. ' + _P9_REVIEW)
+declare('clause', ['9.8', '9.8.1', '9.8.2', '9.8.3', '9.8.4'], 'rule_check', _RMF + ['backend/reports.py'],
+        [_RM + 'RemediationTests::test_documentation_checklist', _RM + 'RemediationTests::test_report'],
+        'Immutable runs and reports; the 9.8.2(a)–(k) checklist by level from the run and the basis; 9.8.3 reasons per method; 9.8.4 documents of a monitoring '
+        'or leak-detection system. Part 2, 2.8 is not reproduced (9.8.1). ' + _P9_REVIEW)

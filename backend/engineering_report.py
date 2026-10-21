@@ -27,7 +27,7 @@ from .review_flags import review_flags
 from .comments import appendix_html as comments_appendix, threads as comment_threads
 from .reviews import label as review_label, mark as review_mark, unreviewed as review_unreviewed
 
-ENGINEERING_REPORT_VERSION = '2.37.0'  # 2.37.0: declared STEP 6 conditions (0.99.20); 2.36.0: Annex 9I averaged-K band (0.99.19); 2.35.0: assessment level outcome and the limiting flaw size (0.99.18); 2.34.0: Table 9.1 datasheet and 9.3 data-requirements band (0.99.16); 2.33.0: Part 9 scope and basis band (0.99.15); 2.32.0: Eq. 9.23 FAD option and the Figure 9.20(a) tearing locus (0.99.14); 2.31.0: through-wall flaws in every representation never format the blank depth (KCTCC1/2, KPHTC1/2) and the Method D extension row (0.99.12, Codex R-26/R-27); 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
+ENGINEERING_REPORT_VERSION = '2.38.0'  # 2.38.0: remediation, monitoring and the 9.8.2 checklist (0.99.21); 2.37.0: declared STEP 6 conditions (0.99.20); 2.36.0: Annex 9I averaged-K band (0.99.19); 2.35.0: assessment level outcome and the limiting flaw size (0.99.18); 2.34.0: Table 9.1 datasheet and 9.3 data-requirements band (0.99.16); 2.33.0: Part 9 scope and basis band (0.99.15); 2.32.0: Eq. 9.23 FAD option and the Figure 9.20(a) tearing locus (0.99.14); 2.31.0: through-wall flaws in every representation never format the blank depth (KCTCC1/2, KPHTC1/2) and the Method D extension row (0.99.12, Codex R-26/R-27); 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
 TOLERANCE = 1e-6
 
 # Page geometry (CSS px at 96 dpi): letter, 0.5 in margins → 7.5 in × 10 in printable.
@@ -3136,6 +3136,37 @@ def part9_scope_blocks(result):
     return [band('Part 9 Scope and Basis (9.1, 9.2)', rows)]
 
 
+def remediation_documentation_blocks(record):
+    """0.99.21 (EDR-H60): remediation and monitoring (9.6, 9.7, 9.8.3, 9.8.4) and the 9.8.2(a)–(k) documentation checklist."""
+    from .remediation import documentation_checklist, plans
+    request, result = record.get('request') or {}, record['result']
+    basis = (record.get('context') or {}).get('basis') or {}
+    p = plans(request, result, basis)
+    rows = [('Objective (9.6.1)', text(p['objective']))]
+    rows += [(f'{text(m["clause"])} method', text(m['title']) + ' — reason: ' + (text(m['reason']) if m['documented'] else '<span class="warn">not recorded</span>')) for m in p['methods']]
+    if not p['methods']:
+        rows.append(('Remediation methods (9.6.2)', '<span class="na">None recorded</span>'))
+    mon = p['monitoring']
+    if mon:
+        rows.append(('Monitoring (9.7.1)', text(' · '.join(f'{k.replace("_", " ")}: {v}' for k, v in mon.items() if v not in (None, '')))))
+    if p['maximum_size_for_operation']:
+        rows.append(('Maximum depth for continued operation (9.7.2)', f'{fv(p["maximum_size_for_operation"]["depth"])} · {text(p["maximum_size_for_operation"]["basis"])}'))
+    if p['monitoring_documents_required']:
+        rows += [(text(d['statement']), '<span class="ok">Recorded</span>' if d['recorded'] else '<span class="warn">Not recorded</span>') for d in p['monitoring_documents']]
+    rows += [('Note', '<span class="warn">' + text(n) + '</span>') for n in p['notes']]
+    blocks = [band('Remediation and In-Service Monitoring (9.6, 9.7, 9.8.3, 9.8.4)', rows)]
+    chk = documentation_checklist(request, result, basis)
+    word = {'calculation': '<span class="ok">From the calculation</span>', 'basis': '<span class="ok">Recorded in the basis</span>',
+            'missing': '<span class="warn">Not recorded</span>', 'not_used': '<span class="na">Not used in this run</span>'}
+    rows = [(f'9.8.2({r["id"]}) {text(r["title"])}', (word[r['state']] if r['applies'] else '<span class="na">Not required at this level</span>') + ' — ' + text(r['detail']))
+            for r in chk['rows']]
+    rows.append(('Completeness for Level ' + str(chk['level']), '<span class="ok">Complete</span>' if chk['complete'] else
+                 '<span class="warn">Missing: ' + ', '.join(f'({m})' for m in chk['missing']) + '</span>'))
+    rows.append(('__note__', text(chk['statement'])))
+    blocks.append(band('Documentation (9.8.2)', rows))
+    return blocks
+
+
 def level_outcome_blocks(record):
     """0.99.18 (EDR-H57): the level's numerical criterion (STEP 12.2), the 9.4.2.4/9.4.3.6 actions and the engineer's recorded next action, and the
     9.4.3.5 limiting flaw size."""
@@ -3169,6 +3200,7 @@ def level_outcome_blocks(record):
                 ('Statements (9I.1.2)', text(a9['statements']['material']) + ' · ' + text(a9['statements']['linearity'])),
                 ('__note__', text(a9['limits']) + ' The engine\'s FAD above keeps the peak values.')]
         blocks.append(band('Crack-Front Averaged K, Annex 9I (9.4.3.4)', rows))
+    blocks += remediation_documentation_blocks(record)
     lf = result.get('limiting_flaw')
     if lf:
         L = lf['length_unit']

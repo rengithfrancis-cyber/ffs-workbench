@@ -1,6 +1,6 @@
 # API 579-1/ASME FFS-1:2021 Part 9 – coverage and gap analysis
 
-Generated from coverage inventory **2.0.17** (application 0.99.20, engine 0.57.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
+Generated from coverage inventory **2.0.18** (application 0.99.21, engine 0.57.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
 
 **Short answer: the workbench does not cover all of Part 9.** Annex 9E (crack opening areas) is covered completely pending review (0.98.3); the other annexes follow the [Annex 9A–9F coverage plan](ANNEX_COVERAGE_PLAN.md). It implements a source-checked Level 2 path for longitudinal cracks in cylinders, circumferential surface cracks in cylinders (KCSCCE1/2, KCSCCL1/2, as a tool and in saved assessments), the 9.5.1 remaining-life steps, cracks in spheres (tool and saved assessments), cracks in flat plates (tool and saved assessments), embedded cracks in plates, cylinders and spheres (tool and saved assessments), nozzle corner cracks (tool and saved assessments), round bars and bolts (tool and saved assessments), ring-stiffened cylinders (tool and saved assessments), fillet-weld tee-joint cracks (tool and saved assessments), the eight 9B.14 weight-function arbitrary-stress solutions (tool), cracks at holes in plates (tool), the external ring under vacuum and the sleeve/clad/tee pointer-clause guides, the Level 1 screening procedure, and selected Annex 9D/9E/9F methods. No assessment method is qualified: every implemented item is pending independent review, and the disposition is always "not evaluated".
 
@@ -20,7 +20,7 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 
 | Area | calculation | rule_check | guidance | data | verification | figure | reference |
 |---|---|---|---|---|---|---|---|
-| Part 9 body | 59 | 28 | 16 | 4 | 0 | 16 | 20 |
+| Part 9 body | 57 | 35 | 25 | 4 | 0 | 16 | 20 |
 | Annex 9A – Technical basis and validation | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | Annex 9B – Stress intensity factor solutions | 464 | 45 | 33 | 22 | 0 | 31 | 5 |
 | Annex 9C – Reference stress solutions | 299 | 38 | 33 | 4 | 0 | 1 | 4 |
@@ -32,14 +32,14 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 
 | Area | PDF pages | Items | Implemented, review pending | Partial | Mapping pending | Not implemented | Reference only |
 |---|---|---|---|---|---|---|---|
-| Part 9 body | 455–520 | 157 | 116 | 7 | 0 | 14 | 20 |
+| Part 9 body | 455–520 | 157 | 132 | 5 | 0 | 0 | 20 |
 | Annex 9A – Technical basis and validation | 521–524 | 2 | 0 | 0 | 0 | 0 | 2 |
 | Annex 9B – Stress intensity factor solutions | 525–772 | 600 | 524 | 71 | 0 | 0 | 5 |
 | Annex 9C – Reference stress solutions | 773–818 | 379 | 323 | 52 | 0 | 0 | 4 |
 | Annex 9D – Weld residual stress | 819–858 | 153 | 140 | 0 | 0 | 0 | 13 |
 | Annex 9E – Crack opening areas | 859–870 | 60 | 58 | 0 | 0 | 0 | 2 |
 | Annex 9F – Material properties and crack growth | 871–936 | 301 | 297 | 0 | 0 | 0 | 4 |
-| **All** | | **1652** | **1458** | **130** | **0** | **14** | **50** |
+| **All** | | **1652** | **1474** | **128** | **0** | **0** | **50** |
 
 ## Part 9 body: procedures
 
@@ -118,16 +118,23 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 | 9.5.2.6 | Leak Rate Calculations for Through-Wall Cracks | Implemented, review pending | 9.5.2.2(a)–(d) declared and reported (a non-PWHT circumferential weld named); 9.5.2.6 leak rate user-supplied with its model reference and compared with the detectable rate (the Annex 9A reference models are not implemented); 9.5.2.7 detection basis recorded. Independent review and engineering qualification remain. |
 | 9.5.2.7 | Analysis of Critical Leak Length (CLL) of Through-Wall Cracks | Implemented, review pending | 9.5.2.2(a)–(d) declared and reported (a non-PWHT circumferential weld named); 9.5.2.6 leak rate user-supplied with its model reference and compared with the detectable rate (the Annex 9A reference models are not implemented); 9.5.2.7 detection basis recorded. Independent review and engineering qualification remain. |
 | 9.6 | Remediation | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
-| 9.6.1 | Objectives of Remediation | Not implemented | No implementation. |
-| 9.6.2 | Remediation Methods | Not implemented | No implementation. |
+| 9.6.1 | Objectives of Remediation | Implemented, review pending | The objective and the seven methods are stated; the methods applied are recorded with their reasons and the Part 4/Part 5 references; designing the remediation is the engineer's. Independent review and engineering qualification remain. |
+| 9.6.2 | Remediation Methods | Implemented, review pending | The objective and the seven methods are stated; the methods applied are recorded with their reasons and the Part 4/Part 5 references; designing the remediation is the engineer's. Independent review and engineering qualification remain. |
+| 9.6.2.1 | Remediation Method 1 – Removal or repair of the crack. The crack may be removed by blend grinding. | Implemented, review pending | The objective and the seven methods are stated; the methods applied are recorded with their reasons and the Part 4/Part 5 references; designing the remediation is the engineer's. Independent review and engineering qualification remain. |
+| 9.6.2.2 | Remediation Method 2 – Use of a crack arresting detail or device. For components that are not a | Implemented, review pending | The objective and the seven methods are stated; the methods applied are recorded with their reasons and the Part 4/Part 5 references; designing the remediation is the engineer's. Independent review and engineering qualification remain. |
+| 9.6.2.3 | Remediation Method 3 – Performing physical changes to the process stream (see Part 4, paragraph | Implemented, review pending | The objective and the seven methods are stated; the methods applied are recorded with their reasons and the Part 4/Part 5 references; designing the remediation is the engineer's. Independent review and engineering qualification remain. |
+| 9.6.2.4 | Remediation Method 4 – Application of solid barrier linings or coatings to keep the environment isolated | Implemented, review pending | The objective and the seven methods are stated; the methods applied are recorded with their reasons and the Part 4/Part 5 references; designing the remediation is the engineer's. Independent review and engineering qualification remain. |
+| 9.6.2.5 | Remediation Method 5 – Injection of water and/or chemicals on a continuous basis to modify the | Implemented, review pending | The objective and the seven methods are stated; the methods applied are recorded with their reasons and the Part 4/Part 5 references; designing the remediation is the engineer's. Independent review and engineering qualification remain. |
+| 9.6.2.6 | Remediation Method 6 – Application of weld overlay (see Part 4, paragraph 4.6.2.4). In this method, | Implemented, review pending | The objective and the seven methods are stated; the methods applied are recorded with their reasons and the Part 4/Part 5 references; designing the remediation is the engineer's. Independent review and engineering qualification remain. |
+| 9.6.2.7 | Remediation Method 7 – Use of leak monitoring and leak-sealing devices. | Implemented, review pending | The objective and the seven methods are stated; the methods applied are recorded with their reasons and the Part 4/Part 5 references; designing the remediation is the engineer's. Independent review and engineering qualification remain. |
 | 9.7 | In-Service Monitoring | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
-| 9.7.1 | Monitoring of Subcritical Crack Growth | Not implemented | No implementation. |
-| 9.7.2 | Validation of Monitoring Method | Not implemented | No implementation. |
-| 9.8 | Documentation | Partial | Immutable runs and reports exist; full clause/evidence and authenticated engineering workflow remain. |
-| 9.8.1 | General | Not implemented | No implementation. |
-| 9.8.2 | Assessment Procedure | Partial | Records selected inputs, methods, results and provenance; complete assessment documentation remains. |
-| 9.8.3 | Remediation Methods | Not implemented | No implementation. |
-| 9.8.4 | In-Service Monitoring | Not implemented | No implementation. |
+| 9.7.1 | Monitoring of Subcritical Crack Growth | Implemented, review pending | Monitoring method, interval, validation and sizing allowance recorded; notes when growth is permitted without monitoring or a method is not validated; the limiting depth less the sizing allowance is shown when the 9.4.3.5 search ran. Independent review and engineering qualification remain. |
+| 9.7.2 | Validation of Monitoring Method | Implemented, review pending | Monitoring method, interval, validation and sizing allowance recorded; notes when growth is permitted without monitoring or a method is not validated; the limiting depth less the sizing allowance is shown when the 9.4.3.5 search ran. Independent review and engineering qualification remain. |
+| 9.8 | Documentation | Implemented, review pending | Immutable runs and reports; the 9.8.2(a)–(k) checklist by level from the run and the basis; 9.8.3 reasons per method; 9.8.4 documents of a monitoring or leak-detection system. Part 2, 2.8 is not reproduced (9.8.1). Independent review and engineering qualification remain. |
+| 9.8.1 | General | Implemented, review pending | Immutable runs and reports; the 9.8.2(a)–(k) checklist by level from the run and the basis; 9.8.3 reasons per method; 9.8.4 documents of a monitoring or leak-detection system. Part 2, 2.8 is not reproduced (9.8.1). Independent review and engineering qualification remain. |
+| 9.8.2 | Assessment Procedure | Implemented, review pending | Immutable runs and reports; the 9.8.2(a)–(k) checklist by level from the run and the basis; 9.8.3 reasons per method; 9.8.4 documents of a monitoring or leak-detection system. Part 2, 2.8 is not reproduced (9.8.1). Independent review and engineering qualification remain. |
+| 9.8.3 | Remediation Methods | Implemented, review pending | Immutable runs and reports; the 9.8.2(a)–(k) checklist by level from the run and the basis; 9.8.3 reasons per method; 9.8.4 documents of a monitoring or leak-detection system. Part 2, 2.8 is not reproduced (9.8.1). Independent review and engineering qualification remain. |
+| 9.8.4 | In-Service Monitoring | Implemented, review pending | Immutable runs and reports; the 9.8.2(a)–(k) checklist by level from the run and the basis; 9.8.3 reasons per method; 9.8.4 documents of a monitoring or leak-detection system. Part 2, 2.8 is not reproduced (9.8.1). Independent review and engineering qualification remain. |
 | 9.9 | Nomenclature | Reference only | Link technical basis, symbols and references to the procedures that use them; validate their use. |
 | 9.10 | References | Reference only | Link technical basis, symbols and references to the procedures that use them; validate their use. |
 | 9.11 | Tables | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |

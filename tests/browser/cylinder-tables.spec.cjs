@@ -105,7 +105,7 @@ test('complete A F inventory lists all solution identifiers and downloads the so
   const inventory=JSON.parse(await readFile(await download.path(),'utf8'));
   expect(inventory.entries).toHaveLength(1652);expect(inventory.qualification_status).toBe('no_complete_assessment_method_qualified');
   const clauses=new Map(inventory.entries.filter(r=>r.kind==='clause').map(r=>[r.source_id,r]));
-  for(const id of ['9.8.3','9.8.4'])expect(clauses.get(id).implementation_status).toBe('not_implemented');
+  for(const id of ['9.8.3','9.8.4'])expect(clauses.get(id).implementation_status).toBe('implemented_pending_review');
   // 0.16.0 maps 9.2.2 and 9.4.3.1 to their own eligibility checks; 0.99.15 completes 9.2.2 (EDR-H54).
   expect(clauses.get('9.4.3.1').implementation_status).toBe('partial');
   expect(clauses.get('9.4.3.2').implementation_status).toBe('implemented_pending_review');

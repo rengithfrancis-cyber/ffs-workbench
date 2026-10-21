@@ -1,7 +1,7 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "2.0.17",
-  "application_version": "0.99.20",
+  "version": "2.0.18",
+  "application_version": "0.99.21",
   "engine_version": "0.57.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
@@ -50,15 +50,14 @@
       },
       "statuses": {
         "reference_only": 20,
-        "implemented_pending_review": 116,
-        "partial": 7,
-        "not_implemented": 14
+        "implemented_pending_review": 132,
+        "partial": 5
       },
       "coverage_modes": {
         "reference": 20,
-        "guidance": 16,
-        "rule_check": 28,
-        "calculation": 59,
+        "guidance": 25,
+        "rule_check": 35,
+        "calculation": 57,
         "figure": 16,
         "data": 4
       }
@@ -4459,10 +4458,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-RECORDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The objective and the seven methods are stated; the methods applied are recorded with their reasons and the Part 4/Part 5 references; designing the remediation is the engineer's. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/remediation.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -4471,7 +4474,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_part9_remediation.py::RemediationTests::test_methods_monitoring_and_documents",
+        "tests/test_part9_remediation.py::RemediationTests::test_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -4488,10 +4495,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-RECORDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The objective and the seven methods are stated; the methods applied are recorded with their reasons and the Part 4/Part 5 references; designing the remediation is the engineer's. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/remediation.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -4500,7 +4511,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_part9_remediation.py::RemediationTests::test_methods_monitoring_and_documents",
+        "tests/test_part9_remediation.py::RemediationTests::test_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -4517,10 +4532,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-RECORDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The objective and the seven methods are stated; the methods applied are recorded with their reasons and the Part 4/Part 5 references; designing the remediation is the engineer's. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/remediation.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -4529,7 +4548,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_part9_remediation.py::RemediationTests::test_methods_monitoring_and_documents",
+        "tests/test_part9_remediation.py::RemediationTests::test_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -4582,10 +4605,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-RECORDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The objective and the seven methods are stated; the methods applied are recorded with their reasons and the Part 4/Part 5 references; designing the remediation is the engineer's. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/remediation.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -4594,7 +4621,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_part9_remediation.py::RemediationTests::test_methods_monitoring_and_documents",
+        "tests/test_part9_remediation.py::RemediationTests::test_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -4611,10 +4642,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-RECORDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The objective and the seven methods are stated; the methods applied are recorded with their reasons and the Part 4/Part 5 references; designing the remediation is the engineer's. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/remediation.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -4623,7 +4658,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_part9_remediation.py::RemediationTests::test_methods_monitoring_and_documents",
+        "tests/test_part9_remediation.py::RemediationTests::test_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -4640,10 +4679,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-RECORDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The objective and the seven methods are stated; the methods applied are recorded with their reasons and the Part 4/Part 5 references; designing the remediation is the engineer's. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/remediation.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -4652,7 +4695,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_part9_remediation.py::RemediationTests::test_methods_monitoring_and_documents",
+        "tests/test_part9_remediation.py::RemediationTests::test_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -4669,10 +4716,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-RECORDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The objective and the seven methods are stated; the methods applied are recorded with their reasons and the Part 4/Part 5 references; designing the remediation is the engineer's. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/remediation.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -4681,7 +4732,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_part9_remediation.py::RemediationTests::test_methods_monitoring_and_documents",
+        "tests/test_part9_remediation.py::RemediationTests::test_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -4698,10 +4753,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-RECORDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The objective and the seven methods are stated; the methods applied are recorded with their reasons and the Part 4/Part 5 references; designing the remediation is the engineer's. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/remediation.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -4710,7 +4769,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_part9_remediation.py::RemediationTests::test_methods_monitoring_and_documents",
+        "tests/test_part9_remediation.py::RemediationTests::test_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -4727,10 +4790,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-RECORDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The objective and the seven methods are stated; the methods applied are recorded with their reasons and the Part 4/Part 5 references; designing the remediation is the engineer's. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/remediation.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -4739,7 +4806,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_part9_remediation.py::RemediationTests::test_methods_monitoring_and_documents",
+        "tests/test_part9_remediation.py::RemediationTests::test_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -4790,10 +4861,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-RECORDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Monitoring method, interval, validation and sizing allowance recorded; notes when growth is permitted without monitoring or a method is not validated; the limiting depth less the sizing allowance is shown when the 9.4.3.5 search ran. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/remediation.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -4802,7 +4877,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_part9_remediation.py::RemediationTests::test_methods_monitoring_and_documents"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -4819,10 +4897,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-RECORDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Monitoring method, interval, validation and sizing allowance recorded; notes when growth is permitted without monitoring or a method is not validated; the limiting depth less the sizing allowance is shown when the 9.4.3.5 search ran. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/remediation.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -4831,7 +4913,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_part9_remediation.py::RemediationTests::test_methods_monitoring_and_documents"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -4848,10 +4933,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-RECORDS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Immutable runs and reports exist; full clause/evidence and authenticated engineering workflow remain.",
+      "remaining": "Immutable runs and reports; the 9.8.2(a)–(k) checklist by level from the run and the basis; 9.8.3 reasons per method; 9.8.4 documents of a monitoring or leak-detection system. Part 2, 2.8 is not reproduced (9.8.1). Independent review and engineering qualification remain.",
       "implementation_files": [
+        "backend/remediation.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py",
         "backend/reports.py"
       ],
       "validation_required": [
@@ -4862,7 +4950,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_part9_remediation.py::RemediationTests::test_documentation_checklist",
+        "tests/test_part9_remediation.py::RemediationTests::test_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -4879,10 +4971,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-RECORDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Immutable runs and reports; the 9.8.2(a)–(k) checklist by level from the run and the basis; 9.8.3 reasons per method; 9.8.4 documents of a monitoring or leak-detection system. Part 2, 2.8 is not reproduced (9.8.1). Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/remediation.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py",
+        "backend/reports.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -4891,7 +4988,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_part9_remediation.py::RemediationTests::test_documentation_checklist",
+        "tests/test_part9_remediation.py::RemediationTests::test_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -4908,10 +5009,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-RECORDS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Records selected inputs, methods, results and provenance; complete assessment documentation remains.",
+      "remaining": "Immutable runs and reports; the 9.8.2(a)–(k) checklist by level from the run and the basis; 9.8.3 reasons per method; 9.8.4 documents of a monitoring or leak-detection system. Part 2, 2.8 is not reproduced (9.8.1). Independent review and engineering qualification remain.",
       "implementation_files": [
+        "backend/remediation.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py",
         "backend/reports.py"
       ],
       "validation_required": [
@@ -4922,7 +5026,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_part9_remediation.py::RemediationTests::test_documentation_checklist",
+        "tests/test_part9_remediation.py::RemediationTests::test_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -4939,10 +5047,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-RECORDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Immutable runs and reports; the 9.8.2(a)–(k) checklist by level from the run and the basis; 9.8.3 reasons per method; 9.8.4 documents of a monitoring or leak-detection system. Part 2, 2.8 is not reproduced (9.8.1). Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/remediation.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py",
+        "backend/reports.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -4951,7 +5064,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_part9_remediation.py::RemediationTests::test_documentation_checklist",
+        "tests/test_part9_remediation.py::RemediationTests::test_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -4968,10 +5085,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-RECORDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Immutable runs and reports; the 9.8.2(a)–(k) checklist by level from the run and the basis; 9.8.3 reasons per method; 9.8.4 documents of a monitoring or leak-detection system. Part 2, 2.8 is not reproduced (9.8.1). Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/remediation.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py",
+        "backend/reports.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -4980,7 +5102,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_part9_remediation.py::RemediationTests::test_documentation_checklist",
+        "tests/test_part9_remediation.py::RemediationTests::test_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]

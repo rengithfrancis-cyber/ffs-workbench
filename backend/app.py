@@ -52,7 +52,7 @@ from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_
 from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate, IssuanceCreate
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.99.20'
+APP_VERSION = '0.99.21'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
@@ -794,7 +794,9 @@ def create_app(db_path=None, access=None):
             basis = AssessmentBasis.model_validate(request.basis or {}).model_dump()
         except ValidationError as exc:
             raise HTTPException(422, str(exc.errors()[0].get('msg', exc))[:300])
-        return {**datasheet_check(calc, basis), 'from_calculation': [{'label': l, 'value': v, 'clause': c} for l, v, c in calculation_rows(calc, None, None)]}
+        from .remediation import plans
+        return {**datasheet_check(calc, basis), 'from_calculation': [{'label': l, 'value': v, 'clause': c} for l, v, c in calculation_rows(calc, None, None)],
+                'remediation': plans(calc, None, basis)}
 
     # ---- Issuance (0.99.0, review-and-issuance design §6, EDR-H39) ----
     def record_of(record_type, record_id):
