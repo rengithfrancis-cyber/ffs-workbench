@@ -144,7 +144,9 @@ def remaining_life_block(request, result, calculate):
     length = 'mm' if unit == 'SI' else 'in'
     k_unit = 'MPa√m' if unit == 'SI' else 'ksi√in'
     name, clauses = MECHANISMS[option.mechanism]
-    law_record = ({'kind': 'cyclic', 'law': spec.law, 'c': spec.c, 'n': spec.n, 'walker_m': getattr(spec, 'walker_m', None),
+    annex = getattr(spec, 'annex_law', None) if cyclic else None
+    law_record = ({'kind': 'cyclic', 'law': annex.law if annex else spec.law, 'c': spec.c, 'n': spec.n, 'walker_m': getattr(spec, 'walker_m', None),
+                   **({'annex_law': annex.model_dump()} if annex else {}),
                    'threshold_mode': spec.threshold_mode, 'threshold': getattr(spec, 'threshold', None), 'preset': option.growth.preset,
                    'rate_unit': f'{length}/cycle', 'k_unit': k_unit} if cyclic else None)
     time_record = ({'equation': law.equation, 'd': law.d, 'n': law.n, 'k_threshold': law.k_threshold, 'k_upper': law.k_upper,

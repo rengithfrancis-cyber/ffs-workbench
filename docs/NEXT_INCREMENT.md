@@ -12,7 +12,9 @@
 
 **Annex coverage first — owner decision 19 October 2026:** cover Annexes 9A–9F before the platform increments. The sequence is [ANNEX_COVERAGE_PLAN.md](ANNEX_COVERAGE_PLAN.md) (0.98.3 Annex 9E … 0.98.17 Annex 9A validation records); the platform sequence (PE decisions and study/tool-run flags, administrator role, project membership, single sign-in, issuance) resumes at 0.99.0. Defects and Codex findings are still fixed as they arrive.
 
-**Latest frozen implementation — 0.99.10:** starter cases for every assessment route ([STARTER_CASES_09910_INCREMENT.md](STARTER_CASES_09910_INCREMENT.md), EDR-H49); matrix 50 / 0 / 50; the 32 cases and their expected results await PE review. Next: 0.99.11 the 9F.5 growth laws in the fatigue and remaining-life forms.
+**Latest frozen implementation — 0.99.11:** any printed 9F.5 cyclic law in the growth and remaining-life forms ([GROWTH_LAWS_09911_INCREMENT.md](GROWTH_LAWS_09911_INCREMENT.md), EDR-H50); engine 0.50.0, inventory 2.0.8. **The coverage integration plan is complete.** Open: PE review of the 32 starter cases and of EDR-C132/H43–H50; Codex closure of R-19; then the platform increments of docs/REVIEW_ISSUANCE_DESIGN.md §8 / docs/FIRM_ACCESS_DESIGN.md §9 resume.
+
+**0.99.10:** starter cases for every assessment route ([STARTER_CASES_09910_INCREMENT.md](STARTER_CASES_09910_INCREMENT.md), EDR-H49); matrix 50 / 0 / 50; the 32 cases and their expected results await PE review.
 
 **0.99.9:** the eight 9B.14 arbitrary-stress solutions as an assessment route ([ARBITRARY_ROUTE_0999_INCREMENT.md](ARBITRARY_ROUTE_0999_INCREMENT.md), EDR-H48); engine 0.49.0, inventory 2.0.7, matrix 50 routes / 0 tool-only / 18 sampled.
 

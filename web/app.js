@@ -339,6 +339,30 @@ function bindCharacterization() {
   };
   if($('#characterization-remove'))$('#characterization-remove').onclick=()=>{state.characterization=null;state.characterizationDraft=null;state.characterizationPreview=null;invalidate();render();};
 }
+// 0.99.11 (EDR-H50): the printed 9F.5 laws beyond the four Paris-type forms, with custom constants, in the growth and remaining-life forms.
+const ANNEX_EXTRA=[['paris_temperature','Paris, temperature adjusted (9F.137–9F.139)'],['modified_paris_temperature','Modified Paris, temperature adjusted (9F.142/9F.143)'],
+  ['bilinear','Bilinear (9F.149/9F.150)'],['trilinear','Trilinear (9F.149–9F.151)'],['modified_forman','Modified Forman (9F.152)'],['nasgro','NASGRO (9F.154)'],
+  ['collipriest','Collipriest (9F.155)'],['pipeline_crude','Pipeline steel in crude oil (9F.156–9F.169, SI only)'],['b31_12_hydrogen','B31.12 hydrogen gas (9F.170, Table 9F.10)']];
+const isAnnexLaw=l=>ANNEX_EXTRA.some(([v])=>v===l);
+function annexKeys(l){
+  const cn=['paris_temperature','modified_paris_temperature','modified_forman','nasgro','collipriest'].includes(l),th=cn||['bilinear','trilinear'].includes(l);
+  return [...(cn?['c','n']:[]),...(th?['threshold']:[]),...(['paris_temperature','modified_paris_temperature'].includes(l)?['modulus_ratio']:[]),
+    ...(['bilinear','trilinear'].includes(l)?['c1','n1','c2','n2','transition_1']:[]),...(l==='trilinear'?['c3','n3','transition_2']:[]),
+    ...(['modified_forman','nasgro','collipriest'].includes(l)?['k_ic']:[]),...(l==='modified_forman'?['forman_m','p','q']:[]),...(l==='nasgro'?['closure_f','p','q']:[]),
+    ...(l==='collipriest'?['collipriest_a']:[]),...(l==='pipeline_crude'?['crude','h2s_ppm']:[])];
+}
+const ANNEX_LABELS={c:'C',n:'n',threshold:'ΔK_th',modulus_ratio:'E_y/E_yT (9F.139, ≥ 1)',c1:'C1',n1:'n1',c2:'C2',n2:'n2',transition_1:'ΔK_tran,1',c3:'C3',n3:'n3',transition_2:'ΔK_tran,2',
+  k_ic:'K_IC',forman_m:'m_F',p:'p',q:'q',closure_f:'Closure f',collipriest_a:'a (printed factor, 1 = none)',h2s_ppm:'H₂S concentration (ppm)'};
+function annexLawFields(f,owner,k){
+  const a=f.annex||(f.annex={});
+  return annexKeys(f.law).map(key=>key==='crude'?`<div><label for="${owner}-ax-crude">Crude oil</label><select id="${owner}-ax-crude" data-ax="crude" data-ax-owner="${owner}">${[['sweet','Sweet (no H₂S)'],['sour','Sour (with H₂S)']].map(([v,l])=>`<option value="${v}" ${(a.crude||'sweet')===v?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`
+    :`<div><label for="${owner}-ax-${key}">${esc(ANNEX_LABELS[key]||key)}${['threshold','transition_1','transition_2','k_ic'].includes(key)?` (${esc(k)})`:''}</label><input id="${owner}-ax-${key}" data-ax="${key}" data-ax-owner="${owner}" type="number" step="any" value="${a[key]??''}"></div>`).join('')
+    +`<p class="field-help wide">${esc(ANNEX_EXTRA.find(([v])=>v===f.law)[1])}: evaluated at every growth step by the same rate equations as the Crack growth laws tool (ΔK, R and K_max from the step).</p>`;
+}
+function annexLawPayload(f){const a=f.annex||{},keys=annexKeys(f.law);return {law:f.law,...Object.fromEntries(keys.filter(k=>a[k]!==null&&a[k]!==undefined&&a[k]!=='').map(k=>[k,a[k]]))};}
+function bindAnnexLaw(){document.querySelectorAll('[data-ax]').forEach(el=>{const handler=()=>{const f=el.dataset.axOwner==='growth'?growthForm():state.remainingLife;f.annex=f.annex||{};
+  f.annex[el.dataset.ax]=el.tagName==='SELECT'?el.value:(el.value===''?null:Number(el.value));if(el.dataset.axOwner==='growth')state.growthResult=null;else invalidate();if(el.tagName==='SELECT')render();};
+  if(el.tagName==='SELECT')el.onchange=handler;else el.oninput=handler;});}
 const GROWTH_PRESETS=[['barsom_ferritic_pearlitic','Table 9F.4/9F.4M · Barsom upper bound · ferritic-pearlitic steels, air'],['barsom_martensitic','Table 9F.4/9F.4M · Barsom upper bound · martensitic steels, air'],['barsom_austenitic','Table 9F.4/9F.4M · Barsom upper bound · austenitic stainless steels, air'],['welded_upper','Table 9F.5/9F.5M · welded joints, upper bound (99.5 %), air'],['welded_mean','Table 9F.5/9F.5M · welded joints, mean (50 %), air'],['custom','Custom constants (user-supplied source)']];
 function growthForm() {
   return state.growthForm??={preset:'barsom_ferritic_pearlitic',law:'paris_threshold',c:null,n:null,walker_m:0,threshold_mode:'barsom',threshold:0,min_load_factor:0,target_cycles:100000,step_fraction:0.01,source:'',required_cycles:null,life_margin:1,loading_mode:'constant',blocks:[{cycles:1,min_factor:0,max_factor:1}],block_source:'',history:'',rainflow:null};
@@ -351,7 +375,7 @@ function growthView() {
   const rows=r?r.history.filter((h,i,all)=>i===0||i===all.length-1||i%Math.max(1,Math.ceil(all.length/25))===0):[];
   return `<div class="assessment-grid"><div class="card"><div class="card-head"><h2>Fatigue crack growth · 9F.5.2</h2><span class="chip amber">NO REMAINING-LIFE DISPOSITION</span></div><div class="card-body basis-form"><div class="plain-note" id="growth-basis"><p class="method-line">Grows the current assessment crack under cyclic primary loading (9.5.1.1(e)) with the selected growth law. Applicability is not established.</p><details class="method-notes"><summary>Method notes &amp; limitations</summary><p>Grows the current assessment crack while the primary loading cycles between load factors of its full value: at constant amplitude (f_min to 1), or as a repeated block of load steps (9.5.1.1(e), PDF 475), which can be built from a load history by Annex 14C rainflow counting. Block rates are summed linearly per cycle; no retardation is modelled. Residual and secondary stresses stay constant. Depth grows with the deepest-point ΔK and half-length with the surface-point ΔK. Growth stops at the target cycles, the a/t = 0.8 or a/c = 1 limits, a solution-domain error, or when the FAD point at full load leaves the envelope. Requires automatic Table 9B.12 coefficients and automatic Table 9.3 ξ (or no FAD) and no recorded 9.3.6 characterization.</p></details></div><div class="field-grid">
     ${sel('preset','Crack growth data',GROWTH_PRESETS)}
-    ${custom?`${sel('law','Growth law',[['paris','Paris (9F.134)'],['paris_threshold','Paris with threshold (9F.135/136)'],['modified_paris','Modified Paris, welded joints (9F.140/141)'],['walker','Walker (9F.144–146)']])}${num('c','C',`${rate}, ${k}`)}${num('n','n','')}${f.law==='walker'?num('walker_m','Walker m','0–1'):''}${sel('threshold_mode','Threshold ΔKth',[['none','None'],['constant','Constant'],['barsom','Barsom 6.37(1 − 0.85R) ksi√in / 7.0(1 − 0.85R) MPa√m']])}${f.threshold_mode==='constant'?num('threshold','ΔKth',k):''}`:''}
+    ${custom?`${sel('law','Growth law',[['paris','Paris (9F.134)'],['paris_threshold','Paris with threshold (9F.135/136)'],['modified_paris','Modified Paris, welded joints (9F.140/141)'],['walker','Walker (9F.144–146)'],...ANNEX_EXTRA])}${isAnnexLaw(f.law)?annexLawFields(f,'growth',k):`${num('c','C',`${rate}, ${k}`)}${num('n','n','')}${f.law==='walker'?num('walker_m','Walker m','0–1'):''}${sel('threshold_mode','Threshold ΔKth',[['none','None'],['constant','Constant'],['barsom','Barsom 6.37(1 − 0.85R) ksi√in / 7.0(1 − 0.85R) MPa√m']])}${f.threshold_mode==='constant'?num('threshold','ΔKth',k):''}`}`:''}
     ${sel('loading_mode','Cyclic loading',[['constant','Constant amplitude · f_min to full load'],['block','Variable amplitude · repeated load block']])}
     ${f.loading_mode==='block'?blockEditor(f):num('min_load_factor','Minimum load factor, f_min (0 ≤ f < 1)','')}${num('target_cycles','Target cycles','')}${num('step_fraction','Integration block, Δa/a and Δc/c','0.001–0.05')}
     ${num('required_cycles','Required operating cycles (optional, 9.5.1.2 STEP 6)','')}${num('life_margin','In-service margin factor (≥ 1)','')}
@@ -374,6 +398,7 @@ function growthLife(l) {
   return `<div id="growth-life" class="screening-summary" role="status"><strong>Remaining life (${esc(l.level)}): ${esc(l.status.replaceAll('_',' '))}</strong><span>${esc(l.basis)} Cycles: ${fmt(l.cycles,0)}.</span>${c?`<span>Required ${fmt(c.required_cycles,0)} × margin ${fmt(c.margin,3)} = ${fmt(c.required_with_margin,0)} cycles · numerical criterion ${esc(word[c.criterion])}</span>`:''}<span>Not evaluated: ${l.conditions_not_evaluated.map(esc).join(' ')} Disposition: not evaluated.</span></div>`;
 }
 function bindGrowth() {
+  bindAnnexLaw();
   const f=growthForm();
   document.querySelectorAll('[data-growth]').forEach(el=>el[el.tagName==='SELECT'?'onchange':'oninput']=()=>{
     // Text stays text by input type (Codex review 0.55.1, N1): 'block_source' was previously coerced
@@ -393,8 +418,9 @@ function bindGrowth() {
     state.growthResult=null;render();status(`Rainflow counting · ${counted.cycle_count} cycle(s) in ${counted.block.length} step(s)`);
   });
   $('#growth-run').onclick=()=>perform(async()=>{
-    const {loading_mode,blocks,block_source,history,rainflow,...growth}=f;
+    const {loading_mode,blocks,block_source,history,rainflow,annex,...growth}=f;
     if(loading_mode==='block')Object.assign(growth,{min_load_factor:0,blocks,block_source});
+    if(growth.preset==='custom'&&isAnnexLaw(growth.law)){growth.annex_law=annexLawPayload(f);growth.law='paris_threshold';}
     state.growthResult=await api('/api/crack-growth',{method:'POST',body:JSON.stringify({calculation:requestPayload(),growth})});
     render();status('Fatigue growth calculated · remaining life not evaluated');
   });
@@ -3854,7 +3880,8 @@ function rlPayload() {
   const f=state.remainingLife,cyclic=['fatigue','corrosion_fatigue'].includes(f.mechanism),time=!cyclic||f.scc_term;
   const custom=f.mechanism==='corrosion_fatigue'||f.preset==='custom';
   const blocks=String(f.block_text||'').trim()?rlBlocks(f.block_text):null;
-  const growth=cyclic?{preset:f.mechanism==='corrosion_fatigue'?'custom':f.preset,...(custom?{law:f.law,c:f.c,n:f.n,threshold_mode:f.threshold_mode,threshold:f.threshold_mode==='constant'?f.threshold:0}:{}),
+  const annexLaw=custom&&isAnnexLaw(f.law);
+  const growth=cyclic?{preset:f.mechanism==='corrosion_fatigue'?'custom':f.preset,...(annexLaw?{annex_law:annexLawPayload(f)}:custom?{law:f.law,c:f.c,n:f.n,threshold_mode:f.threshold_mode,threshold:f.threshold_mode==='constant'?f.threshold:0}:{}),
     min_load_factor:blocks?0:(f.min_load_factor??0),target_cycles:f.target_cycles,...(f.required_cycles?{required_cycles:f.required_cycles}:{}),life_margin:f.life_margin??1,
     ...(blocks?{blocks,block_source:f.block_source||''}:{}),source:f.data_basis||''}:null;
   const law=time?{equation:f.mechanism==='hac'?'9F.174':f.equation,d:f.d,n:f.tn??0,k_threshold:f.k_threshold??0,...(f.k_upper?{k_upper:f.k_upper}:{}),elapsed_hours:f.elapsed_hours??0,sustained_load_factor:f.sustained_load_factor??1}:null;
@@ -3879,7 +3906,7 @@ function remainingLifeView() {
   return `<div class="assessment-grid"><div class="card" id="rl-card"><div class="card-head"><h2>Remaining life · 9.5.1</h2><label class="inline-check"><input id="rl-enabled" type="checkbox" ${f.enabled?'checked':''}> Include in this assessment</label></div><div class="card-body basis-form">
     <div class="plain-note" id="rl-basis"><p class="method-line">9.5.1.2 remaining life: the crack grows with the selected mechanism and the FAD is re-evaluated at every size; the life is compared with the required period times the margin. A Level 3 procedure; applicability is not established.</p><details class="method-notes"><summary>Method notes &amp; limitations</summary><p>9.5.1.2 procedure for a growing crack (PDF 476–477): the crack is grown from this assessment's size with the selected mechanism, and the FAD is re-evaluated at every size (STEP 5) until the point leaves the FAD, a/t exceeds 0.8 or K reaches the upper limit of a time-dependent law. STEP 6 compares the life with the required period times the margin. The procedure is a Level 3 assessment (9.5.1.1(g)); this records its numerical steps only. Needs the current-input FAD with automatic Table 9.3 ξ, and automatic coefficients for a longitudinal surface crack.</p></details></div>
     <div class="field-grid">${sel('mechanism','Growth mechanism · 9.5.1.1(a)',[['fatigue','Fatigue · cycles (9F.5.2)'],['corrosion_fatigue','Corrosion fatigue · cycles, environment constants (9F.5.1.4)'],['scc','Stress corrosion cracking · time (9F.171–9F.173)'],['hac','Hydrogen assisted cracking · time (9F.174)']],true)}
-    ${cyclic?`${cf?'':sel('preset','Crack growth data',GROWTH_PRESETS,true)}${custom?`${sel('law','Growth law',[['paris','Paris (9F.134)'],['paris_threshold','Paris with threshold (9F.135/136)'],['modified_paris','Modified Paris, welded joints (9F.140/141)'],['walker','Walker (9F.144–146)']])}${num('c','C',`${L}/cycle, ${k}`)}${num('n','n','')}${sel('threshold_mode','Threshold ΔKth',[['none','None'],['constant','Constant'],['barsom','Barsom 6.37(1 − 0.85R) ksi√in / 7.0(1 − 0.85R) MPa√m']])}${f.threshold_mode==='constant'?num('threshold','ΔKth',k):''}`:''}
+    ${cyclic?`${cf?'':sel('preset','Crack growth data',GROWTH_PRESETS,true)}${custom?`${sel('law','Growth law',[['paris','Paris (9F.134)'],['paris_threshold','Paris with threshold (9F.135/136)'],['modified_paris','Modified Paris, welded joints (9F.140/141)'],['walker','Walker (9F.144–146)'],...ANNEX_EXTRA])}${isAnnexLaw(f.law)?annexLawFields(f,'rl',k):`${num('c','C',`${L}/cycle, ${k}`)}${num('n','n','')}${sel('threshold_mode','Threshold ΔKth',[['none','None'],['constant','Constant'],['barsom','Barsom 6.37(1 − 0.85R) ksi√in / 7.0(1 − 0.85R) MPa√m']])}${f.threshold_mode==='constant'?num('threshold','ΔKth',k):''}`}`:''}
       ${num('min_load_factor','Minimum load factor, f_min (constant amplitude)','')}${num('target_cycles','Target cycles','')}${num('required_cycles','Required operating cycles (STEP 6)','')}${num('life_margin','In-service margin factor (≥ 1)','')}
       <div class="wide"><label for="rl-block_text">Load block (optional): one step per line as cycles, f_min, f_max</label><textarea id="rl-block_text" data-rl-text="block_text" rows="3" placeholder="e.g. 10, 0, 1&#10;200, 0.4, 0.8">${esc(f.block_text||'')}</textarea></div>${txt('block_source','Load block source (when a block is entered)')}
       ${cf?`<div class="wide"><label class="inline-check" for="rl-scc_term"><input id="rl-scc_term" type="checkbox" ${f.scc_term?'checked':''}> Superimpose stress-corrosion growth above K<sub>ISCC</sub> (9F.5.1.4(a)(3))</label></div>`:''}`:''}
@@ -3912,6 +3939,7 @@ function remainingLifeResult() {
     <tr><td>STEP 7 · next inspection</td><td>${esc(s.step_7.note)}</td></tr></tbody></table></div><div class="source-note">${rl.notes.map(esc).join(' ')} Disposition: not evaluated.</div></div>`;
 }
 function bindRemainingLife() {
+  bindAnnexLaw();
   const f=rlForm();
   $('#rl-enabled').onchange=e=>{f.enabled=e.target.checked;if(f.enabled&&state.fad)state.fad.interaction_mode='table_9_3';if(f.enabled&&!state.fad)state.fad={...defaultFad(),interaction_mode:'table_9_3'};
     if(f.enabled&&state.coefficients.mode!=='table_9b'&&!state.circumferential&&!state.sphere&&!state.plate&&!state.embedded&&!state.nozzle&&!state.bar&&!state.ring&&!state.fillet&&state.crackLength==='finite')state.coefficients={mode:'table_9b'};invalidate();render();};
@@ -3928,7 +3956,8 @@ function remainingLifeCard() {
 }
 function rlFromPayload(p) {
   const f={...rlDefault(),enabled:true,mechanism:p.mechanism,data_basis:p.data_basis,environment:p.environment,remediation:p.remediation||'',future_conditions:p.future_conditions||'',monitoring:p.monitoring||'',life_margin:p.life_margin??1};
-  const g=p.growth;if(g)Object.assign(f,{preset:g.preset,law:g.law??f.law,c:g.c??null,n:g.n??null,threshold_mode:g.threshold_mode??f.threshold_mode,threshold:g.threshold??0,min_load_factor:g.min_load_factor??0,target_cycles:g.target_cycles,required_cycles:g.required_cycles??null,life_margin:g.life_margin??1,
+  const g=p.growth;if(g&&g.annex_law){const {law,...rest}=g.annex_law;f.annex=rest;}
+  if(g)Object.assign(f,{preset:g.preset,law:g.annex_law?.law??g.law??f.law,c:g.c??null,n:g.n??null,threshold_mode:g.threshold_mode??f.threshold_mode,threshold:g.threshold??0,min_load_factor:g.min_load_factor??0,target_cycles:g.target_cycles,required_cycles:g.required_cycles??null,life_margin:g.life_margin??1,
     block_text:(g.blocks||[]).map(b=>`${b.cycles}, ${b.min_factor}, ${b.max_factor}`).join('\n'),block_source:g.block_source||''});
   const t=p.time_law;if(t)Object.assign(f,{scc_term:!!g,equation:t.equation,d:t.d,tn:t.n??0,k_threshold:t.k_threshold??0,k_upper:t.k_upper??null,elapsed_hours:t.elapsed_hours??0,sustained_load_factor:t.sustained_load_factor??1});
   if(p.cycle_period_hours)f.cycle_period_hours=p.cycle_period_hours;if(p.target_hours)f.target_hours=p.target_hours;if(p.required_hours)f.required_hours=p.required_hours;

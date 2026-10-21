@@ -318,8 +318,10 @@ def calculation_evidence(request, result):
         rows = [('Mechanism', f"{rl['mechanism_name']} ({rl['clauses']})"),
                 ('STEP 1 · initial size', st['step_1']['status'].replace('_', ' ') + ' — ' + st['step_1']['note']),
                 ('STEP 2 · data source', st['step_2']['data_basis']), ('STEP 2 · environment', st['step_2']['environment']),
-                *([('Cyclic law', f"{law['law']} · C = {number(law['c'])} {law['rate_unit']} · n = {number(law['n'])} · threshold {law['threshold_mode']}"
-                    + (f" {number(law['threshold'])}" if law.get('threshold') is not None and law['threshold_mode'] == 'constant' else ''))] if law else []),
+                *([('Cyclic law', (f"{law['law']} (9F.5, custom constants: " + ', '.join(f'{k} {v}' for k, v in law['annex_law'].items() if k != 'law' and v is not None) + f") · rate in {law['rate_unit']}"
+                                   if law.get('annex_law') else
+                                   f"{law['law']} · C = {number(law['c'])} {law['rate_unit']} · n = {number(law['n'])} · threshold {law['threshold_mode']}"
+                                   + (f" {number(law['threshold'])}" if law.get('threshold') is not None and law['threshold_mode'] == 'constant' else '')))] if law else []),
                 *([('Time-dependent law', f"Eq. {tl['equation']} · D = {number(tl['d'])} {tl['rate_unit']} · n = {number(tl['n'])} · Kth = {number(tl['k_threshold'])} · "
                     f"K upper = {number(tl['k_upper'])} {tl['k_unit']} ({tl['k_upper_basis']}) · sustained factor {number(tl['sustained_load_factor'])} · "
                     f"elapsed {number(tl['elapsed_hours'])} h")] if tl else []),

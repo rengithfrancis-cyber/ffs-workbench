@@ -1,8 +1,8 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "2.0.7",
-  "application_version": "0.99.9",
-  "engine_version": "0.49.0",
+  "version": "2.0.8",
+  "application_version": "0.99.11",
+  "engine_version": "0.50.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
     "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
@@ -58581,7 +58581,7 @@
       "work_package": "9F-GROWTH-DATA",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "The assessment engine keeps its Paris, threshold, modified-Paris and Walker laws; the temperature-adjusted forms are in the helper tool.",
+      "remaining": "Since 0.99.11 the growth and remaining-life forms also take the temperature-adjusted and further printed laws through annex_law (EDR-H50); data selection and review remain.",
       "implementation_files": [
         "backend/ffs/growth_laws_9f5.py",
         "backend/ffs/crack_growth.py",
@@ -58659,7 +58659,7 @@
       "work_package": "9F-GROWTH-DATA",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "The assessment engine keeps its Paris, threshold, modified-Paris and Walker laws; the temperature-adjusted forms are in the helper tool.",
+      "remaining": "Since 0.99.11 the growth and remaining-life forms also take the temperature-adjusted and further printed laws through annex_law (EDR-H50); data selection and review remain.",
       "implementation_files": [
         "backend/ffs/growth_laws_9f5.py",
         "backend/ffs/crack_growth.py",
@@ -58912,7 +58912,7 @@
       "work_package": "9F-GROWTH-DATA",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "The assessment engine keeps its Paris, threshold, modified-Paris and Walker laws; the temperature-adjusted forms are in the helper tool.",
+      "remaining": "Since 0.99.11 the growth and remaining-life forms also take the temperature-adjusted and further printed laws through annex_law (EDR-H50); data selection and review remain.",
       "implementation_files": [
         "backend/ffs/growth_laws_9f5.py",
         "backend/ffs/crack_growth.py",
@@ -58952,7 +58952,7 @@
       "work_package": "9F-GROWTH-DATA",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "The assessment engine keeps its Paris, threshold, modified-Paris and Walker laws; the temperature-adjusted forms are in the helper tool.",
+      "remaining": "Since 0.99.11 the growth and remaining-life forms also take the temperature-adjusted and further printed laws through annex_law (EDR-H50); data selection and review remain.",
       "implementation_files": [
         "backend/ffs/growth_laws_9f5.py",
         "backend/ffs/crack_growth.py",
@@ -59318,7 +59318,7 @@
       "work_package": "9F-GROWTH-DATA",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated at an entered ΔK in the helper tool only; NASGRO closure f entered; the Collipriest factor a is an input (EDR-C128).",
+      "remaining": "Evaluated at an entered ΔK in the helper tool and, since 0.99.11, at every step of the growth and remaining-life integrations (EDR-H50); NASGRO closure f entered; the Collipriest factor a is an input (EDR-C128).",
       "implementation_files": [
         "backend/ffs/growth_laws_9f5.py",
         "backend/ffs/crack_growth.py",
@@ -59335,6 +59335,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_annex_growth_law.py::AnnexGrowthLawTests::test_every_further_law_grows_with_the_laws_tool_rate",
         "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_bilinear_and_trilinear_stages",
         "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_forman_nasgro_and_collipriest_by_hand"
       ],
@@ -59357,7 +59358,7 @@
       "work_package": "9F-GROWTH-DATA",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated at an entered ΔK in the helper tool only; NASGRO closure f entered; the Collipriest factor a is an input (EDR-C128).",
+      "remaining": "Evaluated at an entered ΔK in the helper tool and, since 0.99.11, at every step of the growth and remaining-life integrations (EDR-H50); NASGRO closure f entered; the Collipriest factor a is an input (EDR-C128).",
       "implementation_files": [
         "backend/ffs/growth_laws_9f5.py",
         "backend/ffs/crack_growth.py",
@@ -59374,6 +59375,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_annex_growth_law.py::AnnexGrowthLawTests::test_every_further_law_grows_with_the_laws_tool_rate",
         "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_bilinear_and_trilinear_stages",
         "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_forman_nasgro_and_collipriest_by_hand"
       ],
@@ -59672,7 +59674,7 @@
       "work_package": "9F-GROWTH-DATA",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated at an entered ΔK in the helper tool only; NASGRO closure f entered; the Collipriest factor a is an input (EDR-C128).",
+      "remaining": "Evaluated at an entered ΔK in the helper tool and, since 0.99.11, at every step of the growth and remaining-life integrations (EDR-H50); NASGRO closure f entered; the Collipriest factor a is an input (EDR-C128).",
       "implementation_files": [
         "backend/ffs/growth_laws_9f5.py",
         "backend/ffs/crack_growth.py",
@@ -59689,6 +59691,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_annex_growth_law.py::AnnexGrowthLawTests::test_every_further_law_grows_with_the_laws_tool_rate",
         "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_bilinear_and_trilinear_stages",
         "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_forman_nasgro_and_collipriest_by_hand"
       ],
@@ -59711,7 +59714,7 @@
       "work_package": "9F-GROWTH-DATA",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Evaluated at an entered ΔK in the helper tool only; NASGRO closure f entered; the Collipriest factor a is an input (EDR-C128).",
+      "remaining": "Evaluated at an entered ΔK in the helper tool and, since 0.99.11, at every step of the growth and remaining-life integrations (EDR-H50); NASGRO closure f entered; the Collipriest factor a is an input (EDR-C128).",
       "implementation_files": [
         "backend/ffs/growth_laws_9f5.py",
         "backend/ffs/crack_growth.py",
@@ -59728,6 +59731,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_annex_growth_law.py::AnnexGrowthLawTests::test_every_further_law_grows_with_the_laws_tool_rate",
         "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_bilinear_and_trilinear_stages",
         "tests/test_annex9f3_coverage.py::ParisFamilyTests::test_forman_nasgro_and_collipriest_by_hand"
       ],

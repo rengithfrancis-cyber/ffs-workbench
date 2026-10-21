@@ -3027,9 +3027,13 @@ def remaining_life_blocks(result):
     word = {'numerically_met': 'numerically met', 'not_met': 'not met', 'not_determined': 'not determined'}
     if rl['cyclic']:
         lw = rl['law']
-        law_rows = [('Growth law', text(lw['law'].replace('_', ' ')) + (f' ({text(lw["preset"].replace("_", " "))} data)' if lw['preset'] != 'custom' else ' (custom constants)')),
-                    ('C, n', f'{lw["c"]:.4g} {lw["rate_unit"]}, {lw["n"]:g} (K in {lw["k_unit"]})'),
-                    ('Threshold ΔK<sub>th</sub>', text(lw['threshold_mode']) + (f' = {lw["threshold"]:g} {lw["k_unit"]}' if lw['threshold_mode'] == 'constant' else '')),
+        annex = lw.get('annex_law')
+        law_rows = ([('Growth law (9F.5, any printed law; 0.99.11)', text(annex['law'].replace('_', ' ')) + ' (custom constants)'),
+                     ('Constants', ', '.join(f'{k} = {v:.4g}' if isinstance(v, float) else f'{k} = {text(str(v))}' for k, v in annex.items() if k != 'law' and v not in (None, 0.0, 1.0, 'sweet')) + f' (rate in {lw["rate_unit"]}, K in {lw["k_unit"]})')]
+                    if annex else
+                    [('Growth law', text(lw['law'].replace('_', ' ')) + (f' ({text(lw["preset"].replace("_", " "))} data)' if lw['preset'] != 'custom' else ' (custom constants)')),
+                     ('C, n', f'{lw["c"]:.4g} {lw["rate_unit"]}, {lw["n"]:g} (K in {lw["k_unit"]})'),
+                     ('Threshold ΔK<sub>th</sub>', text(lw['threshold_mode']) + (f' = {lw["threshold"]:g} {lw["k_unit"]}' if lw['threshold_mode'] == 'constant' else ''))]) + [
                     ('Load block (cycles · f<sub>min</sub> → f<sub>max</sub>)', '; '.join(f'{s_["cycles"]:g} · {s_["min_factor"]:g} → {s_["max_factor"]:g}' for s_ in rl['loading']['steps']))]
     else:
         law_rows = []

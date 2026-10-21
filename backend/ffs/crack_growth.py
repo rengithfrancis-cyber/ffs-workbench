@@ -43,6 +43,13 @@ def threshold_value(spec, unit_system, r):
 
 
 def growth_rate(spec, unit_system, delta_k, r):
+    annex = getattr(spec, 'annex_law', None)
+    if annex is not None:                        # 0.99.11 (EDR-H50): any printed 9F.5 law, evaluated by the laws tool's rate block
+        if delta_k <= 0:
+            return 0.0
+        from types import SimpleNamespace
+        from .growth_laws_9f5 import rate_block
+        return rate_block(SimpleNamespace(**annex.model_dump(), delta_k=delta_k, r=r, k_max=None), unit_system == 'SI')['rate']
     th = threshold_value(spec, unit_system, r)
     if spec.law in ('paris_threshold', 'modified_paris', 'walker') and delta_k <= th:
         return 0.0
@@ -241,7 +248,8 @@ def crack_growth(request):
     length = 'mm' if unit == 'SI' else 'in'
     life = remaining_life(result, request.growth)
     return {'growth_version': GROWTH_VERSION, **result, 'remaining_life': life, 'unit': length, 'k_unit': 'MPa√m' if unit == 'SI' else 'ksi√in',
-            'law': spec.law, 'law_c': spec.c, 'law_n': spec.n, 'walker_m': getattr(spec, 'walker_m', None),
+            'law': spec.annex_law.law if getattr(spec, 'annex_law', None) else spec.law, 'law_c': spec.c, 'law_n': spec.n, 'walker_m': getattr(spec, 'walker_m', None),
+            **({'annex_law': spec.annex_law.model_dump()} if getattr(spec, 'annex_law', None) else {}),
             'threshold_mode': spec.threshold_mode, 'threshold': getattr(spec, 'threshold', None),
             'preset': request.growth.preset, 'preset_record': ({**PRESETS[request.growth.preset], 'pdf_page': PRESET_PAGES[PRESETS[request.growth.preset]['table']]}
                                                                if request.growth.preset != 'custom' else None),

@@ -900,13 +900,13 @@ declare('clause', ['9F.5', '9F.5.1', '9F.5.1.1', '9F.5.1.2', '9F.5.1.3', '9F.5.1
         'guidance', _GL, [_TGL + 'TimeConversionAndGuidanceTests::test_sweep_statements_and_endpoint'],
         remaining='Statements recorded with every crack-growth-law result; the VIII-3, XI, RSE-M and NASGRO data sets are stated, not reproduced.')
 declare('clause', ['9F.5.2', '9F.5.2.2', '9F.5.2.3', '9F.5.2.4'], 'calculation', _GL, [_TGL + 'ParisFamilyTests::test_paris_threshold_temperature_and_welded_forms_by_hand', _TGL + 'ParisFamilyTests::test_walker_forms_agree', _TCG + 'LawTests::test_rates_and_thresholds'],
-        remaining='The assessment engine keeps its Paris, threshold, modified-Paris and Walker laws; the temperature-adjusted forms are in the helper tool.')
+        remaining='Since 0.99.11 the growth and remaining-life forms also take the temperature-adjusted and further printed laws through annex_law (EDR-H50); data selection and review remain.')
 declare('equation', ['9F.134', '9F.135', '9F.136', '9F.137', '9F.138', '9F.139', '9F.140', '9F.141', '9F.142', '9F.143'], 'calculation', _GL,
         [_TGL + 'ParisFamilyTests::test_paris_threshold_temperature_and_welded_forms_by_hand', _TCG + 'LawTests::test_rates_and_thresholds'], remaining=_GL_REVIEW)
 declare('equation', ['9F.144', '9F.145', '9F.146', '9F.147', '9F.148'], 'calculation', _GL, [_TGL + 'ParisFamilyTests::test_walker_forms_agree', _TCG + 'LawTests::test_rates_and_thresholds'],
         remaining='The three printed ΔK_eff forms are reported together and agree for K_max = ΔK/(1 − R).')
-declare('clause', ['9F.5.2.5', '9F.5.2.6', '9F.5.2.7', '9F.5.2.8'], 'calculation', _GL, [_TGL + 'ParisFamilyTests::test_bilinear_and_trilinear_stages', _TGL + 'ParisFamilyTests::test_forman_nasgro_and_collipriest_by_hand'],
-        remaining='Evaluated at an entered ΔK in the helper tool only; NASGRO closure f entered; the Collipriest factor a is an input (EDR-C128).')
+declare('clause', ['9F.5.2.5', '9F.5.2.6', '9F.5.2.7', '9F.5.2.8'], 'calculation', _GL, ['tests/test_annex_growth_law.py::AnnexGrowthLawTests::test_every_further_law_grows_with_the_laws_tool_rate', _TGL + 'ParisFamilyTests::test_bilinear_and_trilinear_stages', _TGL + 'ParisFamilyTests::test_forman_nasgro_and_collipriest_by_hand'],
+        remaining='Evaluated at an entered ΔK in the helper tool and, since 0.99.11, at every step of the growth and remaining-life integrations (EDR-H50); NASGRO closure f entered; the Collipriest factor a is an input (EDR-C128).')
 declare('equation', ['9F.149', '9F.150', '9F.151'], 'calculation', _GL, [_TGL + 'ParisFamilyTests::test_bilinear_and_trilinear_stages'], remaining=_GL_REVIEW)
 declare('equation', ['9F.152', '9F.153', '9F.154', '9F.155'], 'calculation', _GL, [_TGL + 'ParisFamilyTests::test_forman_nasgro_and_collipriest_by_hand'],
         remaining='Collipriest 9F.155 as printed with its undefined factor a (input, default 1); recorded for review (EDR-C128).')

@@ -1101,6 +1101,40 @@ class RainflowRequest(BaseModel):
     values: Annotated[list[Finite], Field(min_length=2, max_length=20000)]
 
 
+class AnnexGrowthLaw(BaseModel):
+    """0.99.11 (EDR-H50): any printed 9F.5 cyclic law for the growth and remaining-life forms — the constants of CyclicLawSpec without ΔK, R and
+    K_max, which the integration supplies at every step (K in ksi√in or MPa√m, rate in in/cycle or mm/cycle, the request's unit system)."""
+    model_config = ConfigDict(extra='forbid')
+    law: Literal['paris', 'paris_threshold', 'paris_temperature', 'modified_paris', 'modified_paris_temperature', 'walker', 'bilinear', 'trilinear',
+                 'modified_forman', 'nasgro', 'collipriest', 'pipeline_crude', 'b31_12_hydrogen']
+    c: Positive | None = None
+    n: Positive | None = None
+    threshold: Nonnegative | None = None
+    modulus_ratio: Positive = 1.0
+    walker_m: Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)] = 0.0
+    c1: Positive | None = None
+    n1: Positive | None = None
+    c2: Positive | None = None
+    n2: Positive | None = None
+    c3: Positive | None = None
+    n3: Positive | None = None
+    transition_1: Positive | None = None
+    transition_2: Positive | None = None
+    forman_m: Number = 0.0
+    p: Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)] = 0.0
+    q: Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)] = 0.0
+    k_ic: Positive | None = None
+    closure_f: Annotated[float, Field(ge=0, lt=1, allow_inf_nan=False)] = 0.0
+    collipriest_a: Positive = 1.0
+    crude: Literal['sour', 'sweet'] = 'sweet'
+    h2s_ppm: Nonnegative | None = None
+
+    @model_validator(mode='after')
+    def same_checks_as_the_laws_tool(self):
+        CyclicLawSpec(**self.model_dump(), delta_k=1.0)        # the laws tool's constant checks, at a nominal ΔK
+        return self
+
+
 class GrowthSettings(BaseModel):
     """9F.5.2 crack growth law and constant-amplitude primary-load cycling (input unit convention)."""
     model_config = ConfigDict(extra='forbid')
@@ -1121,11 +1155,23 @@ class GrowthSettings(BaseModel):
     # Variable amplitude (9.5.1.1(e)): a repeated block of load steps; min_load_factor is then unused and must stay 0.
     blocks: Annotated[list[LoadStep], Field(min_length=1, max_length=500)] | None = None
     block_source: str = Field(default='', max_length=2000)
+    annex_law: AnnexGrowthLaw | None = None      # 0.99.11: any printed 9F.5 law (with custom constants); replaces law/C/n/threshold when set
+
+    @model_serializer(mode='wrap')
+    def _drop_no_annex_law(self, handler):
+        data = handler(self)
+        if self.annex_law is None:
+            data.pop('annex_law', None)
+        return data
 
     @model_validator(mode='after')
     def check_custom(self):
         if self.blocks is not None and self.min_load_factor != 0:
             raise ValueError('With a load block, give each step its own minimum factor; leave the constant-amplitude minimum load factor at 0.')
+        if self.annex_law is not None:
+            if self.preset != 'custom':
+                raise ValueError('A 9F.5 law with its own constants needs the custom crack growth data (the tabulated presets are Paris-type constants).')
+            return self
         if self.preset == 'custom' and None in (self.c, self.n):
             raise ValueError('A custom crack growth law needs C and n.')
         if self.law == 'modified_paris' and self.threshold_mode == 'none':
