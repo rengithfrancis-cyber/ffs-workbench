@@ -52,7 +52,7 @@ from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_
 from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate, IssuanceCreate
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.99.15'
+APP_VERSION = '0.99.16'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
@@ -93,6 +93,12 @@ def deployment_settings():
     return {'database': url or os.environ.get('FFS_DB_PATH', ROOT / 'data' / 'workbench.sqlite'),
             'schema': os.environ.get('FFS_DATABASE_SCHEMA') or None, 'allowed_hosts': allowed,
             'secure_cookies': os.environ.get('FFS_COOKIE_SECURE') == '1', 'mode': os.environ.get('FFS_MODE', 'local-development')}
+
+
+def datasheet_fields():
+    from .datasheet import FIELDS
+    return [{'key': k, 'label': l, 'clause': c, 'level': lv, 'choices': [list(x) for x in ch] if ch else None} for k, l, c, lv, ch in FIELDS] + \
+        [{'key': 'growth_model', 'label': 'Crack growth model and constants, accounting for the environment (when remaining life is evaluated)', 'clause': '9.3.5.3', 'level': 3, 'choices': None}]
 
 
 def create_app(db_path=None, access=None):
@@ -495,7 +501,8 @@ def create_app(db_path=None, access=None):
                 "study_options": {"version": STUDY_VERSION, "min_cases": MIN_CASES, "max_cases": MAX_CASES,
                                   "archive_version": ARCHIVE_VERSION},
                 "applicability_register": {"version": REGISTER_VERSION, "reviews": REVIEW_RULES, "declarations": DECLARATION_FIELDS, "numeric_declarations": NUMERIC_DECLARATIONS},
-                "reference_curve": [[i/100, fad_ordinate(i/100)] for i in range(101)]}
+                "reference_curve": [[i/100, fad_ordinate(i/100)] for i in range(101)],
+                "datasheet_fields": datasheet_fields()}
 
     @app.get('/api/coverage')
     def list_coverage(area: Literal['9','9A','9B','9C','9D','9E','9F'] | None = None,
@@ -775,6 +782,19 @@ def create_app(db_path=None, access=None):
     def review_flags_for(request: ReviewFlagsRequest):
         calc = validated_calculation(request.calculation)
         return {'review_flags': review_flags(calc.model_dump(), request.basis or {}), 'record_version': '1.0.0'}
+
+    @app.post('/api/datasheet')
+    def datasheet_for(request: ReviewFlagsRequest):
+        """0.99.16 (EDR-H55): the Table 9.1 datasheet completeness and the values the calculation carries."""
+        from .datasheet import calculation_rows, check as datasheet_check
+        calc = validated_calculation(request.calculation).model_dump()
+        from pydantic import ValidationError
+        from .workspace_models import AssessmentBasis
+        try:
+            basis = AssessmentBasis.model_validate(request.basis or {}).model_dump()
+        except ValidationError as exc:
+            raise HTTPException(422, str(exc.errors()[0].get('msg', exc))[:300])
+        return {**datasheet_check(calc, basis), 'from_calculation': [{'label': l, 'value': v, 'clause': c} for l, v, c in calculation_rows(calc, None, None)]}
 
     # ---- Issuance (0.99.0, review-and-issuance design §6, EDR-H39) ----
     def record_of(record_type, record_id):

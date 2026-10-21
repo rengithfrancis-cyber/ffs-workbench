@@ -1,6 +1,6 @@
 # API 579-1/ASME FFS-1:2021 Part 9 – coverage and gap analysis
 
-Generated from coverage inventory **2.0.12** (application 0.99.15, engine 0.53.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
+Generated from coverage inventory **2.0.13** (application 0.99.16, engine 0.53.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
 
 **Short answer: the workbench does not cover all of Part 9.** Annex 9E (crack opening areas) is covered completely pending review (0.98.3); the other annexes follow the [Annex 9A–9F coverage plan](ANNEX_COVERAGE_PLAN.md). It implements a source-checked Level 2 path for longitudinal cracks in cylinders, circumferential surface cracks in cylinders (KCSCCE1/2, KCSCCL1/2, as a tool and in saved assessments), the 9.5.1 remaining-life steps, cracks in spheres (tool and saved assessments), cracks in flat plates (tool and saved assessments), embedded cracks in plates, cylinders and spheres (tool and saved assessments), nozzle corner cracks (tool and saved assessments), round bars and bolts (tool and saved assessments), ring-stiffened cylinders (tool and saved assessments), fillet-weld tee-joint cracks (tool and saved assessments), the eight 9B.14 weight-function arbitrary-stress solutions (tool), cracks at holes in plates (tool), the external ring under vacuum and the sleeve/clad/tee pointer-clause guides, the Level 1 screening procedure, and selected Annex 9D/9E/9F methods. No assessment method is qualified: every implemented item is pending independent review, and the disposition is always "not evaluated".
 
@@ -20,7 +20,7 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 
 | Area | calculation | rule_check | guidance | data | verification | figure | reference |
 |---|---|---|---|---|---|---|---|
-| Part 9 body | 47 | 7 | 4 | 3 | 0 | 16 | 19 |
+| Part 9 body | 47 | 17 | 8 | 4 | 0 | 16 | 19 |
 | Annex 9A – Technical basis and validation | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | Annex 9B – Stress intensity factor solutions | 464 | 45 | 33 | 22 | 0 | 31 | 5 |
 | Annex 9C – Reference stress solutions | 299 | 38 | 33 | 4 | 0 | 1 | 4 |
@@ -32,14 +32,14 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 
 | Area | PDF pages | Items | Implemented, review pending | Partial | Mapping pending | Not implemented | Reference only |
 |---|---|---|---|---|---|---|---|
-| Part 9 body | 455–520 | 157 | 42 | 35 | 2 | 59 | 19 |
+| Part 9 body | 455–520 | 157 | 57 | 35 | 2 | 44 | 19 |
 | Annex 9A – Technical basis and validation | 521–524 | 2 | 0 | 0 | 0 | 0 | 2 |
 | Annex 9B – Stress intensity factor solutions | 525–772 | 600 | 524 | 71 | 0 | 0 | 5 |
 | Annex 9C – Reference stress solutions | 773–818 | 379 | 323 | 52 | 0 | 0 | 4 |
 | Annex 9D – Weld residual stress | 819–858 | 153 | 140 | 0 | 0 | 0 | 13 |
 | Annex 9E – Crack opening areas | 859–870 | 60 | 58 | 0 | 0 | 0 | 2 |
 | Annex 9F – Material properties and crack growth | 871–936 | 301 | 297 | 0 | 0 | 0 | 4 |
-| **All** | | **1652** | **1384** | **158** | **2** | **59** | **49** |
+| **All** | | **1652** | **1399** | **158** | **2** | **44** | **49** |
 
 ## Part 9 body: procedures
 
@@ -53,10 +53,24 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 | 9.2.4 | Assessment Procedures for Notches in Groove-Like Flaws | Implemented, review pending | A component not designed to a recognized code (9.2.1) and a notch at the base of a groove-like flaw (9.2.4, Part 12) are declared exclusions that block calculation. Independent review and engineering qualification remain. |
 | 9.3 | Data Requirements | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
 | 9.3.1 | General | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
+| 9.3.1.1 | The information required for a Level 1 Assessment is shown below: | Implemented, review pending | Completeness of the Level 1 data and of the Level 2/3 data with the uncertainty treatment of 9.3.1.2 (sensitivity, partial safety factors or probabilistic) recorded; 9.3.1.3 printed "Table 9.2" read as the Table 9.1 datasheet (EDR-H55). Documentation check, never blocking. Independent review and engineering qualification remain. |
+| 9.3.1.2 | The information required to perform a Level 2 or Level 3 Assessment is covered in paragraphs 9.3.2 | Implemented, review pending | Completeness of the Level 1 data and of the Level 2/3 data with the uncertainty treatment of 9.3.1.2 (sensitivity, partial safety factors or probabilistic) recorded; 9.3.1.3 printed "Table 9.2" read as the Table 9.1 datasheet (EDR-H55). Documentation check, never blocking. Independent review and engineering qualification remain. |
+| 9.3.1.3 | The datasheet shown in Table 9.2 should be completed before the 𝐹𝐹𝐹𝐹𝐹𝐹 Assessment is started. This | Implemented, review pending | Completeness of the Level 1 data and of the Level 2/3 data with the uncertainty treatment of 9.3.1.2 (sensitivity, partial safety factors or probabilistic) recorded; 9.3.1.3 printed "Table 9.2" read as the Table 9.1 datasheet (EDR-H55). Documentation check, never blocking. Independent review and engineering qualification remain. |
 | 9.3.2 | Original Equipment Design Data | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
+| 9.3.2.1 | An overview of the original equipment data required for an assessment is provided in Part 2, paragraph | Implemented, review pending | Design data (code, material specifications, MAWP, design conditions; geometry from the calculation and the solution route) and the five history determinations of 9.3.3.2(a)–(e) recorded; Part 2 (2.3.1, 2.3.2) itself is not reproduced. Independent review and engineering qualification remain. |
+| 9.3.2.2 | Equipment data is required to compute the stress intensity factor and reference stress solution based | Implemented, review pending | Design data (code, material specifications, MAWP, design conditions; geometry from the calculation and the solution route) and the five history determinations of 9.3.3.2(a)–(e) recorded; Part 2 (2.3.1, 2.3.2) itself is not reproduced. Independent review and engineering qualification remain. |
 | 9.3.3 | Maintenance and Operating History | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
+| 9.3.3.1 | An overview of the maintenance and operating history required for an assessment is provided in Part 2, | Implemented, review pending | Design data (code, material specifications, MAWP, design conditions; geometry from the calculation and the solution route) and the five history determinations of 9.3.3.2(a)–(e) recorded; Part 2 (2.3.1, 2.3.2) itself is not reproduced. Independent review and engineering qualification remain. |
+| 9.3.3.2 | Maintenance and operational input should be provided by personnel familiar with the operational and | Implemented, review pending | Design data (code, material specifications, MAWP, design conditions; geometry from the calculation and the solution route) and the five history determinations of 9.3.3.2(a)–(e) recorded; Part 2 (2.3.1, 2.3.2) itself is not reproduced. Independent review and engineering qualification remain. |
 | 9.3.4 | Required Data/Measurements for an FFS Assessment – Loads and Stresses | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
+| 9.3.4.1 | Load Cases | Implemented, review pending | Load cases with pressure and temperature run in the engine (load cases, 0.87.0); the stress computation method, linearization per VIII-2 Part 5, elastic-plastic use only for a flaw after loading and joint efficiency 1.0 (9.3.4.2(b)–(e)) and the classification of secondary stresses (9.3.4.3(b)) are recorded, with notes when a choice departs from the clause. Primary, secondary and residual inputs remain separate in the engine. Independent review and engineering qualification remain. |
+| 9.3.4.2 | Stress Computation | Implemented, review pending | Load cases with pressure and temperature run in the engine (load cases, 0.87.0); the stress computation method, linearization per VIII-2 Part 5, elastic-plastic use only for a flaw after loading and joint efficiency 1.0 (9.3.4.2(b)–(e)) and the classification of secondary stresses (9.3.4.3(b)) are recorded, with notes when a choice departs from the clause. Primary, secondary and residual inputs remain separate in the engine. Independent review and engineering qualification remain. |
+| 9.3.4.3 | Stress Classification | Implemented, review pending | Load cases with pressure and temperature run in the engine (load cases, 0.87.0); the stress computation method, linearization per VIII-2 Part 5, elastic-plastic use only for a flaw after loading and joint efficiency 1.0 (9.3.4.2(b)–(e)) and the classification of secondary stresses (9.3.4.3(b)) are recorded, with notes when a choice departs from the clause. Primary, secondary and residual inputs remain separate in the engine. Independent review and engineering qualification remain. |
 | 9.3.5 | Required Data/Measurements for an FFS Assessment – Material Properties | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
+| 9.3.5.1 | Material Yield and Tensile Strength | Implemented, review pending | Strength basis with the residual-stress yield basis of 9.3.5.1(b) checked, strength adjustments, toughness basis and degradation, the growth model required when remaining life is evaluated, and the source of physical constants. Annex 2E is not reproduced. Independent review and engineering qualification remain. |
+| 9.3.5.2 | Material Fracture Toughness | Implemented, review pending | Strength basis with the residual-stress yield basis of 9.3.5.1(b) checked, strength adjustments, toughness basis and degradation, the growth model required when remaining life is evaluated, and the source of physical constants. Annex 2E is not reproduced. Independent review and engineering qualification remain. |
+| 9.3.5.3 | Crack Growth Model | Implemented, review pending | Strength basis with the residual-stress yield basis of 9.3.5.1(b) checked, strength adjustments, toughness basis and degradation, the growth model required when remaining life is evaluated, and the source of physical constants. Annex 2E is not reproduced. Independent review and engineering qualification remain. |
+| 9.3.5.4 | Material Physical Constants | Implemented, review pending | Strength basis with the residual-stress yield basis of 9.3.5.1(b) checked, strength adjustments, toughness basis and degradation, the growth model required when remaining life is evaluated, and the source of physical constants. Annex 2E is not reproduced. Independent review and engineering qualification remain. |
 | 9.3.6 | Required Data/Measurements for an FFS Assessment – Flaw Characterization | Partial | Single surface flaw: length (9.3.6.2), depth (9.3.6.3) and deep-flaw recategorization guidance (9.3.6.6). Multiple-flaw interaction, branched networks and embedded flaws remain. |
 | 9.3.6.2 | Characterization of Flaw Length | Partial | Option 1 and Option 2 (Eqs. 9.1-9.4) for a single flaw; branched-network rectangle remains a user step. |
 | 9.3.6.3 | Characterization of Flaw Depth | Partial | Measured, oblique (Eqs. 9.6/9.7) and default surface depth (Eq. 9.5); through-wall default is identified but its solutions are not implemented. |
@@ -168,7 +182,7 @@ Each crack geometry needs a K solution (9B) and its paired reference-stress solu
 | Area | Item | Title | Status |
 |---|---|---|---|
 | 9 | Figure 9.19 | . | Implemented, review pending |
-| 9 | Table 9.1 | Data Required for the Assessment of a Crack-Like Flaw | Not implemented |
+| 9 | Table 9.1 | Data Required for the Assessment of a Crack-Like Flaw | Implemented, review pending |
 | 9 | Table 9.2 | Reference Temperature for Use in a Level 1 Assessment | Implemented, review pending |
 | 9 | Table 9.2M | Reference Temperature for Use in a Level 1 Assessment | Implemented, review pending |
 | 9 | Table 9.3 | Plasticity Interaction Factor – Parameter 𝛏𝛏 as a Function of 𝐋𝐋𝐫𝐫 | Implemented, review pending |

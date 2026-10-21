@@ -999,3 +999,26 @@ declare('clause', ['9.2.2'], 'rule_check', ['backend/ffs/applicability.py', 'bac
 declare('clause', ['9.2.3'], 'rule_check', _AP, [_SC + 'test_level_3_indicated_by_gradients', _SC + 'test_growing_flaw_goes_to_level_3_with_remaining_life'],
         'Level 3 is indicated by growth or a remaining-life evaluation (b), declared gradients (c) or a failed 9.2.2(a)–(c) condition, and is satisfied by the '
         'Level 3 record; (a) advanced stress analysis is the engineer\'s judgement. ' + _P9_REVIEW)
+
+# Data requirements and the Table 9.1 datasheet (0.99.16, EDR-H55): 9.3.1–9.3.5.
+_DS = 'tests/test_datasheet.py::'
+_DSF = ['backend/datasheet.py', 'backend/workspace_models.py', 'backend/engineering_report.py']
+declare('table', ['9.1'], 'data', _DSF, [_DS + 'DatasheetModelTests::test_basis_shape_and_validation', _DS + 'DatasheetWorkflowTests::test_api_draft_run_and_report'],
+        'The Level 1 and Level 2 items are recorded with the assessment basis; values the calculation carries are shown from it; completeness by level '
+        'in the API, the Basis tab and the engineering report. ' + _P9_REVIEW)
+declare('clause', ['9.3.1.1', '9.3.1.2', '9.3.1.3'], 'rule_check', _DSF,
+        [_DS + 'DatasheetModelTests::test_completeness_by_level_and_conditions', _DS + 'DatasheetWorkflowTests::test_api_draft_run_and_report'],
+        'Completeness of the Level 1 data and of the Level 2/3 data with the uncertainty treatment of 9.3.1.2 (sensitivity, partial safety factors '
+        'or probabilistic) recorded; 9.3.1.3 printed "Table 9.2" read as the Table 9.1 datasheet (EDR-H55). Documentation check, never blocking. ' + _P9_REVIEW)
+declare('clause', ['9.3.2.1', '9.3.2.2', '9.3.3.1', '9.3.3.2'], 'guidance', _DSF, [_DS + 'DatasheetModelTests::test_completeness_by_level_and_conditions'],
+        'Design data (code, material specifications, MAWP, design conditions; geometry from the calculation and the solution route) and the five '
+        'history determinations of 9.3.3.2(a)–(e) recorded; Part 2 (2.3.1, 2.3.2) itself is not reproduced. ' + _P9_REVIEW)
+declare('clause', ['9.3.4.1', '9.3.4.2', '9.3.4.3'], 'rule_check', _DSF + ['backend/ffs/engine.py'],
+        [_DS + 'DatasheetModelTests::test_completeness_by_level_and_conditions'],
+        'Load cases with pressure and temperature run in the engine (load cases, 0.87.0); the stress computation method, linearization per VIII-2 Part 5, '
+        'elastic-plastic use only for a flaw after loading and joint efficiency 1.0 (9.3.4.2(b)–(e)) and the classification of secondary stresses (9.3.4.3(b)) '
+        'are recorded, with notes when a choice departs from the clause. Primary, secondary and residual inputs remain separate in the engine. ' + _P9_REVIEW)
+declare('clause', ['9.3.5.1', '9.3.5.2', '9.3.5.3', '9.3.5.4'], 'rule_check', _DSF,
+        [_DS + 'DatasheetModelTests::test_completeness_by_level_and_conditions'],
+        'Strength basis with the residual-stress yield basis of 9.3.5.1(b) checked, strength adjustments, toughness basis and degradation, the growth model '
+        'required when remaining life is evaluated, and the source of physical constants. Annex 2E is not reproduced. ' + _P9_REVIEW)

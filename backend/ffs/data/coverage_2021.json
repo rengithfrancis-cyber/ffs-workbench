@@ -1,7 +1,7 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "2.0.12",
-  "application_version": "0.99.15",
+  "version": "2.0.13",
+  "application_version": "0.99.16",
   "engine_version": "0.53.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
@@ -50,18 +50,18 @@
       },
       "statuses": {
         "reference_only": 19,
-        "implemented_pending_review": 42,
-        "not_implemented": 59,
+        "implemented_pending_review": 57,
         "partial": 35,
+        "not_implemented": 44,
         "mapping_pending": 2
       },
       "coverage_modes": {
         "reference": 19,
-        "guidance": 4,
-        "rule_check": 7,
+        "guidance": 8,
+        "rule_check": 17,
         "calculation": 47,
         "figure": 16,
-        "data": 3
+        "data": 4
       }
     },
     "9A": {
@@ -1404,10 +1404,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Completeness of the Level 1 data and of the Level 2/3 data with the uncertainty treatment of 9.3.1.2 (sensitivity, partial safety factors or probabilistic) recorded; 9.3.1.3 printed \"Table 9.2\" read as the Table 9.1 datasheet (EDR-H55). Documentation check, never blocking. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/datasheet.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1416,7 +1420,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_datasheet.py::DatasheetModelTests::test_completeness_by_level_and_conditions",
+        "tests/test_datasheet.py::DatasheetWorkflowTests::test_api_draft_run_and_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1433,10 +1441,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Completeness of the Level 1 data and of the Level 2/3 data with the uncertainty treatment of 9.3.1.2 (sensitivity, partial safety factors or probabilistic) recorded; 9.3.1.3 printed \"Table 9.2\" read as the Table 9.1 datasheet (EDR-H55). Documentation check, never blocking. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/datasheet.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1445,7 +1457,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_datasheet.py::DatasheetModelTests::test_completeness_by_level_and_conditions",
+        "tests/test_datasheet.py::DatasheetWorkflowTests::test_api_draft_run_and_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1462,10 +1478,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Completeness of the Level 1 data and of the Level 2/3 data with the uncertainty treatment of 9.3.1.2 (sensitivity, partial safety factors or probabilistic) recorded; 9.3.1.3 printed \"Table 9.2\" read as the Table 9.1 datasheet (EDR-H55). Documentation check, never blocking. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/datasheet.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1474,7 +1494,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_datasheet.py::DatasheetModelTests::test_completeness_by_level_and_conditions",
+        "tests/test_datasheet.py::DatasheetWorkflowTests::test_api_draft_run_and_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1525,10 +1549,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Design data (code, material specifications, MAWP, design conditions; geometry from the calculation and the solution route) and the five history determinations of 9.3.3.2(a)–(e) recorded; Part 2 (2.3.1, 2.3.2) itself is not reproduced. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/datasheet.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1537,7 +1565,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_datasheet.py::DatasheetModelTests::test_completeness_by_level_and_conditions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1554,10 +1585,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Design data (code, material specifications, MAWP, design conditions; geometry from the calculation and the solution route) and the five history determinations of 9.3.3.2(a)–(e) recorded; Part 2 (2.3.1, 2.3.2) itself is not reproduced. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/datasheet.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1566,7 +1601,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_datasheet.py::DatasheetModelTests::test_completeness_by_level_and_conditions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1617,10 +1655,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Design data (code, material specifications, MAWP, design conditions; geometry from the calculation and the solution route) and the five history determinations of 9.3.3.2(a)–(e) recorded; Part 2 (2.3.1, 2.3.2) itself is not reproduced. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/datasheet.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1629,7 +1671,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_datasheet.py::DatasheetModelTests::test_completeness_by_level_and_conditions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1646,10 +1691,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Design data (code, material specifications, MAWP, design conditions; geometry from the calculation and the solution route) and the five history determinations of 9.3.3.2(a)–(e) recorded; Part 2 (2.3.1, 2.3.2) itself is not reproduced. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/datasheet.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1658,7 +1707,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_datasheet.py::DatasheetModelTests::test_completeness_by_level_and_conditions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1709,10 +1761,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Load cases with pressure and temperature run in the engine (load cases, 0.87.0); the stress computation method, linearization per VIII-2 Part 5, elastic-plastic use only for a flaw after loading and joint efficiency 1.0 (9.3.4.2(b)–(e)) and the classification of secondary stresses (9.3.4.3(b)) are recorded, with notes when a choice departs from the clause. Primary, secondary and residual inputs remain separate in the engine. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/datasheet.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py",
+        "backend/ffs/engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1721,7 +1778,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_datasheet.py::DatasheetModelTests::test_completeness_by_level_and_conditions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1738,10 +1798,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Load cases with pressure and temperature run in the engine (load cases, 0.87.0); the stress computation method, linearization per VIII-2 Part 5, elastic-plastic use only for a flaw after loading and joint efficiency 1.0 (9.3.4.2(b)–(e)) and the classification of secondary stresses (9.3.4.3(b)) are recorded, with notes when a choice departs from the clause. Primary, secondary and residual inputs remain separate in the engine. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/datasheet.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py",
+        "backend/ffs/engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1750,7 +1815,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_datasheet.py::DatasheetModelTests::test_completeness_by_level_and_conditions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1767,10 +1835,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Load cases with pressure and temperature run in the engine (load cases, 0.87.0); the stress computation method, linearization per VIII-2 Part 5, elastic-plastic use only for a flaw after loading and joint efficiency 1.0 (9.3.4.2(b)–(e)) and the classification of secondary stresses (9.3.4.3(b)) are recorded, with notes when a choice departs from the clause. Primary, secondary and residual inputs remain separate in the engine. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/datasheet.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py",
+        "backend/ffs/engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1779,7 +1852,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_datasheet.py::DatasheetModelTests::test_completeness_by_level_and_conditions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1830,10 +1906,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Strength basis with the residual-stress yield basis of 9.3.5.1(b) checked, strength adjustments, toughness basis and degradation, the growth model required when remaining life is evaluated, and the source of physical constants. Annex 2E is not reproduced. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/datasheet.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1842,7 +1922,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_datasheet.py::DatasheetModelTests::test_completeness_by_level_and_conditions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1859,10 +1942,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Strength basis with the residual-stress yield basis of 9.3.5.1(b) checked, strength adjustments, toughness basis and degradation, the growth model required when remaining life is evaluated, and the source of physical constants. Annex 2E is not reproduced. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/datasheet.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1871,7 +1958,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_datasheet.py::DatasheetModelTests::test_completeness_by_level_and_conditions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1888,10 +1978,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Strength basis with the residual-stress yield basis of 9.3.5.1(b) checked, strength adjustments, toughness basis and degradation, the growth model required when remaining life is evaluated, and the source of physical constants. Annex 2E is not reproduced. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/datasheet.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1900,7 +1994,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_datasheet.py::DatasheetModelTests::test_completeness_by_level_and_conditions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1917,10 +2014,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Strength basis with the residual-stress yield basis of 9.3.5.1(b) checked, strength adjustments, toughness basis and degradation, the growth model required when remaining life is evaluated, and the source of physical constants. Annex 2E is not reproduced. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/datasheet.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1929,7 +2030,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_datasheet.py::DatasheetModelTests::test_completeness_by_level_and_conditions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -4774,10 +4878,14 @@
       "parent_clause": "9.11",
       "located_by": "body",
       "work_package": "P9-ELIGIBILITY",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The Level 1 and Level 2 items are recorded with the assessment basis; values the calculation carries are shown from it; completeness by level in the API, the Basis tab and the engineering report. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/datasheet.py",
+        "backend/workspace_models.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -4786,7 +4894,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "data",
+      "validation_evidence": [
+        "tests/test_datasheet.py::DatasheetModelTests::test_basis_shape_and_validation",
+        "tests/test_datasheet.py::DatasheetWorkflowTests::test_api_draft_run_and_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]

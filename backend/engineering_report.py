@@ -27,7 +27,7 @@ from .review_flags import review_flags
 from .comments import appendix_html as comments_appendix, threads as comment_threads
 from .reviews import label as review_label, mark as review_mark, unreviewed as review_unreviewed
 
-ENGINEERING_REPORT_VERSION = '2.33.0'  # 2.33.0: Part 9 scope and basis band (0.99.15); 2.32.0: Eq. 9.23 FAD option and the Figure 9.20(a) tearing locus (0.99.14); 2.31.0: through-wall flaws in every representation never format the blank depth (KCTCC1/2, KPHTC1/2) and the Method D extension row (0.99.12, Codex R-26/R-27); 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
+ENGINEERING_REPORT_VERSION = '2.34.0'  # 2.34.0: Table 9.1 datasheet and 9.3 data-requirements band (0.99.16); 2.33.0: Part 9 scope and basis band (0.99.15); 2.32.0: Eq. 9.23 FAD option and the Figure 9.20(a) tearing locus (0.99.14); 2.31.0: through-wall flaws in every representation never format the blank depth (KCTCC1/2, KPHTC1/2) and the Method D extension row (0.99.12, Codex R-26/R-27); 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
 TOLERANCE = 1e-6
 
 # Page geometry (CSS px at 96 dpi): letter, 0.5 in margins → 7.5 in × 10 in printable.
@@ -3133,6 +3133,25 @@ def part9_scope_blocks(result):
     return [band('Part 9 Scope and Basis (9.1, 9.2)', rows)]
 
 
+def datasheet_blocks(record):
+    """0.99.16 (EDR-H55): the Table 9.1 datasheet and the 9.3 data requirements, with the completeness for the assessment level."""
+    from .datasheet import calculation_rows, check as datasheet_check
+    request = record.get('request') or {}
+    chk = datasheet_check(request, (record.get('context') or {}).get('basis') or {})
+    if not chk['recorded']:
+        return [band('Datasheet (Table 9.1) and Data Requirements (9.3)',
+                     [('Datasheet', '<span class="na">Not recorded with this assessment</span> — 9.3.1.3 asks for it before the assessment is started.')])]
+    rows = [('__sub__', 'From the calculation')]
+    rows += [(text(l), text(str(v)) + f' <i>({text(c)})</i>') for l, v, c in calculation_rows(request, record.get('result'), None)]
+    rows += [('__sub__', 'Recorded')]
+    rows += [(text(e['label']), text(str(e['value'])) + f' <i>({text(e["clause"])})</i>') for e in chk['entered']]
+    rows.append(('Completeness for Level ' + str(chk['level']), '<span class="ok">Complete</span>' if chk['complete'] else
+                 '<span class="warn">' + str(len(chk['missing'])) + ' missing</span> — ' + '; '.join(text(m['label']) for m in chk['missing'])))
+    for n in chk['notes']:
+        rows.append(('Note', '<span class="warn">' + text(n) + '</span>'))
+    return [band('Datasheet (Table 9.1) and Data Requirements (9.3)', rows)]
+
+
 def flaw_blocks(record, *, studies_link=None, prototype=False):
     request, result = record['request'], record['result']
     u = units(request)
@@ -3144,6 +3163,7 @@ def flaw_blocks(record, *, studies_link=None, prototype=False):
                figure_block(f'Flaw Geometry — Figure {text(sel["figure_figure"])}', figure['svg'], text(caption(sel)), 520*330/560, cls='flaw'),
                summary(record, u, studies_link)]
     blocks += part9_scope_blocks(result)
+    blocks += datasheet_blocks(record)
     component = result.get('component')
     if component:
         blocks += component_blocks(component, u)

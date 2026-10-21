@@ -27,6 +27,19 @@ class ProcedureConfirmation(BaseModel):
     note: Annotated[str, StringConstraints(strip_whitespace=True, max_length=2000)] = ''
 
 
+def _datasheet_model():
+    """0.99.16 (EDR-H55): the Table 9.1 datasheet and the 9.3 data requirements (backend/datasheet.py names the fields)."""
+    from pydantic import create_model
+    from .datasheet import FIELDS
+    fields = {key: ((Literal[tuple(c for c, _ in choices)] | None) if choices else Text, None if choices else '') for key, _, _, _, choices in FIELDS}
+    fields['growth_model'] = (Text, '')
+    model = create_model('Table91Datasheet', __config__=ConfigDict(extra='forbid'), **fields)
+    return model
+
+
+Table91Datasheet = _datasheet_model()
+
+
 class AssessmentBasis(BaseModel):
     model_config = ConfigDict(extra="forbid")
     equipment_tag: str = Field(default="", max_length=120)
@@ -39,13 +52,23 @@ class AssessmentBasis(BaseModel):
     inspection_source: Text = ""
     applicability_notes: Text = ""
     procedure: dict[Annotated[str, StringConstraints(pattern=r'^[a-z0-9_-]{1,40}$')], ProcedureConfirmation] = Field(default_factory=dict, max_length=30)
+    datasheet: Table91Datasheet | None = None      # 0.99.16 (EDR-H55)
 
     @model_serializer(mode='wrap')
     def _without_empty_procedure(self, handler):
-        # Bases without company checklist confirmations keep their earlier shape.
+        # Bases without company checklist confirmations (or a datasheet) keep their earlier shape; a datasheet keeps only its entries.
         data = handler(self)
         if not data.get('procedure'):
             data.pop('procedure', None)
+        ds = data.get('datasheet')
+        if ds is not None:
+            ds = {k: v for k, v in ds.items() if v not in (None, '')}
+            if ds:
+                data['datasheet'] = ds
+            else:
+                data.pop('datasheet')
+        else:
+            data.pop('datasheet', None)
         return data
 
 
