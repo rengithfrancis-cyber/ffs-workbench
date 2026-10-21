@@ -2890,13 +2890,21 @@ function crackTypeView() {
   <p id="crack-type-note" class="field-help">${tw?`Through-wall longitudinal crack of half-length c: K and FAD at the inside surface (shown as base) and outside surface (shown as edge), reference stress Eq. 9C.47 with Mt (Eq. 9C.8). ${state.example.method==='KCSCLE1'?'Pressure form Eq. 9B.159.':'Membrane and bending equivalents of the primary polynomial (Eqs. 9B.4/9B.5) with crack-face pressure, Eq. 9B.157.'} The depth a and the A0/A1 coefficient source are not used.${recategorizedHalfLength()!=null?` <button type="button" id="use-ct" class="button quiet">Use recategorized c = ${fmt(recategorizedHalfLength(),4)} (Eq. 9.10)</button>`:''}`:'Surface crack of depth a and half-length c. Select through-wall for a flaw that penetrates the wall or is recategorized under 9.3.6.6.'}</p>`;
 }
 function lbbOptionsView() {
-  if(altCrack()||outsideReproduction()||state.crackType==='through_wall'||state.crackLength==='infinite')return '';
+  // 0.99.20 (EDR-H59): also a semi-elliptical circumferential surface flaw without the σ5/σ6 moments.
+  const circOk=isCirc()&&state.circumferential?.shape==='semi_elliptical';
+  if((altCrack()&&!circOk)||outsideReproduction()||state.crackType==='through_wall'||state.crackLength==='infinite')return '';
   const o=state.lbbOptions,u=units(),area=(state.inputs.unit_system==='SI'?'mm':'in')+'²';
   return `<div class="card" id="lbb-options"><div class="card-head"><h2>Leak-before-break · 9.5.2</h2><label class="inline-check"><input id="lbb-enabled" type="checkbox" ${o?'checked':''}> Include</label></div>${o?`<div class="card-body basis-form"><p class="plain-note">Adds the 9.5.2 numerical steps to this assessment: the Eq. 9.21 LBB flaw (2c + 2t) as a through-wall crack, the critical through-wall length on the FAD and the leak area from the Annex 9E.2.1 crack opening area. STEP 1 is this assessment's FAD result; it needs the current-input FAD with automatic Table 9.3 ξ. Leak rate, detectability and the 9.5.2.2 limitations are not evaluated.</p><div class="field-grid">
     <div><label for="lbb-opt-modulus">Elastic modulus, E (${esc(u.stress)}) · typical carbon steel, edit for your material</label><input id="lbb-opt-modulus" data-lbb-opt="modulus" type="number" step="any" value="${o.modulus??''}"></div>
     <div><label for="lbb-opt-detectable_area">Detectable leak area (optional, ${esc(area)})</label><input id="lbb-opt-detectable_area" data-lbb-opt="detectable_area" type="number" step="any" value="${o.detectable_area??''}"></div>
     <div class="wide"><label for="lbb-opt-detectable_area_source">Detection basis</label><input id="lbb-opt-detectable_area_source" data-lbb-opt="detectable_area_source" maxlength="2000" value="${esc(o.detectable_area_source||'')}"></div>
-    <div class="wide"><label class="inline-check" for="lbb-opt-use_plasticity"><input id="lbb-opt-use_plasticity" type="checkbox" ${o.use_plasticity!==false?'checked':''}> Apply the 9E.2.4 plasticity correction at the through-wall Lr</label></div></div></div>`:'<div class="empty-result">Not included in this assessment.</div>'}</div>`;
+    <div class="wide"><label class="inline-check" for="lbb-opt-use_plasticity"><input id="lbb-opt-use_plasticity" type="checkbox" ${o.use_plasticity!==false?'checked':''}> Apply the 9E.2.4 plasticity correction at the through-wall Lr</label></div>
+    ${[['detectable','9.5.2.2(a) Leak readily detectable'],['no_stress_concentration','9.5.2.2(b) Not near a stress concentration or high residual stress'],['growth_rate_not_high','9.5.2.2(c) Growth rate not potentially high'],['consequences_acceptable','9.5.2.2(d) Consequences of a leak acceptable']].map(([k,l])=>`<div><label for="lbb-lim-${k}">${esc(l)}</label><select id="lbb-lim-${k}" data-lbb-lim="${k}">${[['unknown','Not declared'],['met','Met'],['not_met','Not met']].map(([v,t])=>`<option value="${v}" ${(o.limitations?.[k]||'unknown')===v?'selected':''}>${t}</option>`).join('')}</select></div>`).join('')}
+    <div><label for="lbb-opt-leak_rate">Leak rate at the critical size (9.5.2.6, optional)</label><input id="lbb-opt-leak_rate" data-lbb-opt="leak_rate" type="number" step="any" value="${o.leak_rate??''}"></div>
+    <div><label for="lbb-opt-detectable_leak_rate">Detectable leak rate</label><input id="lbb-opt-detectable_leak_rate" data-lbb-opt="detectable_leak_rate" type="number" step="any" value="${o.detectable_leak_rate??''}"></div>
+    <div><label for="lbb-opt-leak_rate_unit">Leak-rate unit</label><input id="lbb-opt-leak_rate_unit" data-lbb-opt="leak_rate_unit" maxlength="40" value="${esc(o.leak_rate_unit||'')}"></div>
+    <div class="wide"><label for="lbb-opt-leak_rate_basis">Leak-rate model and reference (Annex 9A [18], [32] or other)</label><input id="lbb-opt-leak_rate_basis" data-lbb-opt="leak_rate_basis" maxlength="2000" value="${esc(o.leak_rate_basis||'')}"></div>
+    <div class="wide"><label for="lbb-opt-detection_basis">Monitoring and leak-detection capability for the critical leak length (9.5.2.7)</label><input id="lbb-opt-detection_basis" data-lbb-opt="detection_basis" maxlength="2000" value="${esc(o.detection_basis||'')}"></div></div></div>`:'<div class="empty-result">Not included in this assessment.</div>'}</div>`;
 }
 // Annex 2C cylinder values and Part 3 brittle fracture steps (optional `component` block of the request).
 function defaultComponent(){
@@ -3310,6 +3318,7 @@ function bindMethod() {
   if($('#use-ct'))$('#use-ct').onclick=()=>{state.inputs.half_length=recategorizedHalfLength();invalidate();render();status('Recategorized through-wall half-length applied to c (Eq. 9.10)');};
   if($('#lbb-enabled'))$('#lbb-enabled').onchange=e=>{state.lbbOptions=e.target.checked?{modulus:typicalModulus(state.inputs.unit_system),use_plasticity:true,detectable_area:null,detectable_area_source:''}:null;if(e.target.checked&&state.fad)state.fad.interaction_mode='table_9_3';invalidate();render();};
   document.querySelectorAll('[data-lbb-opt]').forEach(el=>el.oninput=()=>{const k=el.dataset.lbbOpt;state.lbbOptions[k]=el.type==='number'?(el.value===''?null:Number(el.value)):el.value;invalidate();});
+  document.querySelectorAll('[data-lbb-lim]').forEach(el=>el.onchange=()=>{const k=el.dataset.lbbLim;state.lbbOptions.limitations=state.lbbOptions.limitations||{};if(el.value==='unknown')delete state.lbbOptions.limitations[k];else state.lbbOptions.limitations[k]=el.value;if(!Object.keys(state.lbbOptions.limitations).length)delete state.lbbOptions.limitations;invalidate();});
   if($('#lbb-opt-use_plasticity'))$('#lbb-opt-use_plasticity').onchange=e=>{state.lbbOptions.use_plasticity=e.target.checked;invalidate();};
   if($('#crack-length'))$('#crack-length').onchange=e=>{
     state.crackLength=e.target.value;
@@ -3948,7 +3957,7 @@ function rlPayload() {
   const law=time?{equation:f.mechanism==='hac'?'9F.174':f.equation,d:f.d,n:f.tn??0,k_threshold:f.k_threshold??0,...(f.k_upper?{k_upper:f.k_upper}:{}),elapsed_hours:f.elapsed_hours??0,sustained_load_factor:f.sustained_load_factor??1}:null;
   return {mechanism:f.mechanism,...(growth?{growth}:{}),...(law?{time_law:law}:{}),...(cyclic&&f.scc_term?{cycle_period_hours:f.cycle_period_hours}:{}),
     ...(!cyclic?{target_hours:f.target_hours,...(f.required_hours?{required_hours:f.required_hours}:{}),life_margin:f.life_margin??1}:{}),
-    data_basis:f.data_basis,environment:f.environment,remediation:f.remediation||'',future_conditions:f.future_conditions||'',monitoring:f.monitoring||''};
+    data_basis:f.data_basis,environment:f.environment,remediation:f.remediation||'',future_conditions:f.future_conditions||'',monitoring:f.monitoring||'',...(f.conditions&&Object.keys(f.conditions).length?{conditions:clone(f.conditions)}:{})};
 }
 function convertRemainingLife(toSI) {
   const f=state.remainingLife;if(!f)return;
@@ -3975,7 +3984,7 @@ function remainingLifeView() {
       ${num('k_threshold',hac?'Threshold Kth':'Threshold Kth (K_ISCC)',k)}${num('k_upper',hac?'KIC-H (toughness in hydrogen)':'KIC (blank: the assessment Kmat)',k)}${eq==='9F.172'?num('elapsed_hours','Time in service at the start, t0','h'):''}
       ${cyclic?num('cycle_period_hours','Duration of one load cycle','h'):`${num('sustained_load_factor','Sustained primary-load factor (0–1)','')}${num('target_hours','Target period','h')}${num('required_hours','Required operating period (STEP 6)','h')}${num('life_margin','In-service margin factor (≥ 1)','')}`}`:''}
     ${txt('data_basis','STEP 2 · growth model and data source (test standard, material, conditions)')}${txt('environment','STEP 2 · service environment (process fluid, temperature, upsets)')}
-    ${txt('remediation','STEP 1 · remedial measures considered (9.6)')}${txt('future_conditions','STEP 3 · future operating conditions considered (normal, start-up, upset, shutdown)')}${txt('monitoring','STEP 6(2)/STEP 7 · monitoring and next inspection plan')}</div>
+    ${txt('remediation','STEP 1 · remedial measures considered (9.6)')}${txt('future_conditions','STEP 3 · future operating conditions considered (normal, start-up, upset, shutdown)')}${txt('monitoring','STEP 6(2)/STEP 7 · monitoring and next inspection plan')}${[['monitored','STEP 6(2) growth monitored by a validated technique'],['observed_rate_below','STEP 6(3) observed rate below the predicted rate'],['upsets_avoidable','STEP 6(4) upset conditions avoidable'],['lbb_if_through_wall','STEP 6(5) LBB satisfied if the limiting flaw is through-wall']].map(([k,l])=>`<div><label for="rl-cond-${k}">${esc(l)}</label><select id="rl-cond-${k}" data-rl-cond="${k}">${[['unknown','Not declared'],['met','Met'],['not_met','Not met'],...(k==='lbb_if_through_wall'?[['not_applicable','Not applicable']]:[])].map(([v,t])=>`<option value="${v}" ${(f.conditions?.[k]||'unknown')===v?'selected':''}>${t}</option>`).join('')}</select></div>`).join('')}</div>
     <div class="method-actions"><button type="button" id="rl-run" class="button primary">Run assessment with remaining life</button></div></div></div>
     <div class="column-stack">${remainingLifeResult()}</div></div>`;
 }
@@ -3996,7 +4005,7 @@ function remainingLifeResult() {
     <tr><td>STEP 2 · model and data</td><td>${esc(s.step_2.mechanism)} (${esc(s.step_2.clauses)}) · ${esc(s.step_2.data_basis)} · ${esc(s.step_2.environment)}</td></tr>
     <tr><td>STEP 3 · operating conditions</td><td>${esc(s.step_3.future_conditions)} · ${esc(s.step_3.loading)}</td></tr>
     <tr><td>STEPS 4–5 · growth and FAD</td><td>${esc(s.step_4.note)} ${esc(s.step_5.basis)}</td></tr>
-    <tr><td>STEP 6 · remaining life</td><td>${fmt(s6.life,0)} ${esc(rl.life_unit)} · not evaluated: ${s6.conditions_not_evaluated.map(esc).join(' ')}</td></tr>
+    <tr><td>STEP 6 · remaining life</td><td>${fmt(s6.life,0)} ${esc(rl.life_unit)} · conditions: ${(s6.conditions||s6.conditions_not_evaluated||[]).map(c=>typeof c==='string'?esc(c):`${esc(c.statement)} (${esc(c.status.replaceAll('_',' '))})`).join(' ')}</td></tr>
     <tr><td>STEP 7 · next inspection</td><td>${esc(s.step_7.note)}</td></tr></tbody></table></div><div class="source-note">${rl.notes.map(esc).join(' ')} Disposition: not evaluated.</div></div>`;
 }
 function bindRemainingLife() {
@@ -4007,6 +4016,7 @@ function bindRemainingLife() {
   document.querySelectorAll('[data-rl-select]').forEach(el=>el.onchange=()=>{f[el.dataset.rlSelect]=el.value;if(el.dataset.rlSelect==='mechanism'&&el.value==='corrosion_fatigue'&&f.law==='paris')f.threshold_mode='none';invalidate();render();});
   document.querySelectorAll('[data-rl]').forEach(el=>el.oninput=()=>{f[el.dataset.rl]=el.value===''?null:Number(el.value);invalidate();});
   document.querySelectorAll('[data-rl-text]').forEach(el=>el.oninput=()=>{f[el.dataset.rlText]=el.value;invalidate();});
+  document.querySelectorAll('[data-rl-cond]').forEach(el=>el.onchange=()=>{f.conditions=f.conditions||{};if(el.value==='unknown')delete f.conditions[el.dataset.rlCond];else f.conditions[el.dataset.rlCond]=el.value;if(!Object.keys(f.conditions).length)f.conditions=null;invalidate();});
   if($('#rl-scc_term'))$('#rl-scc_term').onchange=e=>{f.scc_term=e.target.checked;invalidate();render();};
   $('#rl-run').onclick=()=>{if(!f.enabled){f.enabled=true;if(state.fad)state.fad.interaction_mode='table_9_3';else state.fad={...defaultFad(),interaction_mode:'table_9_3'};if(state.coefficients.mode!=='table_9b'&&!state.circumferential&&!state.sphere&&!state.plate&&!state.embedded&&!state.nozzle&&!state.bar&&!state.ring&&!state.fillet&&state.crackLength==='finite')state.coefficients={mode:'table_9b'};}run();};
 }
@@ -4016,7 +4026,7 @@ function remainingLifeCard() {
   return `<div class="card" id="rl-card-summary"><div class="card-head"><h2>Remaining life · 9.5.1</h2><span class="chip amber">NOT EVALUATED</span></div><div class="card-body"><p class="plain-note">${esc(rl.mechanism_name)}: ${fmt(s6.life,0)} ${esc(rl.life_unit)} to the limiting size (${esc(s6.status.replaceAll('_',' '))}). Details in the Remaining life tab.</p></div></div>`;
 }
 function rlFromPayload(p) {
-  const f={...rlDefault(),enabled:true,mechanism:p.mechanism,data_basis:p.data_basis,environment:p.environment,remediation:p.remediation||'',future_conditions:p.future_conditions||'',monitoring:p.monitoring||'',life_margin:p.life_margin??1};
+  const f={...rlDefault(),enabled:true,mechanism:p.mechanism,data_basis:p.data_basis,environment:p.environment,conditions:clone(p.conditions||null),remediation:p.remediation||'',future_conditions:p.future_conditions||'',monitoring:p.monitoring||'',life_margin:p.life_margin??1};
   const g=p.growth;if(g&&g.annex_law){const {law,...rest}=g.annex_law;f.annex=rest;}
   if(g)Object.assign(f,{preset:g.preset,law:g.annex_law?.law??g.law??f.law,c:g.c??null,n:g.n??null,threshold_mode:g.threshold_mode??f.threshold_mode,threshold:g.threshold??0,min_load_factor:g.min_load_factor??0,target_cycles:g.target_cycles,required_cycles:g.required_cycles??null,life_margin:g.life_margin??1,
     block_text:(g.blocks||[]).map(b=>`${b.cycles}, ${b.min_factor}, ${b.max_factor}`).join('\n'),block_source:g.block_source||''});

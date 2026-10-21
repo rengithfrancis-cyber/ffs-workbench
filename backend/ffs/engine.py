@@ -659,7 +659,84 @@ def lbb_block(request, example, values, result):
     block['loading_basis'] = ('Pressure template: KCTCL pressure form (Eq. 9B.159).' if example['method'] == 'KCSCLE1' else
                               'Polynomial template: membrane and bending equivalents of the primary polynomial (Eqs. 9B.4/9B.5) with '
                               'crack-face pressure p (Eq. 9B.157).') + ' Residual and secondary profiles are reduced to membrane and bending.'
+    return lbb_extras(request, block)
+
+
+LBB_LIMITATION_TEXT = {
+    'detectable': '9.5.2.2(a): the leak is readily detectable (insulation, tight cracks and the contained fluid considered)',
+    'no_stress_concentration': '9.5.2.2(b): the flaw is not near a stress concentration or high residual stress that could promote surface growth '
+                               '(not for a non-PWHT circumferential weld unless the stress distribution is shown not to accelerate surface growth)',
+    'growth_rate_not_high': '9.5.2.2(c): the crack growth rate is not potentially high, so a leak can be found and acted on (pneumatic pressure especially)',
+    'consequences_acceptable': '9.5.2.2(d): the consequences of a leak are acceptable (hazardous, low-boiling or auto-ignition fluids; pneumatic or '
+                               'autorefrigeration effects)',
+}
+
+
+def lbb_extras(request, block):
+    """0.99.20 (EDR-H59): the 9.5.2.2 limitations as declarations, the STEP 4 leak rate against the detectable rate (9.5.2.6, user-supplied with its
+    model), and the 9.5.2.7 critical-leak-length acceptance basis. Nothing here is an acceptance; the disposition stays not evaluated."""
+    o = request.lbb
+    lim = o.limitations
+    rows = []
+    for key, text in LBB_LIMITATION_TEXT.items():
+        value = getattr(lim, key) if lim is not None else 'unknown'
+        rows.append({'id': key, 'statement': text, 'status': {'unknown': 'not_declared', 'met': 'declared_met', 'not_met': 'declared_not_met'}[value]})
+    if request.circumferential is not None:
+        rows[1]['note'] = '9.5.2.2(b) names circumferential welds without PWHT: confirm the weld condition and the stress distribution.'
+    block['limitations'] = rows
+    block['limitations_met'] = all(r['status'] == 'declared_met' for r in rows)
+    if any(r['status'] == 'declared_not_met' for r in rows):
+        block.setdefault('notes', []).append('A 9.5.2.2 limitation is declared not met: the LBB approach should not be applied.')
+    step4 = {'leak_rate': o.leak_rate, 'detectable_leak_rate': o.detectable_leak_rate, 'unit': o.leak_rate_unit or None, 'basis': o.leak_rate_basis or None}
+    if o.leak_rate is not None and o.detectable_leak_rate is not None:
+        step4['status'] = 'detectable' if o.leak_rate >= o.detectable_leak_rate else 'not_detectable'
+        step4['note'] = ('The leak rate at the critical crack size (user-supplied by the stated model, 9.5.2.6) is compared with the detectable rate of the '
+                         'leak detection system (9.5.2.3 STEP 4). The leak-rate calculation itself is not performed here.')
+    else:
+        step4['status'] = 'not_evaluated'
+        step4['note'] = ('9.5.2.6 refers the leak-rate calculation to Annex 9A references [18] (gases) and [32] (steam/water); enter the rate with its model and '
+                         'the detectable rate of the leak detection system to compare them.')
+    block['steps']['step_4_leak_rate'] = step4
+    block['critical_leak_length'] = {'clause': '9.5.2.7', 'detection_basis': o.detection_basis or None,
+                                     'note': 'The acceptance of the critical leak length depends on the capability and reliability of the in-service monitoring '
+                                             'and leak detection system' + (f': {o.detection_basis}.' if o.detection_basis else '; none recorded.')}
     return block
+
+
+def circumferential_lbb_block(request, values, result):
+    """0.99.20 (EDR-H59): 9.5.2 for a semi-elliptical circumferential surface flaw: Eq. 9.21 length, STEP 2 critical KCTCC length and STEP 3
+    COA (Annex 9E.2.2) through the leak-before-break calculator, in the assessment's units; STEP 1 is this assessment's FAD."""
+    from types import SimpleNamespace
+    option, i, fad = request.circumferential, request.inputs, request.fad
+    if option.shape != 'semi_elliptical':
+        raise ValueError('Leak-before-break starts from a finite surface flaw; the 360° circumferential crack has no through-wall LBB flaw.')
+    if option.moment_x or option.moment_y:
+        raise ValueError('The circumferential through-wall solution takes one net-section moment (KCTCC2); the σ5/σ6 moments of the semi-elliptical '
+                         'polynomial form are not carried into leak-before-break.')
+    if fad is None or fad.interaction_mode != 'table_9_3':
+        raise ValueError('Leak-before-break re-evaluates through-wall cracks: enable the FAD with automatic Table 9.3 ξ.')
+    si = i.unit_system == 'SI'
+    sf = MPA_PER_PSI if si else 1.0
+    rm, rb = membrane_bending([v*sf for v in combined_profile(values)])
+    if option.loading == 'polynomial':
+        pm, pb = membrane_bending(list(option.axial_stress))
+        loading_fields = dict(loading='membrane_bending', pressure=0.0, membrane_stress=pm, bending_stress=pb, crack_face_pressure=i.pressure, axial_force=0.0, moment=0.0)
+    else:
+        loading_fields = dict(loading='pressure', pressure=i.pressure, membrane_stress=0.0, bending_stress=0.0, crack_face_pressure=0.0,
+                              axial_force=option.axial_force, moment=option.moment)
+    spec = SimpleNamespace(unit_system=i.unit_system, orientation='circumferential', inside_radius=i.inside_radius, thickness=i.thickness,
+                           half_length=i.half_length, residual_membrane=rm, residual_bending=rb, yield_strength=values['yield_strength']*sf,
+                           toughness=values['toughness']*(MPA_ROOT_M_PER_PSI_ROOT_IN if si else 1.0),
+                           constraint=fad.base_constraint, lr_max=fad.lr_max, **loading_fields,
+                           flaw_half_length=i.half_length, flaw_depth=i.depth, modulus=request.lbb.modulus, use_plasticity=request.lbb.use_plasticity,
+                           detectable_area=request.lbb.detectable_area, detectable_area_source=request.lbb.detectable_area_source)
+    block = lbb_solution.lbb(spec)
+    block['steps']['step_1'] = {'status': result['fad']['status'] if result.get('fad') else 'not_evaluated',
+                                'note': 'STEP 1 for the entered load case is this assessment\'s numerical FAD result for the existing circumferential surface flaw.'}
+    block['loading_basis'] = ('Circumferential pressure form: end-cap axial stress with the net-section force and moment (KCTCC1/KCTCC2).' if option.loading != 'polynomial' else
+                              'Membrane and bending equivalents of the axial polynomial (Eqs. 9B.4/9B.5) with crack-face pressure.') + \
+        ' Residual and secondary profiles are reduced to membrane and bending.'
+    return lbb_extras(request, block)
 
 
 def _calculate_through_wall(request, example, values, material, profiles, property_warnings):
@@ -1160,6 +1237,9 @@ def _calculate_circumferential(request, example, values, material, profiles, pro
             result['limitations'].append('The FAD calculation is incomplete: see the missing interaction inputs for each point.')
     else:
         result['limitations'].append('Current-input FAD calculation was not requested.')
+    if request.lbb is not None:                                       # 0.99.20 (EDR-H59): circumferential leak-before-break
+        result['lbb'] = circumferential_lbb_block(request, values, result)
+        payload['lbb'] = {k: v for k, v in result['lbb'].items() if k != 'through_wall_lbb_flaw'}
     result['applicability'] = evaluate_applicability(request, result)
     payload['applicability'] = result['applicability']
     result['input_hash'] = hashlib.sha256(json.dumps(payload, sort_keys=True, allow_nan=False).encode()).hexdigest()

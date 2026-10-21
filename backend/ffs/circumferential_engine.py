@@ -19,8 +19,7 @@ def validate_circumferential_selection(request, example):
         raise ValueError('Choose either a circumferential surface crack or a through-wall crack, not both.')
     if request.crack_length == 'infinite':
         raise ValueError('A circumferential crack of unbounded length is the 360° shape; select it in the circumferential options.')
-    if request.lbb is not None:
-        raise ValueError('Leak-before-break is implemented for longitudinal surface-flaw assessments only; clear it for a circumferential crack.')
+    # 0.99.20 (EDR-H59): leak-before-break is available for the semi-elliptical surface flaw (engine circumferential_lbb_block).
     if request.coefficients.mode == 'manual':
         raise ValueError('Manual A0/A1 rows belong to the longitudinal surface-crack solution. A circumferential crack uses Tables 9B.11, '
                          '9B.14 and 9B.15; select the published example or automatic coefficient source.')

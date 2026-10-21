@@ -1,6 +1,6 @@
 # API 579-1/ASME FFS-1:2021 Part 9 – coverage and gap analysis
 
-Generated from coverage inventory **2.0.16** (application 0.99.19, engine 0.56.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
+Generated from coverage inventory **2.0.17** (application 0.99.20, engine 0.57.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
 
 **Short answer: the workbench does not cover all of Part 9.** Annex 9E (crack opening areas) is covered completely pending review (0.98.3); the other annexes follow the [Annex 9A–9F coverage plan](ANNEX_COVERAGE_PLAN.md). It implements a source-checked Level 2 path for longitudinal cracks in cylinders, circumferential surface cracks in cylinders (KCSCCE1/2, KCSCCL1/2, as a tool and in saved assessments), the 9.5.1 remaining-life steps, cracks in spheres (tool and saved assessments), cracks in flat plates (tool and saved assessments), embedded cracks in plates, cylinders and spheres (tool and saved assessments), nozzle corner cracks (tool and saved assessments), round bars and bolts (tool and saved assessments), ring-stiffened cylinders (tool and saved assessments), fillet-weld tee-joint cracks (tool and saved assessments), the eight 9B.14 weight-function arbitrary-stress solutions (tool), cracks at holes in plates (tool), the external ring under vacuum and the sleeve/clad/tee pointer-clause guides, the Level 1 screening procedure, and selected Annex 9D/9E/9F methods. No assessment method is qualified: every implemented item is pending independent review, and the disposition is always "not evaluated".
 
@@ -20,7 +20,7 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 
 | Area | calculation | rule_check | guidance | data | verification | figure | reference |
 |---|---|---|---|---|---|---|---|
-| Part 9 body | 62 | 25 | 11 | 4 | 0 | 16 | 20 |
+| Part 9 body | 59 | 28 | 16 | 4 | 0 | 16 | 20 |
 | Annex 9A – Technical basis and validation | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | Annex 9B – Stress intensity factor solutions | 464 | 45 | 33 | 22 | 0 | 31 | 5 |
 | Annex 9C – Reference stress solutions | 299 | 38 | 33 | 4 | 0 | 1 | 4 |
@@ -32,14 +32,14 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 
 | Area | PDF pages | Items | Implemented, review pending | Partial | Mapping pending | Not implemented | Reference only |
 |---|---|---|---|---|---|---|---|
-| Part 9 body | 455–520 | 157 | 101 | 17 | 0 | 19 | 20 |
+| Part 9 body | 455–520 | 157 | 116 | 7 | 0 | 14 | 20 |
 | Annex 9A – Technical basis and validation | 521–524 | 2 | 0 | 0 | 0 | 0 | 2 |
 | Annex 9B – Stress intensity factor solutions | 525–772 | 600 | 524 | 71 | 0 | 0 | 5 |
 | Annex 9C – Reference stress solutions | 773–818 | 379 | 323 | 52 | 0 | 0 | 4 |
 | Annex 9D – Weld residual stress | 819–858 | 153 | 140 | 0 | 0 | 0 | 13 |
 | Annex 9E – Crack opening areas | 859–870 | 60 | 58 | 0 | 0 | 0 | 2 |
 | Annex 9F – Material properties and crack growth | 871–936 | 301 | 297 | 0 | 0 | 0 | 4 |
-| **All** | | **1652** | **1443** | **140** | **0** | **19** | **50** |
+| **All** | | **1652** | **1458** | **130** | **0** | **14** | **50** |
 
 ## Part 9 body: procedures
 
@@ -106,15 +106,17 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 | 9.4.4.3 | It is the responsibility of the Engineer to meet all limitations and requirements imposed by the selected | Partial | The documentation reference is recorded; the Engineer remains responsible for the limitations of the selected method. |
 | 9.5 | Remaining Life Assessment | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
 | 9.5.1 | Subcritical Crack Growth | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
-| 9.5.1.1 | Overview | Partial | (e) numerical growth for a repeated block of representative service loading, with blocks from Annex 14C.3.1 rainflow counting (backend/ffs/rainflow.py); linear summation without retardation. (a)-(d), (f)-(h) are engineering guidance not evaluated by the software. |
-| 9.5.1.2 | Evaluation and Analysis Procedures for Components with Growing Cracks | Partial | STEPS 1-7 as a saved-assessment workflow (engine 0.24.0): STEP 1 uses the Level 2 numerical FAD at the initial size, STEP 2/3/6(2)/7 inputs are recorded, STEPS 4-6 grow longitudinal and circumferential surface cracks for fatigue, corrosion fatigue, SCC and HAC with the FAD at every size and the life comparison with margin. The Level 3 assessment (9.4.4) and the STEP 6(2)-(5) conditions are not evaluated. |
-| 9.5.2 | Leak-Before-Break Analysis | Partial | Leak-before-break numerical steps for longitudinal and circumferential cylinder cracks (stateless) and in the engine for inside surface-flaw assessments (STEP 1 = the assessment FAD): Eq. 9.21 flaw, STEP 2 critical length, STEP 3 leak area; leak rate, detectability and 9.5.2.2 limitations are not evaluated. |
-| 9.5.2.1 | Overview | Partial | Recategorize as through-wall and evaluate with the KCTCL/RCTCL FAD (9.4.3 numerical check only). |
-| 9.5.2.2 | Limitations of LBB | Partial | Limitations (a)-(d) listed with each result as conditions not evaluated. |
-| 9.5.2.3 | LBB Procedure | Partial | STEPS 2-3 calculated for the entered load case; STEP 1 via the main assessment; STEP 4 only an optional comparison with a user-supplied detectable leak area. |
-| 9.5.2.4 | Flaw Dimensions for LBB | Partial | Eq. 9.21: 2c_LBB = 2c + 2t. |
-| 9.5.2.5 | Leak Area Calculations for LBB Analysis | Partial | Leak area from the Annex 9E.2.1 COA (smaller surface value) with the 9E.2.4 plasticity correction at the through-wall Lr. |
-| 9.5.2.7 | Analysis of Critical Leak Length (CLL) of Through-Wall Cracks | Partial | Critical length of the through-wall crack on the FAD (scan and bisection, lambda <= 9); acceptance against monitoring and detection is not evaluated. |
+| 9.5.1.1 | Overview | Implemented, review pending | 9.5.1.1(a)–(h) are recorded with every remaining-life evaluation ((e) is the implemented integration over load blocks with rainflow counting); 9.5.1.3 is stated: the ASME VIII-3 KD-4 / Appendix D alternative is outside the supplied standard and not implemented. Independent review and engineering qualification remain. |
+| 9.5.1.2 | Evaluation and Analysis Procedures for Components with Growing Cracks | Implemented, review pending | STEPs 1–7 as a saved-assessment workflow: STEP 1 with the Level 3 record, STEP 2 data and environment, STEPs 4–5 integration with the FAD at every size and the through-wall stop, STEP 6 life against the required period with margin and the declared conditions (2)–(5), STEP 7 plan. Independent review and engineering qualification remain. |
+| 9.5.1.3 | Alternative Analysis Procedure for Components with Growing Fatigue Cracks | Implemented, review pending | 9.5.1.1(a)–(h) are recorded with every remaining-life evaluation ((e) is the implemented integration over load blocks with rainflow counting); 9.5.1.3 is stated: the ASME VIII-3 KD-4 / Appendix D alternative is outside the supplied standard and not implemented. Independent review and engineering qualification remain. |
+| 9.5.2 | Leak-Before-Break Analysis | Implemented, review pending | Longitudinal and circumferential cylinder surface flaws: STEP 1 this assessment's FAD, Eq. 9.21 flaw, STEP 2 critical through-wall length (KCTCL / KCTCC), STEP 3 COA (Annex 9E.2.1/9E.2.2) with plasticity, STEP 4 leak area and leak rate comparisons. Sphere, plate and embedded-flaw LBB are not offered (no sphere/plate route in the calculator). Independent review and engineering qualification remain. |
+| 9.5.2.1 | Overview | Implemented, review pending | Longitudinal and circumferential cylinder surface flaws: STEP 1 this assessment's FAD, Eq. 9.21 flaw, STEP 2 critical through-wall length (KCTCL / KCTCC), STEP 3 COA (Annex 9E.2.1/9E.2.2) with plasticity, STEP 4 leak area and leak rate comparisons. Sphere, plate and embedded-flaw LBB are not offered (no sphere/plate route in the calculator). Independent review and engineering qualification remain. |
+| 9.5.2.2 | Limitations of LBB | Implemented, review pending | 9.5.2.2(a)–(d) declared and reported (a non-PWHT circumferential weld named); 9.5.2.6 leak rate user-supplied with its model reference and compared with the detectable rate (the Annex 9A reference models are not implemented); 9.5.2.7 detection basis recorded. Independent review and engineering qualification remain. |
+| 9.5.2.3 | LBB Procedure | Implemented, review pending | Longitudinal and circumferential cylinder surface flaws: STEP 1 this assessment's FAD, Eq. 9.21 flaw, STEP 2 critical through-wall length (KCTCL / KCTCC), STEP 3 COA (Annex 9E.2.1/9E.2.2) with plasticity, STEP 4 leak area and leak rate comparisons. Sphere, plate and embedded-flaw LBB are not offered (no sphere/plate route in the calculator). Independent review and engineering qualification remain. |
+| 9.5.2.4 | Flaw Dimensions for LBB | Implemented, review pending | Longitudinal and circumferential cylinder surface flaws: STEP 1 this assessment's FAD, Eq. 9.21 flaw, STEP 2 critical through-wall length (KCTCL / KCTCC), STEP 3 COA (Annex 9E.2.1/9E.2.2) with plasticity, STEP 4 leak area and leak rate comparisons. Sphere, plate and embedded-flaw LBB are not offered (no sphere/plate route in the calculator). Independent review and engineering qualification remain. |
+| 9.5.2.5 | Leak Area Calculations for LBB Analysis | Implemented, review pending | Longitudinal and circumferential cylinder surface flaws: STEP 1 this assessment's FAD, Eq. 9.21 flaw, STEP 2 critical through-wall length (KCTCL / KCTCC), STEP 3 COA (Annex 9E.2.1/9E.2.2) with plasticity, STEP 4 leak area and leak rate comparisons. Sphere, plate and embedded-flaw LBB are not offered (no sphere/plate route in the calculator). Independent review and engineering qualification remain. |
+| 9.5.2.6 | Leak Rate Calculations for Through-Wall Cracks | Implemented, review pending | 9.5.2.2(a)–(d) declared and reported (a non-PWHT circumferential weld named); 9.5.2.6 leak rate user-supplied with its model reference and compared with the detectable rate (the Annex 9A reference models are not implemented); 9.5.2.7 detection basis recorded. Independent review and engineering qualification remain. |
+| 9.5.2.7 | Analysis of Critical Leak Length (CLL) of Through-Wall Cracks | Implemented, review pending | 9.5.2.2(a)–(d) declared and reported (a non-PWHT circumferential weld named); 9.5.2.6 leak rate user-supplied with its model reference and compared with the detectable rate (the Annex 9A reference models are not implemented); 9.5.2.7 detection basis recorded. Independent review and engineering qualification remain. |
 | 9.6 | Remediation | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
 | 9.6.1 | Objectives of Remediation | Not implemented | No implementation. |
 | 9.6.2 | Remediation Methods | Not implemented | No implementation. |
@@ -225,9 +227,9 @@ Each crack geometry needs a K solution (9B) and its paired reference-stress solu
 | 9 | Figure 9.18 | Level 1 Assessment – Sphere, Circumferential Joint, Crack-Like Flaw | Implemented, review pending |
 | 9 | Figure 9.18M | Level 1 Assessment – Sphere, Circumferential Joint, Crack-Like Flaw | Implemented, review pending |
 | 9 | Figure 9.20 | Ductile Tearing Analysis | Implemented, review pending |
-| 9 | Figure 9.21 | Overview of the Assessment Procedures to Evaluate Growing Crack-Like Flaws | Not implemented |
-| 9 | Figure 9.22 | Methodology for Crack Growth Analysis | Not implemented |
-| 9 | Figure 9.23 | Leak-Before-Break for Flaws at or Near a Stress Concentration | Not implemented |
+| 9 | Figure 9.21 | Overview of the Assessment Procedures to Evaluate Growing Crack-Like Flaws | Implemented, review pending |
+| 9 | Figure 9.22 | Methodology for Crack Growth Analysis | Implemented, review pending |
+| 9 | Figure 9.23 | Leak-Before-Break for Flaws at or Near a Stress Concentration | Implemented, review pending |
 | 9B | Table 9B.1 | Summary of Stress Intensity Factor Solutions | Implemented, review pending |
 | 9B | Table 9B.2 | Influence Coefficients for an Infinite Length Surface Crack in a Plate (1) | Implemented, review pending |
 | 9B | Table 9B.3 | Influence Coefficients for a Finite Length Surface Crack in a Plate | Implemented, review pending |

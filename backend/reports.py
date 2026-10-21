@@ -3,7 +3,7 @@ from html import escape
 
 from .report_qualification import qualification_table
 
-RUN_REPORT_VERSION = '1.3.0'  # 1.3.0: Eq. 9B.188 pressure terms (a/Ro) and no-crack-face-pressure note for the outside families (0.99.5); 1.2.1: the rendition line names the issued package (0.99.2, R-17); 1.2.0: issuance line (0.99.0); 1.1.0: source and method qualification block (0.96.1, E-03)
+RUN_REPORT_VERSION = '1.4.0'  # 1.4.0: LBB limitations, leak rate and STEP 6 declarations (0.99.20); 1.3.0: Eq. 9B.188 pressure terms (a/Ro) and no-crack-face-pressure note for the outside families (0.99.5); 1.2.1: the rendition line names the issued package (0.99.2, R-17); 1.2.0: issuance line (0.99.0); 1.1.0: source and method qualification block (0.96.1, E-03)
 
 
 # Display labels for recorded paired reference-stress evidence; keys stay as archived.
@@ -305,9 +305,18 @@ def calculation_evidence(request, result):
                 ('STEP 4 · detectability', (f"Leak area at critical length versus detectable {number(comparison['detectable_area'])} {lbb['area_unit']}: "
                                             f"{comparison['criterion'].replace('_', ' ')}. " if comparison else '') + lbb['steps']['step_4']['note']),
                 ('Loading basis', lbb.get('loading_basis', ''))]
+        s4 = lbb['steps'].get('step_4_leak_rate')        # 0.99.20 (EDR-H59)
+        if s4:
+            rows.append(('STEP 4 · leak rate (9.5.2.6)', (f"{number(s4['leak_rate'])} versus detectable {number(s4['detectable_leak_rate'])} {s4['unit']}: "
+                                                          f"{s4['status'].replace('_', ' ')} · {s4['basis']}. " if s4.get('leak_rate') is not None and s4.get('detectable_leak_rate') is not None
+                                                          else '') + s4['note']))
+        if lbb.get('critical_leak_length'):
+            rows.append(('Critical leak length (9.5.2.7)', lbb['critical_leak_length']['note']))
+        limits = (''.join(f"<li>{text(item['statement'])} — {text(item['status'].replace('_', ' '))}</li>" for item in lbb['limitations'])
+                  if isinstance(lbb.get('limitations'), list) else ''.join(f'<li>{text(item)}</li>' for item in lbb.get('limitations_not_evaluated', [])))
         lbb_html = ('<h2>Leak-before-break · 9.5.2</h2><p>Numerical steps only; leak-before-break is not concluded.</p>'
                     + table(('Item', 'Recorded result'), rows)
-                    + '<h3>Limitations to establish (9.5.2.2)</h3><ul>' + ''.join(f'<li>{text(item)}</li>' for item in lbb['limitations_not_evaluated']) + '</ul>')
+                    + '<h3>Limitations (9.5.2.2)</h3><ul>' + limits + '</ul>')
     rl = result.get('remaining_life')
     if rl:
         st = rl['steps']
@@ -340,7 +349,8 @@ def calculation_evidence(request, result):
                              [(number(h['cycles']), number(h['a']), number(h['c']), number(h['lr']) if h.get('lr') is not None else '—',
                                (h.get('fad_status') or ('limit step' if h.get('stop_step') else '—')).replace('_', ' ')) for h in rl['history']],
                              numeric_columns=(0, 1, 2, 3), class_name='coefficient-lookup-table')
-                     + '<h3>STEP 6 conditions not evaluated</h3><ul>' + ''.join(f'<li>{text(item)}</li>' for item in s6['conditions_not_evaluated'])
+                     + '<h3>STEP 6 conditions</h3><ul>' + ''.join(f'<li>{text(item["statement"] + " — " + item["status"].replace("_", " ")) if isinstance(item, dict) else text(item)}</li>'
+                                                                  for item in (s6.get('conditions') if s6.get('conditions') is not None else s6.get('conditions_not_evaluated', [])))
                      + ''.join(f'<li>{text(item)}</li>' for item in rl['notes']) + '</ul>')
     if result.get('crack_type') == 'through_wall':
         coefficient_note = ('Through-wall crack: Tables 9B.6/9B.7 G0, G1, Gp at the inside (base) and outside (edge) surfaces; '

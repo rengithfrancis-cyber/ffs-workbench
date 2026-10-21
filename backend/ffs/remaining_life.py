@@ -15,7 +15,7 @@ import copy
 
 from .crack_growth import LIMITING_STOPS, integrate, load_steps, resolve_law, tip_rate
 
-WORKFLOW_VERSION = '1.0.0'
+WORKFLOW_VERSION = '1.1.0'   # 1.1.0: STEP 6 declarations, 9.5.1.1 guidance, 9.5.1.3 statement (0.99.20)
 HOURS_PER_YEAR = 8760.0
 LIMITS = {**LIMITING_STOPS, 'k_upper_reached': 'K reached the upper limit of the time-dependent law (KIC or KIC-H, 9F.5.5).'}
 MECHANISMS = {'fatigue': ('Fatigue', '9F.5.1.1, 9F.5.2'), 'corrosion_fatigue': ('Corrosion fatigue', '9F.5.1.4'),
@@ -31,6 +31,33 @@ def validate(request):
     longitudinal_finite = request.circumferential is None and request.sphere is None and request.plate is None and request.crack_length == 'finite'
     if longitudinal_finite and request.coefficients.mode != 'table_9b':
         raise ValueError('Crack growth changes the geometry: select automatic Table 9B.12/9B.13 coefficients for the remaining-life workflow.')
+
+
+STEP6 = [('monitored', 'Crack growth is monitored on-stream or during shutdowns by a validated technique (STEP 6(2)).'),
+         ('observed_rate_below', 'The observed growth rate is below the rate used in this prediction (STEP 6(3)).'),
+         ('upsets_avoidable', 'Upset conditions in loading or environmental severity are avoidable (STEP 6(4)).'),
+         ('lbb_if_through_wall', 'If the limiting flaw is through-wall, an acceptable leak-before-break case is satisfied (STEP 6(5), 9.5.2).')]
+GUIDANCE_9511 = [
+    '(a)–(d) Growth depends on the mechanism, the environment and the loading; threshold values may be exceeded elsewhere in the structure.',
+    '(e) Growth is integrated numerically over a repeated block of representative service loading (rainflow counting for complex histories).',
+    '(f) Errors come from initial-flaw sizing, material variability and simplification of the load spectrum; estimates still guide inspection intervals.',
+    '(g) Subcritical growth is analysed by an engineer knowledgeable in cracks, environment, design and loading, with Level 3 procedures.',
+    '(h) Where growth data are minimal, periodic NDE monitoring of the growth is recommended and its data used in the assessment.',
+]
+ALTERNATIVE_9513 = ('9.5.1.3 permits the ASME VIII-3 Article KD-4 / Appendix D methodology with the KD-412 design margin and the mean-stress correction '
+                    'f(R_K) as an alternative for growing fatigue cracks; those documents are not part of the supplied standard and the alternative is not '
+                    'implemented here.')
+
+
+def step_six_conditions(option):
+    """0.99.20 (EDR-H59): STEP 6(2)–(5) with the engineer's declarations (not evaluated by the application)."""
+    c = option.conditions
+    out = []
+    for key, text in STEP6:
+        value = getattr(c, key) if c is not None else 'unknown'
+        out.append({'id': key, 'statement': text, 'status': {'unknown': 'not_declared', 'met': 'declared_met', 'not_met': 'declared_not_met',
+                                                              'not_applicable': 'not_applicable'}[value]})
+    return out
 
 
 def time_rate(law, k, t_hours):
@@ -155,8 +182,9 @@ def remaining_life_block(request, result, calculate):
     initial_fad = result.get('fad') or {}
     steps_record = {
         'step_1': {'status': initial_fad.get('status', 'not_evaluated'),
-                   'note': 'The numerical Level 2 FAD of this assessment at the initial size stands in for the Level 3 assessment (9.4.4, not '
-                           'implemented). Remedial measures (9.6): ' + (option.remediation or 'not recorded.')},
+                   'note': ((f'Level 3 Method {request.level3.method} record (9.4.4) with this assessment\'s FAD at the initial size. ' if request.level3 is not None else
+                             'This assessment\'s FAD at the initial size; record the Level 3 method (9.4.4), which 9.5.1.2 STEP 1 requires. ')
+                            + 'Remedial measures to prevent further growth (9.6): ' + (option.remediation or 'not recorded.'))},
         'step_2': {'mechanism': name, 'clauses': clauses, 'data_basis': option.data_basis, 'environment': option.environment,
                    'note': 'Selection of the model, data and test conditions is the engineer\'s responsibility (9.5.1.1(b), 9.5.1.2 STEP 2).'},
         'step_3': {'future_conditions': option.future_conditions or 'not recorded',
@@ -168,11 +196,7 @@ def remaining_life_block(request, result, calculate):
         'step_6': {'status': status, 'life': life, 'life_unit': life_unit, 'life_years': (life/HOURS_PER_YEAR if life_unit == 'hours' else None),
                    'comparison': comparison(status, life, required, margin),
                    'monitoring': option.monitoring or 'not recorded',
-                   'conditions_not_evaluated': [
-                       'Crack growth is monitored on-stream or during shutdowns by a validated technique (STEP 6(2)).',
-                       'The observed growth rate is below the rate used in this prediction (STEP 6(3)).',
-                       'Upset conditions in loading or environmental severity are avoidable (STEP 6(4)).',
-                       'If the limiting flaw is through-wall, an acceptable leak-before-break case is satisfied (STEP 6(5), 9.5.2).']},
+                   'conditions': step_six_conditions(option)},
         'step_7': {'note': 'At the next inspection, establish the actual growth rate and re-evaluate the flaw (9.5.1.2(g)), or repair, replace '
                            'or mitigate. ' + ('Monitoring and inspection plan: ' + option.monitoring if option.monitoring else 'No plan recorded.')}}
     history = grown['history']
@@ -180,6 +204,7 @@ def remaining_life_block(request, result, calculate):
         keep = sorted({0, len(history)-1, *range(0, len(history), max(1, len(history)//400))})
         history = [history[i] for i in keep]
     return {'workflow_version': WORKFLOW_VERSION, 'mechanism': option.mechanism, 'mechanism_name': name, 'clauses': clauses,
+            'guidance_9511': GUIDANCE_9511, 'alternative_9513': ALTERNATIVE_9513,
             'cyclic': cyclic, 'law': law_record, 'time_law': time_record, 'cycle_period_hours': option.cycle_period_hours,
             'loading': ({'steps': [{'cycles': n, 'min_factor': lo, 'max_factor': hi} for n, lo, hi in steps],
                          'source': option.growth.block_source or option.growth.source} if cyclic else None),

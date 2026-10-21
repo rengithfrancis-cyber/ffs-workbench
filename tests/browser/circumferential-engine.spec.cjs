@@ -4,7 +4,8 @@ test('circumferential surface cracks run in the main assessment, save, reopen an
   await openExample(page);await tab(page,'Method & coefficients');
   await page.locator('#crack-orientation').selectOption('circumferential');
   await expect(page.locator('#circ-options')).toBeVisible();await expect(page.locator('#circ-method-note')).toContainText('Table 9B.14');
-  await expect(page.locator('#crack-type')).toHaveCount(0);await expect(page.locator('#crack-length')).toHaveCount(0);await expect(page.locator('#lbb-options')).toHaveCount(0);
+  await expect(page.locator('#crack-type')).toHaveCount(0);await expect(page.locator('#crack-length')).toHaveCount(0);
+  await expect(page.locator('#lbb-options')).toBeVisible();   // 0.99.20 (EDR-H59): LBB for a semi-elliptical circumferential flaw
   await expect(page.locator('#coefficient-mode')).toBeDisabled();
   await expect(page.locator('#interaction-mode')).toHaveValue('table_9_3');
   await expect(page.locator('label[for="base-constraint"]')).toContainText('Deepest-point');

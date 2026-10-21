@@ -1349,6 +1349,18 @@ class ApplicabilityOptions(BaseModel):
     reviews: dict[ReviewKey, ApplicabilityReview] = Field(default_factory=dict)
 
 
+Declared = Literal['unknown', 'met', 'not_met']
+
+
+class LbbLimitations(BaseModel):
+    """9.5.2.2(a)–(d) as the engineer's declarations (0.99.20, EDR-H59)."""
+    model_config = ConfigDict(extra='forbid')
+    detectable: Declared = 'unknown'
+    no_stress_concentration: Declared = 'unknown'
+    growth_rate_not_high: Declared = 'unknown'
+    consequences_acceptable: Declared = 'unknown'
+
+
 class LbbOptions(BaseModel):
     """Optional 9.5.2 leak-before-break evaluation of a surface-flaw assessment (input units; area in in² or mm²)."""
     model_config = ConfigDict(extra='forbid')
@@ -1356,6 +1368,30 @@ class LbbOptions(BaseModel):
     use_plasticity: bool = True
     detectable_area: Positive | None = None
     detectable_area_source: str = Field(default='', max_length=2000)
+    # 0.99.20 (EDR-H59): 9.5.2.2 limitations, the STEP 4 leak rate (9.5.2.6, user-supplied with its model) and the 9.5.2.7 detection basis.
+    limitations: LbbLimitations | None = None
+    leak_rate: Positive | None = None
+    detectable_leak_rate: Positive | None = None
+    leak_rate_unit: str = Field(default='', max_length=40)
+    leak_rate_basis: str = Field(default='', max_length=2000)
+    detection_basis: str = Field(default='', max_length=2000)
+
+    @model_serializer(mode='wrap')
+    def _earlier_shape(self, handler):
+        data = handler(self)
+        for key in ('limitations', 'leak_rate', 'detectable_leak_rate'):
+            if data.get(key) is None:
+                data.pop(key, None)
+        for key in ('leak_rate_unit', 'leak_rate_basis', 'detection_basis'):
+            if not data.get(key):
+                data.pop(key, None)
+        return data
+
+    @model_validator(mode='after')
+    def leak_rate_with_basis(self):
+        if (self.leak_rate is not None or self.detectable_leak_rate is not None) and not (self.leak_rate_unit.strip() and self.leak_rate_basis.strip()):
+            raise ValueError('A leak rate (9.5.2.6) needs its unit and the model or reference it comes from (for example Annex 9A references [18], [32]).')
+        return self
 
 
 class CircumferentialRequest(BaseModel):
@@ -1627,6 +1663,15 @@ class TimeGrowthLaw(BaseModel):
         return self
 
 
+class StepSixConditions(BaseModel):
+    """9.5.1.2 STEP 6(2)–(5) as the engineer's declarations (0.99.20, EDR-H59)."""
+    model_config = ConfigDict(extra='forbid')
+    monitored: Literal['unknown', 'met', 'not_met'] = 'unknown'
+    observed_rate_below: Literal['unknown', 'met', 'not_met'] = 'unknown'
+    upsets_avoidable: Literal['unknown', 'met', 'not_met'] = 'unknown'
+    lbb_if_through_wall: Literal['unknown', 'met', 'not_met', 'not_applicable'] = 'unknown'
+
+
 class RemainingLifeOptions(BaseModel):
     """9.5.1.2 remaining-life workflow (STEPs 1–7, PDF 476–477) for a growing crack in a saved assessment."""
     model_config = ConfigDict(extra='forbid')
@@ -1643,6 +1688,14 @@ class RemainingLifeOptions(BaseModel):
     remediation: str = Field(default='', max_length=2000)
     future_conditions: str = Field(default='', max_length=2000)
     monitoring: str = Field(default='', max_length=2000)
+    conditions: 'StepSixConditions | None' = None      # 0.99.20 (EDR-H59): 9.5.1.2 STEP 6(2)–(5)
+
+    @model_serializer(mode='wrap')
+    def _without_conditions(self, handler):
+        data = handler(self)
+        if data.get('conditions') is None:
+            data.pop('conditions', None)
+        return data
 
     @model_validator(mode='after')
     def consistent(self):

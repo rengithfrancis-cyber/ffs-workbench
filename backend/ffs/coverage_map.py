@@ -1099,3 +1099,28 @@ declare('clause', ['9.4.3.4'], 'calculation', ['backend/ffs/annex_9i.py', 'backe
         'Annex 9I.1.3.1 crack-front averaged K for the longitudinal cylinder semi-elliptical surface routes (Tables 9B.12/9B.13 β-polynomials), recorded with '
         'its own Kr beside the peak-value FAD; refused elsewhere. 9I.1.3.2 (general profiles by numerical integration over the crack front) is not implemented: '
         'K at an arbitrary crack-front position (9B.14.4/9B.14.5) is not available. ' + _P9_REVIEW)
+
+# Remaining life and leak-before-break (0.99.20, EDR-H59): 9.5.
+_LB = 'tests/test_part9_lbb_life.py::'
+declare('clause', ['9.5.1.1', '9.5.1.3'], 'guidance', ['backend/ffs/remaining_life.py'], [_LB + 'RemainingLifeTests::test_step_six_and_statements'],
+        '9.5.1.1(a)–(h) are recorded with every remaining-life evaluation ((e) is the implemented integration over load blocks with rainflow counting); '
+        '9.5.1.3 is stated: the ASME VIII-3 KD-4 / Appendix D alternative is outside the supplied standard and not implemented. ' + _P9_REVIEW)
+declare('clause', ['9.5.1.2'], 'calculation', ['backend/ffs/remaining_life.py', 'backend/ffs/crack_growth.py'],
+        [_LB + 'RemainingLifeTests::test_step_six_and_statements'],
+        'STEPs 1–7 as a saved-assessment workflow: STEP 1 with the Level 3 record, STEP 2 data and environment, STEPs 4–5 integration with the FAD at '
+        'every size and the through-wall stop, STEP 6 life against the required period with margin and the declared conditions (2)–(5), STEP 7 plan. ' + _P9_REVIEW)
+declare('clause', ['9.5.2', '9.5.2.1', '9.5.2.3', '9.5.2.4', '9.5.2.5'], 'calculation', ['backend/ffs/lbb.py', 'backend/ffs/engine.py'],
+        [_LB + 'LeakBeforeBreakTests::test_circumferential_surface_flaw', _LB + 'LeakBeforeBreakTests::test_limitations_leak_rate_and_detection'],
+        'Longitudinal and circumferential cylinder surface flaws: STEP 1 this assessment\'s FAD, Eq. 9.21 flaw, STEP 2 critical through-wall length '
+        '(KCTCL / KCTCC), STEP 3 COA (Annex 9E.2.1/9E.2.2) with plasticity, STEP 4 leak area and leak rate comparisons. Sphere, plate and embedded-flaw LBB '
+        'are not offered (no sphere/plate route in the calculator). ' + _P9_REVIEW)
+declare('clause', ['9.5.2.2', '9.5.2.6', '9.5.2.7'], 'rule_check', ['backend/ffs/engine.py', 'backend/reports.py'],
+        [_LB + 'LeakBeforeBreakTests::test_limitations_leak_rate_and_detection'],
+        '9.5.2.2(a)–(d) declared and reported (a non-PWHT circumferential weld named); 9.5.2.6 leak rate user-supplied with its model reference and '
+        'compared with the detectable rate (the Annex 9A reference models are not implemented); 9.5.2.7 detection basis recorded. ' + _P9_REVIEW)
+declare('equation', ['9.21'], 'calculation', ['backend/ffs/lbb.py', 'backend/ffs/engine.py'], [_LB + 'LeakBeforeBreakTests::test_circumferential_surface_flaw'],
+        '2c_LBB = 2c + 2t for longitudinal and circumferential cylinder surface flaws. ' + _P9_REVIEW)
+declare('figure', ['9.21', '9.22', '9.23'], 'guidance', ['backend/ffs/remaining_life.py', 'backend/ffs/engine.py'],
+        [_LB + 'RemainingLifeTests::test_step_six_and_statements', _LB + 'LeakBeforeBreakTests::test_circumferential_surface_flaw'],
+        'The growing-crack evaluation (9.21) and growth-analysis method (9.22) are the remaining-life workflow; 9.23 (LBB pitfalls near stress '
+        'concentrations) is the 9.5.2.2(b) declaration and note. ' + _P9_REVIEW)

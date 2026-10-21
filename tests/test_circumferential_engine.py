@@ -118,7 +118,7 @@ class CircumferentialEngineTest(unittest.TestCase):
     def test_refused_combinations(self):
         cases = [({'crack_type': 'through_wall'}, 'not both'),
                  ({'crack_length': 'infinite'}, '360° shape'),
-                 ({'lbb': {'modulus': 200000}}, 'Leak-before-break'),
+                 ({'lbb': {'modulus': 200000}}, 'not carried into leak-before-break'),   # 0.99.20: the σ5/σ6 moments of this case
                  ({'pressure_sif': 'equation_9b_187'}, '9B.187'),
                  ({'stress_profiles': {'residual': {'mode': 'annex_9d', 'weld': 'longitudinal_seam', 'yield_strength': 300,
                                                     'source': 's', 'applicability_note': 'n'}}}, 'longitudinal flaw')]
