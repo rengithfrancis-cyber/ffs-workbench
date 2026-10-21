@@ -912,7 +912,7 @@ class ToughnessEstimationRequest(BaseModel):
     unit_system: Literal['US', 'SI'] = 'US'
     temperature: Number
     crack_length: Positive = 1.0                   # 2c for L (Eq. 9F.83), mm or in
-    yield_strength: Positive = 36000.0             # σysA at the assessment temperature (psi or MPa) for the 9F.4.5 shifts
+    yield_strength: Positive | None = None         # σysA at the assessment temperature (psi or MPa); required for the 9F.4.5 shifts (0.99.2, Codex R-11)
     asme_xi: AsmeXiSpec | None = None
     master_curve: MasterCurveToughness | None = None
     upper_shelf: UpperShelfSpec | None = None
@@ -928,6 +928,9 @@ class ToughnessEstimationRequest(BaseModel):
             raise ValueError('Select at least one block.')
         if self.master_curve is not None and self.master_curve.constraint_9h is not None:
             raise ValueError('The Annex 9H constraint adjustment belongs to the assessment, not to this helper.')
+        adj = self.master_curve.t0_adjustments if self.master_curve is not None else None
+        if adj is not None and adj.loading_rate in ('dynamic', 'arrest') and self.yield_strength is None:
+            raise ValueError('The 9F.4.5 dynamic and arrest shifts need the yield strength at the assessment temperature (psi or MPa, in the request units); no default is assumed.')
         return self
 
 

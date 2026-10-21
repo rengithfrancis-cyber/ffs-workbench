@@ -9,7 +9,7 @@ import math
 
 from .crack_growth import PRESETS as TABLE_9F_4_5
 
-LAWS_VERSION = '1.0.0'
+LAWS_VERSION = '1.0.1'  # 1.0.1: R_E inside the exponent in Eqs. 9F.137/9F.142 (0.99.2, Codex R-10)
 MM_PER_IN = 25.4
 MPA_M_PER_KSI_IN = 1.0988434                      # 1 ksi√in = 1.0988 MPa√m
 GUIDANCE = {
@@ -103,12 +103,12 @@ def rate_block(spec, si):
         rate, eqs = (c*dk**n, ['9F.135']) if dk > th else (0.0, ['9F.136'])
     elif law == 'paris_temperature':
         re = max(spec.modulus_ratio, 1.0); out['r_e'] = re                                      # 9F.139
-        rate, eqs = (c*re*dk**n, ['9F.137', '9F.139']) if dk > th else (0.0, ['9F.138', '9F.139'])
+        rate, eqs = (c*(re*dk)**n, ['9F.137', '9F.139']) if dk > th else (0.0, ['9F.138', '9F.139'])    # 9F.137: C·(R_E·ΔK)^n (0.99.2, Codex R-10)
     elif law == 'modified_paris':
         rate, eqs = (c*(dk**n - th**n), ['9F.140']) if dk > th else (0.0, ['9F.141'])
     elif law == 'modified_paris_temperature':
         re = max(spec.modulus_ratio, 1.0); out['r_e'] = re
-        rate, eqs = (c*re*(dk**n - th**n), ['9F.142', '9F.139']) if dk > th else (0.0, ['9F.143', '9F.139'])
+        rate, eqs = (c*((re*dk)**n - th**n), ['9F.142', '9F.139']) if dk > th else (0.0, ['9F.143', '9F.139'])   # 9F.142: C·((R_E·ΔK)^n − ΔK_th^n) (Codex R-10)
     elif law == 'walker':
         if r >= 1:
             raise ValueError('The Walker equation needs R < 1.')

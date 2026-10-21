@@ -206,6 +206,27 @@ def heavy_wall_reference(spec, table, c=None):
             'note': 'σref = F_ref·p (Eq. 9C.124); F_ref includes the crack-face pressure for an inside crack and none for an outside crack (9C.14.1).'}
 
 
+def _rcsccl1_reference(ri, t, a, p, axial_force, moment, inside):
+    """RCSCCL1 (Eqs. 9C.67–9C.76) for a 360° circumferential crack in a cylinder of inside radius ri, thickness t, depth a, under pressure p,
+    axial force and moment; U by Eq. 9C.69 with Ri/t clamped to [2, 20] (9C.5.7.1 bullets)."""
+    ro = ri + t
+    area = math.pi*(ro**2 - ri**2)
+    sigma_ml = p*ri**2/(ro**2 - ri**2) + axial_force/area                                                          # 9C.74
+    sigma_mc = p*ri/t                                                                                               # 9C.75
+    pbg = moment*ro/(0.25*math.pi*(ro**4 - ri**4))                                                                  # 9C.76
+    if inside:
+        sig_ml = sigma_ml*(ro**2 - ri**2)/(ro**2 - (ri + a)**2)                                                     # 9C.70
+        mr = pbg*3*math.pi/16*(ro**4 - ri**4)/(ro**4 - ri*(ri + a)**3)                                              # 9C.71
+    else:
+        sig_ml = sigma_ml*(ro**2 - ri**2)/((ro - a)**2 - ri**2)                                                     # 9C.72
+        mr = pbg*3*math.pi/16*(ro**4 - ri**4)/(ro*(ro - a)**3 - ri**4)                                              # 9C.73
+    u = u_360(a/t, min(max(ri/t, 2.0), 20.0))                                                                       # 9C.69 (2 ≤ Ri/t ≤ 20)
+    nr = u*math.sqrt(((sigma_mc - sig_ml)**2 + sigma_mc**2 + sig_ml**2)/2)                                          # 9C.68
+    ref = mr/2 + math.sqrt(nr**2 + mr**2/4)                                                                         # 9C.67
+    return {'branch': 'RCSCCL1', 'ri': ri, 'ri_over_t': ri/t, 'sigma_ml': sigma_ml, 'sigma_mc': sigma_mc, 'pbg': pbg, 'Sigma_ml': sig_ml, 'mr': mr, 'nr': nr,
+            'u': u, 'sigma_ref': ref, 'equations': ['9C.67', '9C.68', '9C.69', '9C.70/9C.71' if inside else '9C.72/9C.73', '9C.74', '9C.75', '9C.76']}
+
+
 def _heavy_at_ri_t_1(spec, table, c=None):
     """The 9C.14 value at Ri/t = 1 for the entered a/t (and a/c): the table row t/Ri = 1 (9C.5.7.1 bullet, EDR-C117)."""
     from .heavy_wall import lookup_f_ref_circumferential
@@ -302,20 +323,8 @@ def circumferential(spec):
             pc = p if inside else 0.0
             kp = (g[0]*(s0 + pc) + g[1]*s1*(a/t))*root                                                                        # 9B.179
             k_equation, sigma = '9B.179', {'sigma_m': sigma_m, 'sigma_b': sigma_b, 'sigma_0': s0, 'sigma_1': s1, 'crack_face_pressure': pc}
-            sigma_ml = p*ri**2/(ro**2 - ri**2) + spec.axial_force/area                                                          # 9C.74
-            sigma_mc = p*ri/t                                                                                                   # 9C.75
-            pbg = spec.moment*ro/(0.25*math.pi*(ro**4 - ri**4))                                                                 # 9C.76
-            if inside:
-                sig_ml = sigma_ml*(ro**2 - ri**2)/(ro**2 - (ri + a)**2)                                                         # 9C.70
-                mr = pbg*3*math.pi/16*(ro**4 - ri**4)/(ro**4 - ri*(ri + a)**3)                                                  # 9C.71
-            else:
-                sig_ml = sigma_ml*(ro**2 - ri**2)/((ro - a)**2 - ri**2)                                                         # 9C.72
-                mr = pbg*3*math.pi/16*(ro**4 - ri**4)/(ro*(ro - a)**3 - ri**4)                                                  # 9C.73
-            u = u_360(a/t, max(ri_over_t, 2.0))                                                                                 # 9C.69 (2 ≤ Ri/t ≤ 20)
-            nr = u*math.sqrt(((sigma_mc - sig_ml)**2 + sigma_mc**2 + sig_ml**2)/2)                                              # 9C.68
-            ref = mr/2 + math.sqrt(nr**2 + mr**2/4)                                                                             # 9C.67
-            reference = {'branch': 'RCSCCL1', 'sigma_ml': sigma_ml, 'sigma_mc': sigma_mc, 'pbg': pbg, 'Sigma_ml': sig_ml, 'mr': mr, 'nr': nr,
-                         'u': u, 'sigma_ref': ref, 'equations': ['9C.67', '9C.68', '9C.69', '9C.70/9C.71' if inside else '9C.72/9C.73', '9C.74', '9C.75', '9C.76']}
+            reference = _rcsccl1_reference(ri, t, a, p, spec.axial_force, spec.moment, inside)
+            u = reference['u']
             if ri_over_t < 1 + 1e-12:
                 # 9C.5.7.2(c): heavy-wall cylinder, Table 9C.3 (pressure only).
                 reference = heavy_wall_reference(spec, '9C.3')
@@ -325,15 +334,19 @@ def circumferential(spec):
                 if spec.axial_force or spec.moment:
                     raise ValueError('1 < Ri/t < 2: the 9C.5.7 interpolation with the heavy-wall reference stress is given for pressure loading only; '
                                      'an axial force or moment is outside the solutions implemented here.')
+                # 0.99.2 (Codex R-09, EDR-C130): the upper endpoint is the complete σref at Ri/t = 2 — the 9C.67–9C.75 chain evaluated for a
+                # cylinder with Ri = 2t at the entered t, a and p — not the entered geometry with U clamped.
                 heavy = _heavy_at_ri_t_1(spec, '9C.3')
+                at2 = _rcsccl1_reference(2.0*t, t, a, p, 0.0, 0.0, inside)
                 w = ri_over_t - 1
-                ref = heavy['sigma_ref']*(1 - w) + reference['sigma_ref']*w
+                ref = heavy['sigma_ref']*(1 - w) + at2['sigma_ref']*w
                 reference = {'branch': 'RCSCCL1 (1 < Ri/t < 2)', 'sigma_ref_ri_t_1': heavy['sigma_ref'], 'f_ref_ri_t_1': heavy['f_ref'],
-                             'sigma_ref_ri_t_2': reference['sigma_ref'], 'weight': w, 'sigma_ref': ref, 'u_at_2': u,
-                             'equations': ['9C.124 (Table 9C.3 at t/Ri = 1)', '9C.67 (U at Ri/t = 2, entered geometry)', 'linear interpolation in Ri/t'],
-                             'note': '9C.5.7.1: pressure only; σref at Ri/t = 1 from Table 9C.3 (t/Ri = 1 at the entered a/t) and σref at Ri/t = 2 from Eq. 9C.67 '
-                                     'with U at Ri/t = 2 and the entered geometry (EDR-C117).'}
-                notes.append('1 < Ri/t < 2: σref interpolated between the 9C.14 value at Ri/t = 1 (Table 9C.3) and Eq. 9C.67 at Ri/t = 2 (9C.5.7.1, EDR-C117).')
+                             'sigma_ref_ri_t_2': at2['sigma_ref'], 'endpoint_ri_t_2': at2, 'sigma_ref_entered_geometry_u_at_2': reference['sigma_ref'],
+                             'weight': w, 'sigma_ref': ref, 'u_at_2': at2['u'],
+                             'equations': ['9C.124 (Table 9C.3 at t/Ri = 1)', '9C.67–9C.75 at Ri/t = 2 (Ri = 2t, entered t, a and p)', 'linear interpolation in Ri/t'],
+                             'note': '9C.5.7.1: pressure only; σref at Ri/t = 1 from Table 9C.3 (t/Ri = 1 at the entered a/t) and σref at Ri/t = 2 from Eqs. 9C.67–9C.75 '
+                                     'evaluated for Ri = 2t at the entered t, a and p (EDR-C130, superseding the EDR-C117 endpoint).'}
+                notes.append('1 < Ri/t < 2: σref interpolated between the 9C.14 value at Ri/t = 1 (Table 9C.3) and the complete 9C.67 value at Ri/t = 2 (9C.5.7.1, EDR-C130).')
         k_residual = sum(g[i]*residual[i]*(a/t)**i for i in range(5))*root
         points = [{'position': 'deepest', 'beta': None, 'g': {f'G{i}': g[i] for i in range(5)}, 'kp': kp, 'k_residual': k_residual, 'fad_length': a}]
         solution = 'KCSCCL2 / RCSCCL2' if polynomial else 'KCSCCL1 / RCSCCL1'

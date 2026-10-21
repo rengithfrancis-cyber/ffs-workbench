@@ -61,6 +61,18 @@ class HeavyWallRouteTests(unittest.TestCase):
         self.assertEqual(ref['branch'], 'RCSCCL1 (1 < Ri/t < 2)'); self.assertAlmostEqual(ref['weight'], 0.5, places=12)
         self.assertAlmostEqual(ref['sigma_ref_ri_t_1'], 1.202*1000, places=9)
         self.assertAlmostEqual(ref['sigma_ref'], 0.5*ref['sigma_ref_ri_t_1'] + 0.5*ref['sigma_ref_ri_t_2'], places=9)
+        # 0.99.2 (Codex R-09, EDR-C130): the upper endpoint is the complete σref of a cylinder with Ri = 2t at the entered t, a and p — the same value
+        # the calculator gives at Ri/t = 2 — and the hand evaluation of Eqs. 9C.67–9C.75 for that cylinder; the midpoint follows.
+        at2 = run(shape='360', surface='inside', loading='pressure', inside_radius=2.0, thickness=1.0, depth=0.4, pressure=1000)['reference_stress']['sigma_ref']
+        self.assertAlmostEqual(ref['sigma_ref_ri_t_2'], at2, places=9)
+        ri, t, a, p = 2.0, 1.0, 0.4, 1000.0; ro = ri + t
+        sigma_ml = p*ri**2/(ro**2 - ri**2); sigma_mc = p*ri/t; sig_ml = sigma_ml*(ro**2 - ri**2)/(ro**2 - (ri + a)**2)
+        u = 1.3807 - 0.2978*0.4 + (0.003*0.4 - 0.0154)*2.0
+        self.assertAlmostEqual(at2, u*math.sqrt(((sigma_mc - sig_ml)**2 + sigma_mc**2 + sig_ml**2)/2), places=9)               # Mr = 0 under pressure alone
+        self.assertAlmostEqual(ref['sigma_ref_ri_t_2'], 2155.4286478609663, places=6); self.assertAlmostEqual(ref['sigma_ref'], 1678.714323930483, places=6)   # independent anchors (Codex R-09)
+        self.assertLess(ref['sigma_ref_entered_geometry_u_at_2'], ref['sigma_ref_ri_t_2'])                                   # the superseded EDR-C117 endpoint, disclosed
+        out = run(shape='360', surface='outside', loading='pressure', inside_radius=1.5, thickness=1.0, depth=0.4, pressure=1000)['reference_stress']
+        self.assertAlmostEqual(out['sigma_ref_ri_t_2'], 2206.616452436473, places=6); self.assertAlmostEqual(out['sigma_ref'], 1869.8082262182365, places=6)
         thin = run(shape='360', surface='inside', loading='pressure', inside_radius=2.0, thickness=1.0, depth=0.4, pressure=1000)
         self.assertEqual(thin['reference_stress']['branch'], 'RCSCCL1')
         with self.assertRaisesRegex(ValueError, 'pressure loading only'):

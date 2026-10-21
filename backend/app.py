@@ -46,13 +46,13 @@ from .tool_report import TOOL_REPORT_VERSION, tool_run_report
 from .access import ACCESS_VERSION, LOCAL_ONLY, LOOPBACK_HOSTS, MODES as ACCESS_MODES, SIGN_IN_REQUIRED, access_mode, is_local_request, is_public
 from .db import is_postgres_url, with_password
 from .templates import KIND as TEMPLATE_KIND, build as build_template
-from .storage import SCHEMA_VERSION, RecordNotFound, RevisionConflict, Store
-from .issuance import ISSUANCE_VERSION, MAX_PACKAGE_BYTES, CONCLUSIONS as ISSUANCE_CONCLUSIONS, CONCLUSION_TITLES, check_issuable as issuance_check, independence_statement as issuance_independence, payload as issuance_payload, with_supersession, now as now_iso
+from .storage import SCHEMA_VERSION, IssuanceConflict, RecordNotFound, RevisionConflict, Store
+from .issuance import ISSUANCE_VERSION, MAX_PACKAGE_BYTES, CONCLUSIONS as ISSUANCE_CONCLUSIONS, CONCLUSION_TITLES, archived_provenance, check_issuable as issuance_check, independence_statement as issuance_independence, payload as issuance_payload, with_supersession, now as now_iso
 from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_study
 from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate, IssuanceCreate
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.99.1'
+APP_VERSION = '0.99.2'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
@@ -777,17 +777,29 @@ def create_app(db_path=None, access=None):
         return {'review_flags': review_flags(calc.model_dump(), request.basis or {}), 'record_version': '1.0.0'}
 
     # ---- Issuance (0.99.0, review-and-issuance design §6, EDR-H39) ----
-    def render_package(record_type, record_id, issuance, rendition=None):
-        """The package HTML of a record as issued (`rendition` None) or as a later print of it."""
-        review, comments, saved_by = store.current_review(record_type, record_id), store.comments(record_type, record_id), store.saved_by(record_type, record_id)
+    def record_of(record_type, record_id):
+        return load(record_id) if record_type == 'assessment' else store.tool_run(record_id) if record_type == 'tool_run' else store.study(record_id)
+
+    def issuance_snapshot(record_type, record_id):
+        """0.99.2 (Codex R-12): everything a package is rendered from and bound to, read once."""
+        return {'record': record_of(record_type, record_id), 'review': store.current_review(record_type, record_id), 'history': store.reviews(record_type, record_id),
+                'comments': store.comments(record_type, record_id), 'saved_by': store.saved_by(record_type, record_id), 'policy_record': current_policy(),
+                'author_user_id': store.author_user_id(record_type, record_id), 'issuances': store.issuances(record_type, record_id)}
+
+    def render_package(record_type, record_id, issuance, rendition=None, snapshot=None):
+        """The package HTML of a record as issued (`rendition` None) or as a later print of it, rendered from one snapshot."""
+        snap = snapshot or issuance_snapshot(record_type, record_id)
+        review, comments, saved_by, record = snap['review'], snap['comments'], snap['saved_by'], snap['record']
         if record_type == 'assessment':
-            record = load(record_id)
-            policy = {**policy_checks(record.get('request') or {}, (record.get('context') or {}).get('basis') or {}), 'print_unaccepted': current_policy()['policy'].get('print_unaccepted')}
-            return render_engineering_report(record, review=review, history=store.reviews(record_type, record_id), comments=comments, saved_by=saved_by,
+            rec = snap['policy_record']
+            policy = {**{'policy_name': rec['policy']['name'], 'sequence': rec['sequence'], 'checks': evaluate_policy(rec['policy'], record.get('request') or {}, (record.get('context') or {}).get('basis') or {})},
+                      'print_unaccepted': rec['policy'].get('print_unaccepted')}
+            policy['blocking'] = [c['id'] for c in policy_blocking(policy['checks'])]
+            return render_engineering_report(record, review=review, history=snap['history'], comments=comments, saved_by=saved_by,
                                              policy=policy, issuance=issuance, rendition=rendition)
         if record_type == 'tool_run':
-            return tool_run_report(store.tool_run(record_id), review=review, comments=comments, saved_by=saved_by, issuance=issuance, rendition=rendition)
-        return render_study_report(store.study(record_id), review=review, comments=comments, saved_by=saved_by, issuance=issuance, rendition=rendition)
+            return tool_run_report(record, review=review, comments=comments, saved_by=saved_by, issuance=issuance, rendition=rendition)
+        return render_study_report(record, review=review, comments=comments, saved_by=saved_by, issuance=issuance, rendition=rendition)
 
     def issuance_for(record_type, record_id, issuance_id=None):
         """(issuance with supersession, rendition check) for the latest issuance of a record, or for `issuance_id`; (None, None) when none."""
@@ -846,46 +858,65 @@ def create_app(db_path=None, access=None):
         actor = actor_of(http)
         if actor is None and not request.issuer_name:
             raise HTTPException(422, 'An open workspace needs the issuer name.')
-        policy_record = current_policy()
+        snap = issuance_snapshot(record_type, record_id)                      # 0.99.2 (R-12): one snapshot for eligibility, binding and rendering
+        policy_record = snap['policy_record']
         policy = policy_record['policy']
         rule = independence_rule(policy)
-        review, history = store.current_review(record_type, record_id), store.reviews(record_type, record_id)
-        comments_summary = comment_summary(store.comments(record_type, record_id))
+        review, history = snap['review'], snap['history']
+        comments_summary = comment_summary(snap['comments'])
         try:
-            acceptance = issuance_check(review, history, actor, store.author_user_id(record_type, record_id), rule, policy, comments_summary)
+            acceptance = issuance_check(review, history, actor, snap['author_user_id'], rule, policy, comments_summary,
+                                        author_required=saved_with_accounts(record_type, record_id))      # R-18: the R-06 backstop
         except ValueError as exc:
-            status = 409 if 'Only an accepted' in str(exc) else 403 if ('cannot issue' in str(exc) or 'You saved' in str(exc)) else 422
+            status = 409 if 'Only an accepted' in str(exc) else 403 if ('cannot issue' in str(exc) or 'You saved' in str(exc) or 'no author attribution' in str(exc)) else 422
             raise HTTPException(status, str(exc)) from exc
-        rows = store.issuances(record_type, record_id)
+        rows = snap['issuances']
+        current_id = rows[-1]['id'] if rows else None
         if request.supersedes is not None:
             if not any(r['id'] == request.supersedes for r in rows):
                 raise HTTPException(404, 'The issuance to supersede does not belong to this record.')
+            if request.supersedes != current_id:                             # R-13: only the current package can be superseded
+                raise HTTPException(409, f'Issuance {request.supersedes[:8].upper()} is not the current package of this record; supersede the current one '
+                                         f'({current_id[:8].upper()}) and state the reason.')
             if not request.supersede_reason:
                 raise HTTPException(422, 'Superseding an issuance needs the reason.')
         elif rows:
             raise HTTPException(422, 'This record already has an issuance; name it in "supersedes" with the reason to issue again.')
-        basis = record_basis(record_type, record_id)
-        checks = policy_checks(load(record_id).get('request') or {}, basis)['checks'] if record_type == 'assessment' else []
+        record = snap['record']
+        basis = (record.get('context') or {}).get('basis') or {} if record_type == 'assessment' else {}
+        checks = evaluate_policy(policy, record.get('request') or {}, basis) if record_type == 'assessment' else []
         issuance_id, created_at = str(uuid4()), now_iso()
         body = issuance_payload(record_type=record_type, record_id=record_id, record_label=record_label(record_type, record_id), fingerprint=record_fingerprint(record_type, record_id),
                                 versions=development_versions(), template_version=record_template(record_type), acceptance=acceptance, policy_record=policy_record,
                                 policy_checks=checks, comments_summary=comments_summary, basis=basis, actor=actor, issuer_name=actor['display_name'] if actor else request.issuer_name,
                                 firm_reference=request.firm_reference, conclusion=request.conclusion, conclusion_text=request.conclusion_text,
-                                independence=issuance_independence(actor, store.author_user_id(record_type, record_id), rule),
-                                supersedes=request.supersedes, supersede_reason=request.supersede_reason)
+                                independence=issuance_independence(actor, snap['author_user_id'], rule),
+                                supersedes=request.supersedes, supersede_reason=request.supersede_reason,
+                                archived=archived_provenance(record_type, record))                    # R-14: the record's own provenance
         body.update(id=issuance_id, created_at=created_at)
-        html = render_package(record_type, record_id, {**body, 'superseded_by': None}).encode('utf-8')
+        html = render_package(record_type, record_id, {**body, 'superseded_by': None}, snapshot=snap).encode('utf-8')
         files = {'html': html}
         try:
             files['pdf'] = html_to_pdf(html.decode('utf-8'))
             body['pdf_note'] = None
         except PdfUnavailable as exc:
-            body['pdf_note'] = str(exc)
+            body['pdf_note'] = str(exc)                                      # recorded in the row only; never in the package bytes (R-15)
         body['pdf_sha256'] = hashlib.sha256(files['pdf']).hexdigest() if 'pdf' in files else None
         if sum(len(v) for v in files.values()) > MAX_PACKAGE_BYTES:
             raise HTTPException(413, 'The issued package exceeds the stored-package size limit.')
-        row = store.add_issuance(record_type, record_id, body, files, audit=save_audit(http, 'issuance_created', issuance_id=issuance_id, conclusion=request.conclusion,
-                                                                                       supersedes=request.supersedes, independence=body['independence']['statement']))
+        expect = {'review_sequence': acceptance['accepted_sequence'] if (review or {}).get('sequence') is None else review['sequence'],
+                  'comments_count': comments_summary['count'], 'policy_sequence': policy_record.get('sequence') if policy_record.get('source') != 'default' else None,
+                  'supersedes': current_id}
+        try:
+            row = store.add_issuance(record_type, record_id, body, files, expect=expect,
+                                     audit=save_audit(http, 'issuance_created', issuance_id=issuance_id, conclusion=request.conclusion,
+                                                      supersedes=request.supersedes, independence=body['independence']['statement']))
+        except IssuanceConflict as exc:
+            raise HTTPException(409, str(exc)) from exc
+        except Exception as exc:                                             # the unique sequence index (schema 13) under a concurrent first issuance
+            if 'issuances_record_sequence_idx' in str(exc) or 'UNIQUE' in str(exc).upper():
+                raise HTTPException(409, 'Another issuance of this record was committed first; nothing was issued. Reload and issue again.') from exc
+            raise
         return {**row, 'superseded_by': None, 'current': True}
 
     @app.get('/api/issued/{issuance_id}/package.html', response_class=HTMLResponse)

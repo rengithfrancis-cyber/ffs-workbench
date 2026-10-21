@@ -39,7 +39,7 @@ class ValidationRecordsTests(unittest.TestCase):
         open_items = [r['id'] for r in rows.values() if r['area'] != '9' and r['implementation_status'] in ('not_implemented', 'mapping_pending')]
         self.assertEqual(open_items, [])
         data = coverage_export()
-        self.assertEqual(data['version'], '2.0.0')
+        self.assertGreaterEqual(tuple(int(x) for x in data['version'].split('.')), (2, 0, 0))   # 2.0.0 closed the annex plan; later increments bump it
         self.assertEqual(data['qualification_status'], 'no_complete_assessment_method_qualified')
         self.assertIn('annex', data['inventory_status'])
 

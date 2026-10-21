@@ -156,8 +156,10 @@ def resolve_t0(mc, yield_input, si):
         raise ValueError('Master Curve T0 must be finite.')
     adjustment = None
     if mc.t0_adjustments is not None:
+        if mc.t0_adjustments.loading_rate in ('dynamic', 'arrest') and yield_input is None:
+            raise ValueError('The 9F.4.5 shifts need the yield strength at the assessment temperature; none was entered.')
         t0_static = t0
-        t0, adjustment = adjust_t0(t0, mc.t0_adjustments, yield_input, si)
+        t0, adjustment = adjust_t0(t0, mc.t0_adjustments, yield_input if yield_input is not None else 0.0, si)
         adjustment['t0_static'] = t0_static
     return t0, {'method': mc.t0_method, 'detail': detail, 'equations': eqs, 'notes': notes, 'adjustment': adjustment}
 

@@ -9,7 +9,7 @@ from uuid import uuid4
 
 from .db import is_postgres_url, postgres_connection, redact
 
-SCHEMA_VERSION = 12
+SCHEMA_VERSION = 13
 
 
 def now():
@@ -26,6 +26,10 @@ class RevisionConflict(Exception):
 
 class RecordNotFound(Exception):
     pass
+
+
+class IssuanceConflict(Exception):
+    """0.99.2 (Codex R-12/R-13): the record's review, comments, policy or issuances changed between the eligibility snapshot and the commit."""
 
 
 APPEND_ONLY = {
@@ -90,7 +94,9 @@ POSTGRES_SCHEMA_11 = [
 ] + [f"CREATE TRIGGER {table}_no_{op.lower()} BEFORE {op} ON {table} FOR EACH {'STATEMENT' if op == 'TRUNCATE' else 'ROW'} "
      f"EXECUTE FUNCTION ffs_refuse_change('{APPEND_ONLY[table]}')"
      for table in ('issuances', 'issuance_files') for op in ('UPDATE', 'DELETE', 'TRUNCATE')]
-POSTGRES_SCHEMA = POSTGRES_SCHEMA + POSTGRES_SCHEMA_11
+# Schema 13 (0.99.2, Codex R-13): one issuance per sequence number of a record, enforced by the database.
+POSTGRES_SCHEMA_13 = ['CREATE UNIQUE INDEX issuances_record_sequence_idx ON issuances(record_type, record_id, sequence)']
+POSTGRES_SCHEMA = POSTGRES_SCHEMA + POSTGRES_SCHEMA_11 + POSTGRES_SCHEMA_13
 
 
 class Store:
@@ -196,6 +202,8 @@ class Store:
             # earlier schema keeps both roles so no workspace locks itself out. No table is altered; the role column holds the role set.
             if 0 < version < 12:
                 db.execute("UPDATE users SET role='approver,administrator' WHERE role='approver'")
+            # Schema 13 (0.99.2, Codex R-13): a unique sequence per record for issuances. Additive only.
+            db.execute('CREATE UNIQUE INDEX IF NOT EXISTS issuances_record_sequence_idx ON issuances(record_type, record_id, sequence)')
             db.execute(f'PRAGMA user_version = {SCHEMA_VERSION}')
 
     def _init_postgres(self):
@@ -210,11 +218,14 @@ class Store:
                 raise RuntimeError(f'Workspace schema {version} is newer than supported schema {SCHEMA_VERSION}.')
             if version == SCHEMA_VERSION:
                 return
-            if version in (10, 11):   # 0.99.0/0.99.1: additive migrations (issuances; legacy approvers keep administration); nothing is dropped
+            if version in (10, 11, 12):   # 0.99.0–0.99.2: additive migrations (issuances; legacy approvers keep administration; unique sequence); nothing is dropped
                 if version == 10:
                     for statement in POSTGRES_SCHEMA_11:
                         db.execute(statement)
-                db.execute("UPDATE users SET role='approver,administrator' WHERE role='approver'")
+                if version <= 11:
+                    db.execute("UPDATE users SET role='approver,administrator' WHERE role='approver'")
+                for statement in POSTGRES_SCHEMA_13:
+                    db.execute(statement)
                 db.execute("UPDATE ffs_meta SET value=? WHERE key='schema_version'", (str(SCHEMA_VERSION),))
                 return
             if version:
@@ -499,9 +510,27 @@ class Store:
             return {r['record_id']: r['n'] for r in db.execute(
                 f'SELECT record_id, COUNT(*) AS n FROM issuances WHERE record_type=? AND record_id IN ({marks}) GROUP BY record_id', (record_type, *record_ids))}
 
-    def add_issuance(self, record_type, record_id, payload, files, audit=None):
-        """Insert the issuance row and its package bytes in one transaction; `files` maps kind → bytes."""
+    def add_issuance(self, record_type, record_id, payload, files, audit=None, expect=None):
+        """Insert the issuance row and its package bytes in one transaction under the writer lock; `files` maps kind → bytes.
+        0.99.2 (Codex R-12/R-13): `expect` names the snapshot the package was rendered from — the latest review sequence and state, the
+        comment count, the policy sequence and the current issuance id (the one being superseded, or None for a first issuance); the
+        insert is refused with IssuanceConflict when any of them changed, and the sequence is unique per record by index."""
         with self.connect() as db:
+            db.execute('BEGIN IMMEDIATE')
+            if expect is not None:
+                latest = db.execute('SELECT sequence, state FROM reviews WHERE record_type=? AND record_id=? ORDER BY sequence DESC LIMIT 1', (record_type, record_id)).fetchone()
+                if latest is None or latest['sequence'] != expect['review_sequence'] or latest['state'] != 'accepted':
+                    raise IssuanceConflict('The record\'s review changed while the package was being prepared; nothing was issued. Reload and issue again.')
+                count = db.execute('SELECT COUNT(*) FROM comments WHERE record_type=? AND record_id=?', (record_type, record_id)).fetchone()[0]
+                if count != expect['comments_count']:
+                    raise IssuanceConflict('Comments were added while the package was being prepared; nothing was issued. Reload and issue again.')
+                policy_seq = db.execute('SELECT MAX(sequence) FROM policies').fetchone()[0]
+                if (policy_seq or None) != expect['policy_sequence']:
+                    raise IssuanceConflict('The workspace policy changed while the package was being prepared; nothing was issued. Reload and issue again.')
+                current = db.execute('SELECT id FROM issuances WHERE record_type=? AND record_id=? ORDER BY sequence DESC LIMIT 1', (record_type, record_id)).fetchone()
+                current_id = current['id'] if current else None
+                if current_id != expect['supersedes']:
+                    raise IssuanceConflict('Another issuance of this record was committed first; nothing was issued. Reload: a new issuance must supersede the current package.')
             seq = db.execute('SELECT COALESCE(MAX(sequence), 0) + 1 FROM issuances WHERE record_type=? AND record_id=?', (record_type, record_id)).fetchone()[0]
             row = {'id': str(uuid4()), 'record_type': record_type, 'record_id': record_id, 'sequence': seq, **payload}
             row.setdefault('created_at', now())

@@ -30,13 +30,16 @@ class ParisFamilyTests(unittest.TestCase):
         p = cyc('paris_threshold', delta_k=20, c=c, n=n, threshold=th); self.assertEqual(p['equations'], ['9F.135']); self.assertAlmostEqual(p['rate'], c*8000, places=18)
         z = cyc('paris_threshold', delta_k=1.5, c=c, n=n, threshold=th); self.assertEqual((z['rate'], z['equations']), (0.0, ['9F.136']))
         t = cyc('paris_temperature', delta_k=20, c=c, n=n, threshold=th, modulus_ratio=1.2)
-        self.assertAlmostEqual(t['rate'], c*1.2*8000, places=18); self.assertEqual((t['r_e'], t['equations']), (1.2, ['9F.137', '9F.139']))      # 9F.137, 9F.139
+        self.assertAlmostEqual(t['rate'], c*(1.2*20)**3, places=18); self.assertEqual((t['r_e'], t['equations']), (1.2, ['9F.137', '9F.139']))    # 9F.137: C·(R_E·ΔK)^n = 4.97664e-6 (PDF 900; Codex R-10 anchor)
+        self.assertAlmostEqual(t['rate'], 4.97664e-6, places=15)
         self.assertEqual(cyc('paris_temperature', delta_k=20, c=c, n=n, threshold=th, modulus_ratio=0.8)['r_e'], 1.0)                              # max[E_y/E_yT, 1]
         self.assertEqual(cyc('paris_temperature', delta_k=1.0, c=c, n=n, threshold=th)['equations'], ['9F.138', '9F.139'])
         w = cyc('modified_paris', delta_k=20, c=c, n=n, threshold=th); self.assertAlmostEqual(w['rate'], c*(8000 - 1.8**3), places=18); self.assertEqual(w['equations'], ['9F.140'])
         self.assertEqual(cyc('modified_paris', delta_k=1.0, c=c, n=n, threshold=th)['equations'], ['9F.141'])
         wt = cyc('modified_paris_temperature', delta_k=20, c=c, n=n, threshold=th, modulus_ratio=1.5)
-        self.assertAlmostEqual(wt['rate'], c*1.5*(8000 - 1.8**3), places=18); self.assertEqual(wt['equations'], ['9F.142', '9F.139'])
+        self.assertAlmostEqual(wt['rate'], c*((1.5*20)**3 - 1.8**3), places=18); self.assertEqual(wt['equations'], ['9F.142', '9F.139'])   # 9F.142: C·((R_E·ΔK)^n − ΔK_th^n) (PDF 901)
+        wt12 = cyc('modified_paris_temperature', delta_k=20, c=c, n=n, threshold=th, modulus_ratio=1.2)
+        self.assertAlmostEqual(wt12['rate'], 4.97454048e-6, places=15)                                                                          # Codex R-10 anchor
         self.assertEqual(cyc('modified_paris_temperature', delta_k=1.0, c=c, n=n, threshold=th)['equations'], ['9F.143', '9F.139'])
 
     def test_walker_forms_agree(self):
@@ -165,10 +168,10 @@ class TimeConversionAndGuidanceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, TestClient(create_app(Path(d)/'t.sqlite')) as client:
             body = {'unit_system': 'US', 'cyclic': {'law': 'walker', 'delta_k': 20, 'r': 0.3, 'c': 3.6e-10, 'n': 3, 'threshold': 1.8, 'walker_m': 0.5}, 'conversion': {'c': 3.6e-10, 'n': 3}}
             res = client.post('/api/growth-laws', json=body); self.assertEqual(res.status_code, 200, res.text); out = res.json()
-            self.assertEqual(out['laws_version'], '1.0.0'); self.assertIn('9F.147', out['equations'])
+            self.assertEqual(out['laws_version'], '1.0.1'); self.assertIn('9F.147', out['equations'])
             self.assertEqual(client.post('/api/growth-laws', json={'unit_system': 'US'}).status_code, 422)
             self.assertEqual(client.post('/api/growth-laws', json={'unit_system': 'US', 'cyclic': {'law': 'pipeline_crude', 'delta_k': 20, 'crude': 'sweet'}}).status_code, 422)
-            self.assertEqual(client.get('/api/development').json()['versions']['growth_laws_calculator'], '1.0.0')
+            self.assertEqual(client.get('/api/development').json()['versions']['growth_laws_calculator'], '1.0.1')
             project = client.post('/api/projects', json={'name': 'laws'}).json()
             saved = client.post('/api/tool-runs', json={'tool': 'laws', 'request': body, 'title': 'gl', 'project_id': project['id'], 'expected_fingerprint': out['fingerprint'], 'idempotency_key': str(uuid.uuid4())})
             self.assertEqual(saved.status_code, 201, saved.text)

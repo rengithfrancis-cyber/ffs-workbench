@@ -32,3 +32,5 @@ full browser suite (circumferential spec extended). Inventory regenerated with i
 
 0.98.9: cylinders II-b — the longitudinal semi-elliptical solutions in the engine (outside pressure, long-crack interpolation,
 Table 9C.2 outside cracks), the embedded cylinder routes and Figures 9B.17–9B.20.
+
+**Superseded in part (0.99.2, Codex R-09, EDR-C130):** the 1 < Ri/t < 2 upper endpoint described above (Eq. 9C.67 with U at Ri/t = 2 and the entered geometry) was wrong; it is now the complete reference stress of a cylinder with Ri = 2t. See [REVIEW_FIXES_0992_INCREMENT.md](REVIEW_FIXES_0992_INCREMENT.md).

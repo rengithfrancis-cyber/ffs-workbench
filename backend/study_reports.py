@@ -2,10 +2,10 @@
 from urllib.parse import quote
 
 from .report_qualification import qualification_table
-from .reports import calculation_evidence, comments_appendix, input_rows, issuance_line, number, report_document, review_line, table, text
+from .reports import issued_at as _issued_at, calculation_evidence, comments_appendix, input_rows, issuance_line, number, report_document, review_line, table, text
 
 
-STUDY_REPORT_VERSION = '1.3.0'  # 1.3.0: issuance line (0.99.0); 1.2.0: source and method qualification block (0.96.1, E-03)
+STUDY_REPORT_VERSION = '1.3.1'  # 1.3.1: qualification time frozen to the issuance (0.99.2, R-16); 1.3.0: issuance line (0.99.0); 1.2.0: source and method qualification block (0.96.1, E-03)
 STUDY_STYLE = '''
 .study-overview{table-layout:fixed}.study-overview th:first-child{width:28%}
 .study-case{border-top:2px solid #9db8aa;margin-top:40px;padding-top:12px}
@@ -139,5 +139,5 @@ Only the explicitly supplied cases were evaluated. This report does not determin
 <div class="overview-scroll">{table(('Case', 'Status', 'Lr', 'Kr base', 'Kr edge', 'Envelope'), overview, numeric_columns=(2, 3, 4), class_name='study-overview')}</div>
 <ol class="case-navigation">{''.join(navigation)}</ol>
 {''.join(sections)}
-{comments_appendix(comments)}{qualification_table('saved study report', STUDY_REPORT_VERSION)}<footer>Rendered from immutable saved study {text(record['id'])}. No calculation was rerun and no current engineering defaults were applied. Display values use up to nine significant digits; exact archived inputs and results remain available in the JSON record. The study fingerprint is not a review signature.</footer>'''
+{comments_appendix(comments)}{qualification_table('saved study report', STUDY_REPORT_VERSION, generated=_issued_at(issuance))}<footer>Rendered from immutable saved study {text(record['id'])}. No calculation was rerun and no current engineering defaults were applied. Display values use up to nine significant digits; exact archived inputs and results remain available in the JSON record. The study fingerprint is not a review signature.</footer>'''
     return report_document(preview['name']+' · Saved study report', body, extra_style=STUDY_STYLE)

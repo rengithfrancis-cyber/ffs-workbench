@@ -13,7 +13,7 @@ SUPERSEDED. The application's disposition stays not_evaluated; the conclusion is
 import hashlib
 from datetime import datetime, timezone
 
-ISSUANCE_VERSION = '1.0.0'
+ISSUANCE_VERSION = '1.1.0'  # 1.1.0 (0.99.2, Codex R-12–R-18): snapshot commit, unique sequence, archived provenance, stable band, author guard
 RECORD_TYPES = ('assessment', 'tool_run', 'study')
 CONCLUSIONS = ('fit_for_service', 'fit_with_conditions', 'not_fit', 'further_assessment', 'other')
 CONCLUSION_TITLES = {'fit_for_service': 'Fit for service', 'fit_with_conditions': 'Fit for service with conditions', 'not_fit': 'Not fit for service',
@@ -33,14 +33,18 @@ def short(issuance_id):
     return issuance_id[:8].upper()
 
 
-def check_issuable(review, history, actor, author_user_id, rule, policy, comments_summary):
-    """Raise ValueError when the record cannot be issued; return the acceptance binding otherwise."""
+def check_issuable(review, history, actor, author_user_id, rule, policy, comments_summary, author_required=False):
+    """Raise ValueError when the record cannot be issued; return the acceptance binding otherwise. `author_required` (0.99.2, Codex R-18,
+    the R-06 backstop) refuses a record that carries no author although it was saved after accounts existed."""
     if (review or {}).get('state') != 'accepted':
         raise ValueError('Only an accepted record can be issued; the record is ' + ((review or {}).get('state') or 'unreviewed') + '.')
     if actor is not None and 'approver' not in str(actor.get('role', '')).split(','):
         raise ValueError(f"A {actor['role']} cannot issue; only an approver issues an accepted record (design D-5).")
     if actor is not None and rule != 'none' and author_user_id and actor['id'] == author_user_id:
         raise ValueError(f'You saved this record; the workspace policy "{policy.get("name", "")}" requires another approver to issue it.')
+    if actor is not None and rule != 'none' and author_user_id is None and author_required:
+        raise ValueError('This record carries no author attribution although it was saved after accounts existed; it cannot be issued. '
+                         'Save it again as a new run and have it reviewed.')
     if (policy.get('accept_with_open_comments') == 'block') and comments_summary.get('open'):
         raise ValueError(f'Workspace policy "{policy.get("name", "")}" does not issue a record with open comment threads ({comments_summary["open"]} open); resolve them first.')
     accepting = next((h for h in reversed(history) if h.get('state') == 'accepted'), review)
@@ -72,10 +76,28 @@ def mark(issuance, *, rendition=None):
             + f" (SHA-256 {issuance['html_sha256'][:12]}) — " + base)
 
 
+def archived_provenance(record_type, record):
+    """0.99.2 (Codex R-14): the provenance the immutable record itself carries — never today's installation."""
+    if record_type == 'assessment':
+        result = record.get('result') or {}
+        return {'engine_version': result.get('engine_version') or 'not recorded', 'standard': result.get('standard'), 'edition': result.get('edition'),
+                'fingerprint': result.get('input_hash'), 'source': 'the archived result of the saved run'}
+    if record_type == 'tool_run':
+        return {'engine_version': None, 'application_version': record.get('app_version') or 'not recorded', 'calculator_versions': record.get('calculator_versions') or {},
+                'record_version': record.get('record_version'), 'fingerprint': record.get('fingerprint'), 'source': 'the saved tool-run record'}
+    preview = record.get('preview') or {}
+    return {'engine_version': preview.get('engine_version') or 'not recorded', 'study_version': preview.get('study_version'), 'standard': preview.get('standard'),
+            'edition': preview.get('edition'), 'fingerprint': record.get('save_request_hash'), 'source': 'the saved study record'}
+
+
 def payload(*, record_type, record_id, record_label, fingerprint, versions, template_version, acceptance, policy_record, policy_checks, comments_summary,
-            basis, actor, issuer_name, firm_reference, conclusion, conclusion_text, independence, supersedes=None, supersede_reason=''):
+            basis, actor, issuer_name, firm_reference, conclusion, conclusion_text, independence, supersedes=None, supersede_reason='', archived=None):
+    archived = archived or {}
     return {'issuance_version': ISSUANCE_VERSION, 'record_type': record_type, 'record_id': record_id, 'record_label': record_label, 'fingerprint': fingerprint,
-            'engine_version': versions.get('engine'), 'application_version': versions.get('application'), 'governing_source': versions.get('governing_source'),
+            'archived': archived, 'engine_version': archived.get('engine_version'),
+            'renderer': {'application_version': versions.get('application'), 'engine_version_installed': versions.get('engine'), 'report_template': template_version,
+                         'governing_source': versions.get('governing_source'), 'note': 'the installation that rendered and stored this package; the calculation provenance is the archived record\'s'},
+            'application_version': versions.get('application'), 'governing_source': versions.get('governing_source'),
             'versions': {k: v for k, v in versions.items() if k not in ('governing_source',)}, 'report_template': template_version,
             'review': acceptance, 'policy': {'name': policy_record['policy'].get('name'), 'sequence': policy_record.get('sequence'),
                                              'checks': policy_checks, 'not_met': [c['id'] for c in policy_checks if c['status'] == 'not_satisfied']},
@@ -87,22 +109,34 @@ def payload(*, record_type, record_id, record_label, fingerprint, versions, temp
                           'disposition remains "not evaluated".')}
 
 
+def _archived_text(issuance):
+    a = issuance.get('archived') or {}
+    if not a:
+        return f"engine {issuance.get('engine_version') or 'not recorded'} (issuance before 1.1.0: provenance not separated from the renderer)"
+    if issuance['record_type'] == 'tool_run':
+        calcs = ', '.join(f'{k} {v}' for k, v in (a.get('calculator_versions') or {}).items()) or 'not recorded'
+        return f"application {a.get('application_version')} at the save, calculators {calcs}, record version {a.get('record_version')}; from {a.get('source')}"
+    return (f"engine {a.get('engine_version')}" + (f", {a.get('standard')}:{a.get('edition')}" if a.get('standard') else '')
+            + (f", study version {a.get('study_version')}" if a.get('study_version') else '') + f"; from {a.get('source')}")
+
+
 def band_rows(issuance):
     """(label, plain text) rows for the Issuance band of a printed package."""
     rows = [('Issuance', f"{short(issuance['id'])} ({issuance['id']}), {issuance['created_at'][:19].replace('T', ' ')} UTC"),
             ('Issued by', f"{issuance['issuer_name']} ({issuance['issuer_role']})" + (f" · {issuance['independence']['statement']}" if issuance.get('independence') else '')),
             ('Firm reference', issuance.get('firm_reference') or 'None recorded'),
             ('Conclusion', f"{issuance['conclusion_title']}" + (f" — {issuance['conclusion_text']}" if issuance.get('conclusion_text') else '')),
-            ('Bound to', f"record {issuance['record_id']}, fingerprint {issuance['fingerprint']}; engine {issuance['engine_version']}, application "
-                         f"{issuance['application_version']}, report template {issuance['report_template']}; governing source SHA-256 "
-                         f"{(issuance.get('governing_source') or {}).get('sha256', 'n/a')}"),
+            ('Bound to', f"record {issuance['record_id']}, fingerprint {issuance['fingerprint']}"),
+            ('Archived provenance', _archived_text(issuance)),
+            ('Renderer', f"application {issuance['application_version']}, report template {issuance['report_template']}, installed engine "
+                         f"{(issuance.get('renderer') or {}).get('engine_version_installed', 'n/a')}, governing source SHA-256 "
+                         f"{(issuance.get('governing_source') or {}).get('sha256', 'n/a')} (the installation that rendered this package, not the calculation's provenance)"),
             ('Review at issuance', f"accepted by {issuance['review']['accepted_by']} (event {issuance['review']['accepted_sequence']} of {issuance['review']['history_length']})"),
             ('Policy at issuance', f"{issuance['policy']['name']} (revision {issuance['policy']['sequence']}): {len(issuance['policy']['checks'])} requirement(s) evaluated, "
                                    + ('all met' if not issuance['policy']['not_met'] else f"{len(issuance['policy']['not_met'])} not met")),
             ('Comments at issuance', f"{issuance['comments'].get('threads', 0)} thread(s), {issuance['comments'].get('open', 0)} open"),
-            ('Package', 'The SHA-256 of this HTML package and of its PDF are recorded in the issuance row and served with the stored bytes; '
-                        'they cannot be printed inside the bytes they hash.' + ('' if issuance.get('pdf_sha256') or issuance.get('pdf_note') is None and 'pdf_note' not in issuance
-                                                                                else ' PDF not produced at issuance' + (f" ({issuance['pdf_note']})" if issuance.get('pdf_note') else '') + '.'))]
+            ('Package', 'The SHA-256 of this HTML package, and of its PDF when one was produced at issuance, are recorded in the issuance row and served '
+                        'with the stored bytes; they cannot be printed inside the bytes they hash.')]
     if issuance.get('supersedes'):
         rows.append(('Supersedes', f"{short(issuance['supersedes'])} — {issuance.get('supersede_reason') or ''}"))
     if issuance.get('superseded_by'):

@@ -12,7 +12,9 @@
 
 **Annex coverage first — owner decision 19 October 2026:** cover Annexes 9A–9F before the platform increments. The sequence is [ANNEX_COVERAGE_PLAN.md](ANNEX_COVERAGE_PLAN.md) (0.98.3 Annex 9E … 0.98.17 Annex 9A validation records); the platform sequence (PE decisions and study/tool-run flags, administrator role, project membership, single sign-in, issuance) resumes at 0.99.0. Defects and Codex findings are still fixed as they arrive.
 
-**Latest frozen implementation — 0.99.1:** administrator role separate from engineering approval (firm-access design §4): accounts and policy are the administrator's, acceptance and issuance the approver's, both may be held, legacy approvers keep both on upgrade ([ADMIN_ROLE_0991_INCREMENT.md](ADMIN_ROLE_0991_INCREMENT.md), EDR-H40). Next: project membership and visibility (design §3) and the PEs' decisions D-1–D-8, M-1/M-2.
+**Latest frozen implementation — 0.99.2:** Codex review fixes R-09–R-18 ([REVIEW_FIXES_0992_INCREMENT.md](REVIEW_FIXES_0992_INCREMENT.md), EDR-C130/C131/H41); independent closure requested in [CODEX_REVIEW_REQUEST_0992.md](CODEX_REVIEW_REQUEST_0992.md). Next: project membership (firm-access design §3) and the PEs' decisions.
+
+**0.99.1:** administrator role separate from engineering approval (firm-access design §4): accounts and policy are the administrator's, acceptance and issuance the approver's, both may be held, legacy approvers keep both on upgrade ([ADMIN_ROLE_0991_INCREMENT.md](ADMIN_ROLE_0991_INCREMENT.md), EDR-H40). Next: project membership and visibility (design §3) and the PEs' decisions D-1–D-8, M-1/M-2.
 
 **Independent review requested (owner, 20 October 2026):** [CODEX_REVIEW_REQUEST_0982_0991.md](CODEX_REVIEW_REQUEST_0982_0991.md) asks Codex to review every change since its last review, 0.98.2 through 0.99.1 (the annex coverage plan and the first two platform increments). Claude remains the implementation owner and will fix confirmed findings.
 
