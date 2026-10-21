@@ -31,7 +31,8 @@ class RemediationTests(unittest.TestCase):
                  'monitoring_plan': {'nde_method': 'TOFD', 'interval': 'Each shutdown', 'sizing_allowance': 0.04}}
         p = plans(d, result, basis)
         self.assertTrue(p['methods'][0]['documented'])
-        self.assertAlmostEqual(p['maximum_size_for_operation']['depth'], result['limiting_flaw']['depth'] - 0.04)
+        self.assertEqual(p['maximum_size_for_operation']['dimension'], 'depth')
+        self.assertAlmostEqual(p['maximum_size_for_operation']['value'], result['limiting_flaw']['depth'] - 0.04)
         self.assertTrue(any('9.7.2' in n for n in p['notes'])); self.assertTrue(any('9.8.4' in n for n in p['notes']))
         full = {**basis, 'monitoring_plan': {**basis['monitoring_plan'], 'validation': 'Demonstrated on a mock-up',
                                              'documents': {k: 'Doc ' + k for k in ('specification', 'installation', 'validation_calibration', 'recording', 'data_location')}}}

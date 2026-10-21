@@ -1,0 +1,167 @@
+{
+  "reviewer": "Codex; independent of Claude implementation",
+  "captured_at_utc": "2026-10-21T23:24:38.459497+00:00",
+  "commit": "4e177e6e34b69b9ed7821d593bd2458a08bbea28",
+  "base": "21d3248",
+  "versions": "0.99.14\u20130.99.23",
+  "finding_count": 8,
+  "findings": [
+    {
+      "id": "R-29",
+      "severity": "High",
+      "probe": "method_c_US_SI"
+    },
+    {
+      "id": "R-30",
+      "severity": "High",
+      "probe": "method_c_criterion_conflict"
+    },
+    {
+      "id": "R-31",
+      "severity": "High",
+      "probe": "method_c_unused_through_wall_depth"
+    },
+    {
+      "id": "R-32",
+      "severity": "Medium",
+      "probe": "method_c_curve_truncated"
+    },
+    {
+      "id": "R-33",
+      "severity": "Medium",
+      "probe": "templates_new_blocks"
+    },
+    {
+      "id": "R-34",
+      "severity": "Medium",
+      "probe": "through_wall_monitoring"
+    },
+    {
+      "id": "R-35",
+      "severity": "Medium",
+      "probe": "unit_switch"
+    },
+    {
+      "id": "R-36",
+      "severity": "Medium",
+      "probe": "remove_all_load_cases"
+    }
+  ],
+  "independent_checks": {
+    "python": {
+      "run": 988,
+      "passed": 980,
+      "skipped": 5,
+      "failures": 2,
+      "errors": 1,
+      "status": "not_all_passed",
+      "limitation": "Three PDF-renderer-dependent nonpasses; no PDF produced locally."
+    },
+    "javascript": {
+      "passed": 62
+    },
+    "api_contracts": {
+      "passed": 9
+    },
+    "probes": "All eight finding reproductions verified; API save/report/template creation also verified. UI handlers run with DOM stubs, not a browser.",
+    "postgresql": "Not independently executed; shared-memory restriction",
+    "browser": "Not independently executed; local execution restrictions"
+  },
+  "corroborating_ci": {
+    "run_id": 39644373230,
+    "url": "https://github.com/rengithfrancis-cyber/ffs-workbench/actions/runs/39644373230",
+    "six_jobs": "success",
+    "publish_and_deploy": "skipped"
+  },
+  "manifest_audit": {
+    "manifests": 9,
+    "snapshot_files_checked": 6936,
+    "source_hash_mismatches": 0,
+    "latest_runtime_script_test_web_hash_mismatches": 0,
+    "author_logs_and_browser_totals": "Audited; remain author-generated verification"
+  },
+  "inventory": {
+    "implemented_pending_review": 1576,
+    "partial": 26,
+    "reference_only": 50,
+    "not_qualified": 1652
+  },
+  "source_pdf": {
+    "path": "API 579-ASME-FFS-1_2021.pdf",
+    "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
+    "publication_authority": "not established"
+  },
+  "artifacts": [
+    {
+      "path": ".work/codex-review-09923/audit-evidence.py",
+      "sha256": "2aeb9d620c9a67a7ce0e35045fd86ebdae9698b64ca324923cb6b967dba3d5da",
+      "bytes": 1911
+    },
+    {
+      "path": ".work/codex-review-09923/ci-status.json",
+      "sha256": "54b3bd87cff7c6319ff0fbabd86413d6472bb49efc0664de2580bb8839fb9380",
+      "bytes": 1002
+    },
+    {
+      "path": ".work/codex-review-09923/contracts.log",
+      "sha256": "ffe56188818176226477f0fd4f6f7e75a350b70e07db3a1f0b75f76f6537eac9",
+      "bytes": 707
+    },
+    {
+      "path": ".work/codex-review-09923/evidence-audit.json",
+      "sha256": "144537439b8fa08df82c460ce019d613e1355ec3c23aa40fe9c54ede9a238149",
+      "bytes": 30191
+    },
+    {
+      "path": ".work/codex-review-09923/finalize-evidence.py",
+      "sha256": "4b69b4cc38614f34450ded6ba27bb5026aa336640a942b0cef18a3d5fa0139c2",
+      "bytes": 4798
+    },
+    {
+      "path": ".work/codex-review-09923/javascript-tests.log",
+      "sha256": "67e8e92a690d24b6aa35d6568e0dabac8abe6d7c08a78145b4b59ebd35765164",
+      "bytes": 13317
+    },
+    {
+      "path": ".work/codex-review-09923/method-c-conflict-report.html",
+      "sha256": "10a9dd178904f1d81e5672fa174d8be28ae53289b3a149f89a0ddaeb7aa613c6",
+      "bytes": 74150
+    },
+    {
+      "path": ".work/codex-review-09923/probe-results.json",
+      "sha256": "d3dc0a85210b54f7433a22e8be1b90460a643c0d5f73de4399f14f8294749760",
+      "bytes": 157259
+    },
+    {
+      "path": ".work/codex-review-09923/probes.py",
+      "sha256": "dc2be7cc716adee86153866689c731bda519c7e9d2058f24d1ed309ee9d07572",
+      "bytes": 6257
+    },
+    {
+      "path": ".work/codex-review-09923/python-tests.log",
+      "sha256": "408e28f4f44156b80e2461b7dfdaf28e9cb48ca2e167c8fe1f99099d628d3447",
+      "bytes": 142045
+    },
+    {
+      "path": ".work/codex-review-09923/ui-probe-results.json",
+      "sha256": "de9f287359d5b7f92c7409f906f4cae2b81d8364b16c3247c5d22add9bf03c27",
+      "bytes": 10928
+    },
+    {
+      "path": ".work/codex-review-09923/ui-probes.mjs",
+      "sha256": "de5b90b79e8e270ecac73c44087d2c66744df6f2580d66d7be6ffbe6ce8ca803",
+      "bytes": 2620
+    },
+    {
+      "path": ".work/codex-review-09923/workspace.json",
+      "sha256": "97954a64e44811d8f000221ea4dc0f6defa4ed5ce027a48d7847d71aab19aedc",
+      "bytes": 164
+    },
+    {
+      "path": "docs/CODEX_REVIEW_09923.md",
+      "sha256": "091bc0d362f56d0e92a1ef4d3ad463728d615f190d1e90dfc793f064ff9f29b7",
+      "bytes": 18237
+    }
+  ],
+  "preservation": "No implementation edits, real workspace database access, git commit/push, tag/release or AWS deployment. Existing launch-plan edits preserved."
+}

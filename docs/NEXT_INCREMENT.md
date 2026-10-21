@@ -12,7 +12,9 @@
 
 **Annex coverage first — owner decision 19 October 2026:** cover Annexes 9A–9F before the platform increments. The sequence is [ANNEX_COVERAGE_PLAN.md](ANNEX_COVERAGE_PLAN.md) (0.98.3 Annex 9E … 0.98.17 Annex 9A validation records); the platform sequence (PE decisions and study/tool-run flags, administrator role, project membership, single sign-in, issuance) resumes at 0.99.0. Defects and Codex findings are still fixed as they arrive.
 
-**Latest frozen implementation — 0.99.23:** STEPs 8/9 and the solution families ([PART9_PARTIAL_SOLUTIONS_09923_INCREMENT.md](PART9_PARTIAL_SOLUTIONS_09923_INCREMENT.md), EDR-H62); engine 0.59.0, inventory 2.0.20. **The Part 9 completion plan is delivered:** 0 not implemented, 26 partial for stated reasons. Open: Codex review of 0.99.14–0.99.23 ([CODEX_REVIEW_REQUEST_09923.md](CODEX_REVIEW_REQUEST_09923.md)); PE qualification and decisions (EDR-H53–H62, 9.4.3.1, EDR-C123).
+**Latest frozen implementation — 0.99.24:** fixes for Codex review findings R-29–R-36 ([REVIEW_FIXES_09924_INCREMENT.md](REVIEW_FIXES_09924_INCREMENT.md), EDR-H63); engine 0.60.0, inventory 2.0.21. Open: Codex closure of R-29–R-36 ([CODEX_REVIEW_REQUEST_09924.md](CODEX_REVIEW_REQUEST_09924.md)); PE qualification and decisions.
+
+**0.99.23:** STEPs 8/9 and the solution families ([PART9_PARTIAL_SOLUTIONS_09923_INCREMENT.md](PART9_PARTIAL_SOLUTIONS_09923_INCREMENT.md), EDR-H62); engine 0.59.0, inventory 2.0.20. **The Part 9 completion plan is delivered:** 0 not implemented, 26 partial for stated reasons. Reviewed by Codex ([CODEX_REVIEW_09923.md](CODEX_REVIEW_09923.md), R-29–R-36 fixed in 0.99.24).
 
 **0.99.22:** Level 3 Methods C and E ([PART9_LEVEL3_CE_09922_INCREMENT.md](PART9_LEVEL3_CE_09922_INCREMENT.md), EDR-H61); engine 0.58.0, inventory 2.0.19; Part 9 has one partial entry left (9.4.3.1, a PE decision).
 

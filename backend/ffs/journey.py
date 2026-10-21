@@ -46,6 +46,13 @@ def step_of(loc):
         return 'material'
     if head == 'ductile_tearing' and leaf in TEARING_MATERIAL_KEYS:
         return 'material'
+    # 0.99.24 (Codex R-33, EDR-H63): Annex 9I — the material statement is material data, the supplied primary linearisation and its basis are
+    # loading; Method C — E and ν are material data, the FE steps, operating stress and K_SR are loading (and templates.clear_unkept keeps the
+    # whole Method C block only with geometry, loads and material).
+    if head == 'annex_9i':
+        return 'material' if leaf == 'material_note' else 'loads'
+    if head == 'method_c':
+        return 'material' if leaf in ('modulus', 'poisson') else 'loads'
     if head == 'stress_profiles':
         return 'residual'
     if head in ('lbb', 'remaining_life', 'load_cases', 'component', 'applicability', 'characterization', 'limiting_flaw'):

@@ -104,7 +104,7 @@ def _record(request, mode, status, lo, hi, evaluations, spec):
     a0, c0 = request.inputs.depth, request.inputs.half_length
     unit = 'mm' if request.inputs.unit_system == 'SI' else 'in'
     s = lo
-    out = {'clause': '9.4.3.5', 'proportion': {'both': 'a and c by the aspect ratio a0/c0', 'length': 'c only (through-wall flaw)',
+    out = {'clause': '9.4.3.5', 'mode': mode, 'proportion': {'both': 'a and c by the aspect ratio a0/c0', 'length': 'c only (through-wall flaw)',
                                                'depth': 'a only (flaw of unbounded length)'}[mode],
            'status': status, 'scale': s, 'scale_bracket': [lo, hi], 'length_unit': unit, 'max_scale': spec.max_scale,
            'evaluations': evaluations, 'count': len(evaluations)}

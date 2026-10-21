@@ -43,8 +43,17 @@ def plans(request, result, basis):
     limiting = (result or {}).get('limiting_flaw')
     allowance = mon.get('sizing_allowance')
     maximum = None
-    if limiting and limiting.get('depth') is not None and allowance is not None:
-        maximum = {'depth': max(limiting['depth'] - allowance, 0.0), 'basis': '9.7.2: limiting depth from 9.4.3.5 less the NDE sizing allowance'}
+    # 0.99.24 (Codex R-34): the governing dimension of the search — c for a through-wall flaw, a otherwise — and only for a limiting size found.
+    if limiting and limiting.get('status') == 'limiting_flaw_found' and allowance is not None:
+        if limiting.get('mode') == 'length' and limiting.get('half_length') is not None:
+            maximum = {'dimension': 'half_length', 'value': max(limiting['half_length'] - allowance, 0.0),
+                       'basis': '9.7.2: limiting half-length c of the through-wall flaw from 9.4.3.5 less the NDE sizing allowance'}
+        elif limiting.get('mode') in ('both', 'depth') and limiting.get('depth') is not None:
+            maximum = {'dimension': 'depth', 'value': max(limiting['depth'] - allowance, 0.0),
+                       'basis': '9.7.2: limiting depth a from 9.4.3.5 less the NDE sizing allowance'}
+    elif limiting and allowance is not None:
+        notes.append('9.7.2: the limiting-flaw search did not find a limiting size (' + limiting.get('status', '').replace('_', ' ')
+                     + '); no maximum size for continued operation is derived.')
     docs_required = bool(mon.get('nde_method')) and (growing or lbb)
     docs = [{'id': k, 'statement': t, 'recorded': bool((mon.get('documents') or {}).get(k, '').strip())} for k, t in MONITORING_DOCS]
     if docs_required and not all(d['recorded'] for d in docs):

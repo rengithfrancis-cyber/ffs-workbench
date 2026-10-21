@@ -43,13 +43,27 @@ def method_c_block(request, result):
         raise ValueError(f'The load steps do not reach Kr = {target:.4g} (Lr = 1, Eq. 9G.4): extend the analysis into the fully plastic range (9G.4.2 STEP 3).')
     f_ref = ys/star                                                                         # Eq. 9G.6
     lr_cap = (result.get('fad') or {}).get('lr_max') or request.fad.lr_max
-    fad_curve = [[0.0, 1.0]] + [[s/star, kr] for s, kr in curve if s/star <= lr_cap + 1e-12]
+    # 0.99.24 (Codex R-32): the full FE curve is kept for evaluation; the displayed curve is clipped at the cut-off with an interpolated end point.
+    full = [[0.0, 1.0]] + [[s/star, kr] for s, kr in curve]
+    fad_curve = [pt for pt in full if pt[0] <= lr_cap + 1e-12]
+    if fad_curve[-1][0] < lr_cap - 1e-12 and full[-1][0] > lr_cap:
+        k = next(i for i, pt in enumerate(full) if pt[0] > lr_cap)
+        (l0, k0), (l1, k1) = full[k - 1], full[k]
+        fad_curve.append([lr_cap, k0 + (k1 - k0)*(lr_cap - l0)/(l1 - l0)])
     lr = spec.operating_stress/star                                                         # Eqs. 9G.3/9G.5: σref = F_ref·σ
     kp = slope*spec.operating_stress                                                        # STEP 10
     ksr = spec.k_sr                                                                         # entered in the K input unit (psi√in US, MPa√m SI)
-    length = request.inputs.depth or request.inputs.half_length
-    divisor = 6 if request.fad.base_constraint == 'plane_strain' else 2
-    phi0 = math.sqrt((length + (ksr/ys)**2/(divisor*math.pi))/length) if ksr > 0 else 1.0
+    # 0.99.24 (Codex R-31): the effective dimension follows the crack form — c for a through-wall crack (any representation), a otherwise.
+    from .engine import through_wall_selected
+    through = through_wall_selected(request)
+    length = request.inputs.half_length if through else request.inputs.depth
+    if not length:
+        raise ValueError('Method C STEP 12 needs the ' + ('half-length c of the through-wall crack.' if through else 'flaw depth a.'))
+    constraint = request.fad.edge_constraint if through else request.fad.base_constraint
+    divisor = 6 if constraint == 'plane_strain' else 2
+    # 0.99.24 (Codex R-29): (K/σys)² has units of length in m for SI (MPa√m / MPa) and in for US; the dimension is mm or in.
+    zone = (ksr/ys)**2/(divisor*math.pi)*(1000.0 if si else 1.0)
+    phi0 = math.sqrt((length + zone)/length) if ksr > 0 else 1.0
     xi, xi_note = 1.0, 'No secondary or residual K: Φ = 1.'
     if ksr > 0 and kp > 0:
         try:
@@ -61,17 +75,21 @@ def method_c_block(request, result):
     phi = phi0*xi
     kmat = (result.get('material') or {}).get('toughness') or request.inputs.toughness       # resolved toughness, input unit
     kr = (kp + phi*ksr)/kmat                                                                # Eq. 9G.7
+    data_limited = False
     if lr > lr_cap:
         limit, inside = None, False
     else:
-        limit = next((k0 + (kr1 - k0)*(lr - l0)/(l1 - l0) for (l0, k0), (l1, kr1) in zip(fad_curve, fad_curve[1:]) if l0 <= lr <= l1), None)
+        limit = next((k0 + (kr1 - k0)*(lr - l0)/(l1 - l0) for (l0, k0), (l1, kr1) in zip(full, full[1:]) if l0 <= lr <= l1), None)
+        data_limited = limit is None                                                       # the FE steps end below the operating Lr
         inside = limit is not None and kr <= limit
     unit_k = 'MPa√m' if si else 'psi√in'
     return {'clause': '9.4.4.1(c), Annex 9G.4.2', 'k_elastic_per_stress': slope, 'k_unit': unit_k, 'kr_at_unit_lr': target, 'stress_at_unit_lr': star,
             'f_ref': f_ref, 'fad_curve': fad_curve, 'lr_max': lr_cap, 'elastic_steps': n,
             'operating': {'stress': spec.operating_stress, 'lr': lr, 'kp': kp, 'ksr': ksr, 'phi0': phi0, 'xi': xi, 'xi_source': xi_note, 'phi': phi,
-                          'kmat': kmat, 'kr': kr, 'kr_limit': limit, 'within_envelope': inside},
-            'status': 'within_envelope' if inside else 'outside_envelope',
+                          'kmat': kmat, 'kr': kr, 'kr_limit': limit, 'within_envelope': None if data_limited else inside,
+                          'effective_dimension': 'c' if through else 'a', 'constraint': constraint},
+            'status': 'incomplete' if data_limited else 'within_envelope' if inside else 'outside_envelope',
+            **({'data_note': 'The finite element steps end below the operating Lr; extend the analysis to evaluate the point.'} if data_limited else {}),
             'equations': ['9G.1', '9G.2', '9G.3', '9G.4', '9G.5', '9G.6', '9G.7'],
             'source': spec.source, 'k_sr_source': spec.k_sr_source,
             'note': 'The FE analysis (9G.3: mesh, crack-tip modelling, convergence, proportional primary loading) and the elastic K_I^SR are the engineer\'s; '

@@ -165,9 +165,36 @@ def level_outcome(request, result):
     fad = result.get('fad')
     if fad is None:
         return {'level': level, 'criterion': 'not_evaluated', 'points': [], 'text': 'The FAD was not evaluated for this run.'}
+    method = request.level3.method if request.level3 is not None else None
+    clause, actions = LEVEL_ACTIONS[level]
+    # 0.99.24 (Codex R-30): a Level 3 method with its own criterion governs the level outcome; the analytic FAD is kept only as a comparison.
+    if method == 'C' and result.get('method_c'):
+        mc = result['method_c']; op = mc['operating']
+        criterion = {'within_envelope': 'met', 'outside_envelope': 'not_met'}.get(mc['status'], 'incomplete')
+        points = [{'position': 'operating point (Method C)', 'lr': op['lr'], 'kr': op['kr'], 'within': op['within_envelope']}]
+        text = {'met': 'The operating point is on or inside the J-based FAD: the Level 3 Method C numerical criterion is met (Annex 9G.4.2 STEP 14).',
+                'not_met': f'The operating point is outside the J-based FAD: the Level 3 Method C numerical criterion is not met; {clause} lists the actions.',
+                'incomplete': 'The J-based FAD cannot evaluate the operating point; the criterion is not evaluated.'}[criterion]
+        return {'level': level, 'method': 'C', 'criterion': criterion, 'points': points, 'text': text, 'basis': 'Level 3 Method C (J-based FAD)',
+                'comparison': {'analytic_fad_status': fad['status'], 'note': 'The Part 9 FAD of the run is shown for comparison only.'},
+                **({'actions_clause': clause, 'actions': actions} if criterion == 'not_met' else {}), 'disposition': 'not_evaluated'}
+    if method == 'D' and result.get('ductile_tearing'):
+        td = result['ductile_tearing']
+        criterion = {'no_instability': 'met', 'stable_tearing': 'met', 'ductile_instability': 'not_met',
+                     'instability_after_tearing': 'not_met'}.get(td['outcome'], 'incomplete')
+        text = {'met': f'Ductile tearing analysis: {td["outcome"].replace("_", " ")} — no ductile instability is predicted (Figure 9.20(b)); the Level 3 Method D numerical criterion is met.',
+                'not_met': f'Ductile tearing analysis: {td["outcome"].replace("_", " ")} — ductile instability is predicted; the Level 3 Method D numerical criterion is not met; {clause} lists the actions.',
+                'incomplete': 'The ductile tearing series could not be evaluated; the criterion is not evaluated.'}[criterion]
+        points = [{'position': f'Δa = {p["extension"]:.6g}', 'lr': p.get('lr'), 'kr': p.get('kr'), 'within': p.get('inside')} for p in td['points']]
+        return {'level': level, 'method': 'D', 'criterion': criterion, 'points': points, 'text': text, 'basis': 'Level 3 Method D (ductile tearing)',
+                'comparison': {'analytic_fad_status': fad['status'], 'note': 'The FAD at the initial size is shown for comparison only.'},
+                **({'actions_clause': clause, 'actions': actions} if criterion == 'not_met' else {}), 'disposition': 'not_evaluated'}
+    if method == 'E':
+        return {'level': level, 'method': 'E', 'criterion': 'not_evaluated', 'points': [], 'basis': 'Level 3 Method E (documented procedure)',
+                'text': 'Method E uses another recognized procedure recorded as documentation; the product does not evaluate its criterion.',
+                'comparison': {'analytic_fad_status': fad['status'], 'note': 'The Part 9 FAD of the run is shown for comparison only.'}, 'disposition': 'not_evaluated'}
     points = [{'position': p['position'], 'lr': result['lr'], 'kr': p.get('kr'), 'within': p.get('within_envelope')} for p in fad['points']]
     criterion = 'met' if fad['status'] == 'within_envelope' else 'not_met' if fad['status'] == 'outside_envelope' else 'incomplete'
-    clause, actions = LEVEL_ACTIONS[level]
     text = {'met': f'Every assessment point evaluated is on or inside the FAD: the Level {level} numerical criterion is met (STEP 12.2).',
             'not_met': f'An assessment point is outside the FAD: the Level {level} numerical criterion is not met; {clause} lists the actions.',
             'incomplete': 'The FAD is incomplete; the criterion cannot be evaluated.'}[criterion]

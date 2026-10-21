@@ -27,7 +27,7 @@ from .review_flags import review_flags
 from .comments import appendix_html as comments_appendix, threads as comment_threads
 from .reviews import label as review_label, mark as review_mark, unreviewed as review_unreviewed
 
-ENGINEERING_REPORT_VERSION = '2.40.0'  # 2.40.0: STEPs 8/9 negative K set to zero (0.99.23); 2.39.0: Level 3 Methods C and E (0.99.22); 2.38.0: remediation, monitoring and the 9.8.2 checklist (0.99.21); 2.37.0: declared STEP 6 conditions (0.99.20); 2.36.0: Annex 9I averaged-K band (0.99.19); 2.35.0: assessment level outcome and the limiting flaw size (0.99.18); 2.34.0: Table 9.1 datasheet and 9.3 data-requirements band (0.99.16); 2.33.0: Part 9 scope and basis band (0.99.15); 2.32.0: Eq. 9.23 FAD option and the Figure 9.20(a) tearing locus (0.99.14); 2.31.0: through-wall flaws in every representation never format the blank depth (KCTCC1/2, KPHTC1/2) and the Method D extension row (0.99.12, Codex R-26/R-27); 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
+ENGINEERING_REPORT_VERSION = '2.41.0'  # 2.41.0: selected Level 3 method governs the level outcome; Method C not-evaluated state; monitoring dimension (0.99.24); 2.40.0: STEPs 8/9 negative K set to zero (0.99.23); 2.39.0: Level 3 Methods C and E (0.99.22); 2.38.0: remediation, monitoring and the 9.8.2 checklist (0.99.21); 2.37.0: declared STEP 6 conditions (0.99.20); 2.36.0: Annex 9I averaged-K band (0.99.19); 2.35.0: assessment level outcome and the limiting flaw size (0.99.18); 2.34.0: Table 9.1 datasheet and 9.3 data-requirements band (0.99.16); 2.33.0: Part 9 scope and basis band (0.99.15); 2.32.0: Eq. 9.23 FAD option and the Figure 9.20(a) tearing locus (0.99.14); 2.31.0: through-wall flaws in every representation never format the blank depth (KCTCC1/2, KPHTC1/2) and the Method D extension row (0.99.12, Codex R-26/R-27); 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
 TOLERANCE = 1e-6
 
 # Page geometry (CSS px at 96 dpi): letter, 0.5 in margins → 7.5 in × 10 in printable.
@@ -2718,8 +2718,9 @@ def level3_blocks(result, u):
                 ('Stress at L<sub>r</sub> = 1; F<sub>ref</sub> (Eqs. 9G.5/9G.6)', f'{fv(mc["stress_at_unit_lr"])}; F<sub>ref</sub> = {fr(mc["f_ref"])}'),
                 ('Operating point (STEPs 9–13, Eq. 9G.7)', f'L<sub>r</sub> = {fr(op["lr"])}, K<sub>I</sub><sup>P</sup> = {fv(op["kp"])}, K<sub>I</sub><sup>SR</sup> = {fv(op["ksr"])} {text(mc["k_unit"])}, '
                                                           f'Φ = {fr(op["phi"])} ({text(op["xi_source"])}), K<sub>r</sub> = {fr(op["kr"])}'),
-                ('Against the J-based FAD', ('<span class="ok">Inside</span>' if op['within_envelope'] else '<span class="warn">Outside</span>')
-                 + (f' (K<sub>r</sub> limit {fr(op["kr_limit"])})' if op.get('kr_limit') is not None else ' (beyond the cut-off)')),
+                ('Against the J-based FAD', ('<span class="na">Not evaluated</span> — ' + text(mc.get('data_note', '')) if op['within_envelope'] is None else
+                                             ('<span class="ok">Inside</span>' if op['within_envelope'] else '<span class="warn">Outside</span>')
+                                             + (f' (K<sub>r</sub> limit {fr(op["kr_limit"])})' if op.get('kr_limit') is not None else ' (beyond the cut-off)'))),
                 ('Finite element basis', text(mc['source']) + (' · K<sub>I</sub><sup>SR</sup>: ' + text(mc['k_sr_source']) if mc.get('k_sr_source') else '')),
                 ('__note__', text(mc['note']))]
         blocks.append(band('J-Based FAD, Level 3 Method C (Annex 9G.4.2)', rows))
@@ -3171,8 +3172,10 @@ def remediation_documentation_blocks(record):
     mon = p['monitoring']
     if mon:
         rows.append(('Monitoring (9.7.1)', text(' · '.join(f'{k.replace("_", " ")}: {v}' for k, v in mon.items() if v not in (None, '')))))
-    if p['maximum_size_for_operation']:
-        rows.append(('Maximum depth for continued operation (9.7.2)', f'{fv(p["maximum_size_for_operation"]["depth"])} · {text(p["maximum_size_for_operation"]["basis"])}'))
+    mx = p['maximum_size_for_operation']
+    if mx:
+        rows.append(('Maximum ' + ('half-length c' if mx.get('dimension') == 'half_length' else 'depth a') + ' for continued operation (9.7.2)',
+                     f'{fv(mx.get("value", mx.get("depth")))} · {text(mx["basis"])}'))
     if p['monitoring_documents_required']:
         rows += [(text(d['statement']), '<span class="ok">Recorded</span>' if d['recorded'] else '<span class="warn">Not recorded</span>') for d in p['monitoring_documents']]
     rows += [('Note', '<span class="warn">' + text(n) + '</span>') for n in p['notes']]
@@ -3199,7 +3202,10 @@ def level_outcome_blocks(record):
         rows = [(f'Level {lo["level"]} numerical criterion', ('<span class="ok">Met</span>' if lo['criterion'] == 'met' else
                                                              '<span class="warn">Not met</span>' if lo['criterion'] == 'not_met' else
                                                              '<span class="na">' + text(lo['criterion'].replace('_', ' ')) + '</span>') + ' — ' + text(lo['text']))]
-        rows += [(f'Point: {text(p["position"])}', f'L<sub>r</sub> = {fr(p["lr"])}, K<sub>r</sub> = {fr(p["kr"]) if p["kr"] is not None else "—"}') for p in lo['points']]
+        rows += [(f'Point: {text(p["position"])}', f'L<sub>r</sub> = {fr(p["lr"]) if p.get("lr") is not None else "—"}, K<sub>r</sub> = {fr(p["kr"]) if p.get("kr") is not None else "—"}')
+                 for p in lo['points']]
+        if lo.get('comparison'):
+            rows.append(('Comparison', text(lo['comparison']['note']) + ' Part 9 FAD status: ' + text(lo['comparison']['analytic_fad_status'].replace('_', ' ')) + '.'))
         if lo.get('crack_front'):
             rows.append(('Crack front', text(lo['crack_front'])))
         for a in lo.get('actions', []):

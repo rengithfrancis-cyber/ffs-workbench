@@ -6,7 +6,7 @@ import copy
 from .ffs.examples import ROUTES
 from .ffs.journey import step_of
 
-TEMPLATE_VERSION = '1.0.2'  # 1.0.2: the Method B curve and the Method D J-R material data belong to the material step (0.99.13, Codex R-28); 1.0.1: nested rows cleared when their step is not kept (0.99.12, Codex R-24)
+TEMPLATE_VERSION = '1.0.3'  # 1.0.3: Annex 9I and Method C follow their steps; Method C kept only with geometry, loads and material (0.99.24, R-33); 1.0.2: the Method B curve and the Method D J-R material data belong to the material step (0.99.13, Codex R-28); 1.0.1: nested rows cleared when their step is not kept (0.99.12, Codex R-24)
 KIND = 'assessment_template'
 CLEARABLE = ('geometry', 'loads', 'material', 'residual')
 
@@ -15,6 +15,11 @@ def clear_unkept(calculation, keep_steps):
     """The calculation with the values of the steps not kept cleared: numbers to blank, texts to empty; choices kept."""
     calc = copy.deepcopy(calculation)
     clear = {s for s in CLEARABLE if s not in keep_steps}
+    # 0.99.24 (Codex R-33, EDR-H63): Method C finite element results belong to the geometry, the loading and the material together; they are kept
+    # only when all three are kept.
+    fe_clear = bool({'geometry', 'loads', 'material'} & clear)
+    TEXTS = ('source', 'stress_source', 'reference_source', 'applicability_note', 'yield_basis_note', 'k_sr_source',
+             'primary_basis', 'material_note', 'linearity_note')
 
     def walk(node, path):
         if isinstance(node, dict):
@@ -23,7 +28,7 @@ def clear_unkept(calculation, keep_steps):
             return node
         if not path or path[0] in ('example_id', 'coefficients', 'applicability', 'solution_selection', 'fad'):
             return node
-        if step_of(path) not in clear:
+        if step_of(path) not in clear and not (fe_clear and path[0] == 'method_c'):
             return node
         if isinstance(node, bool):
             return node
@@ -34,8 +39,7 @@ def clear_unkept(calculation, keep_steps):
             # way as flat lists, element by element, so no unkept magnitude survives inside a row.
             return [walk(v, path) if isinstance(v, (list, dict)) else (None if isinstance(v, (int, float)) and not isinstance(v, bool) else v)
                     for v in node]
-        if isinstance(node, str) and (path[-1] in ('source', 'stress_source', 'reference_source', 'applicability_note', 'yield_basis_note')
-                                      or path == ['ductile_tearing', 'basis']):      # 0.99.12 follow-up (R-28): the J-R curve's basis
+        if isinstance(node, str) and (path[-1] in TEXTS or path == ['ductile_tearing', 'basis']):   # R-28 (J-R basis); R-33 (9H/9I/Method C texts)
             return ''
         return node
     calc = walk(calc, [])

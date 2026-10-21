@@ -1215,6 +1215,15 @@ function bindForm() {
       for(const k of ['thickness_nominal','loss','fca','supplemental_thickness'])c[k]=L(c[k]);c.allowable_stress=S(c.allowable_stress);
       if(b){for(const k of ['governing_thickness','weld_thickness'])b[k]=L(b[k]);for(const k of ['specified_yield','allowable_room','rating_pressure'])b[k]=S(b[k]);for(const k of ['cet','impact_test_temperature'])b[k]=T(b[k]);}}
     for(const flaw of state.multipleFlaws||[])for(const k of ['plane_offset','start','length','depth','ligament'])if(flaw[k]!=null)flaw[k]*=e.target.value==='SI'?25.4:1/25.4;
+    // 0.99.24 (Codex R-35): Method C, Annex 9I and the monitoring sizing allowance follow the unit system (stress psi↔MPa, K psi√in↔MPa√m,
+    // J in·lb/in²↔kJ/m², length in↔mm).
+    {const toSI=e.target.value==='SI',S=v=>v==null?v:toSI?v*0.006894757293168361:v/0.006894757293168361,K=v=>v==null?v:toSI?v*sifFactor:v/sifFactor,
+      Jf=0.17512683535,Jc=v=>toSI?v*Jf:v/Jf,L=v=>v==null?v:toSI?v*25.4:v/25.4;
+      if(state.methodC){const c=state.methodC;c.modulus=S(c.modulus);c.operating_stress=S(c.operating_stress);c.k_sr=K(c.k_sr);
+        try{c.steps_text=String(c.steps_text||'').split(/\n/).map(l=>l.trim()).filter(Boolean).map(l=>{const [st,j]=l.split(/[\s,;]+/).map(Number);return `${S(st)}  ${Jc(j)}`;}).join('\n');}
+        catch{c.steps_text='';status('Method C load steps could not be converted; re-enter them in the new units');}}
+      if(state.annex9i){state.annex9i.primary_membrane=S(state.annex9i.primary_membrane);state.annex9i.primary_bending=S(state.annex9i.primary_bending);}
+      const mp=state.basis?.monitoring_plan;if(mp&&mp.sizing_allowance!=null){mp.sizing_allowance=L(mp.sizing_allowance);savePending();}}
     const lmsd=state.applicability.declarations.discontinuity_distance;
     if(lmsd!=null&&Number.isFinite(lmsd))state.applicability.declarations.discontinuity_distance=e.target.value==='SI'?lmsd*25.4:lmsd/25.4;
     invalidate();render();
@@ -2608,10 +2617,10 @@ function loadCasesCard(){
 function bindLoadCases(){
   const card=$('#load-cases-card');if(!card)return;
   if($('#load-case-add'))$('#load-case-add').onclick=()=>{if(!state.loadCases)state.loadCases={basis:'',cases:[]};state.loadCases.cases.push({label:`Case ${state.loadCases.cases.length+2}`,pressure:'',temperature:'',residual_stress:'',primary_stress:'',secondary_coefficients:'',note:''});invalidate();render();};
-  if($('#load-cases-clear'))$('#load-cases-clear').onclick=()=>{state.loadCases=null;state.limitingFlaw=null;state.annex9i=null;state.methodC=null;invalidate();render();};
+  if($('#load-cases-clear'))$('#load-cases-clear').onclick=()=>{state.loadCases=null;invalidate();render();};   // 0.99.24 (Codex R-36): other blocks untouched
   if($('#load-cases-basis'))$('#load-cases-basis').oninput=e=>{state.loadCases.basis=e.target.value;invalidate();};
   card.querySelectorAll('[data-case-field]').forEach(el=>el.oninput=()=>{state.loadCases.cases[Number(el.dataset.caseIndex)][el.dataset.caseField]=el.value;invalidate();});
-  card.querySelectorAll('[data-case-remove]').forEach(b=>b.onclick=()=>{state.loadCases.cases.splice(Number(b.dataset.caseRemove),1);if(!state.loadCases.cases.length)state.loadCases=null;state.limitingFlaw=null;state.annex9i=null;state.methodC=null;invalidate();render();});
+  card.querySelectorAll('[data-case-remove]').forEach(b=>b.onclick=()=>{state.loadCases.cases.splice(Number(b.dataset.caseRemove),1);if(!state.loadCases.cases.length)state.loadCases=null;invalidate();render();});
 }
 function bindWpsApply(){
   document.querySelectorAll('[data-wps-apply]').forEach(b=>b.onclick=()=>{
