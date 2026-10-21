@@ -82,7 +82,7 @@ class ArbitraryRouteTests(unittest.TestCase):
                 CalculationRequest.model_validate(body('plate_infinite', arb=arb))
         with self.assertRaisesRegex(ValidationError, 'span the full wall'):
             CalculationRequest.model_validate(body('cyl_long_semi', pts=[[0, 1], [0.6, 1]]))
-        with self.assertRaisesRegex(ValueError, 'Choose one route'):
+        with self.assertRaisesRegex(ValueError, 'carries 2 component blocks'):
             calculate(CalculationRequest.model_validate(body('cyl_long_semi', hole={'shape': 'sc2', 'hole_radius': 1, 'membrane_stress': 1, 'stress_source': 'h'})))
         rel = input_relevance(body('plate_infinite'))['fields']
         self.assertEqual({k: rel[k]['used'] for k in ('inside_radius', 'pressure', 'half_length', 'depth')}, {'inside_radius': False, 'pressure': False, 'half_length': False, 'depth': True})

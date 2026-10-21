@@ -104,6 +104,36 @@ def validate_tee_junction(request, example):
             raise ValueError('The 9B.12.2 route needs the stress distribution of the uncracked junction: use the Table 9B.12 coefficients with the imported σ0–σ4 polynomial or the full Eq. 9B.187 form, not the example G0 pressure form.')
 
 
+# 0.99.12 (Codex R-23, EDR-H51): the component blocks are mutually exclusive. The base family (cylinder template or method family) plus at
+# most one component adapter; a second block was silently ignored by the dispatch order before this check.
+COMPONENT_BLOCKS = ('circumferential', 'sphere', 'plate', 'hole', 'arbitrary', 'embedded', 'nozzle', 'bar', 'ring', 'fillet')
+COMPONENT_NAMES = {'circumferential': 'circumferential crack', 'sphere': 'sphere crack', 'plate': 'flat plate crack', 'hole': 'crack at a hole',
+                   'arbitrary': 'arbitrary-stress (weight-function) route', 'embedded': 'embedded crack', 'nozzle': 'nozzle corner crack',
+                   'bar': 'bar or bolt crack', 'ring': 'ring-stiffened cylinder crack', 'fillet': 'fillet-weld crack'}
+
+
+def active_components(request):
+    return [k for k in COMPONENT_BLOCKS if getattr(request, k, None) is not None]
+
+
+def validate_single_component(request):
+    active = active_components(request)
+    if len(active) > 1:
+        names = ', '.join(COMPONENT_NAMES[k] for k in active)
+        raise ValueError(f'Choose one component and crack geometry: this request carries {len(active)} component blocks ({names}). '
+                         'Only one can be assessed; clear the others.')
+
+
+def through_wall_selected(request):
+    """0.99.12 (Codex R-22, EDR-H51): the selected crack is through the wall in any of its representations: the cylinder option, the
+    circumferential, sphere and plate shapes, or the hole solutions KPHTC1/KPHTC2. Growth and remaining-life use this one test."""
+    if request.crack_type == 'through_wall':
+        return True
+    if any(getattr(request, k, None) is not None and getattr(request, k).shape == 'through_wall' for k in ('circumferential', 'sphere', 'plate')):
+        return True
+    return request.hole is not None and request.hole.shape in ('tc1', 'tc2')
+
+
 def general_solution_record(request, result):
     tee = request.tee_junction
     clause, listed = TEE_JUNCTION_SOLUTIONS[tee.junction]
@@ -269,6 +299,7 @@ def calculate(request: CalculationRequest):
 def _calculate(request: CalculationRequest):
     enforce_declared_scope(request)
     example = ROUTES[request.example_id]
+    validate_single_component(request)                                # 0.99.12 (R-23): before properties are resolved
     values = to_us(request.inputs)
     material, profiles, property_warnings = resolve_properties(request, values, example['method'])
     validate_through_wall_selection(request, example)

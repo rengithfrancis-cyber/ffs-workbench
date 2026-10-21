@@ -1,0 +1,216 @@
+{
+  "reviewed_at_utc": "2026-10-21T12:48:05.469219+00:00",
+  "reviewer": "Codex",
+  "implementation_owner": "Claude",
+  "commit": "ec507f8ad65038a3208495db92439e613b533dfe",
+  "application_version": "0.99.11",
+  "engine_version": "0.50.0",
+  "review_note": "docs/CODEX_REVIEW_09911.md",
+  "findings": {
+    "High": [
+      "R-20",
+      "R-21",
+      "R-22",
+      "R-26"
+    ],
+    "Medium": [
+      "R-23",
+      "R-24",
+      "R-27"
+    ],
+    "Low": [
+      "R-25"
+    ]
+  },
+  "older_findings_closed": [
+    "0.55.1 N1",
+    "0.68-0.73 F1",
+    "0.68-0.73 F2"
+  ],
+  "historical_closures_retained": "R-01\u2013R-19, with original executor/qualification limits",
+  "independent_checks": {
+    "python": {
+      "run": 932,
+      "passed": 924,
+      "skipped": 5,
+      "renderer_dependent_failures_or_errors": 3,
+      "full_pass": false
+    },
+    "javascript": {
+      "passed": 62
+    },
+    "frontend_api_contracts": {
+      "passed": 9
+    },
+    "sample_template_replay": 55,
+    "named_methods": 50,
+    "record_reports_passed": 55,
+    "engineering_reports_passed": 51,
+    "engineering_report_http500_samples": [
+      "sample-28",
+      "sample-29",
+      "sample-30",
+      "sample-31"
+    ],
+    "numerical_anchors_passed": 18,
+    "counterexamples_asserted": 9
+  },
+  "reviewed_author_evidence": {
+    "latest_browser": {
+      "expected": 162,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0,
+      "empty_error_attachments": 162
+    },
+    "source_manifests": 8,
+    "independent_browser_execution": false,
+    "independent_postgres_execution": false
+  },
+  "ci": {
+    "run_id": 39558339584,
+    "head_sha": "ec507f8ad65038a3208495db92439e613b533dfe",
+    "required_jobs_successful": 6,
+    "url": "https://github.com/rengithfrancis-cyber/ffs-workbench/actions/runs/39558339584"
+  },
+  "source_pdf_sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
+  "engineering_qualification": false,
+  "artifacts": {
+    ".work/codex-independent-review-09911/ci-jobs.json": {
+      "sha256": "711b2e6027e29eaf1be8f4cde418192a526fb7aacd555c3b3ff2886732349802",
+      "bytes": 11642
+    },
+    ".work/codex-independent-review-09911/contracts.log": {
+      "sha256": "f30a1270e536447eb67935dd988d81ba3971de96076d72603d14fe9ee1a76168",
+      "bytes": 707
+    },
+    ".work/codex-independent-review-09911/engine.patch": {
+      "sha256": "41995f506f66f6f49078a2418f05fba186f9e500301c7ac82570f4c3b57c187b",
+      "bytes": 70250
+    },
+    ".work/codex-independent-review-09911/evidence-audit.json": {
+      "sha256": "2c00fb2e08dffb83c8cce0ddc14383b44501d98ba5e0ff32dd923563092a0a7c",
+      "bytes": 10652
+    },
+    ".work/codex-independent-review-09911/evidence-audit.py": {
+      "sha256": "563274cfb067f932a917997846badbbbcc1c8682053b67bb4ad1bd2040bc3e62",
+      "bytes": 2704
+    },
+    ".work/codex-independent-review-09911/node-retry.log": {
+      "sha256": "0eea6b8e9ab4968c8041525273dae700f844a9808e702c64cc01ca0ad968b338",
+      "bytes": 13316
+    },
+    ".work/codex-independent-review-09911/probe-results.json": {
+      "sha256": "78fa7eea88ef6ee073a35020ab4208673a88f499e507989b1ecaebc39eb89c91",
+      "bytes": 19243
+    },
+    ".work/codex-independent-review-09911/probes.py": {
+      "sha256": "710a57a2233434cd454ae827359757039898184bb6b04aed93fdb43e295462bf",
+      "bytes": 6300
+    },
+    ".work/codex-independent-review-09911/probes5.log": {
+      "sha256": "f94322ba90c5f58c9e14ef976d73affd905eac7215a9beacb4c712a3900f538e",
+      "bytes": 4234
+    },
+    ".work/codex-independent-review-09911/python-clean-env.log": {
+      "sha256": "9dd9e22a771a5317bd7cbb116510531b84e9a3b151b92099fd65528b4f35ce99",
+      "bytes": 134949
+    },
+    ".work/codex-independent-review-09911/python-tests.log": {
+      "sha256": "371ba2b8de0dd3d9733019da965184ca9408383e488d5434a8ac0680089bd27e",
+      "bytes": 138558
+    },
+    ".work/codex-independent-review-09911/source-pages/page-473.png": {
+      "sha256": "5e7a23c5ef12f7d8730eba5bd22b28a60487d89dd3b6fc7d33432061f2f59985",
+      "bytes": 400039
+    },
+    ".work/codex-independent-review-09911/source-pages/page-530.png": {
+      "sha256": "10e859b38361e3c040033087ac7491059bcef59da5e516fc55c5c1097fd9f979",
+      "bytes": 205421
+    },
+    ".work/codex-independent-review-09911/source-pages/page-531.png": {
+      "sha256": "14a91f8db3170899bdf30de2d3f43e43c1bc53302d4bdeec108cffeb5df9a8df",
+      "bytes": 227390
+    },
+    ".work/codex-independent-review-09911/source-pages/page-550.png": {
+      "sha256": "758e7df4bd762b01333c68781e08f8d826b72ad0d90960c712aea220915c3bb9",
+      "bytes": 335487
+    },
+    ".work/codex-independent-review-09911/source-pages/page-593.png": {
+      "sha256": "0c428b4f8e76794812b51126f34d62dfaf3fb7857be6abc5f24f2ba2c5d8b5c5",
+      "bytes": 260040
+    },
+    ".work/codex-independent-review-09911/source-pages/page-594.png": {
+      "sha256": "bb5ffcab34252982a9c20495b34b43739a9e5e4ac724c553d50e3d0ea0f9bd77",
+      "bytes": 264103
+    },
+    ".work/codex-independent-review-09911/source-pages/page-785.png": {
+      "sha256": "6f50700504474d6482d0f56f808dfc8339786028a287e85a0c15a91607de124a",
+      "bytes": 265836
+    },
+    ".work/codex-independent-review-09911/source-pages/page-790.png": {
+      "sha256": "da1969d083bd0c07e034dd429e9cde584a2387f3416f1273da77dfd24eb89443",
+      "bytes": 309901
+    },
+    ".work/codex-independent-review-09911/source-pages/page-900.png": {
+      "sha256": "58f3d758c1b8994dca45de1ac258fdc857cc5a5eadbd94b1611f206cd5afb36f",
+      "bytes": 378070
+    },
+    ".work/codex-independent-review-09911/source-pages/page-901.png": {
+      "sha256": "8b44273a5effb4fe28d7be486fb53479880a1f05983e4463bcc5d35e00637ec2",
+      "bytes": 305031
+    },
+    ".work/codex-independent-review-09911/source-pages/page-902.png": {
+      "sha256": "273f804278a41124c88bbcdffa9a576666e12350ba9d92b50a81eab112fba86e",
+      "bytes": 357886
+    },
+    ".work/codex-independent-review-09911/source-pages/page-903.png": {
+      "sha256": "a8a5f6dc2e9751f2fe45628dd43e6f2a4c2a1723745a4528cdfd417e73c66305",
+      "bytes": 404333
+    },
+    ".work/codex-independent-review-09911/source-pages/page-918.png": {
+      "sha256": "a3085b4d44f73722e20d1d4f375141a13d98c76e11112303b8050d4700eb1400",
+      "bytes": 296950
+    },
+    ".work/codex-independent-review-09911/source-pages/page-958.png": {
+      "sha256": "bf8286a3717225d2767f60bb0790b77def806925d79da8b27fa5bca5cadce0a2",
+      "bytes": 360538
+    },
+    ".work/codex-independent-review-09911/source-pages/page-959.png": {
+      "sha256": "744e23599b0f29ffa083054d14a2d84ee1fc45dd3d111412d871cd4d121c86d2",
+      "bytes": 289743
+    },
+    ".work/codex-independent-review-09911/ui-probes.cjs": {
+      "sha256": "19c7611e25889b2c905d23ca049509ce40d3579fffad9d1152df9b2066a85f63",
+      "bytes": 1054
+    },
+    ".work/codex-independent-review-09911/validation-results.json": {
+      "sha256": "aa9091ade9fc5b50a982c729ffe424b76ad96dd191ed8d7b7fe7c3c9fe1be19c",
+      "bytes": 25007
+    },
+    ".work/codex-independent-review-09911/validation.py": {
+      "sha256": "2046b621786d2dc4c5c76ab7c671a2e44bff6e0c9dabf1955341c0cd22a23f22",
+      "bytes": 4701
+    },
+    ".work/codex-independent-review-09911/validation2.log": {
+      "sha256": "98631e5868b6f5aa2601282214f253d2706b69e396635de30318fc9470fc97e1",
+      "bytes": 30515
+    },
+    ".work/codex-independent-review-09911/validation3.log": {
+      "sha256": "cbf5ab1c1c7018470d456f1745bf3f60ab336c23d03de66299060c6860e020a7",
+      "bytes": 304
+    },
+    ".work/codex-independent-review-09911/web.patch": {
+      "sha256": "27e2f20444d42233ee21811e51554c07236b4d9c2aa9f37c080fcae3629b822e",
+      "bytes": 198837
+    },
+    ".work/codex-independent-review-09911/workspace.json": {
+      "sha256": "82d7edfe020d915e57cf1749d6c0462bbf94815b1215e737cd1494150de3863a",
+      "bytes": 248
+    },
+    ".work/codex-independent-review-09911/ui-probes.log": {
+      "sha256": "6c82010416f9e0c4d34f651d1e55fe298da0e5d9059a2ad960e46df5f1449dd4",
+      "bytes": 106
+    }
+  }
+}

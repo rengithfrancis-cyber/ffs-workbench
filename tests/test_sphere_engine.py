@@ -86,7 +86,7 @@ class SphereEngineTest(unittest.TestCase):
         option = BRANCHES['semi pressure inside']
         cases = [({'crack_type': 'through_wall'}, 'sphere options'),
                  ({'crack_length': 'infinite'}, '360° shape'),
-                 ({'circumferential': {'shape': '360'}}, 'not both'),
+                 ({'circumferential': {'shape': '360'}}, 'carries 2 component blocks'),
                  ({'lbb': {'modulus': 29e6}}, 'Leak-before-break'),
                  ({'coefficients': {'mode': 'manual', 'method': 'KCSCLE1', 'surface': 'inside', 'a0': [1]*7, 'a1': None,
                                     'geometry': {'t_over_ri': 0.02, 'a_over_c': 0.25, 'a_over_t': 0.25}, 'source': 's', 'entered_by': 'e'}}, 'Manual A0/A1'),

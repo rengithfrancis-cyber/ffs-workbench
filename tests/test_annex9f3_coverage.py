@@ -168,10 +168,10 @@ class TimeConversionAndGuidanceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, TestClient(create_app(Path(d)/'t.sqlite')) as client:
             body = {'unit_system': 'US', 'cyclic': {'law': 'walker', 'delta_k': 20, 'r': 0.3, 'c': 3.6e-10, 'n': 3, 'threshold': 1.8, 'walker_m': 0.5}, 'conversion': {'c': 3.6e-10, 'n': 3}}
             res = client.post('/api/growth-laws', json=body); self.assertEqual(res.status_code, 200, res.text); out = res.json()
-            self.assertEqual(out['laws_version'], '1.0.1'); self.assertIn('9F.147', out['equations'])
+            self.assertEqual(out['laws_version'], '1.0.2'); self.assertIn('9F.147', out['equations'])
             self.assertEqual(client.post('/api/growth-laws', json={'unit_system': 'US'}).status_code, 422)
             self.assertEqual(client.post('/api/growth-laws', json={'unit_system': 'US', 'cyclic': {'law': 'pipeline_crude', 'delta_k': 20, 'crude': 'sweet'}}).status_code, 422)
-            self.assertEqual(client.get('/api/development').json()['versions']['growth_laws_calculator'], '1.0.1')
+            self.assertEqual(client.get('/api/development').json()['versions']['growth_laws_calculator'], '1.0.2')
             project = client.post('/api/projects', json={'name': 'laws'}).json()
             saved = client.post('/api/tool-runs', json={'tool': 'laws', 'request': body, 'title': 'gl', 'project_id': project['id'], 'expected_fingerprint': out['fingerprint'], 'idempotency_key': str(uuid.uuid4())})
             self.assertEqual(saved.status_code, 201, saved.text)

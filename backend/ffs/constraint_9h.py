@@ -74,6 +74,14 @@ def table_for(request):
 
 
 def eligible(request):
+    # 0.99.12 (Codex R-21, EDR-H51): default-deny. Only the flat plate, circumferential and longitudinal cylinder surface routes have a
+    # Table 9H.1–9H.5 dispatch; every other component block (including the 0.99.8 holes and the 0.99.9 arbitrary-stress families) is refused
+    # instead of falling through to the longitudinal cylinder table.
+    from .engine import active_components
+    unsupported = [k for k in active_components(request) if k not in ('plate', 'circumferential')]
+    if unsupported:
+        raise ValueError('Annex 9H covers semi-elliptical surface flaws in flat plates and in cylinders (axial or circumferential, '
+                         f'Tables 9H.1–9H.5); the {unsupported[0]} route has no T-stress table dispatch here and is not covered.')
     if request.plate is not None:
         if request.plate.shape != 'semi_elliptical':
             raise ValueError('Annex 9H applies to surface-breaking flaws (9H.1.2); the flat plate crack must be semi-elliptical.')
@@ -82,8 +90,7 @@ def eligible(request):
         if request.circumferential.shape != 'semi_elliptical':
             raise ValueError('Annex 9H Tables 9H.4/9H.5 are for semi-elliptical circumferential surface cracks.')
         return
-    others = ('sphere', 'embedded', 'nozzle', 'bar', 'ring', 'fillet')
-    if any(getattr(request, g) is not None for g in others) or request.crack_type != 'surface' or request.crack_length != 'finite':
+    if request.crack_type != 'surface' or request.crack_length != 'finite':
         raise ValueError('Annex 9H covers semi-elliptical surface flaws in flat plates and in cylinders (axial or circumferential, '
                          'Tables 9H.1–9H.5); this flaw geometry is not covered.')
 
@@ -99,6 +106,12 @@ def primary_coefficients(request):
         c = request.circumferential
         if c.loading == 'polynomial' and not any((c.axial_force, c.moment, c.moment_x, c.moment_y)):
             return list(c.axial_stress)
+        return None
+    # 0.99.12 (Codex R-20, EDR-H51): the pressure routes (KCSCLE1, inside or outside) derive primary K from pressure; the stored polynomial
+    # is unused there, so it is not linearised. The engineer supplies σm^P/σb^P with their basis (refused otherwise). Only the polynomial
+    # routes (KCSCLE2), whose primary K is the polynomial, linearise it.
+    from .examples import ROUTES
+    if ROUTES[request.example_id]['method'] != 'KCSCLE2':
         return None
     return list(request.inputs.primary_stress)
 
@@ -119,7 +132,8 @@ def apply_9h(request, profiles, material_record, si):
     if spec.primary_membrane is not None:
         pm, pb, pdev, pbasis = spec.primary_membrane, spec.primary_bending or 0.0, None, f'supplied: {spec.primary_basis}'
     elif prim is None:
-        raise ValueError('Annex 9H needs the primary stress linearised over the crack depth: enter σm^P and σb^P (Eqs. 9H.1/9H.2) for this loading.')
+        raise ValueError('Annex 9H needs the primary stress linearised over the crack depth: enter σm^P and σb^P (Eqs. 9H.1/9H.2) with their basis '
+                         'for this loading. A pressure route takes its primary K from pressure, so its stored stress polynomial is not used for 9H.')
     else:
         pm, pb, pdev = linearise(prim, a, t); pbasis = 'linearised from the primary stress profile over 0 ≤ x ≤ a'
     steps['primary'] = {'membrane': pm, 'bending': pb, 'deviation': pdev, 'basis': pbasis}

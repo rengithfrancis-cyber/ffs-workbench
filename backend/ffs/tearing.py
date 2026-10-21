@@ -64,12 +64,21 @@ def tearing_block(request, result, calculate_fn):
     spec = request.ductile_tearing
     si = request.inputs.unit_system == 'SI'
     c, n, j_i, label, table_row = jr_curve(spec, si)
+    # 0.99.12 (Codex R-26, EDR-H51): the extension is bound to the crack dimension the selected solution uses. A through-wall crack (any
+    # representation) has no depth in its solution: each tip extends by Δa, so c becomes c + Δa and the depth is left unchanged. A depth-only
+    # extension of a through-wall crack would credit J_R without changing the crack and is refused.
+    from .engine import through_wall_selected
+    through_wall = through_wall_selected(request)
+    if through_wall and not spec.apply_to_length:
+        raise ValueError('Method D for a through-wall crack extends its length (c + Δa at each tip); the depth is not used by the through-wall '
+                         'solutions. Apply the extension to the length.')
     points = []
     for da in extensions(spec):
         j = c*da**n
         k = k_from_j(j, spec.modulus, spec.poisson, si)
         data = request.model_dump()
-        data['inputs']['depth'] = request.inputs.depth + da
+        if not through_wall:
+            data['inputs']['depth'] = request.inputs.depth + da
         if spec.apply_to_length:
             data['inputs']['half_length'] = request.inputs.half_length + da
         data['inputs']['toughness'] = k
@@ -100,7 +109,10 @@ def tearing_block(request, result, calculate_fn):
                                         'equation': 'J_R = C_R(Δa)^n_R (Table 9F.3 note 2)', 'j_unit': 'kJ/m²' if si else 'in·lb/in²',
                                         'note': TABLE_NOTE if spec.jr_source == 'table_9f3' else spec.basis},
             'modulus': spec.modulus, 'poisson': spec.poisson, 'conversion': 'K = (J·E/(1 − ν²))^½, Eq. 9F.36',
-            'apply_to_length': spec.apply_to_length, 'length_unit': unit, 'k_unit': 'MPa√m' if si else 'psi√in',
+            'apply_to_length': spec.apply_to_length,
+            'extension_applied_to': ('half-length c (through-wall crack; the depth is not used)' if through_wall else
+                                     'depth a and half-length c' if spec.apply_to_length else 'depth a'),
+            'length_unit': unit, 'k_unit': 'MPa√m' if si else 'psi√in',
             'points': points, 'outcome': outcome, 'outcome_text': text, 'stable_extension': stable,
             'fad': 'material-specific curve (Method B)' if request.fad_curve is not None else 'Part 9 curve, Eq. 9.22 (Method A)',
             'basis': spec.basis}

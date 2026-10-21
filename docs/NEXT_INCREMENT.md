@@ -12,7 +12,9 @@
 
 **Annex coverage first — owner decision 19 October 2026:** cover Annexes 9A–9F before the platform increments. The sequence is [ANNEX_COVERAGE_PLAN.md](ANNEX_COVERAGE_PLAN.md) (0.98.3 Annex 9E … 0.98.17 Annex 9A validation records); the platform sequence (PE decisions and study/tool-run flags, administrator role, project membership, single sign-in, issuance) resumes at 0.99.0. Defects and Codex findings are still fixed as they arrive.
 
-**Latest frozen implementation — 0.99.11:** any printed 9F.5 cyclic law in the growth and remaining-life forms ([GROWTH_LAWS_09911_INCREMENT.md](GROWTH_LAWS_09911_INCREMENT.md), EDR-H50); engine 0.50.0, inventory 2.0.8. **The coverage integration plan is complete.** R-19 (with the residual R-12 issue) was closed by Codex on 2026-10-21 ([CODEX_REVIEW_0994.md](CODEX_REVIEW_0994.md)). Open: PE review of the 32 starter cases and of EDR-C132/H43–H50; then the platform increments of docs/REVIEW_ISSUANCE_DESIGN.md §8 / docs/FIRM_ACCESS_DESIGN.md §9 resume.
+**Latest frozen implementation — 0.99.12:** fixes for Codex review findings R-20–R-27 ([REVIEW_FIXES_09912_INCREMENT.md](REVIEW_FIXES_09912_INCREMENT.md), EDR-H51); engine 0.51.0, inventory 2.0.9. Open: Codex closure of R-20–R-27 ([CODEX_REVIEW_REQUEST_09912.md](CODEX_REVIEW_REQUEST_09912.md)); PE review of the 32 starter cases and of EDR-C132/H43–H51.
+
+**0.99.11:** any printed 9F.5 cyclic law in the growth and remaining-life forms ([GROWTH_LAWS_09911_INCREMENT.md](GROWTH_LAWS_09911_INCREMENT.md), EDR-H50); engine 0.50.0, inventory 2.0.8. **The coverage integration plan is complete.** R-19 (with the residual R-12 issue) was closed by Codex on 2026-10-21 ([CODEX_REVIEW_0994.md](CODEX_REVIEW_0994.md)). Open: PE review of the 32 starter cases and of EDR-C132/H43–H50; then the platform increments of docs/REVIEW_ISSUANCE_DESIGN.md §8 / docs/FIRM_ACCESS_DESIGN.md §9 resume.
 
 **0.99.10:** starter cases for every assessment route ([STARTER_CASES_09910_INCREMENT.md](STARTER_CASES_09910_INCREMENT.md), EDR-H49); matrix 50 / 0 / 50; the 32 cases and their expected results await PE review.
 

@@ -27,7 +27,7 @@ from .review_flags import review_flags
 from .comments import appendix_html as comments_appendix, threads as comment_threads
 from .reviews import label as review_label, mark as review_mark, unreviewed as review_unreviewed
 
-ENGINEERING_REPORT_VERSION = '2.30.0'  # 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
+ENGINEERING_REPORT_VERSION = '2.31.0'  # 2.31.0: through-wall flaws in every representation never format the blank depth (KCTCC1/2, KPHTC1/2) and the Method D extension row (0.99.12, Codex R-26/R-27); 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
 TOLERANCE = 1e-6
 
 # Page geometry (CSS px at 96 dpi): letter, 0.5 in margins → 7.5 in × 10 in printable.
@@ -297,8 +297,10 @@ def run_selection(request, result):
                          half_length=None if sph['shape'] == '360' else inputs['half_length'], unit=units(request)['length'])
     circ = request.get('circumferential')
     if result.get('crack_orientation') == 'circumferential' and circ:
+        through = circ['shape'] == 'through_wall'                     # 0.99.12 (Codex R-27): KCTCC1/KCTCC2 have no depth
         return selection(method=method, orientation='circumferential', crack_length='infinite' if circ['shape'] == '360' else 'finite',
-                         surface=circ['surface'], inside_radius=inputs['inside_radius'], thickness=inputs['thickness'], depth=inputs['depth'],
+                         crack_type='through_wall' if through else 'surface', surface=circ['surface'], inside_radius=inputs['inside_radius'],
+                         thickness=inputs['thickness'], depth=None if through else inputs['depth'],
                          half_length=None if circ['shape'] == '360' else inputs['half_length'], unit=units(request)['length'])
     if crack_type == 'through_wall' or method in ('KCSCLL1', 'KCSCLL2', 'KCTCL'):
         method = 'KCSCLE1' if method == 'KCSCLL1' else 'KCSCLE2'
@@ -2701,6 +2703,7 @@ def level3_blocks(result, u):
                  + (f', J<sub>i</sub> = {fv(jr["j_initiation"])} {text(jr["j_unit"])}' if jr.get('j_initiation') else '') + f' · {text(jr["equation"])}'),
                 ('Conversion', f'{text(t["conversion"])} with E = {fv(t["modulus"])} {u["stress"]}, ν = {fv(t["poisson"])}'),
                 ('FAD', text(t['fad'])),
+                *([('Extension applied to', text(t['extension_applied_to']))] if t.get('extension_applied_to') else []),
                 ('Outcome', f'<b>{text(t["outcome"].replace("_", " "))}</b> — {text(t["outcome_text"])}'
                  + (f' Stable tearing ≈ {fv(t["stable_extension"])} {L}.' if t.get('stable_extension') else '')),
                 ('Basis', text(t['basis']))]
@@ -2799,7 +2802,9 @@ def flaw_dimension_blocks(request, result, u, basis=None):
     basis = basis or {}
     L = u['length']
     sel = run_selection(request, result)
-    through = sel['shape'] == 'through_wall'
+    # 0.99.12 (Codex R-27, EDR-H51): every through-wall representation (the hole solutions name theirs tc1/tc2), so a blank unused depth is
+    # never formatted.
+    through = sel['shape'] == 'through_wall' or request_through_wall(request)
     rows = []
     if not through:
         rows.append(('Flaw depth, a', f'{fv(i["depth"])} {L}'))
@@ -2827,6 +2832,15 @@ WELD_NAMES = {'longitudinal_seam': {'cylinder': 'longitudinal seam', 'sphere': '
               'circumferential_girth': {'cylinder': 'circumferential girth weld', 'sphere': 'circumferential weld', 'storage_tank': 'horizontal course weld'},
               'repair': 'repair weld', 'corner_joint': 'nozzle corner joint', 'branch_connection': 'piping branch connection',
               'tee_joint': 'full-penetration or fillet weld at a tee joint'}
+
+
+def request_through_wall(request):
+    """The archived request's crack is through the wall in any representation (dict form of engine.through_wall_selected)."""
+    if request.get('crack_type') == 'through_wall':
+        return True
+    if any((request.get(k) or {}).get('shape') == 'through_wall' for k in ('circumferential', 'sphere', 'plate')):
+        return True
+    return (request.get('hole') or {}).get('shape') in ('tc1', 'tc2')
 
 
 def request_is_welded(request):

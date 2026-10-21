@@ -77,7 +77,7 @@ class BarEngineTest(unittest.TestCase):
         option = BRANCHES['KBSCS'][0]
         rl = {'mechanism': 'fatigue', 'growth': {'preset': 'welded_upper', 'target_cycles': 1e7}, 'data_basis': 'Table 9F.5', 'environment': 'air'}
         for change, message in (({'crack_type': 'through_wall'}, 'bar options'), ({'crack_length': 'infinite'}, 'bar options'),
-                                ({'nozzle': {'nozzle_thickness': 0.8, 'nozzle_diameter': 12, 'nominal_stress': 1, 'stress_source': 's'}}, 'one crack geometry'),
+                                ({'nozzle': {'nozzle_thickness': 0.8, 'nozzle_diameter': 12, 'nominal_stress': 1, 'stress_source': 's'}}, 'carries 2 component blocks'),
                                 ({'lbb': {'modulus': 29e6}}, 'Leak-before-break'), ({'remaining_life': rl}, 'remaining-life'),
                                 ({'pressure_sif': 'equation_9b_187'}, '9B.187'),
                                 ({'stress_profiles': {'residual': {'mode': 'annex_9d', 'weld': 'longitudinal_seam', 'yield_strength': 40000, 'source': 's',

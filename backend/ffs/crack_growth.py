@@ -200,7 +200,8 @@ def crack_growth(request):
     base = request.calculation
     unit = base.inputs.unit_system
     spec = resolve_law(request.growth, unit)
-    if base.crack_type == 'through_wall':
+    from .engine import through_wall_selected
+    if through_wall_selected(base):                                   # 0.99.12 (Codex R-22): every through-wall representation
         raise ValueError('Fatigue growth of a through-wall crack is not implemented; grow the surface flaw instead.')
     infinite = base.crack_length == 'infinite'
     if not infinite and base.coefficients.mode != 'table_9b':

@@ -9,7 +9,7 @@ import math
 
 from .crack_growth import PRESETS as TABLE_9F_4_5
 
-LAWS_VERSION = '1.0.1'  # 1.0.1: R_E inside the exponent in Eqs. 9F.137/9F.142 (0.99.2, Codex R-10)
+LAWS_VERSION = '1.0.2'  # 1.0.2: Collipriest refused where (1 − R)·K_IC ≤ ΔK_th (0.99.12, Codex R-25); 1.0.1: R_E inside the exponent in Eqs. 9F.137/9F.142 (0.99.2, Codex R-10)
 MM_PER_IN = 25.4
 MPA_M_PER_KSI_IN = 1.0988434                      # 1 ksi√in = 1.0988 MPa√m
 GUIDANCE = {
@@ -151,6 +151,13 @@ def rate_block(spec, si):
         kic = spec.k_ic
         if th <= 0 or r >= 1 or dk <= 0:
             raise ValueError('The Collipriest equation needs ΔK_th > 0, ΔK > 0 and R < 1.')
+        # 0.99.12 (Codex R-25, EDR-H51): Eq. 9F.155 divides by ln((1 − R)·K_IC/ΔK_th). At (1 − R)·K_IC = ΔK_th it is zero (no rate), and below it
+        # the sigmoid is inverted; both are refused as outside the equation's domain. R is fixed by the load block, so a growth run is refused
+        # at its first step rather than partway.
+        if (1 - r)*kic <= th:
+            raise ValueError(f'The Collipriest equation (9F.155) needs (1 − R)·K_IC > ΔK_th: here (1 − R)·K_IC = {(1 - r)*kic:.6g} and '
+                             f'ΔK_th = {th:.6g}, so its denominator ln((1 − R)·K_IC/ΔK_th) is {"zero" if (1 - r)*kic == th else "negative"}. '
+                             'Check the threshold, K_IC and R.')
         inner = math.log(dk**2/(th*(1 - r)*kic))/math.log((1 - r)*kic/th)
         rate = c*(th*kic)**(n/2)*math.exp((n/2)*math.log(kic/th)*spec.collipriest_a*math.tanh(inner))
         eqs = ['9F.155']

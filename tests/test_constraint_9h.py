@@ -19,6 +19,12 @@ import test_plate_engine as plt
 C9 = {'material_note': 'SA-516-70 in the transition region, no cladding (test)', 'linearity_note': 'Hoop membrane stress, linear over the crack depth (test)'}
 
 
+def poly(si=False):
+    """Example 9.5 inputs on the polynomial family (KCSCLE2): its primary K is the polynomial, so 9H linearises it (0.99.12, Codex R-20)."""
+    d = payload(); d['example_id'] = 'new-stress'; d['coefficients'] = {'mode': 'table_9b'}
+    return to_si(d) if si else d
+
+
 def run(d):
     return calculate(CalculationRequest.model_validate(d))
 
@@ -49,8 +55,8 @@ class TableTests(unittest.TestCase):
 
 
 class ToughnessTests(unittest.TestCase):
-    def mc(self, si=False, **c9):
-        d = to_si(payload()) if si else payload()
+    def mc(self, si=False, pressure=False, **c9):
+        d = (to_si(payload()) if si else payload()) if pressure else poly(si)
         d['material'] = material(reference_temperature=(-17.7778 if si else 0), constraint_9h={**C9, **c9})
         return run(d)
 
@@ -59,7 +65,7 @@ class ToughnessTests(unittest.TestCase):
         cu, cs = us['material']['constraint_9h'], si['material']['constraint_9h']
         self.assertAlmostEqual(cu['delta_t0'], cs['delta_t0']*1.8, delta=0.1)
         self.assertAlmostEqual(us['material']['toughness']/1000*1.0988, si['material']['toughness'], delta=0.01*si['material']['toughness'])
-        d = payload(); i = d['inputs']
+        d = poly(); i = d['inputs']
         tm, tb, _ = tau('axial_internal', i['half_length']/i['depth'], i['depth']/i['thickness'], i['thickness']/i['inside_radius'])
         sm, sb, _ = linearise(i['primary_stress'], i['depth'], i['thickness'])
         rm, rb, _ = linearise(us['stress_profiles']['residual']['coefficients'], i['depth'], i['thickness'])
@@ -70,7 +76,7 @@ class ToughnessTests(unittest.TestCase):
         L = min(2*i['half_length'], 4)
         k = 18 + (k_med - 18)*((1/L)*math.log(1/0.95)/math.log(2))**0.25
         self.assertAlmostEqual(cu['k_mat'], k*1000, places=4)
-        base = payload(); base['material'] = material()
+        base = poly(); base['material'] = material()
         self.assertGreater(us['material']['toughness'], run(base)['material']['toughness'])   # constraint loss raises the toughness
         self.assertIn('constraint_9h', [f['code'] for f in review_flags({**payload(), 'material': material(constraint_9h=C9)}, {})])
 
@@ -82,7 +88,7 @@ class ToughnessTests(unittest.TestCase):
             run(tw)
         with self.assertRaisesRegex(ValueError, 'needs its basis'):
             CalculationRequest.model_validate({**payload(), 'material': material(constraint_9h={**C9, 'primary_membrane': 1000})})
-        supplied = self.mc(primary_membrane=20000, primary_bending=0, primary_basis='hand linearisation (test)')
+        supplied = self.mc(pressure=True, primary_membrane=20000, primary_bending=0, primary_basis='hand linearisation (test)')
         self.assertIn('supplied', supplied['material']['constraint_9h']['stresses']['primary']['basis'])
         opt, inputs = plt.BRANCHES['semi membrane pin'] if isinstance(plt.BRANCHES['semi membrane pin'], tuple) else (plt.BRANCHES['semi membrane pin'], None)
         pbody = plt.body(opt, inputs) if inputs is not None else plt.body(opt)
@@ -100,7 +106,8 @@ class ReportTests(unittest.TestCase):
     def test_report_band(self):
         with tempfile.TemporaryDirectory() as tmp:
             client = TestClient(create_app(Path(tmp)/'c.sqlite'))
-            d = payload(); d['material'] = material(constraint_9h=C9)
+            d = payload(); d['material'] = material(constraint_9h={**C9, 'primary_membrane': 20000, 'primary_bending': 0,
+                                                                   'primary_basis': 'hand linearisation of the hoop stress (test)'})
             rec = client.post('/api/assessments', json={**d, 'name': '9h'}).json()
             html = client.get(f"/api/assessments/{rec['id']}/engineering-report").text
             for needle in ('Constraint-Modified Toughness, Annex 9H', 'Table 9H.3', 'T<sub>0</sub><sup>CM</sup>', '9H.1.2'):

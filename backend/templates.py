@@ -6,7 +6,7 @@ import copy
 from .ffs.examples import ROUTES
 from .ffs.journey import step_of
 
-TEMPLATE_VERSION = '1.0.0'
+TEMPLATE_VERSION = '1.0.1'  # 1.0.1: nested rows cleared when their step is not kept (0.99.12, Codex R-24)
 KIND = 'assessment_template'
 CLEARABLE = ('geometry', 'loads', 'material', 'residual')
 
@@ -30,7 +30,10 @@ def clear_unkept(calculation, keep_steps):
         if isinstance(node, (int, float)):
             return None
         if isinstance(node, list):
-            return [None if isinstance(v, (int, float)) and not isinstance(v, bool) else v for v in node]
+            # 0.99.12 (Codex R-24, EDR-H51): nested rows (the arbitrary-stress profile points, material-curve points) are cleared the same
+            # way as flat lists, element by element, so no unkept magnitude survives inside a row.
+            return [walk(v, path) if isinstance(v, (list, dict)) else (None if isinstance(v, (int, float)) and not isinstance(v, bool) else v)
+                    for v in node]
         if isinstance(node, str) and path[-1] in ('source', 'stress_source', 'reference_source', 'applicability_note', 'yield_basis_note'):
             return ''
         return node

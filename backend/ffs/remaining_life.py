@@ -23,8 +23,8 @@ MECHANISMS = {'fatigue': ('Fatigue', '9F.5.1.1, 9F.5.2'), 'corrosion_fatigue': (
 
 
 def validate(request):
-    if (request.crack_type == 'through_wall' or (request.sphere is not None and request.sphere.shape == 'through_wall')
-            or (request.plate is not None and request.plate.shape == 'through_wall')):
+    from .engine import through_wall_selected
+    if through_wall_selected(request):                                # 0.99.12 (Codex R-22): every through-wall representation
         raise ValueError('The remaining-life workflow grows a surface crack; a through-wall crack is the 9.5.2 leak-before-break case.')
     if request.fad is None or request.fad.interaction_mode != 'table_9_3':
         raise ValueError('9.5.1.2 STEP 5 re-evaluates the FAD at every crack size: enable the FAD with automatic Table 9.3 ξ.')
