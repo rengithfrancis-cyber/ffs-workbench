@@ -976,3 +976,26 @@ declare('figure', ['9.20'], 'figure', ['backend/engineering_report.py', 'backend
 declare('clause', ['9.1', '9.2', '9.3', '9.3.1', '9.3.2', '9.3.3', '9.3.4', '9.3.5', '9.3.7', '9.4', '9.4.1', '9.5', '9.5.1', '9.6', '9.7', '9.11', '9.12'],
         'reference', ['backend/ffs/coverage_map.py'], [_P9_EQ + 'HeadingTests::test_part9_headings_are_references_to_mapped_sub_items'],
         'Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually.', status='reference_only')
+
+# Part 9 scope (0.99.15, EDR-H54): 9.1 and 9.2.
+_SC = 'tests/test_part9_scope.py::ScopeTests::'
+_AP = ['backend/ffs/applicability.py', 'backend/engineering_report.py']
+declare('clause', ['9.1.1', '9.1.2', '9.1.5', '9.4.1.2'], 'guidance', _AP, [_SC + 'test_basis_statements_and_report'],
+        'Stated with every assessment (applicability record and engineering report). 9.1.5: the Annex 9J Level 2 MAT procedure is not implemented; '
+        'the Part 3 brittle fracture check of the component tool is separate. ' + _P9_REVIEW)
+declare('clause', ['9.1.3', '9.1.4'], 'rule_check', _AP, [_SC + 'test_declared_scope_and_mechanism_consistency', _SC + 'test_exclusions_block_calculation'],
+        'Flaw type declared (crack, lack of fusion or penetration, groove-like corrosion, branched environmental cracking, volumetric flaw treated as planar); '
+        'the evidence is the engineer\'s. ' + _P9_REVIEW)
+declare('clause', ['9.1.6'], 'rule_check', _AP, [_SC + 'test_declared_scope_and_mechanism_consistency', _SC + 'test_exclusions_block_calculation'],
+        'Damage mechanism (Annex 2B categories) with the five consequences of 9.1.6(b); a growing mechanism declared with no growth is flagged; '
+        'environmental cracking needs a predominant crack, and none identifiable blocks (9.1.6(c)). Annex 2B itself is not reproduced. ' + _P9_REVIEW)
+declare('clause', ['9.2.1', '9.2.4'], 'rule_check', _AP, [_SC + 'test_exclusions_block_calculation'],
+        'A component not designed to a recognized code (9.2.1) and a notch at the base of a groove-like flaw (9.2.4, Part 12) are declared exclusions that block calculation. ' + _P9_REVIEW)
+declare('clause', ['9.2.2'], 'rule_check', ['backend/ffs/applicability.py', 'backend/ffs/level1.py'],
+        ['tests/test_eligibility.py::Part9ConditionTests::test_unknown_met_and_failed_declarations', _SC + 'test_growing_flaw_goes_to_level_3_with_remaining_life'],
+        '(a)–(d) are blocking declarations, (d) satisfied for a growing flaw only with the 9.5.1 remaining-life evaluation and the Level 3 record; (e)(1) is '
+        'checked literally (9.4.3.1 cross-reference, interpretation unresolved, EDR register); the Level 1 tool checks (e)(1)–(3) numerically where its inputs '
+        'allow. ' + _P9_REVIEW)
+declare('clause', ['9.2.3'], 'rule_check', _AP, [_SC + 'test_level_3_indicated_by_gradients', _SC + 'test_growing_flaw_goes_to_level_3_with_remaining_life'],
+        'Level 3 is indicated by growth or a remaining-life evaluation (b), declared gradients (c) or a failed 9.2.2(a)–(c) condition, and is satisfied by the '
+        'Level 3 record; (a) advanced stress analysis is the engineer\'s judgement. ' + _P9_REVIEW)

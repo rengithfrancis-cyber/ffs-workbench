@@ -1284,7 +1284,7 @@ class CharacterizationPreview(BaseModel):
 
 class ApplicabilityDeclarations(BaseModel):
     model_config = ConfigDict(extra='forbid')
-    assessment_level: Literal['unknown', 'level_2', 'other'] = 'unknown'
+    assessment_level: Literal['unknown', 'level_2', 'level_3', 'other'] = 'unknown'
     component: Literal['unknown', 'cylinder', 'sphere', 'plate', 'nozzle', 'bar', 'bolt', 'ring_stiffened', 'fillet_tee', 'plate_with_hole', 'other'] = 'unknown'
     crack_surface: Literal['unknown', 'inside', 'outside', 'through_wall', 'embedded', 'corner'] = 'unknown'
     orientation: Literal['unknown', 'longitudinal', 'circumferential', 'other'] = 'unknown'
@@ -1299,6 +1299,23 @@ class ApplicabilityDeclarations(BaseModel):
     crack_growth: Literal['unknown', 'no_growth_expected', 'growth_expected'] = 'unknown'
     # Distance to the nearest major structural discontinuity, Lmsd, in the input length unit.
     discontinuity_distance: Nonnegative | None = None
+    # 0.99.15 (EDR-H54): Part 9 scope, 9.1.3–9.1.6 and 9.2.1/9.2.3/9.2.4. Left out of records while not established, so the scope
+    # fingerprints of earlier records (and the reviews bound to them) are unchanged.
+    flaw_type: Literal['unknown', 'planar_crack', 'lack_of_fusion_or_penetration', 'groove_like_corrosion', 'branched_environmental',
+                       'volumetric_as_planar', 'groove_notch'] = 'unknown'
+    damage_mechanism: Literal['unknown', 'fabrication', 'fatigue', 'corrosion_fatigue', 'stress_corrosion', 'hydrogen', 'creep',
+                              'embrittlement', 'other'] = 'unknown'
+    predominant_crack: Literal['unknown', 'single_flaw', 'identified', 'not_identifiable'] = 'unknown'
+    design_code: Literal['unknown', 'recognized_code', 'other'] = 'unknown'
+    high_gradients: Literal['unknown', 'none', 'present'] = 'unknown'
+
+    @model_serializer(mode='wrap')
+    def _drop_unestablished_scope(self, handler):
+        data = handler(self)
+        for key in ('flaw_type', 'damage_mechanism', 'predominant_crack', 'design_code', 'high_gradients'):
+            if data.get(key) == 'unknown':
+                data.pop(key)
+        return data
 
 
 ReviewKey = Literal['inspection', 'flaw_interaction', 'discontinuities', 'load_classification',

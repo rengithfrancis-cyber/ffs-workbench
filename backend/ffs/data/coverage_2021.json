@@ -1,8 +1,8 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "2.0.11",
-  "application_version": "0.99.14",
-  "engine_version": "0.52.0",
+  "version": "2.0.12",
+  "application_version": "0.99.15",
+  "engine_version": "0.53.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
     "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
@@ -50,14 +50,16 @@
       },
       "statuses": {
         "reference_only": 19,
-        "not_implemented": 69,
-        "partial": 36,
-        "mapping_pending": 2,
-        "implemented_pending_review": 31
+        "implemented_pending_review": 42,
+        "not_implemented": 59,
+        "partial": 35,
+        "mapping_pending": 2
       },
       "coverage_modes": {
         "reference": 19,
-        "calculation": 48,
+        "guidance": 4,
+        "rule_check": 7,
+        "calculation": 47,
         "figure": 16,
         "data": 3
       }
@@ -945,10 +947,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-ELIGIBILITY",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stated with every assessment (applicability record and engineering report). 9.1.5: the Annex 9J Level 2 MAT procedure is not implemented; the Part 3 brittle fracture check of the component tool is separate. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/applicability.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -957,7 +962,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_part9_scope.py::ScopeTests::test_basis_statements_and_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -974,10 +982,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-ELIGIBILITY",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stated with every assessment (applicability record and engineering report). 9.1.5: the Annex 9J Level 2 MAT procedure is not implemented; the Part 3 brittle fracture check of the component tool is separate. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/applicability.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -986,7 +997,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_part9_scope.py::ScopeTests::test_basis_statements_and_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1003,10 +1017,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-ELIGIBILITY",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Flaw type declared (crack, lack of fusion or penetration, groove-like corrosion, branched environmental cracking, volumetric flaw treated as planar); the evidence is the engineer's. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/applicability.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1015,7 +1032,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_part9_scope.py::ScopeTests::test_declared_scope_and_mechanism_consistency",
+        "tests/test_part9_scope.py::ScopeTests::test_exclusions_block_calculation"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1032,10 +1053,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-ELIGIBILITY",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Flaw type declared (crack, lack of fusion or penetration, groove-like corrosion, branched environmental cracking, volumetric flaw treated as planar); the evidence is the engineer's. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/applicability.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1044,7 +1068,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_part9_scope.py::ScopeTests::test_declared_scope_and_mechanism_consistency",
+        "tests/test_part9_scope.py::ScopeTests::test_exclusions_block_calculation"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1061,10 +1089,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-ELIGIBILITY",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stated with every assessment (applicability record and engineering report). 9.1.5: the Annex 9J Level 2 MAT procedure is not implemented; the Part 3 brittle fracture check of the component tool is separate. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/applicability.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1073,7 +1104,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_part9_scope.py::ScopeTests::test_basis_statements_and_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1090,10 +1124,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-ELIGIBILITY",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Damage mechanism (Annex 2B categories) with the five consequences of 9.1.6(b); a growing mechanism declared with no growth is flagged; environmental cracking needs a predominant crack, and none identifiable blocks (9.1.6(c)). Annex 2B itself is not reproduced. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/applicability.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1102,7 +1139,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_part9_scope.py::ScopeTests::test_declared_scope_and_mechanism_consistency",
+        "tests/test_part9_scope.py::ScopeTests::test_exclusions_block_calculation"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1153,10 +1194,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-ELIGIBILITY",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "A component not designed to a recognized code (9.2.1) and a notch at the base of a groove-like flaw (9.2.4, Part 12) are declared exclusions that block calculation. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/applicability.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1165,7 +1209,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_part9_scope.py::ScopeTests::test_exclusions_block_calculation"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1182,11 +1229,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-ELIGIBILITY",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "9.2.2(a)-(d) are blocking user declarations for Level 2; (e)(1)(ii)-(v) geometry limits are checked literally through 9.4.3.1. The Level 1 tool (backend/ffs/level1.py) checks (e)(1)-(3) numerically where the inputs allow (R/t, t, 2c, Lmsd, S, SMYS, SMTS) and records the rest as declarations; evidence verification remains.",
+      "remaining": "(a)–(d) are blocking declarations, (d) satisfied for a growing flaw only with the 9.5.1 remaining-life evaluation and the Level 3 record; (e)(1) is checked literally (9.4.3.1 cross-reference, interpretation unresolved, EDR register); the Level 1 tool checks (e)(1)–(3) numerically where its inputs allow. Independent review and engineering qualification remain.",
       "implementation_files": [
-        "backend/ffs/applicability.py"
+        "backend/ffs/applicability.py",
+        "backend/ffs/level1.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -1196,7 +1244,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": "calculation",
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_eligibility.py::Part9ConditionTests::test_unknown_met_and_failed_declarations",
+        "tests/test_part9_scope.py::ScopeTests::test_growing_flaw_goes_to_level_3_with_remaining_life"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1213,10 +1265,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-ELIGIBILITY",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Level 3 is indicated by growth or a remaining-life evaluation (b), declared gradients (c) or a failed 9.2.2(a)–(c) condition, and is satisfied by the Level 3 record; (a) advanced stress analysis is the engineer's judgement. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/applicability.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1225,7 +1280,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_part9_scope.py::ScopeTests::test_level_3_indicated_by_gradients",
+        "tests/test_part9_scope.py::ScopeTests::test_growing_flaw_goes_to_level_3_with_remaining_life"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1242,10 +1301,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-ELIGIBILITY",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "A component not designed to a recognized code (9.2.1) and a notch at the base of a groove-like flaw (9.2.4, Part 12) are declared exclusions that block calculation. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/applicability.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1254,7 +1316,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_part9_scope.py::ScopeTests::test_exclusions_block_calculation"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -2727,10 +2792,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-FAD",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Stated with every assessment (applicability record and engineering report). 9.1.5: the Annex 9J Level 2 MAT procedure is not implemented; the Part 3 brittle fracture check of the component tool is separate. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/applicability.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -2739,7 +2807,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_part9_scope.py::ScopeTests::test_basis_statements_and_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]

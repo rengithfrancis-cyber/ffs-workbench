@@ -38,10 +38,11 @@ from .properties import resolve_properties
 from .units import to_us
 from .source_registry import GOVERNING_SOURCE
 
-REGISTER_VERSION = '0.20.0'
+REGISTER_VERSION = '0.21.0'   # 0.21.0: Part 9 scope 9.1/9.2 declarations, Level 3 level and indication (0.99.15)
 DECLARATION_FIELDS = [
     {'id': 'assessment_level', 'title': 'Assessment level', 'supported': 'level_2',
-     'choices': [('unknown', 'Not established'), ('level_2', 'Level 2'), ('other', 'Other level')]},
+     'note': 'Level 3 when the run carries the Level 3 record (9.4.4); Level 2 otherwise. Level 1 is the screening tool.',
+     'choices': [('unknown', 'Not established'), ('level_2', 'Level 2'), ('level_3', 'Level 3'), ('other', 'Other level')]},
     {'id': 'component', 'title': 'Component geometry', 'supported': 'cylinder',
      'choices': [('unknown', 'Not established'), ('cylinder', 'Cylinder'), ('sphere', 'Sphere'), ('plate', 'Flat plate'), ('nozzle', 'Nozzle (inside corner)'), ('bar', 'Round bar'), ('bolt', 'Bolt'), ('ring_stiffened', 'Ring-stiffened cylinder'), ('fillet_tee', 'Fillet-welded tee joint'), ('plate_with_hole', 'Plate with a hole'), ('other', 'Other geometry')]},
     {'id': 'crack_surface', 'title': 'Crack surface', 'supported_by_example': True,
@@ -68,6 +69,35 @@ DECLARATION_FIELDS = [
      'choices': [('unknown', 'Not established'), ('not_significant', 'Not significant'), ('significant', 'Significant (earthquake, impact, water hammer …)')]},
     {'id': 'crack_growth', 'supported': 'no_growth_expected', 'title': 'Crack growth in service · 9.2.2(d)', 'group': 'part_9_eligibility',
      'choices': [('unknown', 'Not established'), ('no_growth_expected', 'No growth expected'), ('growth_expected', 'Growth expected in service')]},
+    # 0.99.15 (EDR-H54): Part 9 scope, 9.1.3–9.1.6, 9.2.1, 9.2.3(c), 9.2.4 (PDF 456–458).
+    {'id': 'flaw_type', 'supported': 'planar_crack', 'title': 'Flaw type · 9.1.3, 9.1.4, 9.2.4', 'group': 'part_9_scope',
+     'choices': [('unknown', 'Not established'), ('planar_crack', 'Planar crack'), ('lack_of_fusion_or_penetration', 'Lack of fusion or penetration in a weld'),
+                 ('groove_like_corrosion', 'Sharp groove-like localized corrosion'), ('branched_environmental', 'Branched environmental cracking'),
+                 ('volumetric_as_planar', 'Volumetric flaw treated as planar (9.1.4)'), ('groove_notch', 'Notch at the base of a groove-like flaw (Part 12)')]},
+    {'id': 'damage_mechanism', 'supported': 'fabrication', 'title': 'Damage mechanism · 9.1.6, Annex 2B', 'group': 'part_9_scope',
+     'choices': [('unknown', 'Not established'), ('fabrication', 'Fabrication flaw, no active mechanism'), ('fatigue', 'Fatigue'),
+                 ('corrosion_fatigue', 'Corrosion fatigue'), ('stress_corrosion', 'Stress corrosion cracking'), ('hydrogen', 'Hydrogen assisted cracking'),
+                 ('creep', 'Creep or creep-fatigue'), ('embrittlement', 'Embrittlement (temper, hydrogen, other)'), ('other', 'Other mechanism')]},
+    {'id': 'predominant_crack', 'supported': 'single_flaw', 'title': 'Predominant crack · 9.1.6(c)', 'group': 'part_9_scope',
+     'choices': [('unknown', 'Not established'), ('single_flaw', 'Single flaw'), ('identified', 'Predominant crack identified (9.3.6)'),
+                 ('not_identifiable', 'No predominant crack can be identified')]},
+    {'id': 'design_code', 'supported': 'recognized_code', 'title': 'Pressurized component to a recognized code · 9.2.1', 'group': 'part_9_scope',
+     'choices': [('unknown', 'Not established'), ('recognized_code', 'Vessel, piping or tank designed to a recognized code or standard'), ('other', 'Not designed to a recognized code')]},
+    {'id': 'high_gradients', 'supported': 'none', 'title': 'High stress, toughness or strength gradients at the flaw · 9.2.3(c)', 'group': 'part_9_scope',
+     'choices': [('unknown', 'Not established'), ('none', 'None significant'), ('present', 'Present (e.g. weld/base mismatch)')]},
+]
+# 9.1.6(b): what the damage mechanism decides; 9.1.1/9.1.2/9.1.5/9.4.1.2: the basis of Part 9, stated with every assessment (0.99.15).
+MECHANISM_DECISIONS = ['the material properties used in the assessment', 'an appropriate crack growth rate',
+                       'the permissible crack extension before final fracture or the time between inspections',
+                       'the mode of final failure (unstable fracture, ligament yielding, leak)',
+                       'interactions between mechanisms (corrosion and fatigue, creep and fatigue, hydrogen and temper embrittlement, environmental cracking)']
+GROWING_MECHANISMS = ('fatigue', 'corrosion_fatigue', 'stress_corrosion', 'hydrogen', 'creep')
+PART9_BASIS = [
+    ('9.1.1', 'The assessment procedures of Part 9 are based on the Failure Assessment Diagram (FAD) method; Annex 9A gives the background.'),
+    ('9.1.2', 'The stress analysis concepts and methods are those of ASME Section VIII, Division 2, Part 5.'),
+    ('9.1.5', 'Brittle fracture of an existing component may be assessed by postulating a reference flaw and solving for the MAT (Part 3) with '
+              'the Level 2 or Level 3 procedure; the Annex 9J Level 2 MAT procedure is not implemented here.'),
+    ('9.4.1.2', 'The assessment levels follow Part 2 and differ from those of BS PD6493, BS 7910 and R-6.'),
 ]
 # 9.2.2(a)-(d), supplied 2021 PDF 457: explicit conditions for both Level 1 and Level 2.
 # A declared failure blocks calculation; the application does not verify the evidence.
@@ -79,7 +109,8 @@ PART9_CONDITIONS = [
     ('dynamic_loading', 'Dynamic loading effects not significant', 'not_significant', '9.2.2(c)',
      'The Level 1 and Level 2 procedures do not apply where dynamic loading effects are significant.'),
     ('crack_growth', 'No crack growth in service', 'no_growth_expected', '9.2.2(d)',
-     'A flaw expected to grow should be evaluated with a Level 3 Assessment and a remaining-life evaluation (9.5); neither is implemented.'),
+     'A flaw expected to grow is evaluated with a Level 3 Assessment and a remaining-life evaluation (9.5.1): add the remaining-life '
+     'evaluation and the Level 3 record to this assessment.'),
 ]
 # Numerical declaration rendered separately from the choice lists (input length unit).
 NUMERIC_DECLARATIONS = [
@@ -208,7 +239,7 @@ def evaluate_applicability(request, result=None):
     bar = request.bar
     rng = request.ring
     fwj = request.fillet
-    requirements = [('assessment_level', 'Assessment level', 'level_2'),
+    requirements = [('assessment_level', 'Assessment level', 'level_3' if request.level3 is not None else 'level_2'),
                     ('component', 'Component geometry', 'fillet_tee' if fwj else 'ring_stiffened' if rng else ('bolt' if bar.shape == 'bolt' else 'bar') if bar else 'nozzle' if noz else emb.component if emb else 'plate' if plt else 'sphere' if sph else 'cylinder'),
                     ('crack_surface', 'Crack surface', ('through_wall' if circ.shape == 'through_wall' else circ.surface) if circ else 'through_wall' if request.crack_type == 'through_wall' else example['surface']),
                     ('orientation', 'Crack orientation', 'circumferential' if circ else 'longitudinal'),
@@ -280,6 +311,14 @@ def evaluate_applicability(request, result=None):
 
     for field, title, expected, clause, consequence in PART9_CONDITIONS:
         value = getattr(declarations, field)
+        if field == 'crack_growth' and value == 'growth_expected' and request.remaining_life is not None:
+            # 0.99.15: 9.2.2(d) sends a growing flaw to Level 3 with the 9.5 remaining-life evaluation, which this run carries.
+            status, reason = (('satisfied', 'Growth expected: the run carries the 9.5.1 remaining-life evaluation and the Level 3 record (9.2.2(d), 9.4.4.1).')
+                              if request.level3 is not None else
+                              ('requires_review', 'Growth expected: the run carries the 9.5.1 remaining-life evaluation; record the Level 3 method '
+                                                  '(9.4.4) as 9.2.2(d) and 9.4.1.1(c) require.'))
+            add('part9_'+field, title, status, reason, f'Supplied 2021 Part 9, {clause} (PDF 457); declaration is user supplied', 'declaration')
+            continue
         if value == 'unknown':
             status, reason = 'requires_review', f'Not declared. {clause} applies to both Level 1 and Level 2.'
         elif value == expected:
@@ -287,6 +326,8 @@ def evaluate_applicability(request, result=None):
         else:
             status, reason = 'not_satisfied', 'Declared not satisfied. '+consequence
         add('part9_'+field, title, status, reason, f'Supplied 2021 Part 9, {clause} (PDF 457); declaration is user supplied', 'declaration')
+    for row in part9_scope_rows(request):
+        add(*row[:5], kind=row[5])
     level2 = level2_cross_reference(request)
     for row in level2['rows']:
         add(*row, kind='source_interpretation')
@@ -602,7 +643,7 @@ def evaluate_applicability(request, result=None):
         'Selected Eq. 9.22 / cut-off workflow reproduced from PTB-14:2023 p. 9-21', 'result_check')
     counts = {state: sum(r['status'] == state for r in rows) for state in ('satisfied', 'not_satisfied', 'requires_review')}
     blocking = [r['id'] for r in rows if r['status'] == 'not_satisfied' and r['kind'] not in ('result_check', 'source_interpretation')]
-    part9 = [r['status'] for r in rows if r['id'].startswith('part9_')]
+    part9 = [r['status'] for r in rows if r['id'].startswith('part9_') and not r['id'].startswith('part9_scope_')]
     return {'register_version': REGISTER_VERSION, 'scope_fingerprint': scope,
             'status': 'not_satisfied' if counts['not_satisfied'] else 'requires_review',
             'calculation_allowed': not blocking, 'blocking_checks': blocking,
@@ -612,7 +653,75 @@ def evaluate_applicability(request, result=None):
                 'part_9_2_2_a_to_d': summary_state(part9),
                 'literal_9_4_3_1_cross_reference': level2['state'],
                 'interpretation': 'unresolved', 'note': CROSS_REFERENCE_NOTE},
+            'part9_basis': [{'clause': c, 'statement': s} for c, s in PART9_BASIS],
             'scope': 'Selected cylinder screening register. Full governing applicability and final FFS acceptance remain unestablished.'}
+
+
+def part9_scope_rows(request):
+    """0.99.15 (EDR-H54): the 9.1/9.2 scope declarations and the 9.2.3 Level 3 indication. Declared exclusions block calculation."""
+    d = request.applicability.declarations
+    rows = []
+    ref = 'Supplied 2021 Part 9, {} (PDF {}); declaration is user supplied'
+
+    def row(key, title, status, reason, clause, pages, kind='declaration'):
+        rows.append(('part9_scope_' + key, title, status, reason, ref.format(clause, pages), kind))
+
+    flaw = d.flaw_type
+    if flaw == 'unknown':
+        row('flaw_type', 'Crack-like flaw type', 'requires_review', 'Not declared. Part 9 covers planar flaws with a sharp root: cracks, lack of fusion or '
+            'penetration, sharp groove-like corrosion and branched environmental cracks (9.1.3).', '9.1.3', '456')
+    elif flaw == 'groove_notch':
+        row('flaw_type', 'Crack-like flaw type', 'not_satisfied', 'A notch at the base of a groove-like flaw is assessed with Part 12 (9.2.4), not Part 9.', '9.2.4', '458')
+    elif flaw == 'volumetric_as_planar':
+        row('flaw_type', 'Crack-like flaw type', 'satisfied', 'Volumetric flaw treated as planar (9.1.4): conservative where it may contain micro-cracks at its '
+            'root that NDE cannot exclude.', '9.1.4', '456')
+    else:
+        row('flaw_type', 'Crack-like flaw type', 'satisfied', f'Declared {flaw.replace("_", " ")} (9.1.3).', '9.1.3', '456')
+    mech = d.damage_mechanism
+    decides = '; '.join(MECHANISM_DECISIONS)
+    if mech == 'unknown':
+        row('damage_mechanism', 'Damage mechanism', 'requires_review', 'Not declared. Knowledge of the mechanism (Annex 2B) affects ' + decides + ' (9.1.6(b)).',
+            '9.1.6(a)–(b)', '456')
+    else:
+        row('damage_mechanism', 'Damage mechanism', 'satisfied', f'Declared {mech.replace("_", " ")}. It governs ' + decides + ' (9.1.6(b)).', '9.1.6(a)–(b)', '456')
+        if mech in GROWING_MECHANISMS and d.crack_growth == 'no_growth_expected':
+            row('mechanism_growth', 'Mechanism and the no-growth declaration', 'requires_review',
+                f'{mech.replace("_", " ").capitalize()} normally grows a crack in service, but no growth is declared under 9.2.2(d): record why the flaw will not grow, '
+                'or declare growth and add the remaining-life evaluation.', '9.1.6(b), 9.2.2(d)', '456–457', 'automatic')
+    pred = d.predominant_crack
+    multiple = flaw == 'branched_environmental' or mech in ('stress_corrosion', 'hydrogen')
+    if pred == 'not_identifiable':
+        row('predominant_crack', 'Predominant crack', 'not_satisfied', 'No predominant crack can be identified even after re-characterization: the Part 9 '
+            'procedures do not apply; damage-mechanics methods outside this Standard are needed (9.1.6(c)).', '9.1.6(c)', '457')
+    elif pred == 'unknown':
+        row('predominant_crack', 'Predominant crack', 'requires_review' if multiple else 'satisfied',
+            ('Environmental cracks are usually multiple or branched: declare the predominant crack identified by 9.3.6 (9.1.6(c)).' if multiple else
+             'Not declared; required when the cracking is multiple or branched (9.1.6(c)).'), '9.1.6(c)', '457')
+    else:
+        row('predominant_crack', 'Predominant crack', 'satisfied', 'Single flaw.' if pred == 'single_flaw' else
+            'Predominant crack identified by the 9.3.6 characterization (9.1.6(c)).', '9.1.6(c)', '457')
+    code = d.design_code
+    row('design_code', 'Pressurized component to a recognized code', {'unknown': 'requires_review', 'recognized_code': 'satisfied', 'other': 'not_satisfied'}[code],
+        {'unknown': 'Not declared. Part 9 covers pressure vessels, piping and tanks designed to a recognized code or industry standard (9.2.1).',
+         'recognized_code': 'Declared designed to a recognized code or standard (9.2.1).',
+         'other': 'Part 9 covers pressurized components designed to a recognized code or industry standard (9.2.1); this component is declared otherwise.'}[code],
+        '9.2.1', '457')
+    reasons = []
+    if d.crack_growth == 'growth_expected' or request.remaining_life is not None:
+        reasons.append('the flaw is expected to grow or its remaining life is evaluated (9.2.3(b))')
+    if d.high_gradients == 'present':
+        reasons.append('high gradients of stress, toughness or strength are declared at the flaw (9.2.3(c))')
+    if d.creep_range == 'in_creep_range' or d.dynamic_loading == 'significant' or d.design_basis == 'other':
+        reasons.append('a 9.2.2(a)–(c) condition of Levels 1 and 2 is declared not met')
+    if not reasons:
+        row('level3_indicated', 'Level 3 indication', 'satisfied', 'No 9.2.3 condition is declared; Level 1 or Level 2 may apply.', '9.2.3', '458', 'automatic')
+    elif request.level3 is not None:
+        row('level3_indicated', 'Level 3 indication', 'satisfied', 'Level 3 is indicated because ' + '; '.join(reasons) + '. The run carries the Level 3 record (9.4.4).',
+            '9.2.3', '458', 'automatic')
+    else:
+        row('level3_indicated', 'Level 3 indication', 'requires_review', 'Level 3 is indicated because ' + '; '.join(reasons) + '. Record the Level 3 method (9.4.4).',
+            '9.2.3', '458', 'automatic')
+    return rows
 
 
 def summary_state(statuses):

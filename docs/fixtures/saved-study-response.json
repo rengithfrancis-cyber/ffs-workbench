@@ -1,15 +1,15 @@
 {
   "record_version": "1.0.0",
-  "id": "87a374fd-21a8-4b8d-96c8-e144dc8145a6",
+  "id": "ed619b61-e0a2-48ab-9d32-8d79ce9aaef7",
   "name": "Example 9.5 explicit trial cases",
-  "created_at": "2026-10-21T14:54:29.752682+00:00",
+  "created_at": "2026-10-21T15:10:02.786970+00:00",
   "project_id": null,
   "project_name": null,
   "source_study_id": null,
   "saved_to_workspace": true,
   "preview": {
     "study_version": "0.1.0",
-    "engine_version": "0.52.0",
+    "engine_version": "0.53.0",
     "standard": "API 579-1 / ASME FFS-1",
     "edition": "2021",
     "name": "Example 9.5 explicit trial cases",
@@ -303,7 +303,7 @@
         "result": {
           "status": "partial",
           "disposition": "not_evaluated",
-          "engine_version": "0.52.0",
+          "engine_version": "0.53.0",
           "standard": "API 579-1 / ASME FFS-1",
           "edition": "2021",
           "points": [
@@ -559,17 +559,17 @@
             "scope": "Numerical envelope check only. Method applicability, material selection and engineering review remain outstanding."
           },
           "applicability": {
-            "register_version": "0.20.0",
-            "scope_fingerprint": "0ba97f1ff9885ef6e7ae398c5dc6763730d8b72443846e25e07505a4e904229c",
+            "register_version": "0.21.0",
+            "scope_fingerprint": "61edefb38eac26f3cfcfdc8d718046f147813bc2ffc9a5d1da51f654d1b572e9",
             "status": "requires_review",
             "calculation_allowed": true,
             "blocking_checks": [],
             "assessment_complete": false,
             "disposition": "not_evaluated",
             "counts": {
-              "satisfied": 7,
+              "satisfied": 9,
               "not_satisfied": 0,
-              "requires_review": 21
+              "requires_review": 24
             },
             "checks": [
               {
@@ -643,6 +643,46 @@
                 "reason": "Not declared. 9.2.2(d) applies to both Level 1 and Level 2.",
                 "reference": "Supplied 2021 Part 9, 9.2.2(d) (PDF 457); declaration is user supplied",
                 "kind": "declaration"
+              },
+              {
+                "id": "part9_scope_flaw_type",
+                "title": "Crack-like flaw type",
+                "status": "requires_review",
+                "reason": "Not declared. Part 9 covers planar flaws with a sharp root: cracks, lack of fusion or penetration, sharp groove-like corrosion and branched environmental cracks (9.1.3).",
+                "reference": "Supplied 2021 Part 9, 9.1.3 (PDF 456); declaration is user supplied",
+                "kind": "declaration"
+              },
+              {
+                "id": "part9_scope_damage_mechanism",
+                "title": "Damage mechanism",
+                "status": "requires_review",
+                "reason": "Not declared. Knowledge of the mechanism (Annex 2B) affects the material properties used in the assessment; an appropriate crack growth rate; the permissible crack extension before final fracture or the time between inspections; the mode of final failure (unstable fracture, ligament yielding, leak); interactions between mechanisms (corrosion and fatigue, creep and fatigue, hydrogen and temper embrittlement, environmental cracking) (9.1.6(b)).",
+                "reference": "Supplied 2021 Part 9, 9.1.6(a)\u2013(b) (PDF 456); declaration is user supplied",
+                "kind": "declaration"
+              },
+              {
+                "id": "part9_scope_predominant_crack",
+                "title": "Predominant crack",
+                "status": "satisfied",
+                "reason": "Not declared; required when the cracking is multiple or branched (9.1.6(c)).",
+                "reference": "Supplied 2021 Part 9, 9.1.6(c) (PDF 457); declaration is user supplied",
+                "kind": "declaration"
+              },
+              {
+                "id": "part9_scope_design_code",
+                "title": "Pressurized component to a recognized code",
+                "status": "requires_review",
+                "reason": "Not declared. Part 9 covers pressure vessels, piping and tanks designed to a recognized code or industry standard (9.2.1).",
+                "reference": "Supplied 2021 Part 9, 9.2.1 (PDF 457); declaration is user supplied",
+                "kind": "declaration"
+              },
+              {
+                "id": "part9_scope_level3_indicated",
+                "title": "Level 3 indication",
+                "status": "satisfied",
+                "reason": "No 9.2.3 condition is declared; Level 1 or Level 2 may apply.",
+                "reference": "Supplied 2021 Part 9, 9.2.3 (PDF 458); declaration is user supplied",
+                "kind": "automatic"
               },
               {
                 "id": "level2_radius_thickness",
@@ -859,9 +899,27 @@
               "interpretation": "unresolved",
               "note": "9.4.3.1 (PDF 469) states that the Level 2 Assessment applies to components and loading conditions satisfying 9.2.2(e)(1), which 9.2.2(e) introduces as Level 1 limits (PDF 457). Read literally, Level 2 is limited to these geometries. That reading conflicts with Level 2 solution domains (for example Table 9B.12 to t/Ri = 3) and with the supplied Demethanizer Level 2 assessments (t > 1.5 in, Lmsd = 0); PTB-14:2023 Example 9.5 checks the limits only as Level 1 conditions. The interpretation is unresolved: the literal check is reported, cannot be closed by a review, and does not block numerical calculation."
             },
+            "part9_basis": [
+              {
+                "clause": "9.1.1",
+                "statement": "The assessment procedures of Part 9 are based on the Failure Assessment Diagram (FAD) method; Annex 9A gives the background."
+              },
+              {
+                "clause": "9.1.2",
+                "statement": "The stress analysis concepts and methods are those of ASME Section VIII, Division 2, Part 5."
+              },
+              {
+                "clause": "9.1.5",
+                "statement": "Brittle fracture of an existing component may be assessed by postulating a reference flaw and solving for the MAT (Part 3) with the Level 2 or Level 3 procedure; the Annex 9J Level 2 MAT procedure is not implemented here."
+              },
+              {
+                "clause": "9.4.1.2",
+                "statement": "The assessment levels follow Part 2 and differ from those of BS PD6493, BS 7910 and R-6."
+              }
+            ],
             "scope": "Selected cylinder screening register. Full governing applicability and final FFS acceptance remain unestablished."
           },
-          "input_hash": "c6e284737342953f1f57195c66072ab15ed9437efd915c9fc2f682750560268c"
+          "input_hash": "9ec68324133edf9dfffae0a055a290f31578f471391706cef6c6bdb264e21f5f"
         },
         "error": null
       },
@@ -872,7 +930,7 @@
         "result": {
           "status": "partial",
           "disposition": "not_evaluated",
-          "engine_version": "0.52.0",
+          "engine_version": "0.53.0",
           "standard": "API 579-1 / ASME FFS-1",
           "edition": "2021",
           "points": [
@@ -1129,17 +1187,17 @@
             "scope": "Numerical envelope check only. Method applicability, material selection and engineering review remain outstanding."
           },
           "applicability": {
-            "register_version": "0.20.0",
-            "scope_fingerprint": "5d2ddbb262f66ca97f10046ea26acca5bf85cc1aec68a193210ff5063d7bd39c",
+            "register_version": "0.21.0",
+            "scope_fingerprint": "7d27b5c289cfa0bbbfbad517dc30cf5ce1d8142ce2721aaeaf1ea05bd12d72da",
             "status": "requires_review",
             "calculation_allowed": true,
             "blocking_checks": [],
             "assessment_complete": false,
             "disposition": "not_evaluated",
             "counts": {
-              "satisfied": 6,
+              "satisfied": 8,
               "not_satisfied": 0,
-              "requires_review": 22
+              "requires_review": 25
             },
             "checks": [
               {
@@ -1213,6 +1271,46 @@
                 "reason": "Not declared. 9.2.2(d) applies to both Level 1 and Level 2.",
                 "reference": "Supplied 2021 Part 9, 9.2.2(d) (PDF 457); declaration is user supplied",
                 "kind": "declaration"
+              },
+              {
+                "id": "part9_scope_flaw_type",
+                "title": "Crack-like flaw type",
+                "status": "requires_review",
+                "reason": "Not declared. Part 9 covers planar flaws with a sharp root: cracks, lack of fusion or penetration, sharp groove-like corrosion and branched environmental cracks (9.1.3).",
+                "reference": "Supplied 2021 Part 9, 9.1.3 (PDF 456); declaration is user supplied",
+                "kind": "declaration"
+              },
+              {
+                "id": "part9_scope_damage_mechanism",
+                "title": "Damage mechanism",
+                "status": "requires_review",
+                "reason": "Not declared. Knowledge of the mechanism (Annex 2B) affects the material properties used in the assessment; an appropriate crack growth rate; the permissible crack extension before final fracture or the time between inspections; the mode of final failure (unstable fracture, ligament yielding, leak); interactions between mechanisms (corrosion and fatigue, creep and fatigue, hydrogen and temper embrittlement, environmental cracking) (9.1.6(b)).",
+                "reference": "Supplied 2021 Part 9, 9.1.6(a)\u2013(b) (PDF 456); declaration is user supplied",
+                "kind": "declaration"
+              },
+              {
+                "id": "part9_scope_predominant_crack",
+                "title": "Predominant crack",
+                "status": "satisfied",
+                "reason": "Not declared; required when the cracking is multiple or branched (9.1.6(c)).",
+                "reference": "Supplied 2021 Part 9, 9.1.6(c) (PDF 457); declaration is user supplied",
+                "kind": "declaration"
+              },
+              {
+                "id": "part9_scope_design_code",
+                "title": "Pressurized component to a recognized code",
+                "status": "requires_review",
+                "reason": "Not declared. Part 9 covers pressure vessels, piping and tanks designed to a recognized code or industry standard (9.2.1).",
+                "reference": "Supplied 2021 Part 9, 9.2.1 (PDF 457); declaration is user supplied",
+                "kind": "declaration"
+              },
+              {
+                "id": "part9_scope_level3_indicated",
+                "title": "Level 3 indication",
+                "status": "satisfied",
+                "reason": "No 9.2.3 condition is declared; Level 1 or Level 2 may apply.",
+                "reference": "Supplied 2021 Part 9, 9.2.3 (PDF 458); declaration is user supplied",
+                "kind": "automatic"
               },
               {
                 "id": "level2_radius_thickness",
@@ -1429,9 +1527,27 @@
               "interpretation": "unresolved",
               "note": "9.4.3.1 (PDF 469) states that the Level 2 Assessment applies to components and loading conditions satisfying 9.2.2(e)(1), which 9.2.2(e) introduces as Level 1 limits (PDF 457). Read literally, Level 2 is limited to these geometries. That reading conflicts with Level 2 solution domains (for example Table 9B.12 to t/Ri = 3) and with the supplied Demethanizer Level 2 assessments (t > 1.5 in, Lmsd = 0); PTB-14:2023 Example 9.5 checks the limits only as Level 1 conditions. The interpretation is unresolved: the literal check is reported, cannot be closed by a review, and does not block numerical calculation."
             },
+            "part9_basis": [
+              {
+                "clause": "9.1.1",
+                "statement": "The assessment procedures of Part 9 are based on the Failure Assessment Diagram (FAD) method; Annex 9A gives the background."
+              },
+              {
+                "clause": "9.1.2",
+                "statement": "The stress analysis concepts and methods are those of ASME Section VIII, Division 2, Part 5."
+              },
+              {
+                "clause": "9.1.5",
+                "statement": "Brittle fracture of an existing component may be assessed by postulating a reference flaw and solving for the MAT (Part 3) with the Level 2 or Level 3 procedure; the Annex 9J Level 2 MAT procedure is not implemented here."
+              },
+              {
+                "clause": "9.4.1.2",
+                "statement": "The assessment levels follow Part 2 and differ from those of BS PD6493, BS 7910 and R-6."
+              }
+            ],
             "scope": "Selected cylinder screening register. Full governing applicability and final FFS acceptance remain unestablished."
           },
-          "input_hash": "d21f45bd67ce48e753e4a20f82caa2508bfc63a6e2a833a0ef6c1d7a8a5232dd"
+          "input_hash": "ced2fba959e34c5f7cca12b72b3ee53a77ee19d2dbe34ef4b0df4d2349a236ce"
         },
         "error": null
       },
@@ -1473,6 +1589,6 @@
       "Each case retains its own coefficient, interaction and applicability evidence requirements. Full code applicability and equipment acceptance remain unevaluated.",
       "This preview is not saved to the workspace database. Export its JSON to retain the inputs and results."
     ],
-    "study_hash": "0e8bfb52a0897450cd0d7de511aca71a22a20b58af79ed3537a8dcdf6bd2f2e9"
+    "study_hash": "91a5b34bf46a0539fce9b5e143b96cb016028e5dff45fce67b9a0d46a3a795ab"
   }
 }

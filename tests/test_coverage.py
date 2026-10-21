@@ -71,16 +71,18 @@ class CoverageInventoryTests(unittest.TestCase):
         for identifier in ['9.3.6','9.4.3','9.4.3.2','9.8','9.8.2','9B.14.4']:
             self.assertEqual(clauses[identifier]['implementation_status'],'partial',identifier)
         # 0.16.0 maps these clauses to their own eligibility code, not by inheritance.
-        for identifier in ['9.2.2','9.4.3.1']:
-            self.assertEqual(clauses[identifier]['implementation_status'],'partial',identifier)
-            self.assertEqual(clauses[identifier]['implementation_files'],['backend/ffs/applicability.py'])
+        self.assertEqual(clauses['9.4.3.1']['implementation_status'],'partial')
+        self.assertEqual(clauses['9.4.3.1']['implementation_files'],['backend/ffs/applicability.py'])
+        # 0.99.15 (EDR-H54): 9.2.1-9.2.3 are mapped to the Part 9 scope and eligibility checks.
+        self.assertEqual(clauses['9.2.2']['implementation_status'],'implemented_pending_review')
+        self.assertEqual(clauses['9.2.2']['implementation_files'],['backend/ffs/applicability.py','backend/ffs/level1.py'])
         # 0.18.0 maps single-flaw characterization clauses to their own code.
         self.assertEqual(clauses['9.3.6.5']['implementation_files'],['backend/ffs/multiple_flaws.py'])
         for identifier in ['9.3.6.2','9.3.6.3','9.3.6.6']:
             self.assertEqual(clauses[identifier]['implementation_status'],'partial',identifier)
             self.assertEqual(clauses[identifier]['implementation_files'],['backend/ffs/characterization.py'])
         for identifier in ['9.2.1','9.2.3']:
-            self.assertEqual(clauses[identifier]['implementation_status'],'not_implemented',identifier)
+            self.assertEqual(clauses[identifier]['implementation_status'],'implemented_pending_review',identifier)
         self.assertEqual(clauses['9.10']['implementation_status'],'reference_only')
 
     def test_clause_locations_exclude_wrapped_cross_references(self):

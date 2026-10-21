@@ -27,7 +27,7 @@ from .review_flags import review_flags
 from .comments import appendix_html as comments_appendix, threads as comment_threads
 from .reviews import label as review_label, mark as review_mark, unreviewed as review_unreviewed
 
-ENGINEERING_REPORT_VERSION = '2.32.0'  # 2.32.0: Eq. 9.23 FAD option and the Figure 9.20(a) tearing locus (0.99.14); 2.31.0: through-wall flaws in every representation never format the blank depth (KCTCC1/2, KPHTC1/2) and the Method D extension row (0.99.12, Codex R-26/R-27); 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
+ENGINEERING_REPORT_VERSION = '2.33.0'  # 2.33.0: Part 9 scope and basis band (0.99.15); 2.32.0: Eq. 9.23 FAD option and the Figure 9.20(a) tearing locus (0.99.14); 2.31.0: through-wall flaws in every representation never format the blank depth (KCTCC1/2, KPHTC1/2) and the Method D extension row (0.99.12, Codex R-26/R-27); 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
 TOLERANCE = 1e-6
 
 # Page geometry (CSS px at 96 dpi): letter, 0.5 in margins → 7.5 in × 10 in printable.
@@ -3119,6 +3119,20 @@ def remaining_life_blocks(result):
     return blocks
 
 
+def part9_scope_blocks(result):
+    """0.99.15 (EDR-H54): the Part 9 scope declarations (9.1.3–9.1.6, 9.2.1, 9.2.3, 9.2.4) as checked with the run, and the basis statements."""
+    app = result.get('applicability') or {}
+    checks = [c for c in app.get('checks', []) if c['id'].startswith('part9_scope_')]
+    if not checks and not app.get('part9_basis'):
+        return []
+    word = {'satisfied': '<span class="ok">Satisfied</span>', 'not_satisfied': '<span class="warn">Not satisfied</span>',
+            'requires_review': '<span class="na">Requires review</span>'}
+    rows = [(text(c['title']), word.get(c['status'], text(c['status'])) + ' — ' + text(c['reason'])) for c in checks]
+    rows += [('__sub__', 'Basis of the Part 9 procedures')]
+    rows += [(text(b['clause']), text(b['statement'])) for b in app.get('part9_basis', [])]
+    return [band('Part 9 Scope and Basis (9.1, 9.2)', rows)]
+
+
 def flaw_blocks(record, *, studies_link=None, prototype=False):
     request, result = record['request'], record['result']
     u = units(request)
@@ -3129,6 +3143,7 @@ def flaw_blocks(record, *, studies_link=None, prototype=False):
     blocks += [Html(f'<h2 class="flaw">Crack-Like Flaw #{text(record["name"])}</h2>', 34), details(record, u, sel),
                figure_block(f'Flaw Geometry — Figure {text(sel["figure_figure"])}', figure['svg'], text(caption(sel)), 520*330/560, cls='flaw'),
                summary(record, u, studies_link)]
+    blocks += part9_scope_blocks(result)
     component = result.get('component')
     if component:
         blocks += component_blocks(component, u)
