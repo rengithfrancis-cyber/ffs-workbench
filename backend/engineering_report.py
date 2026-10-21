@@ -17,14 +17,14 @@ from datetime import datetime, timezone
 
 from .figures import ACCENT, BASE_COLOR, EDGE_COLOR, FIGURE_VERSION, SANS, caption, fad_chart, figure_payload, selection
 from .ffs.component import cylinder, figure_3_5, temperature_reduction
-from .ffs.plate import newman_raju
+from .ffs.plate import g_from_newman_raju, g_table_9b_3, newman_raju, shell_surface_correction, width_factor_membrane
 from .report_qualification import qualification_rows
 from .reports import number, report_document, text
 from .review_flags import review_flags
 from .comments import appendix_html as comments_appendix, threads as comment_threads
 from .reviews import label as review_label, mark as review_mark, unreviewed as review_unreviewed
 
-ENGINEERING_REPORT_VERSION = '2.26.0'  # 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
+ENGINEERING_REPORT_VERSION = '2.27.0'  # 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
 TOLERANCE = 1e-6
 
 # Page geometry (CSS px at 96 dpi): letter, 0.5 in margins → 7.5 in × 10 in printable.
@@ -1641,6 +1641,12 @@ def derive_plate(request, result, u, w):
         s = list(o['stress'])
         pm, pb = poly_pm_pb(s)
         rows += poly_rows(s, pm, pb, st)
+    shell_rec = sol.get('shell_correction')                     # 0.99.6: 9B.3.4.2(d) — Ms on the membrane term and on Pm (EDR-C111)
+    ms = 1.0
+    if shell_rec:
+        ms = w.check(shell_surface_correction(sol['shell'], i['inside_radius'], t, i['depth'], i['half_length'])['ms'], shell_rec['ms'])
+        rows.append((f"Shell modification 9B.3.4.2(d) ({sol['shell'].replace('_', ' ')}, R<sub>i</sub>/t = {fr(i['inside_radius']/t)}): M<sub>s</sub> by 9C.18 with M<sub>t</sub>(λ<sub>a</sub>), λ<sub>a</sub> by 9C.19; P<sub>m</sub>·M<sub>s</sub> enters the reference stress (9C.1.4)", fr(ms)))
+        pm = pm*ms
     w.check(pm, rec['pm']); w.check(pb, rec['pb'])
     if tw:
         c = i['half_length']
@@ -1738,10 +1744,26 @@ def derive_plate(request, result, u, w):
     root_symbol, root_expr = '(πa/Q)', f'(π·{fi(a_k)}/{fr(q)})'
     w.add(eqs('Shape and Finite-Width Factors', [('Q = 1 + 1.464(a/c)<sup>1.65</sup> (a ≤ c) or 1 + 1.464(c/a)<sup>1.65</sup>', '9B.15/9B.16'), ('Q =', fr(q)),
                                                  ('f<sub>w</sub> = [sec((πc/2W)(a/t)<sup>1/2</sup>)]<sup>0.5</sup>' + ('' if W else ' (infinite plate: 1)'), '9B.19'), ('f<sub>w</sub> =', fr(fw))]))
-    lookup = sol.get('points') and result['coefficient_provenance']['table_lookup']['table_9b_12_t_over_ri_0']
-    w.add(grid('Table 9B.12 at t/R<sub>i</sub> = 0 Interpolation Corners (9B.3.5.2(h))', ['t/R<sub>i</sub>', 'a/c', 'a/t', 'PDF', 'Weight'],
-               [(f'{cn["ratios"][0]:g}', f'{cn["ratios"][1]:g}', f'{cn["ratios"][2]:g}', str(cn['pdf_page']), f'{cn["weight"]:.4f}') for cn in lookup['corners']]))
+    table_lookup = result['coefficient_provenance']['table_lookup']
+    lookup = table_lookup.get('table_9b_12_t_over_ri_0')
+    if lookup:
+        w.add(grid('Table 9B.12 at t/R<sub>i</sub> = 0 Interpolation Corners (9B.3.5.2(h))', ['t/R<sub>i</sub>', 'a/c', 'a/t', 'PDF', 'Weight'],
+                   [(f'{cn["ratios"][0]:g}', f'{cn["ratios"][1]:g}', f'{cn["ratios"][2]:g}', str(cn['pdf_page']), f'{cn["weight"]:.4f}') for cn in lookup['corners']]))
+    elif 'table_9b_3' in table_lookup:                           # 0.99.6: the Table 9B.3 fits re-evaluated and checked (EDR-C109)
+        g3 = g_table_9b_3(a/t, a/c)
+        for n in ('deepest', 'surface'):
+            for k in range(5):
+                w.check(g3[n][k], recorded[n]['g'][f'G{k}'])
+        w.add(grid('Influence Coefficients from the Table 9B.3 Fits (Eq. 9B.44 surface, Eq. 9B.45 deepest; 9B.3.5.2(c))', ['Point', 'G<sub>0</sub>', 'G<sub>1</sub>', 'G<sub>2</sub>', 'G<sub>3</sub>', 'G<sub>4</sub>'],
+                   [(PLATE_POINT[n], *[f'{v:.5f}' for v in g3[n]]) for n in ('deepest', 'surface')], sub=f'a/t = {fr(a/t)}, a/2c = {fr(a/(2*c))}'))
+    elif table_lookup.get('eqs_9b_46_9b_47'):
+        for n, phi in (('deepest', math.pi/2), ('surface', 0.0)):
+            g0, g1 = g_from_newman_raju(a, c, t, phi, fw)
+            w.check(g0, recorded[n]['g']['G0']); w.check(g1, recorded[n]['g']['G1'])
+        w.add(eqs('Influence Coefficients G<sub>0</sub>, G<sub>1</sub> from the KPSCE1 Factors (a/c &lt; 0.2; 9B.3.5.2(d))',
+                  [('G<sub>0</sub> = M<sub>m</sub>/f<sub>w</sub>; G<sub>1</sub> = (t/a)((M<sub>m</sub> − M<sub>b</sub>)/2)/f<sub>w</sub>; G<sub>2</sub>–G<sub>4</sub> from 9B.14.3', '9B.46/9B.47')]))
     k_rows = []
+    use_fwm = sol.get('width_correction') == 'eq_9b_41'
     for n in ('deepest', 'surface'):
         g = recorded[n]['g']
         P = 'Base' if n == 'deepest' else 'Edge'
@@ -1750,22 +1772,31 @@ def derive_plate(request, result, u, w):
         if loading == 'membrane_bending':
             phi = math.pi/2 if n == 'deepest' else 0.0
             nr = newman_raju(a, c, t, phi, fw)
-            w.check(nr['mm'], g['Mm']); w.check(nr['mb'], g['Mb'])
-            kp = w.check((nr['mm']*(pm + pc) + nr['mb']*pb)*math.sqrt(math.pi*a_k/q), rec_k)
+            sm = pm/ms if shell_rec else pm                                   # the entered membrane stress; Ms enters through Mm (and Pm·Ms above)
+            fwm = w.check(width_factor_membrane(c, a, t, W, phi), g['fwm']) if use_fwm else fw
+            mm = w.check(nr['mm']/fw*fwm*ms, g['Mm']); w.check(nr['mb'], g['Mb'])
+            kp = w.check((mm*(sm + pc) + nr['mb']*pb)*math.sqrt(math.pi*a_k/q), rec_k)
             k_rows += [(f'M<sub>1</sub>, M<sub>2</sub>, M<sub>3</sub> ({"9B.20–9B.22" if a <= c else "9B.25–9B.27"}); g ({"9B.23" if a <= c else "9B.28"}); f<sub>φ</sub> ({"9B.24" if a <= c else "9B.29"})',
                         f'{nr["m1"]:.4f}, {nr["m2"]:.4f}, {nr["m3"]:.4f}; {nr["g"]:.4f}; {nr["f_phi"]:.4f}'),
-                       ('M<sub>m</sub> = M<sub>s</sub>[M<sub>1</sub> + M<sub>2</sub>(a/t)<sup>2</sup> + M<sub>3</sub>(a/t)<sup>4</sup>]·g·f<sub>φ</sub>·f<sub>w</sub>, M<sub>s</sub> = 1', '9B.17/9B.18'),
-                       (f'M<sub>m</sub> = [{nr["m1"]:.4f} + {fg(nr["m2"])}·{fr(a/t)}<sup>2</sup> + {fg(nr["m3"])}·{fr(a/t)}<sup>4</sup>]·{nr["g"]:.4f}·{nr["f_phi"]:.4f}·{fr(fw)} =', fr(nr['mm'])),
+                       ('M<sub>m</sub> = M<sub>s</sub>[M<sub>1</sub> + M<sub>2</sub>(a/t)<sup>2</sup> + M<sub>3</sub>(a/t)<sup>4</sup>]·g·f<sub>φ</sub>·f<sub>w</sub>'
+                        + (f', M<sub>s</sub> = {fr(ms)} (9B.3.4.2(d))' if shell_rec else ', M<sub>s</sub> = 1') + (', f<sub>w</sub> of the membrane term by Eqs. 9B.41/9B.42' if use_fwm else ''),
+                        '9B.17/9B.18' + ('; 9B.41/9B.42' if use_fwm else '')),
+                       (f'M<sub>m</sub> = {fr(ms)}·[{nr["m1"]:.4f} + {fg(nr["m2"])}·{fr(a/t)}<sup>2</sup> + {fg(nr["m3"])}·{fr(a/t)}<sup>4</sup>]·{nr["g"]:.4f}·{nr["f_phi"]:.4f}·{fr(fwm)} =', fr(mm)),
                        (f'H = H<sub>1</sub> + (H<sub>2</sub> − H<sub>1</sub>)sin<sup>q</sup>φ; H<sub>1</sub> = {nr["h1"]:.4f}, H<sub>2</sub> = {nr["h2"]:.4f}, q = {nr["q_exp"]:.4f}', '9B.31–9B.40'),
-                       ('M<sub>b</sub> = M<sub>m</sub>H =', f'{fr(nr["mb"])}'),
+                       ('M<sub>b</sub> = M<sub>m</sub>H (M<sub>s</sub> = 1, f<sub>w</sub> by 9B.19) =', f'{fr(nr["mb"])}'),
                        (f'K<sub>I</sub><sup>P-{P}</sup> = [M<sub>m</sub>(σ<sub>m</sub> + p<sub>c</sub>) + M<sub>b</sub>σ<sub>b</sub>]·(πa/Q)<sup>1/2</sup>', '9B.14'),
-                       (f'K<sub>I</sub><sup>P-{P}</sup> = [{fr(nr["mm"])}·({fs(pm)} + {fi(pc)}) + {fr(nr["mb"])}·{fs(pb)}]·{root_expr}<sup>1/2</sup> =', f'{fk(kp)} {K}')]
+                       (f'K<sub>I</sub><sup>P-{P}</sup> = [{fr(mm)}·({fs(sm)} + {fi(pc)}) + {fr(nr["mb"])}·{fs(pb)}]·{root_expr}<sup>1/2</sup> =', f'{fk(kp)} {K}')]
         else:
             gi = [g[f'G{k}'] for k in range(5)]
             s = list(o['stress'])
-            kp = w.check(poly_k(gi, s, a, t, root, pc), rec_k)
-            k_rows += [(f'G<sub>0</sub> … G<sub>4</sub> (G<sub>0</sub>, G<sub>1</sub> from Table 9B.12 at t/R<sub>i</sub> = 0; G<sub>2</sub>–G<sub>4</sub> from 9B.14.3)', ', '.join(f'{v:.4f}' for v in gi)),
-                       *polynomial_k_rows('P', s, gi, a, t, kp, K, pc=pc, label='-'+P, root_symbol='(πa·f<sub>w</sub><sup>2</sup>/Q)', root_expr=f'(π·{fi(a_k)}·{fr(fw)}<sup>2</sup>/{fr(q)})', equation='9B.43')]
+            if shell_rec:
+                kp = w.check((gi[0]*ms*(s[0] + pc) + sum(gi[k]*s[k]*(a/t)**k for k in range(1, 5)))*root, rec_k)
+                k_rows += [(f'G<sub>0</sub> … G<sub>4</sub> ({sol.get("g_source", "Table 9B.12 at t/Ri = 0")}); M<sub>s</sub> = {fr(ms)} on the membrane term (9B.3.4.2(d), note (g))', ', '.join(f'{v:.4f}' for v in gi)),
+                           (f'K<sub>I</sub><sup>P-{P}</sup> = [M<sub>s</sub>G<sub>0</sub>(σ<sub>0</sub> + p<sub>c</sub>) + Σ G<sub>i</sub>σ<sub>i</sub>(a/t)<sup>i</sup>]·(πa·f<sub>w</sub><sup>2</sup>/Q)<sup>1/2</sup> =', f'{fk(kp)} {K}')]
+            else:
+                kp = w.check(poly_k(gi, s, a, t, root, pc), rec_k)
+                k_rows += [(f'G<sub>0</sub> … G<sub>4</sub> ({sol.get("g_source", "G0, G1 from Table 9B.12 at t/Ri = 0; G2–G4 from 9B.14.3")})', ', '.join(f'{v:.4f}' for v in gi)),
+                           *polynomial_k_rows('P', s, gi, a, t, kp, K, pc=pc, label='-'+P, root_symbol='(πa·f<sub>w</sub><sup>2</sup>/Q)', root_expr=f'(π·{fi(a_k)}·{fr(fw)}<sup>2</sup>/{fr(q)})', equation='9B.43')]
     w.add(eqs(f'Stress Intensity Factor for Primary Stress, {sol["clauses"][0]}', k_rows, sub=f'{method} Plate Surface Crack, Semi-Elliptical Shape'))
     residual_secondary_blocks(result, u, w, a=a, t=t, root=root, root_symbol='(πa·f<sub>w</sub><sup>2</sup>/Q)', root_expr=f'(π·{fi(a_k)}·{fr(fw)}<sup>2</sup>/{fr(q)})',
                               equation='9B.43', labels={'base': PLATE_POINT['deepest'], 'edge': PLATE_POINT['surface']})

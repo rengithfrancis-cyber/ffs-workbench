@@ -117,7 +117,9 @@ function pltPayload() {
   const c=state.plate,poly=c.shape==='infinite'||(c.shape==='semi_elliptical'&&c.loading==='polynomial');
   return {shape:c.shape,loading:poly?'polynomial':'membrane_bending',...(c.shape!=='infinite'&&c.half_width?{half_width:c.half_width}:{}),
     ...(poly?{stress:clone(c.stress)}:{membrane_stress:c.membrane_stress??0,bending_stress:c.bending_stress??0}),crack_face_pressure:c.crack_face_pressure??0,
-    ...(c.shape==='semi_elliptical'?{restraint:c.restraint}:{}),stress_source:c.stress_source||''};
+    ...(c.shape==='semi_elliptical'?{restraint:c.restraint,...(c.coefficients&&c.coefficients!=='note_h_table_9b_12'?{coefficients:c.coefficients}:{}),
+      ...(!poly&&c.half_width&&c.width_correction==='eq_9b_41'?{width_correction:'eq_9b_41'}:{}),...(c.shell&&c.shell!=='none'?{shell:c.shell}:{})}:{}),   // 0.99.6 options (defaults omitted)
+    stress_source:c.stress_source||''};
 }
 function sphMethod() {const c=state.sphere,p=c.loading==='pressure';return c.shape==='through_wall'?'KSTC':c.shape==='360'?(p?'KSSCCL1':'KSSCCL2'):(p?'KSSCCE1':'KSSCCE2');}
 // Only the fields of the selected sphere form are submitted (models.SphereOptions).
@@ -2400,7 +2402,7 @@ function bindLevel3(){
 function relevanceKey(){
   if(!state.example)return '';
   const r=requestPayload(),g=['fillet','ring','bar','nozzle','embedded','plate','sphere','circumferential'].find(k=>r[k]);
-  return JSON.stringify([r.example_id,r.crack_type||'',r.crack_length||'',g||'',g?[r[g].shape,r[g].loading,r[g].component,r[g].surface]:null,(r.material||{}).mode,
+  return JSON.stringify([r.example_id,r.crack_type||'',r.crack_length||'',g||'',g?[r[g].shape,r[g].loading,r[g].component,r[g].surface,r[g].shell||null]:null,(r.material||{}).mode,
     ((r.stress_profiles||{}).residual||{}).mode,(r.fad||{}).interaction_mode,!!r.component,!!r.remaining_life,!!r.load_cases]);
 }
 async function refreshRelevance(){
@@ -2698,14 +2700,17 @@ function embeddedOptionsView() {
 }
 function plateOptionsView() {
   const c=state.plate,u=units(),tw=c.shape==='through_wall',inf=c.shape==='infinite',semi=c.shape==='semi_elliptical',poly=inf||(semi&&c.loading==='polynomial');
-  const sel=(k,label,opts,wide=false)=>`<div${wide?' class="wide"':''}><label for="plt-opt-${k}">${esc(label)}</label><select id="plt-opt-${k}" data-plt-select="${k}">${opts.map(([v,l])=>`<option value="${v}" ${c[k]===v?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`;
+  const sel=(k,label,opts,wide=false)=>`<div${wide?' class="wide"':''}><label for="plt-opt-${k}">${esc(label)}</label><select id="plt-opt-${k}" data-plt-select="${k}">${opts.map(([v,l])=>`<option value="${v}" ${(c[k]??opts[0][0])===v?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`;
   const num=(k,label,unit)=>`<div><label for="plt-opt-${k}">${esc(label)} (${esc(unit)})</label><input id="plt-opt-${k}" data-plt="${k}" type="number" step="any" value="${c[k]??''}"></div>`;
   return `<div class="field-grid" id="plate-options" style="margin-top:12px">${sel('shape','Crack shape',[['semi_elliptical','Surface, semi-elliptical · KPSCE1/2'],['infinite','Surface, infinite length · KPSCL1'],['through_wall','Through-wall · KPTC']])}${semi?sel('loading','Primary loading',[['membrane_bending','Membrane and bending · KPSCE1 (Newman–Raju)'],['polynomial','Stress polynomial · KPSCE2']]):''}
     ${inf?'':num('half_width','Plate half-width W from the crack centre line (blank = infinite)',u.length)}
     ${poly?(c.stress||[0,0,0,0,0]).map((v,i)=>`<div><label for="plt-opt-s${i}">Stress σ${i} (${esc(u.stress)})</label><input id="plt-opt-s${i}" data-plt-stress="${i}" type="number" step="any" value="${v??''}"></div>`).join(''):num('membrane_stress','Membrane stress, σm',u.stress)+num('bending_stress','Bending stress, σb (tension at the cracked surface)',u.stress)}
     ${num('crack_face_pressure','Crack-face pressure, pc',u.stress)}${semi?sel('restraint','Bending restraint (9C.3.4)',[['pin_jointed','Negligible, pin-jointed · Eq. 9C.31 (conservative)'],['bending_restraint','Bending restraint · Eq. 9C.30 with g'],['normal_restraint','Normal bending restraint · g = 1']],true):''}
+    ${semi?sel('coefficients','G0–G4 for the polynomial and residual terms (9B.3.5.2)',[['note_h_table_9b_12','Note (h): 9B.5.11 at t/Ri = 0 (Table 9B.12)'],['table_9b_3','Table 9B.3 fits (0.2 ≤ a/c ≤ 1; Eqs. 9B.46/9B.47 below 0.2)']],true):''}
+    ${semi&&!poly?sel('width_correction','Finite-width factor for the membrane term (9B.3.4.2(e))',[['eq_9b_19','Eq. 9B.19 (same as the bending term)'],['eq_9b_41','Eqs. 9B.41/9B.42 (finite-width plate, needs W)']],true):''}
+    ${semi?sel('shell','Shell modification (9B.3.4.2(d), Ri/t > 10; uses the assessment inside radius)',[['none','None (flat plate)'],['cylinder_longitudinal','Cylinder, longitudinal crack: Ms applied, fw = 1'],['cylinder_circumferential','Cylinder, circumferential crack: Ms applied, fw = 1'],['sphere','Sphere: Ms applied, fw = 1']],true):''}
     <div class="wide"><label for="plt-opt-stress_source">Stress source</label><input id="plt-opt-stress_source" data-plt-text="stress_source" maxlength="2000" value="${esc(c.stress_source||'')}"></div></div>
-  <p id="plt-note" class="field-help">${tw?'Through-wall crack of half-length c in a plate: one crack-tip value; reference stress 9C.3.1 (Eq. 9C.27, α = c/W). The depth a is not used.':inf?'Infinite-length surface crack: deepest point only; reference stress 9C.3.2 (Eq. 9C.31, α = a/t). c is not used.':'Semi-elliptical surface crack: deepest point (base) and surface point (edge); reference stress 9C.3.4/9C.3.5 with the selected restraint.'} The assessment's inside radius and pressure are not used. Residual and secondary profiles are applied normal to the crack plane (EDR-C47). No published worked example exists for these solutions.</p>`;
+  <p id="plt-note" class="field-help">${tw?'Through-wall crack of half-length c in a plate: one crack-tip value; reference stress 9C.3.1 (Eq. 9C.27, α = c/W). The depth a is not used.':inf?'Infinite-length surface crack: deepest point only; reference stress 9C.3.2 (Eq. 9C.31, α = a/t). c is not used.':'Semi-elliptical surface crack: deepest point (base) and surface point (edge); reference stress 9C.3.4/9C.3.5 with the selected restraint.'} ${semi&&c.shell&&c.shell!=='none'?'The assessment inside radius is the shell radius of the 9B.3.4.2(d) modification (Ms on the membrane term and on Pm, fw = 1); the pressure is not used.':'The assessment\'s inside radius and pressure are not used.'} Residual and secondary profiles are applied normal to the crack plane (EDR-C47). No published worked example exists for these solutions.</p>`;
 }
 function sphereOptionsView() {
   const c=state.sphere,u=units(),tw=c.shape==='through_wall',semi=c.shape==='semi_elliptical';
@@ -4079,7 +4084,8 @@ function staleTool(key){
 function saForm(){
   const i=state.inputs;
   if(!state.saForm)state.saForm={unit_system:i.unit_system,use_profile:true,profile_kind:'points',thickness:i.thickness,points:'',c0:0,c1:0,c2:0,c3:0,c4:0,misalignment_rb:null,
-    use_shell:true,component:'cylinder_longitudinal',inside_radius:i.inside_radius,depth:i.depth,half_length:i.half_length,c_factor:0.85,
+    use_net_section:false,ns_sigma5:0,ns_sigma6:0,ns_inside_radius:i.inside_radius,ns_x_over_t:0,ns_xg:0,ns_yg:0,
+    use_shell:true,component:'cylinder_longitudinal',inside_radius:i.inside_radius,depth:i.depth,half_length:i.half_length,c_factor:0.85,crack_area:null,reference_area:null,
     use_collapse:false,yield_strength:i.yield_strength,sigma_ref:null,load:null,yield_load:null,kr:null,lr_max:1,solution:'',gross_collapse_load:null,cracked_section_collapse_load:null,source:''};
   return state.saForm;
 }
@@ -4091,9 +4097,11 @@ function saView(){
   const fx=(v,d=5)=>v==null?'—':exact(v,d);
   const prof=f.use_profile?`${sel('profile_kind','Stress distribution normal to the crack',[['points','Entered through-wall points (Eqs. 9B.1/9B.2; fourth-order fit with five or more points)'],['polynomial','Fourth-order polynomial σ0 … σ4 (Eqs. 9B.3–9B.5)']])}${num('thickness','Thickness, t',L)}
     ${f.profile_kind==='points'?`<div class="wide"><label for="sa-points">Points "x, σ" per line (x from the cracked surface, first at 0, last at t)</label><textarea id="sa-points" data-sa="points" rows="4">${esc(f.points||'')}</textarea></div>`:[0,1,2,3,4].map(i=>num('c'+i,'σ'+i,S)).join('')}
-    ${num('misalignment_rb','Misalignment ratio Rb (Eq. 9B.7, optional; from Part 8)','')}`:'';
+    ${num('misalignment_rb','Misalignment ratio Rb (Eq. 9B.7, optional; from Part 8)','')}${chk('use_net_section','Net-section terms of Eq. 9B.6 (circumferential crack: σ5·yg/(Ri + t) + σ6·xg/(Ri + t) at x/t and (xg, yg))')}
+    ${f.use_net_section?`${num('ns_sigma5','σ5 (net-section bending)',S)}${num('ns_sigma6','σ6',S)}${num('ns_inside_radius','Inside radius Ri for Eq. 9B.6',L)}${num('ns_x_over_t','Position x/t (0 to 1)','')}${num('ns_xg','xg',L)}${num('ns_yg','yg',L)}`:''}`:'';
   const shell=f.use_shell?`${sel('component','Shell and through-wall crack',[['cylinder_longitudinal','Cylinder · longitudinal crack (Eqs. 9C.8–9C.13)'],['cylinder_circumferential','Cylinder · circumferential crack (Eq. 9C.14)'],['sphere','Sphere (Eqs. 9C.15/9C.16)']])}
-    ${num('inside_radius','Inside radius, Ri',L)}${num('half_length','Crack half-length, c',L)}${num('depth','Surface-crack depth, a (blank = through-wall only)',L)}${num('c_factor','Eq. 9C.17 area factor C (1.0 rectangular, 0.67 parabolic, 0.85 fit)','')}`:'';
+    ${num('inside_radius','Inside radius, Ri',L)}${num('half_length','Crack half-length, c',L)}${num('depth','Surface-crack depth, a (blank = through-wall only)',L)}${num('c_factor','Eq. 9C.17 area factor C (1.0 rectangular, 0.67 parabolic, 0.85 fit)','')}
+    ${num('crack_area','Crack area A for Eq. 9C.21 (optional, with the reference area)',L+'²')}${num('reference_area','Reference area A0 (t × 2c for a uniform wall)',L+'²')}`:'';
   const coll=f.use_collapse?`${num('yield_strength','Yield strength, σys',S)}${num('sigma_ref','Reference stress, σref (Eq. 9C.25)',S)}${num('load','or applied load P (Eq. 9C.24)','')}${num('yield_load','and yield load Ply','')}
     ${num('kr','Kr of the assessment point (Figure 9C.1 zone, optional)','')}${num('lr_max','Lr cut-off, Lr(max)','')}<div><label for="sa-solution">Reference-stress solution (collapse type, optional)</label><input id="sa-solution" data-sa="solution" maxlength="20" value="${esc(f.solution||'')}"></div>
     ${num('gross_collapse_load','Gross collapse load away from the crack (9C.2.5.4, optional)','')}${num('cracked_section_collapse_load','Collapse load of the cracked section','')}`:'';
@@ -4124,8 +4132,10 @@ function bindSa(){
   $('#sa-from-assessment').onclick=()=>{state.saForm=null;state.saResult=null;render();};
   $('#sa-run').onclick=()=>perform(async()=>{
     const body={unit_system:f.unit_system,source:f.source||''};
-    if(f.use_profile){body.profile={kind:f.profile_kind,thickness:f.thickness,...(f.profile_kind==='points'?{points:saPoints(f.points)}:{coefficients:[0,1,2,3,4].map(i=>f['c'+i]||0)}),...(f.misalignment_rb!=null?{misalignment_rb:f.misalignment_rb}:{})};}
-    if(f.use_shell){body.shell={component:f.component,inside_radius:f.inside_radius,thickness:f.thickness,half_length:f.half_length,c_factor:f.c_factor??0.85,...(f.depth!=null?{depth:f.depth}:{})};}
+    if(f.use_profile){body.profile={kind:f.profile_kind,thickness:f.thickness,...(f.profile_kind==='points'?{points:saPoints(f.points)}:{coefficients:[0,1,2,3,4].map(i=>f['c'+i]||0)}),...(f.misalignment_rb!=null?{misalignment_rb:f.misalignment_rb}:{}),
+      ...(f.use_net_section?{net_section:{sigma5:f.ns_sigma5||0,sigma6:f.ns_sigma6||0,inside_radius:f.ns_inside_radius,x_over_t:f.ns_x_over_t||0,xg:f.ns_xg||0,yg:f.ns_yg||0}}:{})};}
+    if(f.use_shell){body.shell={component:f.component,inside_radius:f.inside_radius,thickness:f.thickness,half_length:f.half_length,c_factor:f.c_factor??0.85,...(f.depth!=null?{depth:f.depth}:{}),
+      ...(f.crack_area!=null&&f.reference_area!=null?{crack_area:f.crack_area,reference_area:f.reference_area}:{})};}
     if(f.use_collapse){body.collapse={yield_strength:f.yield_strength,lr_max:f.lr_max??1,solution:f.solution||''};for(const k of ['sigma_ref','load','yield_load','kr','gross_collapse_load','cracked_section_collapse_load'])if(f[k]!=null)body.collapse[k]=f[k];}
     state.saResult=await api('/api/stress-analysis',{method:'POST',body:JSON.stringify(body)});render();status('Stress analysis calculated · FFS acceptance not evaluated');
   });

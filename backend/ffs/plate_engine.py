@@ -49,6 +49,8 @@ def spec(request, values):
         membrane_stress=option.membrane_stress, bending_stress=option.bending_stress,
         stress=list(option.stress) if option.loading == 'polynomial' else None, crack_face_pressure=option.crack_face_pressure,
         residual_profile=[v*sf for v in values['residual_profile']], restraint=option.restraint,
+        coefficients=option.coefficients, width_correction=option.width_correction, shell=option.shell,     # 0.99.6 (EDR-H45)
+        inside_radius=i.inside_radius if option.shell != 'none' else None,
         yield_strength=values['yield_strength']*sf, toughness=values['toughness']*(MPA_ROOT_M_PER_PSI_ROOT_IN if si else 1.0),
         deepest_constraint=fad.base_constraint if fad else 'plane_strain', tip_constraint=fad.edge_constraint if fad else 'plane_stress',
         lr_max=fad.lr_max if fad else 1.0, source=option.stress_source)

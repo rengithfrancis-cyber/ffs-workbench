@@ -200,13 +200,13 @@ declare('clause', ['9B.3.2', '9B.3.2.1'], 'calculation', _PL, ['tests/test_plate
 declare('clause', ['9B.3.2.2'], 'rule_check', _PL, _T_LIMITS, 'a/t ≤ 0.8 refused beyond; the no-end-restraint condition stated with the limits. ' + _PL_REVIEW)
 declare('clause', ['9B.3.3', '9B.3.3.1', '9B.3.3.2'], 'calculation', _WF, ['tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family'],
         'KPSCL2 by the 9B.14.3 weight function with G0/G1 from 9B.3.2.2(c); limits as 9B.3.2.2. ' + _PL_REVIEW)
-declare('clause', ['9B.3.4', '9B.3.4.1'], 'calculation', _PL, ['tests/test_plate.py::PlateTest::test_newman_raju_against_table_9b12_flat_plate'],
+declare('clause', ['9B.3.4', '9B.3.4.1'], 'calculation', _PL, ['tests/test_plate.py::PlateTest::test_newman_raju_against_table_9b12_flat_plate', 'tests/test_plate_options.py::PlateOptionTests::test_assessment_options_reproduce_the_plate_tool'],
         'KPSCE1, Eqs. 9B.14–9B.40 (Newman–Raju Mm, Mb at the deepest and surface points). ' + _PL_REVIEW)
 declare('clause', ['9B.3.4.2'], 'rule_check', _PL, _T_LIMITS + ['tests/test_plate_coverage.py::KPSCE1Tests::test_eqs_9b_41_and_9b_42_width_factor',
                                                            'tests/test_plate_coverage.py::KPSCE1Tests::test_shell_modification_9b_3_4_2_d'],
         'Limits (b)(1)–(5) evaluated and listed (the product evaluates a/t ≤ 0.8, EDR-C43); (c) stated; (d) shell modification with Ms, fw = 1 and crack-face '
         'pressure in σm as an option (EDR-C111); (e) the Eq. 9B.41/9B.42 finite-width factor as an option (EDR-C110); (f) stated. ' + _PL_REVIEW)
-declare('clause', ['9B.3.5', '9B.3.5.1'], 'calculation', _PL, ['tests/test_plate_coverage.py::Table9B3Tests::test_kpsce2_routes_and_eqs_9b_46_9b_47'],
+declare('clause', ['9B.3.5', '9B.3.5.1'], 'calculation', _PL, ['tests/test_plate_coverage.py::Table9B3Tests::test_kpsce2_routes_and_eqs_9b_46_9b_47', 'tests/test_plate_options.py::PlateOptionTests::test_assessment_options_reproduce_the_plate_tool'],
         'KPSCE2, Eq. 9B.43 with G0–G4 from the Table 9B.3 fits (Eqs. 9B.44/9B.45) or, by note (h), Table 9B.12 at t/Ri = 0 (EDR-C109). ' + _PL_REVIEW)
 declare('clause', ['9B.3.5.2'], 'rule_check', _PL, _T_LIMITS + ['tests/test_plate_coverage.py::Table9B3Tests::test_kpsce2_routes_and_eqs_9b_46_9b_47'],
         'Table 9B.3 route (c), Eqs. 9B.46/9B.47 below a/c = 0.2 (d), the limits (f) listed, Ms per (g) through the shell option, note (h) route kept. ' + _PL_REVIEW)

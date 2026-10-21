@@ -1766,6 +1766,20 @@ class PlateOptions(BaseModel):
     crack_face_pressure: Nonnegative = 0.0
     restraint: Literal['pin_jointed', 'bending_restraint', 'normal_restraint'] = 'pin_jointed'
     stress_source: SourceNote
+    # 0.99.6 (EDR-H45): the plate tool's options (0.98.5, EDR-C109–C111) in saved assessments. The shell modification takes the
+    # assessment's inside radius as the shell radius (Ri/t > 10).
+    coefficients: Literal['note_h_table_9b_12', 'table_9b_3'] = 'note_h_table_9b_12'
+    width_correction: Literal['eq_9b_19', 'eq_9b_41'] = 'eq_9b_19'
+    shell: Literal['none', 'cylinder_longitudinal', 'cylinder_circumferential', 'sphere'] = 'none'
+
+    @model_serializer(mode='wrap')
+    def _drop_default_options(self, handler):
+        # Records made before 0.99.6 keep their shape: the option keys appear only when set.
+        data = handler(self)
+        for key, default in (('coefficients', 'note_h_table_9b_12'), ('width_correction', 'eq_9b_19'), ('shell', 'none')):
+            if data.get(key) == default:
+                data.pop(key, None)
+        return data
 
     @model_validator(mode='after')
     def consistent(self):
@@ -1773,6 +1787,12 @@ class PlateOptions(BaseModel):
             raise ValueError('The through-wall plate crack uses membrane and bending stress (Eq. 9B.8).')
         if self.shape == 'infinite' and self.loading != 'polynomial':
             raise ValueError('The infinite-length plate crack uses the stress polynomial (Eq. 9B.12).')
+        if self.shape != 'semi_elliptical' and (self.coefficients != 'note_h_table_9b_12' or self.width_correction != 'eq_9b_19' or self.shell != 'none'):
+            raise ValueError('The Table 9B.3 coefficients, the Eq. 9B.41 width factor and the 9B.3.4.2(d) shell modification belong to the semi-elliptical plate solutions.')
+        if self.width_correction == 'eq_9b_41' and (self.loading != 'membrane_bending' or self.half_width is None):
+            raise ValueError('The Eq. 9B.41/9B.42 finite-width factor applies to the KPSCE1 membrane term of a finite-width plate (9B.3.4.2(e)): enter the half-width W.')
+        if self.shell != 'none' and self.half_width is not None:
+            raise ValueError('With the 9B.3.4.2(d) shell modification the finite-width factor is 1: leave the half-width blank.')
         if self.loading == 'polynomial' and self.stress is None:
             raise ValueError('The polynomial form needs the stress coefficients σ0–σ4.')
         if self.loading == 'membrane_bending' and self.stress is not None:

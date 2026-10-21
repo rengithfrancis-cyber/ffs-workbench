@@ -1120,14 +1120,20 @@ def _calculate_plate(request, example, values, material, profiles, property_warn
                'description': (f"Flat plate: Eq. {solved['k_equation']} with the entered "
                                + ('membrane and bending stresses' if option.loading == 'membrane_bending' else 'stress polynomial (x from the cracked surface)')
                                + (f' and crack-face pressure {option.crack_face_pressure:g} {stress_unit}' if option.crack_face_pressure else '')
-                               + '. The assessment inside radius and pressure and the template\'s cylinder hoop polynomial are not used.')}
+                               + ('. The assessment inside radius is the shell radius of the 9B.3.4.2(d) modification; the pressure and the template\'s cylinder hoop polynomial are not used.'
+                                  if option.shell != 'none' else '. The assessment inside radius and pressure and the template\'s cylinder hoop polynomial are not used.'))}
     trace = []
     if not tw:
         trace.append({'name': 'Relative crack depth', 'symbol': 'a/t', 'value': solved['a_over_t'], 'unit': 'ratio', 'reference': 'Geometry'})
+    shell_record = solved['coefficients'].get('shell_correction')          # 0.99.6 (EDR-H45): the plate tool's options in saved assessments
     if option.shape == 'semi_elliptical':
         trace += [{'name': 'Aspect ratio', 'symbol': 'a/c', 'value': solved['a_over_c'], 'unit': 'ratio', 'reference': 'Geometry'},
                   {'name': 'Shape factor', 'symbol': 'Q', 'value': solved['q'], 'unit': 'ratio', 'reference': 'Eqs. 9B.15/9B.16'},
-                  {'name': 'Finite-width factor', 'symbol': 'fw', 'value': fw, 'unit': 'ratio', 'reference': 'Eq. 9B.19'}]
+                  {'name': 'Finite-width factor', 'symbol': 'fw', 'value': fw, 'unit': 'ratio',
+                   'reference': 'Eq. 9B.19' + ('; membrane term by Eqs. 9B.41/9B.42' if option.width_correction == 'eq_9b_41' else '') + (' (1 with the shell modification)' if shell_record else '')}]
+        if shell_record:
+            trace.append({'name': 'Shell surface correction (9B.3.4.2(d))', 'symbol': 'Ms', 'value': shell_record['ms'], 'unit': 'ratio',
+                          'reference': '9C.18 with Mt(λa), λa by 9C.19; applied to the membrane term and to Pm'})
     for key, name, symbol, eq in (('pm', 'Primary membrane stress', 'Pm', '9C.4' if option.loading == 'polynomial' else 'σm'),
                                   ('pb', 'Primary bending stress', 'Pb', '9C.5' if option.loading == 'polynomial' else 'σb'),
                                   ('alpha', 'Reference-stress α', 'α', reference['equations'][-1] if not tw else '9C.28'), ('g', 'Bending factor', 'g', '9C.32')):
@@ -1140,8 +1146,13 @@ def _calculate_plate(request, example, values, material, profiles, property_warn
               {'name': 'Load ratio', 'symbol': 'Lr', 'value': lr, 'unit': 'ratio', 'reference': 'σref / σys'},
               {'name': 'Resolved fracture toughness', 'symbol': 'Kmat', 'value': values['toughness']*factor, 'unit': k_unit,
                'reference': material.get('equation', material['source'])}]
+    g_route = ('Table 9B.3 fits (Eqs. 9B.44/9B.45)' if 'table_9b_3' in solved['coefficients'] else
+               'Eqs. 9B.46/9B.47 from the KPSCE1 factors (a/c < 0.2), G2–G4 by 9B.14.3' if solved['coefficients'].get('eqs_9b_46_9b_47') else
+               'Table 9B.12 at t/Ri = 0 (9B.3.5.2(h))')
     tables = {'KPTC': 'closed form (Eqs. 9B.9–9B.11)', 'KPSCL1': 'Table 9B.2 equation form (Eq. 9B.13)',
-              'KPSCE1': 'Newman–Raju (Eqs. 9B.17–9B.40); residual via Table 9B.12 at t/Ri = 0', 'KPSCE2': 'Table 9B.12 at t/Ri = 0 (9B.3.5.2(h))'}[method]
+              'KPSCE1': f'Newman–Raju (Eqs. 9B.17–9B.40); residual via {g_route}', 'KPSCE2': g_route}[method]
+    if option.shape == 'semi_elliptical' and shell_record:
+        tables += f"; shell modification 9B.3.4.2(d) ({option.shell.replace('_', ' ')}, Ms by 9C.18)"
     provenance = {'mode': 'plate_solution', 'method': method, 'surface': 'through' if tw else 'plate_surface', 'table': tables,
                   'source': f'Supplied API 579-1/ASME FFS-1:2021 {tables}; project choices EDR-B15, C42–C45; publication status unverified.',
                   'verification': 'transcribed_pending_review', 'entered_by': 'Automatic',
@@ -1153,7 +1164,9 @@ def _calculate_plate(request, example, values, material, profiles, property_warn
                 'c_over_w': solved['c_over_w'], 'fw': fw, 'reference_stress': reference, 'lr': lr, 'stress_unit': stress_unit,
                 'length_unit': solved['length_unit'], 'k_unit': solved['k_unit'],
                 'points': [{'position': pt['position'], 'g': pt['g'], 'kp': pt['kp'], 'k_residual': pt['k_residual']} for pt in solved['points']],
-                'notes': solved['notes'], 'clauses': list(clauses), 'calculator_version': plate_solution.CALCULATOR_VERSION}
+                'notes': solved['notes'], 'clauses': list(clauses), 'calculator_version': plate_solution.CALCULATOR_VERSION,
+                **({'coefficients_route': option.coefficients, 'width_correction': option.width_correction, 'shell': option.shell,
+                    'g_source': g_route, 'shell_correction': shell_record} if option.shape == 'semi_elliptical' else {})}
     payload = {'request': request_record(request), 'engine_version': ENGINE_VERSION, 'standard': STANDARD, 'edition': EDITION,
                'coefficients': {k: v for k, v in provenance.items() if k != 'table_lookup'}, 'material': material,
                'stress_profiles': profiles, 'primary_loading': loading, 'plate_solution': solution}

@@ -33,7 +33,9 @@ def input_relevance(req):
         out[f] = {'used': False, 'reason': why}
 
     # A nozzle in a shell keeps the radius: the Level 2 limit R/t ≥ 5 (9.2.2(e)(1)(ii)) checks it (0.94.0 correction, EDR-H31).
-    if (g in ('plate', 'bar', 'fillet') or (g == 'nozzle' and opt.get('shell') == 'plate')
+    if g == 'plate' and (opt.get('shell') or 'none') != 'none':
+        pass   # 0.99.6: the 9B.3.4.2(d) shell modification takes the assessment's inside radius as the shell radius (Ri/t > 10)
+    elif (g in ('plate', 'bar', 'fillet') or (g == 'nozzle' and opt.get('shell') == 'plate')
             or (g == 'embedded' and opt.get('component', 'plate') == 'plate')):
         unused('inside_radius', f'Not used by {label}: no shell radius enters its solution.')
     if g in ('plate', 'embedded', 'nozzle', 'bar', 'fillet'):
