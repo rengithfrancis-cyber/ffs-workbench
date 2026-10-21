@@ -1,7 +1,7 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "2.0.9",
-  "application_version": "0.99.12",
+  "version": "2.0.10",
+  "application_version": "0.99.13",
   "engine_version": "0.51.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",

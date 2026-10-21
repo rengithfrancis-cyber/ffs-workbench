@@ -46,7 +46,7 @@ class TemplateTests(unittest.TestCase):
             created = client.post('/api/templates', json=body)
             self.assertEqual(created.status_code, 201, created.text)
             t = created.json()
-            self.assertEqual((t['kind'], t['revision'], t['template_version']), ('assessment_template', 1, '1.0.1'))
+            self.assertEqual((t['kind'], t['revision'], t['template_version']), ('assessment_template', 1, '1.0.2'))
             self.assertNotIn('equipment_tag', t['basis'])                       # a tag belongs to one assessment
             self.assertEqual(t['calculation']['material']['curve'], 'KIC'); self.assertIsNone(t['calculation']['inputs']['depth'])
             self.assertEqual([x['name'] for x in client.get('/api/templates').json()], ['Support clip toe crack (company)'])

@@ -6,7 +6,7 @@ import copy
 from .ffs.examples import ROUTES
 from .ffs.journey import step_of
 
-TEMPLATE_VERSION = '1.0.1'  # 1.0.1: nested rows cleared when their step is not kept (0.99.12, Codex R-24)
+TEMPLATE_VERSION = '1.0.2'  # 1.0.2: the Method B curve and the Method D J-R material data belong to the material step (0.99.13, Codex R-28); 1.0.1: nested rows cleared when their step is not kept (0.99.12, Codex R-24)
 KIND = 'assessment_template'
 CLEARABLE = ('geometry', 'loads', 'material', 'residual')
 
@@ -34,7 +34,8 @@ def clear_unkept(calculation, keep_steps):
             # way as flat lists, element by element, so no unkept magnitude survives inside a row.
             return [walk(v, path) if isinstance(v, (list, dict)) else (None if isinstance(v, (int, float)) and not isinstance(v, bool) else v)
                     for v in node]
-        if isinstance(node, str) and path[-1] in ('source', 'stress_source', 'reference_source', 'applicability_note', 'yield_basis_note'):
+        if isinstance(node, str) and (path[-1] in ('source', 'stress_source', 'reference_source', 'applicability_note', 'yield_basis_note')
+                                      or path == ['ductile_tearing', 'basis']):      # 0.99.12 follow-up (R-28): the J-R curve's basis
             return ''
         return node
     calc = walk(calc, [])

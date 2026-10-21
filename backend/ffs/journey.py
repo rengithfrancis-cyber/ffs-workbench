@@ -26,6 +26,10 @@ STEP_IDS = [s['id'] for s in STEPS]
 ROUTE_BLOCKS = ('fillet', 'ring', 'bar', 'nozzle', 'embedded', 'plate', 'sphere', 'circumferential', 'hole', 'arbitrary')
 GEOMETRY_KEYS = {'inside_radius', 'thickness', 'depth', 'half_length', 'weld_toe_radius', 'weld_angle_degrees', 'attachment_length', 'ring_area',
                  'nozzle_thickness', 'nozzle_diameter', 'd1', 'half_width', 'restraint', 'cracks', 'shape', 'component', 'orientation', 'shell', 'surface'}
+# 0.99.12 follow-up (Codex R-28, EDR-H52): the Level 3 material data are material values. The Method B stress–strain curve (its numbers and
+# source; its metal, data type and strain basis are choices) and the Method D J-R curve constants, modulus, Poisson's ratio and basis belong to
+# the material step, so a template without material values clears them; the extension settings of Method D remain solution choices.
+TEARING_MATERIAL_KEYS = {'jr_c', 'jr_n', 'jr_initiation', 'modulus', 'poisson', 'basis'}
 INPUT_STEPS = {'inside_radius': 'geometry', 'thickness': 'geometry', 'depth': 'geometry', 'half_length': 'geometry', 'pressure': 'loads',
                'primary_stress': 'loads', 'residual_stress': 'residual', 'yield_strength': 'material', 'toughness': 'material', 'temperature': 'material'}
 
@@ -38,7 +42,9 @@ def step_of(loc):
         return INPUT_STEPS.get(leaf, 'geometry')
     if head in ROUTE_BLOCKS:
         return 'geometry' if leaf in GEOMETRY_KEYS else 'loads'
-    if head == 'material' or head == 'material_reference':
+    if head in ('material', 'material_reference', 'fad_curve'):
+        return 'material'
+    if head == 'ductile_tearing' and leaf in TEARING_MATERIAL_KEYS:
         return 'material'
     if head == 'stress_profiles':
         return 'residual'

@@ -1,0 +1,129 @@
+{
+  "reviewed_at_utc": "2026-10-21T13:30:46.870582+00:00",
+  "review_type": "Independent closure review, not engineering qualification",
+  "reviewer": "Codex",
+  "implementation_owner": "Claude",
+  "commit": "258686eea8a5a8dfad8cba29b6a162ec668065c9",
+  "application_version": "0.99.12",
+  "engine_version": "0.51.0",
+  "review_note": "docs/CODEX_REVIEW_09912.md",
+  "closed_findings": [
+    "R-20",
+    "R-21",
+    "R-22",
+    "R-23",
+    "R-24",
+    "R-25",
+    "R-26",
+    "R-27"
+  ],
+  "new_findings": [
+    {
+      "id": "R-28",
+      "severity": "Medium",
+      "status": "open",
+      "description": "Unkeeping material values retains the Method B material curve because fad_curve is classified as solution data"
+    }
+  ],
+  "independent_execution": {
+    "python": {
+      "run": 941,
+      "passed": 933,
+      "skipped": 5,
+      "pdf_renderer_failures_or_errors": 3,
+      "full_pass": false
+    },
+    "javascript_passed": 62,
+    "api_contracts_passed": 9,
+    "through_wall_representations_refused": 6,
+    "validated_component_pairs_refused_on_calculate_and_save": 45,
+    "saved_samples_replayed": 55,
+    "ordinary_reports_200": 55,
+    "engineering_reports_200_and_worked": 55,
+    "project_report_200": true,
+    "independent_reference_stress_anchors": 3,
+    "postgres": false,
+    "live_browser": false,
+    "pdf_rendering": false
+  },
+  "reviewed_author_evidence": {
+    "manifest_files_checked": 740,
+    "postgres_log_hash_matches": true,
+    "postgres_run": 941,
+    "postgres_skipped": 7,
+    "browser_expected_passed": 162,
+    "empty_browser_error_attachments": 162
+  },
+  "ci": {
+    "run_id": 39605683398,
+    "head_sha": "258686eea8a5a8dfad8cba29b6a162ec668065c9",
+    "required_jobs_passed": 6,
+    "url": "https://github.com/rengithfrancis-cyber/ffs-workbench/actions/runs/39605683398"
+  },
+  "engineering_decisions_pending": [
+    "Collipriest inverted-side restriction",
+    "Through-wall Method D c + delta_a convention"
+  ],
+  "artifacts": {
+    ".work/codex-review-09912/author-browser-results.json": {
+      "sha256": "b4da3d2f26e824360f2ca5e0ff7ebd55beafbc386401e4d14afb36881bd379b8",
+      "bytes": 82848630
+    },
+    ".work/codex-review-09912/author-postgres.log": {
+      "sha256": "258414947ce3a2920e58afd3efeead0aff4568fcdf339cf033c879402d4b4be0",
+      "bytes": 5506
+    },
+    ".work/codex-review-09912/ci-jobs.json": {
+      "sha256": "b2ab756b21c108c87c9a2f8e31ac0cf510cb8e211f7db523dac156fb6322b4a1",
+      "bytes": 11642
+    },
+    ".work/codex-review-09912/closure-probes.py": {
+      "sha256": "f16510e5ca87280a4230ead8379fd2a68d81da88ac277df42cfa6d48dbd61dba",
+      "bytes": 9194
+    },
+    ".work/codex-review-09912/closure-probes3.log": {
+      "sha256": "d90bf4765194c4d598700adb2387030f5563f3d46f046530049b886a6fbe10cd",
+      "bytes": 221
+    },
+    ".work/codex-review-09912/closure-results.json": {
+      "sha256": "c6cc1a13563f433933c4db1c84c0bb786b2b2b6b6fa072b6980af4e664891065",
+      "bytes": 34643
+    },
+    ".work/codex-review-09912/contracts.log": {
+      "sha256": "58b7aeb9c41ab99b0b4f06a3f9f2b5dc52bde8fc2c96ead4518d70f1e079550e",
+      "bytes": 707
+    },
+    ".work/codex-review-09912/evidence-audit.json": {
+      "sha256": "a17597b256c37b0f9cca5b6af78fe910141dcc8f08562a2fe190db194d0b8ca8",
+      "bytes": 667
+    },
+    ".work/codex-review-09912/evidence-audit.py": {
+      "sha256": "6408647b5e971e23e8ee38e370dda847d872b1f792a3f941498d609ffa795ca9",
+      "bytes": 1685
+    },
+    ".work/codex-review-09912/javascript-tests.log": {
+      "sha256": "5cfb052d8c1835e3b3c2e2803ad9e8dd16225d81f4c8eb1d2fe637da36c7d32f",
+      "bytes": 13314
+    },
+    ".work/codex-review-09912/material-template-probe.py": {
+      "sha256": "4939d09b4903a6106eb50a4ee769b91dedc87279cd4f5ba9fadd4ac8de24581a",
+      "bytes": 1766
+    },
+    ".work/codex-review-09912/material-template-results.json": {
+      "sha256": "b7c156abc3635607cff03ff7d354fa90ba2afdac78c973f0311a0ee57118d614",
+      "bytes": 3866
+    },
+    ".work/codex-review-09912/material-template.log": {
+      "sha256": "0a8da41c89aecf80467f12cc28b609f1a95af6a9496412051638ffd13e943695",
+      "bytes": 677
+    },
+    ".work/codex-review-09912/python-tests.log": {
+      "sha256": "b7817b4a2ca89792534b1ca698fdc4ee69c13c0344653a78d54327feade76950",
+      "bytes": 136405
+    },
+    ".work/codex-review-09912/workspace.json": {
+      "sha256": "24e23a2a6e84b8922add716c95f7d740e39f5b0dc5aeec6e472512da1240bba7",
+      "bytes": 164
+    }
+  }
+}

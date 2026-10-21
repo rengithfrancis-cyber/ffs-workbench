@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-INVENTORY_SHA256 = '66bf0fa0fedcba04ddba08d14026ab78e6df6bf455fa14dc6c282005aa92be78'
+INVENTORY_SHA256 = '9c521552bfaec4b3c14f55e375fb228a30f352042c1c09bcf6af846aee23908d'
 
 
 @lru_cache(maxsize=1)
