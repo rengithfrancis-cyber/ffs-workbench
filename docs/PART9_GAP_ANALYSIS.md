@@ -1,6 +1,6 @@
 # API 579-1/ASME FFS-1:2021 Part 9 – coverage and gap analysis
 
-Generated from coverage inventory **2.0.14** (application 0.99.17, engine 0.54.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
+Generated from coverage inventory **2.0.15** (application 0.99.18, engine 0.55.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
 
 **Short answer: the workbench does not cover all of Part 9.** Annex 9E (crack opening areas) is covered completely pending review (0.98.3); the other annexes follow the [Annex 9A–9F coverage plan](ANNEX_COVERAGE_PLAN.md). It implements a source-checked Level 2 path for longitudinal cracks in cylinders, circumferential surface cracks in cylinders (KCSCCE1/2, KCSCCL1/2, as a tool and in saved assessments), the 9.5.1 remaining-life steps, cracks in spheres (tool and saved assessments), cracks in flat plates (tool and saved assessments), embedded cracks in plates, cylinders and spheres (tool and saved assessments), nozzle corner cracks (tool and saved assessments), round bars and bolts (tool and saved assessments), ring-stiffened cylinders (tool and saved assessments), fillet-weld tee-joint cracks (tool and saved assessments), the eight 9B.14 weight-function arbitrary-stress solutions (tool), cracks at holes in plates (tool), the external ring under vacuum and the sleeve/clad/tee pointer-clause guides, the Level 1 screening procedure, and selected Annex 9D/9E/9F methods. No assessment method is qualified: every implemented item is pending independent review, and the disposition is always "not evaluated".
 
@@ -20,7 +20,7 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 
 | Area | calculation | rule_check | guidance | data | verification | figure | reference |
 |---|---|---|---|---|---|---|---|
-| Part 9 body | 57 | 22 | 10 | 4 | 0 | 16 | 20 |
+| Part 9 body | 61 | 25 | 11 | 4 | 0 | 16 | 20 |
 | Annex 9A – Technical basis and validation | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | Annex 9B – Stress intensity factor solutions | 464 | 45 | 33 | 22 | 0 | 31 | 5 |
 | Annex 9C – Reference stress solutions | 299 | 38 | 33 | 4 | 0 | 1 | 4 |
@@ -32,14 +32,14 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 
 | Area | PDF pages | Items | Implemented, review pending | Partial | Mapping pending | Not implemented | Reference only |
 |---|---|---|---|---|---|---|---|
-| Part 9 body | 455–520 | 157 | 87 | 22 | 0 | 28 | 20 |
+| Part 9 body | 455–520 | 157 | 100 | 17 | 0 | 20 | 20 |
 | Annex 9A – Technical basis and validation | 521–524 | 2 | 0 | 0 | 0 | 0 | 2 |
 | Annex 9B – Stress intensity factor solutions | 525–772 | 600 | 524 | 71 | 0 | 0 | 5 |
 | Annex 9C – Reference stress solutions | 773–818 | 379 | 323 | 52 | 0 | 0 | 4 |
 | Annex 9D – Weld residual stress | 819–858 | 153 | 140 | 0 | 0 | 0 | 13 |
 | Annex 9E – Crack opening areas | 859–870 | 60 | 58 | 0 | 0 | 0 | 2 |
 | Annex 9F – Material properties and crack growth | 871–936 | 301 | 297 | 0 | 0 | 0 | 4 |
-| **All** | | **1652** | **1429** | **145** | **0** | **28** | **50** |
+| **All** | | **1652** | **1442** | **140** | **0** | **20** | **50** |
 
 ## Part 9 body: procedures
 
@@ -86,13 +86,19 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 | 9.3.7.5 | If part of a component is inaccessible for inspection due to the component configuration, materials used, | Implemented, review pending | Inspection methods for length, depth and depth below surface, sizing uncertainty and uninspectable regions recorded in the datasheet; notes when length is sized visually (9.3.7.3), depth is not sized by UT (9.3.7.4) or a region could not be inspected (9.3.7.5). NDE qualification is the engineer's. Independent review and engineering qualification remain. |
 | 9.4 | Assessment Techniques and Acceptance Criteria | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
 | 9.4.1 | Overview | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
+| 9.4.1.1 | The Fitness-For-Service Assessment procedure used to evaluate crack-like flaws is shown in Figure | Implemented, review pending | Level 1 (screening tool, or the Level 2 calculation within 9.2.2(e)(1)), Level 2 (the assessment) and Level 3 (the Level 3 record, required for growth) are recorded with every run with the level outcome. Independent review and engineering qualification remain. |
 | 9.4.1.2 | The assessment levels designated in this document are based on the definitions in Part 2 and are | Implemented, review pending | Stated with every assessment (applicability record and engineering report). 9.1.5: the Annex 9J Level 2 MAT procedure is not implemented; the Part 3 brittle fracture check of the component tool is separate. Independent review and engineering qualification remain. |
-| 9.4.2 | Level 1 Assessment | Partial | Level 1 screening (STEPs 3-7) as a stateless tool: figure, 1/4-t or 1-t curve and A/B/C material curve selection, Table 9.2 reference temperature and the permissible length from Figures 9.12-9.18; STEPs 1-2 (load cases, CET, characterization) are user inputs; 9.4.2.3 (Level 2 as Level 1) and 9.4.2.4 actions are guidance. |
-| 9.4.2.1 | The Level 1 Assessment is applicable to components that satisfy the limitations in paragraph 9.2.2(e)(1). | Partial | The 9.2.2(e)(1) limits are checked or declared and reported; failures are shown with the screening result. |
-| 9.4.2.2 | The following procedure can be used to determine the acceptability of a crack-like flaw using a Level 1 | Partial | STEPs 3-7 implemented numerically; validated against PTB-14 Examples 9.1 and 9.2. |
-| 9.4.3 | Level 2 Assessment | Partial | Selected Level 2 positive-driving-force chain; full eligibility, assessment criteria and engineering conclusion remain. |
+| 9.4.2 | Level 1 Assessment | Implemented, review pending | Level 1 screening tool (STEPs 3–7, Figures 9.12–9.18, Table 9.2) with the 9.2.2(e)(1) limits; STEPs 1–2 (load cases, temperature, characterization) through the assessment, the datasheet and the characterization step. Independent review and engineering qualification remain. |
+| 9.4.2.1 | The Level 1 Assessment is applicable to components that satisfy the limitations in paragraph 9.2.2(e)(1). | Implemented, review pending | Level 1 screening tool (STEPs 3–7, Figures 9.12–9.18, Table 9.2) with the 9.2.2(e)(1) limits; STEPs 1–2 (load cases, temperature, characterization) through the assessment, the datasheet and the characterization step. Independent review and engineering qualification remain. |
+| 9.4.2.2 | The following procedure can be used to determine the acceptability of a crack-like flaw using a Level 1 | Implemented, review pending | Level 1 screening tool (STEPs 3–7, Figures 9.12–9.18, Table 9.2) with the 9.2.2(e)(1) limits; STEPs 1–2 (load cases, temperature, characterization) through the assessment, the datasheet and the characterization step. Independent review and engineering qualification remain. |
+| 9.4.2.3 | The Level 1 Assessment may be based on the Level 2 Assessment calculation procedure subject to the | Implemented, review pending | Level 1 by the Level 2 calculation is a declarable level, refused unless the 9.2.2(e)(1) limits are met; the (e)(2)/(e)(3) load and material limits are the engineer's statement in the assessment (checked numerically by the screening tool). Independent review and engineering qualification remain. |
+| 9.4.2.4 | If the component does not meet the Level 1 Assessment requirements, then the following actions, or | Implemented, review pending | When the criterion is not met the actions are listed with the run and report; the engineer records the action taken in the basis. Independent review and engineering qualification remain. |
+| 9.4.3 | Level 2 Assessment | Implemented, review pending | STEPs 1–12 run for every route; STEP 12.2 is reported as the numerical criterion at every crack-front point evaluated (the deepest and surface points or the solution's points), never as acceptance (disposition not evaluated, owner policy). STEPs 8/9 set a negative K to zero; the engine still refuses negative K (plan 0.99.22+). Independent review and engineering qualification remain. |
 | 9.4.3.1 | The Level 2 Assessment is applicable to components and loading conditions that satisfy the conditions | Partial | Literal cross-reference to the 9.2.2(e)(1) geometry limits is checked and reported. Its interpretation for Level 2 is unresolved; failures are non-blocking and cannot be closed by review. |
-| 9.4.3.2 | The following procedure can be used to determine the acceptability of a crack-like flaw using a Level 2 | Partial | Selected positive-driving-force calculation steps only; complete assessment procedure and acceptance remain. |
+| 9.4.3.2 | The following procedure can be used to determine the acceptability of a crack-like flaw using a Level 2 | Implemented, review pending | STEPs 1–12 run for every route; STEP 12.2 is reported as the numerical criterion at every crack-front point evaluated (the deepest and surface points or the solution's points), never as acceptance (disposition not evaluated, owner policy). STEPs 8/9 set a negative K to zero; the engine still refuses negative K (plan 0.99.22+). Independent review and engineering qualification remain. |
+| 9.4.3.3 | Constraint effects for surface flaws may be included in the assessment using Annex 9H by modifying | Implemented, review pending | Annex 9H constraint-modified toughness in STEP 11 (0.90.1, EDR-C102; R-20/R-21 fixes). Independent review and engineering qualification remain. |
+| 9.4.3.5 | A limiting flaw size can be established using the following procedure. Determination of the limiting flaw | Implemented, review pending | Proportional increments by the aspect ratio (c only through-wall, a only unbounded), expansion then bisection to a bracket ≤ 0.01 %; the solution domain ending first is reported. The SIF-ratio proportioning option of 9.4.3.5(a) is not offered. Independent review and engineering qualification remain. |
+| 9.4.3.6 | If the component does not meet the Level 2 Assessment requirements, then the following actions, or | Implemented, review pending | When the criterion is not met the actions are listed with the run and report; the engineer records the action taken in the basis. Independent review and engineering qualification remain. |
 | 9.4.4 | Level 3 Assessment | Partial | Level 3 record: method A, B or D, uncertainty treatment and documentation; C and E out of scope. |
 | 9.4.4.1 | The Level 3 Assessment procedure provides the best estimate of the structural integrity of a component | Partial | Methods A and B (material-specific FAD, Eqs. 9.19/9.20) and Method D (ductile tearing with a J-R curve, Figure 9.20 outcomes) are recorded per calculation; Method C (Annex 9G FE FAD) and Method E (other procedures) are out of scope (EDR-C101). |
 | 9.4.4.2 | For each Method, a sensitivity analysis, partial safety factors or a probabilistic analysis shall be used in | Partial | The uncertainty treatment (sensitivity analysis, partial safety factors or probabilistic) is recorded with its reference and an optional saved study of the workspace; the product does not perform the probabilistic analysis (EDR-F05). |
@@ -201,8 +207,8 @@ Each crack geometry needs a K solution (9B) and its paired reference-stress solu
 | 9 | Figure 9.7 | Treatment of Multiple Crack-Like Flaws | Implemented, review pending |
 | 9 | Figure 9.8 | (a) – Flaw Alignment and Combination Criteria – Alignment Criteria for Parallel Planar Flaws | Implemented, review pending |
 | 9 | Figure 9.9 | Flaw Dimensions after Recategorization | Implemented, review pending |
-| 9 | Figure 9.10 | Overview of the Assessment Procedures to Evaluate a Component | Not implemented |
-| 9 | Figure 9.11 | Overview of the Level 2 Assessment Procedure for a Non-Growing Crack-Like Flaw | Not implemented |
+| 9 | Figure 9.10 | Overview of the Assessment Procedures to Evaluate a Component | Implemented, review pending |
+| 9 | Figure 9.11 | Overview of the Level 2 Assessment Procedure for a Non-Growing Crack-Like Flaw | Implemented, review pending |
 | 9 | Figure 9.12 | Level 1 Assessment – Flat Plate | Implemented, review pending |
 | 9 | Figure 9.12M | Level 1 Assessment – Flat Plate | Implemented, review pending |
 | 9 | Figure 9.13 | Level 1 Assessment – Cylinder, Longitudinal Joint, Crack-Like Flaw Parallel to the Joint | Implemented, review pending |

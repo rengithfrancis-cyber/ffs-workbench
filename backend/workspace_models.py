@@ -40,6 +40,13 @@ def _datasheet_model():
 Table91Datasheet = _datasheet_model()
 
 
+class NextAction(BaseModel):
+    """0.99.18 (EDR-H57): the action the engineer records when the level's criterion is not met (9.4.2.4, 9.4.3.6) or the next step chosen."""
+    model_config = ConfigDict(extra='forbid')
+    action: Literal['refine_data', 'rerate', 'repair', 'replace', 'retire', 'level_2', 'level_3', 'none_required']
+    note: Text = ''
+
+
 class AssessmentBasis(BaseModel):
     model_config = ConfigDict(extra="forbid")
     equipment_tag: str = Field(default="", max_length=120)
@@ -53,6 +60,7 @@ class AssessmentBasis(BaseModel):
     applicability_notes: Text = ""
     procedure: dict[Annotated[str, StringConstraints(pattern=r'^[a-z0-9_-]{1,40}$')], ProcedureConfirmation] = Field(default_factory=dict, max_length=30)
     datasheet: Table91Datasheet | None = None      # 0.99.16 (EDR-H55)
+    next_action: NextAction | None = None           # 0.99.18 (EDR-H57)
 
     @model_serializer(mode='wrap')
     def _without_empty_procedure(self, handler):
@@ -69,6 +77,8 @@ class AssessmentBasis(BaseModel):
                 data.pop('datasheet')
         else:
             data.pop('datasheet', None)
+        if data.get('next_action') is None:
+            data.pop('next_action', None)
         return data
 
 

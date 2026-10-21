@@ -52,7 +52,7 @@ from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_
 from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate, IssuanceCreate
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.99.17'
+APP_VERSION = '0.99.18'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 

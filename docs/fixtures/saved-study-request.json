@@ -60,6 +60,7 @@
           "solution_selection": null,
           "ductile_tearing": null,
           "level3": null,
+          "limiting_flaw": null,
           "component": null,
           "primary_profile": null,
           "characterization": null,
@@ -152,6 +153,7 @@
           "solution_selection": null,
           "ductile_tearing": null,
           "level3": null,
+          "limiting_flaw": null,
           "component": null,
           "primary_profile": null,
           "characterization": null,
@@ -244,6 +246,7 @@
           "solution_selection": null,
           "ductile_tearing": null,
           "level3": null,
+          "limiting_flaw": null,
           "component": null,
           "primary_profile": null,
           "characterization": null,
@@ -280,7 +283,7 @@
       }
     ]
   },
-  "expected_study_hash": "e86051ea8404a8e1b406b06e1d498929c748952382ecaf2fd40065cda3b6587d",
+  "expected_study_hash": "069c55f47de686d43dc63cecc8ea9d7d9fbb2a0379b3a81c184ccc7776d2a260",
   "project_id": null,
   "source_study_id": null,
   "idempotency_key": "7109b36f-f49c-49bc-8061-427963f1cba7"

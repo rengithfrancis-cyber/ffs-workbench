@@ -1,8 +1,8 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "2.0.14",
-  "application_version": "0.99.17",
-  "engine_version": "0.54.0",
+  "version": "2.0.15",
+  "application_version": "0.99.18",
+  "engine_version": "0.55.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
     "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
@@ -50,15 +50,15 @@
       },
       "statuses": {
         "reference_only": 20,
-        "implemented_pending_review": 87,
-        "not_implemented": 28,
-        "partial": 22
+        "implemented_pending_review": 100,
+        "partial": 17,
+        "not_implemented": 20
       },
       "coverage_modes": {
         "reference": 20,
-        "guidance": 10,
-        "rule_check": 22,
-        "calculation": 57,
+        "guidance": 11,
+        "rule_check": 25,
+        "calculation": 61,
         "figure": 16,
         "data": 4
       }
@@ -2934,10 +2934,14 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-FAD",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Level 1 (screening tool, or the Level 2 calculation within 9.2.2(e)(1)), Level 2 (the assessment) and Level 3 (the Level 3 record, required for growth) are recorded with every run with the level outcome. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/engine.py",
+        "backend/ffs/applicability.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -2946,7 +2950,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "guidance",
+      "validation_evidence": [
+        "tests/test_part9_levels.py::LevelOutcomeTests::test_criterion_and_actions",
+        "tests/test_part9_levels.py::LevelOutcomeTests::test_level_1_by_the_level_2_calculation"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -2998,11 +3006,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-FAD",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Level 1 screening (STEPs 3-7) as a stateless tool: figure, 1/4-t or 1-t curve and A/B/C material curve selection, Table 9.2 reference temperature and the permissible length from Figures 9.12-9.18; STEPs 1-2 (load cases, CET, characterization) are user inputs; 9.4.2.3 (Level 2 as Level 1) and 9.4.2.4 actions are guidance.",
+      "remaining": "Level 1 screening tool (STEPs 3–7, Figures 9.12–9.18, Table 9.2) with the 9.2.2(e)(1) limits; STEPs 1–2 (load cases, temperature, characterization) through the assessment, the datasheet and the characterization step. Independent review and engineering qualification remain.",
       "implementation_files": [
-        "backend/ffs/level1.py"
+        "backend/ffs/level1.py",
+        "backend/datasheet.py",
+        "backend/ffs/characterization.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -3013,6 +3023,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_part9_levels.py::LevelOutcomeTests::test_level_1_by_the_level_2_calculation",
+        "tests/test_datasheet.py::DatasheetModelTests::test_completeness_by_level_and_conditions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3029,11 +3043,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-FAD",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "The 9.2.2(e)(1) limits are checked or declared and reported; failures are shown with the screening result.",
+      "remaining": "Level 1 screening tool (STEPs 3–7, Figures 9.12–9.18, Table 9.2) with the 9.2.2(e)(1) limits; STEPs 1–2 (load cases, temperature, characterization) through the assessment, the datasheet and the characterization step. Independent review and engineering qualification remain.",
       "implementation_files": [
-        "backend/ffs/level1.py"
+        "backend/ffs/level1.py",
+        "backend/datasheet.py",
+        "backend/ffs/characterization.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -3044,6 +3060,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_part9_levels.py::LevelOutcomeTests::test_level_1_by_the_level_2_calculation",
+        "tests/test_datasheet.py::DatasheetModelTests::test_completeness_by_level_and_conditions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3060,11 +3080,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-FAD",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "STEPs 3-7 implemented numerically; validated against PTB-14 Examples 9.1 and 9.2.",
+      "remaining": "Level 1 screening tool (STEPs 3–7, Figures 9.12–9.18, Table 9.2) with the 9.2.2(e)(1) limits; STEPs 1–2 (load cases, temperature, characterization) through the assessment, the datasheet and the characterization step. Independent review and engineering qualification remain.",
       "implementation_files": [
-        "backend/ffs/level1.py"
+        "backend/ffs/level1.py",
+        "backend/datasheet.py",
+        "backend/ffs/characterization.py"
       ],
       "validation_required": [
         "source/domain interpretation",
@@ -3075,6 +3097,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_part9_levels.py::LevelOutcomeTests::test_level_1_by_the_level_2_calculation",
+        "tests/test_datasheet.py::DatasheetModelTests::test_completeness_by_level_and_conditions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3091,10 +3117,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-FAD",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Level 1 by the Level 2 calculation is a declarable level, refused unless the 9.2.2(e)(1) limits are met; the (e)(2)/(e)(3) load and material limits are the engineer's statement in the assessment (checked numerically by the screening tool). Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/applicability.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -3103,7 +3131,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_part9_levels.py::LevelOutcomeTests::test_level_1_by_the_level_2_calculation"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3120,10 +3151,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-FAD",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "When the criterion is not met the actions are listed with the run and report; the engineer records the action taken in the basis. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/engine.py",
+        "backend/ffs/applicability.py",
+        "backend/engineering_report.py",
+        "backend/workspace_models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -3132,7 +3168,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_part9_levels.py::LevelOutcomeTests::test_criterion_and_actions",
+        "tests/test_part9_levels.py::LevelOutcomeTests::test_next_action_record",
+        "tests/test_part9_levels.py::LimitingFlawTests::test_report_bands"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3149,10 +3190,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-FAD",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Selected Level 2 positive-driving-force chain; full eligibility, assessment criteria and engineering conclusion remain.",
+      "remaining": "STEPs 1–12 run for every route; STEP 12.2 is reported as the numerical criterion at every crack-front point evaluated (the deepest and surface points or the solution's points), never as acceptance (disposition not evaluated, owner policy). STEPs 8/9 set a negative K to zero; the engine still refuses negative K (plan 0.99.22+). Independent review and engineering qualification remain.",
       "implementation_files": [
+        "backend/ffs/engine.py",
+        "backend/ffs/applicability.py",
+        "backend/engineering_report.py",
         "backend/ffs/fad.py"
       ],
       "validation_required": [
@@ -3164,6 +3208,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_part9_levels.py::LevelOutcomeTests::test_criterion_and_actions",
+        "tests/test_part9_equations.py::LevelTwoEquationTests::test_eqs_9_11_to_9_18_by_hand_at_both_points"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3211,10 +3259,13 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-FAD",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Selected positive-driving-force calculation steps only; complete assessment procedure and acceptance remain.",
+      "remaining": "STEPs 1–12 run for every route; STEP 12.2 is reported as the numerical criterion at every crack-front point evaluated (the deepest and surface points or the solution's points), never as acceptance (disposition not evaluated, owner policy). STEPs 8/9 set a negative K to zero; the engine still refuses negative K (plan 0.99.22+). Independent review and engineering qualification remain.",
       "implementation_files": [
+        "backend/ffs/engine.py",
+        "backend/ffs/applicability.py",
+        "backend/engineering_report.py",
         "backend/ffs/fad.py"
       ],
       "validation_required": [
@@ -3226,6 +3277,10 @@
         "engineering qualification"
       ],
       "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_part9_levels.py::LevelOutcomeTests::test_criterion_and_actions",
+        "tests/test_part9_equations.py::LevelTwoEquationTests::test_eqs_9_11_to_9_18_by_hand_at_both_points"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3535,10 +3590,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-FAD",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Annex 9H constraint-modified toughness in STEP 11 (0.90.1, EDR-C102; R-20/R-21 fixes). Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/constraint_9h.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -3547,7 +3604,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_constraint_9h.py::ToughnessTests::test_us_and_si_and_hand_check"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3593,10 +3653,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-FAD",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Proportional increments by the aspect ratio (c only through-wall, a only unbounded), expansion then bisection to a bracket ≤ 0.01 %; the solution domain ending first is reported. The SIF-ratio proportioning option of 9.4.3.5(a) is not offered. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/limiting_flaw.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -3605,7 +3667,11 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_part9_levels.py::LimitingFlawTests::test_limiting_size_is_on_the_fad",
+        "tests/test_part9_levels.py::LimitingFlawTests::test_outside_flaw_and_through_wall_and_domain"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3622,10 +3688,15 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-FAD",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "When the criterion is not met the actions are listed with the run and report; the engineer records the action taken in the basis. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/engine.py",
+        "backend/ffs/applicability.py",
+        "backend/engineering_report.py",
+        "backend/workspace_models.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -3634,7 +3705,12 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "rule_check",
+      "validation_evidence": [
+        "tests/test_part9_levels.py::LevelOutcomeTests::test_criterion_and_actions",
+        "tests/test_part9_levels.py::LevelOutcomeTests::test_next_action_record",
+        "tests/test_part9_levels.py::LimitingFlawTests::test_report_bands"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -5433,10 +5509,14 @@
       "parent_clause": "9.12",
       "located_by": "body",
       "work_package": "P9-ELIGIBILITY",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The flow of Figures 9.10/9.11 is the journey (characterize, Level 1/2/3, criterion, actions) with the level outcome and recorded next action; blend grinding to Part 5 and rerating are the engineer's actions. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/engine.py",
+        "backend/ffs/applicability.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -5445,7 +5525,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_part9_levels.py::LevelOutcomeTests::test_criterion_and_actions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -5462,10 +5545,14 @@
       "parent_clause": "9.12",
       "located_by": "body",
       "work_package": "P9-ELIGIBILITY",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The flow of Figures 9.10/9.11 is the journey (characterize, Level 1/2/3, criterion, actions) with the level outcome and recorded next action; blend grinding to Part 5 and rerating are the engineer's actions. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/engine.py",
+        "backend/ffs/applicability.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -5474,7 +5561,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_part9_levels.py::LevelOutcomeTests::test_criterion_and_actions"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]

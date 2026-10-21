@@ -1296,7 +1296,7 @@ class CharacterizationPreview(BaseModel):
 
 class ApplicabilityDeclarations(BaseModel):
     model_config = ConfigDict(extra='forbid')
-    assessment_level: Literal['unknown', 'level_2', 'level_3', 'other'] = 'unknown'
+    assessment_level: Literal['unknown', 'level_1', 'level_2', 'level_3', 'other'] = 'unknown'
     component: Literal['unknown', 'cylinder', 'sphere', 'plate', 'nozzle', 'bar', 'bolt', 'ring_stiffened', 'fillet_tee', 'plate_with_hole', 'other'] = 'unknown'
     crack_surface: Literal['unknown', 'inside', 'outside', 'through_wall', 'embedded', 'corner'] = 'unknown'
     orientation: Literal['unknown', 'longitudinal', 'circumferential', 'other'] = 'unknown'
@@ -2328,6 +2328,12 @@ class EmbeddedOptions(BaseModel):
         return self
 
 
+class LimitingFlawOptions(BaseModel):
+    """9.4.3.5 limiting flaw size (0.99.18): proportional increments by the aspect ratio up to max_scale times the inspected size."""
+    model_config = ConfigDict(extra='forbid')
+    max_scale: Annotated[float, Field(gt=1, le=20, allow_inf_nan=False)] = 5.0
+
+
 class DuctileTearing(BaseModel):
     """Level 3 Method D (9.4.4.1(d)): J-R curve, crack extensions and the J-to-K conversion (0.90.0, EDR-C101)."""
     model_config = ConfigDict(extra='forbid')
@@ -2457,6 +2463,7 @@ class CalculationRequest(BaseModel):
     solution_selection: SolutionSelection | None = None
     ductile_tearing: DuctileTearing | None = None
     level3: Level3Record | None = None
+    limiting_flaw: LimitingFlawOptions | None = None   # 0.99.18 (EDR-H57): 9.4.3.5
     component: ComponentOptions | None = None
     primary_profile: PrimaryProfileBasis | None = None
     characterization: CharacterizationInput | None = None

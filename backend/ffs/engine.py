@@ -145,6 +145,38 @@ def general_solution_record(request, result):
                      'junction stiffness, otherwise an analysis of the cracked geometry is required.')}
 
 
+LEVEL_ACTIONS = {
+    1: ('9.4.2.4', ['Refine the data (additional NDE to characterize the flaw, future operating conditions and temperature envelope) and repeat Level 1',
+                    'Rerate (for example the temperature), repair, replace or retire the component',
+                    'Conduct a Level 2 or Level 3 Assessment']),
+    2: ('9.4.3.6', ['Refine the data (additional NDE, equipment documentation to justify other than lower-bound properties, future operating conditions and '
+                    'stresses) and repeat Level 2',
+                    'Rerate, repair, replace or retire the component',
+                    'Perform a Level 3 Assessment']),
+    3: ('9.4.4', ['Refine the Level 3 data or method', 'Rerate, repair, replace or retire the component']),
+}
+
+
+def level_outcome(request, result):
+    """0.99.18 (EDR-H57): the numerical criterion of the assessment level (9.4.2.2 STEP 7 / 9.4.3.2 STEP 12.2, Figures 9.10/9.11) at every crack-front
+    point evaluated, and the actions of 9.4.2.4 / 9.4.3.6 when it is not met. It is not an acceptance: the disposition stays not evaluated."""
+    declared = request.applicability.declarations.assessment_level
+    level = 3 if request.level3 is not None else 1 if declared == 'level_1' else 2
+    fad = result.get('fad')
+    if fad is None:
+        return {'level': level, 'criterion': 'not_evaluated', 'points': [], 'text': 'The FAD was not evaluated for this run.'}
+    points = [{'position': p['position'], 'lr': result['lr'], 'kr': p.get('kr'), 'within': p.get('within_envelope')} for p in fad['points']]
+    criterion = 'met' if fad['status'] == 'within_envelope' else 'not_met' if fad['status'] == 'outside_envelope' else 'incomplete'
+    clause, actions = LEVEL_ACTIONS[level]
+    text = {'met': f'Every assessment point evaluated is on or inside the FAD: the Level {level} numerical criterion is met (STEP 12.2).',
+            'not_met': f'An assessment point is outside the FAD: the Level {level} numerical criterion is not met; {clause} lists the actions.',
+            'incomplete': 'The FAD is incomplete; the criterion cannot be evaluated.'}[criterion]
+    return {'level': level, 'criterion': criterion, 'points': points, 'text': text,
+            'crack_front': 'K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.',
+            **({'actions_clause': clause, 'actions': actions} if criterion == 'not_met' else {}),
+            'disposition': 'not_evaluated'}
+
+
 def ray_utilisation(lr, kr, lr_cap, limit=fad_ordinate):
     """Scale factor 1/s of the assessment point along its ray from the origin to the FAD boundary (curve or Lr cut-off):
     < 1 inside, 1 on the boundary, > 1 outside. The boundary is the Part 9 curve unless a material curve is used."""
@@ -256,6 +288,10 @@ def calculate(request: CalculationRequest):
             result['ductile_tearing'] = tearing_block(request, result, calculate)
             result['limitations'].append(f'Level 3 Method D ductile tearing: {result["ductile_tearing"]["outcome"].replace("_", " ")} '
                                          f'({result["ductile_tearing"]["jr_curve"]["source"]}); the J-R curve basis requires engineering review.')
+        if request.limiting_flaw is not None:
+            from .limiting_flaw import limiting_flaw_block
+            result['limiting_flaw'] = limiting_flaw_block(request, result, calculate)
+        result['level_outcome'] = level_outcome(request, result)
         if request.solution_selection is not None:
             from .solution_guide import selection_record
             result['solution_selection'] = selection_record(request, result)

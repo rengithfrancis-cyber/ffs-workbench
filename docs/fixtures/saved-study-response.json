@@ -1,15 +1,15 @@
 {
   "record_version": "1.0.0",
-  "id": "e19a1de9-6c51-48d0-9b97-8f525c4d237a",
+  "id": "3baa8ac1-3f12-49be-84cf-0902a3ba8cf5",
   "name": "Example 9.5 explicit trial cases",
-  "created_at": "2026-10-21T15:48:52.770796+00:00",
+  "created_at": "2026-10-21T16:04:54.902548+00:00",
   "project_id": null,
   "project_name": null,
   "source_study_id": null,
   "saved_to_workspace": true,
   "preview": {
     "study_version": "0.1.0",
-    "engine_version": "0.54.0",
+    "engine_version": "0.55.0",
     "standard": "API 579-1 / ASME FFS-1",
     "edition": "2021",
     "name": "Example 9.5 explicit trial cases",
@@ -74,6 +74,7 @@
             "solution_selection": null,
             "ductile_tearing": null,
             "level3": null,
+            "limiting_flaw": null,
             "component": null,
             "primary_profile": null,
             "characterization": null,
@@ -166,6 +167,7 @@
             "solution_selection": null,
             "ductile_tearing": null,
             "level3": null,
+            "limiting_flaw": null,
             "component": null,
             "primary_profile": null,
             "characterization": null,
@@ -258,6 +260,7 @@
             "solution_selection": null,
             "ductile_tearing": null,
             "level3": null,
+            "limiting_flaw": null,
             "component": null,
             "primary_profile": null,
             "characterization": null,
@@ -303,7 +306,7 @@
         "result": {
           "status": "partial",
           "disposition": "not_evaluated",
-          "engine_version": "0.54.0",
+          "engine_version": "0.55.0",
           "standard": "API 579-1 / ASME FFS-1",
           "edition": "2021",
           "points": [
@@ -560,7 +563,7 @@
           },
           "applicability": {
             "register_version": "0.21.0",
-            "scope_fingerprint": "c78991109b1e9ff4bd2cc273d53b1b293ff46a42809f680c30f1b02ae5685dbf",
+            "scope_fingerprint": "90541f5adcca194fb74cce7e7e7c87a603586bbfa7ed5f18a31b45f1dac70f38",
             "status": "requires_review",
             "calculation_allowed": true,
             "blocking_checks": [],
@@ -919,7 +922,28 @@
             ],
             "scope": "Selected cylinder screening register. Full governing applicability and final FFS acceptance remain unestablished."
           },
-          "input_hash": "79bb4c79e514270b65baf0c188b08753e73450535afd288d3a476487980103a9"
+          "input_hash": "0c4b32a8e53a6462176c9437ef784306a6436b4d93dae5b4b748c1253498875b",
+          "level_outcome": {
+            "level": 2,
+            "criterion": "met",
+            "points": [
+              {
+                "position": "base",
+                "lr": 0.44545227615913224,
+                "kr": 0.8893887087279022,
+                "within": true
+              },
+              {
+                "position": "edge",
+                "lr": 0.44545227615913224,
+                "kr": 0.29631808290169026,
+                "within": true
+              }
+            ],
+            "text": "Every assessment point evaluated is on or inside the FAD: the Level 2 numerical criterion is met (STEP 12.2).",
+            "crack_front": "K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.",
+            "disposition": "not_evaluated"
+          }
         },
         "error": null
       },
@@ -930,7 +954,7 @@
         "result": {
           "status": "partial",
           "disposition": "not_evaluated",
-          "engine_version": "0.54.0",
+          "engine_version": "0.55.0",
           "standard": "API 579-1 / ASME FFS-1",
           "edition": "2021",
           "points": [
@@ -1188,7 +1212,7 @@
           },
           "applicability": {
             "register_version": "0.21.0",
-            "scope_fingerprint": "0ee811e15edfc7ef8a45c3497604582403491ade0e3d6928d4f59c81691c10a8",
+            "scope_fingerprint": "396ee834d7ce88a15420957c7543db3ec37965c30d1541ee2277fa52b204d129",
             "status": "requires_review",
             "calculation_allowed": true,
             "blocking_checks": [],
@@ -1547,7 +1571,28 @@
             ],
             "scope": "Selected cylinder screening register. Full governing applicability and final FFS acceptance remain unestablished."
           },
-          "input_hash": "63032fa3185d9565e62736a69a1e829c950fb783a8f570068ece834d43b67111"
+          "input_hash": "7c8b9aa1fb842023fd88241d7942a911fd8ff7da794a3a43a57d2bd690ac8334",
+          "level_outcome": {
+            "level": 2,
+            "criterion": "incomplete",
+            "points": [
+              {
+                "position": "base",
+                "lr": 0.4535514084529347,
+                "kr": null,
+                "within": null
+              },
+              {
+                "position": "edge",
+                "lr": 0.4535514084529347,
+                "kr": null,
+                "within": null
+              }
+            ],
+            "text": "The FAD is incomplete; the criterion cannot be evaluated.",
+            "crack_front": "K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.",
+            "disposition": "not_evaluated"
+          }
         },
         "error": null
       },
@@ -1589,6 +1634,6 @@
       "Each case retains its own coefficient, interaction and applicability evidence requirements. Full code applicability and equipment acceptance remain unevaluated.",
       "This preview is not saved to the workspace database. Export its JSON to retain the inputs and results."
     ],
-    "study_hash": "e86051ea8404a8e1b406b06e1d498929c748952382ecaf2fd40065cda3b6587d"
+    "study_hash": "069c55f47de686d43dc63cecc8ea9d7d9fbb2a0379b3a81c184ccc7776d2a260"
   }
 }

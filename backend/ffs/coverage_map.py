@@ -1061,3 +1061,34 @@ declare('clause', ['9.3.7.1', '9.3.7.2', '9.3.7.3', '9.3.7.4', '9.3.7.5'], 'rule
         'Inspection methods for length, depth and depth below surface, sizing uncertainty and uninspectable regions recorded in the datasheet; notes when '
         'length is sized visually (9.3.7.3), depth is not sized by UT (9.3.7.4) or a region could not be inspected (9.3.7.5). NDE qualification is the '
         'engineer\'s. ' + _P9_REVIEW)
+
+# Assessment levels, actions and the limiting flaw size (0.99.18, EDR-H57): 9.4.
+_LV = 'tests/test_part9_levels.py::'
+_LVF = ['backend/ffs/engine.py', 'backend/ffs/applicability.py', 'backend/engineering_report.py']
+declare('clause', ['9.4.1.1'], 'guidance', _LVF, [_LV + 'LevelOutcomeTests::test_criterion_and_actions', _LV + 'LevelOutcomeTests::test_level_1_by_the_level_2_calculation'],
+        'Level 1 (screening tool, or the Level 2 calculation within 9.2.2(e)(1)), Level 2 (the assessment) and Level 3 (the Level 3 record, required for growth) '
+        'are recorded with every run with the level outcome. ' + _P9_REVIEW)
+declare('clause', ['9.4.2', '9.4.2.1', '9.4.2.2'], 'calculation', ['backend/ffs/level1.py', 'backend/datasheet.py', 'backend/ffs/characterization.py'],
+        [_LV + 'LevelOutcomeTests::test_level_1_by_the_level_2_calculation', 'tests/test_datasheet.py::DatasheetModelTests::test_completeness_by_level_and_conditions'],
+        'Level 1 screening tool (STEPs 3–7, Figures 9.12–9.18, Table 9.2) with the 9.2.2(e)(1) limits; STEPs 1–2 (load cases, temperature, characterization) '
+        'through the assessment, the datasheet and the characterization step. ' + _P9_REVIEW)
+declare('clause', ['9.4.2.3'], 'rule_check', ['backend/ffs/applicability.py'], [_LV + 'LevelOutcomeTests::test_level_1_by_the_level_2_calculation'],
+        'Level 1 by the Level 2 calculation is a declarable level, refused unless the 9.2.2(e)(1) limits are met; the (e)(2)/(e)(3) load and material limits '
+        'are the engineer\'s statement in the assessment (checked numerically by the screening tool). ' + _P9_REVIEW)
+declare('clause', ['9.4.2.4', '9.4.3.6'], 'rule_check', _LVF + ['backend/workspace_models.py'],
+        [_LV + 'LevelOutcomeTests::test_criterion_and_actions', _LV + 'LevelOutcomeTests::test_next_action_record', _LV + 'LimitingFlawTests::test_report_bands'],
+        'When the criterion is not met the actions are listed with the run and report; the engineer records the action taken in the basis. ' + _P9_REVIEW)
+declare('clause', ['9.4.3', '9.4.3.2'], 'calculation', _LVF + ['backend/ffs/fad.py'],
+        [_LV + 'LevelOutcomeTests::test_criterion_and_actions', 'tests/test_part9_equations.py::LevelTwoEquationTests::test_eqs_9_11_to_9_18_by_hand_at_both_points'],
+        'STEPs 1–12 run for every route; STEP 12.2 is reported as the numerical criterion at every crack-front point evaluated (the deepest and surface points '
+        'or the solution\'s points), never as acceptance (disposition not evaluated, owner policy). STEPs 8/9 set a negative K to zero; the engine still refuses '
+        'negative K (plan 0.99.22+). ' + _P9_REVIEW)
+declare('clause', ['9.4.3.3'], 'calculation', ['backend/ffs/constraint_9h.py'], ['tests/test_constraint_9h.py::ToughnessTests::test_us_and_si_and_hand_check'],
+        'Annex 9H constraint-modified toughness in STEP 11 (0.90.1, EDR-C102; R-20/R-21 fixes). ' + _P9_REVIEW)
+declare('clause', ['9.4.3.5'], 'calculation', ['backend/ffs/limiting_flaw.py'],
+        [_LV + 'LimitingFlawTests::test_limiting_size_is_on_the_fad', _LV + 'LimitingFlawTests::test_outside_flaw_and_through_wall_and_domain'],
+        'Proportional increments by the aspect ratio (c only through-wall, a only unbounded), expansion then bisection to a bracket ≤ 0.01 %; the solution '
+        'domain ending first is reported. The SIF-ratio proportioning option of 9.4.3.5(a) is not offered. ' + _P9_REVIEW)
+declare('figure', ['9.10', '9.11'], 'calculation', _LVF, [_LV + 'LevelOutcomeTests::test_criterion_and_actions'],
+        'The flow of Figures 9.10/9.11 is the journey (characterize, Level 1/2/3, criterion, actions) with the level outcome and recorded next action; '
+        'blend grinding to Part 5 and rerating are the engineer\'s actions. ' + _P9_REVIEW)

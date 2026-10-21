@@ -41,8 +41,8 @@ from .source_registry import GOVERNING_SOURCE
 REGISTER_VERSION = '0.21.0'   # 0.21.0: Part 9 scope 9.1/9.2 declarations, Level 3 level and indication (0.99.15)
 DECLARATION_FIELDS = [
     {'id': 'assessment_level', 'title': 'Assessment level', 'supported': 'level_2',
-     'note': 'Level 3 when the run carries the Level 3 record (9.4.4); Level 2 otherwise. Level 1 is the screening tool.',
-     'choices': [('unknown', 'Not established'), ('level_2', 'Level 2'), ('level_3', 'Level 3'), ('other', 'Other level')]},
+     'note': 'Level 3 when the run carries the Level 3 record (9.4.4); Level 2 otherwise; Level 1 by the Level 2 calculation within the 9.2.2(e)(1) limits (9.4.2.3). The Level 1 screening curves are a separate tool.',
+     'choices': [('unknown', 'Not established'), ('level_1', 'Level 1 by the Level 2 calculation (9.4.2.3)'), ('level_2', 'Level 2'), ('level_3', 'Level 3'), ('other', 'Other level')]},
     {'id': 'component', 'title': 'Component geometry', 'supported': 'cylinder',
      'choices': [('unknown', 'Not established'), ('cylinder', 'Cylinder'), ('sphere', 'Sphere'), ('plate', 'Flat plate'), ('nozzle', 'Nozzle (inside corner)'), ('bar', 'Round bar'), ('bolt', 'Bolt'), ('ring_stiffened', 'Ring-stiffened cylinder'), ('fillet_tee', 'Fillet-welded tee joint'), ('plate_with_hole', 'Plate with a hole'), ('other', 'Other geometry')]},
     {'id': 'crack_surface', 'title': 'Crack surface', 'supported_by_example': True,
@@ -179,6 +179,8 @@ def default_option_keys(request):
         keys.add('ductile_tearing')
     if getattr(request, 'level3', None) is None:
         keys.add('level3')
+    if getattr(request, 'limiting_flaw', None) is None:
+        keys.add('limiting_flaw')
     if request.primary_profile is None:
         keys.add('primary_profile')
     if request.circumferential is None:
@@ -304,6 +306,8 @@ def evaluate_applicability(request, result=None):
         requirements.append(('weld_condition', 'Selected weld configuration', 'as_welded_longitudinal_parallel'))
     for field, title, expected in requirements:
         value = getattr(declarations, field)
+        if field == 'assessment_level' and expected == 'level_2' and value == 'level_1':
+            expected = 'level_1'                          # 0.99.18: Level 1 by the Level 2 calculation (9.4.2.3), restricted below
         status = 'requires_review' if value == 'unknown' else 'satisfied' if value == expected else 'not_satisfied'
         reason = ('No condition has been declared.' if value == 'unknown' else
                   f"Declared {value.replace('_', ' ')}; the implemented branch requires {expected.replace('_', ' ')}.")
@@ -331,6 +335,15 @@ def evaluate_applicability(request, result=None):
     level2 = level2_cross_reference(request)
     for row in level2['rows']:
         add(*row, kind='source_interpretation')
+    if declarations.assessment_level == 'level_1' and request.level3 is None:
+        # 0.99.18 (EDR-H57): 9.4.2.3 — Level 1 may use the Level 2 calculation subject to the 9.2.2(e)(1) limits; (e)(2)/(e)(3) load and material
+        # limits are the engineer's statement (the Level 1 screening tool checks them numerically).
+        met = level2['state'] == 'met'
+        add('level1_by_level2', 'Level 1 by the Level 2 calculation · 9.4.2.3', 'satisfied' if met else 'not_satisfied',
+            ('The 9.2.2(e)(1) geometry limits are met; the 9.2.2(e)(2) membrane-pressure loading and (e)(3) material limits must also hold (engineer\'s statement).'
+             if met else 'A Level 1 Assessment by the Level 2 calculation is restricted to components within the 9.2.2(e)(1) limits (9.4.2.3); one is not met '
+                         'or not established. Declare Level 2.'),
+            'Supplied 2021 9.4.2.3, 9.2.2(e) (PDF 457–458, 469)', 'declaration')
 
     try:
         record = characterization_record(request)

@@ -48,7 +48,7 @@ def step_of(loc):
         return 'material'
     if head == 'stress_profiles':
         return 'residual'
-    if head in ('lbb', 'remaining_life', 'load_cases', 'component', 'applicability', 'characterization'):
+    if head in ('lbb', 'remaining_life', 'load_cases', 'component', 'applicability', 'characterization', 'limiting_flaw'):
         return 'extras'
     return 'solution'
 
