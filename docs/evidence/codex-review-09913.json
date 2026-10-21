@@ -1,0 +1,84 @@
+{
+  "reviewed_at_utc": "2026-10-21T14:04:55.199976+00:00",
+  "reviewer": "Codex",
+  "implementation_owner": "Claude",
+  "commit": "21d3248cf3f7b6e2bb6716a6b778d9800b94a053",
+  "application_version": "0.99.13",
+  "engine_version": "0.51.0",
+  "review_note": "docs/CODEX_REVIEW_09913.md",
+  "finding": "R-28",
+  "disposition": "closed",
+  "new_findings": [],
+  "independent_execution": {
+    "focused_tests_passed": 12,
+    "method_b_original_api_reproduction_closed": true,
+    "replacement_curve_numerically_changed_and_fingerprint_distinct": true,
+    "unkept_method_d_material_data_cleared": true,
+    "kept_material_exact": true,
+    "method_a_unchanged": true,
+    "full_python_suite": false,
+    "postgres": false,
+    "live_browser": false,
+    "printed_pdf": false
+  },
+  "reviewed_author_evidence": {
+    "source_files_checked": 746,
+    "snapshot_hashes_match": true,
+    "postgres_log_hash_match": true,
+    "browser_expected_passed": 162,
+    "empty_browser_error_attachments": 162
+  },
+  "ci": {
+    "run_id": 39610711047,
+    "head_sha": "21d3248cf3f7b6e2bb6716a6b778d9800b94a053",
+    "required_jobs_passed": 6,
+    "url": "https://github.com/rengithfrancis-cyber/ffs-workbench/actions/runs/39610711047"
+  },
+  "engineering_qualification": false,
+  "artifacts": {
+    ".work/codex-review-09913/author-browser-results.json": {
+      "sha256": "ea367a14ca874fc7f23cdf0efb55f2d349f91e7042a21d26541cd54a22635781",
+      "bytes": 82841978
+    },
+    ".work/codex-review-09913/author-postgres.log": {
+      "sha256": "e44e605f5663520aba724b93aef30bfdc88f025391bad7783d49f7e7ad361b2a",
+      "bytes": 5510
+    },
+    ".work/codex-review-09913/ci-jobs.json": {
+      "sha256": "a1b1ea7dca4ca0086bb0a715a8aa12275b03e7736738b9eaaf5a2b94461f4642",
+      "bytes": 11642
+    },
+    ".work/codex-review-09913/closure-probe.log": {
+      "sha256": "37929c6fe18e4ec70289708b852e463bbbb9e0d8d4529407495cbbb7d16d92e9",
+      "bytes": 243
+    },
+    ".work/codex-review-09913/closure-probe.py": {
+      "sha256": "f4c7e06fb4174a21a73b105e3aef0561ee5276dc7d9fe796f60f487ad7ba9ea5",
+      "bytes": 5219
+    },
+    ".work/codex-review-09913/closure-results.json": {
+      "sha256": "80b4d6d3699ae07dd4cbe2e4e4637ef34708f86b6276b91ae0e3cdca281ee79a",
+      "bytes": 15444
+    },
+    ".work/codex-review-09913/evidence-audit.json": {
+      "sha256": "2a56cce0e3d4da43980230294635fdda2c839bfec5b08ee8be77eed57ea63841",
+      "bytes": 675
+    },
+    ".work/codex-review-09913/evidence-audit.py": {
+      "sha256": "790f61c9561a7c4b97e1ac0a32218783a66100b04ce1f6ee137d5d79ae6605d6",
+      "bytes": 1685
+    },
+    ".work/codex-review-09913/python-focused-final.log": {
+      "sha256": "bb2616e81519676ab848cc82f81a56fe0916a5d6859f33ef51796093de26b969",
+      "bytes": 1922
+    },
+    ".work/codex-review-09913/python-focused.log": {
+      "sha256": "9bfc34d5ef3d2deb1e6c3ca7159c2e29c195c4c21c79f5f5bd25b70c3e2bb28e",
+      "bytes": 2589
+    },
+    ".work/codex-review-09913/workspace.json": {
+      "sha256": "59d9860dc5e765c044776905352688e3cc050d28eee0e93b3e8187da1faeb6a1",
+      "bytes": 164
+    }
+  }
+}

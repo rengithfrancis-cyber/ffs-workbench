@@ -12,7 +12,7 @@
 
 **Annex coverage first — owner decision 19 October 2026:** cover Annexes 9A–9F before the platform increments. The sequence is [ANNEX_COVERAGE_PLAN.md](ANNEX_COVERAGE_PLAN.md) (0.98.3 Annex 9E … 0.98.17 Annex 9A validation records); the platform sequence (PE decisions and study/tool-run flags, administrator role, project membership, single sign-in, issuance) resumes at 0.99.0. Defects and Codex findings are still fixed as they arrive.
 
-**Latest frozen implementation — 0.99.13:** fix for Codex review finding R-28, Level 3 material data in templates ([REVIEW_FIXES_09913_INCREMENT.md](REVIEW_FIXES_09913_INCREMENT.md), EDR-H52); inventory 2.0.10. Open: Codex closure of R-28 ([CODEX_REVIEW_REQUEST_09913.md](CODEX_REVIEW_REQUEST_09913.md)); PE review of the 32 starter cases and of EDR-C132/H43–H52.
+**Latest frozen implementation — 0.99.13:** fix for Codex review finding R-28, Level 3 material data in templates ([REVIEW_FIXES_09913_INCREMENT.md](REVIEW_FIXES_09913_INCREMENT.md), EDR-H52); inventory 2.0.10. R-28 closed by Codex 2026-10-21 ([CODEX_REVIEW_09913.md](CODEX_REVIEW_09913.md)); every reported Codex finding through R-28 has a recorded closure. Open: PE review of the 32 starter cases and of EDR-C132/H43–H52.
 
 **0.99.12:** fixes for Codex review findings R-20–R-27 ([REVIEW_FIXES_09912_INCREMENT.md](REVIEW_FIXES_09912_INCREMENT.md), EDR-H51); engine 0.51.0, inventory 2.0.9. R-20–R-27 closed by Codex ([CODEX_REVIEW_09912.md](CODEX_REVIEW_09912.md)).
 
