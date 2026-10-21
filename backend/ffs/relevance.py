@@ -8,7 +8,7 @@ TEMPERATURE_MODES = {'indexed_curve', 'master_curve', 'asme_viii', 'austenitic_t
 
 
 def geometry(req):
-    for g in ('fillet', 'ring', 'bar', 'nozzle', 'embedded', 'plate', 'sphere', 'circumferential', 'hole'):
+    for g in ('fillet', 'ring', 'bar', 'nozzle', 'embedded', 'plate', 'sphere', 'circumferential', 'hole', 'arbitrary'):
         if req.get(g):
             return g
     return 'cylinder'
@@ -24,10 +24,11 @@ def input_relevance(req):
     through_wall = ((g == 'cylinder' and req.get('crack_type') == 'through_wall') or (g in ('plate', 'sphere', 'circumferential') and opt.get('shape') == 'through_wall')
                     or (g == 'hole' and str(opt.get('shape', 'sc2')).startswith('tc')))
     full = ((g == 'cylinder' and req.get('crack_length') == 'infinite') or (g in ('circumferential', 'sphere') and opt.get('shape') == '360')
-            or (g in ('plate', 'embedded') and opt.get('shape') == 'infinite') or g in ('nozzle', 'bar', 'ring'))
+            or (g in ('plate', 'embedded') and opt.get('shape') == 'infinite') or g in ('nozzle', 'bar', 'ring')
+            or (g == 'arbitrary' and not str(opt.get('family', '')).endswith('semi')))
     label = {'cylinder': 'the cylinder template', 'circumferential': 'the circumferential crack', 'sphere': 'the sphere crack', 'plate': 'the flat plate',
              'embedded': f'the embedded crack in a {opt.get("component", "plate")}', 'nozzle': 'the nozzle corner crack', 'bar': 'the bar or bolt',
-             'ring': 'the ring-stiffened cylinder', 'fillet': 'the fillet-weld toe crack', 'hole': 'the crack at a hole in a plate'}[g]
+             'ring': 'the ring-stiffened cylinder', 'fillet': 'the fillet-weld toe crack', 'hole': 'the crack at a hole in a plate', 'arbitrary': 'the arbitrary-stress (weight-function) solution'}[g]
     out = {f: {'used': True, 'reason': ''} for f in FIELDS}
 
     def unused(f, why):
@@ -36,9 +37,11 @@ def input_relevance(req):
     # A nozzle in a shell keeps the radius: the Level 2 limit R/t ≥ 5 (9.2.2(e)(1)(ii)) checks it (0.94.0 correction, EDR-H31).
     if g == 'plate' and (opt.get('shell') or 'none') != 'none':
         pass   # 0.99.6: the 9B.3.4.2(d) shell modification takes the assessment's inside radius as the shell radius (Ri/t > 10)
-    elif (g in ('plate', 'bar', 'fillet', 'hole') or (g == 'nozzle' and opt.get('shell') == 'plate')
+    elif (g in ('plate', 'bar', 'fillet', 'hole') or (g == 'arbitrary' and str(opt.get('family', '')).startswith('plate')) or (g == 'nozzle' and opt.get('shell') == 'plate')
             or (g == 'embedded' and opt.get('component', 'plate') == 'plate')):
         unused('inside_radius', f'Not used by {label}: no shell radius enters its solution.')
+    if g == 'arbitrary' and not str(opt.get('family', '')).startswith('cyl_circ'):
+        unused('pressure', 'Not used: the arbitrary-stress solution takes σ(x) from the stress points (include any crack-face pressure in σ(x)).')
     if g in ('plate', 'embedded', 'nozzle', 'bar', 'fillet', 'hole'):
         unused('pressure', f'Not used by {label}: the primary stress is entered with the crack options (Method & coefficients).')
     if g == 'sphere' and opt.get('loading') == 'polynomial' and opt.get('surface') == 'outside':

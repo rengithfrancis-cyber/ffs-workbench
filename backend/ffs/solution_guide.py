@@ -83,6 +83,19 @@ def _c(cid, title, geometry, route, by_loading, *, note='', status='available', 
             'listed': listed or []}
 
 
+ARBITRARY_CODES = {'plate_infinite': 'KPSCL2', 'plate_semi': 'KPSCE3', 'cyl_long_infinite': 'KCSCLL3', 'cyl_long_semi': 'KCSCLE3',
+                   'cyl_circ_360': 'KCSCCL3', 'cyl_circ_semi': 'KCSCCE3', 'sphere_360': 'KSSCCL3', 'sphere_semi': 'KSSCCE3'}
+
+
+def _arbitrary(cid, title, family, surface):
+    """0.99.9 (EDR-H48): the 9B.14 arbitrary-stress solution as an assessment route through the arbitrary block (stress points σ(x))."""
+    code = ARBITRARY_CODES[family]
+    route = {'family': family, 'tee_junction': None, **({'surface': surface} if surface else {})}
+    return _c(cid, title, 'arbitrary', route, {'polynomial': ([code], {}), 'membrane_bending': ([code], {})},
+              note='The stress normal to the crack plane, σ(x), from a stress analysis of the uncracked component, entered as points (x/t, σ) and integrated '
+                   'through the 9B.14 weight function; Pm and Pb for the reference stress are its Eqs. 9C.1/9C.2 integrals.')
+
+
 def candidates_for(d):
     """Candidate routes for a declaration dict (see SolutionDeclaration)."""
     comp, crack, orient, extent, surface = d['component'], d['crack'], d.get('orientation') or 'longitudinal', d.get('extent') or 'finite', d.get('surface') or 'inside'
@@ -96,18 +109,16 @@ def candidates_for(d):
                           {'pressure': ([p], {'template_method': 'KCSCLE1'}), 'polynomial': ([q], {'template_method': 'KCSCLE2'})},
                           note='The stress input decides the solution: internal pressure (KCSCLE1/KCSCLL1) or a through-wall hoop-stress polynomial (KCSCLE2/KCSCLL2) '
                                f'for the {surface} surface.'))
-            out.append(_c('cyl_long_surface_arbitrary', 'Cylinder, longitudinal surface crack, arbitrary stress (weight function)', 'cylinder', {}, {},
-                          status='not_implemented', listed=['KCSCLL3' if extent == 'full' else 'KCSCLE3'],
-                          note='Arbitrary-stress solution: not an assessment route here; the 9B.14 weight-function tool computes K for a stress profile.'))
+            out.append(_arbitrary('cyl_long_surface_arbitrary', 'Cylinder, longitudinal surface crack, arbitrary stress (weight function)',
+                                  'cyl_long_infinite' if extent == 'full' else 'cyl_long_semi', surface))
         elif crack == 'surface' and orient == 'circumferential':
             shape = '360' if extent == 'full' else 'semi_elliptical'
             p, q = ('KCSCCL1', 'KCSCCL2') if shape == '360' else ('KCSCCE1', 'KCSCCE2')
             out.append(_c('cyl_circ_surface', f'Cylinder, circumferential surface crack, {"360°" if shape == "360" else "semi-elliptical"}', 'cylinder',
                           {'orientation': 'circumferential', 'crack_type': 'surface', 'shape': shape, 'surface': surface, 'tee_junction': None},
                           {'pressure': ([p], {'loading': 'pressure'}), 'polynomial': ([q], {'loading': 'polynomial'})}))
-            out.append(_c('cyl_circ_surface_arbitrary', 'Cylinder, circumferential surface crack, arbitrary stress (weight function)', 'cylinder', {}, {},
-                          status='not_implemented', listed=['KCSCCL3' if shape == '360' else 'KCSCCE3'],
-                          note='Arbitrary-stress solution: not an assessment route here; the 9B.14 weight-function tool computes K for a stress profile.'))
+            out.append(_arbitrary('cyl_circ_surface_arbitrary', 'Cylinder, circumferential surface crack, arbitrary stress (weight function)',
+                                  'cyl_circ_360' if shape == '360' else 'cyl_circ_semi', surface))
         elif crack == 'through_wall' and orient == 'longitudinal':
             out.append(_c('cyl_long_through', 'Cylinder, longitudinal through-wall crack', 'cylinder',
                           {'orientation': 'longitudinal', 'crack_type': 'through_wall', 'tee_junction': None},
@@ -132,8 +143,7 @@ def candidates_for(d):
             p, q = ('KSSCCL1', 'KSSCCL2') if shape == '360' else ('KSSCCE1', 'KSSCCE2')
             out.append(_c('sph_surface', f'Sphere, surface crack, {"360°" if shape == "360" else "semi-elliptical"}', 'sphere',
                           {'shape': shape, 'surface': surface, 'tee_junction': None}, {'pressure': ([p], {'loading': 'pressure'}), 'polynomial': ([q], {'loading': 'polynomial'})}))
-            out.append(_c('sph_surface_arbitrary', 'Sphere, surface crack, arbitrary stress (weight function)', 'sphere', {}, {}, status='not_implemented',
-                          listed=['KSSCCL3' if shape == '360' else 'KSSCCE3'], note='Arbitrary-stress solution: not an assessment route here.'))
+            out.append(_arbitrary('sph_surface_arbitrary', 'Sphere, surface crack, arbitrary stress (weight function)', 'sphere_360' if shape == '360' else 'sphere_semi', surface))
         elif crack == 'through_wall':
             out.append(_c('sph_through', 'Sphere, through-wall crack', 'sphere', {'shape': 'through_wall', 'tee_junction': None},
                           {'pressure': (['KSTC'], {'loading': 'pressure'}), 'membrane_bending': (['KSTC'], {'loading': 'membrane_bending'})}))
@@ -145,11 +155,11 @@ def candidates_for(d):
         if crack == 'surface' and extent == 'full':
             out.append(_c('plt_surface_infinite', 'Flat plate, surface crack, infinite length', 'plate', {'shape': 'infinite', 'tee_junction': None},
                           {'polynomial': (['KPSCL1'], {'loading': 'polynomial'})}))
+            out.append(_arbitrary('plt_surface_infinite_arbitrary', 'Flat plate, infinite-length surface crack, arbitrary stress (weight function)', 'plate_infinite', None))
         elif crack == 'surface':
             out.append(_c('plt_surface', 'Flat plate, semi-elliptical surface crack', 'plate', {'shape': 'semi_elliptical', 'tee_junction': None},
                           {'membrane_bending': (['KPSCE1'], {'loading': 'membrane_bending'}), 'polynomial': (['KPSCE2'], {'loading': 'polynomial'})}))
-            out.append(_c('plt_surface_arbitrary', 'Flat plate, surface crack, arbitrary stress (weight function)', 'plate', {}, {}, status='not_implemented',
-                          listed=['KPSCE3'], note='Arbitrary-stress solution: not an assessment route here; the 9B.14 weight-function tool covers it.'))
+            out.append(_arbitrary('plt_surface_arbitrary', 'Flat plate, surface crack, arbitrary stress (weight function)', 'plate_semi', None))
         elif crack == 'through_wall':
             out.append(_c('plt_through', 'Flat plate, through-wall crack', 'plate', {'shape': 'through_wall', 'tee_junction': None},
                           {'membrane_bending': (['KPTC'], {'loading': 'membrane_bending'})}))
@@ -291,11 +301,11 @@ def guide(d):
 def route_of(request):
     """The route a request actually takes, in the guide's terms."""
     r = {'tee_junction': request.tee_junction.junction if request.tee_junction else None}
-    for geom in ('fillet', 'ring', 'bar', 'nozzle', 'embedded', 'plate', 'sphere', 'hole'):
+    for geom in ('fillet', 'ring', 'bar', 'nozzle', 'embedded', 'plate', 'sphere', 'hole', 'arbitrary'):
         block = getattr(request, geom)
         if block is not None:
             r['geometry'] = geom
-            r.update({k: getattr(block, k) for k in ('shape', 'loading', 'component', 'orientation', 'shell', 'surface', 'cracks') if hasattr(block, k)})
+            r.update({k: getattr(block, k) for k in ('shape', 'loading', 'component', 'orientation', 'shell', 'surface', 'cracks', 'family') if hasattr(block, k)})
             return r
     r['geometry'] = 'cylinder'
     if request.circumferential is not None:

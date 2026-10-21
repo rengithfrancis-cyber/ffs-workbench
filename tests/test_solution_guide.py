@@ -31,10 +31,11 @@ class GuideTests(unittest.TestCase):
         sol = g['candidates'][0]['solutions'][0]
         self.assertEqual((sol['code'], sol['clause'], sol['reference_stress']), ('KCSCLE1', '9B.5.10', {'code': 'RCSCLE1', 'clause': '9C.5.10'}))
         self.assertIn('Internal Pressure', sol['title'])
-        self.assertEqual(g['candidates'][1]['status'], 'not_implemented')
+        self.assertEqual(g['candidates'][1]['status'], 'loading_not_supported')      # 0.99.9: the arbitrary-stress route takes σ(x), not a declared pressure
         self.assertEqual(g['residual']['clause'], '9D.6.1')
         poly = guide({**LONG, 'loading': 'membrane_bending'})
-        self.assertEqual(poly['candidates'][0]['status'], 'loading_not_supported'); self.assertEqual(poly['available'], [])
+        self.assertEqual(poly['candidates'][0]['status'], 'loading_not_supported')
+        self.assertEqual([c['id'] for c in poly['candidates'] if c['status'] == 'available'], ['cyl_long_surface_arbitrary'])   # 0.99.9 (EDR-H48)
 
     def test_annex_9d_clause_by_joint_and_orientation(self):
         base = {'component': 'cylinder', 'crack': 'surface'}
@@ -73,7 +74,7 @@ class SelectionTests(unittest.TestCase):
             calculate(CalculationRequest.model_validate(selected(full_pressure(), circ, 'cyl_circ_surface')))
         with self.assertRaisesRegex(ValueError, 'not a candidate'):
             calculate(CalculationRequest.model_validate(selected(full_pressure(), LONG, 'sph_surface')))
-        with self.assertRaisesRegex(ValueError, 'not implemented'):
+        with self.assertRaisesRegex(ValueError, 'loading not supported'):
             calculate(CalculationRequest.model_validate(selected(full_pressure(), LONG, 'cyl_long_surface_arbitrary')))
         opt, inputs = fw.BRANCHES['shallow pin']
         fd = {'component': 'fillet_tee_joint', 'crack': 'surface', 'loading': 'membrane_bending', 'joint': 'tee_fillet', 'attachment': 'flat_plate'}

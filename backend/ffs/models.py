@@ -1758,6 +1758,43 @@ class PlateRequest(BaseModel):
         return self
 
 
+class ArbitraryStressOptions(BaseModel):
+    """A surface crack under an arbitrary through-wall stress distribution in a saved assessment: the eight 9B.14 weight-function solutions
+    (KPSCL2, KPSCE3, KCSCLL3, KCSCLE3, KCSCCL3, KCSCCE3, KSSCCL3, KSSCCE3) with their paired reference stresses (0.99.9, EDR-H48).
+
+    The thickness, depth, half-length (semi-elliptical families) and inside radius (shell families) come from the assessment inputs; the
+    assessment pressure feeds only the circumferential reference-stress hoop term σmc. stress_points are (x/t, σ) in the assessment's stress
+    unit, x from the cracked surface, spanning the full wall, piecewise linear; any crack-face pressure belongs in σ(x). Residual and
+    secondary profiles are integrated through the same weight function. The 9B.14.4 crack-front-angle forms stay a tool diagnostic (EDR-C123)."""
+    model_config = ConfigDict(extra='forbid')
+    family: Literal['plate_infinite', 'plate_semi', 'cyl_long_infinite', 'cyl_long_semi', 'cyl_circ_360', 'cyl_circ_semi', 'sphere_360', 'sphere_semi']
+    surface: Literal['inside', 'outside'] = 'inside'
+    stress_points: list[Annotated[list[Number], Field(min_length=2, max_length=2)]] = Field(min_length=2, max_length=501)
+    plate_coefficients: Literal['table_9b_12', 'closed_form'] = 'table_9b_12'
+    half_width: Positive | None = None
+    restraint: Literal['pin_jointed', 'bending_restraint', 'normal_restraint'] = 'pin_jointed'
+    stress_source: SourceNote
+
+    @model_serializer(mode='wrap')
+    def _drop_defaults(self, handler):
+        data = handler(self)
+        for key, default in (('plate_coefficients', 'table_9b_12'), ('restraint', 'pin_jointed'), ('half_width', None)):
+            if data.get(key) == default:
+                data.pop(key, None)
+        return data
+
+    @model_validator(mode='after')
+    def consistent(self):
+        if self.family != 'plate_semi' and (self.plate_coefficients != 'table_9b_12' or self.half_width is not None or self.restraint != 'pin_jointed'):
+            raise ValueError('The KPSCE3 weight-function choice, the plate half-width and the bending restraint belong to the semi-elliptical plate family.')
+        if self.family.startswith('plate') and self.surface != 'inside':
+            raise ValueError('A plate has no inside or outside surface: x is measured from the cracked surface; leave the surface at its default.')
+        xs = [p[0] for p in self.stress_points]
+        if abs(xs[0]) > 1e-9 or abs(xs[-1] - 1) > 1e-9 or any(b <= a + 1e-12 for a, b in zip(xs, xs[1:])):
+            raise ValueError('The stress points must span the full wall with strictly increasing x/t: the first at 0 and the last at 1 (x from the cracked surface).')
+        return self
+
+
 class HoleOptions(BaseModel):
     """A crack at a circular hole in a plate in a saved assessment (9B.4 with 9C.4; 0.99.8, EDR-H47).
 
@@ -2329,6 +2366,7 @@ class CalculationRequest(BaseModel):
     sphere: SphereOptions | None = None
     plate: PlateOptions | None = None
     hole: HoleOptions | None = None            # 0.99.8: a crack at a hole in a plate (9B.4/9C.4)
+    arbitrary: ArbitraryStressOptions | None = None   # 0.99.9: the 9B.14 arbitrary-stress (weight-function) solutions
     embedded: EmbeddedOptions | None = None
     nozzle: NozzleOptions | None = None
     bar: BarOptions | None = None

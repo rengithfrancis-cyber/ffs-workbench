@@ -31,6 +31,8 @@ from . import plate as plate_solution
 from .plate_engine import secondary_k as plate_secondary_k, spec as plate_spec, validate_plate_selection
 from . import hole as hole_solution
 from .hole_engine import spec as hole_spec, validate_hole_selection
+from . import weight_function as wf_solution
+from .arbitrary_engine import profile_points, spec as arbitrary_spec, validate_arbitrary_selection
 from . import embedded as embedded_solution
 from .embedded_engine import spec as embedded_spec, validate_embedded_selection
 from . import nozzle as nozzle_solution
@@ -274,6 +276,7 @@ def _calculate(request: CalculationRequest):
     validate_sphere_selection(request, example)
     validate_plate_selection(request, example)
     validate_hole_selection(request, example)
+    validate_arbitrary_selection(request, example)
     validate_embedded_selection(request, example)
     validate_nozzle_selection(request, example)
     validate_bar_selection(request, example)
@@ -290,6 +293,8 @@ def _calculate(request: CalculationRequest):
         return _calculate_nozzle(request, example, values, material, profiles, property_warnings)
     if request.embedded is not None:
         return _calculate_embedded(request, example, values, material, profiles, property_warnings)
+    if request.arbitrary is not None:                                 # 0.99.9 (EDR-H48): the 9B.14 arbitrary-stress solutions
+        return _calculate_arbitrary(request, example, values, material, profiles, property_warnings)
     if request.hole is not None:                                      # 0.99.8 (EDR-H47): a crack at a hole in a plate
         return _calculate_hole(request, example, values, material, profiles, property_warnings)
     if request.plate is not None:
@@ -1208,6 +1213,125 @@ def _calculate_sphere(request, example, values, material, profiles, property_war
 
 
 PLATE_POSITIONS = {'tip': ('base', None, 'crack_tip'), 'deepest': ('base', 90, 'deepest_point'), 'surface': ('edge', 0, 'surface_point')}
+
+
+def _calculate_arbitrary(request, example, values, material, profiles, property_warnings):
+    """KPSCL2, KPSCE3, KCSCLL3, KCSCLE3, KCSCCL3, KCSCCE3, KSSCCL3, KSSCCE3 with their paired reference stresses: K = ∫h(x,a)σ(x)dx (Eq. 9B.261)
+    over the entered distribution, by the 9B.14 weight-function calculator in the assessment's units (0.99.9, EDR-H48). The residual and
+    secondary profiles are integrated through the same weight function at each crack-front point."""
+    si = request.inputs.unit_system == 'SI'
+    option = request.arbitrary
+    sp = arbitrary_spec(request, values)
+    solved = wf_solution.weight_function(sp)
+    reference = solved['reference_stress']
+    sf = MPA_PER_PSI if si else 1.0
+    kf = 1/math.sqrt(1000) if si else 1.0               # calculator stress·√mm → MPa√m
+    k_display = 1.0 if si else 0.001                     # psi√in → ksi√in; MPa√m unchanged
+    factor = MPA_ROOT_M_PER_PSI_ROOT_IN if si else 0.001
+    length_us = 1/25.4 if si else 1.0
+    a, t = request.inputs.depth, request.inputs.thickness
+    residual_pts = profile_points([v*sf for v in values['residual_profile']])
+    secondary_pts = profile_points([v*sf for v in values['secondary_profile']])
+    fw = solved['fw']
+    points = []
+    for pt in solved['points']:
+        deepest = pt['position'] == 'deepest'
+        kr = wf_solution.wf_integrate(residual_pts, a, t, pt['wf'], deepest)*fw*kf
+        ks = wf_solution.wf_integrate(secondary_pts, a, t, pt['wf'], deepest)*fw*kf
+        if not all(math.isfinite(v) for v in (kr, ks)):
+            raise ValueError('Inputs exceed the supported numerical range.')
+        if kr < 0 or ks < 0:
+            raise ValueError('Negative secondary or residual stress intensity is outside the selected tensile interaction branch.')
+        pt['k_residual_route'], pt['k_secondary_route'] = kr, ks
+        position, angle, location = PLATE_POSITIONS[pt['position']]
+        points.append({'position': position, 'angle': angle, 'location': location, 'crack_front_point': pt['position'],
+                       'fad_length': pt['fad_length']*length_us, 'gi': [pt['g0'], pt['g1'], *pt['g2_g4']],
+                       'kp': pt['kp']*k_display, 'k_residual': kr*k_display, 'k_secondary': ks*k_display, 'k_sr': (kr + ks)*k_display})
+    lr = solved['lr']
+    method, reference_method = solved['solution'].split(' / ')
+    stress_unit = solved['stress_unit']
+    trace_scale = 1.0 if si else 0.001
+    k_unit = 'MPa√m' if si else 'ksi√in'
+    fam = option.family
+    shell = not fam.startswith('plate')
+    loading = {'surface': option.surface if shell else 'plate_surface', 'component': 'plate' if fam.startswith('plate') else 'sphere' if fam.startswith('sphere') else 'cylinder',
+               'crack_orientation': 'circumferential' if fam.startswith('cyl_circ') else None, 'stress_coordinate': 'crack_surface_x_over_t',
+               'crack_face_pressure': 0.0, 'pressure_unit': stress_unit, 'equation': '9B.261',
+               'description': (f'Arbitrary through-wall stress σ(x) by the 9B.14 weight function ({len(option.stress_points)} entered points, x from the cracked surface, '
+                               'piecewise linear, integrated in closed form); any crack-face pressure is part of σ(x). Pm and Pb for the reference stress are the exact '
+                               'Eqs. 9C.1/9C.2 integrals of σ(x)' + ('; the assessment pressure feeds only σmc.' if fam.startswith('cyl_circ') else '.')
+                               + ' Residual and secondary profiles are integrated through the same weight function.')}
+    trace = [{'name': 'Relative crack depth', 'symbol': 'a/t', 'value': solved['a_over_t'], 'unit': 'ratio', 'reference': 'Geometry'}]
+    if solved['a_over_c'] is not None:
+        trace += [{'name': 'Aspect ratio', 'symbol': 'a/c', 'value': solved['a_over_c'], 'unit': 'ratio', 'reference': 'Geometry'},
+                  {'name': 'Shape factor', 'symbol': 'Q', 'value': solved['q'], 'unit': 'ratio', 'reference': 'Eqs. 9B.15/9B.16'}]
+    if fam == 'plate_semi':
+        trace.append({'name': 'Finite-width factor', 'symbol': 'fw', 'value': fw, 'unit': 'ratio', 'reference': 'Eq. 9B.48 (Eq. 9B.19)'})
+    trace += [{'name': 'Primary membrane stress', 'symbol': 'Pm', 'value': solved['pm']*trace_scale, 'unit': 'MPa' if si else 'ksi', 'reference': 'Eq. 9C.1 of σ(x)'},
+              {'name': 'Primary bending stress', 'symbol': 'Pb', 'value': solved['pb']*trace_scale, 'unit': 'MPa' if si else 'ksi', 'reference': 'Eq. 9C.2 of σ(x)'},
+              {'name': 'Reference stress', 'symbol': 'σref', 'value': reference['sigma_ref']*trace_scale, 'unit': 'MPa' if si else 'ksi', 'reference': reference['branch']},
+              {'name': 'Load ratio', 'symbol': 'Lr', 'value': lr, 'unit': 'ratio', 'reference': 'σref / σys'},
+              {'name': 'Resolved fracture toughness', 'symbol': 'Kmat', 'value': values['toughness']*factor, 'unit': k_unit, 'reference': material.get('equation', material['source'])}]
+    lookups = {k: v for k, v in solved['coefficients'].items() if k != 'rows'}
+    tables = {'plate_infinite': 'Table 9B.2 equation form', 'plate_semi': 'Table 9B.12 at t/Ri = 0' if option.plate_coefficients == 'table_9b_12' else '9B.3.6 closed form (Eqs. 9B.49–9B.70)',
+              'cyl_long_infinite': 'Table 9B.10', 'cyl_long_semi': 'Table 9B.12/9B.13', 'cyl_circ_360': 'Table 9B.11', 'cyl_circ_semi': 'Tables 9B.14/9B.15',
+              'sphere_360': 'Table 9B.18', 'sphere_semi': 'Tables 9B.19/9B.20'}[fam]
+    provenance = {'mode': 'weight_function', 'method': method, 'surface': option.surface if shell else 'plate_surface', 'table': f'9B.14 weight function with G0/G1 from {tables}',
+                  'source': f'Supplied API 579-1/ASME FFS-1:2021 9B.14 (Eqs. 9B.261–9B.272) with G0/G1 from {tables}; closed-form piecewise-linear integration (EDR-C71); publication status unverified.',
+                  'verification': 'transcribed_pending_review', 'entered_by': 'Automatic',
+                  'geometry': {k: v for k, v in (('a_over_t', solved['a_over_t']), ('a_over_c', solved['a_over_c'])) if v is not None}, 'table_lookup': lookups}
+    clauses = solved['clause'].split(' / ')
+    solution = {'method': method, 'reference_method': reference_method, 'family': fam, 'surface': option.surface, 'clause': solved['clause'],
+                'k_equation': '9B.261', 'q': solved['q'], 'fw': fw, 'a_over_t': solved['a_over_t'], 'a_over_c': solved['a_over_c'],
+                'pm': solved['pm']*trace_scale, 'pb': solved['pb']*trace_scale, 'stress_points': [list(p) for p in option.stress_points],
+                'reference_stress': {**reference, 'stress_unit': stress_unit, **{k: reference[k]*trace_scale for k in ('pm', 'pb', 'sigma_ref', 'sigma_mc', 'sigma_m_eq') if k in reference}},
+                'lr': lr, 'stress_unit': stress_unit, 'length_unit': solved['length_unit'], 'k_unit': solved['k_unit'],
+                'points': [{'position': pt['position'], 'g0': pt['g0'], 'g1': pt['g1'], 'g2_g4': pt['g2_g4'], 'wf': pt['wf'], 'kp': pt['kp'],
+                            'k_residual': pt['k_residual_route'], 'k_secondary': pt['k_secondary_route']} for pt in solved['points']],
+                'profile_segments': 2000, 'notes': solved['notes'], 'clauses': clauses, 'calculator_version': wf_solution.CALCULATOR_VERSION}
+    payload = {'request': request_record(request), 'engine_version': ENGINE_VERSION, 'standard': STANDARD, 'edition': EDITION,
+               'coefficients': {k: v for k, v in provenance.items() if k != 'table_lookup'}, 'material': material,
+               'stress_profiles': profiles, 'primary_loading': loading, 'arbitrary_solution': solution}
+    full = fam.endswith('infinite') or fam.endswith('360')
+    result = {
+        'status': 'partial', 'disposition': 'not_evaluated', 'engine_version': ENGINE_VERSION, 'standard': STANDARD, 'edition': EDITION,
+        'points': points, 'trace': trace, 'lr': lr, 'sif_unit': k_unit,
+        'source': (f'Arbitrary-stress solution {method}/{reference_method}: supplied API 579-1/ASME FFS-1:2021 {clauses[0]} and {clauses[1]} with 9B.14 '
+                   f"(PDF {', '.join(str(p) for p in solved['source_pdf_pages'])}). Starting input template: {example['source']}"),
+        'coefficient_source': provenance['source'], 'coefficient_provenance': provenance, 'method': method, 'component_geometry': 'arbitrary',
+        'reference_stress_basis': f"{reference['branch']}: Eqs. {', '.join(reference['equations'])} with Pm/Pb of the entered σ(x).",
+        'primary_loading': loading, 'material': material, 'stress_profiles': profiles, 'arbitrary_solution': solution,
+        'resolved_inputs_us': {'toughness': values['toughness'], 'residual_profile': values['residual_profile'], 'secondary_profile': values['secondary_profile']},
+        'limitations': [
+            ('Infinite-length or 360° crack: deepest point only (base); the entered half-length c is not used.' if full else
+             'Semi-elliptical crack: deepest point (base) and surface point (edge).'),
+            loading['description'],
+            'The stress distribution must come from a stress analysis of the uncracked component; the workbench does not compute it. G2–G4 follow the 9B.14.3 '
+            'relations, which can differ slightly from tables that print their own G2–G4 (test_weight_function documents the bounds).',
+            'Residual and secondary profiles are sampled piecewise linearly (2000 segments; exact for a uniform profile) and integrated through the weight function.',
+            'The 9B.14.4 crack-front-angle forms are not used here; they remain a diagnostic in the weight-function tool (EDR-C123).',
+            'Code applicability and final FFS acceptance are not established.',
+        ] + property_warnings,
+    }
+    characterization = characterization_record(request)
+    if characterization is not None:
+        result['characterization'] = characterization
+    if request.fad is not None:
+        result['fad'] = evaluate_fad(request, example, values, points, lr, factor)
+        payload['resolved_interaction'] = [{'position': p['position'], 'xi': p['xi'], 'source': p['xi_source']}
+                                          | ({'lookup': p['xi_lookup']} if 'xi_lookup' in p else {})
+                                          for p in result['fad']['points']]
+        if request.fad.interaction_mode == 'table_9_3':
+            result['limitations'].append('Automatic ξ uses Table 9.3 from the supplied copy with unverified publication status. '
+                                        'Bilinear interpolation is an explicit implementation choice pending independent review.')
+        if not result['fad']['complete']:
+            result['limitations'].append('The FAD calculation is incomplete: see the missing interaction inputs for each point.')
+    else:
+        result['limitations'].append('Current-input FAD calculation was not requested.')
+    result['applicability'] = evaluate_applicability(request, result)
+    payload['applicability'] = result['applicability']
+    result['input_hash'] = hashlib.sha256(json.dumps(payload, sort_keys=True, allow_nan=False).encode()).hexdigest()
+    return result
 
 
 def _calculate_hole(request, example, values, material, profiles, property_warnings):

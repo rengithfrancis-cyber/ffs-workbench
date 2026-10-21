@@ -12,7 +12,9 @@
 
 **Annex coverage first — owner decision 19 October 2026:** cover Annexes 9A–9F before the platform increments. The sequence is [ANNEX_COVERAGE_PLAN.md](ANNEX_COVERAGE_PLAN.md) (0.98.3 Annex 9E … 0.98.17 Annex 9A validation records); the platform sequence (PE decisions and study/tool-run flags, administrator role, project membership, single sign-in, issuance) resumes at 0.99.0. Defects and Codex findings are still fixed as they arrive.
 
-**Latest frozen implementation — 0.99.8:** cracks at a hole in a plate (KPHTC1/KPHTC2, KPHSC1/KPHSC2) as an assessment route ([HOLE_ROUTE_0998_INCREMENT.md](HOLE_ROUTE_0998_INCREMENT.md), EDR-H47); engine 0.48.0, inventory 2.0.6, matrix 42 / 8 / 18. Next: 0.99.9 the eight weight-function solutions as routes, then 0.99.10 starter cases and 0.99.11 growth laws in the forms per [COVERAGE_INTEGRATION_PLAN.md](COVERAGE_INTEGRATION_PLAN.md).
+**Latest frozen implementation — 0.99.9:** the eight 9B.14 arbitrary-stress solutions as an assessment route ([ARBITRARY_ROUTE_0999_INCREMENT.md](ARBITRARY_ROUTE_0999_INCREMENT.md), EDR-H48); engine 0.49.0, inventory 2.0.7, matrix 50 routes / 0 tool-only / 18 sampled. Next: 0.99.10 starter cases for the 32 routes without a guided sample, then 0.99.11 growth laws in the forms per [COVERAGE_INTEGRATION_PLAN.md](COVERAGE_INTEGRATION_PLAN.md).
+
+**0.99.8:** cracks at a hole in a plate (KPHTC1/KPHTC2, KPHSC1/KPHSC2) as an assessment route ([HOLE_ROUTE_0998_INCREMENT.md](HOLE_ROUTE_0998_INCREMENT.md), EDR-H47); engine 0.48.0, inventory 2.0.6, matrix 42 / 8 / 18.
 
 **0.99.7:** circumferential through-wall cracks KCTCC1/KCTCC2 as an assessment route ([CIRC_THROUGH_WALL_0997_INCREMENT.md](CIRC_THROUGH_WALL_0997_INCREMENT.md), EDR-H46); engine 0.47.0, inventory 2.0.5, matrix 38 / 12 / 18.
 

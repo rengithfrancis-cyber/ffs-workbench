@@ -14,9 +14,9 @@ NAMES = {'inside_radius': 'Inside radius, Ri', 'thickness': 'Thickness, t', 'dep
          'pressure': 'Pressure', 'residual_stress': 'Uniform residual stress', 'yield_strength': 'Yield strength', 'toughness': 'Fracture toughness',
          'temperature': 'Assessment temperature', 'primary_stress': 'Primary stress coefficients', 'weld_toe_radius': 'Weld-toe radius, rw',
          'attachment_length': 'Attachment footprint length, L', 'ring_area': 'Ring cross-section area', 'nozzle_thickness': 'Nozzle wall thickness',
-         'nozzle_diameter': 'Nozzle inside diameter', 'hole_radius': 'Hole radius, Rh', 'biaxiality': 'Biaxiality ratio, B', 'd1': 'Distance from the surface to the crack, d1', 'stress_source': 'Source of the stresses',
+         'nozzle_diameter': 'Nozzle inside diameter', 'hole_radius': 'Hole radius, Rh', 'stress_points': 'Stress points (x/t, σ)', 'biaxiality': 'Biaxiality ratio, B', 'd1': 'Distance from the surface to the crack, d1', 'stress_source': 'Source of the stresses',
          'reference_temperature': 'Reference temperature, Tref', 'reference_source': 'Source of Tref', 'source': 'Source', 'yield_strength_9d': 'Yield strength for Annex 9D'}
-GROUPS = {'fillet': 'Fillet weld', 'ring': 'Ring', 'bar': 'Bar or bolt', 'nozzle': 'Nozzle', 'embedded': 'Embedded crack', 'plate': 'Plate', 'hole': 'Plate with a hole',
+GROUPS = {'fillet': 'Fillet weld', 'ring': 'Ring', 'bar': 'Bar or bolt', 'nozzle': 'Nozzle', 'embedded': 'Embedded crack', 'plate': 'Plate', 'hole': 'Plate with a hole', 'arbitrary': 'Arbitrary stress',
           'sphere': 'Sphere', 'circumferential': 'Circumferential crack', 'material': 'Toughness', 'stress_profiles': 'Stress profile',
           'component': 'Component check', 'remaining_life': 'Remaining life', 'load_cases': 'Load cases', 'solution_selection': 'Solution selection'}
 

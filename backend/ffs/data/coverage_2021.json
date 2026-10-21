@@ -1,8 +1,8 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "2.0.6",
-  "application_version": "0.99.8",
-  "engine_version": "0.48.0",
+  "version": "2.0.7",
+  "application_version": "0.99.9",
+  "engine_version": "0.49.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
     "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
@@ -7169,6 +7169,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
       ],
       "dependencies": [
@@ -7205,6 +7206,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
       ],
       "dependencies": [
@@ -7241,6 +7243,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
       ],
       "dependencies": [
@@ -7675,7 +7678,7 @@
       "work_package": "9BC-PLATES",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders inside-surface only (EDR-C73). Not in the saved-assessment engine; no published worked example.",
+      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders both surfaces since 0.98.9. In saved assessments, reports, studies and templates through the arbitrary block since 0.99.9 (residual and secondary profiles integrated through the same weight function, EDR-H48); no published worked example.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -8978,6 +8981,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_plate_coverage.py::ClosedFormWeightFunctionTests::test_eqs_9b_49_to_9b_70_by_hand",
         "tests/test_plate_coverage.py::ClosedFormWeightFunctionTests::test_closed_form_route_in_the_calculator"
       ],
@@ -9015,6 +9019,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_plate_coverage.py::ClosedFormWeightFunctionTests::test_eqs_9b_49_to_9b_70_by_hand",
         "tests/test_plate_coverage.py::ClosedFormWeightFunctionTests::test_closed_form_route_in_the_calculator"
       ],
@@ -9192,7 +9197,7 @@
       "work_package": "9BC-PLATES",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders inside-surface only (EDR-C73). Not in the saved-assessment engine; no published worked example.",
+      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders both surfaces since 0.98.9. In saved assessments, reports, studies and templates through the arbitrary block since 0.99.9 (residual and secondary profiles integrated through the same weight function, EDR-H48); no published worked example.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -16011,6 +16016,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
       ],
       "dependencies": [
@@ -16047,6 +16053,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
       ],
       "dependencies": [
@@ -16083,6 +16090,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
       ],
       "dependencies": [
@@ -16455,7 +16463,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders inside-surface only (EDR-C73). Not in the saved-assessment engine; no published worked example.",
+      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders both surfaces since 0.98.9. In saved assessments, reports, studies and templates through the arbitrary block since 0.99.9 (residual and secondary profiles integrated through the same weight function, EDR-H48); no published worked example.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -16657,6 +16665,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
       ],
       "dependencies": [
@@ -16693,6 +16702,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
       ],
       "dependencies": [
@@ -16990,7 +17000,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders inside-surface only (EDR-C73). Not in the saved-assessment engine; no published worked example.",
+      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders both surfaces since 0.98.9. In saved assessments, reports, studies and templates through the arbitrary block since 0.99.9 (residual and secondary profiles integrated through the same weight function, EDR-H48); no published worked example.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -17591,6 +17601,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_cylinders2b_coverage.py::WeightFunctionOutsideTests::test_longitudinal_families_on_the_outside_surface",
         "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family",
         "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_against_the_tabulated_g2_g4_families"
@@ -17630,6 +17641,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_cylinders2b_coverage.py::WeightFunctionOutsideTests::test_longitudinal_families_on_the_outside_surface",
         "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family",
         "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_against_the_tabulated_g2_g4_families"
@@ -18006,7 +18018,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders inside-surface only (EDR-C73). Not in the saved-assessment engine; no published worked example.",
+      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders both surfaces since 0.98.9. In saved assessments, reports, studies and templates through the arbitrary block since 0.99.9 (residual and secondary profiles integrated through the same weight function, EDR-H48); no published worked example.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -18407,6 +18419,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
       ],
       "dependencies": [
@@ -18443,6 +18456,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
       ],
       "dependencies": [
@@ -18479,6 +18493,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
       ],
       "dependencies": [
@@ -19037,7 +19052,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders inside-surface only (EDR-C73). Not in the saved-assessment engine; no published worked example.",
+      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders both surfaces since 0.98.9. In saved assessments, reports, studies and templates through the arbitrary block since 0.99.9 (residual and secondary profiles integrated through the same weight function, EDR-H48); no published worked example.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -19936,6 +19951,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators",
         "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
       ],
@@ -19974,6 +19990,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators",
         "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
       ],
@@ -20012,6 +20029,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators",
         "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
       ],
@@ -20308,7 +20326,7 @@
       "work_package": "9BC-SPHERES",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders inside-surface only (EDR-C73). Not in the saved-assessment engine; no published worked example.",
+      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders both surfaces since 0.98.9. In saved assessments, reports, studies and templates through the arbitrary block since 0.99.9 (residual and secondary profiles integrated through the same weight function, EDR-H48); no published worked example.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -20708,6 +20726,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators",
         "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
       ],
@@ -20746,6 +20765,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators",
         "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
       ],
@@ -20784,6 +20804,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator",
         "tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators",
         "tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family"
       ],
@@ -21421,7 +21442,7 @@
       "work_package": "9BC-SPHERES",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders inside-surface only (EDR-C73). Not in the saved-assessment engine; no published worked example.",
+      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders both surfaces since 0.98.9. In saved assessments, reports, studies and templates through the arbitrary block since 0.99.9 (residual and secondary profiles integrated through the same weight function, EDR-H48); no published worked example.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -31524,7 +31545,7 @@
       "work_package": "9BC-PLATES",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders inside-surface only (EDR-C73). Not in the saved-assessment engine; no published worked example.",
+      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders both surfaces since 0.98.9. In saved assessments, reports, studies and templates through the arbitrary block since 0.99.9 (residual and secondary profiles integrated through the same weight function, EDR-H48); no published worked example.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -32008,7 +32029,7 @@
       "work_package": "9BC-PLATES",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders inside-surface only (EDR-C73). Not in the saved-assessment engine; no published worked example.",
+      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders both surfaces since 0.98.9. In saved assessments, reports, studies and templates through the arbitrary block since 0.99.9 (residual and secondary profiles integrated through the same weight function, EDR-H48); no published worked example.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -35200,7 +35221,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders inside-surface only (EDR-C73). Not in the saved-assessment engine; no published worked example.",
+      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders both surfaces since 0.98.9. In saved assessments, reports, studies and templates through the arbitrary block since 0.99.9 (residual and secondary profiles integrated through the same weight function, EDR-H48); no published worked example.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -36942,7 +36963,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders inside-surface only (EDR-C73). Not in the saved-assessment engine; no published worked example.",
+      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders both surfaces since 0.98.9. In saved assessments, reports, studies and templates through the arbitrary block since 0.99.9 (residual and secondary profiles integrated through the same weight function, EDR-H48); no published worked example.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -37053,7 +37074,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders inside-surface only (EDR-C73). Not in the saved-assessment engine; no published worked example.",
+      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders both surfaces since 0.98.9. In saved assessments, reports, studies and templates through the arbitrary block since 0.99.9 (residual and secondary profiles integrated through the same weight function, EDR-H48); no published worked example.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -38731,7 +38752,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders inside-surface only (EDR-C73). Not in the saved-assessment engine; no published worked example.",
+      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders both surfaces since 0.98.9. In saved assessments, reports, studies and templates through the arbitrary block since 0.99.9 (residual and secondary profiles integrated through the same weight function, EDR-H48); no published worked example.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -39534,7 +39555,7 @@
       "work_package": "9BC-SPHERES",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders inside-surface only (EDR-C73). Not in the saved-assessment engine; no published worked example.",
+      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders both surfaces since 0.98.9. In saved assessments, reports, studies and templates through the arbitrary block since 0.99.9 (residual and secondary profiles integrated through the same weight function, EDR-H48); no published worked example.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -40225,7 +40246,7 @@
       "work_package": "9BC-SPHERES",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders inside-surface only (EDR-C73). Not in the saved-assessment engine; no published worked example.",
+      "remaining": "Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders both surfaces since 0.98.9. In saved assessments, reports, studies and templates through the arbitrary block since 0.99.9 (residual and secondary profiles integrated through the same weight function, EDR-H48); no published worked example.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],

@@ -198,7 +198,7 @@ declare('clause', ['9B.3.1.2'], 'rule_check', _PL, _T_LIMITS, 'c/W < 1 refused; 
 declare('clause', ['9B.3.2', '9B.3.2.1'], 'calculation', _PL, ['tests/test_plate.py::PlateTest::test_table_9b_2_equation_form_and_edge_crack_limit'],
         'KPSCL1, Eq. 9B.12 with the Table 9B.2 equation form (Eq. 9B.13). ' + _PL_REVIEW)
 declare('clause', ['9B.3.2.2'], 'rule_check', _PL, _T_LIMITS, 'a/t ≤ 0.8 refused beyond; the no-end-restraint condition stated with the limits. ' + _PL_REVIEW)
-declare('clause', ['9B.3.3', '9B.3.3.1', '9B.3.3.2'], 'calculation', _WF, ['tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family'],
+declare('clause', ['9B.3.3', '9B.3.3.1', '9B.3.3.2'], 'calculation', _WF, ['tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator', 'tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family'],
         'KPSCL2 by the 9B.14.3 weight function with G0/G1 from 9B.3.2.2(c); limits as 9B.3.2.2. ' + _PL_REVIEW)
 declare('clause', ['9B.3.4', '9B.3.4.1'], 'calculation', _PL, ['tests/test_plate.py::PlateTest::test_newman_raju_against_table_9b12_flat_plate', 'tests/test_plate_options.py::PlateOptionTests::test_assessment_options_reproduce_the_plate_tool'],
         'KPSCE1, Eqs. 9B.14–9B.40 (Newman–Raju Mm, Mb at the deepest and surface points). ' + _PL_REVIEW)
@@ -210,7 +210,7 @@ declare('clause', ['9B.3.5', '9B.3.5.1'], 'calculation', _PL, ['tests/test_plate
         'KPSCE2, Eq. 9B.43 with G0–G4 from the Table 9B.3 fits (Eqs. 9B.44/9B.45) or, by note (h), Table 9B.12 at t/Ri = 0 (EDR-C109). ' + _PL_REVIEW)
 declare('clause', ['9B.3.5.2'], 'rule_check', _PL, _T_LIMITS + ['tests/test_plate_coverage.py::Table9B3Tests::test_kpsce2_routes_and_eqs_9b_46_9b_47'],
         'Table 9B.3 route (c), Eqs. 9B.46/9B.47 below a/c = 0.2 (d), the limits (f) listed, Ms per (g) through the shell option, note (h) route kept. ' + _PL_REVIEW)
-declare('clause', ['9B.3.6', '9B.3.6.1'], 'calculation', _WF, ['tests/test_plate_coverage.py::ClosedFormWeightFunctionTests::test_eqs_9b_49_to_9b_70_by_hand',
+declare('clause', ['9B.3.6', '9B.3.6.1'], 'calculation', _WF, ['tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator', 'tests/test_plate_coverage.py::ClosedFormWeightFunctionTests::test_eqs_9b_49_to_9b_70_by_hand',
                                                                'tests/test_plate_coverage.py::ClosedFormWeightFunctionTests::test_closed_form_route_in_the_calculator'],
         'KPSCE3, Eq. 9B.48 with the printed weight function (Eqs. 9B.49–9B.70) or the 9B.14.3 route with Table 9B.12 (EDR-C112). ' + _PL_REVIEW)
 declare('clause', ['9B.3.6.2'], 'rule_check', _WF, ['tests/test_plate_coverage.py::ClosedFormWeightFunctionTests::test_closed_form_route_in_the_calculator'],
@@ -337,7 +337,7 @@ declare('clause', ['9B.5.4.2', '9B.5.5.2'], 'rule_check', _INF, ['tests/test_cyl
                                                              'tests/test_infinite_crack.py::CalculatorTests::test_thin_wall_shallow_limit'],
         'a/t ≤ 0.8 and the Table 9B.10 t/Ri range refused beyond and listed; the polynomial coefficients per 9B.2.2.3 are supplied. ' + _CY_REVIEW)
 declare('clause', ['9B.5.6', '9B.5.6.1', '9B.5.6.2'], 'calculation', ['backend/ffs/weight_function.py'],
-        ['tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family'],
+        ['tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator', 'tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family'],
         'KCSCLL3 by the 9B.14.5 weight function with G0/G1 from Table 9B.10 (inside surface); limits as 9B.5.4.2. ' + _CY_REVIEW)
 declare('clause', ['9C.5.1', '9C.5.1.1'], 'calculation', _TW, ['tests/test_through_wall.py::CalculatorTests::test_pressure_k_and_reference_stress_by_hand'],
         'RCTCL, Eq. 9C.47 with Mt (Eq. 9C.8). ' + _CY_REVIEW)
@@ -383,7 +383,7 @@ declare('clause', ['9B.5.7', '9B.5.7.1', '9B.5.8', '9B.5.8.1'], 'calculation', _
 declare('clause', ['9B.5.7.2', '9B.5.8.2', '9B.5.9.2'], 'rule_check', _CC, ['tests/test_cylinders2_coverage.py::LimitsAndApiTests::test_limits_listed_and_api'],
         'a/t ≤ 0.8 and the Table 9B.11 t/Ri range refused beyond and listed; the maximum-bending-location statement and the 9B.2.2.3 coefficients stated. ' + _CC_REVIEW)
 declare('clause', ['9B.5.9', '9B.5.9.1', '9B.5.15', '9B.5.15.1', '9B.5.15.2'], 'calculation', ['backend/ffs/weight_function.py'],
-        ['tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family'],
+        ['tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator', 'tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family'],
         'KCSCCL3/KCSCCE3 by the 9B.14.5 weight function with G0/G1 from Tables 9B.11 and 9B.14/9B.15. ' + _CC_REVIEW)
 declare('clause', ['9B.5.13', '9B.5.13.1', '9B.5.14', '9B.5.14.1'], 'calculation', _CC, ['tests/test_circumferential.py::ExampleTests::test_ptb14_example_9_7_semi_elliptical_outside_crack',
                                                                                      'tests/test_cylinders2_coverage.py::LongCrackBlendTests::test_eqs_9b_191_9b_192_blend_is_continuous_and_tends_to_the_long_flaw'],
@@ -452,7 +452,7 @@ declare('clause', ['9B.5.10.2', '9B.5.11.2', '9B.5.12.2'], 'rule_check', _LC,
          _T2B + 'PolynomialAndLongCrackTests::test_long_crack_blend_with_table_9b_10_and_continuity'],
         'Notes (a)–(e) listed with every result: the figure, the tables and 9B.14.3, Q, the four dimensional limits (refused beyond) and the long-crack interpolation (applied below a/c = 0.03125). ' + _LC_REVIEW)
 declare('clause', ['9B.5.12', '9B.5.12.1'], 'calculation', ['backend/ffs/weight_function.py', 'backend/ffs/cylinder_tables.py'],
-        [_T2B + 'WeightFunctionOutsideTests::test_longitudinal_families_on_the_outside_surface', 'tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family',
+        ['tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator', _T2B + 'WeightFunctionOutsideTests::test_longitudinal_families_on_the_outside_surface', 'tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family',
          'tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_against_the_tabulated_g2_g4_families'],
         'KCSCLE3 by the 9B.14.5 weight function with G0/G1 from Table 9B.12 (inside) or 9B.13 (outside, 0.98.9, EDR-C120). ' + _LC_REVIEW)
 declare('clause', ['9B.5.16', '9B.5.16.1', '9B.5.17', '9B.5.17.1', '9B.5.18', '9B.5.18.1', '9B.5.19', '9B.5.19.1'], 'calculation', _EM,
@@ -535,7 +535,7 @@ declare('clause', ['9B.6.2', '9B.6.2.1', '9B.6.3', '9B.6.3.1'], 'calculation', _
 declare('clause', ['9B.6.2.2', '9B.6.3.2'], 'rule_check', _SP, [_TSP + 'LimitsTests::test_limits_listed_for_every_shape', 'tests/test_sphere.py::SphereSolutionTest::test_domain_refusals'],
         'Notes (a)–(c) listed with every result; a/t ≤ 0.8 and 0.001 < t/Ri ≤ 0.3333 refused beyond. ' + _SP_REVIEW)
 declare('clause', ['9B.6.4', '9B.6.4.1', '9B.6.4.2', '9B.6.7', '9B.6.7.1', '9B.6.7.2'], 'calculation', ['backend/ffs/weight_function.py', 'backend/ffs/sphere.py'],
-        ['tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators', 'tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family'],
+        ['tests/test_arbitrary_route.py::ArbitraryRouteTests::test_every_family_reproduces_the_weight_function_calculator', 'tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators', 'tests/test_weight_function.py::WeightFunctionIdentityTest::test_uniform_and_linear_identities_every_family'],
         'KSSCCL3/KSSCCE3 by the 9B.14.5 weight function with G0/G1 from Tables 9B.18–9B.20 (both surfaces); the notes are those of 9B.6.2.2/9B.6.5.2. ' + _SP_REVIEW)
 declare('clause', ['9B.6.5', '9B.6.5.1', '9B.6.6', '9B.6.6.1'], 'calculation', _SP, ['tests/test_sphere.py::SphereSolutionTest::test_pressure_forms_reproduce_the_lame_stress', _TSP + 'PrintedFormTests::test_pressure_brackets_and_prefactors_by_hand',
                                                                                   _TSP + 'PrintedFormTests::test_kstc_linear_form_eq_9b_204_and_polynomial_forms'],

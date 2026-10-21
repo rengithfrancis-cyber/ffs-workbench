@@ -584,6 +584,31 @@ def calculation_evidence(request, result):
             *[(key, number(value) + (' '+su if key in ('pm', 'pb', 'sigma_ref') else '')) for key, value in reference.items()
               if isinstance(value, (int, float)) and not isinstance(value, bool)],
             ('Calculator version', solution.get('calculator_version', ''))])
+    elif provider and provider['mode'] == 'weight_function':          # 0.99.9: the 9B.14 arbitrary-stress solutions
+        solution = result.get('arbitrary_solution', {})
+        reference = solution.get('reference_stress', {})
+        su = solution.get('stress_unit', '')
+        provider_html = '<h2>Arbitrary-stress solution (9B.14 weight function)</h2>'+table(('Field', 'Recorded value'), [
+            ('Method', f"{solution.get('method', '')} / {solution.get('reference_method', '')} ({solution.get('clause', '')})"),
+            ('Family / surface', f"{solution.get('family', '')} / {solution.get('surface', '')}"),
+            ('Influence coefficients', provider['table']), ('Source', provider['source']), ('Verification', provider['verification']),
+            *[(key, number(value)) for key, value in provider['geometry'].items()],
+            *([('Q (Eqs. 9B.15/9B.16)', number(solution['q']))] if solution.get('q') is not None else []),
+            ('fw', number(solution.get('fw', 1.0))),
+            ('Pm, Pb of σ(x) (Eqs. 9C.1/9C.2)', number(solution.get('pm', 0)) + ', ' + number(solution.get('pb', 0)) + ' ' + ('MPa' if su == 'MPa' else 'ksi'))])
+        provider_html += '<h3>Entered stress distribution σ(x)</h3>'+table(('x/t', 'σ (' + su + ')'), [(number(x), number(s)) for x, s in solution.get('stress_points', [])],
+                                                                            numeric_columns=(0, 1), class_name='coefficient-lookup-table')
+        provider_html += '<h3>Crack-front points</h3>'+table(('Point', 'G0, G1', 'M1, M2, M3', 'KP', 'KR', 'KS'), [
+            (pt['position'], number(pt['g0']) + ', ' + number(pt['g1']), ', '.join(number(pt['wf'][k]) for k in ('m1', 'm2', 'm3')),
+             number(pt['kp']), number(pt['k_residual']), number(pt['k_secondary'])) for pt in solution.get('points', [])],
+            numeric_columns=(3, 4, 5), class_name='coefficient-lookup-table')
+        provider_html += f"<p>K in {text(solution.get('k_unit', ''))} (calculator units).</p>"
+        provider_html += '<h3>Paired reference stress</h3>'+table(('Field', 'Recorded value'), [
+            ('Stress-intensity equation', 'Eq. 9B.261'), ('Reference-stress branch', reference.get('branch', '')),
+            ('Equations', ', '.join(reference.get('equations', []))),
+            *[(key, number(value) + (' '+su if key in ('pm', 'pb', 'sigma_ref', 'sigma_mc', 'sigma_m_eq') else '')) for key, value in reference.items()
+              if isinstance(value, (int, float)) and not isinstance(value, bool)],
+            ('Calculator version', solution.get('calculator_version', ''))])
     elif provider and provider['mode'] == 'hole_solution':            # 0.99.8: a crack at a hole in a plate
         solution = result.get('hole_solution', {})
         reference = solution.get('reference_stress', {})

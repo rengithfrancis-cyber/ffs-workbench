@@ -19,13 +19,15 @@ from .figures import ACCENT, BASE_COLOR, EDGE_COLOR, FIGURE_VERSION, SANS, capti
 from .ffs.component import cylinder, figure_3_5, temperature_reduction
 from .ffs.plate import g_from_newman_raju, g_table_9b_3, newman_raju, shell_surface_correction, width_factor_membrane
 from .ffs.hole import hole_reference, one_crack_factor, sc1_mm, sc2_factors, tc_factors
+from .ffs import weight_function as wfm
+from .ffs.arbitrary_engine import PAIRED_FIGURE, profile_points
 from .report_qualification import qualification_rows
 from .reports import number, report_document, text
 from .review_flags import review_flags
 from .comments import appendix_html as comments_appendix, threads as comment_threads
 from .reviews import label as review_label, mark as review_mark, unreviewed as review_unreviewed
 
-ENGINEERING_REPORT_VERSION = '2.29.0'  # 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
+ENGINEERING_REPORT_VERSION = '2.30.0'  # 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
 TOLERANCE = 1e-6
 
 # Page geometry (CSS px at 96 dpi): letter, 0.5 in margins → 7.5 in × 10 in printable.
@@ -265,6 +267,16 @@ def run_selection(request, result):
         return selection(method=method, component='embedded', orientation=emb.get('orientation', 'longitudinal'),
                          crack_length='infinite' if emb['shape'] == 'infinite' else 'finite', inside_radius=emb['d1'], thickness=inputs['thickness'],
                          depth=inputs['depth'], half_length=inputs['half_length'] if emb['shape'] == 'elliptical' else None, unit=units(request)['length'])
+    arb = request.get('arbitrary')
+    if result.get('component_geometry') == 'arbitrary' and arb:
+        fam = arb['family']
+        sel = selection(surface=arb.get('surface', 'inside'), inside_radius=None if fam.startswith('plate') else inputs['inside_radius'], thickness=inputs['thickness'],
+                        depth=inputs['depth'], half_length=inputs['half_length'] if fam.endswith('semi') else None, unit=units(request)['length'], **PAIRED_FIGURE[fam])
+        method_, rmethod, clause = wfm.FAMILIES[fam]
+        kc, rc = clause.split(' / ')
+        sel.update(solution=method_, solution_clause=kc, reference_solution=rmethod, reference_clause=rc,
+                   loading='through-wall arbitrary stress distribution (9B.14 weight function)')
+        return sel
     hol = request.get('hole')
     if result.get('component_geometry') == 'hole' and hol:
         through = hol['shape'] in ('tc1', 'tc2')
@@ -1724,6 +1736,73 @@ def derive_embedded(request, result, u, w):
 PLATE_POINT = {'tip': 'Crack Tip', 'deepest': 'Deepest Point, φ = π/2', 'surface': 'Surface Point, φ = 0'}
 
 
+def derive_arbitrary(request, result, u, w):
+    """The 9B.14 arbitrary-stress solutions (0.99.9): G0/G1 from the family tables, M1–M3 (Eqs. 9B.267–9B.272), K by the closed-form
+    integration of Eq. 9B.261 over the entered σ(x), Pm/Pb by Eqs. 9C.1/9C.2 and the paired reference stress, re-evaluated and checked."""
+    from types import SimpleNamespace
+    i, o = request['inputs'], request['arbitrary']
+    sol = result['arbitrary_solution']
+    rec = sol['reference_stress']
+    fam = o['family']
+    t, a, sy = i['thickness'], i['depth'], i['yield_strength']
+    st, K = u['stress'], u['k']
+    ss = u['trace_stress_scale']
+    spec = SimpleNamespace(family=fam, surface=o.get('surface', 'inside'), inside_radius=None if fam.startswith('plate') else i['inside_radius'], thickness=t, depth=a,
+                           half_length=i['half_length'] if fam.endswith('semi') else None, half_width=o.get('half_width'),
+                           pressure=(i.get('pressure') or 0.0) if fam.startswith('cyl_circ') else 0.0, plate_coefficients=o.get('plate_coefficients', 'table_9b_12'),
+                           restraint=o.get('restraint', 'pin_jointed'))
+    pts = [(float(x), float(v)) for x, v in o['stress_points']]
+    gpts, q, fw, lookups, c = wfm._family_g(spec, None)
+    w.check(fw, sol['fw'])
+    pm, pb = wfm.equivalent_membrane_bending(pts, t)
+    w.check(pm, sol['pm']*ss); w.check(pb, sol['pb']*ss)
+    ref_rec = wfm._reference(spec, pm, pb)
+    ref = w.check(ref_rec['sigma_ref'], rec['sigma_ref']*ss)
+    w.check(ref, trace_value(result, 'σref')*u['trace_stress_scale'])
+    lr = w.check(ref/sy, result['lr'])
+    rows = [('σ(x) entered as ' + str(len(pts)) + ' points (x/t, σ), piecewise linear, x from the cracked surface', ''),
+            ('P<sub>m</sub> = (1/t)∫σdx; P<sub>b</sub> = (6/t<sup>2</sup>)∫σ(t/2 − x)dx (exact per segment)', '9C.1/9C.2'),
+            ('P<sub>m</sub>, P<sub>b</sub> =', f'{fs(pm)}, {fs(pb)} {st}'),
+            (f"Reference stress {ref_rec['branch']}", ', '.join(ref_rec['equations'])),
+            ('σ<sub>ref</sub> =', f'{fs(ref)} {st}')]
+    w.add(step(6), eqs(f"Reference Stress Solution, {sol['clauses'][1]}", rows, sub=f"{sol['reference_method']} with the Equivalent P<sub>m</sub>, P<sub>b</sub> of σ(x)"),
+          step(7), lr_block(ref, sy, lr, st), step(8))
+    closed = lookups.get('closed_form_9b_3_6')
+    root = math.sqrt(math.pi*a/q)
+    kf = 1/math.sqrt(1000) if u['si'] else 1.0
+    recorded = {pt['position']: pt for pt in sol['points']}
+    engine_points = {pt['crack_front_point']: pt for pt in result['points']}
+    res_pts = profile_points(list(result['stress_profiles']['residual']['coefficients']))
+    sec_pts = profile_points(list(result['stress_profiles']['secondary']['coefficients']))
+    k_rows, r_rows = [], []
+    for name, g01 in gpts.items():
+        deepest = name == 'deepest'
+        P = 'Base' if deepest else 'Edge'
+        if closed is not None:
+            m = {k: closed[name][k] for k in ('m1', 'm2', 'm3')}
+            g0 = wfm.wf_integrate([(0.0, 1.0), (1.0, 1.0)], a, t, m, deepest)/root
+            g1 = wfm.wf_integrate([(0.0, 0.0), (1.0, 1.0)], a, t, m, deepest)/root/(a/t)
+        else:
+            g0, g1 = g01
+            m = wfm.wf_coefficients(g0, g1, q, deepest)
+        w.check(g0, recorded[name]['g0']); w.check(g1, recorded[name]['g1'])
+        for k in ('m1', 'm2', 'm3'):
+            w.check(m[k], recorded[name]['wf'][k])
+        kp = w.check(wfm.wf_integrate(pts, a, t, m, deepest)*fw*kf, engine_points[name]['kp']*u['k_scale'])
+        k_rows += [('__sub__', PLATE_POINT[name] + f' (reported as {P.lower()})'),
+                   (f"G<sub>0</sub> = {fr(g0)}, G<sub>1</sub> = {fr(g1)}; M<sub>1</sub>–M<sub>3</sub> = {fr(m['m1'])}, {fr(m['m2'])}, {fr(m['m3'])}",
+                    '9B.267–9B.269' if deepest else '9B.270–9B.272'),
+                   ('K<sub>I</sub><sup>P</sup> = f<sub>w</sub>∫<sub>0</sub><sup>a</sup>h(x,a)σ(x)dx, h = ' + ('[2/(2π(a − x))]<sup>1/2</sup>[1 + M<sub>1</sub>(1 − x/a)<sup>1/2</sup> + M<sub>2</sub>(1 − x/a) + M<sub>3</sub>(1 − x/a)<sup>3/2</sup>]' if deepest
+                     else '(πx)<sup>−1/2</sup>[1 + N<sub>1</sub>(x/a)<sup>1/2</sup> + N<sub>2</sub>(x/a) + N<sub>3</sub>(x/a)<sup>3/2</sup>]'), '9B.261–9B.263'),
+                   (f'K<sub>I</sub><sup>P-{P}</sup> (closed-form segment integrals, f<sub>w</sub> = {fr(fw)}) =', f'{fk(kp)} {K}')]
+        for key, pts_k, rec_k in (('R', res_pts, engine_points[name]['k_residual']), ('S', sec_pts, engine_points[name].get('k_secondary', 0))):
+            kv = w.check(wfm.wf_integrate(pts_k, a, t, m, deepest)*fw*kf, rec_k*u['k_scale'])
+            r_rows.append((f'K<sub>I</sub><sup>{key}-{P}</sup> = f<sub>w</sub>∫h(x,a)σ<sub>{key.lower()}</sub>(x)dx =', f'{fk(kv)} {K}'))
+    w.add(eqs(f"Stress Intensity Factor for Primary Stress, {sol['clauses'][0]} (9B.14 weight function)", k_rows, sub=f"{sol['method']} Arbitrary Stress Distribution"))
+    w.add(step(9), eqs('Stress Intensity Factors for Residual and Secondary Stress (the same weight function over the profiles)', r_rows))
+    return ({'base': ('a', a)} if len(gpts) == 1 else {'base': ('a', a), 'edge': ('c', c)}), lr, sy
+
+
 def derive_hole(request, result, u, w):
     """KPHTC1/KPHTC2 and KPHSC1/KPHSC2 with RPHTC1/RPHTC2/RPHSC1/RPHSC2 (a crack at a hole in a plate, 0.99.8): the closed-form factors
     re-evaluated from the record and checked against the stored values."""
@@ -2226,6 +2305,8 @@ def derive(request, result, basis=None):
             lengths, lr, sy = derive_nozzle(request, result, u, w)
         elif result.get('component_geometry') == 'embedded':
             lengths, lr, sy = derive_embedded(request, result, u, w)
+        elif result.get('component_geometry') == 'arbitrary':
+            lengths, lr, sy = derive_arbitrary(request, result, u, w)
         elif result.get('component_geometry') == 'hole':
             lengths, lr, sy = derive_hole(request, result, u, w)
         elif result.get('component_geometry') == 'plate':

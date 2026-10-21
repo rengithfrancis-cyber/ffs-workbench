@@ -22,6 +22,8 @@ from . import plate as plate_solution
 from .plate_engine import spec as plate_spec, validate_plate_selection
 from . import hole as hole_solution
 from .hole_engine import spec as hole_spec, validate_hole_selection
+from . import weight_function as wf_solution
+from .arbitrary_engine import spec as arbitrary_spec, validate_arbitrary_selection
 from . import embedded as embedded_solution
 from .embedded_engine import spec as embedded_spec, validate_embedded_selection
 from . import nozzle as nozzle_solution
@@ -158,6 +160,8 @@ def default_option_keys(request):
         keys.add('plate')
     if getattr(request, 'hole', None) is None:
         keys.add('hole')
+    if getattr(request, 'arbitrary', None) is None:
+        keys.add('arbitrary')
     if request.embedded is None:
         keys.add('embedded')
     if request.nozzle is None:
@@ -211,6 +215,17 @@ def evaluate_applicability(request, result=None):
                     ('crack_shape', 'Crack shape', ('full_circumference' if circ.shape == '360' else 'through_wall' if circ.shape == 'through_wall' else 'semi_elliptical') if circ else
                      'through_wall' if request.crack_type == 'through_wall' else
                      'infinite_length' if request.crack_length == 'infinite' else 'semi_elliptical')]
+    arb = request.arbitrary
+    if arb:                                                       # 0.99.9: the 9B.14 arbitrary-stress solutions
+        fam = arb.family
+        full = fam.endswith('infinite') or fam.endswith('360')
+        requirements = [r for r in requirements if r[0] not in ('component', 'crack_surface', 'orientation', 'crack_shape')]
+        requirements.append(('component', 'Component geometry', 'plate' if fam.startswith('plate') else 'sphere' if fam.startswith('sphere') else 'cylinder'))
+        requirements.append(('crack_shape', 'Crack shape', ('infinite_length' if fam in ('plate_infinite', 'cyl_long_infinite') else 'full_circumference') if full else 'semi_elliptical'))
+        if not fam.startswith('plate'):
+            requirements.append(('crack_surface', 'Crack surface', arb.surface))
+        if fam.startswith('cyl'):
+            requirements.append(('orientation', 'Crack orientation', 'circumferential' if fam.startswith('cyl_circ') else 'longitudinal'))
     hol = request.hole
     if hol:                                                       # 0.99.8: a crack at a hole in a plate (9B.4)
         tw = hol.shape in ('tc1', 'tc2')
@@ -383,6 +398,20 @@ def evaluate_applicability(request, result=None):
                 'Supplied 2021 Tables 9B.4/9B.5 and Eqs. 9B.72–9B.89')
         except (ValueError, OverflowError, ZeroDivisionError) as exc:
             add('coefficient_binding', 'Embedded-crack solution and domain', 'not_satisfied', str(exc), 'Supplied 2021 9B.3.7–9B.3.9 and 9C.3.7–9C.3.9')
+    elif arb is not None:                                            # 0.99.9 (EDR-H48): the 9B.14 arbitrary-stress solutions
+        add('geometry', 'Implemented weight-function geometry bounds', 'satisfied',
+            "The check below enforces the family's table ranges (t/Ri, a/t, a/c) without extrapolation, 0 < a < t and stress points spanning the wall; "
+            'full assessment eligibility remains open.', 'Supplied 2021 9B.14 and the family clauses (PDF 529–569)')
+        try:
+            validate_arbitrary_selection(request, example)
+            values = to_us(request.inputs)
+            resolve_properties(request, values, example['method'])
+            solved = wf_solution.weight_function(arbitrary_spec(request, values))
+            add('coefficient_binding', f"Weight-function solution ({solved['solution'].split(' / ')[0]}) and domain", 'satisfied',
+                f"{solved['solution']}, a/t = {solved['a_over_t']:.6g}" + (f", a/c = {solved['a_over_c']:.6g}" if solved['a_over_c'] is not None else '')
+                + '. Independent review remains.', f"Supplied 2021 {solved['clause']}")
+        except (ValueError, OverflowError, ZeroDivisionError) as exc:
+            add('coefficient_binding', 'Weight-function solution and domain', 'not_satisfied', str(exc), 'Supplied 2021 9B.14 and the family clauses')
     elif hol is not None:                                            # 0.99.8 (EDR-H47): a crack at a hole in a plate
         name = {'tc1': 'KPHTC1 closed form (Eqs. 9B.97–9B.102)', 'tc2': 'KPHTC2 closed form (Eqs. 9B.103–9B.108)', 'sc1': 'KPHSC1 (Eqs. 9B.109–9B.120)', 'sc2': 'KPHSC2 (Eqs. 9B.121–9B.156)'}[hol.shape]
         add('geometry', 'Implemented plate-with-hole crack geometry bounds', 'satisfied',
@@ -653,8 +682,9 @@ def level2_cross_reference(request):
         check('discontinuity_distance', 'Distance to major structural discontinuity · 9.2.2(e)(1)(v)', False,
               'The crack is at a hole in the plate, a major structural discontinuity (Lmsd = 0).')
         return {'rows': rows, 'state': summary_state(states)}
-    plate_like = request.plate is not None or (request.embedded is not None and request.embedded.component == 'plate')
-    infinite_embedded = request.embedded is not None and request.embedded.shape == 'infinite'
+    arb_family = request.arbitrary.family if request.arbitrary is not None else ''
+    plate_like = request.plate is not None or (request.embedded is not None and request.embedded.component == 'plate') or arb_family.startswith('plate')
+    infinite_embedded = (request.embedded is not None and request.embedded.shape == 'infinite') or arb_family in ('plate_infinite', 'cyl_long_infinite')
     if plate_like:
         infinite = (request.plate is not None and request.plate.shape == 'infinite') or infinite_embedded
         check('wall_thickness', 'Wall thickness at the flaw · 9.2.2(e)(1)(iii)', t < thickness_limit, f't = {t:.6g} {unit}; limit t < {thickness_limit:g} {unit}.')
@@ -670,7 +700,7 @@ def level2_cross_reference(request):
     if request.crack_length == 'infinite' or infinite_embedded:
         check('crack_length', 'Crack length · 9.2.2(e)(1)(iv)', False,
               f'Infinite-length crack (2c unbounded); limit 2c ≤ {length_limit:g} {unit}.')
-    elif (request.circumferential is not None and request.circumferential.shape == '360') or (request.sphere is not None and request.sphere.shape == '360'):
+    elif (request.circumferential is not None and request.circumferential.shape == '360') or (request.sphere is not None and request.sphere.shape == '360') or arb_family.endswith('360'):
         check('crack_length', 'Crack length · 9.2.2(e)(1)(iv)', False,
               f'360° circumferential crack (full circumference); limit 2c ≤ {length_limit:g} {unit}.')
     else:

@@ -48,6 +48,7 @@
           "sphere": null,
           "plate": null,
           "hole": null,
+          "arbitrary": null,
           "embedded": null,
           "nozzle": null,
           "bar": null,
@@ -139,6 +140,7 @@
           "sphere": null,
           "plate": null,
           "hole": null,
+          "arbitrary": null,
           "embedded": null,
           "nozzle": null,
           "bar": null,
@@ -230,6 +232,7 @@
           "sphere": null,
           "plate": null,
           "hole": null,
+          "arbitrary": null,
           "embedded": null,
           "nozzle": null,
           "bar": null,
@@ -277,7 +280,7 @@
       }
     ]
   },
-  "expected_study_hash": "c3e7ffa5f0e552f0399beee555dfb2ec6d2e01988f6fa26f5d18262dbb552b16",
+  "expected_study_hash": "0492f3a09a3a04d8b4c85eea915984e7ef4bef720744f9f9f3f3dee04267d73a",
   "project_id": null,
   "source_study_id": null,
   "idempotency_key": "7109b36f-f49c-49bc-8061-427963f1cba7"

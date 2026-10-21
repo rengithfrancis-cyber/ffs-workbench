@@ -82,8 +82,8 @@ PARTIAL = {
     '9B.14': ('backend/ffs/weight_function.py','Weight-function method: Eqs. 9B.261-9B.272 with closed-form piecewise-linear integration (EDR-C71); 9B.14.3 G2-G4 relations shared with the tabulated solutions.'),
     '9B.14.1': ('backend/ffs/weight_function.py','Eqs. 9B.261-9B.263.'), '9B.14.2': ('backend/ffs/weight_function.py','Eqs. 9B.264-9B.272.'),
     '9B.14.3': ('backend/ffs/weight_function.py; backend/ffs/circumferential.py','Eqs. 9B.273-9B.280 (the g2_g4 helper and the polynomial solutions).'),
-    '9B.14.5': ('backend/ffs/weight_function.py','The recommended use for arbitrary distributions: the eight ...3 solutions below.'),
-    '9B.3.3': ('backend/ffs/weight_function.py','KPSCL2 via 9B.14 with Table 9B.2 G0/G1, as a stateless tool.'),
+    '9B.14.5': ('backend/ffs/weight_function.py','The recommended use for arbitrary distributions: the eight ...3 solutions below, as a tool and, since 0.99.9, as assessment routes (EDR-H48).'),
+    '9B.3.3': ('backend/ffs/weight_function.py','KPSCL2 via 9B.14 with Table 9B.2 G0/G1, as a tool and in saved assessments (0.99.9).'),
     '9B.3.6': ('backend/ffs/weight_function.py','KPSCE3 via 9B.14 with Table 9B.12 at t/Ri = 0 and fw per Eq. 9B.48.'),
     '9B.5.6': ('backend/ffs/weight_function.py','KCSCLL3 via 9B.14 with Table 9B.10 (inside surface).'),
     '9B.5.9': ('backend/ffs/weight_function.py','KCSCCL3 via 9B.14 with Table 9B.11.'),
@@ -447,7 +447,7 @@ def main():
             elif identifier in ['KPECL','RPECL','KPECE1','RPECE1','KPECE2','RPECE2','KCECLL','RCECLL','KCECCL','RCECCL','KCECLE','RCECLE','KCECCE','RCECCE','KSECCL','RSECCL','KSECCE','RSECCE']:
                 row.update(implementation_status='partial',implementation_files=['backend/ffs/embedded.py'],remaining='Stateless calculator (Tables 9B.4/9B.5 and the KPECE1 closed form with the Eq. 9B.86 sign reading of EDR-A19; points A, B and C; reversed field for d1/t > 0.5; Eq. 9C.35 with the nearer-surface ligament; cylinders and spheres via the plate solution with fw = 1, Ri/t >= 5). Checked by mirror symmetry and KPECE1 versus KPECE2; no published worked example. In saved assessments, reports and studies since 0.50.0 (backend/ffs/embedded_engine.py, EDR-C52); remaining-life growth of an embedded crack and the weight-function forms remain.')
             elif identifier in ['KPSCL2','RPSCL2','KPSCE3','RPSCE3','KCSCLL3','RCSCLL3','KCSCCL3','RCSCCL3','KCSCLE3','RCSCLE3','KCSCCE3','RCSCCE3','KSSCCL3','RSSCCL3','KSSCCE3','RSSCCE3']:
-                row.update(implementation_status='partial',implementation_files=['backend/ffs/weight_function.py'],remaining='Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders inside-surface only (EDR-C73). Not in the saved-assessment engine; no published worked example.')
+                row.update(implementation_status='partial',implementation_files=['backend/ffs/weight_function.py'],remaining='Stateless calculator (9B.14 weight function with closed-form piecewise-linear integration; the family reference stress with Pm/Pb from Eqs. 9C.1/9C.2). Uniform and linear identities exact; quartic matches the polynomial calculators (method-difference bounds for the tabulated-G2-G4 families recorded, EDR-C72). Longitudinal cylinders both surfaces since 0.98.9. In saved assessments, reports, studies and templates through the arbitrary block since 0.99.9 (residual and secondary profiles integrated through the same weight function, EDR-H48); no published worked example.')
             elif identifier in ['KPHTC1','RPHTC1','KPHTC2','RPHTC2','KPHSC1','RPHSC1','KPHSC2','RPHSC2']:
                 row.update(implementation_status='partial',implementation_files=['backend/ffs/hole.py'],remaining='Stateless calculator (through-wall Bowie-type fits with the biaxiality ratio B; bore surface and corner cracks with the hole g factors, fw per Eq. 9B.117 and the one-crack factor 9B.120 per EDR-C75; paired 9C.4 reference stresses; FAD per point). Checked against the 1.12·Kt bore limits, the remote asymptotes and the Newman-Raju M1-M3 pedigree; no published worked example. Not in the saved-assessment engine.')
             elif identifier in ['KFWSCE1','RFWSCE1']:
@@ -616,7 +616,7 @@ def main():
                    'kinds':dict(Counter(r['kind'] for r in entries if r['area']==area)),
                    'statuses':dict(Counter(r['implementation_status'] for r in entries if r['area']==area)),
                    'coverage_modes':dict(Counter(r['coverage_mode'] for r in entries if r['area']==area and r['coverage_mode']))} for area,bounds in AREAS.items()}
-    document={'id':'api-579-2021-part9-af-coverage','version':'2.0.6','application_version':'0.99.8','engine_version':'0.48.0',
+    document={'id':'api-579-2021-part9-af-coverage','version':'2.0.7','application_version':'0.99.9','engine_version':'0.49.0',
               'source':{'filename':PDF.name,'sha256':SOURCE_HASH,'pdf_pages':1478,'publication_status':'unverified','owner_response':'Publication status unknown'},
               'scope':'All Part 9 and Annexes 9A–9F; mandatory dependencies are tracked, not silently excluded.',
               'inventory_status':'annexes_9a_to_9f_mapped_pending_independent_review_part_9_mapping_in_progress',

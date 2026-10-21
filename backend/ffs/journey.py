@@ -23,7 +23,7 @@ STEPS = [
      'help': 'Optional: applicability conditions, load cases, leak-before-break (9E), remaining life (9F, 9.5.1), studies, the report.'},
 ]
 STEP_IDS = [s['id'] for s in STEPS]
-ROUTE_BLOCKS = ('fillet', 'ring', 'bar', 'nozzle', 'embedded', 'plate', 'sphere', 'circumferential', 'hole')
+ROUTE_BLOCKS = ('fillet', 'ring', 'bar', 'nozzle', 'embedded', 'plate', 'sphere', 'circumferential', 'hole', 'arbitrary')
 GEOMETRY_KEYS = {'inside_radius', 'thickness', 'depth', 'half_length', 'weld_toe_radius', 'weld_angle_degrees', 'attachment_length', 'ring_area',
                  'nozzle_thickness', 'nozzle_diameter', 'd1', 'half_width', 'restraint', 'cracks', 'shape', 'component', 'orientation', 'shell', 'surface'}
 INPUT_STEPS = {'inside_radius': 'geometry', 'thickness': 'geometry', 'depth': 'geometry', 'half_length': 'geometry', 'pressure': 'loads',
