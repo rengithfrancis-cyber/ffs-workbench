@@ -27,8 +27,8 @@ from backend.ffs.request_check import GROUPS, NAMES, TABS  # noqa: E402
 from backend.ffs.solution_guide import guide, route_of  # noqa: E402
 
 OUT = ROOT/'backend'/'ffs'/'data'/'samples.json'
-ROUTE_BLOCKS = ('circumferential', 'sphere', 'plate', 'embedded', 'nozzle', 'bar', 'ring', 'fillet')
-DECLARATION = {'component': ['cylinder', 'sphere', 'plate', 'nozzle', 'bar', 'bolt', 'ring_stiffened_cylinder', 'fillet_tee_joint'],
+ROUTE_BLOCKS = ('circumferential', 'sphere', 'plate', 'embedded', 'nozzle', 'bar', 'ring', 'fillet', 'hole')
+DECLARATION = {'component': ['cylinder', 'sphere', 'plate', 'nozzle', 'bar', 'bolt', 'ring_stiffened_cylinder', 'fillet_tee_joint', 'plate_with_hole'],
                'crack': ['surface', 'through_wall', 'embedded', 'corner'], 'orientation': ['longitudinal', 'circumferential'],
                'extent': ['finite', 'full'], 'surface': ['inside', 'outside'],
                'loading': ['pressure', 'membrane_bending', 'polynomial', 'force_moment'],

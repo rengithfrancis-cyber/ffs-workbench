@@ -1235,7 +1235,7 @@ class CharacterizationPreview(BaseModel):
 class ApplicabilityDeclarations(BaseModel):
     model_config = ConfigDict(extra='forbid')
     assessment_level: Literal['unknown', 'level_2', 'other'] = 'unknown'
-    component: Literal['unknown', 'cylinder', 'sphere', 'plate', 'nozzle', 'bar', 'bolt', 'ring_stiffened', 'fillet_tee', 'other'] = 'unknown'
+    component: Literal['unknown', 'cylinder', 'sphere', 'plate', 'nozzle', 'bar', 'bolt', 'ring_stiffened', 'fillet_tee', 'plate_with_hole', 'other'] = 'unknown'
     crack_surface: Literal['unknown', 'inside', 'outside', 'through_wall', 'embedded', 'corner'] = 'unknown'
     orientation: Literal['unknown', 'longitudinal', 'circumferential', 'other'] = 'unknown'
     crack_shape: Literal['unknown', 'semi_elliptical', 'infinite_length', 'full_circumference', 'elliptical', 'quarter_circular', 'straight_front', 'semi_circular', 'through_wall', 'other'] = 'unknown'
@@ -1755,6 +1755,40 @@ class PlateRequest(BaseModel):
             raise ValueError('Membrane and bending stresses apply to the membrane/bending form only.')
         if self.shape == 'infinite' and self.half_width is not None:
             raise ValueError('The infinite-length plate crack has no finite-width correction.')
+        return self
+
+
+class HoleOptions(BaseModel):
+    """A crack at a circular hole in a plate in a saved assessment (9B.4 with 9C.4; 0.99.8, EDR-H47).
+
+    The plate thickness, the crack depth a (surface and corner cracks) and the crack half-length c (the crack length from the hole edge
+    for the through-wall solutions) come from the assessment inputs; the hole radius Rh, the plate half-width W (omit for a wide plate),
+    the biaxiality ratio B (through-wall solutions, Figures 9B.7(b)/9B.8(b)) and the stresses are entered here in the assessment's
+    units. Residual and secondary profiles enter through their membrane equivalents (Eq. 9B.4) via the membrane factor (EDR-C76). The
+    assessment's inside radius and pressure are not used. σb is positive in tension at the cracked surface."""
+    model_config = ConfigDict(extra='forbid')
+    shape: Literal['tc1', 'tc2', 'sc1', 'sc2'] = 'sc2'      # KPHTC1 single edge, KPHTC2 double edge, KPHSC1 bore surface, KPHSC2 corner
+    cracks: Literal['one', 'two'] = 'two'
+    hole_radius: Positive
+    half_width: Positive | None = None
+    biaxiality: Number = 0.0
+    membrane_stress: Number = 0.0
+    bending_stress: Number = 0.0
+    crack_face_pressure: Nonnegative = 0.0
+    stress_source: SourceNote
+
+    @model_validator(mode='after')
+    def consistent(self):
+        if self.shape == 'tc1' and self.cracks != 'one':
+            raise ValueError('KPHTC1 is the single-edge-crack solution: one crack.')
+        if self.shape == 'tc2' and self.cracks != 'two':
+            raise ValueError('KPHTC2 is the double-edge-crack solution: two symmetric cracks.')
+        if self.shape in ('tc1', 'tc2') and self.half_width is not None:
+            raise ValueError('The through-wall solutions (Eqs. 9B.98–9B.108) are infinite-plate fits; leave the half-width W blank.')
+        if self.shape == 'sc1' and self.bending_stress:
+            raise ValueError('KPHSC1 is a membrane-stress solution (Eq. 9B.109); the bending stress applies to the corner crack (KPHSC2).')
+        if self.shape in ('sc1', 'sc2') and self.biaxiality:
+            raise ValueError('The biaxiality ratio B belongs to the through-wall solutions (Figures 9B.7(b)/9B.8(b)).')
         return self
 
 
@@ -2294,6 +2328,7 @@ class CalculationRequest(BaseModel):
     remaining_life: RemainingLifeOptions | None = None
     sphere: SphereOptions | None = None
     plate: PlateOptions | None = None
+    hole: HoleOptions | None = None            # 0.99.8: a crack at a hole in a plate (9B.4/9C.4)
     embedded: EmbeddedOptions | None = None
     nozzle: NozzleOptions | None = None
     bar: BarOptions | None = None

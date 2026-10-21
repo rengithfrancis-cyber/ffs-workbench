@@ -584,6 +584,30 @@ def calculation_evidence(request, result):
             *[(key, number(value) + (' '+su if key in ('pm', 'pb', 'sigma_ref') else '')) for key, value in reference.items()
               if isinstance(value, (int, float)) and not isinstance(value, bool)],
             ('Calculator version', solution.get('calculator_version', ''))])
+    elif provider and provider['mode'] == 'hole_solution':            # 0.99.8: a crack at a hole in a plate
+        solution = result.get('hole_solution', {})
+        reference = solution.get('reference_stress', {})
+        su = solution.get('stress_unit', '')
+        provider_html = '<h2>Crack at a hole in a plate</h2>'+table(('Field', 'Recorded value'), [
+            ('Method', f"{solution.get('method', '')} / {solution.get('reference_method', '')}"),
+            ('Solution / cracks', f"{solution.get('shape', '')} / {solution.get('cracks', '')}"),
+            ('Closed-form factors', provider['table']), ('Source', provider['source']), ('Verification', provider['verification']),
+            ('Hole radius Rh', number(solution.get('hole_radius', 0)) + ' ' + solution.get('length_unit', '')),
+            ('Plate half-width W', number(solution['half_width']) + ' ' + solution.get('length_unit', '') if solution.get('half_width') else 'wide plate (fw = 1)'),
+            ('Biaxiality ratio B', number(solution.get('biaxiality', 0))),
+            *[(key, number(value)) for key, value in provider['geometry'].items()],
+            *([('Q (Eqs. 9B.15/9B.16)', number(solution['q']))] if solution.get('q') is not None else []),
+            ('Residual / secondary membrane equivalents', number(solution.get('residual_membrane', 0)) + ' / ' + number(solution.get('secondary_membrane', 0)) + ' ' + su)])
+        provider_html += '<h3>Crack-front points</h3>'+table(('Point', 'Factors', 'KP', 'KR', 'KS'), [
+            (pt['position'], ', '.join(f'{k} {number(v)}' for k, v in pt['factors'].items() if isinstance(v, (int, float))), number(pt['kp']), number(pt['k_residual']), number(pt.get('k_secondary', 0)))
+            for pt in solution.get('points', [])], numeric_columns=(2, 3, 4), class_name='coefficient-lookup-table')
+        provider_html += f"<p>K in {text(solution.get('k_unit', ''))}.</p>"
+        provider_html += '<h3>Paired reference stress</h3>'+table(('Field', 'Recorded value'), [
+            ('Stress-intensity equation', 'Eq. '+solution.get('k_equation', '')), ('Reference-stress branch', reference.get('branch', '')),
+            ('Equations', ', '.join(reference.get('equations', []))),
+            *[(key, number(value) + (' '+su if key in ('pm', 'pb', 'sigma_ref') else '')) for key, value in reference.items()
+              if isinstance(value, (int, float)) and not isinstance(value, bool)],
+            ('Calculator version', solution.get('calculator_version', ''))])
     elif provider and provider['mode'] == 'sphere_tables':
         solution = result.get('sphere_solution', {})
         reference = solution.get('reference_stress', {})

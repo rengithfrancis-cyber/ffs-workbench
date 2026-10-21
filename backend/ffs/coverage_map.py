@@ -280,16 +280,16 @@ _PH = ['backend/ffs/hole.py']
 _PH_REVIEW = 'Independent review of the implementation remains.'
 declare('clause', ['9B.4', '9C.4'], 'guidance', _PH, ['tests/test_hole_coverage.py::HoleLimitsTests::test_api_lists_limits'],
         'The four hole solutions (two through-wall, a bore surface crack and a corner crack) with their reference stresses as a tool. ' + _PH_REVIEW)
-declare('clause', ['9B.4.1', '9B.4.1.1', '9B.4.2', '9B.4.2.1'], 'calculation', _PH, ['tests/test_hole.py::ThroughWallTest::test_bowie_limits_and_k_by_hand'],
+declare('clause', ['9B.4.1', '9B.4.1.1', '9B.4.2', '9B.4.2.1'], 'calculation', _PH, ['tests/test_hole_route.py::HoleRouteTests::test_the_route_reproduces_the_hole_calculator', 'tests/test_hole.py::ThroughWallTest::test_bowie_limits_and_k_by_hand'],
         'KPHTC1/KPHTC2, Eqs. 9B.97–9B.108 (Bowie-type F1, F2 with the biaxiality ratio B; the 0.4·rational bending factor). ' + _PH_REVIEW)
 declare('clause', ['9B.4.1.2', '9B.4.2.2'], 'rule_check', _PH, ['tests/test_hole_coverage.py::HoleLimitsTests::test_through_wall_limits', 'tests/test_hole.py::ThroughWallTest::test_tc_refusals'],
         'ζ ≥ 0 evaluated; "Rh ≪ plate width" recorded as the infinite-plate basis (W refused); B per Figures 9B.7(b)/9B.8(b); the stress basis stated. ' + _PH_REVIEW)
-declare('clause', ['9B.4.3', '9B.4.3.1'], 'calculation', _PH, ['tests/test_hole.py::SurfaceCrackTest::test_sc1_by_hand_and_bore_concentration'],
+declare('clause', ['9B.4.3', '9B.4.3.1'], 'calculation', _PH, ['tests/test_hole_route.py::HoleRouteTests::test_the_route_reproduces_the_hole_calculator', 'tests/test_hole.py::SurfaceCrackTest::test_sc1_by_hand_and_bore_concentration'],
         'KPHSC1, Eqs. 9B.109–9B.119 (membrane; bore concentration g2 and fw per Eq. 9B.117). ' + _PH_REVIEW)
 declare('clause', ['9B.4.3.2', '9B.4.4.2'], 'rule_check', _PH, ['tests/test_hole_coverage.py::HoleLimitsTests::test_surface_and_corner_limits', 'tests/test_hole.py::SurfaceCrackTest::test_sc_refusals',
                                                           'tests/test_hole.py::SurfaceCrackTest::test_one_crack_finite_width_n_convention'],
         'Limits refused beyond and listed with every result (a/t, a/c, Rh/t, (Rh + c)/W, φ); the one-crack estimate (Eq. 9B.120, EDR-C75) and the stress basis. ' + _PH_REVIEW)
-declare('clause', ['9B.4.4', '9B.4.4.1'], 'calculation', _PH, ['tests/test_hole.py::SurfaceCrackTest::test_sc2_newman_raju_pedigree_and_h'],
+declare('clause', ['9B.4.4', '9B.4.4.1'], 'calculation', _PH, ['tests/test_hole_route.py::HoleRouteTests::test_the_route_reproduces_the_hole_calculator', 'tests/test_hole.py::SurfaceCrackTest::test_sc2_newman_raju_pedigree_and_h'],
         'KPHSC2, Eqs. 9B.121–9B.156 (membrane and bending, Mb = Mm(μ)·H). ' + _PH_REVIEW)
 declare('clause', ['9C.4.1', '9C.4.1.1', '9C.4.1.2', '9C.4.2', '9C.4.2.1', '9C.4.2.2', '9C.4.4', '9C.4.4.1', '9C.4.4.2'], 'calculation', _PH,
         ['tests/test_hole.py::ThroughWallTest::test_bowie_limits_and_k_by_hand', 'tests/test_hole.py::SurfaceCrackTest::test_sc2_reference_section_boundary'],

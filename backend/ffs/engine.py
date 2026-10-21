@@ -29,6 +29,8 @@ from . import sphere as sphere_solution
 from .sphere_engine import secondary_k as sphere_secondary_k, spec as sphere_spec, validate_sphere_selection
 from . import plate as plate_solution
 from .plate_engine import secondary_k as plate_secondary_k, spec as plate_spec, validate_plate_selection
+from . import hole as hole_solution
+from .hole_engine import spec as hole_spec, validate_hole_selection
 from . import embedded as embedded_solution
 from .embedded_engine import spec as embedded_spec, validate_embedded_selection
 from . import nozzle as nozzle_solution
@@ -271,6 +273,7 @@ def _calculate(request: CalculationRequest):
     validate_circumferential_selection(request, example)
     validate_sphere_selection(request, example)
     validate_plate_selection(request, example)
+    validate_hole_selection(request, example)
     validate_embedded_selection(request, example)
     validate_nozzle_selection(request, example)
     validate_bar_selection(request, example)
@@ -287,6 +290,8 @@ def _calculate(request: CalculationRequest):
         return _calculate_nozzle(request, example, values, material, profiles, property_warnings)
     if request.embedded is not None:
         return _calculate_embedded(request, example, values, material, profiles, property_warnings)
+    if request.hole is not None:                                      # 0.99.8 (EDR-H47): a crack at a hole in a plate
+        return _calculate_hole(request, example, values, material, profiles, property_warnings)
     if request.plate is not None:
         return _calculate_plate(request, example, values, material, profiles, property_warnings)
     if request.sphere is not None:
@@ -1203,6 +1208,114 @@ def _calculate_sphere(request, example, values, material, profiles, property_war
 
 
 PLATE_POSITIONS = {'tip': ('base', None, 'crack_tip'), 'deepest': ('base', 90, 'deepest_point'), 'surface': ('edge', 0, 'surface_point')}
+
+
+def _calculate_hole(request, example, values, material, profiles, property_warnings):
+    """KPHTC1/KPHTC2 (through-wall) or KPHSC1/KPHSC2 (surface, corner) with RPHTC1/RPHTC2/RPHSC1/RPHSC2 at a hole in a plate (9B.4/9C.4), by
+    the plate-with-hole calculator in the assessment's units (0.99.8, EDR-H47)."""
+    si = request.inputs.unit_system == 'SI'
+    option = request.hole
+    through = option.shape in ('tc1', 'tc2')
+    sp = hole_spec(request, values)
+    solved = hole_solution.hole(sp)
+    reference = solved['reference_stress']
+    k_display = 1.0 if si else 0.001
+    factor = MPA_ROOT_M_PER_PSI_ROOT_IN if si else 0.001
+    length_us = 1/25.4 if si else 1.0
+    points = []
+    for pt in solved['points']:
+        position, angle, location = PLATE_POSITIONS[pt['position']]
+        f = pt['factors']
+        gi = [f['mm'], f['mb']] if 'mb' in f else [f['mm']]
+        points.append({'position': position, 'angle': angle, 'location': location, 'crack_front_point': pt['position'],
+                       'fad_length': pt['fad_length']*length_us, 'gi': gi,
+                       'kp': pt['kp']*k_display, 'k_residual': pt['k_residual']*k_display, 'k_secondary': pt['k_secondary']*k_display,
+                       'k_sr': (pt['k_residual'] + pt['k_secondary'])*k_display})
+    lr = solved['lr']
+    method, reference_method = solved['solution'].split(' / ')
+    stress_unit = solved['stress_unit']
+    trace_scale = 1.0 if si else 0.001
+    k_unit = 'MPa√m' if si else 'ksi√in'
+    loading = {'surface': 'through_wall' if through else 'plate_surface', 'component': 'plate_with_hole', 'stress_coordinate': 'crack_surface_x_over_t',
+               'crack_face_pressure': option.crack_face_pressure, 'pressure_unit': stress_unit, 'equation': solved['k_equation'],
+               'description': (f"Crack at a hole in a plate: Eq. {solved['k_equation']} with the entered membrane" + ('' if option.shape == 'sc1' else ' and bending')
+                               + ' stress' + (f' and biaxiality ratio B = {option.biaxiality:g}' if through else '')
+                               + (f' and crack-face pressure {option.crack_face_pressure:g} {stress_unit}' if option.crack_face_pressure else '')
+                               + f"; hole radius Rh = {option.hole_radius:g} {solved['length_unit']}"
+                               + (f", plate half-width W = {option.half_width:g} {solved['length_unit']}" if option.half_width else ', wide plate (fw = 1)')
+                               + f"; {'two symmetric cracks' if option.cracks == 'two' else 'one crack (Eq. 9B.120 estimate)'}."
+                               + ' Residual and secondary profiles enter through their membrane equivalents (Eq. 9B.4, EDR-C76). The assessment inside radius and pressure and the template hoop polynomial are not used.')}
+    trace = [{'name': 'Hole radius / thickness', 'symbol': 'Rh/t', 'value': solved['rh_over_t'], 'unit': 'ratio', 'reference': '9B.4.x.2 limits'}]
+    if through:
+        trace.append({'name': 'Crack length / hole radius', 'symbol': 'ζ', 'value': solved['zeta'], 'unit': 'ratio', 'reference': 'Eqs. 9B.102/9B.108, c/Rh'})
+    else:
+        trace += [{'name': 'Relative crack depth', 'symbol': 'a/t', 'value': solved['a_over_t'], 'unit': 'ratio', 'reference': 'Geometry'},
+                  {'name': 'Aspect ratio', 'symbol': 'a/c', 'value': solved['a_over_c'], 'unit': 'ratio', 'reference': 'Geometry'},
+                  {'name': 'Shape factor', 'symbol': 'Q', 'value': solved['q'], 'unit': 'ratio', 'reference': 'Eqs. 9B.15/9B.16'}]
+    trace += [{'name': 'Primary membrane stress', 'symbol': 'Pm', 'value': reference['pm']*trace_scale, 'unit': 'MPa' if si else 'ksi', 'reference': 'σm (9B.4.x.2, strength of materials)'},
+              {'name': 'Primary bending stress', 'symbol': 'Pb', 'value': reference['pb']*trace_scale, 'unit': 'MPa' if si else 'ksi', 'reference': 'σb' if 'mb' in solved['points'][0]['factors'] else '0 (membrane solution)'},
+              {'name': 'Reference-stress α', 'symbol': 'α', 'value': reference['alpha'], 'unit': 'ratio', 'reference': reference['equations'][-1]},
+              {'name': 'Reference stress', 'symbol': 'σref', 'value': reference['sigma_ref']*trace_scale, 'unit': 'MPa' if si else 'ksi', 'reference': reference['equations'][0] + f' ({reference_method})'},
+              {'name': 'Load ratio', 'symbol': 'Lr', 'value': lr, 'unit': 'ratio', 'reference': 'σref / σys'},
+              {'name': 'Resolved fracture toughness', 'symbol': 'Kmat', 'value': values['toughness']*factor, 'unit': k_unit, 'reference': material.get('equation', material['source'])}]
+    tables = {'tc1': 'closed-form Eqs. 9B.97–9B.102 (F1, F2 by ζ; Mb)', 'tc2': 'closed-form Eqs. 9B.103–9B.108', 'sc1': 'closed-form Eqs. 9B.109–9B.120',
+              'sc2': 'closed-form Eqs. 9B.121–9B.156 (Mm, Mb = Mm(μ)·H)'}[option.shape]
+    provenance = {'mode': 'hole_solution', 'method': method, 'surface': 'through' if through else 'plate_surface', 'table': tables,
+                  'source': f'Supplied API 579-1/ASME FFS-1:2021 9B.4 {tables}; project choices EDR-C75/C76/C82; publication status unverified.',
+                  'verification': 'transcribed_pending_review', 'entered_by': 'Automatic',
+                  'geometry': {k: v for k, v in (('rh_over_t', solved['rh_over_t']), ('zeta', solved['zeta']), ('a_over_t', solved['a_over_t']), ('a_over_c', solved['a_over_c'])) if v is not None},
+                  'table_lookup': {}}
+    clauses = {'tc1': ('9B.4.1', '9C.4.1'), 'tc2': ('9B.4.2', '9C.4.2'), 'sc1': ('9B.4.3', '9C.4.3'), 'sc2': ('9B.4.4', '9C.4.4')}[option.shape]
+    solution = {'method': method, 'reference_method': reference_method, 'shape': option.shape, 'cracks': option.cracks, 'hole_radius': option.hole_radius,
+                'half_width': option.half_width, 'biaxiality': option.biaxiality, 'k_equation': solved['k_equation'], 'q': solved['q'], 'zeta': solved['zeta'],
+                'rh_over_t': solved['rh_over_t'], 'a_over_t': solved['a_over_t'], 'a_over_c': solved['a_over_c'],
+                'reference_stress': {**reference, 'stress_unit': stress_unit, **{k: reference[k]*trace_scale for k in ('pm', 'pb', 'sigma_ref') if k in reference}},
+                'residual_membrane': sp.residual_stress*trace_scale, 'secondary_membrane': sp.secondary_stress*trace_scale, 'lr': lr, 'stress_unit': stress_unit,
+                'length_unit': solved['length_unit'], 'k_unit': solved['k_unit'],
+                'points': [{'position': pt['position'], 'factors': pt['factors'], 'kp': pt['kp'], 'k_residual': pt['k_residual'], 'k_secondary': pt['k_secondary']} for pt in solved['points']],
+                'notes': solved['notes'], 'limits': solved['limits'], 'clauses': list(clauses), 'calculator_version': hole_solution.CALCULATOR_VERSION}
+    payload = {'request': request_record(request), 'engine_version': ENGINE_VERSION, 'standard': STANDARD, 'edition': EDITION,
+               'coefficients': {k: v for k, v in provenance.items() if k != 'table_lookup'}, 'material': material,
+               'stress_profiles': profiles, 'primary_loading': loading, 'hole_solution': solution}
+    result = {
+        'status': 'partial', 'disposition': 'not_evaluated', 'engine_version': ENGINE_VERSION, 'standard': STANDARD, 'edition': EDITION,
+        'points': points, 'trace': trace, 'lr': lr, 'sif_unit': k_unit,
+        'source': (f'Crack at a hole in a plate {method}/{reference_method}: supplied API 579-1/ASME FFS-1:2021 {clauses[0]} and {clauses[1]} '
+                   f"(PDF {', '.join(str(p) for p in solved['source_pdf_pages'])}). Starting input template: {example['source']}"),
+        'coefficient_source': provenance['source'], 'coefficient_provenance': provenance, 'method': method, 'component_geometry': 'hole',
+        'reference_stress_basis': f"{reference_method}: Eqs. {', '.join(reference['equations'])}.",
+        'primary_loading': loading, 'material': material, 'stress_profiles': profiles, 'hole_solution': solution,
+        'resolved_inputs_us': {'toughness': values['toughness'], 'residual_profile': values['residual_profile'], 'secondary_profile': values['secondary_profile']},
+        'limitations': [
+            ('Through-wall crack at a hole: one crack-tip value (base); the entered depth a is not used; c is the crack length from the hole edge.' if through else
+             'Surface or corner crack at a hole: deepest point (base) and surface point (edge); c is the crack half-length (quarter length for the corner crack).'),
+            loading['description'],
+            'The stresses σm and σb are strength-of-materials values for the uncracked plate (9B.4.x.2); the workbench does not compute them. Residual and secondary '
+            'profiles are reduced to their membrane equivalents and applied through the membrane factor (EDR-C76).',
+            'The hole is a major structural discontinuity for the Level 2 limits of 9.2.2(e)(1)(v). No published worked example exists for these solutions; '
+            'checks use the Bowie limits and the printed forms (EDR-C75/C82).',
+            'Code applicability and final FFS acceptance are not established.',
+        ] + property_warnings,
+    }
+    characterization = characterization_record(request)
+    if characterization is not None:
+        result['characterization'] = characterization
+    if request.fad is not None:
+        result['fad'] = evaluate_fad(request, example, values, points, lr, factor)
+        payload['resolved_interaction'] = [{'position': p['position'], 'xi': p['xi'], 'source': p['xi_source']}
+                                          | ({'lookup': p['xi_lookup']} if 'xi_lookup' in p else {})
+                                          for p in result['fad']['points']]
+        if request.fad.interaction_mode == 'table_9_3':
+            result['limitations'].append('Automatic ξ uses Table 9.3 from the supplied copy with unverified publication status. '
+                                        'Bilinear interpolation is an explicit implementation choice pending independent review.')
+        if not result['fad']['complete']:
+            result['limitations'].append('The FAD calculation is incomplete: see the missing interaction inputs for each point.')
+    else:
+        result['limitations'].append('Current-input FAD calculation was not requested.')
+    result['applicability'] = evaluate_applicability(request, result)
+    payload['applicability'] = result['applicability']
+    result['input_hash'] = hashlib.sha256(json.dumps(payload, sort_keys=True, allow_nan=False).encode()).hexdigest()
+    return result
 
 
 def _calculate_plate(request, example, values, material, profiles, property_warnings):

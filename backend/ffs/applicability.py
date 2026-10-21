@@ -20,6 +20,8 @@ from . import sphere as sphere_solution
 from .sphere_engine import spec as sphere_spec, validate_sphere_selection
 from . import plate as plate_solution
 from .plate_engine import spec as plate_spec, validate_plate_selection
+from . import hole as hole_solution
+from .hole_engine import spec as hole_spec, validate_hole_selection
 from . import embedded as embedded_solution
 from .embedded_engine import spec as embedded_spec, validate_embedded_selection
 from . import nozzle as nozzle_solution
@@ -39,7 +41,7 @@ DECLARATION_FIELDS = [
     {'id': 'assessment_level', 'title': 'Assessment level', 'supported': 'level_2',
      'choices': [('unknown', 'Not established'), ('level_2', 'Level 2'), ('other', 'Other level')]},
     {'id': 'component', 'title': 'Component geometry', 'supported': 'cylinder',
-     'choices': [('unknown', 'Not established'), ('cylinder', 'Cylinder'), ('sphere', 'Sphere'), ('plate', 'Flat plate'), ('nozzle', 'Nozzle (inside corner)'), ('bar', 'Round bar'), ('bolt', 'Bolt'), ('ring_stiffened', 'Ring-stiffened cylinder'), ('fillet_tee', 'Fillet-welded tee joint'), ('other', 'Other geometry')]},
+     'choices': [('unknown', 'Not established'), ('cylinder', 'Cylinder'), ('sphere', 'Sphere'), ('plate', 'Flat plate'), ('nozzle', 'Nozzle (inside corner)'), ('bar', 'Round bar'), ('bolt', 'Bolt'), ('ring_stiffened', 'Ring-stiffened cylinder'), ('fillet_tee', 'Fillet-welded tee joint'), ('plate_with_hole', 'Plate with a hole'), ('other', 'Other geometry')]},
     {'id': 'crack_surface', 'title': 'Crack surface', 'supported_by_example': True,
      'choices': [('unknown', 'Not established'), ('inside', 'Inside surface'), ('outside', 'Outside surface'), ('through_wall', 'Through wall'), ('embedded', 'Embedded'), ('corner', 'Inside corner (nozzle)')]},
     {'id': 'orientation', 'title': 'Crack orientation', 'supported': 'longitudinal',
@@ -154,6 +156,8 @@ def default_option_keys(request):
         keys.add('sphere')
     if request.plate is None:
         keys.add('plate')
+    if getattr(request, 'hole', None) is None:
+        keys.add('hole')
     if request.embedded is None:
         keys.add('embedded')
     if request.nozzle is None:
@@ -207,6 +211,12 @@ def evaluate_applicability(request, result=None):
                     ('crack_shape', 'Crack shape', ('full_circumference' if circ.shape == '360' else 'through_wall' if circ.shape == 'through_wall' else 'semi_elliptical') if circ else
                      'through_wall' if request.crack_type == 'through_wall' else
                      'infinite_length' if request.crack_length == 'infinite' else 'semi_elliptical')]
+    hol = request.hole
+    if hol:                                                       # 0.99.8: a crack at a hole in a plate (9B.4)
+        tw = hol.shape in ('tc1', 'tc2')
+        requirements = [r for r in requirements if r[0] not in ('component', 'crack_surface', 'orientation', 'crack_shape')]
+        requirements += [('component', 'Component geometry', 'plate_with_hole'), ('crack_surface', 'Crack surface', 'through_wall' if tw else 'outside'),
+                         ('crack_shape', 'Crack shape', 'through_wall' if tw else 'semi_elliptical')]
     if sph:
         tw = sph.shape == 'through_wall'
         requirements = [r for r in requirements if r[0] not in ('crack_surface', 'orientation', 'crack_shape')]
@@ -373,6 +383,22 @@ def evaluate_applicability(request, result=None):
                 'Supplied 2021 Tables 9B.4/9B.5 and Eqs. 9B.72–9B.89')
         except (ValueError, OverflowError, ZeroDivisionError) as exc:
             add('coefficient_binding', 'Embedded-crack solution and domain', 'not_satisfied', str(exc), 'Supplied 2021 9B.3.7–9B.3.9 and 9C.3.7–9C.3.9')
+    elif hol is not None:                                            # 0.99.8 (EDR-H47): a crack at a hole in a plate
+        name = {'tc1': 'KPHTC1 closed form (Eqs. 9B.97–9B.102)', 'tc2': 'KPHTC2 closed form (Eqs. 9B.103–9B.108)', 'sc1': 'KPHSC1 (Eqs. 9B.109–9B.120)', 'sc2': 'KPHSC2 (Eqs. 9B.121–9B.156)'}[hol.shape]
+        add('geometry', 'Implemented plate-with-hole crack geometry bounds', 'satisfied',
+            'The check below enforces 0 < a/t < 1 (a/t ≤ 0.8 under bending for the corner crack), 0.2 ≤ a/c ≤ 2, 0.5 ≤ Rh/t ≤ 2, (Rh + c)/W < 0.5 and the '
+            'finite-width factor domain without extrapolation; full assessment eligibility remains open.', 'Supplied 2021 9B.4.1–9B.4.4, 9C.4.1–9C.4.4 (PDF 539–545, 784–785)')
+        try:
+            validate_hole_selection(request, example)
+            values = to_us(request.inputs)
+            resolve_properties(request, values, example['method'])
+            solved = hole_solution.hole(hole_spec(request, values))
+            add('coefficient_binding', f'Plate-with-hole solution ({name}) and domain', 'satisfied',
+                f"{solved['solution']}, Rh/t = {solved['rh_over_t']:.6g}" + (f", ζ = {solved['zeta']:.6g}" if solved['zeta'] is not None else '')
+                + (f", a/t = {solved['a_over_t']:.6g}, a/c = {solved['a_over_c']:.6g}" if solved['a_over_t'] is not None else '')
+                + '. Independent review remains.', f'Supplied 2021 {name}')
+        except (ValueError, OverflowError, ZeroDivisionError) as exc:
+            add('coefficient_binding', f'Plate-with-hole solution ({name}) and domain', 'not_satisfied', str(exc), 'Supplied 2021 9B.4 and the paired 9C.4 solution')
     elif plt is not None:
         name = {'through_wall': 'KPTC closed form', 'infinite': 'Table 9B.2 equation form', 'semi_elliptical': 'Newman–Raju / Table 9B.12 at t/Ri = 0'}[plt.shape]
         add('geometry', 'Implemented plate crack geometry bounds', 'satisfied',
@@ -619,6 +645,13 @@ def level2_cross_reference(request):
         check('crack_length', 'Crack length · 9.2.2(e)(1)(iv)', 2*c <= length_limit, f'2c = {2*c:.6g} {unit}; limit 2c ≤ {length_limit:g} {unit}.')
         check('discontinuity_distance', 'Distance to major structural discontinuity · 9.2.2(e)(1)(v)', False,
               'The crack is at the weld toe of a fillet-welded attachment, a major structural discontinuity (Lmsd = 0).')
+        return {'rows': rows, 'state': summary_state(states)}
+    if getattr(request, 'hole', None) is not None:
+        # Plate rows plus the hole: a hole is itself a major structural discontinuity (0.99.8, EDR-H47).
+        check('wall_thickness', 'Wall thickness at the flaw · 9.2.2(e)(1)(iii)', t < thickness_limit, f't = {t:.6g} {unit}; limit t < {thickness_limit:g} {unit}.')
+        check('crack_length', 'Crack length · 9.2.2(e)(1)(iv)', 2*c <= length_limit, f'2c = {2*c:.6g} {unit}; limit 2c ≤ {length_limit:g} {unit}.')
+        check('discontinuity_distance', 'Distance to major structural discontinuity · 9.2.2(e)(1)(v)', False,
+              'The crack is at a hole in the plate, a major structural discontinuity (Lmsd = 0).')
         return {'rows': rows, 'state': summary_state(states)}
     plate_like = request.plate is not None or (request.embedded is not None and request.embedded.component == 'plate')
     infinite_embedded = request.embedded is not None and request.embedded.shape == 'infinite'

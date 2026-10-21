@@ -47,6 +47,7 @@
           "remaining_life": null,
           "sphere": null,
           "plate": null,
+          "hole": null,
           "embedded": null,
           "nozzle": null,
           "bar": null,
@@ -137,6 +138,7 @@
           "remaining_life": null,
           "sphere": null,
           "plate": null,
+          "hole": null,
           "embedded": null,
           "nozzle": null,
           "bar": null,
@@ -227,6 +229,7 @@
           "remaining_life": null,
           "sphere": null,
           "plate": null,
+          "hole": null,
           "embedded": null,
           "nozzle": null,
           "bar": null,
@@ -274,7 +277,7 @@
       }
     ]
   },
-  "expected_study_hash": "1bf073b3bc666c532f30b19edb3de893977e7aa7887c600ada6bb348e90cce27",
+  "expected_study_hash": "c3e7ffa5f0e552f0399beee555dfb2ec6d2e01988f6fa26f5d18262dbb552b16",
   "project_id": null,
   "source_study_id": null,
   "idempotency_key": "7109b36f-f49c-49bc-8061-427963f1cba7"

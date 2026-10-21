@@ -402,7 +402,7 @@ def resolve_properties(request, values, method):
         if not all(math.isfinite(v) for v in vector):
             raise ValueError('Stress profile exceeds the supported numerical range.')
         if (any(v != 0 for v in vector[1:]) and method != 'KCSCLE2' and request.pressure_sif != 'equation_9b_187'
-                and request.circumferential is None and request.sphere is None and request.plate is None and request.embedded is None and request.nozzle is None and request.bar is None and request.ring is None and request.fillet is None):
+                and request.circumferential is None and request.sphere is None and request.plate is None and getattr(request, 'hole', None) is None and request.embedded is None and request.nozzle is None and request.bar is None and request.ring is None and request.fillet is None):
             raise ValueError('Nonuniform secondary/residual profiles require KCSCLE2 or full Eq. 9B.187 with A0 and A1.')
         record['coefficients'] = [v*sf for v in vector]
         values[kind+'_profile'] = vector

@@ -165,9 +165,17 @@ def candidates_for(d):
                       note='9B.7: use the cylinder solutions with the stress at the crack location from the bend geometry and loads (net-section '
                            'forces, moments and pressure); declare the component as a cylinder with that stress. No elbow-specific solution is built in.'))
     elif comp == 'plate_with_hole':
-        for code, t in (('KPHTC1', 'single edge through-wall'), ('KPHTC2', 'double edge through-wall'), ('KPHSC1', 'surface crack in the bore'), ('KPHSC2', 'corner crack')):
-            out.append(_c(f'hole_{code.lower()}', f'Plate with a hole · {t}', 'tool', {}, {}, status='tool_only', listed=[code],
-                          note='9B.4: available in the plate-with-hole tool, not as an assessment route.'))
+        # 0.99.8 (EDR-H47): assessment routes through the hole block; the declared crack picks the through-wall or surface/corner solutions.
+        kinds = ((('KPHTC1', 'tc1', 'one', 'single edge through-wall crack'), ('KPHTC2', 'tc2', 'two', 'double edge through-wall cracks')) if crack == 'through_wall' else
+                 (('KPHSC1', 'sc1', None, 'surface crack in the bore (membrane stress)'), ('KPHSC2', 'sc2', None, 'corner crack (membrane and bending)')) if crack == 'surface' else ())
+        for code, shape, cracks, t in kinds:
+            route = {'shape': shape, 'tee_junction': None, **({'cracks': cracks} if cracks else {})}
+            out.append(_c(f'hole_{code.lower()}', f'Plate with a hole · {t}', 'hole', route, {'membrane_bending': ([code], {})},
+                          note='9B.4: the stresses σm and σb are strength-of-materials values for the uncracked plate at the hole; the hole radius, half-width and '
+                               '(through-wall) biaxiality ratio are entered with the hole options.'))
+        if not kinds:
+            out.append(_c('hole_other', 'Plate with a hole', 'hole', {}, {}, status='not_implemented', listed=['KPHTC1', 'KPHTC2', 'KPHSC1', 'KPHSC2'],
+                          note='9B.4 covers through-wall edge cracks and surface/corner cracks at a hole; declare the crack as through-wall or surface.'))
     elif comp == 'nozzle' and d.get('nozzle_position', 'G') != 'G':
         title, codes = NOZZLE_POSITIONS[d['nozzle_position']]
         out += listed_candidates('nozzle_' + d['nozzle_position'].lower(), title, codes, d)
@@ -283,7 +291,7 @@ def guide(d):
 def route_of(request):
     """The route a request actually takes, in the guide's terms."""
     r = {'tee_junction': request.tee_junction.junction if request.tee_junction else None}
-    for geom in ('fillet', 'ring', 'bar', 'nozzle', 'embedded', 'plate', 'sphere'):
+    for geom in ('fillet', 'ring', 'bar', 'nozzle', 'embedded', 'plate', 'sphere', 'hole'):
         block = getattr(request, geom)
         if block is not None:
             r['geometry'] = geom

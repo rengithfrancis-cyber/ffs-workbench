@@ -30,10 +30,10 @@ class IntegrationMatrixTests(unittest.TestCase):
     def test_gap_classes_match_the_audited_state(self):
         # Codex's coverage audit of 0.99.2: 36 routes, 14 standalone, 18 sampled. Each integration increment moves rows between classes
         # and updates these counts in the same change.
-        # 0.99.7: KCTCC1/KCTCC2 became assessment routes (36 → 38 routes, tool-only 14 → 12).
-        self.assertEqual(self.classes, {'route_and_sample': 18, 'route_no_sample': 20, 'tool_only': 12})
+        # 0.99.7: KCTCC1/KCTCC2 became assessment routes (36 → 38 routes, tool-only 14 → 12); 0.99.8: the four hole solutions (42 routes, tool-only 8).
+        self.assertEqual(self.classes, {'route_and_sample': 18, 'route_no_sample': 24, 'tool_only': 8})
         tool_only = sorted(r['code'] for r in self.rows if r['gap'] == 'tool_only')
-        self.assertEqual(tool_only, ['KCSCCE3', 'KCSCCL3', 'KCSCLE3', 'KCSCLL3', 'KPHSC1', 'KPHSC2', 'KPHTC1', 'KPHTC2', 'KPSCE3', 'KPSCL2', 'KSSCCE3', 'KSSCCL3'])
+        self.assertEqual(tool_only, ['KCSCCE3', 'KCSCCL3', 'KCSCLE3', 'KCSCLL3', 'KPSCE3', 'KPSCL2', 'KSSCCE3', 'KSSCCL3'])
         sampled = {r['code'] for r in self.rows if r['samples']}
         self.assertEqual(sampled, {'KCSCLE1', 'KCSCCL1', 'KCSCCE2', 'KPSCE1', 'KPTC', 'KPECE1', 'KSSCCE1', 'KSTC', 'KCECCL', 'KNCC1', 'KNCC2', 'KBSCS', 'KBSC', 'KRCSCCL1', 'KRCSCCL2', 'KFWSCE1', 'KCSCLE2', 'KCTCL'})
 

@@ -18,13 +18,14 @@ from datetime import datetime, timezone
 from .figures import ACCENT, BASE_COLOR, EDGE_COLOR, FIGURE_VERSION, SANS, caption, fad_chart, figure_payload, selection
 from .ffs.component import cylinder, figure_3_5, temperature_reduction
 from .ffs.plate import g_from_newman_raju, g_table_9b_3, newman_raju, shell_surface_correction, width_factor_membrane
+from .ffs.hole import hole_reference, one_crack_factor, sc1_mm, sc2_factors, tc_factors
 from .report_qualification import qualification_rows
 from .reports import number, report_document, text
 from .review_flags import review_flags
 from .comments import appendix_html as comments_appendix, threads as comment_threads
 from .reviews import label as review_label, mark as review_mark, unreviewed as review_unreviewed
 
-ENGINEERING_REPORT_VERSION = '2.28.0'  # 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
+ENGINEERING_REPORT_VERSION = '2.29.0'  # 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
 TOLERANCE = 1e-6
 
 # Page geometry (CSS px at 96 dpi): letter, 0.5 in margins → 7.5 in × 10 in printable.
@@ -264,6 +265,11 @@ def run_selection(request, result):
         return selection(method=method, component='embedded', orientation=emb.get('orientation', 'longitudinal'),
                          crack_length='infinite' if emb['shape'] == 'infinite' else 'finite', inside_radius=emb['d1'], thickness=inputs['thickness'],
                          depth=inputs['depth'], half_length=inputs['half_length'] if emb['shape'] == 'elliptical' else None, unit=units(request)['length'])
+    hol = request.get('hole')
+    if result.get('component_geometry') == 'hole' and hol:
+        through = hol['shape'] in ('tc1', 'tc2')
+        return selection(method=method, component='hole', inside_radius=hol['hole_radius'], thickness=inputs['thickness'],
+                         depth=None if through else inputs['depth'], half_length=inputs['half_length'], unit=units(request)['length'])
     plt = request.get('plate')
     if result.get('component_geometry') == 'plate' and plt:
         return selection(method=method, component='plate', crack_type='through_wall' if plt['shape'] == 'through_wall' else 'surface',
@@ -1718,6 +1724,90 @@ def derive_embedded(request, result, u, w):
 PLATE_POINT = {'tip': 'Crack Tip', 'deepest': 'Deepest Point, φ = π/2', 'surface': 'Surface Point, φ = 0'}
 
 
+def derive_hole(request, result, u, w):
+    """KPHTC1/KPHTC2 and KPHSC1/KPHSC2 with RPHTC1/RPHTC2/RPHSC1/RPHSC2 (a crack at a hole in a plate, 0.99.8): the closed-form factors
+    re-evaluated from the record and checked against the stored values."""
+    i, o = request['inputs'], request['hole']
+    sol = result['hole_solution']
+    rec = sol['reference_stress']
+    t, c, sy = i['thickness'], i['half_length'], i['yield_strength']
+    rh, W, B = o['hole_radius'], o.get('half_width'), o.get('biaxiality', 0.0)
+    st, K = u['stress'], u['k']
+    ss = u['trace_stress_scale']
+    kind = o['shape']
+    through = kind in ('tc1', 'tc2')
+    n = 2 if o.get('cracks', 'two') == 'two' else 1
+    sm, sb, pc = o.get('membrane_stress', 0.0), (o.get('bending_stress', 0.0) if kind != 'sc1' else 0.0), o.get('crack_face_pressure', 0.0)
+    a = None if through else i['depth']
+    ref_rec = hole_reference(kind, a, c, t, sm, sb)
+    for key in ('pm', 'pb'):
+        w.check(ref_rec[key], rec[key]*ss)
+    alpha = w.check(ref_rec['alpha'], rec['alpha'])
+    ref = w.check(ref_rec['sigma_ref'], rec['sigma_ref']*ss)
+    w.check(ref, trace_value(result, 'σref')*u['trace_stress_scale'])
+    lr = w.check(ref/sy, result['lr'])
+    rows = [('P<sub>m</sub> = σ<sub>m</sub>, P<sub>b</sub> = σ<sub>b</sub> (entered, 9B.4.x.2 strength-of-materials values)', f'{fs(sm)}, {fs(sb)} {st}')]
+    if kind == 'sc1':
+        rows += [('d = t − c; α = (2c/t)/(1 + t/a)', '9C.44/9C.45'), (f'd = {fi(ref_rec["d"])}, α =', fr(alpha)),
+                 ('σ<sub>ref</sub> = {3P<sub>m</sub>α + [(3P<sub>m</sub>α)<sup>2</sup> + 9P<sub>m</sub><sup>2</sup>((1 − α)<sup>2</sup> + 4dα/t)]<sup>1/2</sup>} / [3((1 − α)<sup>2</sup> + 4dα/t)]', '9C.43')]
+    else:
+        rows += [({'tc1': 'α = c/(c + t)', 'tc2': 'α = 2c/(2c + t)', 'sc2': 'α = 2ac/[t(2a + t)]'}[kind], ref_rec['equations'][-1]), ('α =', fr(alpha)),
+                 ('σ<sub>ref</sub> = [P<sub>b</sub> + (P<sub>b</sub><sup>2</sup> + 9P<sub>m</sub><sup>2</sup>)<sup>0.5</sup>] / [3(1 − α)]', '9C.27')]
+    rows.append(('σ<sub>ref</sub> =', f'{fs(ref)} {st}'))
+    w.add(step(6), eqs(f"Reference Stress Solution, {sol['clauses'][1]}", rows, sub=f"{sol['reference_method']} Crack at a Hole in a Plate"),
+          step(7), lr_block(ref, sy, lr, st), step(8))
+    recorded = {pt['position']: pt for pt in sol['points']}
+    engine_points = {pt['crack_front_point']: pt for pt in result['points']}
+    rm, sec = sol.get('residual_membrane', 0.0)*ss, sol.get('secondary_membrane', 0.0)*ss
+    scale = u['k_length_scale']
+    k_rows, r_rows = [], []
+    if through:
+        f = tc_factors(kind, c/rh, B)
+        g = recorded['tip']['factors']
+        w.check(f['mm'], g['mm']); w.check(f['mb'], g['mb'])
+        root_m, root_b = math.sqrt(math.pi*c*scale), math.sqrt(math.pi*(rh + c)*scale)
+        kp = w.check(f['mm']*(sm + pc)*root_m + f['mb']*sb*root_b, engine_points['tip']['kp']*u['k_scale'])
+        k_rows += [('__sub__', 'Crack Tip (reported as base)'),
+                   (f"ζ = c/R<sub>h</sub> = {fr(c/rh)}; F<sub>1</sub> = {fr(f['f1'])}, F<sub>2</sub> = {fr(f['f2'])} (rational fits); M<sub>m</sub> = F<sub>1</sub> + B·F<sub>2</sub>, B = {B:g}; M<sub>b</sub> = {fr(f['mb'])}",
+                    '9B.98–9B.102' if kind == 'tc1' else '9B.104–9B.108'),
+                   ('K<sub>I</sub><sup>P</sup> = M<sub>m</sub>(σ<sub>m</sub> + p<sub>c</sub>)(πc)<sup>1/2</sup> + M<sub>b</sub>σ<sub>b</sub>(π(R<sub>h</sub> + c))<sup>1/2</sup>', sol['k_equation']),
+                   (f"K<sub>I</sub><sup>P</sup> = {fr(f['mm'])}·({fs(sm)} + {fi(pc)})·(π·{fi(c*scale)})<sup>1/2</sup> + {fr(f['mb'])}·{fs(sb)}·(π·{fi((rh + c)*scale)})<sup>1/2</sup> =", f'{fk(kp)} {K}')]
+        for key, value, rec_k in (('residual', rm, engine_points['tip']['k_residual']), ('secondary', sec, engine_points['tip'].get('k_secondary', 0))):
+            kv = w.check(f['mm']*value*root_m, rec_k*u['k_scale'])
+            r_rows.append((f'K<sub>I</sub><sup>{key[0].upper()}</sup> = M<sub>m</sub>·σ<sub>{key[0]}</sub>·(πc)<sup>1/2</sup> = {fr(f["mm"])}·{fs(value)}·(π·{fi(c*scale)})<sup>1/2</sup> =', f'{fk(kv)} {K}'))
+        lengths = {'base': ('c', c)}
+    else:
+        q = w.check(1 + 1.464*(a/c)**1.65 if a <= c else 1 + 1.464*(c/a)**1.65, sol['q'])
+        root = math.sqrt(math.pi*a*scale/q)
+        factor_one = one_crack_factor(a, c, t, rh) if n == 1 else 1.0
+        for name, phi in (('deepest', math.pi/2), ('surface', 0.0)):
+            g = recorded[name]['factors']
+            P = 'Base' if name == 'deepest' else 'Edge'
+            k_rows.append(('__sub__', PLATE_POINT[name] + f' (reported as {P.lower()})'))
+            if kind == 'sc1':
+                f = sc1_mm(a, c, t, rh, W, phi, n)
+                w.check(f['mm'], g['mm'])
+                kp = w.check(f['mm']*(sm + pc)*root*factor_one, engine_points[name]['kp']*u['k_scale'])
+                k_rows += [(f"M<sub>1</sub>–M<sub>3</sub> = {fr(f['m1'])}, {fr(f['m2'])}, {fr(f['m3'])}; g<sub>1</sub>–g<sub>3</sub> = {fr(f['g1'])}, {fr(f['g2'])}, {fr(f['g3'])}; f<sub>φ</sub> = {fr(f['f_phi'])}; f<sub>w</sub> = {fr(f['fw'])}", '9B.110–9B.119'),
+                           ('K<sub>I</sub><sup>P</sup> = M<sub>m</sub>(σ<sub>m</sub> + p<sub>c</sub>)(πa/Q)<sup>1/2</sup>' + (f'·{fr(factor_one)} (Eq. 9B.120, one crack)' if n == 1 else ''), '9B.109'),
+                           (f"K<sub>I</sub><sup>P-{P}</sup> = {fr(f['mm'])}·({fs(sm)} + {fi(pc)})·(π·{fi(a*scale)}/{fr(q)})<sup>1/2</sup>" + (f'·{fr(factor_one)}' if n == 1 else '') + ' =', f'{fk(kp)} {K}')]
+            else:
+                f = sc2_factors(a, c, t, rh, W, phi, n)
+                w.check(f['mm'], g['mm']); w.check(f['mb'], g['mb'])
+                kp = w.check((f['mm']*(sm + pc) + f['mb']*sb)*root*factor_one, engine_points[name]['kp']*u['k_scale'])
+                k_rows += [(f"M<sub>m</sub> (Eq. 9B.122, μ = 0.85) = {fr(f['mm'])}; M<sub>b</sub> = M<sub>m</sub>(μ)·H, H = {fr(f['h'])} (H<sub>1</sub> = {fr(f['h1'])}, H<sub>2</sub> = {fr(f['h2'])}, q = {fr(f['q_exp'])}); f<sub>w</sub> = {fr(f['fw'])}", '9B.122–9B.156'),
+                           ('K<sub>I</sub><sup>P</sup> = [M<sub>m</sub>(σ<sub>m</sub> + p<sub>c</sub>) + M<sub>b</sub>σ<sub>b</sub>](πa/Q)<sup>1/2</sup>' + (f'·{fr(factor_one)} (Eq. 9B.120, one crack)' if n == 1 else ''), '9B.121'),
+                           (f"K<sub>I</sub><sup>P-{P}</sup> = [{fr(f['mm'])}·({fs(sm)} + {fi(pc)}) + {fr(f['mb'])}·{fs(sb)}]·(π·{fi(a*scale)}/{fr(q)})<sup>1/2</sup>" + (f'·{fr(factor_one)}' if n == 1 else '') + ' =', f'{fk(kp)} {K}')]
+            for key, value, rec_k in (('residual', rm, engine_points[name]['k_residual']), ('secondary', sec, engine_points[name].get('k_secondary', 0))):
+                kv = w.check(f['mm']*value*root*factor_one, rec_k*u['k_scale'])
+                r_rows.append((f'K<sub>I</sub><sup>{key[0].upper()}-{P}</sup> = M<sub>m</sub>·σ<sub>{key[0]}</sub>·(πa/Q)<sup>1/2</sup>' + (f'·{fr(factor_one)}' if n == 1 else '') + f' = {fr(f["mm"])}·{fs(value)}·… =', f'{fk(kv)} {K}'))
+        lengths = {'base': ('a', a), 'edge': ('c', c)}
+    w.add(eqs(f"Stress Intensity Factor for Primary Stress, {sol['clauses'][0]}", k_rows, sub=f"{sol['method']} Crack at a Hole in a Plate ({'two symmetric cracks' if n == 2 else 'one crack'})"))
+    w.add(step(9), eqs('Stress Intensity Factors for Residual and Secondary Stress (membrane equivalents through the membrane factor, EDR-C76)',
+                       [('σ<sub>r</sub>, σ<sub>s</sub> = membrane equivalents of the profiles (Eq. 9B.4)', f'{fs(rm)}, {fs(sec)} {st}'), *r_rows]))
+    return lengths, lr, sy
+
+
 def derive_plate(request, result, u, w):
     """KPTC/RPTC, KPSCL1/RPSCL1, KPSCE1/RPSCE1 and KPSCE2/RPSCE2 (flat plate)."""
     i, o = request['inputs'], request['plate']
@@ -2136,6 +2226,8 @@ def derive(request, result, basis=None):
             lengths, lr, sy = derive_nozzle(request, result, u, w)
         elif result.get('component_geometry') == 'embedded':
             lengths, lr, sy = derive_embedded(request, result, u, w)
+        elif result.get('component_geometry') == 'hole':
+            lengths, lr, sy = derive_hole(request, result, u, w)
         elif result.get('component_geometry') == 'plate':
             lengths, lr, sy = derive_plate(request, result, u, w)
         elif result.get('component_geometry') == 'sphere':
@@ -2338,7 +2430,7 @@ def details(record, u, sel):
             ('__sub__', 'Crack-Like Flaw Details'),
             ('Assessment temperature', qty(i["temperature"], u["temperature"])),
             ('Assessment pressure', qty(i["pressure"], u["stress"])),
-            ('Flaw depth, a', '—' if sel['shape'] == 'through_wall' else qty(i['depth'], L)),
+            ('Flaw depth, a', '—' if sel['shape'] in ('through_wall', 'tc1', 'tc2') else qty(i['depth'], L)),
             ('Flaw length, 2c', ('Infinite' if sel.get('component') == 'plate' else '360° (full circumference)' if sel['orientation'] == 'circumferential' or sel.get('component') == 'sphere' else 'Infinite')
              if sel['shape'] == 'infinite' else qty(None if i['half_length'] is None else 2*i['half_length'], L)),
             ('Primary SIF solution', f'{sel["solution"]} ({sel["solution_clause"]})'),
@@ -2352,8 +2444,9 @@ def details(record, u, sel):
                                 'infinite': 'Surface Crack, 360°' if sel['orientation'] == 'circumferential' else 'Surface Crack, Infinite Length',
                                 'through_wall': 'Through-Wall Crack', 'corner': 'Corner Crack, Quarter-Circular Shape',
                                 '360': 'Surface Crack, 360°', 'straight': 'Surface Crack, Straight Front', 'semi_circular': 'Surface Crack, Semi-Circular',
-                                'bolt': 'Surface Crack at the Thread Root'}[sel['shape']]),
-            ('Crack surface', 'Through wall' if sel['shape'] == 'through_wall' else str(sel.get('surface', surface)).capitalize()),
+                                'bolt': 'Surface Crack at the Thread Root', 'tc1': 'Through-Wall Single Edge Crack at a Hole', 'tc2': 'Through-Wall Double Edge Cracks at a Hole',
+                                'sc1': 'Surface Crack in the Hole Bore', 'sc2': 'Corner Crack at a Hole'}[sel['shape']]),
+            ('Crack surface', 'Through wall' if sel['shape'] in ('through_wall', 'tc1', 'tc2') else str(sel.get('surface', surface)).capitalize()),
             ('Crack direction', 'Sphere' + ('' if sel['shape'] == 'through_wall' else ', circumferential') if sel.get('component') == 'sphere' else sel['orientation'].capitalize()),
             ('__sub__', 'Parent Component'),
             ('Component', _nr(text(component.get('name') or basis.get('component', ''))) + (' · spherical shell' if sel.get('component') == 'sphere' else ' · flat plate' if sel.get('component') == 'plate' else '')),
