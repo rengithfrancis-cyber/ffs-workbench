@@ -27,7 +27,7 @@ from .review_flags import review_flags
 from .comments import appendix_html as comments_appendix, threads as comment_threads
 from .reviews import label as review_label, mark as review_mark, unreviewed as review_unreviewed
 
-ENGINEERING_REPORT_VERSION = '2.31.0'  # 2.31.0: through-wall flaws in every representation never format the blank depth (KCTCC1/2, KPHTC1/2) and the Method D extension row (0.99.12, Codex R-26/R-27); 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
+ENGINEERING_REPORT_VERSION = '2.32.0'  # 2.32.0: Eq. 9.23 FAD option and the Figure 9.20(a) tearing locus (0.99.14); 2.31.0: through-wall flaws in every representation never format the blank depth (KCTCC1/2, KPHTC1/2) and the Method D extension row (0.99.12, Codex R-26/R-27); 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
 TOLERANCE = 1e-6
 
 # Page geometry (CSS px at 96 dpi): letter, 0.5 in margins → 7.5 in × 10 in printable.
@@ -648,6 +648,8 @@ def fad_blocks(result, u=None):
         if material:
             rows.append(('K<sub>r</sub>(max) = [Eε<sub>ref</sub>/(L<sub>r</sub>σ<sub>ys</sub>) + L<sub>r</sub><sup>3</sup>σ<sub>ys</sub>/(2Eε<sub>ref</sub>)]<sup>−1/2</sup> '
                          '<i>(Eq. 9.19, material-specific curve; Eq. 9.20 fixes K<sub>r</sub> = 1 at L<sub>r</sub> = 0)</i>', fr(limit)))
+        elif fad.get('curve') == 'eq_9_23':
+            rows.append(('K<sub>r</sub>(max) = (1 − L<sub>r</sub><sup>2.5</sup>)<sup>0.20</sup> <i>(Eq. 9.23, Figure 9.19 note 4, L<sub>r</sub>(max) = 1.0)</i>', fr(limit)))
         else:
             rows.append(('K<sub>r</sub>(max) = (1 − 0.14L<sub>r</sub><sup>2</sup>)(0.3 + 0.7exp(−0.65L<sub>r</sub><sup>6</sup>)) <i>(Eq. 9.22)</i>', fr(limit)))
     for p, s in zip(fad['points'], series):
@@ -663,6 +665,12 @@ def fad_blocks(result, u=None):
                         f'ordinates recorded with this run (curve fingerprint {text(material["fingerprint"][:16])}…); not the general Eq. 9.22 curve. '
                         'A point inside the envelope is a numerical comparison only; the 9.4.4.2 sensitivity/uncertainty treatment was not '
                         'performed and no Level 3 acceptance is claimed.')
+    elif fad.get('curve') == 'eq_9_23':
+        from .ffs.fad import fad_ordinate_923
+        chart = fad_chart(series, lr_max=fad['lr_max'], title='Failure assessment diagram, Eq. 9.23',
+                          curve=[[i/120, fad_ordinate_923(i/120)] for i in range(121)], curve_label='Eq. 9.23 (Figure 9.19 note 4)')
+        caption_text = ('FAD curve: Part 9 Eq. 9.23, selected under Figure 9.19 note 4 with Lr,max = 1.0. A point inside the envelope is a numerical '
+                        'comparison only; it is not a fitness-for-service acceptance.')
     else:
         chart = fad_chart(series, lr_max=fad['lr_max'], title='Failure assessment diagram')
         caption_text = 'FAD curve: Part 9 Eq. 9.22. A point inside the envelope is a numerical comparison only; it is not a fitness-for-service acceptance.'
@@ -2714,6 +2722,23 @@ def level3_blocks(result, u):
         blocks.append(band('Ductile Tearing Analysis, Level 3 Method D (9.4.4.1(d))', head))
         blocks.append(grid('Assessment Points (Figure 9.20)', (f'Δa ({L})', f'a ({L})', f'c ({L})', f'J<sub>R</sub> ({text(jr["j_unit"])})',
                                                                  f'K<sub>mat</sub> ({"MPa√m" if K == "MPa√m" else "ksi√in"})', 'L<sub>r</sub>', 'K<sub>r</sub>', 'FAD'), rows))
+        # 0.99.14 (EDR-H53): Figure 9.20(a) — the locus of the tearing assessment points on the FAD of the run (numbered by Δa).
+        locus = [(p['lr'], p['kr'], str(k + 1)) for k, p in enumerate(t['points']) if p.get('lr') is not None and p.get('kr') is not None]
+        fad = result.get('fad') or {}
+        if locus and fad:
+            material = fad.get('material_curve')
+            if material:
+                curve, label = material['ordinates'], 'Eqs. 9.19/9.20 material curve (archived)'
+            elif fad.get('curve') == 'eq_9_23':
+                from .ffs.fad import fad_ordinate_923
+                curve, label = [[k/120, fad_ordinate_923(k/120)] for k in range(121)], 'Eq. 9.23 (Figure 9.19 note 4)'
+            else:
+                curve, label = None, None
+            chart = fad_chart([{'label': 'Tearing locus', 'marker': 'square', 'color': BASE_COLOR, 'points': locus}], lr_max=fad['lr_max'],
+                              numbered=True, title='Ductile tearing locus (Figure 9.20)', curve=curve, curve_label=label)
+            blocks.append(figure_block('Ductile Tearing Locus, Figure 9.20(a)', chart,
+                                       'Assessment points 1, 2, … at a + Δa (and c + Δa where the extension is applied to the length) with K<sub>mat</sub> '
+                                       'from the J-R curve; the outcome is read as in Figure 9.20(b). A numerical comparison only.', 540*400/620, cls='fad'))
         if jr.get('note'):
             blocks.append(note(text(jr['note'])))
     return blocks

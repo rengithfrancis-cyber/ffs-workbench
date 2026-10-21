@@ -6,7 +6,7 @@ import math
 from . import EDITION, ENGINE_VERSION, STANDARD
 from .examples import ROUTES
 from .coefficients import UnsupportedGeometry, resolve_coefficients
-from .fad import evaluate_fad, fad_ordinate
+from .fad import evaluate_fad, fad_ordinate, fad_ordinate_923
 from .models import CalculationRequest
 from .properties import resolve_properties
 from .applicability import default_option_keys, enforce_declared_scope, evaluate_applicability
@@ -197,7 +197,8 @@ def load_cases_block(request, result, calculate_fn):
         lr = res.get('lr') if res else None
         util = None
         if res and kr is not None and lr is not None and fad.get('complete'):
-            util = max(kr/max(fad.get('kr_limit') or 1e-9, 1e-9), lr/cap) if material_curve else ray_utilisation(lr, kr, cap)
+            util = (max(kr/max(fad.get('kr_limit') or 1e-9, 1e-9), lr/cap) if material_curve else
+                    ray_utilisation(lr, kr, cap, limit=fad_ordinate_923 if fad.get('curve') == 'eq_9_23' else fad_ordinate))
         lbb = (res.get('lbb') or {}) if res else {}
         return {'label': label, 'overrides': overrides, 'note': note, 'pressure': res['resolved_inputs_us']['pressure'] if res and 'pressure' in res.get('resolved_inputs_us', {}) else None,
                 'lr': lr, 'kr': kr, 'status': fad.get('status') if res else 'blocked', 'within_envelope': fad.get('status') == 'within_envelope' if res else None,

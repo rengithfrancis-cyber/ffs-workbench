@@ -1,6 +1,6 @@
 # API 579-1/ASME FFS-1:2021 Part 9 – coverage and gap analysis
 
-Generated from coverage inventory **2.0.10** (application 0.99.13, engine 0.51.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
+Generated from coverage inventory **2.0.11** (application 0.99.14, engine 0.52.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
 
 **Short answer: the workbench does not cover all of Part 9.** Annex 9E (crack opening areas) is covered completely pending review (0.98.3); the other annexes follow the [Annex 9A–9F coverage plan](ANNEX_COVERAGE_PLAN.md). It implements a source-checked Level 2 path for longitudinal cracks in cylinders, circumferential surface cracks in cylinders (KCSCCE1/2, KCSCCL1/2, as a tool and in saved assessments), the 9.5.1 remaining-life steps, cracks in spheres (tool and saved assessments), cracks in flat plates (tool and saved assessments), embedded cracks in plates, cylinders and spheres (tool and saved assessments), nozzle corner cracks (tool and saved assessments), round bars and bolts (tool and saved assessments), ring-stiffened cylinders (tool and saved assessments), fillet-weld tee-joint cracks (tool and saved assessments), the eight 9B.14 weight-function arbitrary-stress solutions (tool), cracks at holes in plates (tool), the external ring under vacuum and the sleeve/clad/tee pointer-clause guides, the Level 1 screening procedure, and selected Annex 9D/9E/9F methods. No assessment method is qualified: every implemented item is pending independent review, and the disposition is always "not evaluated".
 
@@ -20,7 +20,7 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 
 | Area | calculation | rule_check | guidance | data | verification | figure | reference |
 |---|---|---|---|---|---|---|---|
-| Part 9 body | 36 | 0 | 0 | 3 | 0 | 14 | 2 |
+| Part 9 body | 48 | 0 | 0 | 3 | 0 | 16 | 19 |
 | Annex 9A – Technical basis and validation | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | Annex 9B – Stress intensity factor solutions | 464 | 45 | 33 | 22 | 0 | 31 | 5 |
 | Annex 9C – Reference stress solutions | 299 | 38 | 33 | 4 | 0 | 1 | 4 |
@@ -32,39 +32,39 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 
 | Area | PDF pages | Items | Implemented, review pending | Partial | Mapping pending | Not implemented | Reference only |
 |---|---|---|---|---|---|---|---|
-| Part 9 body | 455–520 | 157 | 17 | 36 | 14 | 88 | 2 |
+| Part 9 body | 455–520 | 157 | 31 | 36 | 2 | 69 | 19 |
 | Annex 9A – Technical basis and validation | 521–524 | 2 | 0 | 0 | 0 | 0 | 2 |
 | Annex 9B – Stress intensity factor solutions | 525–772 | 600 | 524 | 71 | 0 | 0 | 5 |
 | Annex 9C – Reference stress solutions | 773–818 | 379 | 323 | 52 | 0 | 0 | 4 |
 | Annex 9D – Weld residual stress | 819–858 | 153 | 140 | 0 | 0 | 0 | 13 |
 | Annex 9E – Crack opening areas | 859–870 | 60 | 58 | 0 | 0 | 0 | 2 |
 | Annex 9F – Material properties and crack growth | 871–936 | 301 | 297 | 0 | 0 | 0 | 4 |
-| **All** | | **1652** | **1359** | **159** | **14** | **88** | **32** |
+| **All** | | **1652** | **1373** | **159** | **2** | **69** | **49** |
 
 ## Part 9 body: procedures
 
 | Clause | Title | Status | What is implemented / what remains |
 |---|---|---|---|
-| 9.1 | General | Not implemented | No implementation. |
-| 9.2 | Applicability and Limitations of the Procedure | Partial (in sub-items) | Implemented in part: 9.2.2. The rest has no implementation. |
+| 9.1 | General | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
+| 9.2 | Applicability and Limitations of the Procedure | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
 | 9.2.1 | Overview | Not implemented | No implementation. |
 | 9.2.2 | Applicability of the Level 1 and Level 2 Assessment Procedures | Partial | 9.2.2(a)-(d) are blocking user declarations for Level 2; (e)(1)(ii)-(v) geometry limits are checked literally through 9.4.3.1. The Level 1 tool (backend/ffs/level1.py) checks (e)(1)-(3) numerically where the inputs allow (R/t, t, 2c, Lmsd, S, SMYS, SMTS) and records the rest as declarations; evidence verification remains. |
 | 9.2.3 | Applicability of the Level 3 Assessment Procedure | Not implemented | No implementation. |
 | 9.2.4 | Assessment Procedures for Notches in Groove-Like Flaws | Not implemented | No implementation. |
-| 9.3 | Data Requirements | Partial (in sub-items) | Implemented in part: 9.3.6, 9.3.6.2, 9.3.6.3, 9.3.6.5, 9.3.6.6. The rest has no implementation. |
-| 9.3.1 | General | Not implemented | No implementation. |
-| 9.3.2 | Original Equipment Design Data | Not implemented | No implementation. |
-| 9.3.3 | Maintenance and Operating History | Not implemented | No implementation. |
-| 9.3.4 | Required Data/Measurements for an FFS Assessment – Loads and Stresses | Not implemented | No implementation. |
-| 9.3.5 | Required Data/Measurements for an FFS Assessment – Material Properties | Not implemented | No implementation. |
+| 9.3 | Data Requirements | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
+| 9.3.1 | General | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
+| 9.3.2 | Original Equipment Design Data | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
+| 9.3.3 | Maintenance and Operating History | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
+| 9.3.4 | Required Data/Measurements for an FFS Assessment – Loads and Stresses | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
+| 9.3.5 | Required Data/Measurements for an FFS Assessment – Material Properties | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
 | 9.3.6 | Required Data/Measurements for an FFS Assessment – Flaw Characterization | Partial | Single surface flaw: length (9.3.6.2), depth (9.3.6.3) and deep-flaw recategorization guidance (9.3.6.6). Multiple-flaw interaction, branched networks and embedded flaws remain. |
 | 9.3.6.2 | Characterization of Flaw Length | Partial | Option 1 and Option 2 (Eqs. 9.1-9.4) for a single flaw; branched-network rectangle remains a user step. |
 | 9.3.6.3 | Characterization of Flaw Depth | Partial | Measured, oblique (Eqs. 9.6/9.7) and default surface depth (Eq. 9.5); through-wall default is identified but its solutions are not implemented. |
 | 9.3.6.5 | Characterization of Multiple Flaws | Partial | Surface flaws: coplanar alignment within 13 mm (0.5 in), overlap combination and the Figure 9.8(b) surface-flaw criterion; subsurface/clad criteria and SIF-based alternatives remain. |
 | 9.3.6.6 | Recategorization of Flaws | Partial | Identifies through-wall depth and a/t > 0.8 recategorization with Eq. 9.10 length; embedded-flaw rules, interpolation option and through-wall solutions remain. |
-| 9.3.7 | Recommendation for Inspection Technique and Sizing Requirements | Not implemented | No implementation. |
-| 9.4 | Assessment Techniques and Acceptance Criteria | Partial (in sub-items) | Implemented in part: 9.4.2, 9.4.2.1, 9.4.2.2, 9.4.3, 9.4.3.1, 9.4.3.2, 9.4.4, 9.4.4.1, 9.4.4.2, 9.4.4.3. The rest has no implementation. |
-| 9.4.1 | Overview | Not implemented | No implementation. |
+| 9.3.7 | Recommendation for Inspection Technique and Sizing Requirements | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
+| 9.4 | Assessment Techniques and Acceptance Criteria | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
+| 9.4.1 | Overview | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
 | 9.4.2 | Level 1 Assessment | Partial | Level 1 screening (STEPs 3-7) as a stateless tool: figure, 1/4-t or 1-t curve and A/B/C material curve selection, Table 9.2 reference temperature and the permissible length from Figures 9.12-9.18; STEPs 1-2 (load cases, CET, characterization) are user inputs; 9.4.2.3 (Level 2 as Level 1) and 9.4.2.4 actions are guidance. |
 | 9.4.2.1 | The Level 1 Assessment is applicable to components that satisfy the limitations in paragraph 9.2.2(e)(1). | Partial | The 9.2.2(e)(1) limits are checked or declared and reported; failures are shown with the screening result. |
 | 9.4.2.2 | The following procedure can be used to determine the acceptability of a crack-like flaw using a Level 1 | Partial | STEPs 3-7 implemented numerically; validated against PTB-14 Examples 9.1 and 9.2. |
@@ -75,8 +75,8 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 | 9.4.4.1 | The Level 3 Assessment procedure provides the best estimate of the structural integrity of a component | Partial | Methods A and B (material-specific FAD, Eqs. 9.19/9.20) and Method D (ductile tearing with a J-R curve, Figure 9.20 outcomes) are recorded per calculation; Method C (Annex 9G FE FAD) and Method E (other procedures) are out of scope (EDR-C101). |
 | 9.4.4.2 | For each Method, a sensitivity analysis, partial safety factors or a probabilistic analysis shall be used in | Partial | The uncertainty treatment (sensitivity analysis, partial safety factors or probabilistic) is recorded with its reference and an optional saved study of the workspace; the product does not perform the probabilistic analysis (EDR-F05). |
 | 9.4.4.3 | It is the responsibility of the Engineer to meet all limitations and requirements imposed by the selected | Partial | The documentation reference is recorded; the Engineer remains responsible for the limitations of the selected method. |
-| 9.5 | Remaining Life Assessment | Partial (in sub-items) | Implemented in part: 9.5.1.1, 9.5.1.2, 9.5.2, 9.5.2.1, 9.5.2.2, 9.5.2.3, 9.5.2.4, 9.5.2.5, 9.5.2.7. The rest has no implementation. |
-| 9.5.1 | Subcritical Crack Growth | Partial (in sub-items) | Implemented in part: 9.5.1.1, 9.5.1.2. The rest has no implementation. |
+| 9.5 | Remaining Life Assessment | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
+| 9.5.1 | Subcritical Crack Growth | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
 | 9.5.1.1 | Overview | Partial | (e) numerical growth for a repeated block of representative service loading, with blocks from Annex 14C.3.1 rainflow counting (backend/ffs/rainflow.py); linear summation without retardation. (a)-(d), (f)-(h) are engineering guidance not evaluated by the software. |
 | 9.5.1.2 | Evaluation and Analysis Procedures for Components with Growing Cracks | Partial | STEPS 1-7 as a saved-assessment workflow (engine 0.24.0): STEP 1 uses the Level 2 numerical FAD at the initial size, STEP 2/3/6(2)/7 inputs are recorded, STEPS 4-6 grow longitudinal and circumferential surface cracks for fatigue, corrosion fatigue, SCC and HAC with the FAD at every size and the life comparison with margin. The Level 3 assessment (9.4.4) and the STEP 6(2)-(5) conditions are not evaluated. |
 | 9.5.2 | Leak-Before-Break Analysis | Partial | Leak-before-break numerical steps for longitudinal and circumferential cylinder cracks (stateless) and in the engine for inside surface-flaw assessments (STEP 1 = the assessment FAD): Eq. 9.21 flaw, STEP 2 critical length, STEP 3 leak area; leak rate, detectability and 9.5.2.2 limitations are not evaluated. |
@@ -86,10 +86,10 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 | 9.5.2.4 | Flaw Dimensions for LBB | Partial | Eq. 9.21: 2c_LBB = 2c + 2t. |
 | 9.5.2.5 | Leak Area Calculations for LBB Analysis | Partial | Leak area from the Annex 9E.2.1 COA (smaller surface value) with the 9E.2.4 plasticity correction at the through-wall Lr. |
 | 9.5.2.7 | Analysis of Critical Leak Length (CLL) of Through-Wall Cracks | Partial | Critical length of the through-wall crack on the FAD (scan and bisection, lambda <= 9); acceptance against monitoring and detection is not evaluated. |
-| 9.6 | Remediation | Not implemented | No implementation. |
+| 9.6 | Remediation | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
 | 9.6.1 | Objectives of Remediation | Not implemented | No implementation. |
 | 9.6.2 | Remediation Methods | Not implemented | No implementation. |
-| 9.7 | In-Service Monitoring | Not implemented | No implementation. |
+| 9.7 | In-Service Monitoring | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
 | 9.7.1 | Monitoring of Subcritical Crack Growth | Not implemented | No implementation. |
 | 9.7.2 | Validation of Monitoring Method | Not implemented | No implementation. |
 | 9.8 | Documentation | Partial | Immutable runs and reports exist; full clause/evidence and authenticated engineering workflow remain. |
@@ -99,8 +99,8 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 | 9.8.4 | In-Service Monitoring | Not implemented | No implementation. |
 | 9.9 | Nomenclature | Reference only | Link technical basis, symbols and references to the procedures that use them; validate their use. |
 | 9.10 | References | Reference only | Link technical basis, symbols and references to the procedures that use them; validate their use. |
-| 9.11 | Tables | Not implemented | No implementation. |
-| 9.12 | Figures | Not implemented | No implementation. |
+| 9.11 | Tables | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
+| 9.12 | Figures | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
 
 ## Stress intensity (9B) and reference stress (9C) solutions
 
@@ -166,7 +166,7 @@ Each crack geometry needs a K solution (9B) and its paired reference-stress solu
 
 | Area | Item | Title | Status |
 |---|---|---|---|
-| 9 | Figure 9.19 | . | Not implemented |
+| 9 | Figure 9.19 | . | Implemented, review pending |
 | 9 | Table 9.1 | Data Required for the Assessment of a Crack-Like Flaw | Not implemented |
 | 9 | Table 9.2 | Reference Temperature for Use in a Level 1 Assessment | Implemented, review pending |
 | 9 | Table 9.2M | Reference Temperature for Use in a Level 1 Assessment | Implemented, review pending |
@@ -196,7 +196,7 @@ Each crack geometry needs a K solution (9B) and its paired reference-stress solu
 | 9 | Figure 9.17M | Level 1 Assessment – Sphere, Circumferential Joint, Crack-Like Flaw Parallel to the Joint | Implemented, review pending |
 | 9 | Figure 9.18 | Level 1 Assessment – Sphere, Circumferential Joint, Crack-Like Flaw | Implemented, review pending |
 | 9 | Figure 9.18M | Level 1 Assessment – Sphere, Circumferential Joint, Crack-Like Flaw | Implemented, review pending |
-| 9 | Figure 9.20 | Ductile Tearing Analysis | Not implemented |
+| 9 | Figure 9.20 | Ductile Tearing Analysis | Implemented, review pending |
 | 9 | Figure 9.21 | Overview of the Assessment Procedures to Evaluate Growing Crack-Like Flaws | Not implemented |
 | 9 | Figure 9.22 | Methodology for Crack Growth Analysis | Not implemented |
 | 9 | Figure 9.23 | Leak-Before-Break for Flaws at or Near a Stress Concentration | Not implemented |

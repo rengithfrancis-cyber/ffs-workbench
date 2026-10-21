@@ -32,6 +32,15 @@ def fad_ordinate(lr):
     return (1-0.14*lr**2) * (0.3+0.7*math.exp(-0.65*lr**6))
 
 
+def fad_ordinate_923(lr):
+    """Eq. 9.23 (Figure 9.19 note 4, PDF 515): Kr = (1 − Lr^2.5)^0.20, used only with Lr,max = 1.0 (0.99.14, EDR-H53)."""
+    return (1.0 - lr**2.5)**0.20 if lr < 1.0 else 0.0
+
+
+def curve_function(options):
+    return fad_ordinate_923 if getattr(options, 'curve', 'eq_9_22') == 'eq_9_23' else fad_ordinate
+
+
 def published_lookup_allowed(request, example, values):
     if (request.pressure_sif != 'example_g0' or request.crack_length != 'finite' or request.crack_type != 'surface'
             or request.circumferential is not None or request.sphere is not None or request.plate is not None or request.embedded is not None or request.nozzle is not None or request.bar is not None or request.ring is not None or request.fillet is not None):
@@ -144,7 +153,14 @@ def evaluate_fad(request, example, values, points, lr, sif_factor):
         if getattr(request, 'fad_curve', None) is not None else None
     assessment_cap, cap_basis = assessment_cutoff(options, request.inputs.yield_strength)
     lr_cap = min(assessment_cap, curve['lr_max_material']) if curve else assessment_cap
-    limit = (kr_material(curve, lr) if curve else fad_ordinate(lr)) if lr <= lr_cap else None
+    eq_923 = getattr(options, 'curve', 'eq_9_22') == 'eq_9_23'
+    if eq_923 and curve:
+        raise ValueError('Eq. 9.23 is an alternative to the general Eq. 9.22 curve (Figure 9.19 note 4); it is not combined with the Level 3 '
+                         'Method B material-specific curve.')
+    if eq_923 and not math.isclose(assessment_cap, 1.0, rel_tol=0, abs_tol=1e-12):
+        raise ValueError(f'Eq. 9.23 applies only when Lr,max = 1.0 (Figure 9.19 note 4); the cut-off here is {assessment_cap:.6g}.')
+    general = fad_ordinate_923 if eq_923 else fad_ordinate
+    limit = (kr_material(curve, lr) if curve else general(lr)) if lr <= lr_cap else None
     for point in results:
         point['within_envelope'] = (lr <= lr_cap and point['kr'] <= limit) if point['kr'] is not None else None
     status = 'incomplete'
@@ -160,13 +176,14 @@ def evaluate_fad(request, example, values, points, lr, sif_factor):
                            'from the recorded stress–strain curve; Eq. 9.20 fixes Kr(0) = 1 exactly.')
     else:
         cutoff_basis = cap_basis
-        curve_reference = 'Part 9 Eq. 9.22, reproduced in PTB-14:2023 p. 9-21.'
+        curve_reference = ('Part 9 Eq. 9.23, Kr = (1 − Lr^2.5)^0.20, selected under Figure 9.19 note 4 with Lr,max = 1.0 (PDF 515).' if eq_923 else
+                           'Part 9 Eq. 9.22, reproduced in PTB-14:2023 p. 9-21.')
     return {'status': status, 'complete': complete, 'lr': lr, 'lr_max': lr_cap,
             'kr_limit': limit, 'points': results, 'governing_position': governing,
             'cutoff_basis': cutoff_basis, 'lr_max_basis': options.lr_max_basis, 'lr_max_assessment': assessment_cap,
             **({'tensile_strength': options.tensile_strength} if options.tensile_strength is not None else {}),
             **({'cutoff_source': options.cutoff_source} if options.cutoff_source else {}),
-            'curve_reference': curve_reference,
+            'curve_reference': curve_reference, **({'curve': 'eq_9_23'} if eq_923 else {}),
             **({'material_curve': curve} if curve else {}),
             'scope': 'Numerical envelope check only. Method applicability, material selection and engineering review remain outstanding.'
                      + (' The 9.4.4.2 Level 3 sensitivity/uncertainty treatment is not performed; no Level 3 acceptance is claimed.' if curve else '')}

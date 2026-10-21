@@ -945,3 +945,34 @@ declare('clause', ['9B.17', '9C.17', '9F.8'], 'reference', _VR, [_TVR + 'test_an
         remaining='"Tables" index heading: every table of the annex is declared individually (data mode); the heading itself carries no procedure.', status='reference_only')
 declare('clause', ['9B.18', '9C.18', '9F.9'], 'reference', _VR, [_TVR + 'test_annex_index_headings_are_reference_entries_and_nothing_is_open'],
         remaining='"Figures" index heading: every figure of the annex is declared individually (figure or guidance mode); the heading itself carries no procedure.', status='reference_only')
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Part 9 (0.99.14, EDR-H53; docs/PART9_COMPLETION_PLAN.md): the Level 2 and FAD equations mapped to the code, the Figure 9.19 note 4
+# curve, the Figure 9.20 locus and the headings. The procedure clauses follow in 0.99.15–0.99.21.
+# ---------------------------------------------------------------------------------------------------------------------
+_P9_REVIEW = 'Independent review and engineering qualification remain.'
+_P9_EQ = 'tests/test_part9_equations.py::'
+declare('equation', ['9.11', '9.12', '9.13', '9.14', '9.15', '9.16', '9.17', '9.18'], 'calculation', ['backend/ffs/fad.py', 'backend/ffs/engine.py'],
+        [_P9_EQ + 'LevelTwoEquationTests::test_eqs_9_11_to_9_18_by_hand_at_both_points'],
+        'STEPs 7–11 of 9.4.3.2 at the deepest point and the surface point with the plane-strain/plane-stress choice per point and Table 9.3 ξ; '
+        'checked by hand from the printed forms. STEPs 8/9 set a negative K to zero; the engine still refuses negative K (plan item 0.99.22). ' + _P9_REVIEW)
+declare('equation', ['9.19', '9.20'], 'calculation', ['backend/ffs/material_fad.py', 'backend/ffs/fad.py'],
+        ['tests/test_material_fad.py::CurveMathTests::test_kr_reproduces_equation_9_19_assembled_independently',
+         'tests/test_material_fad.py::CurveMathTests::test_endpoints_cutoff_and_coverage'],
+        'Level 3 Method B material-specific FAD from the entered engineering stress–strain curve converted to true values (Annex 2E). ' + _P9_REVIEW)
+declare('equation', ['9.22'], 'calculation', ['backend/ffs/fad.py'], [_P9_EQ + 'LevelTwoEquationTests::test_eq_9_22_printed_form'],
+        'The general FAD curve used by every route and tool, with the Figure 9.19 note 2 cut-off menu and note 3 redundancy extension. ' + _P9_REVIEW)
+declare('equation', ['9.23'], 'calculation', ['backend/ffs/fad.py', 'backend/engineering_report.py'],
+        [_P9_EQ + 'AlternativeCurveTests::test_eq_9_23_with_lr_max_one', _P9_EQ + 'AlternativeCurveTests::test_eq_9_23_refusals'],
+        'Figure 9.19 note 4 alternative, selectable only with Lr,max = 1.0 and not with the Method B curve; the envelope, status, load-case utilisation '
+        'and report use it. ' + _P9_REVIEW)
+declare('figure', ['9.19'], 'figure', ['backend/figures.py', 'backend/engineering_report.py'],
+        [_P9_EQ + 'AlternativeCurveTests::test_eq_9_23_in_the_engineering_report'],
+        'The FAD is drawn for every run (Eq. 9.22, Eq. 9.23 or the archived Method B curve) with the cut-off and the assessment points. ' + _P9_REVIEW)
+declare('figure', ['9.20'], 'figure', ['backend/engineering_report.py', 'backend/ffs/tearing.py'],
+        [_P9_EQ + 'TearingLocusTests::test_figure_9_20_locus_is_drawn'],
+        'Figure 9.20(a): the Method D assessment points numbered by crack extension on the FAD of the run; the outcome is classified per Figure 9.20(b). ' + _P9_REVIEW)
+declare('clause', ['9.1', '9.2', '9.3', '9.3.1', '9.3.2', '9.3.3', '9.3.4', '9.3.5', '9.3.7', '9.4', '9.4.1', '9.5', '9.5.1', '9.6', '9.7', '9.11', '9.12'],
+        'reference', ['backend/ffs/coverage_map.py'], [_P9_EQ + 'HeadingTests::test_part9_headings_are_references_to_mapped_sub_items'],
+        'Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually.', status='reference_only')

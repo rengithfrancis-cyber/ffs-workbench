@@ -88,11 +88,15 @@ class FadOptions(BaseModel):
     tensile_strength: Positive | None = None
     cutoff_source: SourceNote | None = None
     redundancy_cutoff: RedundancyCutoff | None = None   # 0.89.0, Figure 9.19 note 3
+    # 0.99.14 (EDR-H53): Figure 9.19 note 4 — with Lr,max = 1.0 the FAD may be Eq. 9.23 instead of Eq. 9.22.
+    curve: Literal['eq_9_22', 'eq_9_23'] = 'eq_9_22'
 
     @model_serializer(mode='wrap')
     def _drop_default_cutoff(self, handler):
         # Records keep their earlier shape while the entered cut-off is used (no basis, tensile strength or source keys).
         data = handler(self)
+        if self.curve == 'eq_9_22':
+            data.pop('curve', None)
         if self.redundancy_cutoff is None:
             data.pop('redundancy_cutoff', None)
         if self.lr_max_basis == 'entered' and self.tensile_strength is None and not self.cutoff_source:

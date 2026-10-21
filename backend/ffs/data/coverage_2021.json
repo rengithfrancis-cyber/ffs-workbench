@@ -1,8 +1,8 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "2.0.10",
-  "application_version": "0.99.13",
-  "engine_version": "0.51.0",
+  "version": "2.0.11",
+  "application_version": "0.99.14",
+  "engine_version": "0.52.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
     "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
@@ -49,17 +49,17 @@
         "table": 4
       },
       "statuses": {
-        "not_implemented": 88,
+        "reference_only": 19,
+        "not_implemented": 69,
         "partial": 36,
-        "mapping_pending": 14,
-        "reference_only": 2,
-        "implemented_pending_review": 17
+        "mapping_pending": 2,
+        "implemented_pending_review": 31
       },
       "coverage_modes": {
-        "calculation": 36,
-        "reference": 2,
-        "data": 3,
-        "figure": 14
+        "reference": 19,
+        "calculation": 48,
+        "figure": 16,
+        "data": 3
       }
     },
     "9A": {
@@ -911,10 +911,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-ELIGIBILITY",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually.",
+      "implementation_files": [
+        "backend/ffs/coverage_map.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -923,7 +925,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::HeadingTests::test_part9_headings_are_references_to_mapped_sub_items"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1114,10 +1119,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-ELIGIBILITY",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually.",
+      "implementation_files": [
+        "backend/ffs/coverage_map.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1126,7 +1133,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::HeadingTests::test_part9_headings_are_references_to_mapped_sub_items"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1261,10 +1271,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually.",
+      "implementation_files": [
+        "backend/ffs/coverage_map.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1273,7 +1285,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::HeadingTests::test_part9_headings_are_references_to_mapped_sub_items"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1290,10 +1305,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually.",
+      "implementation_files": [
+        "backend/ffs/coverage_map.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1302,7 +1319,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::HeadingTests::test_part9_headings_are_references_to_mapped_sub_items"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1406,10 +1426,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually.",
+      "implementation_files": [
+        "backend/ffs/coverage_map.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1418,7 +1440,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::HeadingTests::test_part9_headings_are_references_to_mapped_sub_items"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1493,10 +1518,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually.",
+      "implementation_files": [
+        "backend/ffs/coverage_map.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1505,7 +1532,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::HeadingTests::test_part9_headings_are_references_to_mapped_sub_items"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1580,10 +1610,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually.",
+      "implementation_files": [
+        "backend/ffs/coverage_map.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1592,7 +1624,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::HeadingTests::test_part9_headings_are_references_to_mapped_sub_items"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -1696,10 +1731,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually.",
+      "implementation_files": [
+        "backend/ffs/coverage_map.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -1708,7 +1745,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::HeadingTests::test_part9_headings_are_references_to_mapped_sub_items"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -2312,10 +2352,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-CHARACTERIZATION",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually.",
+      "implementation_files": [
+        "backend/ffs/coverage_map.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -2324,7 +2366,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::HeadingTests::test_part9_headings_are_references_to_mapped_sub_items"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -2585,10 +2630,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-FAD",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually.",
+      "implementation_files": [
+        "backend/ffs/coverage_map.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -2597,7 +2644,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::HeadingTests::test_part9_headings_are_references_to_mapped_sub_items"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -2614,10 +2664,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-FAD",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually.",
+      "implementation_files": [
+        "backend/ffs/coverage_map.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -2626,7 +2678,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::HeadingTests::test_part9_headings_are_references_to_mapped_sub_items"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -2945,10 +3000,13 @@
       "parent_clause": "9.4.3.2",
       "located_by": "body",
       "work_package": "P9-FAD",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "STEPs 7–11 of 9.4.3.2 at the deepest point and the surface point with the plane-strain/plane-stress choice per point and Table 9.3 ξ; checked by hand from the printed forms. STEPs 8/9 set a negative K to zero; the engine still refuses negative K (plan item 0.99.22). Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/fad.py",
+        "backend/ffs/engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -2958,7 +3016,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::LevelTwoEquationTests::test_eqs_9_11_to_9_18_by_hand_at_both_points"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -2976,10 +3037,13 @@
       "located_by": "body",
       "definition_pdf_page": 471,
       "work_package": "P9-FAD",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "STEPs 7–11 of 9.4.3.2 at the deepest point and the surface point with the plane-strain/plane-stress choice per point and Table 9.3 ξ; checked by hand from the printed forms. STEPs 8/9 set a negative K to zero; the engine still refuses negative K (plan item 0.99.22). Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/fad.py",
+        "backend/ffs/engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -2989,7 +3053,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::LevelTwoEquationTests::test_eqs_9_11_to_9_18_by_hand_at_both_points"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3007,10 +3074,13 @@
       "located_by": "body",
       "definition_pdf_page": 471,
       "work_package": "P9-FAD",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "STEPs 7–11 of 9.4.3.2 at the deepest point and the surface point with the plane-strain/plane-stress choice per point and Table 9.3 ξ; checked by hand from the printed forms. STEPs 8/9 set a negative K to zero; the engine still refuses negative K (plan item 0.99.22). Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/fad.py",
+        "backend/ffs/engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -3020,7 +3090,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::LevelTwoEquationTests::test_eqs_9_11_to_9_18_by_hand_at_both_points"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3038,10 +3111,13 @@
       "located_by": "body",
       "definition_pdf_page": 471,
       "work_package": "P9-FAD",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "STEPs 7–11 of 9.4.3.2 at the deepest point and the surface point with the plane-strain/plane-stress choice per point and Table 9.3 ξ; checked by hand from the printed forms. STEPs 8/9 set a negative K to zero; the engine still refuses negative K (plan item 0.99.22). Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/fad.py",
+        "backend/ffs/engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -3051,7 +3127,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::LevelTwoEquationTests::test_eqs_9_11_to_9_18_by_hand_at_both_points"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3069,10 +3148,13 @@
       "located_by": "body",
       "definition_pdf_page": 471,
       "work_package": "P9-FAD",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "STEPs 7–11 of 9.4.3.2 at the deepest point and the surface point with the plane-strain/plane-stress choice per point and Table 9.3 ξ; checked by hand from the printed forms. STEPs 8/9 set a negative K to zero; the engine still refuses negative K (plan item 0.99.22). Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/fad.py",
+        "backend/ffs/engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -3082,7 +3164,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::LevelTwoEquationTests::test_eqs_9_11_to_9_18_by_hand_at_both_points"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3100,10 +3185,13 @@
       "located_by": "body",
       "definition_pdf_page": 471,
       "work_package": "P9-FAD",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "STEPs 7–11 of 9.4.3.2 at the deepest point and the surface point with the plane-strain/plane-stress choice per point and Table 9.3 ξ; checked by hand from the printed forms. STEPs 8/9 set a negative K to zero; the engine still refuses negative K (plan item 0.99.22). Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/fad.py",
+        "backend/ffs/engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -3113,7 +3201,10 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::LevelTwoEquationTests::test_eqs_9_11_to_9_18_by_hand_at_both_points"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3130,10 +3221,13 @@
       "parent_clause": "9.4.3.2",
       "located_by": "body",
       "work_package": "P9-FAD",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "STEPs 7–11 of 9.4.3.2 at the deepest point and the surface point with the plane-strain/plane-stress choice per point and Table 9.3 ξ; checked by hand from the printed forms. STEPs 8/9 set a negative K to zero; the engine still refuses negative K (plan item 0.99.22). Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/fad.py",
+        "backend/ffs/engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -3143,7 +3237,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::LevelTwoEquationTests::test_eqs_9_11_to_9_18_by_hand_at_both_points"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3160,10 +3257,13 @@
       "parent_clause": "9.4.3.2",
       "located_by": "body",
       "work_package": "P9-FAD",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "STEPs 7–11 of 9.4.3.2 at the deepest point and the surface point with the plane-strain/plane-stress choice per point and Table 9.3 ξ; checked by hand from the printed forms. STEPs 8/9 set a negative K to zero; the engine still refuses negative K (plan item 0.99.22). Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/fad.py",
+        "backend/ffs/engine.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -3173,7 +3273,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::LevelTwoEquationTests::test_eqs_9_11_to_9_18_by_hand_at_both_points"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3369,10 +3472,13 @@
       "located_by": "body",
       "definition_pdf_page": 473,
       "work_package": "P9-FAD",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Level 3 Method B material-specific FAD from the entered engineering stress–strain curve converted to true values (Annex 2E). Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/material_fad.py",
+        "backend/ffs/fad.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -3382,7 +3488,11 @@
         "engineering qualification"
       ],
       "definition_status": "standalone_label_located",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_material_fad.py::CurveMathTests::test_kr_reproduces_equation_9_19_assembled_independently",
+        "tests/test_material_fad.py::CurveMathTests::test_endpoints_cutoff_and_coverage"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3399,10 +3509,13 @@
       "parent_clause": "9.4.4.1",
       "located_by": "body",
       "work_package": "P9-FAD",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Level 3 Method B material-specific FAD from the entered engineering stress–strain curve converted to true values (Annex 2E). Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/material_fad.py",
+        "backend/ffs/fad.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -3412,7 +3525,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_material_fad.py::CurveMathTests::test_kr_reproduces_equation_9_19_assembled_independently",
+        "tests/test_material_fad.py::CurveMathTests::test_endpoints_cutoff_and_coverage"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3430,10 +3547,13 @@
       "parent_clause": "9.4.4.1",
       "located_by": "body",
       "work_package": "P9-FAD",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "The FAD is drawn for every run (Eq. 9.22, Eq. 9.23 or the archived Method B curve) with the cut-off and the assessment points. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/figures.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -3442,7 +3562,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::AlternativeCurveTests::test_eq_9_23_in_the_engineering_report"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3521,10 +3644,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-GROWTH",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually.",
+      "implementation_files": [
+        "backend/ffs/coverage_map.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -3533,7 +3658,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::HeadingTests::test_part9_headings_are_references_to_mapped_sub_items"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3550,10 +3678,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-GROWTH",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually.",
+      "implementation_files": [
+        "backend/ffs/coverage_map.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -3562,7 +3692,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::HeadingTests::test_part9_headings_are_references_to_mapped_sub_items"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -3916,10 +4049,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-RECORDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually.",
+      "implementation_files": [
+        "backend/ffs/coverage_map.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -3928,7 +4063,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::HeadingTests::test_part9_headings_are_references_to_mapped_sub_items"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -4242,10 +4380,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-RECORDS",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually.",
+      "implementation_files": [
+        "backend/ffs/coverage_map.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -4254,7 +4394,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::HeadingTests::test_part9_headings_are_references_to_mapped_sub_items"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -4526,10 +4669,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-ELIGIBILITY",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually.",
+      "implementation_files": [
+        "backend/ffs/coverage_map.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -4538,7 +4683,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::HeadingTests::test_part9_headings_are_references_to_mapped_sub_items"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -4677,10 +4825,12 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "P9-ELIGIBILITY",
-      "implementation_status": "not_implemented",
+      "implementation_status": "reference_only",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually.",
+      "implementation_files": [
+        "backend/ffs/coverage_map.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -4689,7 +4839,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "reference",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::HeadingTests::test_part9_headings_are_references_to_mapped_sub_items"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -5461,10 +5614,12 @@
       "parent_clause": "9.12",
       "located_by": "body",
       "work_package": "P9-ELIGIBILITY",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "The general FAD curve used by every route and tool, with the Figure 9.19 note 2 cut-off menu and note 3 redundancy extension. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/fad.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -5474,7 +5629,10 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::LevelTwoEquationTests::test_eq_9_22_printed_form"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -5491,10 +5649,13 @@
       "parent_clause": "9.12",
       "located_by": "body",
       "work_package": "P9-ELIGIBILITY",
-      "implementation_status": "mapping_pending",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Reconcile this individual equation with code and independent evidence; parent procedure status alone does not establish equation coverage. Mapping pending does not mean the formula is absent from code.",
-      "implementation_files": [],
+      "remaining": "Figure 9.19 note 4 alternative, selectable only with Lr,max = 1.0 and not with the Method B curve; the envelope, status, load-case utilisation and report use it. Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/ffs/fad.py",
+        "backend/engineering_report.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -5504,7 +5665,11 @@
         "engineering qualification"
       ],
       "definition_status": "definition_location_review_required",
-      "coverage_mode": null,
+      "coverage_mode": "calculation",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::AlternativeCurveTests::test_eq_9_23_with_lr_max_one",
+        "tests/test_part9_equations.py::AlternativeCurveTests::test_eq_9_23_refusals"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
@@ -5521,10 +5686,13 @@
       "parent_clause": "9.12",
       "located_by": "body",
       "work_package": "P9-ELIGIBILITY",
-      "implementation_status": "not_implemented",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implement the complete source procedure/domain and record independent numerical, boundary, units and end-to-end validation.",
-      "implementation_files": [],
+      "remaining": "Figure 9.20(a): the Method D assessment points numbered by crack extension on the FAD of the run; the outcome is classified per Figure 9.20(b). Independent review and engineering qualification remain.",
+      "implementation_files": [
+        "backend/engineering_report.py",
+        "backend/ffs/tearing.py"
+      ],
       "validation_required": [
         "source/domain interpretation",
         "independent numerical benchmark",
@@ -5533,7 +5701,10 @@
         "saved results and report trace",
         "engineering qualification"
       ],
-      "coverage_mode": null,
+      "coverage_mode": "figure",
+      "validation_evidence": [
+        "tests/test_part9_equations.py::TearingLocusTests::test_figure_9_20_locus_is_drawn"
+      ],
       "dependencies": [
         "SOURCE-QUALIFICATION"
       ]
