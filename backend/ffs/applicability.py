@@ -349,7 +349,20 @@ def evaluate_applicability(request, result=None):
     except ValueError as exc:
         status, reason = 'not_satisfied', 'Characterization inputs are invalid: '+str(exc)
     add('characterization', 'Flaw characterization · 9.3.6', status, reason,
-        'Supplied 2021 Part 9, 9.3.6.2, 9.3.6.3 and 9.3.6.6 (PDF 462–466); multiple and branched flaws not implemented')
+        'Supplied 2021 Part 9, 9.3.6.2–9.3.6.6 (PDF 462–466, 488–498)')
+    from .characterization import embedded_recategorization
+    rec = embedded_recategorization(request)
+    if rec is not None:
+        dims = (f" Recategorized: 2c_s = 2c + 2d = {rec['surface_length']:.6g}, a_s = 2a + d = {rec['surface_depth']:.6g} (Eqs. 9.8/9.9)."
+                if 'surface_length' in rec else '')
+        if rec['must']:
+            add('embedded_recategorization', 'Embedded flaw near the surface · 9.3.6.6(b)(1)', 'not_satisfied',
+                f"Ligament d = {rec['ligament']:.6g} < 0.4a = {rec['limit']:.6g}: the flaw shall be recategorized as a surface flaw and assessed "
+                'with a surface solution.' + dims, 'Supplied 2021 9.3.6.6(b)(1)(i), Figure 9.9(a) (PDF 465–466, 498)', 'result_check')
+        else:
+            add('embedded_recategorization', 'Embedded flaw near the surface · 9.3.6.6(b)(1)', 'satisfied',
+                f"Ligament d = {rec['ligament']:.6g} ≥ 0.4a = {rec['limit']:.6g}: assessed as embedded; it may be recategorized (9.3.6.6(b)(1)(ii))." + dims,
+                'Supplied 2021 9.3.6.6(b)(1)(ii), Figure 9.9(a) (PDF 465–466, 498)')
 
     if example['surface'] == 'outside' and example.get('generic') and circ is None and sph is None and plt is None and emb is None:
         add('outside_surface_family', 'Outside-surface family coordinate basis', 'satisfied',

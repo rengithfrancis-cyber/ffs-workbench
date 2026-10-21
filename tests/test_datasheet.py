@@ -18,7 +18,8 @@ LEVEL1 = {'equipment_type': 'pressure_vessel', 'component_location': 'Shell cour
           'weld_material_spec': 'E7018', 'mawp': '300 psig', 'process_environment': 'Wet H2S', 'design_conditions': '350 psig at 650 °F',
           'cyclic_loading': 'Start-up/shut-down, 20 per year', 'inspection_length': 'MT', 'inspection_depth': 'UT TOFD',
           'history_mechanism': 'Wet H2S cracking', 'history_growth': 'Not growing since 2019', 'history_prior_flaws': 'None in this vessel',
-          'history_failure_mode': 'Leak', 'history_remediation': 'Monitoring'}
+          'history_failure_mode': 'Leak', 'history_remediation': 'Monitoring',
+          'sizing_uncertainty': '±1 mm depth (TOFD)', 'inaccessible_region': 'none'}
 LEVEL2 = {'stress_method': 'handbook', 'stress_linearization': 'not_required', 'elastic_plastic_stress': 'no', 'joint_efficiency': 'one',
           'secondary_classification': 'none', 'strength_basis': 'specified_minimum', 'residual_yield_basis': 'adjusted_9d',
           'strength_adjustment': 'None needed at 70 °F', 'toughness_basis': 'annex_9f', 'toughness_degradation': 'No embrittlement',

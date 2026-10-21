@@ -625,13 +625,25 @@ Angle = Annotated[float, Field(ge=0, le=90, allow_inf_nan=False)]
 
 
 class FlawEntry(BaseModel):
-    """One individually characterized surface flaw (input length unit)."""
+    """One individually characterized flaw (input length unit): a surface flaw of depth a, or (0.99.17, EDR-H56) an embedded flaw of
+    height 2a at ligament d from the same reference surface."""
     model_config = ConfigDict(extra='forbid')
     label: str = Field(default='', max_length=120)
     plane_offset: Number = 0.0  # position of its plane, perpendicular to the flaw planes
     start: Number               # position of one end along the flaw length
     length: Positive            # 2c
-    depth: Positive             # a
+    depth: Positive             # a (surface) or 2a (embedded height)
+    kind: Literal['surface', 'embedded'] = 'surface'
+    ligament: Nonnegative | None = None     # d, embedded flaws
+
+    @model_serializer(mode='wrap')
+    def _surface_shape(self, handler):
+        data = handler(self)
+        if self.kind == 'surface':
+            data.pop('kind', None)
+        if self.ligament is None:
+            data.pop('ligament', None)
+        return data
 
 
 class FlawGroup(BaseModel):
@@ -655,7 +667,7 @@ class CharacterizationInput(BaseModel):
     sigma1: Number | None = None
     sigma2: Number | None = None
     projection_plane: Literal['sigma1', 'sigma2'] = 'sigma1'
-    depth_method: Literal['measured', 'oblique', 'default_surface'] = 'measured'
+    depth_method: Literal['measured', 'oblique', 'default_surface', 'branched'] = 'measured'
     measured_depth: Positive | None = None  # am
     theta: Angle | None = None  # degrees from the through-thickness normal
     source: str = Field(default='', max_length=2000)
@@ -665,7 +677,7 @@ class CharacterizationInput(BaseModel):
     def check_options(self):
         if self.length_method == 'option_2' and None in (self.alpha, self.sigma1, self.sigma2):
             raise ValueError('9.3.6.2 Option 2 needs the flaw angle α and principal stresses σ1 and σ2.')
-        if self.depth_method in ('measured', 'oblique') and self.measured_depth is None:
+        if self.depth_method in ('measured', 'oblique', 'branched') and self.measured_depth is None:
             raise ValueError('A measured flaw depth am is required for measured or oblique depth characterization.')
         if self.depth_method == 'oblique' and self.theta is None:
             raise ValueError('Oblique depth characterization (9.3.6.3(b)) needs the flaw angle θ.')

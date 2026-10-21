@@ -61,14 +61,13 @@ class CoverageInventoryTests(unittest.TestCase):
 
     def test_partial_parents_do_not_claim_unimplemented_child_procedures(self):
         clauses={r['source_id']:r for r in coverage_export()['entries'] if r['kind']=='clause'}
-        pending=['9.3.6.1','9.3.6.4',
-                 '9.4.3.3','9.4.3.4','9.4.3.5','9.4.3.6',
+        pending=['9.4.3.3','9.4.3.4','9.4.3.5','9.4.3.6',
                  '9.8.1','9.8.3','9.8.4']
         for identifier in pending:
             with self.subTest(clause=identifier):
                 self.assertEqual(clauses[identifier]['implementation_status'],'not_implemented')
                 self.assertEqual(clauses[identifier]['implementation_files'],[])
-        for identifier in ['9.3.6','9.4.3','9.4.3.2','9.8','9.8.2','9B.14.4']:
+        for identifier in ['9.4.3','9.4.3.2','9.8','9.8.2','9B.14.4']:
             self.assertEqual(clauses[identifier]['implementation_status'],'partial',identifier)
         # 0.16.0 maps these clauses to their own eligibility code, not by inheritance.
         self.assertEqual(clauses['9.4.3.1']['implementation_status'],'partial')
@@ -77,10 +76,10 @@ class CoverageInventoryTests(unittest.TestCase):
         self.assertEqual(clauses['9.2.2']['implementation_status'],'implemented_pending_review')
         self.assertEqual(clauses['9.2.2']['implementation_files'],['backend/ffs/applicability.py','backend/ffs/level1.py'])
         # 0.18.0 maps single-flaw characterization clauses to their own code.
-        self.assertEqual(clauses['9.3.6.5']['implementation_files'],['backend/ffs/multiple_flaws.py'])
-        for identifier in ['9.3.6.2','9.3.6.3','9.3.6.6']:
-            self.assertEqual(clauses[identifier]['implementation_status'],'partial',identifier)
-            self.assertEqual(clauses[identifier]['implementation_files'],['backend/ffs/characterization.py'])
+        # 0.99.17 (EDR-H56): characterization complete for surface, embedded, branched and multiple flaws.
+        self.assertEqual(clauses['9.3.6.5']['implementation_files'],['backend/ffs/multiple_flaws.py','backend/ffs/characterization.py'])
+        for identifier in ['9.3.6','9.3.6.1','9.3.6.2','9.3.6.3','9.3.6.4','9.3.6.6']:
+            self.assertEqual(clauses[identifier]['implementation_status'],'implemented_pending_review',identifier)
         for identifier in ['9.2.1','9.2.3']:
             self.assertEqual(clauses[identifier]['implementation_status'],'implemented_pending_review',identifier)
         self.assertEqual(clauses['9.10']['implementation_status'],'reference_only')

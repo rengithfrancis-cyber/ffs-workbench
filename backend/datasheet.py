@@ -6,7 +6,7 @@ the calculation already carries (pressure, temperature, flaw size, thickness, st
 the rest are recorded here with the 9.3.2–9.3.5 data-requirement statements. Completeness is checked by assessment level (Table 9.1 Level 1
 items, then the Level 2 items and 9.3.1.2 uncertainty treatment). The check documents; it never blocks a calculation or adds a review flag.
 """
-DATASHEET_VERSION = '1.0.0'
+DATASHEET_VERSION = '1.1.0'   # 1.1.0: 9.3.7 sizing uncertainty and inaccessible regions with their notes (0.99.17)
 
 # (key, label, clause, level, choices or None)
 FIELDS = [
@@ -25,6 +25,8 @@ FIELDS = [
     ('inspection_length', 'Inspection method, flaw length', 'Table 9.1, 9.3.7.2', 1, None),
     ('inspection_depth', 'Inspection method, flaw depth', 'Table 9.1, 9.3.7.2', 1, None),
     ('inspection_depth_below_surface', 'Inspection method, depth below surface (embedded flaw)', 'Table 9.1, 9.3.7.2(b)', 1, None),
+    ('sizing_uncertainty', 'Flaw sizing uncertainty and how it is allowed for (length, depth, orientation, number of flaws)', '9.3.7.3, 9.8.2(c)', 1, None),
+    ('inaccessible_region', 'Regions that could not be inspected, and the flaw postulated there (or "none")', '9.3.7.5', 1, None),
     ('history_mechanism', 'Most probable cracking mechanism, from the maintenance and operating history', '9.3.3.2(a)', 1, None),
     ('history_growth', 'Whether the crack is growing', '9.3.3.2(b)', 1, None),
     ('history_prior_flaws', 'Prior records of cracking or experience in similar service', '9.3.3.2(c)', 1, None),
@@ -121,6 +123,14 @@ def check(request, basis):
         entered.append({'key': 'growth_model', 'label': 'Crack growth model and constants, accounting for the environment', 'clause': '9.3.5.3', 'level': 3,
                         'value': ds['growth_model']})
     notes = []
+    if 'visual' in (ds.get('inspection_length') or '').lower():
+        notes.append('9.3.7.3: a visual examination should not be used to determine the flaw length (the crack ends may be closed); use PT or MT.')
+    depth_method = (ds.get('inspection_depth') or '').lower()
+    if depth_method and not any(k in depth_method for k in ('ut', 'ultrason', 'tofd', 'phased')):
+        notes.append('9.3.7.4: ultrasonic examination is the recommended technique for flaw depth and inclination.')
+    region = (ds.get('inaccessible_region') or '').strip().lower()
+    if region and region not in ('none', 'n/a', 'na', 'no'):
+        notes.append('9.3.7.5: where a flaw is suspected in a region that cannot be inspected, a flaw the size of that region should be considered in the assessment.')
     if ds.get('joint_efficiency') == 'other':
         notes.append('9.3.4.2(e): stress computation shall use a weld joint efficiency of 1.0.')
     if ds.get('secondary_classification') == 'justified_secondary':

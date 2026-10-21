@@ -1,6 +1,6 @@
 # API 579-1/ASME FFS-1:2021 Part 9 – coverage and gap analysis
 
-Generated from coverage inventory **2.0.13** (application 0.99.16, engine 0.53.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
+Generated from coverage inventory **2.0.14** (application 0.99.17, engine 0.54.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
 
 **Short answer: the workbench does not cover all of Part 9.** Annex 9E (crack opening areas) is covered completely pending review (0.98.3); the other annexes follow the [Annex 9A–9F coverage plan](ANNEX_COVERAGE_PLAN.md). It implements a source-checked Level 2 path for longitudinal cracks in cylinders, circumferential surface cracks in cylinders (KCSCCE1/2, KCSCCL1/2, as a tool and in saved assessments), the 9.5.1 remaining-life steps, cracks in spheres (tool and saved assessments), cracks in flat plates (tool and saved assessments), embedded cracks in plates, cylinders and spheres (tool and saved assessments), nozzle corner cracks (tool and saved assessments), round bars and bolts (tool and saved assessments), ring-stiffened cylinders (tool and saved assessments), fillet-weld tee-joint cracks (tool and saved assessments), the eight 9B.14 weight-function arbitrary-stress solutions (tool), cracks at holes in plates (tool), the external ring under vacuum and the sleeve/clad/tee pointer-clause guides, the Level 1 screening procedure, and selected Annex 9D/9E/9F methods. No assessment method is qualified: every implemented item is pending independent review, and the disposition is always "not evaluated".
 
@@ -20,7 +20,7 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 
 | Area | calculation | rule_check | guidance | data | verification | figure | reference |
 |---|---|---|---|---|---|---|---|
-| Part 9 body | 47 | 17 | 8 | 4 | 0 | 16 | 19 |
+| Part 9 body | 57 | 22 | 10 | 4 | 0 | 16 | 20 |
 | Annex 9A – Technical basis and validation | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | Annex 9B – Stress intensity factor solutions | 464 | 45 | 33 | 22 | 0 | 31 | 5 |
 | Annex 9C – Reference stress solutions | 299 | 38 | 33 | 4 | 0 | 1 | 4 |
@@ -32,14 +32,14 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 
 | Area | PDF pages | Items | Implemented, review pending | Partial | Mapping pending | Not implemented | Reference only |
 |---|---|---|---|---|---|---|---|
-| Part 9 body | 455–520 | 157 | 57 | 35 | 2 | 44 | 19 |
+| Part 9 body | 455–520 | 157 | 87 | 22 | 0 | 28 | 20 |
 | Annex 9A – Technical basis and validation | 521–524 | 2 | 0 | 0 | 0 | 0 | 2 |
 | Annex 9B – Stress intensity factor solutions | 525–772 | 600 | 524 | 71 | 0 | 0 | 5 |
 | Annex 9C – Reference stress solutions | 773–818 | 379 | 323 | 52 | 0 | 0 | 4 |
 | Annex 9D – Weld residual stress | 819–858 | 153 | 140 | 0 | 0 | 0 | 13 |
 | Annex 9E – Crack opening areas | 859–870 | 60 | 58 | 0 | 0 | 0 | 2 |
 | Annex 9F – Material properties and crack growth | 871–936 | 301 | 297 | 0 | 0 | 0 | 4 |
-| **All** | | **1652** | **1399** | **158** | **2** | **44** | **49** |
+| **All** | | **1652** | **1429** | **145** | **0** | **28** | **50** |
 
 ## Part 9 body: procedures
 
@@ -71,12 +71,19 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 | 9.3.5.2 | Material Fracture Toughness | Implemented, review pending | Strength basis with the residual-stress yield basis of 9.3.5.1(b) checked, strength adjustments, toughness basis and degradation, the growth model required when remaining life is evaluated, and the source of physical constants. Annex 2E is not reproduced. Independent review and engineering qualification remain. |
 | 9.3.5.3 | Crack Growth Model | Implemented, review pending | Strength basis with the residual-stress yield basis of 9.3.5.1(b) checked, strength adjustments, toughness basis and degradation, the growth model required when remaining life is evaluated, and the source of physical constants. Annex 2E is not reproduced. Independent review and engineering qualification remain. |
 | 9.3.5.4 | Material Physical Constants | Implemented, review pending | Strength basis with the residual-stress yield basis of 9.3.5.1(b) checked, strength adjustments, toughness basis and degradation, the growth model required when remaining life is evaluated, and the source of physical constants. Annex 2E is not reproduced. Independent review and engineering qualification remain. |
-| 9.3.6 | Required Data/Measurements for an FFS Assessment – Flaw Characterization | Partial | Single surface flaw: length (9.3.6.2), depth (9.3.6.3) and deep-flaw recategorization guidance (9.3.6.6). Multiple-flaw interaction, branched networks and embedded flaws remain. |
-| 9.3.6.2 | Characterization of Flaw Length | Partial | Option 1 and Option 2 (Eqs. 9.1-9.4) for a single flaw; branched-network rectangle remains a user step. |
-| 9.3.6.3 | Characterization of Flaw Depth | Partial | Measured, oblique (Eqs. 9.6/9.7) and default surface depth (Eq. 9.5); through-wall default is identified but its solutions are not implemented. |
-| 9.3.6.5 | Characterization of Multiple Flaws | Partial | Surface flaws: coplanar alignment within 13 mm (0.5 in), overlap combination and the Figure 9.8(b) surface-flaw criterion; subsurface/clad criteria and SIF-based alternatives remain. |
-| 9.3.6.6 | Recategorization of Flaws | Partial | Identifies through-wall depth and a/t > 0.8 recategorization with Eq. 9.10 length; embedded-flaw rules, interpolation option and through-wall solutions remain. |
+| 9.3.6 | Required Data/Measurements for an FFS Assessment – Flaw Characterization | Implemented, review pending | The idealization rules are applied as listed below; the 9.3.6.1 statement (Level 3 may model flaws explicitly by FEA) is recorded with every characterization. Independent review and engineering qualification remain. |
+| 9.3.6.1 | Overview | Implemented, review pending | The idealization rules are applied as listed below; the 9.3.6.1 statement (Level 3 may model flaws explicitly by FEA) is recorded with every characterization. Independent review and engineering qualification remain. |
+| 9.3.6.2 | Characterization of Flaw Length | Implemented, review pending | Length: principal plane, Option 1, Option 2 (Eqs. 9.1–9.4). Depth: measured, oblique (Eqs. 9.6/9.7), default surface depth (Eq. 9.5) and the through-wall default with its note. Independent review and engineering qualification remain. |
+| 9.3.6.3 | Characterization of Flaw Depth | Implemented, review pending | Length: principal plane, Option 1, Option 2 (Eqs. 9.1–9.4). Depth: measured, oblique (Eqs. 9.6/9.7), default surface depth (Eq. 9.5) and the through-wall default with its note. Independent review and engineering qualification remain. |
+| 9.3.6.4 | Characterization of Branched Cracks | Implemented, review pending | Branched network: the rectangle length with the 9.3.6.2 length methods and a = 1.2·a0 (Figure 9.6(d)). Drawing the rectangle is the engineer's. Independent review and engineering qualification remain. |
+| 9.3.6.5 | Characterization of Multiple Flaws | Implemented, review pending | Surface and embedded flaws: coplanar alignment (0.5 in / 13 mm), overlap after projection, the Figure 9.8(b) aligned and 9.8(c) nonaligned combination limits, pairs tested on their own dimensions. Clad-interface surfaces are treated like the pressure-retaining surface; the 9.3.6.5(d) explicit-solution alternative is the engineer's. Independent review and engineering qualification remain. |
+| 9.3.6.6 | Recategorization of Flaws | Implemented, review pending | Embedded → surface (shall when d < 0.4a, may otherwise; Eqs. 9.8/9.9) in grouping and as a check on the embedded route; surface → through-wall for a/t > 0.8 (Eq. 9.10). The 9.3.6.6(b)(2)(ii) interpolation alternative between the a/t = 0.8 surface flaw and the through-wall flaw is not implemented. Independent review and engineering qualification remain. |
 | 9.3.7 | Recommendation for Inspection Technique and Sizing Requirements | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
+| 9.3.7.1 | Reliable sizing of the flaws by Non-Destructive Examination (NDE) is important. Therefore, the choice | Implemented, review pending | Inspection methods for length, depth and depth below surface, sizing uncertainty and uninspectable regions recorded in the datasheet; notes when length is sized visually (9.3.7.3), depth is not sized by UT (9.3.7.4) or a region could not be inspected (9.3.7.5). NDE qualification is the engineer's. Independent review and engineering qualification remain. |
+| 9.3.7.2 | As previously discussed in paragraph 9.3.6, the crack dimensions required as input for an 𝐹𝐹𝐹𝐹𝐹𝐹 analysis | Implemented, review pending | Inspection methods for length, depth and depth below surface, sizing uncertainty and uninspectable regions recorded in the datasheet; notes when length is sized visually (9.3.7.3), depth is not sized by UT (9.3.7.4) or a region could not be inspected (9.3.7.5). NDE qualification is the engineer's. Independent review and engineering qualification remain. |
+| 9.3.7.3 | Accurate sizing of crack-like flaws depends on both the available technology and the skill of the | Implemented, review pending | Inspection methods for length, depth and depth below surface, sizing uncertainty and uninspectable regions recorded in the datasheet; notes when length is sized visually (9.3.7.3), depth is not sized by UT (9.3.7.4) or a region could not be inspected (9.3.7.5). NDE qualification is the engineer's. Independent review and engineering qualification remain. |
+| 9.3.7.4 | Determination of the depth, orientation, and position, i.e., the location below the surface for an | Implemented, review pending | Inspection methods for length, depth and depth below surface, sizing uncertainty and uninspectable regions recorded in the datasheet; notes when length is sized visually (9.3.7.3), depth is not sized by UT (9.3.7.4) or a region could not be inspected (9.3.7.5). NDE qualification is the engineer's. Independent review and engineering qualification remain. |
+| 9.3.7.5 | If part of a component is inaccessible for inspection due to the component configuration, materials used, | Implemented, review pending | Inspection methods for length, depth and depth below surface, sizing uncertainty and uninspectable regions recorded in the datasheet; notes when length is sized visually (9.3.7.3), depth is not sized by UT (9.3.7.4) or a region could not be inspected (9.3.7.5). NDE qualification is the engineer's. Independent review and engineering qualification remain. |
 | 9.4 | Assessment Techniques and Acceptance Criteria | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
 | 9.4.1 | Overview | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
 | 9.4.1.2 | The assessment levels designated in this document are based on the definitions in Part 2 and are | Implemented, review pending | Stated with every assessment (applicability record and engineering report). 9.1.5: the Annex 9J Level 2 MAT procedure is not implemented; the Part 3 brittle fracture check of the component tool is separate. Independent review and engineering qualification remain. |
@@ -186,15 +193,14 @@ Each crack geometry needs a K solution (9B) and its paired reference-stress solu
 | 9 | Table 9.2 | Reference Temperature for Use in a Level 1 Assessment | Implemented, review pending |
 | 9 | Table 9.2M | Reference Temperature for Use in a Level 1 Assessment | Implemented, review pending |
 | 9 | Table 9.3 | Plasticity Interaction Factor – Parameter 𝛏𝛏 as a Function of 𝐋𝐋𝐫𝐫 | Implemented, review pending |
-| 9 | Figure 9.1 | Nomenclature and Idealized Shapes of Crack-Like Flaws | Not implemented |
-| 9 | Figure 9.2 | Procedure for Defining an Effective Flaw Length on a Principal Stress Plane | Not implemented |
-| 9 | Figure 9.3 | Equivalent Mode I Crack Length as a Function of 𝜶𝜶 and the Stress Biaxiality Ratio | Not implemented |
-| 9 | Figure 9.4 | Procedure for Defining the Effective Depth of a Flaw that is Oriented at an Oblique Angle | Not implemented |
-| 9 | Figure 9.5 | Equivalent Mode I Crack Depth as a Function of the θ Angle. | Not implemented |
-| 9 | Figure 9.6 | Procedure for Treating Branched Cracking | Not implemented |
-| 9 | Figure 9.7 | Treatment of Multiple Crack-Like Flaws | Not implemented |
-| 9 | Figure 9.8 | (a) – Flaw Alignment and Combination Criteria – Alignment Criteria for Parallel Planar Flaws | Not implemented |
-| 9 | Figure 9.9 | Flaw Dimensions after Recategorization | Not implemented |
+| 9 | Figure 9.2 | Procedure for Defining an Effective Flaw Length on a Principal Stress Plane | Implemented, review pending |
+| 9 | Figure 9.3 | Equivalent Mode I Crack Length as a Function of 𝜶𝜶 and the Stress Biaxiality Ratio | Implemented, review pending |
+| 9 | Figure 9.4 | Procedure for Defining the Effective Depth of a Flaw that is Oriented at an Oblique Angle | Implemented, review pending |
+| 9 | Figure 9.5 | Equivalent Mode I Crack Depth as a Function of the θ Angle. | Implemented, review pending |
+| 9 | Figure 9.6 | Procedure for Treating Branched Cracking | Implemented, review pending |
+| 9 | Figure 9.7 | Treatment of Multiple Crack-Like Flaws | Implemented, review pending |
+| 9 | Figure 9.8 | (a) – Flaw Alignment and Combination Criteria – Alignment Criteria for Parallel Planar Flaws | Implemented, review pending |
+| 9 | Figure 9.9 | Flaw Dimensions after Recategorization | Implemented, review pending |
 | 9 | Figure 9.10 | Overview of the Assessment Procedures to Evaluate a Component | Not implemented |
 | 9 | Figure 9.11 | Overview of the Level 2 Assessment Procedure for a Non-Growing Crack-Like Flaw | Not implemented |
 | 9 | Figure 9.12 | Level 1 Assessment – Flat Plate | Implemented, review pending |

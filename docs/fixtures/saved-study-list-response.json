@@ -1,15 +1,15 @@
 {
   "items": [
     {
-      "id": "ed619b61-e0a2-48ab-9d32-8d79ce9aaef7",
+      "id": "e19a1de9-6c51-48d0-9b97-8f525c4d237a",
       "name": "Example 9.5 explicit trial cases",
-      "created_at": "2026-10-21T15:10:02.786970+00:00",
+      "created_at": "2026-10-21T15:48:52.770796+00:00",
       "project_id": null,
       "project_name": null,
       "source_study_id": null,
-      "study_hash": "91a5b34bf46a0539fce9b5e143b96cb016028e5dff45fce67b9a0d46a3a795ab",
+      "study_hash": "e86051ea8404a8e1b406b06e1d498929c748952382ecaf2fd40065cda3b6587d",
       "study_version": "0.1.0",
-      "engine_version": "0.53.0",
+      "engine_version": "0.54.0",
       "standard": "API 579-1 / ASME FFS-1",
       "edition": "2021",
       "summary": {

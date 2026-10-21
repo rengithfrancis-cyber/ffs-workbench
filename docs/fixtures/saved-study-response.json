@@ -1,15 +1,15 @@
 {
   "record_version": "1.0.0",
-  "id": "ed619b61-e0a2-48ab-9d32-8d79ce9aaef7",
+  "id": "e19a1de9-6c51-48d0-9b97-8f525c4d237a",
   "name": "Example 9.5 explicit trial cases",
-  "created_at": "2026-10-21T15:10:02.786970+00:00",
+  "created_at": "2026-10-21T15:48:52.770796+00:00",
   "project_id": null,
   "project_name": null,
   "source_study_id": null,
   "saved_to_workspace": true,
   "preview": {
     "study_version": "0.1.0",
-    "engine_version": "0.53.0",
+    "engine_version": "0.54.0",
     "standard": "API 579-1 / ASME FFS-1",
     "edition": "2021",
     "name": "Example 9.5 explicit trial cases",
@@ -303,7 +303,7 @@
         "result": {
           "status": "partial",
           "disposition": "not_evaluated",
-          "engine_version": "0.53.0",
+          "engine_version": "0.54.0",
           "standard": "API 579-1 / ASME FFS-1",
           "edition": "2021",
           "points": [
@@ -560,7 +560,7 @@
           },
           "applicability": {
             "register_version": "0.21.0",
-            "scope_fingerprint": "61edefb38eac26f3cfcfdc8d718046f147813bc2ffc9a5d1da51f654d1b572e9",
+            "scope_fingerprint": "c78991109b1e9ff4bd2cc273d53b1b293ff46a42809f680c30f1b02ae5685dbf",
             "status": "requires_review",
             "calculation_allowed": true,
             "blocking_checks": [],
@@ -721,7 +721,7 @@
                 "title": "Flaw characterization \u00b7 9.3.6",
                 "status": "requires_review",
                 "reason": "No 9.3.6 characterization is recorded; the entered a and c are used as the assessment dimensions without a recorded derivation.",
-                "reference": "Supplied 2021 Part 9, 9.3.6.2, 9.3.6.3 and 9.3.6.6 (PDF 462\u2013466); multiple and branched flaws not implemented",
+                "reference": "Supplied 2021 Part 9, 9.3.6.2\u20139.3.6.6 (PDF 462\u2013466, 488\u2013498)",
                 "kind": "automatic"
               },
               {
@@ -919,7 +919,7 @@
             ],
             "scope": "Selected cylinder screening register. Full governing applicability and final FFS acceptance remain unestablished."
           },
-          "input_hash": "9ec68324133edf9dfffae0a055a290f31578f471391706cef6c6bdb264e21f5f"
+          "input_hash": "79bb4c79e514270b65baf0c188b08753e73450535afd288d3a476487980103a9"
         },
         "error": null
       },
@@ -930,7 +930,7 @@
         "result": {
           "status": "partial",
           "disposition": "not_evaluated",
-          "engine_version": "0.53.0",
+          "engine_version": "0.54.0",
           "standard": "API 579-1 / ASME FFS-1",
           "edition": "2021",
           "points": [
@@ -1188,7 +1188,7 @@
           },
           "applicability": {
             "register_version": "0.21.0",
-            "scope_fingerprint": "7d27b5c289cfa0bbbfbad517dc30cf5ce1d8142ce2721aaeaf1ea05bd12d72da",
+            "scope_fingerprint": "0ee811e15edfc7ef8a45c3497604582403491ade0e3d6928d4f59c81691c10a8",
             "status": "requires_review",
             "calculation_allowed": true,
             "blocking_checks": [],
@@ -1349,7 +1349,7 @@
                 "title": "Flaw characterization \u00b7 9.3.6",
                 "status": "requires_review",
                 "reason": "No 9.3.6 characterization is recorded; the entered a and c are used as the assessment dimensions without a recorded derivation.",
-                "reference": "Supplied 2021 Part 9, 9.3.6.2, 9.3.6.3 and 9.3.6.6 (PDF 462\u2013466); multiple and branched flaws not implemented",
+                "reference": "Supplied 2021 Part 9, 9.3.6.2\u20139.3.6.6 (PDF 462\u2013466, 488\u2013498)",
                 "kind": "automatic"
               },
               {
@@ -1547,7 +1547,7 @@
             ],
             "scope": "Selected cylinder screening register. Full governing applicability and final FFS acceptance remain unestablished."
           },
-          "input_hash": "ced2fba959e34c5f7cca12b72b3ee53a77ee19d2dbe34ef4b0df4d2349a236ce"
+          "input_hash": "63032fa3185d9565e62736a69a1e829c950fb783a8f570068ece834d43b67111"
         },
         "error": null
       },
@@ -1589,6 +1589,6 @@
       "Each case retains its own coefficient, interaction and applicability evidence requirements. Full code applicability and equipment acceptance remain unevaluated.",
       "This preview is not saved to the workspace database. Export its JSON to retain the inputs and results."
     ],
-    "study_hash": "91a5b34bf46a0539fce9b5e143b96cb016028e5dff45fce67b9a0d46a3a795ab"
+    "study_hash": "e86051ea8404a8e1b406b06e1d498929c748952382ecaf2fd40065cda3b6587d"
   }
 }

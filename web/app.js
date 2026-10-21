@@ -290,7 +290,7 @@ function characterizationView() {
     ${num('measured_length','Measured length, 2cm',u.length)}
     ${sel('length_method','Length method · 9.3.6.2',[['principal','Perpendicular to σ1 (c = cm)'],['option_1','Option 1 (c = cm, any orientation)'],['option_2','Option 2 (project onto a principal plane)']])}
     ${d.length_method==='option_2'?`${num('alpha','Angle from σ1 plane, α','°')}${sel('projection_plane','Project onto',[['sigma1','Plane normal to σ1 (Eq. 9.1)'],['sigma2','Plane normal to σ2 (Eq. 9.2)']])}${num('sigma1','Principal stress σ1',u.stress)}${num('sigma2','Principal stress σ2',u.stress)}`:''}
-    ${sel('depth_method','Depth method · 9.3.6.3',[['measured','Measured, normal to surface (a = am)'],['oblique','Measured, oblique (a = W·am)'],['default_surface','Default surface depth a = min[t, c]']])}
+    ${sel('depth_method','Depth method · 9.3.6.3',[['measured','Measured, normal to surface (a = am)'],['oblique','Measured, oblique (a = W·am)'],['branched','Branched network, a = 1.2·a0 (9.3.6.4)'],['default_surface','Default surface depth a = min[t, c]']])}
     ${d.depth_method!=='default_surface'?num('measured_depth','Measured depth, am',u.length):''}
     ${d.depth_method==='oblique'?num('theta','Angle from through-thickness normal, θ','°'):''}
     <div class="wide"><label for="char-source">Inspection / source reference</label><input id="char-source" data-char="source" maxlength="2000" value="${esc(d.source||'')}"></div></div>
@@ -300,15 +300,17 @@ function characterizationView() {
 }
 function multipleFlawView(d,u) {
   const rows=state.multipleFlaws??=(d.flaw_group?clone(d.flaw_group.flaws):[]),g=state.multipleFlawResult;
-  return `<details id="multiple-flaws" ${rows.length?'open':''}><summary>Multiple flaws · 9.3.6.5 (surface flaws)</summary><p class="field-help">Enter each flaw already characterized and parallel to a principal plane: its plane position, the position of one end along the length, 2c and a (${esc(u.length)}). Planes within ${state.inputs.unit_system==='SI'?'13 mm':'0.5 in'} are coplanar; overlapping projections combine, and neighbouring flaws combine when S ≤ max(0.5a1, 0.5a2) (Figure 9.8(b)). Subsurface flaws are not handled.</p>
-    <div class="scroll-table"><table class="trace-table" id="multiple-flaw-table"><thead><tr><th>#</th><th>Label</th><th>Plane</th><th>Start</th><th>2c</th><th>a</th><th></th></tr></thead><tbody>${rows.map((f,i)=>`<tr><td>${i+1}</td>${['label','plane_offset','start','length','depth'].map(k=>`<td><input aria-label="Flaw ${i+1} ${k}" data-flaw-row="${i}" data-flaw-key="${k}" ${k==='label'?'maxlength="120"':'type="number" step="any"'} value="${esc(f[k]??'')}"></td>`).join('')}<td><button type="button" class="button" data-flaw-remove="${i}">Remove</button></td></tr>`).join('')}</tbody></table></div>
+  return `<details id="multiple-flaws" ${rows.length?'open':''}><summary>Multiple flaws · 9.3.6.5 (surface and embedded)</summary><p class="field-help">Enter each flaw already characterized and parallel to a principal plane: its plane position, the position of one end along the length, 2c, its depth a (surface) or height 2a (embedded) and, for an embedded flaw, its ligament d to the surface (${esc(u.length)}). Planes within ${state.inputs.unit_system==='SI'?'13 mm':'0.5 in'} are coplanar; overlapping projections combine; flaws combine when their separations are within half the extent of the larger one (Figure 9.8(b)/(c)). An embedded flaw with d &lt; 0.4a is first recategorized as a surface flaw (Eqs. 9.8/9.9).</p>
+    <div class="scroll-table"><table class="trace-table" id="multiple-flaw-table"><thead><tr><th>#</th><th>Label</th><th>Kind</th><th>Plane</th><th>Start</th><th>2c</th><th>a or 2a</th><th>d</th><th></th></tr></thead><tbody>${rows.map((f,i)=>`<tr><td>${i+1}</td><td><input aria-label="Flaw ${i+1} label" data-flaw-row="${i}" data-flaw-key="label" maxlength="120" value="${esc(f.label??'')}"></td><td><select aria-label="Flaw ${i+1} kind" data-flaw-row="${i}" data-flaw-key="kind"><option value="surface" ${(f.kind||'surface')==='surface'?'selected':''}>Surface</option><option value="embedded" ${f.kind==='embedded'?'selected':''}>Embedded</option></select></td>${['plane_offset','start','length','depth','ligament'].map(k=>`<td><input aria-label="Flaw ${i+1} ${k}" data-flaw-row="${i}" data-flaw-key="${k}" type="number" step="any" min="0" value="${esc(f[k]??'')}" ${k==='ligament'&&(f.kind||'surface')!=='embedded'?'disabled':''}></td>`).join('')}<td><button type="button" class="button" data-flaw-remove="${i}">Remove</button></td></tr>`).join('')}</tbody></table></div>
     <div class="method-actions"><button type="button" id="flaw-add" class="button">Add flaw</button><button type="button" id="flaw-group" class="button">Group flaws</button></div>
-    ${g?`<div class="source-note" id="multiple-flaw-result">${g.groups.map((r,i)=>`<div>Resulting flaw ${i+1}: flaws ${r.members.map(m=>m+1).join(', ')} · 2c = ${fmt(r.length,6)} · a = ${fmt(r.depth,6)} ${esc(g.unit)} · ${esc(r.rule)} <button type="button" class="button" data-flaw-use="${i}">Use as measured flaw</button></div>`).join('')}${g.notes.map(esc).join('<br>')}</div>`:''}</details>`;
+    ${g?`<div class="source-note" id="multiple-flaw-result">${(g.recategorized||[]).map(r=>`<div>Flaw ${r.flaw+1}: ${esc(r.rule)} → 2c = ${fmt(r.length,6)}, a = ${fmt(r.depth,6)} ${esc(g.unit)}</div>`).join('')}${g.groups.map((r,i)=>`<div>Resulting flaw ${i+1}: flaws ${r.members.map(m=>m+1).join(', ')} · ${r.kind==='embedded'?'embedded':'surface'} · 2c = ${fmt(r.length,6)} · ${r.kind==='embedded'?`2a = ${fmt(r.depth,6)} · d = ${fmt(r.ligament,6)}`:`a = ${fmt(r.depth,6)}`} ${esc(g.unit)} · ${esc(r.rule)} ${r.kind==='embedded'?'<span class="field-help">assess with the embedded-crack route</span>':`<button type="button" class="button" data-flaw-use="${i}">Use as measured flaw</button>`}</div>`).join('')}${g.notes.map(esc).join('<br>')}</div>`:''}</details>`;
 }
 function bindMultipleFlaws(d) {
   const rows=state.multipleFlaws;
   // Typed fields invalidate on input (immediately, focus kept); selects on change (Codex review 0.54.1, R1).
-  document.querySelectorAll('[data-flaw-row]').forEach(el=>el[el.tagName==='SELECT'?'onchange':'oninput']=()=>{const f=rows[Number(el.dataset.flawRow)],k=el.dataset.flawKey;f[k]=k==='label'?el.value:(el.value===''?null:Number(el.value));staleTool('multipleFlawResult');});
+  document.querySelectorAll('[data-flaw-row]').forEach(el=>el[el.tagName==='SELECT'?'onchange':'oninput']=()=>{const f=rows[Number(el.dataset.flawRow)],k=el.dataset.flawKey;
+    if(k==='kind'){if(el.value==='surface'){delete f.kind;delete f.ligament;}else f.kind=el.value;staleTool('multipleFlawResult');render();return;}
+    f[k]=k==='label'?el.value:(el.value===''?null:Number(el.value));if(f.ligament===null)delete f.ligament;staleTool('multipleFlawResult');});
   $('#flaw-add').onclick=()=>{rows.push({label:'',plane_offset:0,start:null,length:null,depth:null});state.multipleFlawResult=null;render();};
   document.querySelectorAll('[data-flaw-remove]').forEach(b=>b.onclick=()=>{rows.splice(Number(b.dataset.flawRemove),1);state.multipleFlawResult=null;render();});
   $('#flaw-group').onclick=()=>perform(async()=>{
@@ -1184,7 +1186,7 @@ function bindForm() {
     for(const holder of [state.characterization,state.characterizationDraft]){
       if(!holder)continue;const f=e.target.value==='SI'?25.4:1/25.4,sf=e.target.value==='SI'?pressureFactor:1/pressureFactor;
       for(const k of ['measured_length','measured_depth'])if(holder[k]!=null)holder[k]*=f;
-      for(const flaw of holder.flaw_group?.flaws||[])for(const k of ['plane_offset','start','length','depth'])if(flaw[k]!=null)flaw[k]*=f;
+      for(const flaw of holder.flaw_group?.flaws||[])for(const k of ['plane_offset','start','length','depth','ligament'])if(flaw[k]!=null)flaw[k]*=f;
       for(const k of ['sigma1','sigma2'])if(holder[k]!=null)holder[k]*=sf;
     }
     state.characterizationPreview=null;state.multipleFlawResult=null;
@@ -1212,7 +1214,7 @@ function bindForm() {
     if(state.component){const toSI=e.target.value==='SI',L=v=>v==null?v:toSI?v*25.4:v/25.4,S=v=>v==null?v:toSI?v*0.006894757293168361:v/0.006894757293168361,T=v=>v==null?v:toSI?(v-32)*5/9:v*9/5+32,c=state.component,b=c.brittle_fracture;
       for(const k of ['thickness_nominal','loss','fca','supplemental_thickness'])c[k]=L(c[k]);c.allowable_stress=S(c.allowable_stress);
       if(b){for(const k of ['governing_thickness','weld_thickness'])b[k]=L(b[k]);for(const k of ['specified_yield','allowable_room','rating_pressure'])b[k]=S(b[k]);for(const k of ['cet','impact_test_temperature'])b[k]=T(b[k]);}}
-    for(const flaw of state.multipleFlaws||[])for(const k of ['plane_offset','start','length','depth'])if(flaw[k]!=null)flaw[k]*=e.target.value==='SI'?25.4:1/25.4;
+    for(const flaw of state.multipleFlaws||[])for(const k of ['plane_offset','start','length','depth','ligament'])if(flaw[k]!=null)flaw[k]*=e.target.value==='SI'?25.4:1/25.4;
     const lmsd=state.applicability.declarations.discontinuity_distance;
     if(lmsd!=null&&Number.isFinite(lmsd))state.applicability.declarations.discontinuity_distance=e.target.value==='SI'?lmsd*25.4:lmsd/25.4;
     invalidate();render();

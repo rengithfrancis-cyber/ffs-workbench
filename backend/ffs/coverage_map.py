@@ -1022,3 +1022,42 @@ declare('clause', ['9.3.5.1', '9.3.5.2', '9.3.5.3', '9.3.5.4'], 'rule_check', _D
         [_DS + 'DatasheetModelTests::test_completeness_by_level_and_conditions'],
         'Strength basis with the residual-stress yield basis of 9.3.5.1(b) checked, strength adjustments, toughness basis and degradation, the growth model '
         'required when remaining life is evaluated, and the source of physical constants. Annex 2E is not reproduced. ' + _P9_REVIEW)
+
+# Characterization and inspection (0.99.17, EDR-H56): 9.3.6, 9.3.7, Eqs. 9.1–9.10, Figures 9.1–9.9.
+_CH = 'tests/test_characterization_09917.py::'
+_CHF = ['backend/ffs/characterization.py', 'backend/ffs/multiple_flaws.py']
+declare('clause', ['9.3.6', '9.3.6.1'], 'guidance', _CHF, [_CH + 'BranchedAndInspectionTests::test_branched_network_depth'],
+        'The idealization rules are applied as listed below; the 9.3.6.1 statement (Level 3 may model flaws explicitly by FEA) is recorded with every '
+        'characterization. ' + _P9_REVIEW)
+declare('clause', ['9.3.6.2', '9.3.6.3'], 'calculation', ['backend/ffs/characterization.py'],
+        [_CH + 'BranchedAndInspectionTests::test_branched_network_depth'],
+        'Length: principal plane, Option 1, Option 2 (Eqs. 9.1–9.4). Depth: measured, oblique (Eqs. 9.6/9.7), default surface depth (Eq. 9.5) and the '
+        'through-wall default with its note. ' + _P9_REVIEW)
+declare('clause', ['9.3.6.4'], 'calculation', ['backend/ffs/characterization.py'], [_CH + 'BranchedAndInspectionTests::test_branched_network_depth'],
+        'Branched network: the rectangle length with the 9.3.6.2 length methods and a = 1.2·a0 (Figure 9.6(d)). Drawing the rectangle is the engineer\'s. ' + _P9_REVIEW)
+declare('clause', ['9.3.6.5'], 'calculation', ['backend/ffs/multiple_flaws.py', 'backend/ffs/characterization.py'],
+        [_CH + 'GroupingTests::test_embedded_pairs_use_their_half_height', _CH + 'GroupingTests::test_stacked_and_nonaligned_flaws'],
+        'Surface and embedded flaws: coplanar alignment (0.5 in / 13 mm), overlap after projection, the Figure 9.8(b) aligned and 9.8(c) nonaligned '
+        'combination limits, pairs tested on their own dimensions. Clad-interface surfaces are treated like the pressure-retaining surface; the '
+        '9.3.6.5(d) explicit-solution alternative is the engineer\'s. ' + _P9_REVIEW)
+declare('clause', ['9.3.6.6'], 'calculation', _CHF + ['backend/ffs/applicability.py'],
+        [_CH + 'RecategorizationTests::test_eqs_9_8_and_9_9', _CH + 'RecategorizationTests::test_embedded_route_check'],
+        'Embedded → surface (shall when d < 0.4a, may otherwise; Eqs. 9.8/9.9) in grouping and as a check on the embedded route; surface → through-wall '
+        'for a/t > 0.8 (Eq. 9.10). The 9.3.6.6(b)(2)(ii) interpolation alternative between the a/t = 0.8 surface flaw and the through-wall flaw is not implemented. ' + _P9_REVIEW)
+declare('equation', ['9.1', '9.2', '9.3', '9.4', '9.5', '9.6', '9.7', '9.10'], 'calculation', ['backend/ffs/characterization.py'],
+        [_CH + 'BranchedAndInspectionTests::test_branched_network_depth'],
+        'Evaluated in the characterization step for a single surface flaw, a branched network and each flaw of a group (checked by hand in '
+        'tests/test_characterization.py). ' + _P9_REVIEW)
+declare('equation', ['9.8', '9.9'], 'calculation', _CHF, [_CH + 'RecategorizationTests::test_eqs_9_8_and_9_9', _CH + 'GroupingTests::test_near_surface_embedded_flaw_is_recategorized_first'],
+        '2c_s = 2c_b + 2d and a_s = 2a_b + d (Figure 9.9(a)) in grouping and in the embedded-route check. ' + _P9_REVIEW)
+declare('figure', ['9.2', '9.3', '9.4', '9.5', '9.6', '9.7', '9.8', '9.9'], 'calculation', _CHF,
+        [_CH + 'GroupingTests::test_stacked_and_nonaligned_flaws', _CH + 'BranchedAndInspectionTests::test_branched_network_depth'],
+        'The procedures these figures show are computed: Option 2 length (9.2/9.3), oblique depth (9.4/9.5), branched network (9.6), multiple flaws and '
+        'the combination criteria (9.7/9.8), recategorization (9.9). ' + _P9_REVIEW)
+declare('figure', ['9.1'], 'reference', ['backend/figures.py'], [_CH + 'BranchedAndInspectionTests::test_branched_network_depth'],
+        'Nomenclature and idealized shapes; each route draws its flaw geometry with these symbols.', status='reference_only')
+declare('clause', ['9.3.7.1', '9.3.7.2', '9.3.7.3', '9.3.7.4', '9.3.7.5'], 'rule_check', ['backend/datasheet.py'],
+        [_CH + 'BranchedAndInspectionTests::test_inspection_notes', 'tests/test_datasheet.py::DatasheetModelTests::test_completeness_by_level_and_conditions'],
+        'Inspection methods for length, depth and depth below surface, sizing uncertainty and uninspectable regions recorded in the datasheet; notes when '
+        'length is sized visually (9.3.7.3), depth is not sized by UT (9.3.7.4) or a region could not be inspected (9.3.7.5). NDE qualification is the '
+        'engineer\'s. ' + _P9_REVIEW)

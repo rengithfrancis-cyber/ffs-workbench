@@ -12,7 +12,9 @@
 
 **Annex coverage first — owner decision 19 October 2026:** cover Annexes 9A–9F before the platform increments. The sequence is [ANNEX_COVERAGE_PLAN.md](ANNEX_COVERAGE_PLAN.md) (0.98.3 Annex 9E … 0.98.17 Annex 9A validation records); the platform sequence (PE decisions and study/tool-run flags, administrator role, project membership, single sign-in, issuance) resumes at 0.99.0. Defects and Codex findings are still fixed as they arrive.
 
-**Latest frozen implementation — 0.99.16:** data requirements and the Table 9.1 datasheet ([PART9_DATASHEET_09916_INCREMENT.md](PART9_DATASHEET_09916_INCREMENT.md), EDR-H55); inventory 2.0.13. Next: 0.99.17 characterization and inspection (9.3.6, 9.3.7, Eqs. 9.8/9.9).
+**Latest frozen implementation — 0.99.17:** characterization and inspection ([PART9_CHARACTERIZATION_09917_INCREMENT.md](PART9_CHARACTERIZATION_09917_INCREMENT.md), EDR-H56); engine 0.54.0, inventory 2.0.14. Next: 0.99.18 assessment levels, actions and the limiting flaw size (9.4).
+
+**0.99.16:** data requirements and the Table 9.1 datasheet ([PART9_DATASHEET_09916_INCREMENT.md](PART9_DATASHEET_09916_INCREMENT.md), EDR-H55); inventory 2.0.13.
 
 **0.99.15:** Part 9 scope and applicability ([PART9_SCOPE_09915_INCREMENT.md](PART9_SCOPE_09915_INCREMENT.md), EDR-H54); engine 0.53.0, inventory 2.0.12.
 
