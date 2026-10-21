@@ -212,7 +212,7 @@ def infinite_crack(spec):
 def validate_infinite_selection(request, example):
     if request.crack_length != 'infinite':
         return
-    if example['surface'] != 'inside':
+    if example['surface'] != 'inside' and not example.get('generic'):      # the outside families (0.99.5) take Eq. 9B.177 / Table 9B.10 outside
         raise ValueError('Infinite-length mode is available for inside-surface templates only; the outside report templates '
                          'keep their original geometry and unverified stress coordinates.')
     if request.coefficients.mode == 'manual':
@@ -222,15 +222,16 @@ def validate_infinite_selection(request, example):
         raise ValueError('Eq. 9B.187 is the semi-elliptical pressure solution. Infinite-length mode uses Eq. 9B.176 (KCSCLL1); '
                          'select the example pressure method.')
     if request.pressure_reference == 'neglect_small_bending':
-        raise ValueError('Infinite-length mode uses Pb = p/2 (9C.49) in Eq. 9C.64; select automatic or include pressure bending.')
+        raise ValueError('Infinite-length mode uses Pb = p/2 (9C.49; -p/2 outside, 9C.50) in Eq. 9C.64; select automatic or include pressure bending.')
 
 
 def infinite_spec(example, values):
     pressure_template = example['method'] == 'KCSCLE1'
+    outside = example['surface'] == 'outside'
     return SimpleNamespace(
-        unit_system='US', surface='inside', inside_radius=values['inside_radius'], thickness=values['thickness'],
+        unit_system='US', surface=example['surface'], inside_radius=values['inside_radius'], thickness=values['thickness'],
         depth=values['depth'], loading='pressure' if pressure_template else 'polynomial',
         pressure=values['pressure'] if pressure_template else 0.0,
         stress=None if pressure_template else list(values['primary_stress']),
-        crack_face_pressure=0.0 if pressure_template else values['pressure'],
+        crack_face_pressure=0.0 if (pressure_template or outside) else values['pressure'],     # no crack-face pressure on an outside crack
         residual_stress=0.0, residual_profile=list(values.get('residual_profile', [0.0]*5)))

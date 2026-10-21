@@ -2250,7 +2250,7 @@ class MaterialReference(BaseModel):
 
 class CalculationRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    example_id: Literal["new-pressure", "new-stress", "sample-9-5", "demethanizer-cd1-1", "demethanizer-ab1-1",
+    example_id: Literal["new-pressure", "new-stress", "new-pressure-outside", "new-stress-outside", "sample-9-5", "demethanizer-cd1-1", "demethanizer-ab1-1",
                         "demethanizer-cd2-1", "demethanizer-ab2-1", "demethanizer-cd1-2",
                         "demethanizer-cd2-2", "demethanizer-ab1-2", "demethanizer-ab2-2"]
     inputs: Inputs

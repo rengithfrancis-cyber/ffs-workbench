@@ -119,10 +119,11 @@ def startable(c):
 
 def family(c, d):
     m = c['route'].get('template_method')
+    outside = '-outside' if c['geometry'] == 'cylinder' and c['route'].get('orientation') == 'longitudinal' and c['route'].get('surface') == 'outside' else ''
     if m:
-        return 'new-stress' if m == 'KCSCLE2' else 'new-pressure'
+        return ('new-stress' if m == 'KCSCLE2' else 'new-pressure') + outside
     return ('new-stress' if c['geometry'] == 'cylinder' and c['route'].get('orientation') != 'circumferential'
-            and d['loading'] in ('polynomial', 'membrane_bending') else 'new-pressure')
+            and d['loading'] in ('polynomial', 'membrane_bending') else 'new-pressure') + outside
 
 
 def declaration_for(request, fam):
@@ -150,7 +151,7 @@ def from_scratch(request):
     Example 9.5 pressure-bending simplification chosen explicitly, and blank inputs where the route does not use them."""
     new = copy.deepcopy(request)
     ex = ROUTES[request['example_id']]
-    new['example_id'] = 'new-stress' if ex['method'] == 'KCSCLE2' else 'new-pressure'
+    new['example_id'] = ('new-stress' if ex['method'] == 'KCSCLE2' else 'new-pressure') + ('-outside' if ex.get('surface') == 'outside' else '')
     if request['coefficients']['mode'] == 'example':
         new['coefficients'] = {'mode': 'table_9b'}
     if (new.get('fad') or {}).get('interaction_mode') == 'published_example':

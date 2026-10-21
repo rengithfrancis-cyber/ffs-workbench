@@ -166,12 +166,12 @@ PARTIAL = {
     '9B.2.2': ('backend/ffs/engine.py','Selected polynomial stress input and classification; general coordinate and sign branches remain.'),
     '9B.2.2.3': ('backend/ffs/engine.py','Evaluates supplied fourth-order stress terms; fitting from raw stress analysis and full coordinate/sign treatment remain.'),
     '9B.2.2.5': ('backend/ffs/engine.py','Selected uniform and linear loading components only; general stress derivation and loading families remain.'),
-    '9B.5.10': ('backend/ffs/engine.py','Inside Eq. 9B.187 at base/edge and legacy G0 mode; outside pressure, wider domains and full applicability remain.'),
-    '9B.5.10.1': ('backend/ffs/engine.py','Full printed inside Eq. 9B.187 at base/edge with A0/A1; outside Eq. 9B.188 and other front positions remain.'),
+    '9B.5.10': ('backend/ffs/engine.py','Inside Eq. 9B.187 and outside Eq. 9B.188 at base/edge (the outside families since 0.99.5, checked against the longitudinal calculator) and the legacy G0 mode; wider domains and full applicability remain.'),
+    '9B.5.10.1': ('backend/ffs/engine.py','Full printed Eq. 9B.187 (inside) and Eq. 9B.188 (outside families, 0.99.5) at base/edge with A0/A1; other front positions remain.'),
     '9B.5.10.2': ('backend/ffs/coefficients.py','Selected source table and dimensional checks; long-flaw extension, wider domains and all notes remain.'),
-    '9B.5.11': ('backend/ffs/engine.py','Selected inside polynomial branch and fixed outside report reproductions; general domains/front positions remain.'),
+    '9B.5.11': ('backend/ffs/engine.py','Polynomial branch on the inside surface and, since 0.99.5, the outside surface (x from the cracked surface, no crack-face pressure) plus the fixed outside report reproductions; general domains/front positions remain.'),
     '9B.5.11.1': ('backend/ffs/engine.py','Polynomial SIF at base/edge only; general domains, loading signs and front positions remain.'),
-    '9B.5.11.2': ('backend/ffs/coefficients.py','Selected inherited table/domain checks; full notes and outside coordinate qualification remain.'),
+    '9B.5.11.2': ('backend/ffs/coefficients.py','Selected inherited table/domain checks on both surfaces (Table 9B.13 for the outside families); full notes remain.'),
     '9B.14': ('backend/ffs/engine.py','G2-G4 derived at the two endpoints only; general integration and crack-front procedures remain.'),
     '9B.14.2': ('backend/ffs/engine.py','Derives endpoint M/N coefficients from G0/G1; complete weight-function procedure remains.'),
     '9B.14.3': ('backend/ffs/engine.py','Evaluates polynomial loading using endpoint influence factors; full supported solution/domain coverage remains.'),
@@ -207,9 +207,9 @@ PARTIAL = {
     '9C.5.2.2': ('backend/ffs/through_wall.py','Pm/Pb from 9C.57-9C.60 for pressure; supplied membrane/bending otherwise.'),
     '9C.5.3': ('backend/ffs/through_wall.py','RCTCC2: Eq. 9C.61 moment term added to the 9C.5.2 reference stress, with beta (9C.62) and theta (9C.63).'),
     '9C.5.3.1': ('backend/ffs/through_wall.py','Eqs. 9C.61-9C.63; zero moment uses 9C.5.2 as 9C.5.3.2(b) requires.'),
-    '9B.5.4': ('backend/ffs/infinite_crack.py','Infinite-length longitudinal surface crack under internal pressure: deepest-point K by Eqs. 9B.176/9B.177 with interpolated Table 9B.10; stateless calculator and engine (inside templates, crack_length=infinite); full applicability remains.'),
+    '9B.5.4': ('backend/ffs/infinite_crack.py','Infinite-length longitudinal surface crack under internal pressure: deepest-point K by Eqs. 9B.176/9B.177 with interpolated Table 9B.10; stateless calculator and engine (inside templates and, since 0.99.5, the outside families, crack_length=infinite); full applicability remains.'),
     '9B.5.4.1': ('backend/ffs/infinite_crack.py','Pressure K at inside and outside surfaces (9B.176/9B.177); residual stress (uniform or polynomial) uses the 9B.5.5 form.'),
-    '9B.5.5': ('backend/ffs/infinite_crack.py','KCSCLL2: Eq. 9B.178 for a supplied fourth-order primary stress with crack-face pressure and a residual polynomial; the curve fit of a general distribution (9B.2.2.3) is a user step. Also selectable in the engine for the inside polynomial templates.'),
+    '9B.5.5': ('backend/ffs/infinite_crack.py','KCSCLL2: Eq. 9B.178 for a supplied fourth-order primary stress with crack-face pressure and a residual polynomial; the curve fit of a general distribution (9B.2.2.3) is a user step. Also selectable in the engine for the polynomial templates and families on either surface (no crack-face pressure outside).'),
     '9B.5.5.1': ('backend/ffs/infinite_crack.py','Eq. 9B.178 at the deepest point with Table 9B.10 G0-G4 (inside/outside columns).'),
     '9B.5.5.2': ('backend/ffs/infinite_crack.py','9B.5.4.2 domain applied; polynomial coefficients per 9B.2.2.3 are supplied, not fitted.'),
     '9C.5.5': ('backend/ffs/infinite_crack.py','RCSCLL2: 9C.5.4 reference stress with Pm/Pb from Eqs. 9C.4/9C.5 at every t/Ri (heavy-wall tables are pressure-only); applicability for t/Ri >= 1 is not established.'),
@@ -433,11 +433,11 @@ def main():
             row['assessment_levels']='Selected through Part 9 eligibility; presence in the solution catalogue does not establish assessment-level applicability.'
             row['paired_solution']=('R'+identifier[1:]) if area=='9B' and identifier!='KNCC' else ('K'+identifier[1:]) if area=='9C' else None
             if identifier in ['KCSCLE1','KCSCLE2','RCSCLE1','RCSCLE2']:
-                row.update(implementation_status='partial',implementation_files=['backend/ffs/engine.py'],remaining='Selected cylinder branches only; full domain, loading signs, all front locations and complete applicability remain.')
+                row.update(implementation_status='partial',implementation_files=['backend/ffs/engine.py'],remaining='Selected cylinder branches on both surfaces (the outside families since 0.99.5 reproduce the longitudinal calculator); full domain, all front locations and complete applicability remain.')
             elif identifier in ['KCTCC1','RCTCC1','KCTCC2','RCTCC2']:
                 row.update(implementation_status='partial',implementation_files=['backend/ffs/through_wall.py'],remaining='Stateless calculator (pressure with axial force and net-section moment, or membrane/bending; FAD at both surfaces) and circumferential LBB; engine integration and applicability remain.')
             elif identifier in ['KCTCL','RCTCL']:
-                row.update(implementation_status='partial',implementation_files=['backend/ffs/through_wall.py'],remaining='Stateless calculator and engine selection for inside templates (pressure or polynomial membrane/bending equivalents, FAD at both surfaces); circumferential engine use, growth and applicability remain.')
+                row.update(implementation_status='partial',implementation_files=['backend/ffs/through_wall.py'],remaining='Stateless calculator and engine selection for the cylinder templates and families (pressure or polynomial membrane/bending equivalents, FAD at both surfaces); circumferential engine use, growth and applicability remain.')
             elif identifier in ['KCSCCL1','RCSCCL1','KCSCCL2','RCSCCL2','KCSCCE1','RCSCCE1','KCSCCE2','RCSCCE2']:
                 row.update(implementation_status='partial',implementation_files=['backend/ffs/circumferential.py'],remaining='Stateless calculator (Tables 9B.11/9B.14/9B.15, K at the deepest point and both tips, paired reference stress, FAD per point), validated against PTB-14 Examples 9.6 and 9.7, and in saved assessments and reports since 0.43.0; long cracks a/c < 0.03125, heavy-wall 9C.14 branches and the weight-function forms (KCSCCL3/KCSCCE3) remain.')
             elif identifier in ['KSTC','RSTC','KSSCCL1','RSSCCL1','KSSCCL2','RSSCCL2','KSSCCE1','RSSCCE1','KSSCCE2','RSSCCE2']:
@@ -459,7 +459,7 @@ def main():
             elif identifier in ['KNCC1','RNCC1','KNCC2','RNCC2']:
                 row.update(implementation_status='partial',implementation_files=['backend/ffs/nozzle.py'],remaining='Stateless calculator (KNCC1 with ktn at the bisector and wall surfaces, KNCC2 cubic at the bisector; RNCC1/RNCC2 with the Pm basis of EDR-C55; dn between wall mid-planes per EDR-C53). Checked by hand and KNCC1 versus KNCC2 (1.7 %); no published worked example. In saved assessments, reports and studies since 0.52.0 (backend/ffs/nozzle_engine.py, EDR-C57); the corner stress analysis is the user\'s.')
             elif identifier in ['KCSCLL1','RCSCLL1','KCSCLL2','RCSCLL2']:
-                row.update(implementation_status='partial',implementation_files=['backend/ffs/infinite_crack.py'],remaining=('Stateless calculator for internal pressure' if identifier.endswith('1') else 'Stateless calculator for a supplied fourth-order primary stress with crack-face pressure')+' plus optional uniform or polynomial residual stress (tensile branch); engine selection for inside templates (deepest point, saved runs, reports, studies); outside-surface use and full applicability remain.')
+                row.update(implementation_status='partial',implementation_files=['backend/ffs/infinite_crack.py'],remaining=('Stateless calculator for internal pressure' if identifier.endswith('1') else 'Stateless calculator for a supplied fourth-order primary stress with crack-face pressure')+' plus optional uniform or polynomial residual stress (tensile branch); engine selection for the inside templates and the outside families (deepest point, saved runs, reports, studies); full applicability remains.')
             elif identifier=='KNCC':
                 row.update(implementation_status='reference_only',remaining='Source family reference; resolve against individually named nozzle solutions.')
         if kind=='table' and identifier in ('9F.4','9F.4M','9F.5','9F.5M'):
@@ -616,7 +616,7 @@ def main():
                    'kinds':dict(Counter(r['kind'] for r in entries if r['area']==area)),
                    'statuses':dict(Counter(r['implementation_status'] for r in entries if r['area']==area)),
                    'coverage_modes':dict(Counter(r['coverage_mode'] for r in entries if r['area']==area and r['coverage_mode']))} for area,bounds in AREAS.items()}
-    document={'id':'api-579-2021-part9-af-coverage','version':'2.0.2','application_version':'0.99.3','engine_version':'0.44.0',
+    document={'id':'api-579-2021-part9-af-coverage','version':'2.0.3','application_version':'0.99.5','engine_version':'0.45.0',
               'source':{'filename':PDF.name,'sha256':SOURCE_HASH,'pdf_pages':1478,'publication_status':'unverified','owner_response':'Publication status unknown'},
               'scope':'All Part 9 and Annexes 9A–9F; mandatory dependencies are tracked, not silently excluded.',
               'inventory_status':'annexes_9a_to_9f_mapped_pending_independent_review_part_9_mapping_in_progress',

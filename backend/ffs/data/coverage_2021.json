@@ -1,8 +1,8 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "2.0.2",
-  "application_version": "0.99.3",
-  "engine_version": "0.44.0",
+  "version": "2.0.3",
+  "application_version": "0.99.5",
+  "engine_version": "0.45.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
     "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
@@ -14625,7 +14625,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator and engine selection for inside templates (pressure or polynomial membrane/bending equivalents, FAD at both surfaces); circumferential engine use, growth and applicability remain.",
+      "remaining": "Stateless calculator and engine selection for the cylinder templates and families (pressure or polynomial membrane/bending equivalents, FAD at both surfaces); circumferential engine use, growth and applicability remain.",
       "implementation_files": [
         "backend/ffs/through_wall.py"
       ],
@@ -15336,6 +15336,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_outside_family.py::OutsideFamilyAgreementTests::test_infinite_length_families_equal_the_infinite_crack_tool_outside_column",
         "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand",
         "tests/test_infinite_crack.py::CalculatorTests::test_outside_surface_and_negative_bending",
         "tests/test_infinite_crack.py::CalculatorTests::test_polynomial_mode_eq_9b178_and_9c4_9c5_by_hand"
@@ -15375,6 +15376,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_outside_family.py::OutsideFamilyAgreementTests::test_infinite_length_families_equal_the_infinite_crack_tool_outside_column",
         "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand",
         "tests/test_infinite_crack.py::CalculatorTests::test_outside_surface_and_negative_bending",
         "tests/test_infinite_crack.py::CalculatorTests::test_polynomial_mode_eq_9b178_and_9c4_9c5_by_hand"
@@ -15747,7 +15749,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator for internal pressure plus optional uniform or polynomial residual stress (tensile branch); engine selection for inside templates (deepest point, saved runs, reports, studies); outside-surface use and full applicability remain.",
+      "remaining": "Stateless calculator for internal pressure plus optional uniform or polynomial residual stress (tensile branch); engine selection for the inside templates and the outside families (deepest point, saved runs, reports, studies); full applicability remains.",
       "implementation_files": [
         "backend/ffs/infinite_crack.py"
       ],
@@ -15876,6 +15878,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_outside_family.py::OutsideFamilyAgreementTests::test_infinite_length_families_equal_the_infinite_crack_tool_outside_column",
         "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand",
         "tests/test_infinite_crack.py::CalculatorTests::test_outside_surface_and_negative_bending",
         "tests/test_infinite_crack.py::CalculatorTests::test_polynomial_mode_eq_9b178_and_9c4_9c5_by_hand"
@@ -15915,6 +15918,7 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
+        "tests/test_outside_family.py::OutsideFamilyAgreementTests::test_infinite_length_families_equal_the_infinite_crack_tool_outside_column",
         "tests/test_infinite_crack.py::CalculatorTests::test_inside_k_reference_stress_and_fad_by_hand",
         "tests/test_infinite_crack.py::CalculatorTests::test_outside_surface_and_negative_bending",
         "tests/test_infinite_crack.py::CalculatorTests::test_polynomial_mode_eq_9b178_and_9c4_9c5_by_hand"
@@ -16397,7 +16401,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator for a supplied fourth-order primary stress with crack-face pressure plus optional uniform or polynomial residual stress (tensile branch); engine selection for inside templates (deepest point, saved runs, reports, studies); outside-surface use and full applicability remain.",
+      "remaining": "Stateless calculator for a supplied fourth-order primary stress with crack-face pressure plus optional uniform or polynomial residual stress (tensile branch); engine selection for the inside templates and the outside families (deepest point, saved runs, reports, studies); full applicability remains.",
       "implementation_files": [
         "backend/ffs/infinite_crack.py"
       ],
@@ -17008,7 +17012,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KCSCLE1 inside (Eq. 9B.187, the same route as the main assessment, checked against independent weight-function integrals) and outside (Eq. 9B.188), KCSCLE2 (Eq. 9B.193) on both surfaces with Tables 9B.12/9B.13, G2–G4 by 9B.14.3, Q by 9B.15/9B.16, a/c to 2.0 (EDR-C118). Independent review of the implementation remains.",
+      "remaining": "KCSCLE1 inside (Eq. 9B.187, the same route as the main assessment, checked against independent weight-function integrals) and outside (Eq. 9B.188), KCSCLE2 (Eq. 9B.193) on both surfaces with Tables 9B.12/9B.13, G2–G4 by 9B.14.3, Q by 9B.15/9B.16, a/c to 2.0 (EDR-C118); the assessment workflow reaches the outside surface through the new-pressure-outside / new-stress-outside families, which reproduce the tool (0.99.5, EDR-C132). Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/longitudinal.py",
         "backend/ffs/cylinder_tables.py",
@@ -17029,7 +17033,9 @@
         "tests/test_cylinders2b_coverage.py::OutsideSurfaceTests::test_eq_9b_188_by_hand_with_table_9b_13",
         "tests/test_cylinders2b_coverage.py::OutsideSurfaceTests::test_thin_wall_limit_inside_and_outside_pressure_agree",
         "tests/test_cylinders2b_coverage.py::PolynomialAndLongCrackTests::test_eq_9b_193_uniform_stress_with_crack_face_pressure",
-        "tests/test_pressure_solution.py::FullPressureTests::test_pressure_agrees_with_independent_weight_integrals_at_both_tips"
+        "tests/test_pressure_solution.py::FullPressureTests::test_pressure_agrees_with_independent_weight_integrals_at_both_tips",
+        "tests/test_outside_family.py::OutsideFamilyAgreementTests::test_pressure_family_equals_the_tool_eq_9b_188_thin_and_heavy_wall",
+        "tests/test_outside_family.py::OutsideFamilyAgreementTests::test_polynomial_family_equals_the_tool_eq_9b_193_with_x_from_the_outside_surface"
       ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
@@ -17051,7 +17057,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KCSCLE1 inside (Eq. 9B.187, the same route as the main assessment, checked against independent weight-function integrals) and outside (Eq. 9B.188), KCSCLE2 (Eq. 9B.193) on both surfaces with Tables 9B.12/9B.13, G2–G4 by 9B.14.3, Q by 9B.15/9B.16, a/c to 2.0 (EDR-C118). Independent review of the implementation remains.",
+      "remaining": "KCSCLE1 inside (Eq. 9B.187, the same route as the main assessment, checked against independent weight-function integrals) and outside (Eq. 9B.188), KCSCLE2 (Eq. 9B.193) on both surfaces with Tables 9B.12/9B.13, G2–G4 by 9B.14.3, Q by 9B.15/9B.16, a/c to 2.0 (EDR-C118); the assessment workflow reaches the outside surface through the new-pressure-outside / new-stress-outside families, which reproduce the tool (0.99.5, EDR-C132). Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/longitudinal.py",
         "backend/ffs/cylinder_tables.py",
@@ -17072,7 +17078,9 @@
         "tests/test_cylinders2b_coverage.py::OutsideSurfaceTests::test_eq_9b_188_by_hand_with_table_9b_13",
         "tests/test_cylinders2b_coverage.py::OutsideSurfaceTests::test_thin_wall_limit_inside_and_outside_pressure_agree",
         "tests/test_cylinders2b_coverage.py::PolynomialAndLongCrackTests::test_eq_9b_193_uniform_stress_with_crack_face_pressure",
-        "tests/test_pressure_solution.py::FullPressureTests::test_pressure_agrees_with_independent_weight_integrals_at_both_tips"
+        "tests/test_pressure_solution.py::FullPressureTests::test_pressure_agrees_with_independent_weight_integrals_at_both_tips",
+        "tests/test_outside_family.py::OutsideFamilyAgreementTests::test_pressure_family_equals_the_tool_eq_9b_188_thin_and_heavy_wall",
+        "tests/test_outside_family.py::OutsideFamilyAgreementTests::test_polynomial_family_equals_the_tool_eq_9b_193_with_x_from_the_outside_surface"
       ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
@@ -17383,7 +17391,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Selected cylinder branches only; full domain, loading signs, all front locations and complete applicability remain.",
+      "remaining": "Selected cylinder branches on both surfaces (the outside families since 0.99.5 reproduce the longitudinal calculator); full domain, all front locations and complete applicability remain.",
       "implementation_files": [
         "backend/ffs/engine.py"
       ],
@@ -17421,7 +17429,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KCSCLE1 inside (Eq. 9B.187, the same route as the main assessment, checked against independent weight-function integrals) and outside (Eq. 9B.188), KCSCLE2 (Eq. 9B.193) on both surfaces with Tables 9B.12/9B.13, G2–G4 by 9B.14.3, Q by 9B.15/9B.16, a/c to 2.0 (EDR-C118). Independent review of the implementation remains.",
+      "remaining": "KCSCLE1 inside (Eq. 9B.187, the same route as the main assessment, checked against independent weight-function integrals) and outside (Eq. 9B.188), KCSCLE2 (Eq. 9B.193) on both surfaces with Tables 9B.12/9B.13, G2–G4 by 9B.14.3, Q by 9B.15/9B.16, a/c to 2.0 (EDR-C118); the assessment workflow reaches the outside surface through the new-pressure-outside / new-stress-outside families, which reproduce the tool (0.99.5, EDR-C132). Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/longitudinal.py",
         "backend/ffs/cylinder_tables.py",
@@ -17442,7 +17450,9 @@
         "tests/test_cylinders2b_coverage.py::OutsideSurfaceTests::test_eq_9b_188_by_hand_with_table_9b_13",
         "tests/test_cylinders2b_coverage.py::OutsideSurfaceTests::test_thin_wall_limit_inside_and_outside_pressure_agree",
         "tests/test_cylinders2b_coverage.py::PolynomialAndLongCrackTests::test_eq_9b_193_uniform_stress_with_crack_face_pressure",
-        "tests/test_pressure_solution.py::FullPressureTests::test_pressure_agrees_with_independent_weight_integrals_at_both_tips"
+        "tests/test_pressure_solution.py::FullPressureTests::test_pressure_agrees_with_independent_weight_integrals_at_both_tips",
+        "tests/test_outside_family.py::OutsideFamilyAgreementTests::test_pressure_family_equals_the_tool_eq_9b_188_thin_and_heavy_wall",
+        "tests/test_outside_family.py::OutsideFamilyAgreementTests::test_polynomial_family_equals_the_tool_eq_9b_193_with_x_from_the_outside_surface"
       ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
@@ -17464,7 +17474,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KCSCLE1 inside (Eq. 9B.187, the same route as the main assessment, checked against independent weight-function integrals) and outside (Eq. 9B.188), KCSCLE2 (Eq. 9B.193) on both surfaces with Tables 9B.12/9B.13, G2–G4 by 9B.14.3, Q by 9B.15/9B.16, a/c to 2.0 (EDR-C118). Independent review of the implementation remains.",
+      "remaining": "KCSCLE1 inside (Eq. 9B.187, the same route as the main assessment, checked against independent weight-function integrals) and outside (Eq. 9B.188), KCSCLE2 (Eq. 9B.193) on both surfaces with Tables 9B.12/9B.13, G2–G4 by 9B.14.3, Q by 9B.15/9B.16, a/c to 2.0 (EDR-C118); the assessment workflow reaches the outside surface through the new-pressure-outside / new-stress-outside families, which reproduce the tool (0.99.5, EDR-C132). Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/longitudinal.py",
         "backend/ffs/cylinder_tables.py",
@@ -17485,7 +17495,9 @@
         "tests/test_cylinders2b_coverage.py::OutsideSurfaceTests::test_eq_9b_188_by_hand_with_table_9b_13",
         "tests/test_cylinders2b_coverage.py::OutsideSurfaceTests::test_thin_wall_limit_inside_and_outside_pressure_agree",
         "tests/test_cylinders2b_coverage.py::PolynomialAndLongCrackTests::test_eq_9b_193_uniform_stress_with_crack_face_pressure",
-        "tests/test_pressure_solution.py::FullPressureTests::test_pressure_agrees_with_independent_weight_integrals_at_both_tips"
+        "tests/test_pressure_solution.py::FullPressureTests::test_pressure_agrees_with_independent_weight_integrals_at_both_tips",
+        "tests/test_outside_family.py::OutsideFamilyAgreementTests::test_pressure_family_equals_the_tool_eq_9b_188_thin_and_heavy_wall",
+        "tests/test_outside_family.py::OutsideFamilyAgreementTests::test_polynomial_family_equals_the_tool_eq_9b_193_with_x_from_the_outside_surface"
       ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
@@ -17940,7 +17952,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Selected cylinder branches only; full domain, loading signs, all front locations and complete applicability remain.",
+      "remaining": "Selected cylinder branches on both surfaces (the outside families since 0.99.5 reproduce the longitudinal calculator); full domain, all front locations and complete applicability remain.",
       "implementation_files": [
         "backend/ffs/engine.py"
       ],
@@ -33933,7 +33945,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator and engine selection for inside templates (pressure or polynomial membrane/bending equivalents, FAD at both surfaces); circumferential engine use, growth and applicability remain.",
+      "remaining": "Stateless calculator and engine selection for the cylinder templates and families (pressure or polynomial membrane/bending equivalents, FAD at both surfaces); circumferential engine use, growth and applicability remain.",
       "implementation_files": [
         "backend/ffs/through_wall.py"
       ],
@@ -35094,7 +35106,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator for internal pressure plus optional uniform or polynomial residual stress (tensile branch); engine selection for inside templates (deepest point, saved runs, reports, studies); outside-surface use and full applicability remain.",
+      "remaining": "Stateless calculator for internal pressure plus optional uniform or polynomial residual stress (tensile branch); engine selection for the inside templates and the outside families (deepest point, saved runs, reports, studies); full applicability remains.",
       "implementation_files": [
         "backend/ffs/infinite_crack.py"
       ],
@@ -35131,7 +35143,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Stateless calculator for a supplied fourth-order primary stress with crack-face pressure plus optional uniform or polynomial residual stress (tensile branch); engine selection for inside templates (deepest point, saved runs, reports, studies); outside-surface use and full applicability remain.",
+      "remaining": "Stateless calculator for a supplied fourth-order primary stress with crack-face pressure plus optional uniform or polynomial residual stress (tensile branch); engine selection for the inside templates and the outside families (deepest point, saved runs, reports, studies); full applicability remains.",
       "implementation_files": [
         "backend/ffs/infinite_crack.py"
       ],
@@ -36195,7 +36207,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eq. 9C.85 with α (9C.86), g (9C.32), Pm/Pb per 9C.5.1.2(b) (pressure) or 9C.4/9C.5 (polynomial) and Ms by 9C.18 (recommended) or 9C.17; for 1 ≤ t/Ri ≤ 3 under pressure the 9C.14 branch (EDR-C119). Independent review of the implementation remains.",
+      "remaining": "Eq. 9C.85 with α (9C.86), g (9C.32), Pm/Pb per 9C.5.1.2(b) (pressure; Pb = -p/2 outside by 9C.50) or 9C.4/9C.5 (polynomial) and Ms by 9C.18 (recommended) or 9C.17; for 1 ≤ t/Ri ≤ 3 under pressure the 9C.14 branch (EDR-C119); in saved assessments on both surfaces since 0.99.5 (EDR-C132). Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/longitudinal.py",
         "backend/ffs/cylinder_tables.py",
@@ -36217,7 +36229,8 @@
         "tests/test_cylinders2b_coverage.py::EngineAgreementTests::test_inside_pressure_equals_the_engine_full_eq_9b_187_route",
         "tests/test_cylinders2b_coverage.py::LimitsAndApiTests::test_limits_listed_ms_local_option_and_api",
         "tests/test_cylinders2b_coverage.py::OutsideSurfaceTests::test_heavy_wall_outside_uses_the_external_column_of_table_9c2",
-        "tests/test_pressure_solution.py::FullPressureTests::test_matched_reference_branch_includes_bending_at_original_geometry"
+        "tests/test_pressure_solution.py::FullPressureTests::test_matched_reference_branch_includes_bending_at_original_geometry",
+        "tests/test_outside_family.py::OutsideFamilyAgreementTests::test_pressure_family_equals_the_tool_eq_9b_188_thin_and_heavy_wall"
       ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
@@ -36238,7 +36251,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eq. 9C.85 with α (9C.86), g (9C.32), Pm/Pb per 9C.5.1.2(b) (pressure) or 9C.4/9C.5 (polynomial) and Ms by 9C.18 (recommended) or 9C.17; for 1 ≤ t/Ri ≤ 3 under pressure the 9C.14 branch (EDR-C119). Independent review of the implementation remains.",
+      "remaining": "Eq. 9C.85 with α (9C.86), g (9C.32), Pm/Pb per 9C.5.1.2(b) (pressure; Pb = -p/2 outside by 9C.50) or 9C.4/9C.5 (polynomial) and Ms by 9C.18 (recommended) or 9C.17; for 1 ≤ t/Ri ≤ 3 under pressure the 9C.14 branch (EDR-C119); in saved assessments on both surfaces since 0.99.5 (EDR-C132). Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/longitudinal.py",
         "backend/ffs/cylinder_tables.py",
@@ -36260,7 +36273,8 @@
         "tests/test_cylinders2b_coverage.py::EngineAgreementTests::test_inside_pressure_equals_the_engine_full_eq_9b_187_route",
         "tests/test_cylinders2b_coverage.py::LimitsAndApiTests::test_limits_listed_ms_local_option_and_api",
         "tests/test_cylinders2b_coverage.py::OutsideSurfaceTests::test_heavy_wall_outside_uses_the_external_column_of_table_9c2",
-        "tests/test_pressure_solution.py::FullPressureTests::test_matched_reference_branch_includes_bending_at_original_geometry"
+        "tests/test_pressure_solution.py::FullPressureTests::test_matched_reference_branch_includes_bending_at_original_geometry",
+        "tests/test_outside_family.py::OutsideFamilyAgreementTests::test_pressure_family_equals_the_tool_eq_9b_188_thin_and_heavy_wall"
       ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
@@ -36320,7 +36334,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eq. 9C.85 with α (9C.86), g (9C.32), Pm/Pb per 9C.5.1.2(b) (pressure) or 9C.4/9C.5 (polynomial) and Ms by 9C.18 (recommended) or 9C.17; for 1 ≤ t/Ri ≤ 3 under pressure the 9C.14 branch (EDR-C119). Independent review of the implementation remains.",
+      "remaining": "Eq. 9C.85 with α (9C.86), g (9C.32), Pm/Pb per 9C.5.1.2(b) (pressure; Pb = -p/2 outside by 9C.50) or 9C.4/9C.5 (polynomial) and Ms by 9C.18 (recommended) or 9C.17; for 1 ≤ t/Ri ≤ 3 under pressure the 9C.14 branch (EDR-C119); in saved assessments on both surfaces since 0.99.5 (EDR-C132). Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/longitudinal.py",
         "backend/ffs/cylinder_tables.py",
@@ -36342,7 +36356,8 @@
         "tests/test_cylinders2b_coverage.py::EngineAgreementTests::test_inside_pressure_equals_the_engine_full_eq_9b_187_route",
         "tests/test_cylinders2b_coverage.py::LimitsAndApiTests::test_limits_listed_ms_local_option_and_api",
         "tests/test_cylinders2b_coverage.py::OutsideSurfaceTests::test_heavy_wall_outside_uses_the_external_column_of_table_9c2",
-        "tests/test_pressure_solution.py::FullPressureTests::test_matched_reference_branch_includes_bending_at_original_geometry"
+        "tests/test_pressure_solution.py::FullPressureTests::test_matched_reference_branch_includes_bending_at_original_geometry",
+        "tests/test_outside_family.py::OutsideFamilyAgreementTests::test_pressure_family_equals_the_tool_eq_9b_188_thin_and_heavy_wall"
       ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
@@ -36363,7 +36378,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eq. 9C.85 with α (9C.86), g (9C.32), Pm/Pb per 9C.5.1.2(b) (pressure) or 9C.4/9C.5 (polynomial) and Ms by 9C.18 (recommended) or 9C.17; for 1 ≤ t/Ri ≤ 3 under pressure the 9C.14 branch (EDR-C119). Independent review of the implementation remains.",
+      "remaining": "Eq. 9C.85 with α (9C.86), g (9C.32), Pm/Pb per 9C.5.1.2(b) (pressure; Pb = -p/2 outside by 9C.50) or 9C.4/9C.5 (polynomial) and Ms by 9C.18 (recommended) or 9C.17; for 1 ≤ t/Ri ≤ 3 under pressure the 9C.14 branch (EDR-C119); in saved assessments on both surfaces since 0.99.5 (EDR-C132). Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/longitudinal.py",
         "backend/ffs/cylinder_tables.py",
@@ -36385,7 +36400,8 @@
         "tests/test_cylinders2b_coverage.py::EngineAgreementTests::test_inside_pressure_equals_the_engine_full_eq_9b_187_route",
         "tests/test_cylinders2b_coverage.py::LimitsAndApiTests::test_limits_listed_ms_local_option_and_api",
         "tests/test_cylinders2b_coverage.py::OutsideSurfaceTests::test_heavy_wall_outside_uses_the_external_column_of_table_9c2",
-        "tests/test_pressure_solution.py::FullPressureTests::test_matched_reference_branch_includes_bending_at_original_geometry"
+        "tests/test_pressure_solution.py::FullPressureTests::test_matched_reference_branch_includes_bending_at_original_geometry",
+        "tests/test_outside_family.py::OutsideFamilyAgreementTests::test_pressure_family_equals_the_tool_eq_9b_188_thin_and_heavy_wall"
       ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
@@ -36943,7 +36959,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Selected cylinder branches only; full domain, loading signs, all front locations and complete applicability remain.",
+      "remaining": "Selected cylinder branches on both surfaces (the outside families since 0.99.5 reproduce the longitudinal calculator); full domain, all front locations and complete applicability remain.",
       "implementation_files": [
         "backend/ffs/engine.py"
       ],
@@ -36980,7 +36996,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "partial",
       "qualification_status": "not_qualified",
-      "remaining": "Selected cylinder branches only; full domain, loading signs, all front locations and complete applicability remain.",
+      "remaining": "Selected cylinder branches on both surfaces (the outside families since 0.99.5 reproduce the longitudinal calculator); full domain, all front locations and complete applicability remain.",
       "implementation_files": [
         "backend/ffs/engine.py"
       ],

@@ -37,7 +37,7 @@ def resolve_coefficients(request: CalculationRequest, example, values):
                 or (value > high and not math.isclose(value, high, rel_tol=1e-12, abs_tol=1e-14))):
             raise UnsupportedGeometry(f'{key} is outside the implemented 2021 cylinder domain [{low}, {high}]. '
                                       'See 9B.5.10.2(d)-(e); long-flaw extensions and a/c > 1 are not implemented.')
-    if example['surface'] == 'outside':
+    if example['surface'] == 'outside' and not example.get('generic'):      # the report reproductions; the outside families (0.99.5) are general
         for key in ('inside_radius', 'thickness', 'depth', 'half_length'):
             if not math.isclose(values[key], example['inputs'][key], rel_tol=1e-9, abs_tol=1e-10):
                 raise UnsupportedGeometry('Outside-surface report reproduction requires the original geometry, including with manual coefficients. General outside-surface coordinates and domains remain unverified.')

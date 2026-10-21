@@ -3,7 +3,7 @@ from html import escape
 
 from .report_qualification import qualification_table
 
-RUN_REPORT_VERSION = '1.2.1'  # 1.2.1: the rendition line names the issued package (0.99.2, R-17); 1.2.0: issuance line (0.99.0); 1.1.0: source and method qualification block (0.96.1, E-03)
+RUN_REPORT_VERSION = '1.3.0'  # 1.3.0: Eq. 9B.188 pressure terms (a/Ro) and no-crack-face-pressure note for the outside families (0.99.5); 1.2.1: the rendition line names the issued package (0.99.2, R-17); 1.2.0: issuance line (0.99.0); 1.1.0: source and method qualification block (0.96.1, E-03)
 
 
 # Display labels for recorded paired reference-stress evidence; keys stay as archived.
@@ -260,12 +260,15 @@ def calculation_evidence(request, result):
             ('Reference equations', ', '.join(pressure_evidence['reference_equations'])),
             ('Reference PDF pages', ', '.join(map(str, pressure_evidence['reference_pdf_pages']))),
             ('Implemented scope', pressure_evidence['scope']),
-            ('Crack-face pressure', 'Already included in Eq. 9B.187; not added again.')])
+            ('Crack-face pressure', 'None: outside-surface crack (Eq. 9B.188).' if pressure_evidence['equation'] == '9B.188' else 'Already included in Eq. 9B.187; not added again.')])
+        outside = pressure_evidence['equation'] == '9B.188'          # 0.99.5: the outside families' Eq. 9B.188 terms are in a/Ro with positive signs
+        ratio_key, ratio_label = ('a_over_ro', 'a/Ro') if outside else ('a_over_ri', 'a/Ri')
+        term_labels = (('2G0', '+2G1(a/Ro)', '+3G2(a/Ro)²', '+4G3(a/Ro)³', '+5G4(a/Ro)⁴') if outside else
+                       ('2G0', '−2G1(a/Ri)', '+3G2(a/Ri)²', '−4G3(a/Ri)³', '+5G4(a/Ri)⁴'))
         for point in pressure_evidence['points']:
             pressure_html += '<h3>Pressure terms · '+text(point['position'])+'</h3>'+table(('Dimensionless term', 'Recorded value'), [
-                ('a/Ri', number(point['a_over_ri'])),
-                *[(label, number(value)) for label, value in zip(
-                    ('2G0', '−2G1(a/Ri)', '+3G2(a/Ri)²', '−4G3(a/Ri)³', '+5G4(a/Ri)⁴'), point['terms'])],
+                (ratio_label, number(point[ratio_key])),
+                *[(label, number(value)) for label, value in zip(term_labels, point['terms'])],
                 ('Bracket sum', number(point['bracket']))], numeric_columns=(1,))
         reference = pressure_evidence['reference_stress']
         labels = HEAVY_LABELS if 'f_ref' in reference else REFERENCE_LABELS

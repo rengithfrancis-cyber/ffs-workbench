@@ -43,7 +43,8 @@ def input_relevance(req):
     published = (req.get('fad') or {}).get('interaction_mode', 'published_example') == 'published_example'
     if g == 'cylinder' and ex.get('surface') == 'outside' and ex.get('method') == 'KCSCLE2' and not published:
         # With the published-example interaction, every geometry, load and yield input decides whether the source's ξ/Φ may be reused (fad.py).
-        unused('pressure', 'Not used: the outside-surface report template keeps its source primary polynomial.')
+        unused('pressure', 'Not used: an outside-surface crack has no crack-face pressure; the hoop stress is the entered polynomial (x from the outside surface).'
+               if ex.get('generic') else 'Not used: the outside-surface report template keeps its source primary polynomial.')
     if through_wall:
         unused('depth', 'Not used: a through-wall crack has no depth (a = t).')
     if full:

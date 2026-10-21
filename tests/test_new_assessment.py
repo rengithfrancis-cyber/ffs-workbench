@@ -117,8 +117,8 @@ class FamilyTests(unittest.TestCase):
     def test_catalog_lists_families_apart_from_templates(self):
         with tempfile.TemporaryDirectory() as tmp, TestClient(create_app(Path(tmp)/'w.sqlite')) as client:
             catalog = client.get('/api/catalog').json()
-        self.assertEqual({f['id'] for f in catalog['families']}, {'new-pressure', 'new-stress'})
-        self.assertFalse({e['id'] for e in catalog['examples']} & {'new-pressure', 'new-stress'})
+        self.assertEqual({f['id'] for f in catalog['families']}, {'new-pressure', 'new-stress', 'new-pressure-outside', 'new-stress-outside'})   # 0.99.5: outside families
+        self.assertFalse({e['id'] for e in catalog['examples']} & set(FAMILIES))
 
 
 if __name__ == '__main__':

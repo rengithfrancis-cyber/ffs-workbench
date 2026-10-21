@@ -24,7 +24,7 @@ from .review_flags import review_flags
 from .comments import appendix_html as comments_appendix, threads as comment_threads
 from .reviews import label as review_label, mark as review_mark, unreviewed as review_unreviewed
 
-ENGINEERING_REPORT_VERSION = '2.25.0'  # 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
+ENGINEERING_REPORT_VERSION = '2.26.0'  # 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
 TOLERANCE = 1e-6
 
 # Page geometry (CSS px at 96 dpi): letter, 0.5 in margins → 7.5 in × 10 in printable.
@@ -461,10 +461,12 @@ def poly_rows(s, pm, pb, st, eq_pm='9C.4', eq_pb='9C.5'):
             (f'P<sub>b</sub> = −{fi(s[1])}/2 − {fi(s[2])}/2 − 9·{fi(s[3])}/20 − 6·{fi(s[4])}/15 =', f'{fs(pb)} {st}')]
 
 
-def pressure_rows(p, r, t, pm, pb, st, pb_neglected=False):
+def pressure_rows(p, r, t, pm, pb, st, pb_neglected=False, outside=False):
     rows = [('P<sub>m</sub> = p·R<sub>i</sub>/t', '9C.48'), (f'P<sub>m</sub> = {fi(p)}·{fi(r)}/{fi(t)} =', f'{fs(pm)} {st}')]
     if pb_neglected:
         rows.append(('P<sub>b</sub> neglected: P<sub>b</sub>/P<sub>m</sub> &lt; 1 % (Example 9.5 simplification)', f'0 {st}'))
+    elif outside:
+        rows += [('P<sub>b</sub> = −p/2 (outside surface)', '9C.50'), (f'P<sub>b</sub> = −{fi(p)}/2 =', f'{fs(pb)} {st}')]
     else:
         rows += [('P<sub>b</sub> = p/2', '9C.49'), (f'P<sub>b</sub> = {fi(p)}/2 =', f'{fs(pb)} {st}')]
     return rows
@@ -539,7 +541,10 @@ def poly_k(gi, coefficients, a, t, root, add=0.0):
     return (gi[0]*(coefficients[0]+add) + sum(gi[k]*coefficients[k]*(a/t)**k for k in range(1, 5)))*root
 
 
-def pressure_bracket_rows(P, p, r, ro, g, ratio, a_k, q_text, value, k_unit, equation, root_symbol):
+def pressure_bracket_rows(P, p, r, ro, g, ratio, a_k, q_text, value, k_unit, equation, root_symbol, outside=False):
+    if outside:   # Eq. 9B.188 / 9B.177: p·Ri²/(Ro² − Ri²)·[2G0 + 2G1(a/Ro) + 3G2(a/Ro)² + 4G3(a/Ro)³ + 5G4(a/Ro)⁴]·√(…); no crack-face pressure
+        return [(f'K<sub>I</sub><sup>P{P}</sup> = [pR<sub>i</sub><sup>2</sup>/(R<sub>o</sub><sup>2</sup> − R<sub>i</sub><sup>2</sup>)]·[2G<sub>0</sub> + 2G<sub>1</sub>(a/R<sub>o</sub>) + 3G<sub>2</sub>(a/R<sub>o</sub>)<sup>2</sup> + 4G<sub>3</sub>(a/R<sub>o</sub>)<sup>3</sup> + 5G<sub>4</sub>(a/R<sub>o</sub>)<sup>4</sup>]·{root_symbol}<sup>1/2</sup>', equation),
+                (f'K<sub>I</sub><sup>P{P}</sup> = [{fi(p)}·{fi(r)}<sup>2</sup>/({fi(ro)}<sup>2</sup> − {fi(r)}<sup>2</sup>)]·[2·{fr(g[0])} + 2·{fr(g[1])}·{ratio:.5f} + 3·{fr(g[2])}·{ratio:.5f}<sup>2</sup> + 4·{fr(g[3])}·{ratio:.5f}<sup>3</sup> + 5·{fr(g[4])}·{ratio:.5f}<sup>4</sup>]·(π·{fi(a_k)}{q_text})<sup>1/2</sup> =', f'{fk(value)} {k_unit}')]
     return [(f'K<sub>I</sub><sup>P{P}</sup> = [pR<sub>o</sub><sup>2</sup>/(R<sub>o</sub><sup>2</sup> − R<sub>i</sub><sup>2</sup>)]·[2G<sub>0</sub> − 2G<sub>1</sub>(a/R<sub>i</sub>) + 3G<sub>2</sub>(a/R<sub>i</sub>)<sup>2</sup> − 4G<sub>3</sub>(a/R<sub>i</sub>)<sup>3</sup> + 5G<sub>4</sub>(a/R<sub>i</sub>)<sup>4</sup>]·{root_symbol}<sup>1/2</sup>', equation),
             (f'K<sub>I</sub><sup>P{P}</sup> = [{fi(p)}·{fi(ro)}<sup>2</sup>/({fi(ro)}<sup>2</sup> − {fi(r)}<sup>2</sup>)]·[2·{fr(g[0])} − 2·{fr(g[1])}·{ratio:.5f} + 3·{fr(g[2])}·{ratio:.5f}<sup>2</sup> − 4·{fr(g[3])}·{ratio:.5f}<sup>3</sup> + 5·{fr(g[4])}·{ratio:.5f}<sup>4</sup>]·(π·{fi(a_k)}{q_text})<sup>1/2</sup> =', f'{fk(value)} {k_unit}')]
 
@@ -725,6 +730,7 @@ def derive_surface(request, result, u, w):
     root = math.sqrt(math.pi*a_k/q)
     pressure_solution = result.get('pressure_solution')
     heavy = bool(pressure_solution and 'f_ref' in pressure_solution['reference_stress'])
+    outside = result['primary_loading'].get('surface') == 'outside'      # 0.99.5: the outside families (Eq. 9B.188, Pb = -p/2, external Table 9C.2 column)
     extra = []
     if method == 'KCSCLE2':
         pm, pb = poly_pm_pb(s)
@@ -734,8 +740,8 @@ def derive_surface(request, result, u, w):
     else:
         pm = p*r/t
         neglected = abs(trace_value(result, 'Pb')) < 1e-12
-        pb = 0.0 if neglected else p/2
-        rows = pressure_rows(p, r, t, pm, pb, st, neglected)
+        pb = 0.0 if neglected else (-p/2 if outside else p/2)
+        rows = pressure_rows(p, r, t, pm, pb, st, neglected, outside=outside)
         sub = 'RCSCLE1 Cylinder Surface Crack, Longitudinal Direction, Semi-Elliptical Shape<br>Internal Pressure'
         title = 'Reference Stress Solution, 9C.5.10'
     w.check(pm, trace_value(result, 'Pm')*u['trace_stress_scale'])
@@ -745,9 +751,9 @@ def derive_surface(request, result, u, w):
         f_ref = ref_rec['f_ref']
         ref = f_ref*p
         rows = [('__note__', 'Heavy wall (1 ≤ t/R<sub>i</sub> ≤ 3): σ<sub>ref</sub> = F<sub>ref</sub>·p (9C.14); P<sub>m</sub>, P<sub>b</sub> and M<sub>s</sub> are not used.'),
-                ('F<sub>ref</sub> from Table 9C.2 (internal crack), trilinear interpolation', fr(f_ref)),
+                (f"F<sub>ref</sub> from Table 9C.2 ({'external' if outside else 'internal'} crack), trilinear interpolation", fr(f_ref)),
                 ('σ<sub>ref</sub> = F<sub>ref</sub>·p', '9C.124'), (f'σ<sub>ref</sub> = {fr(f_ref)}·{fi(p)} =', f'{fs(ref)} {st}')]
-        title, sub = 'Reference Stress Solution, 9C.14 (heavy wall)', 'Internal crack, Table 9C.2'
+        title, sub = 'Reference Stress Solution, 9C.14 (heavy wall)', f"{'External' if outside else 'Internal'} crack, Table 9C.2"
         extra = [grid('Table 9C.2 Interpolation Corners', ['t/R<sub>i</sub>', 'a/c', 'a/t', 'F<sub>ref</sub>', 'PDF page', 'Weight'],
                       [(*[f'{v:g}' for v in corner['ratios']], fr(corner['f_ref']), str(corner['pdf_page']), f'{corner["weight"]:.4f}')
                        for corner in ref_rec['lookup']['corners']])]
@@ -772,6 +778,11 @@ def derive_surface(request, result, u, w):
         if method == 'KCSCLE2':
             kp = w.check(poly_k(gi, s, a, t, root, pc), recorded)
             k_rows += polynomial_k_rows('P', s, gi, a, t, kp, K, pc=pc, label='-'+P, root_expr=f'(π·{fi(a_k)}/{fr(q)})')
+        elif pressure_solution and outside:
+            ratio = a/ro
+            bracket = 2*gi[0] + 2*gi[1]*ratio + 3*gi[2]*ratio**2 + 4*gi[3]*ratio**3 + 5*gi[4]*ratio**4
+            kp = w.check(p*r**2/(ro**2 - r**2)*bracket*root, recorded)
+            k_rows += pressure_bracket_rows('-'+P, p, r, ro, gi, ratio, a_k, f'/{fr(q)}', kp, K, '9B.188', '(πa/Q)', outside=True)
         elif pressure_solution:
             ratio = a/r
             bracket = 2*gi[0] - 2*gi[1]*ratio + 3*gi[2]*ratio**2 - 4*gi[3]*ratio**3 + 5*gi[4]*ratio**4
@@ -785,7 +796,8 @@ def derive_surface(request, result, u, w):
         sub = 'KCSCLE2 Cylinder Surface Crack, Longitudinal Direction, Semi-Elliptical Shape<br>Through-Wall Fourth Order Polynomial Stress Distribution'
         title = 'Stress Intensity Factor for Primary Stress, 9B.5.11'
     elif pressure_solution:
-        sub, title = ('KCSCLE1 Cylinder Surface Crack, Longitudinal Direction, Semi-Elliptical Shape<br>Internal Pressure (Eq. 9B.187; crack-face pressure included)',
+        sub, title = (('KCSCLE1 Cylinder Surface Crack, Longitudinal Direction, Semi-Elliptical Shape, Outside Surface<br>Internal Pressure (Eq. 9B.188; no crack-face pressure)' if outside else
+                       'KCSCLE1 Cylinder Surface Crack, Longitudinal Direction, Semi-Elliptical Shape<br>Internal Pressure (Eq. 9B.187; crack-face pressure included)'),
                       'Stress Intensity Factor for Primary Stress, 9B.5.10')
     else:
         sub, title = ('KCSCLE1, Internal Pressure — worked-example G<sub>0</sub> form<br>(first term of Eq. 9B.187, as reproduced in PTB-14 Example 9.5)',
@@ -807,9 +819,10 @@ def derive_infinite(request, result, u, w):
     g = pt['gi']
     a_k = a*u['k_length_scale']
     root = math.sqrt(math.pi*a_k)
+    outside = result['primary_loading'].get('surface') == 'outside'      # 0.99.5: the outside families (Eq. 9B.177, Pb = -p/2, external Table 9C.1 column)
     if 'f_ref' in reference:
         ref = reference['f_ref']*p
-        rows = [('__note__', 'Heavy wall (1 ≤ t/R<sub>i</sub> ≤ 3): σ<sub>ref</sub> = F<sub>ref</sub>·p (9C.14) with Table 9C.1 ("a/c" column read as a/t, register EDR-A13).'),
+        rows = [('__note__', f"Heavy wall (1 ≤ t/R<sub>i</sub> ≤ 3): σ<sub>ref</sub> = F<sub>ref</sub>·p (9C.14) with Table 9C.1 ({'external' if outside else 'internal'} column; \"a/c\" column read as a/t, register EDR-A13)."),
                 ('F<sub>ref</sub> from Table 9C.1, bilinear interpolation', fr(reference['f_ref'])),
                 ('σ<sub>ref</sub> = F<sub>ref</sub>·p', '9C.124'), (f'σ<sub>ref</sub> = {fr(reference["f_ref"])}·{fi(p)} =', f'{fs(ref)} {st}')]
     else:
@@ -817,8 +830,8 @@ def derive_infinite(request, result, u, w):
             pm, pb = poly_pm_pb(s)
             rows = poly_rows(s, pm, pb, st)
         else:
-            pm, pb = p*r/t, p/2
-            rows = pressure_rows(p, r, t, pm, pb, st)
+            pm, pb = p*r/t, (-p/2 if outside else p/2)
+            rows = pressure_rows(p, r, t, pm, pb, st, outside=outside)
         w.check(pm, trace_value(result, 'Pm')*u['trace_stress_scale'])
         w.check(pb, trace_value(result, 'Pb')*u['trace_stress_scale'])
         alpha, ms = a/t, 1/(1-a/t)
@@ -836,12 +849,18 @@ def derive_infinite(request, result, u, w):
     lookup = solution['g_lookup']
     w.add(grid('Influence Coefficients Interpolated from Table 9B.10', ['t/R<sub>i</sub>', 'a/t', 'PDF', 'Weight', 'G<sub>0</sub>', 'G<sub>1</sub>', 'G<sub>2</sub>', 'G<sub>3</sub>', 'G<sub>4</sub>'],
                [(f'{c["ratios"][0]:g}', f'{c["ratios"][1]:g}', str(c['pdf_page']), f'{c["weight"]:.4f}', *[f'{v:.5f}' for v in c['value']]) for c in lookup['corners']]
-               + [('Interpolated', '', '', '', *[f'{v:.5f}' for v in g])], sub='Infinite-Length Surface Crack in a Cylinder – Inside Surface'))
+               + [('Interpolated', '', '', '', *[f'{v:.5f}' for v in g])], sub=f"Infinite-Length Surface Crack in a Cylinder – {'Outside' if outside else 'Inside'} Surface"))
     recorded = pt['kp']*u['k_scale']
     if method == 'KCSCLL2':
         pc = result['primary_loading']['crack_face_pressure']
         kp = w.check(poly_k(g, s, a, t, root, pc), recorded)
         k_rows = polynomial_k_rows('P', s, g, a, t, kp, K, pc=pc, root_symbol='(πa)', root_expr=f'(π·{fi(a_k)})', equation='9B.178')
+    elif outside:
+        ro = r + t
+        ratio = a/ro
+        bracket = 2*g[0] + 2*g[1]*ratio + 3*g[2]*ratio**2 + 4*g[3]*ratio**3 + 5*g[4]*ratio**4
+        kp = w.check(p*r**2/(ro**2 - r**2)*bracket*root, recorded)
+        k_rows = pressure_bracket_rows('', p, r, ro, g, ratio, a_k, '', kp, K, '9B.177', '(πa)', outside=True)
     else:
         ro = r + t
         ratio = a/r

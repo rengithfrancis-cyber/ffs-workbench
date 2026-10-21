@@ -98,6 +98,14 @@ FAMILIES['new-pressure'] = {**_NEW, 'id': 'new-pressure', 'name': 'New assessmen
                             'notes': 'Pressure loading of a cylinder (KCSCLE1) and every non-cylinder route; inputs entered by the user.'}
 FAMILIES['new-stress'] = {**_NEW, 'id': 'new-stress', 'name': 'New assessment', 'method': 'KCSCLE2',
                           'notes': 'Through-wall stress distribution on a cylinder (KCSCLE2, inside surface); inputs entered by the user.'}
+# 0.99.5 (EDR-C132/H44): the outside-surface cylinder families. x = 0 at the outside (cracked) surface; Table 9B.13 G0/G1 rows; pressure by
+# Eq. 9B.188 (no crack-face pressure) with Pb = -p/2 (Eq. 9C.50); the entered hoop-stress polynomial, residual and secondary profiles all
+# use the same coordinate. The longitudinal crack calculator's outside route (0.98.9) is the basis these families are checked against.
+_NEW_OUT = {**_NEW, 'surface': 'outside', 'coefficient_table': '9B.13', 'stress_coordinate': 'outside_x_over_t'}
+FAMILIES['new-pressure-outside'] = {**_NEW_OUT, 'id': 'new-pressure-outside', 'name': 'New assessment (outside surface)', 'method': 'KCSCLE1',
+                                    'notes': 'Pressure loading of a cylinder, outside-surface crack (KCSCLE1, Eq. 9B.188, Table 9B.13); inputs entered by the user.'}
+FAMILIES['new-stress-outside'] = {**_NEW_OUT, 'id': 'new-stress-outside', 'name': 'New assessment (outside surface)', 'method': 'KCSCLE2',
+                                  'notes': 'Through-wall stress distribution on a cylinder, outside-surface crack (KCSCLE2, Table 9B.13, x from the outside surface); inputs entered by the user.'}
 # Every request resolves its example_id here: a template (EXAMPLES) or a method family.
 ROUTES = {**EXAMPLES, **FAMILIES}
 

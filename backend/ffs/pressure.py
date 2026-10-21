@@ -17,15 +17,16 @@ FULL_PRESSURE = 'equation_9b_187'
 def validate_pressure_selection(request, example, values):
     if request.pressure_sif != FULL_PRESSURE:
         return
-    if example['method'] != 'KCSCLE1' or example['surface'] != 'inside':
+    if example['method'] != 'KCSCLE1' or (example['surface'] != 'inside' and not example.get('generic')):
         raise ValueError('Eq. 9B.187 requires the inside-surface KCSCLE1 pressure solution. '
                          'Polynomial and outside report templates cannot select this pressure mode.')
+    outside = example['surface'] == 'outside'          # 0.99.5: the outside family takes the full printed Eq. 9B.188 under the same selection
     if request.pressure_reference == 'neglect_small_bending':
-        raise ValueError('Eq. 9B.187 mode requires pressure bending Pb = p/2 under 9C.49; '
+        raise ValueError(f"Eq. {'9B.188' if outside else '9B.187'} mode requires pressure bending Pb = {'-p/2 under 9C.50' if outside else 'p/2 under 9C.49'}; "
                          'select automatic or include_bending reference stress.')
     if heavy_wall(values):
         # Table 9C.2 must cover the geometry before any calculation is attempted.
-        lookup_f_ref(geometry(values))
+        lookup_f_ref(geometry(values), example['surface'])
 
 
 def heavy_wall(values):
@@ -55,21 +56,24 @@ def equation_9b_187(pressure, radius, thickness, depth, q, gi):
     return value, {'a_over_ri': ratio, 'terms': terms, 'bracket': bracket}
 
 
-def source_evidence(heavy=False):
-    common = {'equation': '9B.187', 'pdf_page': 550, 'printed_page': '9B-26', 'source': dict(GOVERNING_SOURCE)}
+def source_evidence(heavy=False, surface='inside'):
+    outside = surface == 'outside'
+    common = {'equation': '9B.188' if outside else '9B.187', 'pdf_page': 550, 'printed_page': '9B-26', 'source': dict(GOVERNING_SOURCE)}
     if heavy:
         return {**common, 'reference_branch': 'heavy_wall_9c14',
                 'reference_equations': ['9C.124', 'Table 9C.2'],
                 'reference_pdf_pages': [799, 800, 806, 807, 808, 809, 810],
-                'branch': 'Inside pressure, heavy wall; Eq. 9C.124 σref = F_ref·p with Table 9C.2 (internal crack). '
-                          'F_ref includes crack-face pressure.',
+                'branch': ('Outside pressure, heavy wall; Eq. 9C.124 σref = F_ref·p with Table 9C.2 (external crack). No crack-face pressure.' if outside else
+                           'Inside pressure, heavy wall; Eq. 9C.124 σref = F_ref·p with Table 9C.2 (internal crack). '
+                           'F_ref includes crack-face pressure.'),
                 'scope': 'Base and edge only; 1 ≤ t/Ri ≤ 3, 0.2 ≤ a/t ≤ 0.8, 0.03125 ≤ a/c ≤ 1 (Table 9C.2 nodes). '
                          'Trilinear interpolation of F_ref is a project choice pending approval; general crack-front '
                          'positions and complete eligibility remain open.'}
     return {**common, 'reference_branch': 'shell_9c85',
-            'reference_equations': ['9C.48', '9C.49', '9C.8', '9C.18', '9C.19', '9C.32', '9C.85', '9C.86'],
+            'reference_equations': ['9C.48', '9C.50' if outside else '9C.49', '9C.8', '9C.18', '9C.19', '9C.32', '9C.85', '9C.86'],
             'reference_pdf_pages': [776, 777, 778, 782, 785, 790],
-            'branch': 'Inside pressure; Eq. 9C.85 with recommended net-section rectangular-area Ms (9C.18).',
+            'branch': f"{'Outside' if outside else 'Inside'} pressure; Eq. 9C.85 with recommended net-section rectangular-area Ms (9C.18)"
+                      + (' and Pb = -p/2 (9C.50).' if outside else '.'),
             'scope': 'Base and edge only; 0 < a/t ≤ 0.8, 0.03125 ≤ a/c ≤ 1, 0 < t/Ri < 1. '
                      'For 1 ≤ t/Ri ≤ 3 the heavy-wall Eq. 9C.124 branch is used instead. '
                      'General crack-front positions and complete eligibility remain open.'}

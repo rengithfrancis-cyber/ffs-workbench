@@ -285,7 +285,13 @@ def evaluate_applicability(request, result=None):
     add('characterization', 'Flaw characterization · 9.3.6', status, reason,
         'Supplied 2021 Part 9, 9.3.6.2, 9.3.6.3 and 9.3.6.6 (PDF 462–466); multiple and branched flaws not implemented')
 
-    if example['surface'] == 'outside' and circ is None and sph is None and plt is None and emb is None:
+    if example['surface'] == 'outside' and example.get('generic') and circ is None and sph is None and plt is None and emb is None:
+        add('outside_surface_family', 'Outside-surface family coordinate basis', 'satisfied',
+            'x is measured from the outside (cracked) surface (9B.2.2.3): Table 9B.13 G0/G1 rows, pressure by Eq. 9B.188 with no crack-face pressure, '
+            'Pb = -p/2 (Eq. 9C.50) or the polynomial Pb in Eq. 9C.85; residual and secondary profiles use the same coordinate (Annex 9D profiles '
+            'reflected by their reference surface). Checked against the longitudinal crack calculator (EDR-C132); independent review of the implementation remains.',
+            'Supplied 2021 9B.5.10–9B.5.11, 9C.5.10–9C.5.11 (PDF 550–551, 790)')
+    elif example['surface'] == 'outside' and circ is None and sph is None and plt is None and emb is None:
         add('outside_coordinate_source', 'Outside-surface physical stress coordinates', 'requires_review',
             'Only the original report geometry and primary polynomial substitutions are reproduced. '
             'No coordinate transformation is performed. The physical origin, bending sign and general '

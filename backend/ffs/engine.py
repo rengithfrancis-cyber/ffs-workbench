@@ -14,6 +14,7 @@ from .units import MPA_PER_PSI, MPA_ROOT_M_PER_PSI_ROOT_IN, to_us
 from .characterization import evaluate_request as characterization_record
 from .heavy_wall import lookup_f_ref
 from .pressure import FULL_PRESSURE, equation_9b_187, geometry, heavy_wall, source_evidence
+from .longitudinal import equation_9b_188
 from . import infinite_crack as infinite_solution
 from .infinite_crack import infinite_spec, validate_infinite_selection
 from . import through_wall as through_wall_solution
@@ -304,6 +305,7 @@ def _calculate(request: CalculationRequest):
     root = math.sqrt(math.pi*a/q)
     stress = values["primary_stress"]
     outside = example['surface'] == 'outside'
+    generic_outside = outside and bool(example.get('generic'))          # 0.99.5 (EDR-C132): the outside-surface families, general geometry
     full_pressure = request.pressure_sif == FULL_PRESSURE
     heavy = full_pressure and heavy_wall(values)
     crack_pressure = 0.0 if outside else pressure
@@ -311,7 +313,9 @@ def _calculate(request: CalculationRequest):
         'surface': example['surface'], 'stress_coordinate': example['stress_coordinate'],
         'crack_face_pressure': crack_pressure*(MPA_PER_PSI if request.inputs.unit_system == 'SI' else 1),
         'pressure_unit': 'MPa' if request.inputs.unit_system == 'SI' else 'psi',
-        'description': ('Outside-surface report reproduction: original primary polynomial substituted unchanged; '
+        'description': ('Outside surface x = 0; σ(x) = Σ σi (x/t)^i with x measured from the outside (cracked) surface (9B.2.2.3). '
+                        'No crack-face pressure (9B.5.11.2). Residual and secondary profiles use the same coordinate.' if generic_outside else
+                        'Outside-surface report reproduction: original primary polynomial substituted unchanged; '
                         'physical coordinate origin unverified. Crack-face pressure is zero. Assessment pressure '
                         'is context only; it does not rescale the imported stresses.' if outside else
                         'Inside surface x = 0; σ(x) = Σ σi (x/t)^i. Pressure acts on the primary crack face. '
@@ -319,29 +323,37 @@ def _calculate(request: CalculationRequest):
     }
     reference_basis = 'Imported stress polynomial, integrated for membrane and bending components.'
     if example["method"] == "KCSCLE1":
+        if generic_outside and not full_pressure:
+            raise ValueError('The G0 approximation reproduces the Example 9.5 inside-surface simplification; the outside-surface family '
+                             'uses the full printed Eq. 9B.188: select the full pressure stress-intensity method.')
         pm = pressure*r/t
         original_geometry = not example.get('generic') and all(math.isclose(values[key], example['inputs'][key], rel_tol=1e-9, abs_tol=1e-10)
                                                                for key in ('inside_radius', 'thickness', 'depth', 'half_length'))
         neglect = not full_pressure and (request.pressure_reference == 'neglect_small_bending' or (request.pressure_reference == 'automatic' and original_geometry))
         if neglect and t/(2*r) >= .01:
             raise ValueError('Pressure bending may be neglected in this example branch only when Pb/Pm < 1%. Include bending for this geometry.')
-        pb = 0.0 if neglect else pressure/2
+        pb = 0.0 if neglect else (-pressure/2 if outside else pressure/2)                      # 9C.49 inside, 9C.50 outside
         reference_basis = ('Pressure bending neglected: Pb/Pm < 1%, following the Example 9.5 simplification.' if neglect
                            else 'Pressure membrane P·Ri/t and bending P/2, reproduced in PTB-14:2023 p. 9-16, Eqs. 9C.48/49.')
         if full_pressure:
-            reference_basis = ('Supplied 2021 9C.5.10: Eq. 9C.85 using Pm = p·Ri/t (9C.48), Pb = p/2 (9C.49), '
+            pb_text = 'Pb = -p/2 (9C.50)' if outside else 'Pb = p/2 (9C.49)'
+            reference_basis = (f'Supplied 2021 9C.5.10: Eq. 9C.85 using Pm = p·Ri/t (9C.48), {pb_text}, '
                                'Mt from 9C.8 at λa (9C.19), rectangular net-section Ms (9C.18), g (9C.32) and α (9C.86). '
                                'For 1 ≤ t/Ri ≤ 3 the heavy-wall Eq. 9C.124 branch is used instead. Complete engineering applicability is not established.')
-            loading.update(sif_mode=FULL_PRESSURE, equation='9B.187',
-                           description='Inside-surface pressure loading: full printed Eq. 9B.187 with G0–G4. '
-                                       'Crack-face pressure is included once by the equation; no separate pressure term is added. '
-                                       'The stored primary polynomial is unused. '
-                                       +('Heavy-wall reference stress uses Eq. 9C.124, F_ref·p.' if heavy else 'Reference stress includes Pb = p/2.'))
+            loading.update(sif_mode=FULL_PRESSURE, equation='9B.188' if outside else '9B.187',
+                           description=(('Outside-surface pressure loading: full printed Eq. 9B.188 with G0–G4 from Table 9B.13. '
+                                         'No crack-face pressure (the crack is on the outside surface); no separate pressure term is added. '
+                                         'The stored primary polynomial is unused. ') if outside else
+                                        ('Inside-surface pressure loading: full printed Eq. 9B.187 with G0–G4. '
+                                         'Crack-face pressure is included once by the equation; no separate pressure term is added. '
+                                         'The stored primary polynomial is unused. '))
+                                       +('Heavy-wall reference stress uses Eq. 9C.124, F_ref·p.' if heavy else f'Reference stress includes {pb_text}.'))
     else:
         pm = sum(v/(i+1) for i, v in enumerate(stress))
         pb = -stress[1]/2-stress[2]/2-9*stress[3]/20-6*stress[4]/15
-    # Selected tensile, positive-bending example branch only.
-    if pm < 0 or pb < 0:
+    # Selected tensile, positive-bending example branch only. The outside families follow the longitudinal crack calculator: Pb of either
+    # sign enters Eq. 9C.85 (Pb = -p/2 is the printed 9C.50 convention); a compressive membrane stress is still refused (EDR-C132).
+    if pm < 0 or (pb < 0 and not generic_outside):
         raise ValueError("Compressive membrane or negative bending is outside this example reproduction branch.")
     lam = 1.818*c/math.sqrt(r*a)
     mt = math.sqrt((1.02+0.4411*lam**2+0.006124*lam**4)/(1+0.02642*lam**2+1.533e-6*lam**4))
@@ -350,11 +362,13 @@ def _calculate(request: CalculationRequest):
     g = 1-20*(a/(2*c))**0.75*alpha**3
     ref = (g*pb+math.sqrt((g*pb)**2+9*(ms*pm*(1-alpha)**2)**2))/(3*(1-alpha)**2)
     if heavy:
-        # Eq. 9C.124: heavy-wall 1 ≤ t/Ri ≤ 3; F_ref includes crack-face pressure.
-        f_ref, f_lookup = lookup_f_ref(geometry(values))
+        # Eq. 9C.124: heavy-wall 1 ≤ t/Ri ≤ 3; F_ref includes crack-face pressure for an inside crack, none for an outside crack (9C.14.1).
+        f_ref, f_lookup = lookup_f_ref(geometry(values), example['surface'])
         ref = f_ref*pressure
-        reference_basis = ('Supplied 2021 9C.14: Eq. 9C.124 σref = F_ref·p with Table 9C.2 (internal crack, PDF 806–810), '
-                           'trilinear interpolation pending approval. F_ref includes crack-face pressure; Pm, Pb and Ms are not used.')
+        reference_basis = (f"Supplied 2021 9C.14: Eq. 9C.124 σref = F_ref·p with Table 9C.2 ({'external' if outside else 'internal'} crack, PDF 806–810), "
+                           'trilinear interpolation pending approval. '
+                           +('F_ref has no crack-face pressure for an outside crack; ' if outside else 'F_ref includes crack-face pressure; ')
+                           +'Pm, Pb and Ms are not used.')
     lr = ref/values["yield_strength"]
     if not all(math.isfinite(value) for value in (pm, pb, ref, lr)):
         raise ValueError("Inputs exceed the supported numerical range.")
@@ -367,7 +381,7 @@ def _calculate(request: CalculationRequest):
         if not all(math.isfinite(g) for g in gi):
             raise ValueError("Coefficient calculation exceeds the supported numerical range.")
         if full_pressure:
-            kp, evidence = equation_9b_187(pressure, r, t, a, q, gi)
+            kp, evidence = (equation_9b_188 if outside else equation_9b_187)(pressure, r, t, a, q, gi)
             pressure_points.append({'position': 'base' if base else 'edge', **evidence})
         elif example["method"] == "KCSCLE1":
             kp = 2*pressure*(r+t)**2/((r+t)**2-r**2)*gi[0]*root
@@ -392,7 +406,8 @@ def _calculate(request: CalculationRequest):
         {"name": "Primary crack-face pressure", "symbol": "pc", "value": loading['crack_face_pressure'],
          "unit": loading['pressure_unit'], "reference": example['source']},
         {"name": "Primary membrane stress", "symbol": "Pm", "value": pm*stress_factor, "unit": "MPa" if factor != .001 else "ksi", "reference": "9C.4 / example pressure branch"},
-        {"name": "Primary bending stress", "symbol": "Pb", "value": pb*stress_factor, "unit": "MPa" if factor != .001 else "ksi", "reference": "9C.5 / 9C.49; see reference-stress basis"},
+        {"name": "Primary bending stress", "symbol": "Pb", "value": pb*stress_factor, "unit": "MPa" if factor != .001 else "ksi",
+         "reference": "9C.5 / 9C.50 (outside, Pb = -p/2); see reference-stress basis" if outside else "9C.5 / 9C.49; see reference-stress basis"},
         {"name": "Surface correction factor", "symbol": "Ms", "value": ms, "unit": "ratio", "reference": "9C.18, net section branch"},
         {"name": "Reference stress", "symbol": "σref", "value": ref*stress_factor, "unit": "MPa" if factor != .001 else "ksi", "reference": "9C.85, selected example branch"},
         {"name": "Load ratio", "symbol": "Lr", "value": lr, "unit": "ratio", "reference": "σref / σys"},
@@ -430,7 +445,7 @@ def _calculate(request: CalculationRequest):
     }
     if full_pressure:
         unit = 'MPa' if request.inputs.unit_system == 'SI' else 'ksi'
-        result['source'] = ('Pressure SIF: supplied API 579-1/ASME FFS-1:2021, Eq. 9B.187 (PDF 550); reference stress: '
+        result['source'] = (f"Pressure SIF: supplied API 579-1/ASME FFS-1:2021, Eq. {'9B.188' if outside else '9B.187'} (PDF 550); reference stress: "
                             +('9C.14 Eq. 9C.124 with Table 9C.2 (PDF 799–810)' if heavy else '9C.5.10 (PDF 790)')
                             +'. Starting input template: '+example['source'])
         if heavy:
@@ -439,16 +454,17 @@ def _calculate(request: CalculationRequest):
         else:
             reference = {'pm': pm*stress_factor, 'pb': pb*stress_factor, 'stress_unit': unit,
                          'lambda_a': lam, 'mt': mt, 'ms': ms, 'alpha': alpha, 'g': g, 'sigma_ref': ref*stress_factor}
-        result['pressure_solution'] = {**source_evidence(heavy), 'mode': FULL_PRESSURE,
+        result['pressure_solution'] = {**source_evidence(heavy, example['surface']), 'mode': FULL_PRESSURE,
                                        'reference_stress': reference, 'points': pressure_points}
         payload['pressure_solution'] = result['pressure_solution']
-        result['limitations'].append('Full printed Eq. 9B.187 is enabled at base/edge with the paired 9C.85 shell branch (t/Ri < 1) '
-                                    'or the Eq. 9C.124 / Table 9C.2 heavy-wall branch (1 ≤ t/Ri ≤ 3, a/t ≥ 0.2). '
-                                    'This does not enable outside pressure Eq. 9B.188, other front positions or full Part 9 applicability.')
+        result['limitations'].append((f"Full printed Eq. {'9B.188' if outside else '9B.187'} is enabled at base/edge with the paired 9C.85 shell branch (t/Ri < 1) "
+                                      'or the Eq. 9C.124 / Table 9C.2 heavy-wall branch (1 ≤ t/Ri ≤ 3, a/t ≥ 0.2). ')
+                                     + ('This does not enable other front positions or full Part 9 applicability.' if outside else
+                                        'This does not enable other front positions or full Part 9 applicability; the outside-surface families take Eq. 9B.188.'))
         if heavy:
             trace[:] = [row for row in trace if row['symbol'] != 'Ms']
             trace.append({'name': 'Heavy-wall reference-stress geometry factor', 'symbol': 'F_ref', 'value': f_ref,
-                          'unit': 'ratio', 'reference': 'Table 9C.2, internal crack; trilinear interpolation'})
+                          'unit': 'ratio', 'reference': f"Table 9C.2, {'external' if outside else 'internal'} crack; trilinear interpolation"})
         else:
             trace.extend({'name': name, 'symbol': symbol, 'value': value, 'unit': 'ratio', 'reference': reference}
                          for name, symbol, value, reference in [
@@ -456,10 +472,11 @@ def _calculate(request: CalculationRequest):
                              ('Through-wall correction at λa', 'Mt', mt, '9C.8'),
                              ('Reference-stress flaw parameter', 'α', alpha, '9C.86'),
                              ('Reference-stress bending parameter', 'g', g, '9C.32')])
+        pb_eq = '9C.50' if outside else '9C.49'
         for row in trace:
-            if row['symbol'] == 'pc': row['reference'] = '9B.187 (already included in primary SIF)'
+            if row['symbol'] == 'pc': row['reference'] = 'none: outside-surface crack (Eq. 9B.188)' if outside else '9B.187 (already included in primary SIF)'
             elif row['symbol'] == 'Pm': row['reference'] = '9C.48 (context only; not used by Eq. 9C.124)' if heavy else '9C.48'
-            elif row['symbol'] == 'Pb': row['reference'] = '9C.49 (context only; not used by Eq. 9C.124)' if heavy else '9C.49'
+            elif row['symbol'] == 'Pb': row['reference'] = f'{pb_eq} (context only; not used by Eq. 9C.124)' if heavy else pb_eq
             elif row['symbol'] == 'σref': row['reference'] = ('9C.124, heavy-wall F_ref·p' if heavy else
                                                               '9C.85, paired inside-pressure net-section branch')
     elif example['method'] == 'KCSCLE1':
@@ -468,7 +485,12 @@ def _calculate(request: CalculationRequest):
     characterization = characterization_record(request)
     if characterization is not None:
         result['characterization'] = characterization
-    if outside:
+    if generic_outside:
+        result['limitations'].append('Outside-surface family (0.99.5, EDR-C132): Table 9B.13 G0/G1 rows at the entered ratios; pressure by the full printed Eq. 9B.188 '
+                                    '(no crack-face pressure) or the entered hoop-stress polynomial with x from the outside surface; Pb = -p/2 (Eq. 9C.50) or the polynomial\'s '
+                                    'Pb of either sign in Eq. 9C.85; residual and secondary profiles in the same coordinate (Annex 9D profiles reflected by their reference surface). '
+                                    'Checked against the longitudinal crack calculator\'s outside route; independent review remains.')
+    elif outside:
         result['limitations'].append('Outside-surface reproduction retains the original report geometry and primary polynomial, including with manual coefficients. Only uniform residual stress and no secondary stress are supported pending coordinate/domain verification.')
     if request.fad is not None:
         result['fad'] = evaluate_fad(request, example, values, points, lr, factor)
@@ -495,9 +517,9 @@ def _calculate(request: CalculationRequest):
 def primary_profile_block(request, result):
     """Re-derive the recorded σ0–σ4 basis (9B.2.2.3) and state whether it matches the coefficients used."""
     example = ROUTES[request.example_id]
-    uses_polynomial = example['method'] == 'KCSCLE2' and example['surface'] == 'inside'
+    uses_polynomial = example['method'] == 'KCSCLE2' and (example['surface'] == 'inside' or example.get('generic'))
     if not uses_polynomial:
-        raise ValueError('A primary-profile basis applies to the inside-surface polynomial (KCSCLE2) templates; this template does not use σ0–σ4.')
+        raise ValueError('A primary-profile basis applies to the polynomial (KCSCLE2) families and inside-surface templates; this template does not use σ0–σ4.')
     basis = request.primary_profile
     record = primary_profile_builder.check(basis.model_dump(), request.inputs.model_dump())
     record['source'] = basis.source
@@ -512,7 +534,7 @@ def primary_profile_block(request, result):
 
 def lbb_block(request, example, values, result):
     """9.5.2 numerical steps for the assessed surface flaw; STEP 1 is this assessment's own FAD result."""
-    if example['surface'] != 'inside':
+    if example['surface'] != 'inside' and not example.get('generic'):
         raise ValueError('Leak-before-break is available for inside-surface templates only.')
     if request.fad is None:
         raise ValueError('Leak-before-break needs the current-input FAD (STEP 1 uses this assessment); enable it in Method & coefficients.')
@@ -543,7 +565,8 @@ def lbb_block(request, example, values, result):
 
 
 def _calculate_through_wall(request, example, values, material, profiles, property_warnings):
-    """KCTCL/RCTCL for an inside-surface longitudinal template: K and FAD at the inside (base) and outside (edge) surfaces."""
+    """KCTCL/RCTCL for a longitudinal template or family: K and FAD at the inside (base) and outside (edge) surfaces (the surface-crack
+    families of either surface lead here; the outside report reproductions are refused by validate_through_wall_selection)."""
     si = request.inputs.unit_system == 'SI'
     r, t, c, pressure = (values[k] for k in ('inside_radius', 'thickness', 'half_length', 'pressure'))
     spec = through_wall_spec(example, values, c, [0.0]*5)
@@ -669,7 +692,8 @@ def _calculate_infinite(request, example, values, material, profiles, property_w
         raise ValueError('Inputs exceed the supported numerical range.')
     if secondary < 0:
         raise ValueError('Negative secondary or residual stress intensity is outside the selected tensile interaction branch.')
-    if 'pm' in reference and (reference['pm'] < 0 or reference['pb'] < 0):
+    outside = example['surface'] == 'outside'                           # 0.99.5: the outside families (Pb = -p/2 by 9C.50 is the printed convention)
+    if 'pm' in reference and (reference['pm'] < 0 or (reference['pb'] < 0 and not outside)):
         raise ValueError('Compressive membrane or negative bending is outside this example reproduction branch.')
     ref = solved['sigma_ref']
     lr = ref/values['yield_strength']
@@ -680,18 +704,23 @@ def _calculate_infinite(request, example, values, material, profiles, property_w
                'k_residual': residual*factor, 'k_secondary': secondary*factor, 'k_sr': (residual+secondary)*factor}]
     heavy = reference['branch'] == 'heavy_wall_9c124'
     k_equation = solved['k_equation']
-    loading = {'surface': 'inside', 'stress_coordinate': example['stress_coordinate'], 'crack_length': 'infinite',
-               'crack_face_pressure': pressure*(MPA_PER_PSI if si else 1), 'pressure_unit': 'MPa' if si else 'psi',
+    loading = {'surface': example['surface'], 'stress_coordinate': example['stress_coordinate'], 'crack_length': 'infinite',
+               'crack_face_pressure': (0.0 if outside else pressure)*(MPA_PER_PSI if si else 1), 'pressure_unit': 'MPa' if si else 'psi',
                'equation': k_equation,
-               'description': ('Infinite-length inside crack under internal pressure: Eq. 9B.176 with Table 9B.10 G0–G4; '
-                               'crack-face pressure is included by the equation. The stored primary polynomial is unused.' if not polynomial else
-                               'Infinite-length inside crack: Eq. 9B.178 with the template primary polynomial (inside x = 0) and '
-                               'crack-face pressure p added to σ0.')}
+               'description': (('Infinite-length outside crack under internal pressure: Eq. 9B.177 with Table 9B.10 G0–G4 (outside column); '
+                                'no crack-face pressure. The stored primary polynomial is unused.' if outside else
+                                'Infinite-length inside crack under internal pressure: Eq. 9B.176 with Table 9B.10 G0–G4; '
+                                'crack-face pressure is included by the equation. The stored primary polynomial is unused.') if not polynomial else
+                               ('Infinite-length outside crack: Eq. 9B.178 with the primary polynomial (x = 0 at the outside surface) and '
+                                'no crack-face pressure.' if outside else
+                                'Infinite-length inside crack: Eq. 9B.178 with the template primary polynomial (inside x = 0) and '
+                                'crack-face pressure p added to σ0.'))}
     trace = [
         {'name': 'Thickness / inside radius', 'symbol': 't/Ri', 'value': t/r, 'unit': 'ratio', 'reference': 'Geometry; Table 9B.10 axis'},
         {'name': 'Relative crack depth', 'symbol': 'a/t', 'value': a/t, 'unit': 'ratio', 'reference': 'Geometry; Table 9B.10 axis'},
         {'name': 'Primary crack-face pressure', 'symbol': 'pc', 'value': loading['crack_face_pressure'], 'unit': loading['pressure_unit'],
-         'reference': '9B.176 (already included in primary SIF)' if not polynomial else '9B.178 (added to σ0)'},
+         'reference': ('none: outside-surface crack' if outside else '9B.176 (already included in primary SIF)') if not polynomial else
+                      ('none: outside-surface crack' if outside else '9B.178 (added to σ0)')},
     ]
     if heavy:
         trace += [{'name': 'Heavy-wall reference-stress geometry factor', 'symbol': 'F_ref', 'value': reference['f_ref'], 'unit': 'ratio',
@@ -701,7 +730,7 @@ def _calculate_infinite(request, example, values, material, profiles, property_w
             {'name': 'Primary membrane stress', 'symbol': 'Pm', 'value': reference['pm']*stress_factor, 'unit': stress_unit,
              'reference': '9C.4' if polynomial else '9C.48'},
             {'name': 'Primary bending stress', 'symbol': 'Pb', 'value': reference['pb']*stress_factor, 'unit': stress_unit,
-             'reference': '9C.5' if polynomial else '9C.49'},
+             'reference': '9C.5' if polynomial else ('9C.50 (outside, Pb = -p/2)' if outside else '9C.49')},
             {'name': 'Surface correction factor', 'symbol': 'Ms', 'value': reference['ms'], 'unit': 'ratio', 'reference': '9C.65, 1/(1 − a/t)'}]
     trace += [
         {'name': 'Reference stress', 'symbol': 'σref', 'value': ref*stress_factor, 'unit': stress_unit,
@@ -710,8 +739,8 @@ def _calculate_infinite(request, example, values, material, profiles, property_w
         {'name': 'Resolved fracture toughness', 'symbol': 'Kmat', 'value': values['toughness']*factor,
          'unit': 'MPa√m' if si else 'ksi√in', 'reference': material.get('equation', material['source'])}]
     lookup = solved['g_lookup']
-    provenance = {'mode': 'table_9b_10', 'method': method, 'surface': 'inside', 'table': '9B.10',
-                  'source': 'Supplied API 579-1/ASME FFS-1:2021 Table 9B.10 (PDF 595–596), inside-surface G0–G4; bilinear interpolation '
+    provenance = {'mode': 'table_9b_10', 'method': method, 'surface': example['surface'], 'table': '9B.10',
+                  'source': f"Supplied API 579-1/ASME FFS-1:2021 Table 9B.10 (PDF 595–596), {example['surface']}-surface G0–G4; bilinear interpolation "
                             'in t/Ri and a/t (project choice); publication status unverified.',
                   'verification': 'transcribed_pending_review', 'entered_by': 'Automatic table lookup',
                   'geometry': {'t_over_ri': t/r, 'a_over_t': a/t}, 'g': g, 'table_lookup': lookup}
@@ -727,7 +756,7 @@ def _calculate_infinite(request, example, values, material, profiles, property_w
         'coefficient_source': provenance['source'], 'coefficient_provenance': provenance, 'method': method,
         'crack_length': 'infinite', 'reference_stress_basis': reference.get('note') or
             ('Eq. 9C.64 with Pm/Pb from Eqs. 9C.4/9C.5 (9C.5.5).' if polynomial else
-             'Eq. 9C.64 with Pm = p·Ri/t (9C.48), Pb = p/2 (9C.49), Ms = 1/(1 − a/t) for t/Ri < 1 (9C.5.4).'),
+             f"Eq. 9C.64 with Pm = p·Ri/t (9C.48), Pb = {'-p/2 (9C.50)' if outside else 'p/2 (9C.49)'}, Ms = 1/(1 − a/t) for t/Ri < 1 (9C.5.4)."),
         'primary_loading': loading, 'material': material, 'stress_profiles': profiles,
         'infinite_length_solution': {'method': method, 'k_equation': k_equation, 'g': g, 'g_lookup': lookup,
                                      'reference_stress': {**reference, 'sigma_ref': ref*stress_factor, 'stress_unit': stress_unit,
@@ -736,7 +765,7 @@ def _calculate_infinite(request, example, values, material, profiles, property_w
         'resolved_inputs_us': {'toughness': values['toughness'], 'residual_profile': values['residual_profile'],
                                'secondary_profile': values['secondary_profile']},
         'limitations': [
-            'Infinite-length longitudinal inside-surface crack: deepest point only (reported as the base position). The entered half-length c is not used.',
+            f"Infinite-length longitudinal {example['surface']}-surface crack: deepest point only (reported as the base position). The entered half-length c is not used.",
             'G0–G4 from Table 9B.10 with bilinear interpolation (project choice); the source has one flagged probable typo used as printed.',
             ('Reference stress: heavy-wall Eq. 9C.124 with Table 9C.1, whose "a/c" column is read as a/t; the change of method at t/Ri = 1 is discontinuous.' if heavy else
              'Reference stress: Eq. 9C.64 shell form' + (' at every t/Ri; the 9C.14 heavy-wall tables are pressure-only.' if polynomial else ' for t/Ri < 1; Eq. 9C.124 with Table 9C.1 applies for 1 ≤ t/Ri ≤ 3.')),

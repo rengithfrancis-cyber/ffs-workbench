@@ -165,7 +165,7 @@ def estimated_toughness(material, values, si):
 
 def resolve_properties(request, values, method):
     example = ROUTES[request.example_id]
-    outside = example['surface'] == 'outside'
+    outside = example['surface'] == 'outside' and not example.get('generic')     # the report reproductions; the outside families (0.99.5) are general
     if outside:
         if not all(math.isclose(a, b, rel_tol=1e-9, abs_tol=1e-10)
                    for a, b in zip(values['primary_stress'], example['inputs']['primary_stress'])):

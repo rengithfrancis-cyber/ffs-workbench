@@ -46,7 +46,7 @@ def build(body, created_by=None):
     calc = body['calculation']
     if not isinstance(calc, dict) or calc.get('example_id') not in ROUTES:
         raise ValueError('The template needs the calculation of an assessment (with its method family or template).')
-    if ROUTES[calc['example_id']].get('surface') == 'outside':
+    if ROUTES[calc['example_id']].get('surface') == 'outside' and not ROUTES[calc['example_id']].get('generic'):
         raise ValueError('An outside-surface report reproduction cannot be a template; start from its published example instead.')
     calc = to_family(calc)
     route, route_title = body.get('route') or '', body.get('route_title') or ''
@@ -67,7 +67,7 @@ def to_family(calc):
     if ex.get('generic'):
         return calc
     calc = copy.deepcopy(calc)
-    calc['example_id'] = 'new-stress' if ex['method'] == 'KCSCLE2' else 'new-pressure'
+    calc['example_id'] = ('new-stress' if ex['method'] == 'KCSCLE2' else 'new-pressure') + ('-outside' if ex.get('surface') == 'outside' else '')
     if (calc.get('coefficients') or {}).get('mode') == 'example':
         calc['coefficients'] = {'mode': 'table_9b'}
     if (calc.get('fad') or {}).get('interaction_mode') == 'published_example':

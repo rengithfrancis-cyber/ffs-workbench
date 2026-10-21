@@ -21,7 +21,7 @@ def validate_through_wall_selection(request, example):
         return
     if request.crack_length == 'infinite':
         raise ValueError('Choose either an infinite-length surface crack or a through-wall crack, not both.')
-    if example['surface'] != 'inside':
+    if example['surface'] != 'inside' and not example.get('generic'):      # KCTCL has no crack surface; the outside families (0.99.5) may use it
         raise ValueError('Through-wall mode is available for inside-surface templates only; the outside report templates keep '
                          'their original geometry and unverified stress coordinates.')
     if request.coefficients.mode == 'manual':
