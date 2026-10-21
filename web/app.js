@@ -1875,7 +1875,8 @@ async function refreshInputCheck(){
 }
 function zeroLoadNote(){
   const o=state.fillet||state.plate||state.hole||(state.embedded?.loading==='membrane_bending'?state.embedded:null)||(state.bar?.loading==='stress'?state.bar:null);
-  return o&&!o.membrane_stress&&!o.bending_stress?' <span class="warn">No primary stress is entered: membrane and bending stress are both 0 (Method & coefficients).</span>':'';
+  const zero=o&&(o.loading==='polynomial'?!(o.stress||[]).some(v=>v):!o.membrane_stress&&!o.bending_stress);   // 0.99.10: a polynomial load counts as entered
+  return zero?' <span class="warn">No primary stress is entered: membrane and bending stress are both 0 (Method & coefficients).</span>':'';
 }
 function inputCheckCard(){
   if(!state.example||!(state.pending||state.example.generic))return '';
@@ -2004,7 +2005,7 @@ function fillSampleStep(step){
     else if(head==='pressure_reference')state.pressureReference=raw;
     else if(head==='pressure_sif')state.pressureSif=raw;
     else if(head==='fad'){state.fad=state.fad||defaultFad();setPath(state.fad,v.path.slice(1),clone(raw));}
-    else if(['fillet','ring','bar','nozzle','embedded','plate','sphere','circumferential'].includes(head)){if(state[head])setPath(state[head],v.path.slice(1),clone(raw));}
+    else if(['fillet','ring','bar','nozzle','embedded','plate','sphere','circumferential','hole','arbitrary'].includes(head)){if(state[head])setPath(state[head],v.path.slice(1),clone(raw));}
   }
   if(vals.some(v=>v.path[0]==='material'))state.material=clone(req.material);
   if(vals.some(v=>v.path[0]==='stress_profiles'))state.profiles=clone(req.stress_profiles);
@@ -2317,7 +2318,7 @@ function applyCandidate(c){
   if(geo==='cylinder'){
     fire('#crack-orientation',r.orientation||'longitudinal');
     if(r.orientation!=='circumferential'){fire('#crack-type',r.crack_type||'surface');if(r.crack_type!=='through_wall')fire('#crack-length',r.crack_length||'finite');}
-    else Object.assign(state.circumferential,{shape:r.shape,surface:r.surface,loading:r.loading});
+    else for(const k of ['shape','surface','loading'])if(r[k]!==undefined)state.circumferential[k]=r[k];   // 0.99.10: the through-wall route carries no surface
   }else{
     const block=state[{sphere:'sphere',plate:'plate',hole:'hole',arbitrary:'arbitrary',embedded:'embedded',nozzle:'nozzle',bar:'bar',ring:'ring',fillet:'fillet'}[geo]];
     if(block)for(const k of ['shape','loading','component','orientation','shell','surface','cracks','family'])if(r[k]!==undefined)block[k]=r[k];

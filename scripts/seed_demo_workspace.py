@@ -24,6 +24,104 @@ FAD = {'base_constraint': 'plane_strain', 'edge_constraint': 'plane_strain', 'lr
 PROTECTED = (ROOT/'data'/'workbench.sqlite').resolve()
 
 
+# 0.99.10 (coverage integration plan, EDR-H49): one illustrative starter case per assessment route that had no guided sample. The values are
+# stated as illustrative (no stress analysis, test data or inspection record); the cases are for PE review of the routes and their results.
+CYL = {'unit_system': 'US', 'inside_radius': 60.0, 'thickness': 1.0, 'depth': 0.2, 'half_length': 1.6, 'pressure': 275.0,
+       'primary_stress': [0, 0, 0, 0, 0], 'residual_stress': 5000, 'yield_strength': 38000, 'toughness': 53523.1, 'temperature': 70}
+PLT = {**CYL, 'inside_radius': 100.0, 'depth': 0.25, 'half_length': 1.0, 'pressure': 0.0}
+SPH = {**CYL, 'inside_radius': 120.0, 'thickness': 1.5, 'depth': 0.3, 'half_length': 1.2, 'pressure': 150.0}
+EMB = {**CYL, 'inside_radius': 20.0, 'depth': 0.1, 'half_length': 0.4, 'pressure': 0.0}
+HOLE = {**PLT, 'depth': 0.3, 'half_length': 0.5}
+BAR = {**PLT, 'inside_radius': 30.0, 'thickness': 2.0, 'depth': 0.4, 'half_length': 0.4, 'yield_strength': 105000, 'toughness': 90000}
+SRC = 'Illustrative stress for the starter case (stated as such; no stress analysis).'
+ARB = [[0, 14000], [0.2, 11000], [0.5, 8000], [1, 5000]]
+# (code, record title, plain-language name, summary, example_id, inputs, extra request keys)
+STARTER_CASES = [
+    ('SC-01', 'SC-01 infinite-length longitudinal crack, pressure', 'Infinite-length longitudinal surface crack in a cylinder (pressure)',
+     'Inside crack a = 0.2 in running the full length; Ri = 60 in, t = 1 in, P = 275 psi (KCSCLL1, Table 9B.10).', 'sample-9-5', CYL, {'crack_length': 'infinite'}),
+    ('SC-02', 'SC-02 infinite-length longitudinal crack, stress polynomial', 'Infinite-length longitudinal surface crack in a cylinder (stress polynomial)',
+     'The demethanizer shell polynomial on an infinite-length inside crack (KCSCLL2).', 'demethanizer-cd1-1', None, {'crack_length': 'infinite', 'coefficients': {'mode': 'table_9b'}}),
+    ('SC-03', 'SC-03 circumferential semi-elliptical crack, pressure', 'Circumferential surface crack in a cylinder (pressure)',
+     'Inside semi-elliptical circumferential crack a = 0.2 in, 2c = 3.2 in; Ri = 60 in, P = 275 psi plus an axial force (KCSCCE1, Table 9B.14).', 'sample-9-5', CYL,
+     {'circumferential': {'shape': 'semi_elliptical', 'surface': 'inside', 'loading': 'pressure', 'axial_force': 200000}}),
+    ('SC-04', 'SC-04 360° circumferential crack, axial stress polynomial', '360° circumferential surface crack under an axial stress distribution',
+     'Inside 360° crack a = 0.2 in under an axial stress polynomial (KCSCCL2, Table 9B.11).', 'sample-9-5', CYL,
+     {'circumferential': {'shape': '360', 'surface': 'inside', 'loading': 'polynomial', 'axial_stress': [9000, -2000, 0, 0, 0], 'stress_source': SRC}}),
+    ('SC-05', 'SC-05 circumferential through-wall crack, pressure', 'Circumferential through-wall crack in a cylinder (pressure)',
+     'Through-wall circumferential crack 2c = 8 in; Ri = 60 in, P = 275 psi and an axial force (KCTCC1, Tables 9B.8/9B.9).', 'sample-9-5', {**CYL, 'half_length': 4.0},
+     {'circumferential': {'shape': 'through_wall', 'axial_force': 200000}}),
+    ('SC-06', 'SC-06 circumferential through-wall crack with bending moment', 'Circumferential through-wall crack under pressure and bending',
+     'The same crack with a net-section bending moment (KCTCC2, Eq. 9C.61).', 'sample-9-5', {**CYL, 'half_length': 4.0},
+     {'circumferential': {'shape': 'through_wall', 'axial_force': 100000, 'moment': 5000000}}),
+    ('SC-07', 'SC-07 single crack at a hole, through-wall', 'Through-wall crack at the edge of a hole in a plate',
+     'One through-wall crack c = 0.5 in from a 1 in radius hole, biaxial stress B = 0.5 (KPHTC1).', 'sample-9-5', HOLE,
+     {'hole': {'shape': 'tc1', 'cracks': 'one', 'hole_radius': 1.0, 'biaxiality': 0.5, 'membrane_stress': 15000, 'bending_stress': 2000, 'stress_source': SRC}}),
+    ('SC-08', 'SC-08 two cracks at a hole, through-wall', 'Two through-wall cracks at a hole in a plate',
+     'Two symmetric through-wall cracks c = 0.5 in at a 1 in radius hole (KPHTC2).', 'sample-9-5', HOLE,
+     {'hole': {'shape': 'tc2', 'hole_radius': 1.0, 'membrane_stress': 15000, 'stress_source': SRC}}),
+    ('SC-09', 'SC-09 surface crack in a hole bore', 'Surface crack in the bore of a hole',
+     'Surface crack a = 0.3 in, c = 0.5 in in the bore of a 1 in radius hole, plate half-width 10 in (KPHSC1).', 'sample-9-5', HOLE,
+     {'hole': {'shape': 'sc1', 'hole_radius': 1.0, 'half_width': 10.0, 'membrane_stress': 15000, 'stress_source': SRC}}),
+    ('SC-10', 'SC-10 corner crack at a hole', 'Corner crack at a hole in a plate',
+     'Quarter-elliptical corner crack a = 0.3 in, c = 0.5 in at a 1 in radius hole under membrane and bending stress (KPHSC2).', 'sample-9-5', HOLE,
+     {'hole': {'shape': 'sc2', 'hole_radius': 1.0, 'half_width': 10.0, 'membrane_stress': 15000, 'bending_stress': 3000, 'stress_source': SRC}}),
+    ('SC-11', 'SC-11 plate surface crack, stress polynomial', 'Semi-elliptical surface crack in a plate (stress distribution)',
+     'Plate t = 1 in, a = 0.25 in, 2c = 2 in under a through-wall stress polynomial (KPSCE2).', 'sample-9-5', PLT,
+     {'plate': {'shape': 'semi_elliptical', 'loading': 'polynomial', 'stress': [12000, -3000, 0, 0, 0], 'stress_source': SRC}}),
+    ('SC-12', 'SC-12 infinite-length plate surface crack', 'Infinite-length surface crack in a plate',
+     'Plate t = 1 in, a = 0.25 in running the full width under a stress polynomial (KPSCL1).', 'sample-9-5', PLT,
+     {'plate': {'shape': 'infinite', 'loading': 'polynomial', 'stress': [12000, -3000, 0, 0, 0], 'stress_source': SRC}}),
+    ('SC-13', 'SC-13 embedded crack in a plate, stress polynomial', 'Embedded elliptical flaw in a plate (stress distribution)',
+     'Subsurface flaw 2a = 0.2 in, 2c = 0.8 in, centre 0.35 in below the surface of a 1 in plate (KPECE2).', 'sample-9-5', EMB,
+     {'embedded': {'component': 'plate', 'loading': 'polynomial', 'd1': 0.35, 'stress': [12000, -2000, 0, 0, 0], 'stress_source': SRC}}),
+    ('SC-14', 'SC-14 infinite-length embedded crack in a plate', 'Infinite-length embedded flaw in a plate',
+     'Subsurface flaw 2a = 0.2 in running the full width of a 1 in plate (KPECL).', 'sample-9-5', EMB,
+     {'embedded': {'component': 'plate', 'shape': 'infinite', 'loading': 'polynomial', 'd1': 0.35, 'stress': [12000, -2000, 0, 0, 0], 'stress_source': SRC}}),
+    ('SC-15', 'SC-15 embedded longitudinal crack in a cylinder', 'Embedded elliptical longitudinal flaw in a cylinder',
+     'Subsurface longitudinal flaw 2a = 0.2 in, 2c = 0.8 in in a 20 in radius shell (KCECLE).', 'sample-9-5', EMB,
+     {'embedded': {'component': 'cylinder', 'orientation': 'longitudinal', 'loading': 'polynomial', 'd1': 0.4, 'stress': [12000, 0, 0, 0, 0], 'stress_source': SRC}}),
+    ('SC-16', 'SC-16 infinite-length embedded longitudinal crack in a cylinder', 'Infinite-length embedded longitudinal flaw in a cylinder',
+     'Subsurface longitudinal flaw 2a = 0.2 in running the length of the shell (KCECLL).', 'sample-9-5', EMB,
+     {'embedded': {'component': 'cylinder', 'orientation': 'longitudinal', 'shape': 'infinite', 'loading': 'polynomial', 'd1': 0.4, 'stress': [12000, 0, 0, 0, 0], 'stress_source': SRC}}),
+    ('SC-17', 'SC-17 embedded circumferential crack in a cylinder', 'Embedded elliptical circumferential flaw in a cylinder',
+     'Subsurface circumferential flaw 2a = 0.2 in, 2c = 0.8 in in a 20 in radius shell (KCECCE).', 'sample-9-5', EMB,
+     {'embedded': {'component': 'cylinder', 'orientation': 'circumferential', 'loading': 'polynomial', 'd1': 0.4, 'stress': [12000, 0, 0, 0, 0], 'stress_source': SRC}}),
+    ('SC-18', 'SC-18 embedded crack in a sphere', 'Embedded elliptical flaw in a spherical shell',
+     'Subsurface flaw 2a = 0.2 in, 2c = 0.8 in in a 120 in radius sphere (KSECCE).', 'sample-9-5', {**EMB, 'inside_radius': 120.0},
+     {'embedded': {'component': 'sphere', 'loading': 'polynomial', 'd1': 0.4, 'stress': [12000, 0, 0, 0, 0], 'stress_source': SRC}}),
+    ('SC-19', 'SC-19 360° embedded crack in a sphere', '360° embedded flaw in a spherical shell',
+     'Subsurface flaw 2a = 0.2 in running round a 120 in radius sphere (KSECCL).', 'sample-9-5', {**EMB, 'inside_radius': 120.0},
+     {'embedded': {'component': 'sphere', 'shape': 'infinite', 'loading': 'polynomial', 'd1': 0.4, 'stress': [12000, 0, 0, 0, 0], 'stress_source': SRC}}),
+    ('SC-20', 'SC-20 sphere surface crack, stress polynomial', 'Surface crack in a spherical shell (stress distribution)',
+     'Inside semi-elliptical crack a = 0.3 in, 2c = 2.4 in in a sphere under a stress polynomial (KSSCCE2).', 'sample-9-5', SPH,
+     {'sphere': {'shape': 'semi_elliptical', 'surface': 'inside', 'loading': 'polynomial', 'stress': [9000, -1500, 0, 0, 0], 'stress_source': SRC}}),
+    ('SC-21', 'SC-21 360° sphere crack, pressure', '360° circumferential crack in a spherical shell (pressure)',
+     'Inside 360° crack a = 0.3 in; Ri = 120 in, t = 1.5 in, P = 150 psi (KSSCCL1, Table 9B.18).', 'sample-9-5', SPH,
+     {'sphere': {'shape': '360', 'surface': 'inside', 'loading': 'pressure'}}),
+    ('SC-22', 'SC-22 360° sphere crack, stress polynomial', '360° circumferential crack in a spherical shell (stress distribution)',
+     'The same 360° crack under a stress polynomial (KSSCCL2).', 'sample-9-5', SPH,
+     {'sphere': {'shape': '360', 'surface': 'inside', 'loading': 'polynomial', 'stress': [9000, -1500, 0, 0, 0], 'stress_source': SRC}}),
+    ('SC-23', 'SC-23 semi-circular crack in a round bar', 'Semi-circular surface crack in a round bar',
+     'Bar D = 2 in, a = 0.4 in semi-circular crack under tension and bending (KBSCC).', 'sample-9-5', BAR,
+     {'bar': {'shape': 'semi_circular', 'membrane_stress': 30000, 'bending_stress': 10000, 'stress_source': SRC}}),
+    ('SC-24', 'SC-24 360° crack in a round bar', '360° circumferential crack in a round bar',
+     'Bar D = 2 in with a 360° crack a = 0.2 in under tension and bending (KBSCL).', 'sample-9-5', {**BAR, 'depth': 0.2},
+     {'bar': {'shape': '360', 'membrane_stress': 30000, 'bending_stress': 10000, 'stress_source': SRC}}),
+] + [
+    (f'SC-{25 + n:02d}', f'SC-{25 + n:02d} {label}, arbitrary stress σ(x)', f'{label.capitalize()} under an arbitrary stress distribution',
+     f'{summary} σ(x) from four points across the wall, integrated by the 9B.14 weight function ({code}).', 'sample-9-5', inputs,
+     {'arbitrary': {'family': fam, 'stress_points': ARB, 'stress_source': SRC, **({'surface': 'inside'} if not fam.startswith('plate') else {})}})
+    for n, (fam, code, label, summary, inputs) in enumerate([
+        ('plate_semi', 'KPSCE3', 'semi-elliptical surface crack in a plate', 'Plate t = 1 in, a = 0.25 in, 2c = 2 in.', PLT),
+        ('plate_infinite', 'KPSCL2', 'infinite-length surface crack in a plate', 'Plate t = 1 in, a = 0.25 in.', PLT),
+        ('cyl_long_semi', 'KCSCLE3', 'longitudinal surface crack in a cylinder', 'Ri = 60 in, t = 1 in, a = 0.2 in, 2c = 3.2 in.', CYL),
+        ('cyl_long_infinite', 'KCSCLL3', 'infinite-length longitudinal crack in a cylinder', 'Ri = 60 in, t = 1 in, a = 0.2 in.', CYL),
+        ('cyl_circ_semi', 'KCSCCE3', 'circumferential surface crack in a cylinder', 'Ri = 60 in, t = 1 in, a = 0.2 in, 2c = 3.2 in; pressure for σmc.', CYL),
+        ('cyl_circ_360', 'KCSCCL3', '360° circumferential crack in a cylinder', 'Ri = 60 in, t = 1 in, a = 0.2 in; pressure for σmc.', CYL),
+        ('sphere_semi', 'KSSCCE3', 'surface crack in a spherical shell', 'Ri = 120 in, t = 1.5 in, a = 0.3 in, 2c = 2.4 in.', SPH),
+        ('sphere_360', 'KSSCCL3', '360° crack in a spherical shell', 'Ri = 120 in, t = 1.5 in, a = 0.3 in.', SPH)])]
+
+
 def calculation(example, **extra):
     return {'example_id': example, 'inputs': copy.deepcopy(EXAMPLES[example]['inputs']), 'fad': dict(FAD), **extra}
 
@@ -400,6 +498,21 @@ def seed(database):
                                                 'chosen': 'fillet_kfwsce1',
                                                 'reason': 'Membrane and bending stress at the joint are known from a hand calculation and the toe geometry is within '
                                                           'Table 9B.22; the 9B.12.2 route would need σ(x) of the uncracked junction from an analysis (demo).'}})
+    starter_project = check(client.post('/api/projects', json={
+        'name': 'Starter cases · coverage integration (illustrative, for PE review)',
+        'description': 'One illustrative case per assessment route that had no guided sample at 0.99.9: infinite-length and circumferential cylinder cracks, '
+                       'circumferential through-wall cracks, cracks at holes, plate and sphere polynomial forms, embedded flaws, bars and the eight '
+                       '9B.14 arbitrary-stress solutions. Inputs are illustrative and stated as such; the expected results are for PE review.'}))
+    starter_basis = {'equipment_tag': 'Starter case (illustrative)', 'component': 'Illustrative component for the route', 'material': 'SA-516 Grade 70 (illustrative)',
+                     'author': 'Demo engineer', 'purpose': 'Starter case showing one assessment route end to end (illustrative inputs; for PE review).',
+                     'load_source': 'Illustrative pressure or stresses stated as such; no stress analysis (demo).',
+                     'material_source': 'Illustrative supplied toughness stated as such; no test data (demo).',
+                     'inspection_source': 'Illustrative flaw dimensions stated as such; no inspection record (demo).'}
+    starter_profiles = {'residual': {'mode': 'uniform', 'source': 'Illustrative uniform residual stress (5 ksi) stated as such (demo).'}, 'secondary': {'mode': 'none'}}
+    for code, title, name, summary, example, inputs, extra in STARTER_CASES:
+        calc = {'example_id': example, 'inputs': copy.deepcopy(inputs or EXAMPLES[example]['inputs']), 'fad': {**FAD, 'edge_constraint': 'plane_stress'},
+                'stress_profiles': copy.deepcopy(starter_profiles), **copy.deepcopy(extra)}
+        draft_with_runs(client, starter_project, title, starter_basis, calc)
     check(client.post('/api/projects', json={'name': 'Scratch project', 'description': 'Empty project you can rename, archive or delete.'}))
     client.close()
     return check(TestClient(create_app(database)).get('/api/projects'))

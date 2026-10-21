@@ -63,7 +63,10 @@ class DemoSeedTests(unittest.TestCase):
         brs = 'Round bars and bolts · illustrative cracks'
         rng = 'Ring-stiffened cylinder · illustrative ring-toe cracks'
         fwj = 'Fillet-weld tee joint · illustrative toe cracks'
-        self.assertEqual(set(projects), {'Demethanizer revalidation 2026', 'Example 9.5 benchmark', 'Scratch project', circ, sph, plt, emb, noz, brs, rng, fwj})
+        starter = 'Starter cases · coverage integration (illustrative, for PE review)'      # 0.99.10 (EDR-H49)
+        self.assertEqual(set(projects), {'Demethanizer revalidation 2026', 'Example 9.5 benchmark', 'Scratch project', circ, sph, plt, emb, noz, brs, rng, fwj, starter})
+        self.assertEqual((projects[starter]['draft_count'], projects[starter]['run_count']), (len(module['STARTER_CASES']), len(module['STARTER_CASES'])))
+        self.assertEqual(len(module['STARTER_CASES']), 32)
         self.assertEqual((projects[fwj]['draft_count'], projects[fwj]['run_count']), (2, 2))
         self.assertEqual((projects[rng]['draft_count'], projects[rng]['run_count']), (2, 2))
         self.assertEqual((projects[brs]['draft_count'], projects[brs]['run_count']), (2, 2))

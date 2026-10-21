@@ -101,8 +101,11 @@ PROJECTS = {'Demethanizer revalidation 2026': 'Case study: demethanizer revalida
             'Nozzle corner cracks · illustrative crack G': 'Nozzle corner cracks', 'Round bars and bolts · illustrative cracks': 'Round bars and bolts',
             'Ring-stiffened cylinder · illustrative ring-toe cracks': 'Ring-stiffened cylinders',
             'Fillet-weld tee joint · illustrative toe cracks': 'Fillet-welded attachments'}
+PROJECTS['Starter cases · coverage integration (illustrative, for PE review)'] = 'Starter cases: one per remaining route (illustrative, for PE review)'
+STARTER = runpy.run_path(str(ROOT/'scripts/seed_demo_workspace.py'))['STARTER_CASES']          # 0.99.10 (EDR-H49)
+FRIENDLY.update({title: (name, code, summary) for code, title, name, summary, *_ in STARTER})
 ORDER = ['PTB-14 Ex. 9.5', 'PTB-14 Ex. 9.6', 'PTB-14 Ex. 9.7', 'PL-1', 'PL-2', 'EM-1', 'SP-1', 'SP-2', 'EM-2', 'NZ-1', 'NZ-2', 'BR-1', 'BR-2',
-         'RG-1', 'RG-2', 'FW-1', 'FW-2', 'CD1-1', 'AB1-1']
+         'RG-1', 'RG-2', 'FW-1', 'FW-2', 'CD1-1', 'AB1-1'] + [code for code, *_ in STARTER]
 
 
 def friendly(record_name, depth):
@@ -113,8 +116,7 @@ def friendly(record_name, depth):
 
 
 def startable(c):
-    return c['status'] == 'available' and not (c['geometry'] == 'cylinder' and c['route'].get('orientation') == 'longitudinal'
-                                                and c['route'].get('surface') == 'outside')
+    return c['status'] == 'available'          # 0.99.5: the outside-surface longitudinal route starts from its family
 
 
 def family(c, d):
@@ -159,7 +161,7 @@ def from_scratch(request):
     new.pop('solution_selection', None)
     cylinder = not any(request.get(g) for g in ROUTE_BLOCKS)
     if (ex['method'] == 'KCSCLE1' and not ex.get('generic') and cylinder and request.get('pressure_reference', 'automatic') == 'automatic'
-            and request.get('pressure_sif', 'example_g0') == 'example_g0'
+            and request.get('pressure_sif', 'example_g0') == 'example_g0' and request.get('crack_length', 'finite') == 'finite'
             and all(abs(request['inputs'][k] - ex['inputs'][k]) < 1e-9 for k in ('inside_radius', 'thickness', 'depth', 'half_length'))):
         new['pressure_reference'] = 'neglect_small_bending'
     for f in input_relevance(new)['unused']:
@@ -205,7 +207,7 @@ def entries(request, si):
             for k, v in node.items():
                 walk(v, path + [k])
             return
-        if node is None or node == '' or (isinstance(node, list) and not any(isinstance(x, (int, float)) and x for x in node)):
+        if node is None or node == '' or (isinstance(node, list) and all(isinstance(x, (int, float)) for x in node) and not any(node)):   # nested lists (stress points) are values
             return
         head, leaf = path[0], path[-1]
         if path == ['inputs', 'unit_system']:

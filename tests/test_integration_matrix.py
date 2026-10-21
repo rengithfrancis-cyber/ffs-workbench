@@ -32,11 +32,12 @@ class IntegrationMatrixTests(unittest.TestCase):
         # and updates these counts in the same change.
         # 0.99.7: KCTCC1/KCTCC2 became assessment routes (36 → 38 routes, tool-only 14 → 12); 0.99.8: the four hole solutions (42 routes, tool-only 8).
         # 0.99.9: the eight weight-function solutions (50 routes, no standalone-only solution).
-        self.assertEqual(dict(self.classes), {'route_and_sample': 18, 'route_no_sample': 32})
+        # 0.99.10: a starter case for every route (EDR-H49).
+        self.assertEqual(dict(self.classes), {'route_and_sample': 50})
         tool_only = sorted(r['code'] for r in self.rows if r['gap'] == 'tool_only')
         self.assertEqual(tool_only, [])
         sampled = {r['code'] for r in self.rows if r['samples']}
-        self.assertEqual(sampled, {'KCSCLE1', 'KCSCCL1', 'KCSCCE2', 'KPSCE1', 'KPTC', 'KPECE1', 'KSSCCE1', 'KSTC', 'KCECCL', 'KNCC1', 'KNCC2', 'KBSCS', 'KBSC', 'KRCSCCL1', 'KRCSCCL2', 'KFWSCE1', 'KCSCLE2', 'KCTCL'})
+        self.assertEqual(len(sampled), 50)                       # every named solution has a guided sample (0.99.10)
 
 
 if __name__ == '__main__':

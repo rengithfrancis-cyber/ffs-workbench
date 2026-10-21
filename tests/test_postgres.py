@@ -1,5 +1,6 @@
 """PostgreSQL workspace (0.93.0, EDR-H28): schema parity with SQLite, append-only enforcement, writer serialisation, and the
 verified SQLite-to-PostgreSQL copy. Runs only when FFS_TEST_DATABASE_URL names a PostgreSQL database (CI provides one)."""
+import re
 import hashlib
 import os
 import runpy
@@ -161,7 +162,9 @@ class PostgresTests(unittest.TestCase):
             with self.subTest(path=path):
                 a, b = lite.get(path), pg.get(path)
                 self.assertEqual(a.status_code, b.status_code)
-                self.assertEqual(a.content, b.content)
+                # A rendered report states the minute it was generated; the two renders may straddle a minute boundary (0.99.10).
+                generated = re.compile(rb'Generated \d{4}-\d{2}-\d{2} \d{2}:\d{2} UTC')
+                self.assertEqual(generated.sub(b'Generated <time>', a.content), generated.sub(b'Generated <time>', b.content))
         # Identity counters continue after the copied rows.
         before = pg.get('/api/audit?limit=1').json()['items'][0]['id']
         self.assertEqual(pg.post('/api/auth/login', json={'username': 'demo.approver', 'password': 'demo-approver-2026'}).status_code, 200)
