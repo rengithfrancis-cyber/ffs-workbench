@@ -62,6 +62,7 @@
           "level3": null,
           "limiting_flaw": null,
           "annex_9i": null,
+          "method_c": null,
           "component": null,
           "primary_profile": null,
           "characterization": null,
@@ -156,6 +157,7 @@
           "level3": null,
           "limiting_flaw": null,
           "annex_9i": null,
+          "method_c": null,
           "component": null,
           "primary_profile": null,
           "characterization": null,
@@ -250,6 +252,7 @@
           "level3": null,
           "limiting_flaw": null,
           "annex_9i": null,
+          "method_c": null,
           "component": null,
           "primary_profile": null,
           "characterization": null,
@@ -286,7 +289,7 @@
       }
     ]
   },
-  "expected_study_hash": "59b0d1d100895ae7a4f86123569905aec8cea70c0361011a994fd0d6b53d7a4f",
+  "expected_study_hash": "1a564c1c58489b76efa7fc164a0fd0e724709e1947cb0e36cce77327c035f4f2",
   "project_id": null,
   "source_study_id": null,
   "idempotency_key": "7109b36f-f49c-49bc-8061-427963f1cba7"

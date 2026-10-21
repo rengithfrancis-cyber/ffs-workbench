@@ -125,10 +125,10 @@ class WeightFunctionLimitsTest(unittest.TestCase):
                             (dict(stress_points=[[0, 1], [0.5, 2], [0.4, 3], [1, 1]]), 'increasing'),
                             (dict(family='cyl_long_semi', inside_radius=10.0, half_length=0.1), 'outside the cylinder coefficient table'),
                             (dict(family='cyl_circ_360', inside_radius=1.5), 'Ri/t ≥ 2'),
-                            (dict(family='plate_semi', stress_points=[[0, -10000], [1, -10000]]), 'Negative|Compressive'),
-                            (dict(family='plate_semi', residual_stress=-100), 'Negative')):
+                            (dict(family='plate_semi', stress_points=[[0, -10000], [1, -10000]]), 'Negative|Compressive')):
             with self.subTest(kw=kw), self.assertRaisesRegex(ValueError, message):
                 run(**kw)
+        self.assertTrue(any('STEP 9' in p.get('step_8_9', '') for p in run(family='plate_semi', residual_stress=-100)['points']))   # 0.99.23
         with self.assertRaisesRegex(ValueError, 'half-length'):
             WeightFunctionRequest(**{**BASE, 'half_length': None, 'family': 'plate_semi'})
         with self.assertRaisesRegex(ValueError, 'inside radius'):

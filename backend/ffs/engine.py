@@ -283,6 +283,11 @@ def calculate(request: CalculationRequest):
         if request.level3 is not None:
             from .tearing import level3_record
             result['level3'] = level3_record(request, result)
+        if getattr(request, 'method_c', None) is not None:
+            if request.fad is None:
+                raise ValueError('Level 3 Method C completes the Level 2 procedure on its J-based FAD; enable the FAD evaluation.')
+            from .method_c import method_c_block
+            result['method_c'] = method_c_block(request, result)
         if request.ductile_tearing is not None:
             from .tearing import tearing_block
             result['ductile_tearing'] = tearing_block(request, result, calculate)
@@ -472,14 +477,10 @@ def _calculate(request: CalculationRequest):
             kp = 2*pressure*(r+t)**2/((r+t)**2-r**2)*gi[0]*root
         else:
             kp = (gi[0]*(stress[0]+crack_pressure)+sum(gi[i]*stress[i]*(a/t)**i for i in range(1,5)))*root
-        if kp < 0:
-            raise ValueError("Negative crack driving force is outside this example reproduction branch.")
         residual, secondary = (sum(gi[i]*values[kind+'_profile'][i]*(a/t)**i for i in range(5))*root
                                for kind in ('residual', 'secondary'))
         if not all(math.isfinite(value) for value in (kp, residual, secondary, residual+secondary)):
             raise ValueError("Inputs exceed the supported numerical range.")
-        if residual < 0 or secondary < 0:
-            raise ValueError('Negative secondary or residual stress intensity is outside the selected tensile interaction branch.')
         points.append({"position": "base" if base else "edge", "angle": 90 if base else 0,
                        "gi": gi, "kp": kp*factor, "k_residual": residual*factor,
                        "k_secondary": secondary*factor, "k_sr": (residual+secondary)*factor})
@@ -760,8 +761,6 @@ def _calculate_through_wall(request, example, values, material, profiles, proper
         g = point['g']
         residual = (rm*g['G0'] + rb*(g['G0'] - 2*g['G1']))*root
         secondary = (sm*g['G0'] + sb*(g['G0'] - 2*g['G1']))*root
-        if residual < 0 or secondary < 0:
-            raise ValueError('Negative secondary or residual stress intensity is outside the selected tensile interaction branch.')
         points.append({'position': position, 'angle': None, 'location': point['surface']+'_surface', 'fad_length': c,
                        'gi': [g['G0'], g['G1'], g['Gp']], 'kp': point['kp']*factor, 'k_residual': residual*factor,
                        'k_secondary': secondary*factor, 'k_sr': (residual + secondary)*factor})
@@ -885,8 +884,6 @@ def _calculate_circ_through_wall(request, example, values, material, profiles, p
         secondary = (sm*g['G0'] + sb*(g['G0'] - 2*g['G1']))*root
         if not math.isfinite(secondary):
             raise ValueError('Inputs exceed the supported numerical range.')
-        if secondary < 0:
-            raise ValueError('Negative secondary or residual stress intensity is outside the selected tensile interaction branch.')
         kp, kr = point['kp']/(1/math.sqrt(1000) if si else 1.0), point['k_residual']/(1/math.sqrt(1000) if si else 1.0)   # back to calculator stress·√length
         points.append({'position': position, 'angle': None, 'location': point['surface'] + '_surface', 'fad_length': i.half_length*(1/25.4 if si else 1.0),   # the FAD works in US inches
                        'gi': [g['G0'], g['G1'], g['G5']], 'kp': point['kp']*(1.0 if si else 0.001), 'k_residual': point['k_residual']*(1.0 if si else 0.001),
@@ -986,8 +983,6 @@ def _calculate_infinite(request, example, values, material, profiles, property_w
     kp, residual = solved['kp'], solved['k_residual']
     if not math.isfinite(secondary):
         raise ValueError('Inputs exceed the supported numerical range.')
-    if secondary < 0:
-        raise ValueError('Negative secondary or residual stress intensity is outside the selected tensile interaction branch.')
     outside = example['surface'] == 'outside'                           # 0.99.5: the outside families (Pb = -p/2 by 9C.50 is the printed convention)
     if 'pm' in reference and (reference['pm'] < 0 or (reference['pb'] < 0 and not outside)):
         raise ValueError('Compressive membrane or negative bending is outside this example reproduction branch.')
@@ -1110,8 +1105,6 @@ def _calculate_circumferential(request, example, values, material, profiles, pro
         ks = secondary_k(pt, secondary, a, t, solved['q'], si)
         if not math.isfinite(ks):
             raise ValueError('Inputs exceed the supported numerical range.')
-        if ks < 0:
-            raise ValueError('Negative secondary or residual stress intensity is outside the selected tensile interaction branch.')
         g = pt['g']
         return {'position': position, 'angle': 90 if pt['position'] == 'deepest' else (0 if pt['position'] == 'tip_0' else 180),
                 'location': 'deepest_point' if pt['position'] == 'deepest' else 'surface_point', 'crack_front_point': pt['position'],
@@ -1269,8 +1262,6 @@ def _calculate_sphere(request, example, values, material, profiles, property_war
         ks = sphere_secondary_k(pt, secondary, i.depth, i.thickness, i.half_length, solved['q'], si, tw)
         if not math.isfinite(ks):
             raise ValueError('Inputs exceed the supported numerical range.')
-        if ks < 0:
-            raise ValueError('Negative secondary or residual stress intensity is outside the selected tensile interaction branch.')
         position, angle, location = SPHERE_POSITIONS[pt['position']]
         g = pt['g']
         points.append({'position': position, 'angle': angle, 'location': location, 'crack_front_point': pt['position'],
@@ -1406,8 +1397,6 @@ def _calculate_arbitrary(request, example, values, material, profiles, property_
         ks = wf_solution.wf_integrate(secondary_pts, a, t, pt['wf'], deepest)*fw*kf
         if not all(math.isfinite(v) for v in (kr, ks)):
             raise ValueError('Inputs exceed the supported numerical range.')
-        if kr < 0 or ks < 0:
-            raise ValueError('Negative secondary or residual stress intensity is outside the selected tensile interaction branch.')
         pt['k_residual_route'], pt['k_secondary_route'] = kr, ks
         position, angle, location = PLATE_POSITIONS[pt['position']]
         points.append({'position': position, 'angle': angle, 'location': location, 'crack_front_point': pt['position'],
@@ -1627,8 +1616,6 @@ def _calculate_plate(request, example, values, material, profiles, property_warn
         ks = plate_secondary_k(pt, secondary, sp, solved['q'], fw, si)
         if not math.isfinite(ks):
             raise ValueError('Inputs exceed the supported numerical range.')
-        if ks < 0:
-            raise ValueError('Negative secondary or residual stress intensity is outside the selected tensile interaction branch.')
         position, angle, location = PLATE_POSITIONS[pt['position']]
         g = pt['g']
         points.append({'position': position, 'angle': angle, 'location': location, 'crack_front_point': pt['position'],

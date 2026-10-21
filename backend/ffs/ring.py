@@ -17,7 +17,7 @@ import math
 from pathlib import Path
 
 from .circumferential import table_9b_11, u_360
-from .fad import fad_ordinate
+from .fad import fad_ordinate, step_8_9
 from .interaction_table import InteractionUnavailable, lookup_xi
 
 CALCULATOR_VERSION = '1.4.0'   # 1.4.0 (0.98.11): the printed notes of 9B.9.1.2/9B.9.2.2 and 9C.9.1.2 listed with every result
@@ -128,8 +128,6 @@ def ring(spec):
     if p < 0:
         raise ValueError('Enter a non-negative pressure: the internal pressure (9B.9.1), or for the external ring under vacuum the '
                          'magnitude of the pressure differential (9B.9.1.2(f), EDR-C77).')
-    if kp < 0 or kr < 0 or ks < 0:
-        raise ValueError('Negative primary, secondary or residual stress intensity is outside the tensile interaction branch implemented here.')
     reference = ring_reference(p, ri, t, a, spec.stress_id, spec.stress_od, external)
     if reference['pm'] < 0:
         raise ValueError('Compressive primary membrane stress is outside the reference-stress branch implemented here.')
@@ -139,21 +137,21 @@ def ring(spec):
     lr = ref/spec.yield_strength
     limit = fad_ordinate(lr) if lr <= spec.lr_max else None
     divisor = 6 if spec.constraint == 'plane_strain' else 2
-    ksr = kr + ks
+    kp_f, ksr, step89 = step_8_9(kp, kr + ks)                                                # 0.99.23 (EDR-H62): 9.4.3.2 STEPs 8/9
     eff = a + (ksr/spec.yield_strength)**2/(divisor*math.pi)
     phi0 = math.sqrt(eff/a)
     xi, source, missing, x = 1.0, 'No residual stress: interaction contribution is zero.', None, None
     if ksr > 0:
-        if kp == 0:
+        if kp_f == 0:
             source = 'K-primary = 0: Φ = Φ0 (9.4.3.2(j)(3)).'
         else:
-            x = phi0*ksr*lr/kp
+            x = phi0*ksr*lr/kp_f
             try:
                 xi, source = lookup_xi(lr, x)['xi'], 'Table 9.3 (automatic, bilinear interpolation pending review)'
             except InteractionUnavailable as exc:
                 xi, missing = None, str(exc)
     phi = phi0*xi if xi is not None else None
-    krat = (kp + phi*ksr)*kf/spec.toughness if phi is not None else None
+    krat = (kp_f + phi*ksr)*kf/spec.toughness if phi is not None else None
     within = None if krat is None or limit is None else krat <= limit
     status = 'outside_envelope' if lr > spec.lr_max or within is False else 'incomplete' if krat is None else 'within_envelope'
     notes = []
@@ -169,7 +167,7 @@ def ring(spec):
               f'Ar/t is read as the dimensionless Ar/t² = {ar_over_t2:.4g} (EDR-C63).',
               f'A residual (or secondary) stress distribution Σ σi (x/t)^i, x from the cracked surface, enters through G0–G4 of the 360° circumferential crack (Table 9B.11, {"outside" if external else "inside"} surface); a uniform value uses G0 only (EDR-C64/EDR-C77/EDR-C88).',
               'Applicability, load classification, toughness basis and engineering review are not established by this calculator.']
-    point = {'position': 'deepest', 'mp': mp, 'g0_residual': g[0], 'g_residual': list(g), 'residual_profile': residual, 'secondary_profile': secondary, 'kp': kp*kf, 'k_residual': kr*kf, 'k_secondary': ks*kf, 'constraint': spec.constraint,
+    point = {'position': 'deepest', 'mp': mp, 'g0_residual': g[0], 'g_residual': list(g), 'residual_profile': residual, 'secondary_profile': secondary, 'kp': kp*kf, 'k_residual': kr*kf, 'k_secondary': ks*kf, 'constraint': spec.constraint, **({'step_8_9': step89} if step89 else {}),
              'fad': {'effective_length': eff, 'phi0': phi0, 'x': x, 'xi': xi, 'xi_source': source, 'missing': missing, 'phi': phi, 'kr': krat,
                      'kr_limit': limit, 'within_envelope': within}}
     return {'calculator_version': CALCULATOR_VERSION, 'solution': 'KRCSCCL2 / RRCSCCL2' if both else 'KRCSCCL1 / RRCSCCL1', 'limits': solution_limits(spec, lookup, external, both), 'cracks': spec.cracks,

@@ -16,7 +16,7 @@ import math
 from pathlib import Path
 
 from .circumferential import g2_g4, membrane_bending, q_factor
-from .fad import fad_ordinate
+from .fad import fad_ordinate, step_8_9
 from .interaction_table import InteractionUnavailable, lookup_xi
 
 CALCULATOR_VERSION = '1.1.0'   # 1.1.0 (0.98.10): the 9B.6.5.2(e) long-crack blend with Table 9B.18 and the printed limits with every result
@@ -302,8 +302,6 @@ def sphere(spec):
             notes.append('G2–G4 from the 9B.14.3 weight-function relations (deepest point and surface point); K(φ) = K(π − φ) (9B.6.5.2(d)(3)).')
         if pm < 0:
             raise ValueError('Compressive primary membrane stress is outside the reference-stress branch implemented here.')
-    if any(pt['kp'] < 0 or pt['k_residual'] < 0 for pt in points):
-        raise ValueError('Negative primary or residual stress intensity at a crack-front point is outside the tensile interaction branch implemented here.')
     ref = reference['sigma_ref']
     if not (math.isfinite(ref) and ref > 0):
         raise ValueError('The reference stress is not positive and finite for these inputs.')
@@ -314,6 +312,8 @@ def sphere(spec):
         divisor = 6 if constraint == 'plane_strain' else 2
         pt['constraint'] = constraint
         kp, ksr, length = pt['kp'], pt['k_residual'], pt['fad_length']
+        kp_raw, ksr_raw = kp, ksr
+        kp, ksr, step89 = step_8_9(kp, ksr)              # 0.99.23 (EDR-H62): 9.4.3.2 STEPs 8/9
         eff = length + (ksr/spec.yield_strength)**2/(divisor*math.pi)
         phi0 = math.sqrt(eff/length)
         xi, source, missing, x = 1.0, 'No residual stress: interaction contribution is zero.', None, None
@@ -328,7 +328,7 @@ def sphere(spec):
                     xi, missing = None, str(exc)
         phi = phi0*xi if xi is not None else None
         kr = (kp + phi*ksr)*kf/spec.toughness if phi is not None else None
-        pt.update(kp=kp*kf, k_residual=ksr*kf, fad={'effective_length': eff, 'phi0': phi0, 'x': x, 'xi': xi, 'xi_source': source, 'missing': missing,
+        pt.update(kp=kp_raw*kf, k_residual=ksr_raw*kf, **({'step_8_9': step89} if step89 else {}), fad={'effective_length': eff, 'phi0': phi0, 'x': x, 'xi': xi, 'xi_source': source, 'missing': missing,
                                                       'phi': phi, 'kr': kr, 'kr_limit': limit,
                                                       'within_envelope': None if kr is None or limit is None else kr <= limit})
     krs = [pt['fad']['kr'] for pt in points]

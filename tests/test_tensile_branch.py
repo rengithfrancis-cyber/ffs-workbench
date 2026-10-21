@@ -1,5 +1,6 @@
-"""Every alternative crack geometry evaluates the tensile interaction branch only: a negative secondary SIF is refused rather than
-credited (Codex review 0.53.0, finding F1). Signed coefficients whose resulting SIF is non-negative remain valid."""
+"""9.4.3.2 STEPs 8/9 (0.99.23, EDR-H62; supersedes the 0.53.0 F1 refusal): K_I^SR is the stress intensity of the combined secondary and residual
+stresses; a negative K_I^P or K_I^SR is set to zero for the FAD, so a negative secondary contribution is part of the combined K_I^SR and a negative
+total is not credited below zero. Signed coefficients remain valid."""
 import json
 import tempfile
 import unittest
@@ -31,25 +32,26 @@ def body(block, inputs, **change):
 
 
 class TensileBranchTest(unittest.TestCase):
-    def test_negative_secondary_is_refused_everywhere(self):
+    def test_negative_combined_k_sr_is_set_to_zero_everywhere(self):
+        only_secondary = {'residual': {'mode': 'uniform'}, 'secondary': NEGATIVE['secondary']}
         for name, (block, inputs) in CASES.items():
             with self.subTest(name=name):
-                calculate(CalculationRequest(**body(block, inputs)))                 # the case itself is valid
-                with self.assertRaisesRegex(ValueError, '[Nn]egative'):
-                    calculate(CalculationRequest(**body(block, inputs, stress_profiles=NEGATIVE)))
+                plain = calculate(CalculationRequest(**body(block, dict(inputs, residual_stress=0))))
+                neg = calculate(CalculationRequest(**body(block, dict(inputs, residual_stress=0), stress_profiles=only_secondary)))
+                for p, q in zip(neg['fad']['points'], plain['fad']['points']):
+                    self.assertIn('STEP 9', p.get('step_8_9', ''))                    # K_I^SR < 0 → 0: the same Kr as without it
+                    self.assertAlmostEqual(p['kr'], q['kr'], places=12)
 
     def test_review_reproduction_through_the_api_and_studies(self):
         block, inputs = CASES['nozzle KNCC1']
         with tempfile.TemporaryDirectory() as d, TestClient(create_app(Path(d)/'t.sqlite')) as client:
             plain = client.post('/api/calculate', json=body(block, inputs))
             self.assertEqual(plain.status_code, 200, plain.text)
-            self.assertEqual(plain.json()['fad']['status'], 'outside_envelope')
-            refused = client.post('/api/calculate', json=body(block, inputs, stress_profiles=NEGATIVE))
-            self.assertEqual(refused.status_code, 422)
-            self.assertIn('egative', refused.text)
+            combined = client.post('/api/calculate', json=body(block, inputs, stress_profiles=NEGATIVE))
+            self.assertEqual(combined.status_code, 200, combined.text)
         cases = [{'id': 'c0', 'label': 'no secondary', 'calculation': body(block, inputs)},
                  {'id': 'c1', 'label': 'negative secondary', 'calculation': body(block, inputs, stress_profiles=NEGATIVE)}]
-        self.assertEqual([c['status'] for c in preview_study(StudyRequest(name='Review', cases=cases))['cases']], ['calculated', 'blocked'])
+        self.assertEqual([c['status'] for c in preview_study(StudyRequest(name='Review', cases=cases))['cases']], ['calculated', 'calculated'])
 
     def test_signed_coefficients_with_a_positive_result_stay_valid(self):
         signed = {'residual': {'mode': 'uniform'}, 'secondary': {'mode': 'polynomial', 'coefficients': [4000, -1500, 0, 0, 0], 'source': 't'}}

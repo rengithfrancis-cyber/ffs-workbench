@@ -956,7 +956,7 @@ _P9_EQ = 'tests/test_part9_equations.py::'
 declare('equation', ['9.11', '9.12', '9.13', '9.14', '9.15', '9.16', '9.17', '9.18'], 'calculation', ['backend/ffs/fad.py', 'backend/ffs/engine.py'],
         [_P9_EQ + 'LevelTwoEquationTests::test_eqs_9_11_to_9_18_by_hand_at_both_points'],
         'STEPs 7–11 of 9.4.3.2 at the deepest point and the surface point with the plane-strain/plane-stress choice per point and Table 9.3 ξ; '
-        'checked by hand from the printed forms. STEPs 8/9 set a negative K to zero; the engine still refuses negative K (plan item 0.99.22). ' + _P9_REVIEW)
+        'checked by hand from the printed forms. STEPs 8/9: a negative K_I^P or combined K_I^SR is set to zero for the FAD in every route (0.99.23, EDR-H62). ' + _P9_REVIEW)
 declare('equation', ['9.19', '9.20'], 'calculation', ['backend/ffs/material_fad.py', 'backend/ffs/fad.py'],
         ['tests/test_material_fad.py::CurveMathTests::test_kr_reproduces_equation_9_19_assembled_independently',
          'tests/test_material_fad.py::CurveMathTests::test_endpoints_cutoff_and_coverage'],
@@ -1081,8 +1081,7 @@ declare('clause', ['9.4.2.4', '9.4.3.6'], 'rule_check', _LVF + ['backend/workspa
 declare('clause', ['9.4.3', '9.4.3.2'], 'calculation', _LVF + ['backend/ffs/fad.py'],
         [_LV + 'LevelOutcomeTests::test_criterion_and_actions', 'tests/test_part9_equations.py::LevelTwoEquationTests::test_eqs_9_11_to_9_18_by_hand_at_both_points'],
         'STEPs 1–12 run for every route; STEP 12.2 is reported as the numerical criterion at every crack-front point evaluated (the deepest and surface points '
-        'or the solution\'s points), never as acceptance (disposition not evaluated, owner policy). STEPs 8/9 set a negative K to zero; the engine still refuses '
-        'negative K (plan 0.99.22+). ' + _P9_REVIEW)
+        'or the solution\'s points), never as acceptance (disposition not evaluated, owner policy). STEPs 8/9 set a negative K to zero (0.99.23). ' + _P9_REVIEW)
 declare('clause', ['9.4.3.3'], 'calculation', ['backend/ffs/constraint_9h.py'], ['tests/test_constraint_9h.py::ToughnessTests::test_us_and_si_and_hand_check'],
         'Annex 9H constraint-modified toughness in STEP 11 (0.90.1, EDR-C102; R-20/R-21 fixes). ' + _P9_REVIEW)
 declare('clause', ['9.4.3.5'], 'calculation', ['backend/ffs/limiting_flaw.py'],
@@ -1139,3 +1138,14 @@ declare('clause', ['9.8', '9.8.1', '9.8.2', '9.8.3', '9.8.4'], 'rule_check', _RM
         [_RM + 'RemediationTests::test_documentation_checklist', _RM + 'RemediationTests::test_report'],
         'Immutable runs and reports; the 9.8.2(a)–(k) checklist by level from the run and the basis; 9.8.3 reasons per method; 9.8.4 documents of a monitoring '
         'or leak-detection system. Part 2, 2.8 is not reproduced (9.8.1). ' + _P9_REVIEW)
+
+# Level 3 Methods C and E (0.99.22, EDR-H61): 9.4.4.
+_L3 = 'tests/test_level3_c_e.py::MethodCTests::'
+declare('clause', ['9.4.4', '9.4.4.1'], 'calculation', ['backend/ffs/tearing.py', 'backend/ffs/method_c.py', 'backend/ffs/material_fad.py'],
+        [_L3 + 'test_recovers_the_known_reference_stress_factor', _L3 + 'test_method_e_and_report', 'tests/test_level3.py::EngineTests::test_method_d_series'],
+        'Methods A, B (Eqs. 9.19/9.20), C (Annex 9G.4.2 J-based FAD from the engineer\'s finite element J results, STEPs 4–14), D (ductile tearing) and '
+        'E (another recognized procedure, recorded as documentation). The finite element analysis of Method C (9G.3) and the Method E procedure are the '
+        'engineer\'s; the Annex 9G driving-force method (9G.5) is not offered. ' + _P9_REVIEW)
+declare('clause', ['9.4.4.2', '9.4.4.3'], 'rule_check', ['backend/ffs/tearing.py'], [_L3 + 'test_rules', 'tests/test_level3.py::ApiTests::test_saved_run_study_link_and_report'],
+        'The uncertainty treatment (sensitivity analysis, partial safety factors or probabilistic) is required with its reference and an optional saved '
+        'study; the documentation reference is required. The probabilistic analysis itself is not performed (EDR-F05). ' + _P9_REVIEW)

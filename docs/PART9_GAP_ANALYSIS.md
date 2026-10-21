@@ -1,6 +1,6 @@
 # API 579-1/ASME FFS-1:2021 Part 9 – coverage and gap analysis
 
-Generated from coverage inventory **2.0.18** (application 0.99.21, engine 0.57.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
+Generated from coverage inventory **2.0.20** (application 0.99.23, engine 0.59.0) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
 
 **Short answer: the workbench does not cover all of Part 9.** Annex 9E (crack opening areas) is covered completely pending review (0.98.3); the other annexes follow the [Annex 9A–9F coverage plan](ANNEX_COVERAGE_PLAN.md). It implements a source-checked Level 2 path for longitudinal cracks in cylinders, circumferential surface cracks in cylinders (KCSCCE1/2, KCSCCL1/2, as a tool and in saved assessments), the 9.5.1 remaining-life steps, cracks in spheres (tool and saved assessments), cracks in flat plates (tool and saved assessments), embedded cracks in plates, cylinders and spheres (tool and saved assessments), nozzle corner cracks (tool and saved assessments), round bars and bolts (tool and saved assessments), ring-stiffened cylinders (tool and saved assessments), fillet-weld tee-joint cracks (tool and saved assessments), the eight 9B.14 weight-function arbitrary-stress solutions (tool), cracks at holes in plates (tool), the external ring under vacuum and the sleeve/clad/tee pointer-clause guides, the Level 1 screening procedure, and selected Annex 9D/9E/9F methods. No assessment method is qualified: every implemented item is pending independent review, and the disposition is always "not evaluated".
 
@@ -20,7 +20,7 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 
 | Area | calculation | rule_check | guidance | data | verification | figure | reference |
 |---|---|---|---|---|---|---|---|
-| Part 9 body | 57 | 35 | 25 | 4 | 0 | 16 | 20 |
+| Part 9 body | 55 | 37 | 25 | 4 | 0 | 16 | 20 |
 | Annex 9A – Technical basis and validation | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
 | Annex 9B – Stress intensity factor solutions | 464 | 45 | 33 | 22 | 0 | 31 | 5 |
 | Annex 9C – Reference stress solutions | 299 | 38 | 33 | 4 | 0 | 1 | 4 |
@@ -32,14 +32,14 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 
 | Area | PDF pages | Items | Implemented, review pending | Partial | Mapping pending | Not implemented | Reference only |
 |---|---|---|---|---|---|---|---|
-| Part 9 body | 455–520 | 157 | 132 | 5 | 0 | 0 | 20 |
+| Part 9 body | 455–520 | 157 | 136 | 1 | 0 | 0 | 20 |
 | Annex 9A – Technical basis and validation | 521–524 | 2 | 0 | 0 | 0 | 0 | 2 |
-| Annex 9B – Stress intensity factor solutions | 525–772 | 600 | 524 | 71 | 0 | 0 | 5 |
-| Annex 9C – Reference stress solutions | 773–818 | 379 | 323 | 52 | 0 | 0 | 4 |
+| Annex 9B – Stress intensity factor solutions | 525–772 | 600 | 572 | 23 | 0 | 0 | 5 |
+| Annex 9C – Reference stress solutions | 773–818 | 379 | 373 | 2 | 0 | 0 | 4 |
 | Annex 9D – Weld residual stress | 819–858 | 153 | 140 | 0 | 0 | 0 | 13 |
 | Annex 9E – Crack opening areas | 859–870 | 60 | 58 | 0 | 0 | 0 | 2 |
 | Annex 9F – Material properties and crack growth | 871–936 | 301 | 297 | 0 | 0 | 0 | 4 |
-| **All** | | **1652** | **1474** | **128** | **0** | **0** | **50** |
+| **All** | | **1652** | **1576** | **26** | **0** | **0** | **50** |
 
 ## Part 9 body: procedures
 
@@ -93,17 +93,17 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 | 9.4.2.2 | The following procedure can be used to determine the acceptability of a crack-like flaw using a Level 1 | Implemented, review pending | Level 1 screening tool (STEPs 3–7, Figures 9.12–9.18, Table 9.2) with the 9.2.2(e)(1) limits; STEPs 1–2 (load cases, temperature, characterization) through the assessment, the datasheet and the characterization step. Independent review and engineering qualification remain. |
 | 9.4.2.3 | The Level 1 Assessment may be based on the Level 2 Assessment calculation procedure subject to the | Implemented, review pending | Level 1 by the Level 2 calculation is a declarable level, refused unless the 9.2.2(e)(1) limits are met; the (e)(2)/(e)(3) load and material limits are the engineer's statement in the assessment (checked numerically by the screening tool). Independent review and engineering qualification remain. |
 | 9.4.2.4 | If the component does not meet the Level 1 Assessment requirements, then the following actions, or | Implemented, review pending | When the criterion is not met the actions are listed with the run and report; the engineer records the action taken in the basis. Independent review and engineering qualification remain. |
-| 9.4.3 | Level 2 Assessment | Implemented, review pending | STEPs 1–12 run for every route; STEP 12.2 is reported as the numerical criterion at every crack-front point evaluated (the deepest and surface points or the solution's points), never as acceptance (disposition not evaluated, owner policy). STEPs 8/9 set a negative K to zero; the engine still refuses negative K (plan 0.99.22+). Independent review and engineering qualification remain. |
+| 9.4.3 | Level 2 Assessment | Implemented, review pending | STEPs 1–12 run for every route; STEP 12.2 is reported as the numerical criterion at every crack-front point evaluated (the deepest and surface points or the solution's points), never as acceptance (disposition not evaluated, owner policy). STEPs 8/9 set a negative K to zero (0.99.23). Independent review and engineering qualification remain. |
 | 9.4.3.1 | The Level 2 Assessment is applicable to components and loading conditions that satisfy the conditions | Partial | Literal cross-reference to the 9.2.2(e)(1) geometry limits is checked and reported. Its interpretation for Level 2 is unresolved; failures are non-blocking and cannot be closed by review. |
-| 9.4.3.2 | The following procedure can be used to determine the acceptability of a crack-like flaw using a Level 2 | Implemented, review pending | STEPs 1–12 run for every route; STEP 12.2 is reported as the numerical criterion at every crack-front point evaluated (the deepest and surface points or the solution's points), never as acceptance (disposition not evaluated, owner policy). STEPs 8/9 set a negative K to zero; the engine still refuses negative K (plan 0.99.22+). Independent review and engineering qualification remain. |
+| 9.4.3.2 | The following procedure can be used to determine the acceptability of a crack-like flaw using a Level 2 | Implemented, review pending | STEPs 1–12 run for every route; STEP 12.2 is reported as the numerical criterion at every crack-front point evaluated (the deepest and surface points or the solution's points), never as acceptance (disposition not evaluated, owner policy). STEPs 8/9 set a negative K to zero (0.99.23). Independent review and engineering qualification remain. |
 | 9.4.3.3 | Constraint effects for surface flaws may be included in the assessment using Annex 9H by modifying | Implemented, review pending | Annex 9H constraint-modified toughness in STEP 11 (0.90.1, EDR-C102; R-20/R-21 fixes). Independent review and engineering qualification remain. |
 | 9.4.3.4 | Calculation of the Mode I stress intensity factors in STEPs 8 and 9 of paragraph 9.4.3.2 may be modified | Implemented, review pending | Annex 9I.1.3.1 crack-front averaged K for the longitudinal cylinder semi-elliptical surface routes (Tables 9B.12/9B.13 β-polynomials), recorded with its own Kr beside the peak-value FAD; refused elsewhere. 9I.1.3.2 (general profiles by numerical integration over the crack front) is not implemented: K at an arbitrary crack-front position (9B.14.4/9B.14.5) is not available. Independent review and engineering qualification remain. |
 | 9.4.3.5 | A limiting flaw size can be established using the following procedure. Determination of the limiting flaw | Implemented, review pending | Proportional increments by the aspect ratio (c only through-wall, a only unbounded), expansion then bisection to a bracket ≤ 0.01 %; the solution domain ending first is reported. The SIF-ratio proportioning option of 9.4.3.5(a) is not offered. Independent review and engineering qualification remain. |
 | 9.4.3.6 | If the component does not meet the Level 2 Assessment requirements, then the following actions, or | Implemented, review pending | When the criterion is not met the actions are listed with the run and report; the engineer records the action taken in the basis. Independent review and engineering qualification remain. |
-| 9.4.4 | Level 3 Assessment | Partial | Level 3 record: method A, B or D, uncertainty treatment and documentation; C and E out of scope. |
-| 9.4.4.1 | The Level 3 Assessment procedure provides the best estimate of the structural integrity of a component | Partial | Methods A and B (material-specific FAD, Eqs. 9.19/9.20) and Method D (ductile tearing with a J-R curve, Figure 9.20 outcomes) are recorded per calculation; Method C (Annex 9G FE FAD) and Method E (other procedures) are out of scope (EDR-C101). |
-| 9.4.4.2 | For each Method, a sensitivity analysis, partial safety factors or a probabilistic analysis shall be used in | Partial | The uncertainty treatment (sensitivity analysis, partial safety factors or probabilistic) is recorded with its reference and an optional saved study of the workspace; the product does not perform the probabilistic analysis (EDR-F05). |
-| 9.4.4.3 | It is the responsibility of the Engineer to meet all limitations and requirements imposed by the selected | Partial | The documentation reference is recorded; the Engineer remains responsible for the limitations of the selected method. |
+| 9.4.4 | Level 3 Assessment | Implemented, review pending | Methods A, B (Eqs. 9.19/9.20), C (Annex 9G.4.2 J-based FAD from the engineer's finite element J results, STEPs 4–14), D (ductile tearing) and E (another recognized procedure, recorded as documentation). The finite element analysis of Method C (9G.3) and the Method E procedure are the engineer's; the Annex 9G driving-force method (9G.5) is not offered. Independent review and engineering qualification remain. |
+| 9.4.4.1 | The Level 3 Assessment procedure provides the best estimate of the structural integrity of a component | Implemented, review pending | Methods A, B (Eqs. 9.19/9.20), C (Annex 9G.4.2 J-based FAD from the engineer's finite element J results, STEPs 4–14), D (ductile tearing) and E (another recognized procedure, recorded as documentation). The finite element analysis of Method C (9G.3) and the Method E procedure are the engineer's; the Annex 9G driving-force method (9G.5) is not offered. Independent review and engineering qualification remain. |
+| 9.4.4.2 | For each Method, a sensitivity analysis, partial safety factors or a probabilistic analysis shall be used in | Implemented, review pending | The uncertainty treatment (sensitivity analysis, partial safety factors or probabilistic) is required with its reference and an optional saved study; the documentation reference is required. The probabilistic analysis itself is not performed (EDR-F05). Independent review and engineering qualification remain. |
+| 9.4.4.3 | It is the responsibility of the Engineer to meet all limitations and requirements imposed by the selected | Implemented, review pending | The uncertainty treatment (sensitivity analysis, partial safety factors or probabilistic) is required with its reference and an optional saved study; the documentation reference is required. The probabilistic analysis itself is not performed (EDR-F05). Independent review and engineering qualification remain. |
 | 9.5 | Remaining Life Assessment | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
 | 9.5.1 | Subcritical Crack Growth | Reference only | Heading without requirements of its own; its sub-clauses, tables and figures are mapped individually. |
 | 9.5.1.1 | Overview | Implemented, review pending | 9.5.1.1(a)–(h) are recorded with every remaining-life evaluation ((e) is the implemented integration over load blocks with rainflow counting); 9.5.1.3 is stated: the ASME VIII-3 KD-4 / Appendix D alternative is outside the supplied standard and not implemented. Independent review and engineering qualification remain. |
@@ -146,57 +146,57 @@ Each crack geometry needs a K solution (9B) and its paired reference-stress solu
 
 | Geometry | Solution (9B) | Title | K status | Paired 9C | 9C status |
 |---|---|---|---|---|---|
-| Cylinders | KCECCE | Cylinder – Embedded Crack, Circumferential Direction – Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RCECCE | Partial |
-| Cylinders | KCECCL | Cylinder – Embedded Crack, Circumferential Direction – 360 Degrees, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RCECCL | Partial |
-| Cylinders | KCECLE | Cylinder – Embedded Crack, Longitudinal Direction – Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RCECLE | Partial |
-| Cylinders | KCECLL | Cylinder – Embedded Crack, Longitudinal Direction – Infinite Length, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RCECLL | Partial |
-| Cylinders | KCSCCE1 | Cylinder – Surface Crack, Circumferential Direction – Semi-Elliptical Shape, Internal Pressure and Net-Section Axial Force | Partial | RCSCCE1 | Partial |
-| Cylinders | KCSCCE2 | Cylinder – Surface Crack, Circumferential Direction – Semi-Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution with a Net Section Bending Stress | Partial | RCSCCE2 | Partial |
-| Cylinders | KCSCCE3 | Cylinder – Surface Crack, Circumferential Direction – Semi-Elliptical Shape, Through-Wall Arbitrary Stress Distribution | Partial | RCSCCE3 | Partial |
-| Cylinders | KCSCCL1 | Cylinder – Surface Crack, Circumferential Direction – 360 Degrees, Pressure with A Net Section Axial Force and Bending Moment | Partial | RCSCCL1 | Partial |
-| Cylinders | KCSCCL2 | Cylinder – Surface Crack, Circumferential Direction – 360 Degrees, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RCSCCL2 | Partial |
-| Cylinders | KCSCCL3 | Cylinder – Surface Crack, Circumferential Direction – 360 Degrees, Through-Wall Arbitrary Stress Distribution | Partial | RCSCCL3 | Partial |
+| Cylinders | KCECCE | Cylinder – Embedded Crack, Circumferential Direction – Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Implemented, review pending | RCECCE | Implemented, review pending |
+| Cylinders | KCECCL | Cylinder – Embedded Crack, Circumferential Direction – 360 Degrees, Through-Wall Fourth Order Polynomial Stress Distribution | Implemented, review pending | RCECCL | Implemented, review pending |
+| Cylinders | KCECLE | Cylinder – Embedded Crack, Longitudinal Direction – Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Implemented, review pending | RCECLE | Implemented, review pending |
+| Cylinders | KCECLL | Cylinder – Embedded Crack, Longitudinal Direction – Infinite Length, Through-Wall Fourth Order Polynomial Stress Distribution | Implemented, review pending | RCECLL | Implemented, review pending |
+| Cylinders | KCSCCE1 | Cylinder – Surface Crack, Circumferential Direction – Semi-Elliptical Shape, Internal Pressure and Net-Section Axial Force | Implemented, review pending | RCSCCE1 | Implemented, review pending |
+| Cylinders | KCSCCE2 | Cylinder – Surface Crack, Circumferential Direction – Semi-Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution with a Net Section Bending Stress | Implemented, review pending | RCSCCE2 | Implemented, review pending |
+| Cylinders | KCSCCE3 | Cylinder – Surface Crack, Circumferential Direction – Semi-Elliptical Shape, Through-Wall Arbitrary Stress Distribution | Implemented, review pending | RCSCCE3 | Implemented, review pending |
+| Cylinders | KCSCCL1 | Cylinder – Surface Crack, Circumferential Direction – 360 Degrees, Pressure with A Net Section Axial Force and Bending Moment | Implemented, review pending | RCSCCL1 | Implemented, review pending |
+| Cylinders | KCSCCL2 | Cylinder – Surface Crack, Circumferential Direction – 360 Degrees, Through-Wall Fourth Order Polynomial Stress Distribution | Implemented, review pending | RCSCCL2 | Implemented, review pending |
+| Cylinders | KCSCCL3 | Cylinder – Surface Crack, Circumferential Direction – 360 Degrees, Through-Wall Arbitrary Stress Distribution | Implemented, review pending | RCSCCL3 | Implemented, review pending |
 | Cylinders | KCSCLE1 | Cylinder – Surface Crack, Longitudinal Direction – Semi-Elliptical Shape, Internal Pressure | Partial | RCSCLE1 | Partial |
 | Cylinders | KCSCLE2 | Cylinder – Surface Crack, Longitudinal Direction – Semi-Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RCSCLE2 | Partial |
-| Cylinders | KCSCLE3 | Cylinder – Surface Crack, Longitudinal Direction – Semi-Elliptical Shape, Through-Wall Arbitrary Stress Distribution | Partial | RCSCLE3 | Partial |
-| Cylinders | KCSCLL1 | Cylinder – Surface Crack, Longitudinal Direction – Infinite Length, Internal Pressure | Partial | RCSCLL1 | Partial |
-| Cylinders | KCSCLL2 | Cylinder – Surface Crack, Longitudinal Direction – Infinite Length, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RCSCLL2 | Partial |
-| Cylinders | KCSCLL3 | Cylinder – Surface Crack, Longitudinal Direction – Infinite Length, Through-Wall Arbitrary Stress Distribution | Partial | RCSCLL3 | Partial |
-| Cylinders | KCTCC1 | Cylinder – Through-Wall Crack, Circumferential Direction, Through-Wall Membrane and Bending Stress | Partial | RCTCC1 | Partial |
-| Cylinders | KCTCC2 | Cylinder – Through-Wall Crack, Circumferential Direction, Pressure with Net Section Axial Force and Bending Moment | Partial | RCTCC2 | Partial |
-| Cylinders | KCTCL | Cylinder – Through-Wall Crack, Longitudinal Direction, Through-Wall Membrane and Bending Stress | Partial | RCTCL | Partial |
-| Plates | KPECE1 | Plate – Embedded Crack, Elliptical Shape, Through-Wall Membrane and Bending Stress | Partial | RPECE1 | Partial |
-| Plates | KPECE2 | Plate – Embedded Crack, Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RPECE2 | Partial |
-| Plates | KPECL | Plate – Embedded Crack, Infinite Length, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RPECL | Partial |
-| Plates | KPSCE1 | Plate – Surface Crack, Semi-Elliptical Shape, Through-wall Membrane and Bending Stress | Partial | RPSCE1 | Partial |
-| Plates | KPSCE2 | Plate – Surface Cracks, Semi-Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RPSCE2 | Partial |
-| Plates | KPSCE3 | Plate – Surface Crack, Semi-Elliptical Shape, Through-Wall Arbitrary Stress Distribution | Partial | RPSCE3 | Partial |
-| Plates | KPSCL1 | Plate – Surface Crack, Infinite Length, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RPSCL1 | Partial |
-| Plates | KPSCL2 | Plate – Surface Crack, Infinite Length, Through-Wall Arbitrary Stress Distribution | Partial | RPSCL2 | Partial |
-| Plates | KPTC | KPTC Plate – Through-Wall Crack, Through-Wall Membrane and Bending Stress | Partial | RPTC | Partial |
-| Spheres | KSECCE | Sphere – Embedded Crack, Circumferential Direction – Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RSECCE | Partial |
-| Spheres | KSECCL | Sphere – Embedded Crack, Circumferential Direction – 360 Degrees, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RSECCL | Partial |
-| Spheres | KSSCCE1 | Sphere – Surface Crack, Circumferential Direction – Semi-Elliptical Shape, Internal Pressure | Partial | RSSCCE1 | Partial |
-| Spheres | KSSCCE2 | Sphere – Surface Crack, Circumferential Direction – Semi-Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RSSCCE2 | Partial |
-| Spheres | KSSCCE3 | Sphere – Surface Crack, Circumferential Direction – Semi-Elliptical Shape, Through-Wall Arbitrary Stress Distribution | Partial | RSSCCE3 | Partial |
-| Spheres | KSSCCL1 | Sphere – Surface Crack, Circumferential Direction – 360 Degrees, Internal Pressure | Partial | RSSCCL1 | Partial |
-| Spheres | KSSCCL2 | Sphere – Surface Crack, Circumferential Direction – 360 Degrees, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RSSCCL2 | Partial |
-| Spheres | KSSCCL3 | Sphere – Surface Crack, Circumferential Direction – 360 Degrees, Through-Wall Arbitrary Stress Distribution | Partial | RSSCCL3 | Partial |
-| Spheres | KSTC | Sphere – Through-Wall Crack, Through-Wall Membrane and Bending Stress | Partial | RSTC | Partial |
-| Plates with holes | KPHSC1 | Plate with Hole – Surface Crack in Hole, Semi-Elliptical Shape, Through-Wall Membrane Stress | Partial | RPHSC1 | Partial |
-| Plates with holes | KPHSC2 | Plate with Hole, Corner Crack, Semi-Elliptical Shape, Through-Wall Membrane and Bending | Partial | RPHSC2 | Partial |
-| Plates with holes | KPHTC1 | Plate with Hole – Through-Wall Single Edge Crack, Through-Wall Membrane and Bending Stress | Partial | RPHTC1 | Partial |
-| Plates with holes | KPHTC2 | Plate with Hole – Through-Wall Double Edge Crack, Through-Wall Membrane and Bending Stress | Partial | RPHTC2 | Partial |
-| Round bars and bolts | KBSC | Bolt, Surface Crack, Semi-Circular or Straight Front Shape, Membrane and Bending Stress | Partial | RBSC | Partial |
-| Round bars and bolts | KBSCC | Round Bar, Surface Crack, Semi-Circular, Through-Wall Membrane and Bending Stress | Partial | RBSCC | Partial |
-| Round bars and bolts | KBSCL | Round Bar, Surface Crack – 360 Degrees, Through-Wall Membrane and Bending Stress | Partial | RBSCL | Partial |
-| Round bars and bolts | KBSCS | Round Bar – Surface Crack, Straight Front, Through-Wall Membrane and Bending Stress | Partial | RBSCS | Partial |
+| Cylinders | KCSCLE3 | Cylinder – Surface Crack, Longitudinal Direction – Semi-Elliptical Shape, Through-Wall Arbitrary Stress Distribution | Implemented, review pending | RCSCLE3 | Implemented, review pending |
+| Cylinders | KCSCLL1 | Cylinder – Surface Crack, Longitudinal Direction – Infinite Length, Internal Pressure | Implemented, review pending | RCSCLL1 | Implemented, review pending |
+| Cylinders | KCSCLL2 | Cylinder – Surface Crack, Longitudinal Direction – Infinite Length, Through-Wall Fourth Order Polynomial Stress Distribution | Implemented, review pending | RCSCLL2 | Implemented, review pending |
+| Cylinders | KCSCLL3 | Cylinder – Surface Crack, Longitudinal Direction – Infinite Length, Through-Wall Arbitrary Stress Distribution | Implemented, review pending | RCSCLL3 | Implemented, review pending |
+| Cylinders | KCTCC1 | Cylinder – Through-Wall Crack, Circumferential Direction, Through-Wall Membrane and Bending Stress | Implemented, review pending | RCTCC1 | Implemented, review pending |
+| Cylinders | KCTCC2 | Cylinder – Through-Wall Crack, Circumferential Direction, Pressure with Net Section Axial Force and Bending Moment | Implemented, review pending | RCTCC2 | Implemented, review pending |
+| Cylinders | KCTCL | Cylinder – Through-Wall Crack, Longitudinal Direction, Through-Wall Membrane and Bending Stress | Implemented, review pending | RCTCL | Implemented, review pending |
+| Plates | KPECE1 | Plate – Embedded Crack, Elliptical Shape, Through-Wall Membrane and Bending Stress | Implemented, review pending | RPECE1 | Implemented, review pending |
+| Plates | KPECE2 | Plate – Embedded Crack, Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Implemented, review pending | RPECE2 | Implemented, review pending |
+| Plates | KPECL | Plate – Embedded Crack, Infinite Length, Through-Wall Fourth Order Polynomial Stress Distribution | Implemented, review pending | RPECL | Implemented, review pending |
+| Plates | KPSCE1 | Plate – Surface Crack, Semi-Elliptical Shape, Through-wall Membrane and Bending Stress | Implemented, review pending | RPSCE1 | Implemented, review pending |
+| Plates | KPSCE2 | Plate – Surface Cracks, Semi-Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Implemented, review pending | RPSCE2 | Implemented, review pending |
+| Plates | KPSCE3 | Plate – Surface Crack, Semi-Elliptical Shape, Through-Wall Arbitrary Stress Distribution | Implemented, review pending | RPSCE3 | Implemented, review pending |
+| Plates | KPSCL1 | Plate – Surface Crack, Infinite Length, Through-Wall Fourth Order Polynomial Stress Distribution | Implemented, review pending | RPSCL1 | Implemented, review pending |
+| Plates | KPSCL2 | Plate – Surface Crack, Infinite Length, Through-Wall Arbitrary Stress Distribution | Implemented, review pending | RPSCL2 | Implemented, review pending |
+| Plates | KPTC | KPTC Plate – Through-Wall Crack, Through-Wall Membrane and Bending Stress | Implemented, review pending | RPTC | Implemented, review pending |
+| Spheres | KSECCE | Sphere – Embedded Crack, Circumferential Direction – Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Implemented, review pending | RSECCE | Implemented, review pending |
+| Spheres | KSECCL | Sphere – Embedded Crack, Circumferential Direction – 360 Degrees, Through-Wall Fourth Order Polynomial Stress Distribution | Implemented, review pending | RSECCL | Implemented, review pending |
+| Spheres | KSSCCE1 | Sphere – Surface Crack, Circumferential Direction – Semi-Elliptical Shape, Internal Pressure | Implemented, review pending | RSSCCE1 | Implemented, review pending |
+| Spheres | KSSCCE2 | Sphere – Surface Crack, Circumferential Direction – Semi-Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Implemented, review pending | RSSCCE2 | Implemented, review pending |
+| Spheres | KSSCCE3 | Sphere – Surface Crack, Circumferential Direction – Semi-Elliptical Shape, Through-Wall Arbitrary Stress Distribution | Implemented, review pending | RSSCCE3 | Implemented, review pending |
+| Spheres | KSSCCL1 | Sphere – Surface Crack, Circumferential Direction – 360 Degrees, Internal Pressure | Implemented, review pending | RSSCCL1 | Implemented, review pending |
+| Spheres | KSSCCL2 | Sphere – Surface Crack, Circumferential Direction – 360 Degrees, Through-Wall Fourth Order Polynomial Stress Distribution | Implemented, review pending | RSSCCL2 | Implemented, review pending |
+| Spheres | KSSCCL3 | Sphere – Surface Crack, Circumferential Direction – 360 Degrees, Through-Wall Arbitrary Stress Distribution | Implemented, review pending | RSSCCL3 | Implemented, review pending |
+| Spheres | KSTC | Sphere – Through-Wall Crack, Through-Wall Membrane and Bending Stress | Implemented, review pending | RSTC | Implemented, review pending |
+| Plates with holes | KPHSC1 | Plate with Hole – Surface Crack in Hole, Semi-Elliptical Shape, Through-Wall Membrane Stress | Implemented, review pending | RPHSC1 | Implemented, review pending |
+| Plates with holes | KPHSC2 | Plate with Hole, Corner Crack, Semi-Elliptical Shape, Through-Wall Membrane and Bending | Implemented, review pending | RPHSC2 | Implemented, review pending |
+| Plates with holes | KPHTC1 | Plate with Hole – Through-Wall Single Edge Crack, Through-Wall Membrane and Bending Stress | Implemented, review pending | RPHTC1 | Implemented, review pending |
+| Plates with holes | KPHTC2 | Plate with Hole – Through-Wall Double Edge Crack, Through-Wall Membrane and Bending Stress | Implemented, review pending | RPHTC2 | Implemented, review pending |
+| Round bars and bolts | KBSC | Bolt, Surface Crack, Semi-Circular or Straight Front Shape, Membrane and Bending Stress | Implemented, review pending | RBSC | Implemented, review pending |
+| Round bars and bolts | KBSCC | Round Bar, Surface Crack, Semi-Circular, Through-Wall Membrane and Bending Stress | Implemented, review pending | RBSCC | Implemented, review pending |
+| Round bars and bolts | KBSCL | Round Bar, Surface Crack – 360 Degrees, Through-Wall Membrane and Bending Stress | Implemented, review pending | RBSCL | Implemented, review pending |
+| Round bars and bolts | KBSCS | Round Bar – Surface Crack, Straight Front, Through-Wall Membrane and Bending Stress | Implemented, review pending | RBSCS | Implemented, review pending |
 | Nozzles and branch connections | KNCC | Nozzle – Corner Crack, Radial Direction, Quarter-Circular Shape, Cubic Polynomial Stress at the Corner | Reference only | — | — |
-| Nozzles and branch connections | KNCC1 | Nozzle – Corner Crack, Radial Direction, Quarter-Circular Shape, Membrane Stress at the Corner | Partial | RNCC1 | Partial |
-| Nozzles and branch connections | KNCC2 | Nozzle – Corner Crack, Radial Direction, Quarter-Circular Shape, Cubic Polynomial Stress at the Corner | Partial | RNCC2 | Partial |
-| Ring-stiffened cylinders | KRCSCCL1 | Ring-Stiffened Cylinder – Surface Crack at the Toe of One Fillet Weld, Circumferential Direction – 360 Degrees, Pressure Loading | Partial | RRCSCCL1 | Partial |
-| Ring-stiffened cylinders | KRCSCCL2 | Ring-Stiffened Cylinder – Surface Crack at the Toe of Both Fillet Welds, Circumferential Direction – 360 Degrees, Pressure Loading | Partial | RRCSCCL2 | Partial |
-| Fillet welds | KFWSCE1 | Cracks at Fillet Welds – Surface Crack at a Tee Joint, Semi-Elliptical Shape, Through-Wall Membrane and Bending Stress | Partial | RFWSCE1 | Partial |
+| Nozzles and branch connections | KNCC1 | Nozzle – Corner Crack, Radial Direction, Quarter-Circular Shape, Membrane Stress at the Corner | Implemented, review pending | RNCC1 | Implemented, review pending |
+| Nozzles and branch connections | KNCC2 | Nozzle – Corner Crack, Radial Direction, Quarter-Circular Shape, Cubic Polynomial Stress at the Corner | Implemented, review pending | RNCC2 | Implemented, review pending |
+| Ring-stiffened cylinders | KRCSCCL1 | Ring-Stiffened Cylinder – Surface Crack at the Toe of One Fillet Weld, Circumferential Direction – 360 Degrees, Pressure Loading | Implemented, review pending | RRCSCCL1 | Implemented, review pending |
+| Ring-stiffened cylinders | KRCSCCL2 | Ring-Stiffened Cylinder – Surface Crack at the Toe of Both Fillet Welds, Circumferential Direction – 360 Degrees, Pressure Loading | Implemented, review pending | RRCSCCL2 | Implemented, review pending |
+| Fillet welds | KFWSCE1 | Cracks at Fillet Welds – Surface Crack at a Tee Joint, Semi-Elliptical Shape, Through-Wall Membrane and Bending Stress | Implemented, review pending | RFWSCE1 | Implemented, review pending |
 
 51 of 51 K solutions are implemented in part; all others are not implemented.
 

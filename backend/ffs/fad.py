@@ -32,6 +32,17 @@ def fad_ordinate(lr):
     return (1-0.14*lr**2) * (0.3+0.7*math.exp(-0.65*lr**6))
 
 
+def step_8_9(kp, ksr):
+    """9.4.3.2 STEP 8: if K_I^P < 0, set K_I^P = 0; STEP 9: if K_I^SR < 0, set K_I^SR = 0 (PDF 471). Returns the values the FAD uses and a note
+    naming what was set to zero (None when nothing was). The recorded K values stay as computed (0.99.23, EDR-H62)."""
+    notes = []
+    if kp < 0:
+        notes.append('K_I^P < 0 set to 0 (STEP 8)')
+    if ksr < 0:
+        notes.append('K_I^SR < 0 set to 0 (STEP 9)')
+    return max(kp, 0.0), max(ksr, 0.0), ('; '.join(notes) if notes else None)
+
+
 def fad_ordinate_923(lr):
     """Eq. 9.23 (Figure 9.19 note 4, PDF 515): Kr = (1 − Lr^2.5)^0.20, used only with Lr,max = 1.0 (0.99.14, EDR-H53)."""
     return (1.0 - lr**2.5)**0.20 if lr < 1.0 else 0.0
@@ -95,7 +106,7 @@ def evaluate_fad(request, example, values, points, lr, sif_factor):
         position = point['position']
         constraint = getattr(options, position+'_constraint')
         length = point.get('fad_length') or (values['depth'] if position == 'base' else values['half_length'])
-        kp, ksr = point['kp']/sif_factor, point['k_sr']/sif_factor
+        kp, ksr, step89 = step_8_9(point['kp']/sif_factor, point['k_sr']/sif_factor)
         divisor = 6 if constraint == 'plane_strain' else 2
         effective = length + (ksr/values['yield_strength'])**2/(divisor*math.pi)
         phi0 = math.sqrt(effective/length)
@@ -142,7 +153,7 @@ def evaluate_fad(request, example, values, points, lr, sif_factor):
                         'effective_length': effective*(25.4 if request.inputs.unit_system == 'SI' else 1),
                         'length_unit': 'mm' if request.inputs.unit_system == 'SI' else 'in',
                         'phi0': phi0, 'kj': kj*sif_factor, 'x': x, 'xi': xi, 'xi_source': source,
-                        'phi': phi, 'kr': kr, 'missing': missing,
+                        'phi': phi, 'kr': kr, 'missing': missing, **({'step_8_9': step89} if step89 else {}),
                         **({'xi_lookup': lookup} if lookup is not None else {})})
     complete = all(p['kr'] is not None for p in results)
     # Level 3 Method B option (9.4.4.1(b), EDR-C85): an explicit material-specific curve replaces the

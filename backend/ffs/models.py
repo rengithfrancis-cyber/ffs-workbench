@@ -2432,15 +2432,43 @@ class DuctileTearing(BaseModel):
         return self
 
 
+class MethodCOptions(BaseModel):
+    """0.99.22 (EDR-H61): Level 3 Method C inputs from the engineer's elastic-plastic FE analysis (Annex 9G.4.2): [applied primary stress, J] per
+    load step (stress in the input unit; J in in·lb/in² or kJ/m²), E and ν, the operating primary stress and the elastic K_I^SR (K input unit)."""
+    model_config = ConfigDict(extra='forbid')
+    modulus: Positive
+    poisson: Annotated[float, Field(ge=0, lt=0.5, allow_inf_nan=False)] = 0.3
+    steps: list[Annotated[list[Number], Field(min_length=2, max_length=2)]] = Field(min_length=4, max_length=200)
+    elastic_steps: Annotated[int, Field(ge=1, le=20)] = 2
+    operating_stress: Positive
+    k_sr: Nonnegative = 0.0
+    k_sr_source: str = Field(default='', max_length=2000)
+    source: SourceNote                                   # the FE model, mesh and convergence evidence (9G.3)
+
+    @model_validator(mode='after')
+    def sourced_ksr(self):
+        if self.k_sr > 0 and not self.k_sr_source.strip():
+            raise ValueError('Method C STEP 11: record how K_I^SR was obtained (crack-face traction or weight function, 9G.4.2(k)).')
+        return self
+
+
 class Level3Record(BaseModel):
     """9.4.4: the Level 3 method and the required uncertainty treatment and documentation (0.90.0, EDR-F05)."""
     model_config = ConfigDict(extra='forbid')
-    method: Literal['A', 'B', 'D']
+    method: Literal['A', 'B', 'C', 'D', 'E']
     tearing_fad: Literal['A', 'B'] | None = None
     uncertainty: Literal['sensitivity_analysis', 'partial_safety_factors', 'probabilistic_analysis']
     uncertainty_reference: SourceNote            # what was varied or which factors, and the outcome
     study_id: Annotated[str, StringConstraints(min_length=1, max_length=100)] | None = None   # a saved study in this workspace
     documentation: SourceNote                    # 9.4.4.3: where the method, assumptions and conclusions are documented
+    method_e_procedure: str | None = Field(default=None, max_length=4000)   # 0.99.22: Method E, the recognized procedure used and its result
+
+    @model_serializer(mode='wrap')
+    def _without_method_e(self, handler):
+        data = handler(self)
+        if data.get('method_e_procedure') is None:
+            data.pop('method_e_procedure', None)
+        return data
 
 
 class SolutionDeclaration(BaseModel):
@@ -2535,6 +2563,7 @@ class CalculationRequest(BaseModel):
     level3: Level3Record | None = None
     limiting_flaw: LimitingFlawOptions | None = None   # 0.99.18 (EDR-H57): 9.4.3.5
     annex_9i: Annex9IOptions | None = None             # 0.99.19 (EDR-H58): 9.4.3.4
+    method_c: MethodCOptions | None = None             # 0.99.22 (EDR-H61): Level 3 Method C
     component: ComponentOptions | None = None
     primary_profile: PrimaryProfileBasis | None = None
     characterization: CharacterizationInput | None = None

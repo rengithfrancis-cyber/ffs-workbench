@@ -110,8 +110,8 @@ class CalculatorTests(unittest.TestCase):
             through_wall(request(pressure=100, membrane_stress=1000))
         with self.assertRaisesRegex(ValueError, 'leave internal pressure at 0'):
             through_wall(request(loading='membrane_bending', pressure=100, membrane_stress=1000))
-        with self.assertRaisesRegex(ValueError, 'Negative primary'):
-            through_wall(request(loading='membrane_bending', membrane_stress=1000, bending_stress=-20000))
+        neg = through_wall(request(loading='membrane_bending', membrane_stress=1000, bending_stress=-20000))   # 0.99.23 (EDR-H62): STEP 8
+        self.assertTrue(any('STEP 8' in p.get('step_8_9', '') for p in neg['points']))
         with self.assertRaisesRegex(ValueError, 'compressive or zero primary membrane'):
             through_wall(request(loading='membrane_bending', membrane_stress=0, residual_membrane=1000))
         with self.assertRaisesRegex(ValueError, 'project limit'):

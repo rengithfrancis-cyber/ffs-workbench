@@ -140,8 +140,7 @@ class CalculatorTests(unittest.TestCase):
             infinite_crack(request(stress=[1000, 0, 0, 0, 0]))
         with self.assertRaisesRegex(ValueError, 'not both'):
             infinite_crack(request(residual_stress=100, residual_profile=[100, 0, 0, 0, 0]))
-        with self.assertRaisesRegex(ValueError, 'Negative primary or residual'):
-            infinite_crack(request(residual_profile=[-100, 0, 0, 0, 0]))
+        self.assertIn('STEP 9', infinite_crack(request(residual_profile=[-100, 0, 0, 0, 0])).get('step_8_9', ''))   # 0.99.23 (EDR-H62)
         with self.assertRaisesRegex(ValueError, 'compressive or zero primary membrane'):
             infinite_crack(request(loading='polynomial', pressure=0, stress=[1000, -4000, 0, 0, 0]))
         heavy = infinite_crack(request(loading='polynomial', pressure=0, inside_radius=10, thickness=15, depth=6, stress=[5000, 0, 0, 0, 0]))

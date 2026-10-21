@@ -115,8 +115,8 @@ class SurfaceCrackTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'c < t'):
             run(kind='sc1', cracks='two', half_length=1.2, depth=0.9, thickness=1.0, hole_radius=0.9,
                 membrane_stress=10000)
-        with self.assertRaisesRegex(ValueError, 'Negative primary'):
-            run(kind='sc2', cracks='two', half_length=0.4, depth=0.3, membrane_stress=10000, residual_stress=-50000)
+        neg = run(kind='sc2', cracks='two', half_length=0.4, depth=0.3, membrane_stress=10000, residual_stress=-50000)   # 0.99.23: STEP 9
+        self.assertTrue(any('STEP 9' in p.get('step_8_9', '') for p in neg['points']))
         with self.assertRaises(ValueError):
             HoleRequest(**BASE, kind='sc1', cracks='two', half_length=0.4, membrane_stress=10000)  # no depth
 

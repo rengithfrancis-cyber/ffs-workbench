@@ -54,7 +54,7 @@ class EngineTests(unittest.TestCase):
         self.assertAlmostEqual(p0['j_r'], 1808*0.04**0.277, places=6)
         self.assertAlmostEqual(p0['k_mat'], (p0['j_r']*27e6/0.91)**0.5, places=3)
         self.assertAlmostEqual(p0['depth'], full_pressure()['inputs']['depth'] + 0.04); self.assertAlmostEqual(p0['half_length'], full_pressure()['inputs']['half_length'] + 0.04)
-        self.assertEqual(r['level3']['method'], 'D'); self.assertIn('C', r['level3']['not_available']); self.assertIn('E', r['level3']['not_available'])
+        self.assertEqual(r['level3']['method'], 'D'); self.assertEqual(r['level3']['not_available'], {})   # 0.99.22 (EDR-H61): C and E available
         fixed_length = run({**full_pressure(), 'ductile_tearing': tearing(apply_to_length=False)})
         self.assertEqual(fixed_length['ductile_tearing']['points'][0]['half_length'], full_pressure()['inputs']['half_length'])
         # a low curve and a high load produce instability; a long extension leaves the solution domain and stops the series
@@ -101,7 +101,7 @@ class ApiTests(unittest.TestCase):
             self.assertEqual(rec.status_code, 201, rec.text)
             html = client.get(f"/api/assessments/{rec.json()['id']}/engineering-report").text
             for needle in ('Level 3 Assessment (9.4.4)', 'Ductile Tearing Analysis, Level 3 Method D', 'Assessment Points (Figure 9.20)', 'Table 9F.3 · Generic CS-1',
-                           'Method C', 'Annex 9G', study['id'], 'no instability'):
+                           study['id'], 'no instability'):
                 self.assertIn(needle, html)
             client.close()
 

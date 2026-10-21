@@ -98,7 +98,7 @@ test('complete A F inventory lists all solution identifiers and downloads the so
   await expect(panel).toContainText('1652 SOURCE ITEMS');
   await panel.locator('summary').click();await expect(panel.locator('[data-solution]')).toHaveCount(101);
   await expect(panel.locator('[data-solution="KCSCLE1"]')).toContainText('partial');
-  await expect(panel.locator('[data-solution="RPHTC1"]')).toContainText('partial');
+  await expect(panel.locator('[data-solution="RPHTC1"]')).toContainText('implemented pending review');   // 0.99.23 (EDR-H62): families reconciled
   await expect(panel).toContainText('Equation-level mapping');
   const downloaded=page.waitForEvent('download');await page.locator('#coverage-export').click();
   const download=await downloaded;expect(download.suggestedFilename()).toBe('part9-af-coverage-2021.json');

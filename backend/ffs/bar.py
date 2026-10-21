@@ -12,7 +12,7 @@ register EDR-C58 to EDR-C60. A stateless calculator in consistent units (US in, 
 """
 import math
 
-from .fad import fad_ordinate
+from .fad import fad_ordinate, step_8_9
 from .interaction_table import InteractionUnavailable, lookup_xi
 
 CALCULATOR_VERSION = '1.1.0'   # 1.1.0 (0.98.11): the printed notes of 9B.11.x.2 and 9C.11.x.2 listed with every result
@@ -121,8 +121,7 @@ def bar(spec):
     ks = f['mm']*(getattr(spec, 'secondary_stress', 0.0) or 0.0)*root                        # engine use only (EDR-C61)
     if sm < 0 or sb < 0:
         raise ValueError('Compressive membrane or bending stress is outside the tensile branch implemented here.')
-    if kp < 0 or kr < 0 or ks < 0:
-        raise ValueError('Negative primary, secondary or residual stress intensity is outside the tensile interaction branch implemented here.')
+    kp_f, kr_f, step89 = step_8_9(kp, kr)                                                  # 0.99.23 (EDR-H62): 9.4.3.2 STEPs 8/9
     reference = bar_reference(shape, a, r, sm, sb)
     ref = reference['sigma_ref']
     if not (math.isfinite(ref) and ref > 0):
@@ -131,23 +130,24 @@ def bar(spec):
     limit = fad_ordinate(lr) if lr <= spec.lr_max else None
     constraint = spec.constraint
     divisor = 6 if constraint == 'plane_strain' else 2
-    eff = a + (kr/spec.yield_strength)**2/(divisor*math.pi)
+    eff = a + (kr_f/spec.yield_strength)**2/(divisor*math.pi)
     phi0 = math.sqrt(eff/a)
     xi, source, missing, x = 1.0, 'No residual stress: interaction contribution is zero.', None, None
-    if kr > 0:
-        if kp == 0:
+    if kr_f > 0:
+        if kp_f == 0:
             source = 'K-primary = 0: Φ = Φ0 (9.4.3.2(j)(3)).'
         else:
-            x = phi0*kr*lr/kp
+            x = phi0*kr_f*lr/kp_f
             try:
                 xi, source = lookup_xi(lr, x)['xi'], 'Table 9.3 (automatic, bilinear interpolation pending review)'
             except InteractionUnavailable as exc:
                 xi, missing = None, str(exc)
     phi = phi0*xi if xi is not None else None
-    krat = (kp + phi*kr)*kf/spec.toughness if phi is not None else None
+    krat = (kp_f + phi*kr_f)*kf/spec.toughness if phi is not None else None
     within = None if krat is None or limit is None else krat <= limit
     status = 'outside_envelope' if lr > spec.lr_max or within is False else 'incomplete' if krat is None else 'within_envelope'
     point = {'position': 'deepest', 'factors': f, 'kp': kp*kf, 'k_residual': kr*kf, 'k_secondary': ks*kf, 'constraint': constraint,
+             **({'step_8_9': step89} if step89 else {}),
              'fad': {'effective_length': eff, 'phi0': phi0, 'x': x, 'xi': xi, 'xi_source': source, 'missing': missing, 'phi': phi, 'kr': krat,
                      'kr_limit': limit, 'within_envelope': within}}
     if shape == 'bolt':

@@ -18,11 +18,12 @@ TABLE_9F3 = {
 }
 TABLE_NOTE = 'Table 9F.3/9F.3M note 1: typical values for the stated temperature and wall thickness; actual values should be used when available.'
 
-METHODS_OUT_OF_SCOPE = {
-    'C': 'Method C builds the FAD from the actual loading, geometry and material by the Annex 9G stress analysis (elastic-plastic finite '
-         'element J-integral solutions); this product performs no finite element analysis, so Method C is not available.',
-    'E': 'Method E uses other recognized procedures (BS 7910, R-6, SSM 2008:01, WES 2805, DPFAD, EPFM J-integral, J-T); this product '
-         'implements the API 579-1 Part 9 procedure only, so Method E is not available.'}
+METHODS_OUT_OF_SCOPE = {}   # 0.99.22 (EDR-H61): Method C from the engineer's FE J results (Annex 9G.4.2); Method E as a documented alternative
+METHOD_NOTES = {
+    'C': 'Method C builds the FAD from the engineer\'s elastic-plastic finite element J results (Annex 9G.4.2); the product evaluates STEPs 4–14 but '
+         'performs no finite element analysis.',
+    'E': 'Method E uses another recognized procedure (BS 7910, R-6, SSM 2008:01, WES 2805, DPFAD, EPFM J-integral, J-T); the procedure and its result are '
+         'recorded as documentation; the product implements only the API 579-1 Part 9 calculation.'}
 
 
 def jr_curve(spec, si):
@@ -130,9 +131,19 @@ def level3_record(request, result):
         raise ValueError('Level 3 Method D needs the ductile tearing analysis (J-R curve and crack extensions, 9.4.4.1(d)).')
     if method != 'D' and request.ductile_tearing is not None:
         raise ValueError('A ductile tearing analysis is Method D (9.4.4.1(d)); record the method as D.')
+    if method == 'C' and getattr(request, 'method_c', None) is None:
+        raise ValueError('Level 3 Method C needs the finite element J results of the configuration (Annex 9G.4.2).')
+    if method != 'C' and getattr(request, 'method_c', None) is not None:
+        raise ValueError('A J-based FAD from finite element results is Method C (9.4.4.1(c)); record the method as C.')
+    if method == 'E' and not (l3.method_e_procedure or '').strip():
+        raise ValueError('Level 3 Method E records the recognized procedure used, its basis and its result (9.4.4.1(e)).')
     return {'method': method, 'method_text': {'A': 'Method A: Level 2 procedure with the FAD of Figure 9.19',
                                               'B': 'Method B: Level 2 procedure with the material-specific FAD (Eqs. 9.19/9.20)',
-                                              'D': 'Method D: ductile tearing analysis with a J-R curve (Figure 9.20)'}[method],
+                                              'C': 'Method C: Level 2 procedure with the J-based FAD of the configuration (Annex 9G.4.2)',
+                                              'D': 'Method D: ductile tearing analysis with a J-R curve (Figure 9.20)',
+                                              'E': 'Method E: another recognized procedure, documented with this record'}[method],
+            **({'method_note': METHOD_NOTES[method]} if method in METHOD_NOTES else {}),
+            **({'method_e_procedure': l3.method_e_procedure} if method == 'E' else {}),
             'fad_basis_for_d': l3.tearing_fad if method == 'D' else None,
             'uncertainty': {'approach': l3.uncertainty, 'reference': l3.uncertainty_reference, 'study_id': l3.study_id,
                             'clause': '9.4.4.2: a sensitivity analysis, partial safety factors or a probabilistic analysis shall be used to evaluate uncertainties in the input parameters.'},

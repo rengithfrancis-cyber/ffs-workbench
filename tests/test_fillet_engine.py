@@ -71,8 +71,8 @@ class FilletEngineTest(unittest.TestCase):
         self.assertAlmostEqual(sol['residual'], 3000 - 250, places=9); self.assertAlmostEqual(sol['residual_bending'], 250, places=9)
         pt = sol['points'][0]
         self.assertAlmostEqual(pt['k_residual'], (pt['mkm']['mk']*pt['mm']*2750 + pt['mkb']['mk']*pt['mb']*250)*math.sqrt(math.pi*0.05/sol['q']), places=6)
-        with self.assertRaisesRegex(ValueError, 'Negative'):
-            run(option, stress_profiles={'residual': {'mode': 'uniform'}, 'secondary': {'mode': 'polynomial', 'coefficients': [-2000, 0, 0, 0, 0], 'source': 't'}})
+        neg = run(option, stress_profiles={'residual': {'mode': 'uniform'}, 'secondary': {'mode': 'polynomial', 'coefficients': [-2000, 0, 0, 0, 0], 'source': 't'}})
+        self.assertTrue(all(p['phi'] is not None for p in neg['fad']['points']))     # 0.99.23 (EDR-H62): STEPs 8/9 instead of a refusal
         with self.assertRaisesRegex(ValueError, 'Component geometry'):
             run(option, applicability={'declarations': {'component': 'plate'}})
         checks = {c['id']: c for c in run(option, applicability={'declarations': {'component': 'fillet_tee', 'crack_shape': 'semi_elliptical'}})['applicability']['checks']}

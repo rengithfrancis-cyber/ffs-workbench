@@ -14,7 +14,7 @@ Interpretations: register EDR-C74 to EDR-C76, EDR-C81, EDR-C82. A stateless calc
 import math
 
 from .circumferential import q_factor
-from .fad import fad_ordinate
+from .fad import fad_ordinate, step_8_9
 from .interaction_table import InteractionUnavailable, lookup_xi
 
 CALCULATOR_VERSION = '1.2.0'   # 1.2.0 (0.98.6): the printed limits and notes recorded with every result
@@ -263,8 +263,6 @@ def hole(spec):
             notes.append('Two symmetric cracks (the solution baseline, 9B.4.3.2(c)/9B.4.4.2(c)).')
         if kind == 'sc2':
             notes.append('fw by Eq. 9B.117 (the clause prints 9B.116, which is the KPHSC1 g3; EDR-C75). Mb = Mm(μ per Eq. 9B.139)·H.')
-    if any(pt['kp'] < 0 or pt['k_residual'] < 0 or pt['k_secondary'] < 0 for pt in points):
-        raise ValueError('Negative primary, secondary or residual stress intensity at a crack-front point is outside the tensile interaction branch implemented here.')
     if through:
         reference = hole_reference(kind, None, c, t, sm, sb)
     else:
@@ -281,6 +279,8 @@ def hole(spec):
         divisor = 6 if constraint == 'plane_strain' else 2
         pt['constraint'] = constraint
         kp, ksr, flen = pt['kp'], pt['k_residual'] + pt['k_secondary'], pt['fad_length']
+        kp_raw = kp
+        kp, ksr, step89 = step_8_9(kp, ksr)              # 0.99.23 (EDR-H62): 9.4.3.2 STEPs 8/9
         eff = flen + (ksr/spec.yield_strength)**2/(divisor*math.pi)
         phi0 = math.sqrt(eff/flen)
         xi, source, missing, x = 1.0, 'No residual stress: interaction contribution is zero.', None, None
@@ -295,7 +295,7 @@ def hole(spec):
                     xi, missing = None, str(exc)
         phi_f = phi0*xi if xi is not None else None
         kr = (kp + phi_f*ksr)*kf/spec.toughness if phi_f is not None else None
-        pt.update(kp=kp*kf, k_residual=pt['k_residual']*kf, k_secondary=pt['k_secondary']*kf,
+        pt.update(kp=kp_raw*kf, **({'step_8_9': step89} if step89 else {}), k_residual=pt['k_residual']*kf, k_secondary=pt['k_secondary']*kf,
                   fad={'effective_length': eff, 'phi0': phi0, 'x': x, 'xi': xi, 'xi_source': source, 'missing': missing, 'phi': phi_f,
                        'kr': kr, 'kr_limit': limit, 'within_envelope': None if kr is None or limit is None else kr <= limit})
     krs = [pt['fad']['kr'] for pt in points]

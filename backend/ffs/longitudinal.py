@@ -15,7 +15,7 @@ import math
 
 from .circumferential import g2_g4, membrane_bending, poly, q_factor
 from .cylinder_tables import lookup_coefficients
-from .fad import fad_ordinate
+from .fad import fad_ordinate, step_8_9
 from .heavy_wall import HEAVY_WALL_MIN, lookup_f_ref
 from .infinite_crack import lookup as infinite_lookup
 from .interaction_table import InteractionUnavailable, lookup_xi
@@ -177,8 +177,6 @@ def longitudinal(spec):
             notes.append(f"t/Ri ≥ 1: the 9C.14 heavy-wall reference stress σref = F_ref·p with Table 9C.2 ({'internal' if inside else 'external'} column); Pm, Pb and Ms are context only.")
         else:
             reference = rcscle(spec, pm, pb, c)
-    if any(pt['kp'] < 0 or pt['k_residual'] < 0 for pt in points):
-        raise ValueError('Negative primary or residual stress intensity at a crack-front point is outside the tensile interaction branch implemented here.')
     ref = reference['sigma_ref']
     if not (math.isfinite(ref) and ref > 0):
         raise ValueError('The reference stress is not positive and finite for these inputs.')
@@ -189,6 +187,8 @@ def longitudinal(spec):
         divisor = 6 if constraint == 'plane_strain' else 2
         pt['constraint'] = constraint
         kp, ksr, length = pt['kp'], pt['k_residual'], pt['fad_length']
+        kp_raw, ksr_raw = kp, ksr
+        kp, ksr, step89 = step_8_9(kp, ksr)              # 0.99.23 (EDR-H62): 9.4.3.2 STEPs 8/9
         eff = length + (ksr/spec.yield_strength)**2/(divisor*math.pi)
         phi0 = math.sqrt(eff/length)
         xi, source, missing, x = 1.0, 'No residual stress: interaction contribution is zero.', None, None
@@ -203,7 +203,7 @@ def longitudinal(spec):
                     xi, missing = None, str(exc)
         phi = phi0*xi if xi is not None else None
         kr = (kp + phi*ksr)*kf/spec.toughness if phi is not None else None
-        pt.update(kp=kp*kf, k_residual=ksr*kf, fad={'effective_length': eff, 'phi0': phi0, 'x': x, 'xi': xi, 'xi_source': source,
+        pt.update(kp=kp_raw*kf, k_residual=ksr_raw*kf, **({'step_8_9': step89} if step89 else {}), fad={'effective_length': eff, 'phi0': phi0, 'x': x, 'xi': xi, 'xi_source': source,
                                                       'missing': missing, 'phi': phi, 'kr': kr, 'kr_limit': limit,
                                                       'within_envelope': None if kr is None or limit is None else kr <= limit})
     krs = [pt['fad']['kr'] for pt in points]

@@ -183,6 +183,8 @@ def default_option_keys(request):
         keys.add('limiting_flaw')
     if getattr(request, 'annex_9i', None) is None:
         keys.add('annex_9i')
+    if getattr(request, 'method_c', None) is None:
+        keys.add('method_c')
     if request.primary_profile is None:
         keys.add('primary_profile')
     if request.circumferential is None:

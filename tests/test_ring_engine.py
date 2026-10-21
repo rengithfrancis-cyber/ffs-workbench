@@ -64,8 +64,8 @@ class RingEngineTest(unittest.TestCase):
         pt = poly['ring_solution']['points'][0]
         g, at = pt['g_residual'], poly['ring_solution']['a_over_t']
         self.assertAlmostEqual(pt['k_residual'], (g[0]*3000 - g[1]*500*at)*math.sqrt(math.pi*US['depth']), places=6)
-        with self.assertRaisesRegex(ValueError, 'Negative'):
-            run(option, stress_profiles={'residual': {'mode': 'uniform'}, 'secondary': {'mode': 'polynomial', 'coefficients': [-2000, 0, 0, 0, 0], 'source': 't'}})
+        neg = run(option, stress_profiles={'residual': {'mode': 'uniform'}, 'secondary': {'mode': 'polynomial', 'coefficients': [-2000, 0, 0, 0, 0], 'source': 't'}})
+        self.assertTrue(all(p['phi'] is not None for p in neg['fad']['points']))     # 0.99.23 (EDR-H62)
         with self.assertRaisesRegex(ValueError, 'Component geometry'):
             run(option, applicability={'declarations': {'component': 'cylinder'}})
         declared = {'component': 'ring_stiffened', 'crack_surface': 'inside', 'orientation': 'circumferential', 'crack_shape': 'full_circumference'}

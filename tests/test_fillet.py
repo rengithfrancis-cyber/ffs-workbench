@@ -93,10 +93,11 @@ class FilletSolutionTest(unittest.TestCase):
                             (dict(depth=0.2, weld_angle_degrees=20, membrane_stress=1), 'α'),
                             (dict(depth=0.2, attachment_length=0.1, membrane_stress=1), 'L/t'),
                             (dict(depth=0.2, attachment_length=5.0, membrane_stress=1), 'L/t'),
-                            (dict(depth=0.2, membrane_stress=-1000, bending_stress=30000), 'Compressive'),
-                            (dict(depth=0.2, membrane_stress=1000, residual_stress=-500), 'Negative')):
+                            (dict(depth=0.2, membrane_stress=-1000, bending_stress=30000), 'Compressive')):
             with self.subTest(kw=kw), self.assertRaisesRegex(ValueError, message):
                 run(**kw)
+        neg = run(depth=0.2, membrane_stress=1000, residual_stress=-500)            # 0.99.23 (EDR-H62): STEP 9 sets K_I^SR < 0 to 0
+        self.assertTrue(any('STEP 9' in p.get('step_8_9', '') for p in neg['points']))
 
     def test_us_si_equivalence(self):
         sf, kf = 0.006894757293168361, 0.006894757293168361*0.0254**0.5

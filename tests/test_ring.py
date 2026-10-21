@@ -69,9 +69,10 @@ class RingSolutionTest(unittest.TestCase):
     def test_refusals_and_notes(self):
         self.assertTrue(any('entered at Ri/t = 10' in n for n in run(inside_radius=6)['notes']))
         for kw, message in ((dict(depth=1.0), 'less than'), (dict(depth=0.1), '0.2'), (dict(ring_area=0.5), 'Ar/t'),
-                            (dict(stress_id=-3000, stress_od=-1500), 'Compressive'), (dict(residual_stress=-100), 'Negative')):
+                            (dict(stress_id=-3000, stress_od=-1500), 'Compressive')):
             with self.subTest(kw=kw), self.assertRaisesRegex(ValueError, message):
                 run(**kw)
+        self.assertIn('STEP 9', run(residual_stress=-100)['points'][0].get('step_8_9', ''))     # 0.99.23 (EDR-H62)
 
     def test_us_si_equivalence(self):
         sf, kf = 0.006894757293168361, 0.006894757293168361*0.0254**0.5

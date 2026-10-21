@@ -15,7 +15,7 @@ import json
 import math
 from pathlib import Path
 
-from .fad import fad_ordinate
+from .fad import fad_ordinate, step_8_9
 from .interaction_table import InteractionUnavailable, lookup_xi
 
 CALCULATOR_VERSION = '1.2.0'   # 1.2.0 (0.98.7): the printed notes and limits recorded with every result
@@ -210,8 +210,6 @@ def through_wall(spec):
             equation = '9B.157'
         k_residual = (spec.residual_membrane*g['G0'] + spec.residual_bending*(g['G0'] - 2*g['G1']))*root
         points.append({'surface': surface, 'g': g, 'lookup': evidence, 'kp': kp, 'k_residual': k_residual, 'equation': equation})
-    if any(p['kp'] < 0 or p['k_residual'] < 0 for p in points):
-        raise ValueError('Negative primary or residual stress intensity at a surface is outside the tensile interaction branch implemented here.')
     if circumferential:
         reference = _circumferential_reference(spec, pressure_mode)
         reference['sigma_gb'] = sigma_gb
@@ -232,6 +230,8 @@ def through_wall(spec):
     divisor = 6 if spec.constraint == 'plane_strain' else 2
     for p in points:
         kp, ksr = p['kp'], p['k_residual']
+        kp_raw, ksr_raw = kp, ksr
+        kp, ksr, step89 = step_8_9(kp, ksr)                      # 0.99.23 (EDR-H62): 9.4.3.2 STEPs 8/9
         c_eff = c + (ksr/spec.yield_strength)**2/(divisor*math.pi)
         phi0 = math.sqrt(c_eff/c)
         xi, source, missing, x = 1.0, 'No residual stress: interaction contribution is zero.', None, None
@@ -246,7 +246,7 @@ def through_wall(spec):
                     xi, missing = None, str(exc)
         phi = phi0*xi if xi is not None else None
         kr = (kp + phi*ksr)*kf/spec.toughness if phi is not None else None
-        p.update(kp=kp*kf, k_residual=ksr*kf, fad={'phi0': phi0, 'x': x, 'xi': xi, 'xi_source': source, 'missing': missing,
+        p.update(kp=kp_raw*kf, k_residual=ksr_raw*kf, **({'step_8_9': step89} if step89 else {}), fad={'phi0': phi0, 'x': x, 'xi': xi, 'xi_source': source, 'missing': missing,
                                                    'phi': phi, 'kr': kr, 'kr_limit': limit})
     if not all(math.isfinite(v) for v in (ref, lr, *[p['kp'] for p in points], *[p['k_residual'] for p in points])):
         raise ValueError('Inputs exceed the supported numerical range.')

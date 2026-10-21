@@ -27,7 +27,7 @@ from .review_flags import review_flags
 from .comments import appendix_html as comments_appendix, threads as comment_threads
 from .reviews import label as review_label, mark as review_mark, unreviewed as review_unreviewed
 
-ENGINEERING_REPORT_VERSION = '2.38.0'  # 2.38.0: remediation, monitoring and the 9.8.2 checklist (0.99.21); 2.37.0: declared STEP 6 conditions (0.99.20); 2.36.0: Annex 9I averaged-K band (0.99.19); 2.35.0: assessment level outcome and the limiting flaw size (0.99.18); 2.34.0: Table 9.1 datasheet and 9.3 data-requirements band (0.99.16); 2.33.0: Part 9 scope and basis band (0.99.15); 2.32.0: Eq. 9.23 FAD option and the Figure 9.20(a) tearing locus (0.99.14); 2.31.0: through-wall flaws in every representation never format the blank depth (KCTCC1/2, KPHTC1/2) and the Method D extension row (0.99.12, Codex R-26/R-27); 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
+ENGINEERING_REPORT_VERSION = '2.40.0'  # 2.40.0: STEPs 8/9 negative K set to zero (0.99.23); 2.39.0: Level 3 Methods C and E (0.99.22); 2.38.0: remediation, monitoring and the 9.8.2 checklist (0.99.21); 2.37.0: declared STEP 6 conditions (0.99.20); 2.36.0: Annex 9I averaged-K band (0.99.19); 2.35.0: assessment level outcome and the limiting flaw size (0.99.18); 2.34.0: Table 9.1 datasheet and 9.3 data-requirements band (0.99.16); 2.33.0: Part 9 scope and basis band (0.99.15); 2.32.0: Eq. 9.23 FAD option and the Figure 9.20(a) tearing locus (0.99.14); 2.31.0: through-wall flaws in every representation never format the blank depth (KCTCC1/2, KPHTC1/2) and the Method D extension row (0.99.12, Codex R-26/R-27); 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
 TOLERANCE = 1e-6
 
 # Page geometry (CSS px at 96 dpi): letter, 0.5 in margins → 7.5 in × 10 in printable.
@@ -586,7 +586,9 @@ def interaction_blocks(result, u, w, lr, sy, lengths):
         P = names.get(pos, pos)
         sym, length = lengths[pos]
         p = points[pos]
-        kp, ksr = p['kp']*u['k_scale'], p['k_sr']*u['k_scale']
+        kp, ksr = max(p['kp'], 0.0)*u['k_scale'], max(p['k_sr'], 0.0)*u['k_scale']      # 0.99.23 (EDR-H62): STEPs 8/9
+        if f.get('step_8_9'):
+            rows.append(('__note__', f'{P}: {text(f["step_8_9"])} (9.4.3.2 STEPs 8/9); the K values recorded above are as computed.'))
         divisor = 6 if f['constraint'] == 'plane_strain' else 2
         eff = (length*u['k_length_scale'] + (ksr/sy)**2/(divisor*math.pi))/u['k_length_scale']
         w.check(eff, f['effective_length'])
@@ -2702,8 +2704,28 @@ def level3_blocks(result, u):
                 ('Documentation (9.4.4.3)', text(l3['documentation']))]
         for m, why in l3['not_available'].items():
             rows.append((f'Method {m}', '<span class="na">Not available: ' + text(why) + '</span>'))
+        if l3.get('method_note'):
+            rows.append(('Method note', text(l3['method_note'])))
+        if l3.get('method_e_procedure'):
+            rows.append(('Method E procedure and result (9.4.4.1(e))', text(l3['method_e_procedure'])))
         rows.append(('__note__', text(l3['note'])))
         blocks.append(band('Level 3 Assessment (9.4.4)', rows))
+    mc = result.get('method_c')
+    if mc:                                   # 0.99.22 (EDR-H61): Method C, Annex 9G.4.2
+        op = mc['operating']
+        rows = [('Elastic K per unit primary stress (STEP 5)', f'{fv(mc["k_elastic_per_stress"])} from the first {mc["elastic_steps"]} load steps'),
+                ('K<sub>r</sub> at L<sub>r</sub> = 1 (Eq. 9G.4)', fr(mc['kr_at_unit_lr'])),
+                ('Stress at L<sub>r</sub> = 1; F<sub>ref</sub> (Eqs. 9G.5/9G.6)', f'{fv(mc["stress_at_unit_lr"])}; F<sub>ref</sub> = {fr(mc["f_ref"])}'),
+                ('Operating point (STEPs 9–13, Eq. 9G.7)', f'L<sub>r</sub> = {fr(op["lr"])}, K<sub>I</sub><sup>P</sup> = {fv(op["kp"])}, K<sub>I</sub><sup>SR</sup> = {fv(op["ksr"])} {text(mc["k_unit"])}, '
+                                                          f'Φ = {fr(op["phi"])} ({text(op["xi_source"])}), K<sub>r</sub> = {fr(op["kr"])}'),
+                ('Against the J-based FAD', ('<span class="ok">Inside</span>' if op['within_envelope'] else '<span class="warn">Outside</span>')
+                 + (f' (K<sub>r</sub> limit {fr(op["kr_limit"])})' if op.get('kr_limit') is not None else ' (beyond the cut-off)')),
+                ('Finite element basis', text(mc['source']) + (' · K<sub>I</sub><sup>SR</sup>: ' + text(mc['k_sr_source']) if mc.get('k_sr_source') else '')),
+                ('__note__', text(mc['note']))]
+        blocks.append(band('J-Based FAD, Level 3 Method C (Annex 9G.4.2)', rows))
+        chart = fad_chart([{'label': 'Operating point', 'marker': 'square', 'color': BASE_COLOR, 'points': [(op['lr'], op['kr'], None)]}],
+                          lr_max=mc['lr_max'], title='J-based FAD (Method C)', curve=mc['fad_curve'], curve_label='Annex 9G J-based curve')
+        blocks.append(figure_block('J-Based FAD, Figure 9G.7(c)', chart, 'FAD built from the finite element J results; a numerical comparison only.', 540*400/620, cls='fad'))
     t = result.get('ductile_tearing')
     if t:
         jr = t['jr_curve']; L = t['length_unit']; K = t['k_unit']

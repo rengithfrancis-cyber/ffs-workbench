@@ -240,8 +240,10 @@ class StressProfileTests(unittest.TestCase):
         data['stress_profiles'] = {'secondary': polynomial([1000, -500, 0, 0, 0])}
         run(data)
         data['stress_profiles']['secondary']['coefficients'] = [-1000, 0, 0, 0, 0]
-        with self.assertRaisesRegex(ValueError, 'Negative secondary or residual'):
-            run(data)
+        result = run(data)                     # 0.99.23 (EDR-H62): STEP 9 uses the combined K_I^SR; here residual + secondary stays positive
+        for p in result['points']:
+            self.assertLess(p['k_secondary'], 0); self.assertGreater(p['k_residual'] + p['k_secondary'], 0)
+        self.assertTrue(all('step_8_9' not in p for p in result['fad']['points']))
 
     def test_profile_validation_and_overflow(self):
         for values in ([1]*4, [1]*6, [math.inf, 0, 0, 0, 0]):

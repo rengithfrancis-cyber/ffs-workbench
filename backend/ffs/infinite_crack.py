@@ -15,7 +15,7 @@ import math
 from pathlib import Path
 from types import SimpleNamespace
 
-from .fad import fad_ordinate
+from .fad import fad_ordinate, step_8_9
 from .interaction_table import InteractionUnavailable, lookup_xi
 from .pressure import FULL_PRESSURE
 
@@ -102,8 +102,6 @@ def solve(spec):
         kp = p*ri**2/(ro**2-ri**2)*bracket*root
         k_equation = '9B.177'
     k_residual = sum(g[i]*residual[i]*a_over_t**i for i in range(5))*root  # Eq. 9B.178, no crack-face pressure
-    if kp < 0 or k_residual < 0:
-        raise ValueError('Negative primary or residual stress intensity is outside the tensile interaction branch implemented here.')
     # Reference stress.
     if polynomial:
         pm = sum(v/(i+1) for i, v in enumerate(stress))                         # Eq. 9C.4
@@ -163,6 +161,8 @@ def infinite_crack(spec):
     lr = ref/spec.yield_strength
     # FAD point at the deepest point with plasticity interaction (as in the main engine).
     divisor = 6 if spec.constraint == 'plane_strain' else 2
+    kp_raw, kres_raw = kp, k_residual
+    kp, k_residual, step89 = step_8_9(kp, k_residual)                # 0.99.23 (EDR-H62): 9.4.3.2 STEPs 8/9
     a_eff = a + (k_residual/spec.yield_strength)**2/(divisor*math.pi)
     phi0 = math.sqrt(a_eff/a)
     kj = phi0*k_residual
@@ -194,7 +194,7 @@ def infinite_crack(spec):
             'limits': solution_limits(spec, polynomial, t_over_ri, a_over_t, reference),
             'loading': spec.loading, 'surface': spec.surface, 'residual_profile': residual,
             't_over_ri': t_over_ri, 'a_over_t': a_over_t, 'g': g, 'g_lookup': g_lookup, 'k_equation': k_equation,
-            'bracket': bracket, 'kp': kp*kf, 'k_residual': k_residual*kf, 'k_unit': k_unit, 'reference_stress': reference,
+            'bracket': bracket, 'kp': kp_raw*kf, 'k_residual': kres_raw*kf, **({'step_8_9': step89} if step89 else {}), 'k_unit': k_unit, 'reference_stress': reference,
             'stress_unit': 'MPa' if si else 'psi', 'lr': lr, 'lr_max': spec.lr_max,
             'fad': {'phi0': phi0, 'kj': kj*kf, 'x': x, 'xi': xi, 'xi_source': xi_source, 'missing': missing, 'phi': phi, 'kr': kr,
                     'kr_limit': limit, 'status': status, 'constraint': spec.constraint},
