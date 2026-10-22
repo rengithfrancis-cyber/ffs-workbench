@@ -45,3 +45,8 @@ checks every Terraform directory; the promotion chain, gates, environments and t
 against the real application in production mode. `tests/test_access.py` follows the moved admin-bootstrap file. Terraform 1.9.8 (as
 in CI): `fmt -check` clean, `validate` passes in all five directories, `terraform test` 4/4 passed; `actionlint` 1.7.7 reports no
 problems in either workflow. Full suite run ver86 (ver85 found a SQLite-only assumption in the new smoke test under the PostgreSQL runner; fixed); manifest `docs/evidence/stageddeploy-09926.json`.
+
+**CI follow-up.** The first push (e8089eb) failed both CI Python jobs: `tests/test_deploy_pipeline.py` imports PyYAML, which was
+installed on the author's machine but not listed in `requirements-dev.txt`. Fixed by pinning `PyYAML==6.0.2` there (test-only; the
+production image installs `requirements.txt` alone). The follow-up run ver87 adds the Python suite in a clean virtual environment
+built only from `requirements-dev.txt`, the check that would have caught it; manifest `docs/evidence/stageddeploy-09926-cifix.json`.
