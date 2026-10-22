@@ -1,0 +1,241 @@
+{
+  "reviewer": "Codex, independent of Claude implementation",
+  "captured_at_utc": "2026-10-22T00:27:26.941426+00:00",
+  "commit": "17949398e604ac0c3a9acf02f9adb1b2d35b3cc1",
+  "application_version": "0.99.25",
+  "engine_version": "0.61.0",
+  "schema": 13,
+  "closed": [
+    "R-37",
+    "R-38",
+    "R-39"
+  ],
+  "consequential_closure": [
+    "R-30",
+    "R-33"
+  ],
+  "new_findings": [],
+  "remaining_open_R29_through_R39": [],
+  "closure_checks": {
+    "R37": "All 16 template-retention combinations, API persistence, scalar-only refill still incomplete, 422 until replacement K_SR supplied, replacement source used.",
+    "R38": "Original blocked prefix, wholly blocked, fully passing, and demonstrated-instability cases through calculation/save/fetch/report; stable-prefix and instability-prefix classification callbacks separately tested.",
+    "R39": "Seven actual-result cards rendered with checked-in function in Node VM; governing method/verdict and comparison identity assertions passed. Not a full browser session."
+  },
+  "independent_checks": {
+    "python": {
+      "run": 998,
+      "passed": 990,
+      "skipped": 5,
+      "failures": 2,
+      "errors": 1,
+      "status": "not_all_passed",
+      "limitation": "Three known local PDF-dependent nonpasses; no PDF produced locally."
+    },
+    "javascript": {
+      "passed": 62
+    },
+    "api_contracts": {
+      "passed": 9
+    },
+    "original_probe_replay": "No probe exceptions; relevant Method C numerical regressions remain corrected.",
+    "postgresql": "Not independently rerun; established local shared-memory restriction",
+    "full_browser": "Not independently rerun; established local execution restrictions",
+    "pdf": "Byte production not independently verified"
+  },
+  "author_evidence_audit": {
+    "manifest": "docs/evidence/reviewfixes-09925.json",
+    "source_hashes_checked": 805,
+    "snapshot_mismatches": 0,
+    "pinned_runtime_script_test_web_mismatches": 0,
+    "log_totals_and_postgresql_hash": "corroborated; author verification, not independent reruns"
+  },
+  "ci_at_capture": {
+    "commit": "17949398e604ac0c3a9acf02f9adb1b2d35b3cc1",
+    "run_id": 39699432716,
+    "status": "in_progress",
+    "conclusion": null,
+    "previous_cancelled_run": 39699429419,
+    "jobs": [
+      {
+        "id": 119565278004,
+        "name": "Production image smoke test",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 119565278105,
+        "name": "JavaScript units and API contracts",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 119565278148,
+        "name": "Python tests (PostgreSQL)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 119565278153,
+        "name": "Browser tests (Playwright)",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 119565278383,
+        "name": "AWS infrastructure (Terraform fmt and validate)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 119565278436,
+        "name": "Python tests (SQLite)",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "engineering_acceptance": "Not established by software review; outstanding PE decisions remain separate.",
+  "preservation": "Launch-plan hash unchanged; no implementation edit, user database access, commit/push/tag/release/deployment.",
+  "artifacts": [
+    {
+      "path": ".work/codex-review-09925/C_fails-card.html",
+      "sha256": "4fec0b98f2208079db8931f5b17146f565098462b5855d35614be086d739e5c9",
+      "bytes": 6374
+    },
+    {
+      "path": ".work/codex-review-09925/D_demonstrated_instability_then_block-card.html",
+      "sha256": "e1913ed06d3045b375a4b256057d10735fea70755ff22bc65c8b23bb500c7610",
+      "bytes": 6412
+    },
+    {
+      "path": ".work/codex-review-09925/D_fully_evaluated_pass-card.html",
+      "sha256": "e42f8ec58da3712b33f736d298778a2bf116730808e8100ccfb749e879834439",
+      "bytes": 6395
+    },
+    {
+      "path": ".work/codex-review-09925/D_original_inside_prefix-card.html",
+      "sha256": "ac3d066d6148326da9cafc8f0c52bccacd46ffc074ecd9b0ee71df1bfc9acf64",
+      "bytes": 6335
+    },
+    {
+      "path": ".work/codex-review-09925/D_wholly_blocked-card.html",
+      "sha256": "ac3d066d6148326da9cafc8f0c52bccacd46ffc074ecd9b0ee71df1bfc9acf64",
+      "bytes": 6335
+    },
+    {
+      "path": ".work/codex-review-09925/E_documented-card.html",
+      "sha256": "2360a6af233df1a0c252719ae8e7207fb91b47b324f1cee4d14983b5707cb004",
+      "bytes": 6355
+    },
+    {
+      "path": ".work/codex-review-09925/audit-evidence.py",
+      "sha256": "b89dee24c87ba35940cb158e3ecbce9532e3327445125db3e5d7e7be35de4dd2",
+      "bytes": 1917
+    },
+    {
+      "path": ".work/codex-review-09925/ci-status.json",
+      "sha256": "ca916f62222e873092216a9d0eb168004e3d05da69013a7e98ef8df9fdaafd65",
+      "bytes": 1054
+    },
+    {
+      "path": ".work/codex-review-09925/closure-probes.py",
+      "sha256": "5c9d1302a27f4a65ed9cf71391421b30c0e8a52b60c70b6df8b7ba0b02387ae7",
+      "bytes": 6059
+    },
+    {
+      "path": ".work/codex-review-09925/closure-results.json",
+      "sha256": "191576fb8b95e9818e550b13d0235e49ee9aff693cdc0ff99f543266d20e511d",
+      "bytes": 904698
+    },
+    {
+      "path": ".work/codex-review-09925/contracts.log",
+      "sha256": "6d3fd1c4d604ad89ee12e1ee1832dc855b0b1f07677a78424ad1b41a14335b8c",
+      "bytes": 707
+    },
+    {
+      "path": ".work/codex-review-09925/demonstrated_instability_then_block.html",
+      "sha256": "910fc8ce6b7fc75ebd1cbffbaeb9b9b4a5bc98b9986b204898194891a53a1922",
+      "bytes": 79984
+    },
+    {
+      "path": ".work/codex-review-09925/evidence-audit.json",
+      "sha256": "8a045f68e4a89a6e759a5d9f7bdc744564b7e485f3291eaac1d34f268563257f",
+      "bytes": 3356
+    },
+    {
+      "path": ".work/codex-review-09925/finalize-evidence.py",
+      "sha256": "e2c6aff1fe39d36cd7751f3c56eead191b68fec06e0898841d0bd8b5ee410ce7",
+      "bytes": 4360
+    },
+    {
+      "path": ".work/codex-review-09925/fully_evaluated_pass.html",
+      "sha256": "a20cfa11a8c606548a05fa5218fe06a2daebf1c7cc3565f9da6ee7be7a07219e",
+      "bytes": 78913
+    },
+    {
+      "path": ".work/codex-review-09925/javascript-tests.log",
+      "sha256": "0544af032bf61e4f5e7dfd93e832f660e5780a87bb13db893070cc8504bfa624",
+      "bytes": 13317
+    },
+    {
+      "path": ".work/codex-review-09925/method-c-conflict-report.html",
+      "sha256": "3427cb5ff87d7ac9402d7325f99de6751cacfc98a4367e46039868a16f9819d0",
+      "bytes": 74308
+    },
+    {
+      "path": ".work/codex-review-09925/ordinary-card.html",
+      "sha256": "4c43b160f10e8dbd4798c9806f955d7bd506609a51bfcc915900ca4e9ff7b939",
+      "bytes": 5881
+    },
+    {
+      "path": ".work/codex-review-09925/original-probes.py",
+      "sha256": "19a8ad8a313fd5a67fe9332fb5fb8399060367a508161c9104ea0086a3a94784",
+      "bytes": 6257
+    },
+    {
+      "path": ".work/codex-review-09925/original_inside_prefix.html",
+      "sha256": "089a70605a8b32e93a6c592e7511001218474c26b8d706c841fc7f46efaf71a2",
+      "bytes": 78983
+    },
+    {
+      "path": ".work/codex-review-09925/probe-results.json",
+      "sha256": "f99dcfae5cf1c6442f8f90ca839936e65e04f6d9010c716a9b27764e538bc1ef",
+      "bytes": 156751
+    },
+    {
+      "path": ".work/codex-review-09925/python-tests.log",
+      "sha256": "3c10564a0ac37661c6cb16ebba0dd61a57e2c807d98a5e4a13ef1024421080b2",
+      "bytes": 143304
+    },
+    {
+      "path": ".work/codex-review-09925/render-probe.mjs",
+      "sha256": "522e804cb710957ca52572216f9b6529ce30b0f6ee9842a043be13c7fd78b83f",
+      "bytes": 2313
+    },
+    {
+      "path": ".work/codex-review-09925/render-results.json",
+      "sha256": "f0af740f9fff64e8315fc9ffba57ec2fd51c9e8911a2ed6ca598881abf24f1d7",
+      "bytes": 1579
+    },
+    {
+      "path": ".work/codex-review-09925/wholly_blocked.html",
+      "sha256": "bc90693c7d163917fe7e4f36cad34a8f6c4a4954bd4f0a4d536b9b1daffc9c73",
+      "bytes": 63595
+    },
+    {
+      "path": ".work/codex-review-09925/workspace.json",
+      "sha256": "f7f0ecb99f4d20cc8b2b6df8a180818ea25919e1d3f504e23da128062e75d3da",
+      "bytes": 256
+    },
+    {
+      "path": "docs/CODEX_REVIEW_09925.md",
+      "sha256": "391b84248282f44ea52b9ecbf5e22b316ecf55bd6e3e3eb5af26b2e145fb1db3",
+      "bytes": 7285
+    },
+    {
+      "path": "docs/evidence/reviewfixes-09925.json",
+      "sha256": "70cd736ece39b0326c8f7255bd1d86f1ce4cec3a665cbb1cad852af8502cf4a2",
+      "bytes": 92599
+    }
+  ]
+}
