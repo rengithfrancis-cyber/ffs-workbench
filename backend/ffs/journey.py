@@ -52,6 +52,9 @@ def step_of(loc):
     if head == 'annex_9i':
         return 'material' if leaf == 'material_note' else 'loads'
     if head == 'method_c':
+        # 0.99.25 (Codex R-37, EDR-H64): K_SR is the elastic K of the secondary and residual stresses: it follows the residual step.
+        if leaf in ('k_sr', 'k_sr_source'):
+            return 'residual'
         return 'material' if leaf in ('modulus', 'poisson') else 'loads'
     if head == 'stress_profiles':
         return 'residual'

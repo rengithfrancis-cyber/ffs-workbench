@@ -6,7 +6,7 @@ import copy
 from .ffs.examples import ROUTES
 from .ffs.journey import step_of
 
-TEMPLATE_VERSION = '1.0.3'  # 1.0.3: Annex 9I and Method C follow their steps; Method C kept only with geometry, loads and material (0.99.24, R-33); 1.0.2: the Method B curve and the Method D J-R material data belong to the material step (0.99.13, Codex R-28); 1.0.1: nested rows cleared when their step is not kept (0.99.12, Codex R-24)
+TEMPLATE_VERSION = '1.0.4'  # 1.0.4: Method C K_SR follows the residual step (0.99.25, R-37); 1.0.3: Annex 9I and Method C follow their steps; Method C kept only with geometry, loads and material (0.99.24, R-33); 1.0.2: the Method B curve and the Method D J-R material data belong to the material step (0.99.13, Codex R-28); 1.0.1: nested rows cleared when their step is not kept (0.99.12, Codex R-24)
 KIND = 'assessment_template'
 CLEARABLE = ('geometry', 'loads', 'material', 'residual')
 

@@ -1,0 +1,193 @@
+{
+  "reviewer": "Codex, independent of Claude implementation",
+  "captured_at_utc": "2026-10-22T00:08:13.208780+00:00",
+  "commit": "649a153a7b30e82e51960ae54e927050b3a20b2f",
+  "application_version": "0.99.24",
+  "engine_version": "0.60.0",
+  "schema": 13,
+  "closed": [
+    "R-29",
+    "R-31",
+    "R-32",
+    "R-34",
+    "R-35",
+    "R-36"
+  ],
+  "partially_resolved_open": [
+    "R-30",
+    "R-33"
+  ],
+  "follow_up_findings": [
+    {
+      "id": "R-37",
+      "severity": "Medium",
+      "title": "Method C K_SR retained when residual template step excluded",
+      "related": "R-33"
+    },
+    {
+      "id": "R-38",
+      "severity": "High",
+      "title": "Truncated Method D series declared met",
+      "related": "R-30"
+    },
+    {
+      "id": "R-39",
+      "severity": "Medium",
+      "title": "Comparison FAD still presented as current in UI",
+      "related": "R-30"
+    }
+  ],
+  "independent_checks": {
+    "python": {
+      "run": 994,
+      "passed": 986,
+      "skipped": 5,
+      "failures": 2,
+      "errors": 1,
+      "status": "not_all_passed",
+      "limitation": "Three PDF-dependent nonpasses; no PDF produced locally."
+    },
+    "javascript": {
+      "passed": 62,
+      "initial_attempt": "missing isolated-archive Node dependency, corrected by NODE_PATH; initial log retained"
+    },
+    "api_contracts": {
+      "passed": 9
+    },
+    "closure_probes": "Original reproductions replayed; extended probes reproduced three follow-up findings.",
+    "ui": "Exact handlers and chart renderer in Node VM with DOM stubs; not full browser execution",
+    "postgresql": "Not independently rerun; established shared-memory restriction",
+    "pdf": "Byte production not independently verified"
+  },
+  "ci": {
+    "run": 39695469494,
+    "url": "https://github.com/rengithfrancis-cyber/ffs-workbench/actions/runs/39695469494",
+    "six_jobs": "success",
+    "publish_and_deploy": "skipped"
+  },
+  "author_evidence_audit": {
+    "manifest": "docs/evidence/reviewfixes-09924.json",
+    "snapshot_hashes_checked": 798,
+    "snapshot_mismatches": 0,
+    "pinned_runtime_script_test_web_mismatches": 0,
+    "log_totals_and_postgresql_hash": "corroborated; author-generated verification"
+  },
+  "preservation": "Launch-plan hash unchanged. No implementation edit, user database access, commit/push/tag/release/deployment.",
+  "artifacts": [
+    {
+      "path": ".work/codex-review-09924/Method-C-fails.html",
+      "sha256": "84a9ede3be063eb196a7de59379fc62cb5fa890b1b48cc6a0f9bc6f6c85fff7c",
+      "bytes": 73858
+    },
+    {
+      "path": ".work/codex-review-09924/Method-D-truncated.html",
+      "sha256": "05402389ccd3695a0aeaf275f8619146a09572982453f1432b24c183eecc0313",
+      "bytes": 78727
+    },
+    {
+      "path": ".work/codex-review-09924/Method-E-documented.html",
+      "sha256": "e18c06a6dac584f25d79f746656415536ea13f3deaae5e73f65400a879b9087a",
+      "bytes": 64467
+    },
+    {
+      "path": ".work/codex-review-09924/audit-evidence.py",
+      "sha256": "ea709fdc2c1539b734aa757bbc42c07a877f3174167e5c5922087722d0067600",
+      "bytes": 1917
+    },
+    {
+      "path": ".work/codex-review-09924/ci-status.json",
+      "sha256": "86b24f4ed7fb6a74f8e1aba04cfb15415ba7168e73405454b5ce6eeddcd82354",
+      "bytes": 1002
+    },
+    {
+      "path": ".work/codex-review-09924/closure-probes.py",
+      "sha256": "93a9ade59852f4a767d8ec1d3dc02e46b6e45a0bf29c4971c98c4704ceb8c2e5",
+      "bytes": 8216
+    },
+    {
+      "path": ".work/codex-review-09924/closure-results.json",
+      "sha256": "33d80334b734c0f8c754d0b2a4e35425587c9e5393b0772671e056b1f7bf3809",
+      "bytes": 443827
+    },
+    {
+      "path": ".work/codex-review-09924/comparison-card-result.json",
+      "sha256": "826e2a229c61335d51c8b7dd45bcd69a1866e1fece441c4c4dce460b20b12fcd",
+      "bytes": 193
+    },
+    {
+      "path": ".work/codex-review-09924/comparison-fad-card.html",
+      "sha256": "b057111790680cb61f898eef7648a539168d4deb25b3eecb2176ce726d3acc50",
+      "bytes": 5880
+    },
+    {
+      "path": ".work/codex-review-09924/contracts.log",
+      "sha256": "75db209dc4300f8ff0e87df0644a577e066d0de2ea98deaa0e922fe8cca5ee26",
+      "bytes": 707
+    },
+    {
+      "path": ".work/codex-review-09924/evidence-audit.json",
+      "sha256": "805b29d00721d660ec27a953dc2a60a9377a134f54c5d324ecc42d805e86f457",
+      "bytes": 3364
+    },
+    {
+      "path": ".work/codex-review-09924/finalize-evidence.py",
+      "sha256": "7587aa582e8573cefdee901372bac2205b553ee09c87dd708ef780250f33ee6e",
+      "bytes": 5120
+    },
+    {
+      "path": ".work/codex-review-09924/javascript-initial-missing-dependency.log",
+      "sha256": "db6b90431f5d5651829136b81116f2dd379a7d0e768cb3d9cc104db03d40e127",
+      "bytes": 14258
+    },
+    {
+      "path": ".work/codex-review-09924/javascript-tests.log",
+      "sha256": "ed2a2480279b35c9d143bea63aebf1e357767e12ffaaf7038b99339bdd9f0e27",
+      "bytes": 13305
+    },
+    {
+      "path": ".work/codex-review-09924/method-c-conflict-report.html",
+      "sha256": "038e1ba1f2f1a32fc2ac9df7841ea2826f478aac8d68ddf1a8864d2f6599b21a",
+      "bytes": 74308
+    },
+    {
+      "path": ".work/codex-review-09924/probe-results.json",
+      "sha256": "82ac65286408191cc1f9c491ea340b4f15dcf4ba56c852b54a9f7160091ab286",
+      "bytes": 156751
+    },
+    {
+      "path": ".work/codex-review-09924/probes.py",
+      "sha256": "1206689d006516e95d9422127d67d4f3cdcc57372827e51a8c0cb3cc9dc9eb64",
+      "bytes": 6257
+    },
+    {
+      "path": ".work/codex-review-09924/python-tests.log",
+      "sha256": "076a87381d6fccb9bf1849cfcc3fb6be194617b30939bac9d2dbc5aa5115741f",
+      "bytes": 142768
+    },
+    {
+      "path": ".work/codex-review-09924/ui-probe-results.json",
+      "sha256": "816af446ab8ba25d00301d11a29ef6ec339b31f748618297f2104bd1ab9c4c9e",
+      "bytes": 34303
+    },
+    {
+      "path": ".work/codex-review-09924/ui-probes.mjs",
+      "sha256": "e0f083005e9b9c24bbbdbfeeeb8753b9b1a35cbf1414df813ac900706c177d5c",
+      "bytes": 4426
+    },
+    {
+      "path": ".work/codex-review-09924/workspace.json",
+      "sha256": "b336e00c163426900c30aa03f8907e2c670e5b64e4c5f4a34406623bb2609a27",
+      "bytes": 256
+    },
+    {
+      "path": "docs/CODEX_REVIEW_09924.md",
+      "sha256": "11ca9b4501759fb10e1a2f82ad42b23ccd7dc5d1ab595a2fe943943f9be304e8",
+      "bytes": 12675
+    },
+    {
+      "path": "docs/evidence/reviewfixes-09924.json",
+      "sha256": "46039de72c193f70bac15ecd7184dd3221cc96cb727a163f52cd3b2d389cdeb5",
+      "bytes": 92037
+    }
+  ]
+}

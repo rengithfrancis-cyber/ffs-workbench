@@ -102,6 +102,12 @@ def tearing_block(request, result, calculate_fn):
     outcome, text = classify([p['inside'] for p in evaluated]) if evaluated else ('blocked', 'No assessment point could be evaluated.')
     if any(p.get('blocked') for p in points):
         text += ' The series stopped where the extended flaw left the solution domain: ' + points[-1]['blocked']
+        # 0.99.25 (Codex R-38, EDR-H64): an inside (or stable) prefix says nothing about the unassessed continuation; only a demonstrated
+        # instability stands. The requested series is incomplete otherwise.
+        if outcome in ('no_instability', 'stable_tearing'):
+            outcome = 'incomplete_series'
+            text = ('The requested crack extensions could not all be assessed: the points evaluated show no instability, but the series stopped '
+                    'before its end, so no conclusion is drawn for the requested extent. ' + text)
     stable = None
     if outcome == 'stable_tearing':
         stable = next(p['extension'] for p in evaluated if p['inside'])

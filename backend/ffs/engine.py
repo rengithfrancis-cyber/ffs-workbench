@@ -181,7 +181,7 @@ def level_outcome(request, result):
     if method == 'D' and result.get('ductile_tearing'):
         td = result['ductile_tearing']
         criterion = {'no_instability': 'met', 'stable_tearing': 'met', 'ductile_instability': 'not_met',
-                     'instability_after_tearing': 'not_met'}.get(td['outcome'], 'incomplete')
+                     'instability_after_tearing': 'not_met'}.get(td['outcome'], 'incomplete')     # incomplete_series, blocked → incomplete (R-38)
         text = {'met': f'Ductile tearing analysis: {td["outcome"].replace("_", " ")} — no ductile instability is predicted (Figure 9.20(b)); the Level 3 Method D numerical criterion is met.',
                 'not_met': f'Ductile tearing analysis: {td["outcome"].replace("_", " ")} — ductile instability is predicted; the Level 3 Method D numerical criterion is not met; {clause} lists the actions.',
                 'incomplete': 'The ductile tearing series could not be evaluated; the criterion is not evaluated.'}[criterion]
