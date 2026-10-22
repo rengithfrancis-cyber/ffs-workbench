@@ -65,7 +65,7 @@ class ModeTests(unittest.TestCase):
         guide = (ROOT/'docs/DEPLOYMENT.md').read_text()
         self.assertNotIn('"name":"FFS_ADMIN_PASSWORD","value"', guide.replace(' ', ''))
         self.assertNotIn('<temporary password>', guide)
-        bootstrap = (ROOT/'deploy/aws/admin_bootstrap.tf').read_text()
+        bootstrap = (ROOT/'deploy/aws/modules/stage/admin_bootstrap.tf').read_text()
         self.assertRegex(bootstrap, r'name = "FFS_ADMIN_PASSWORD", valueFrom = aws_secretsmanager_secret\.admin_bootstrap\[0\]\.arn')
         self.assertNotIn('aws_secretsmanager_secret_version', bootstrap)   # the value never enters Terraform state
         self.assertIn('recovery_window_in_days = 0', bootstrap)

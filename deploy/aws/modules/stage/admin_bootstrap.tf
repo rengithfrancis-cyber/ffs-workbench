@@ -34,7 +34,7 @@ resource "aws_ecs_task_definition" "admin_bootstrap" {
   }
   container_definitions = jsonencode([{
     name        = "admin-bootstrap"
-    image       = "${aws_ecr_repository.app.repository_url}:${var.image_tag}"
+    image       = "${var.ecr_repository_url}:${var.image_tag}"
     essential   = true
     command     = ["python", "scripts/create_admin.py", "--username", var.admin_bootstrap_username, "--display-name", var.admin_bootstrap_display_name]
     environment = [{ name = "FFS_DATABASE_URL", value = local.database_url }]
@@ -46,7 +46,7 @@ resource "aws_ecs_task_definition" "admin_bootstrap" {
       logDriver = "awslogs"
       options = {
         awslogs-group         = aws_cloudwatch_log_group.app.name
-        awslogs-region        = var.region
+        awslogs-region        = data.aws_region.current.name
         awslogs-stream-prefix = "admin-bootstrap"
       }
     }

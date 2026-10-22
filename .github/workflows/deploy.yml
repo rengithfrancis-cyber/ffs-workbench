@@ -1,0 +1,172 @@
+# Deployment pipeline (0.99.26, EDR-H65, docs/DEPLOYMENT.md#aws). Builds one immutable image per commit and promotes that same image
+# through the stages: beta → gamma → prod. It starts after CI succeeds on a push to main (or by hand, for a commit CI passed).
+#
+# Stages run only when listed in the repository variable DEPLOY_STAGES (e.g. "beta" now; "beta,gamma,prod" later) and each stage
+# needs the one before it, so gamma and prod can only receive an image the previous stage accepted. Each stage job runs in the
+# GitHub environment of the same name: its AWS role trusts only that environment, and "prod" must be configured with required
+# reviewers so a person approves every production deployment. Nothing here creates infrastructure; that is Terraform's job.
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Full commit SHA on main to (re)deploy, e.g. to roll back. CI must have passed for it.
+        required: true
+
+permissions:
+  contents: read
+
+# One deployment at a time and never cancelled midway; a newer pending run replaces an older pending one.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  image:
+    name: Build image once
+    if: >-
+      vars.AWS_BUILD_ROLE_ARN != '' && (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+      image: ${{ steps.push.outputs.image }}
+      app_version: ${{ steps.version.outputs.app_version }}
+    steps:
+      - id: commit
+        name: Commit to deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event_name == 'workflow_dispatch' && inputs.sha || github.event.workflow_run.head_sha }}
+        run: |
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::A full 40-character commit SHA is required."; exit 1; }
+          # A hand-started run may only deploy a commit whose CI push run on main succeeded.
+          ok=$(gh run list -R "$GITHUB_REPOSITORY" --workflow ci.yml --commit "$SHA" --branch main --event push --json conclusion --jq '[.[] | select(.conclusion == "success")] | length')
+          [ "$ok" -gt 0 ] || { echo "::error::CI has not succeeded on main for $SHA."; exit 1; }
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.commit.outputs.sha }}
+      - id: version
+        name: Application version
+        run: |
+          v=$(sed -n "s/^APP_VERSION = '\(.*\)'$/\1/p" backend/app.py)
+          [ -n "$v" ] || { echo "::error::APP_VERSION not found."; exit 1; }
+          echo "app_version=$v" >> "$GITHUB_OUTPUT"
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_BUILD_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - id: push
+        name: Push the image unless this commit's image already exists
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+          REPOSITORY: ${{ vars.AWS_ECR_REPOSITORY }}
+          SHA: ${{ steps.commit.outputs.sha }}
+        run: |
+          tag="sha-${SHA:0:12}"
+          image="$REGISTRY/$REPOSITORY:$tag"
+          if aws ecr describe-images --repository-name "$REPOSITORY" --image-ids imageTag="$tag" > /dev/null 2>&1; then
+            echo "Image $tag already exists (tags are immutable); promoting it unchanged."
+          else
+            docker build --label org.opencontainers.image.revision="$SHA" -t "$image" .
+            docker push "$image"
+          fi
+          echo "image=$image" >> "$GITHUB_OUTPUT"
+
+  beta:
+    name: Deploy to beta
+    needs: image
+    if: contains(format(',{0},', vars.DEPLOY_STAGES), ',beta,')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    environment:
+      name: beta
+      url: ${{ vars.APP_URL }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.image.outputs.sha }}
+      - uses: ./.github/actions/deploy-stage
+        with:
+          image: ${{ needs.image.outputs.image }}
+          app-version: ${{ needs.image.outputs.app_version }}
+          role-arn: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          region: ${{ vars.AWS_REGION }}
+          cluster: ${{ vars.AWS_ECS_CLUSTER }}
+          service: ${{ vars.AWS_ECS_SERVICE }}
+          task-family: ${{ vars.AWS_TASK_FAMILY }}
+          url: ${{ vars.APP_URL }}
+          edge-sign-in: ${{ vars.EDGE_SIGN_IN }}
+
+  gamma:
+    name: Deploy to gamma
+    needs: [image, beta]
+    if: contains(format(',{0},', vars.DEPLOY_STAGES), ',gamma,')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    environment:
+      name: gamma
+      url: ${{ vars.APP_URL }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.image.outputs.sha }}
+      - uses: ./.github/actions/deploy-stage
+        with:
+          image: ${{ needs.image.outputs.image }}
+          app-version: ${{ needs.image.outputs.app_version }}
+          role-arn: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          region: ${{ vars.AWS_REGION }}
+          cluster: ${{ vars.AWS_ECS_CLUSTER }}
+          service: ${{ vars.AWS_ECS_SERVICE }}
+          task-family: ${{ vars.AWS_TASK_FAMILY }}
+          url: ${{ vars.APP_URL }}
+          edge-sign-in: ${{ vars.EDGE_SIGN_IN }}
+
+  prod:
+    name: Deploy to prod (approval required)
+    needs: [image, gamma]
+    if: contains(format(',{0},', vars.DEPLOY_STAGES), ',prod,')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    environment:
+      name: prod
+      url: ${{ vars.APP_URL }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.image.outputs.sha }}
+      - uses: ./.github/actions/deploy-stage
+        with:
+          image: ${{ needs.image.outputs.image }}
+          app-version: ${{ needs.image.outputs.app_version }}
+          role-arn: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          region: ${{ vars.AWS_REGION }}
+          cluster: ${{ vars.AWS_ECS_CLUSTER }}
+          service: ${{ vars.AWS_ECS_SERVICE }}
+          task-family: ${{ vars.AWS_TASK_FAMILY }}
+          url: ${{ vars.APP_URL }}
+          edge-sign-in: ${{ vars.EDGE_SIGN_IN }}

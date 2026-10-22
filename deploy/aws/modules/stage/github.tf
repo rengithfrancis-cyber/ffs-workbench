@@ -1,5 +1,6 @@
-# GitHub Actions deploys with short-lived credentials (OIDC); no AWS keys are stored in GitHub. Only version tags of
-# github_repository may assume the role, and it can only push this image and update this service.
+# The pipeline deploys with short-lived credentials (OIDC); no AWS keys are stored in GitHub. Only jobs running in this stage's
+# GitHub environment (repo:<owner/name>:environment:<stage>) may assume this role, and it can only register task definitions and
+# update this stage's service. Images are pushed by the shared build role (deploy/aws/shared), never by a stage role.
 resource "aws_iam_openid_connect_provider" "github" {
   count           = var.create_github_oidc_provider ? 1 : 0
   url             = "https://token.actions.githubusercontent.com"
@@ -24,9 +25,9 @@ data "aws_iam_policy_document" "github_assume" {
       values   = ["sts.amazonaws.com"]
     }
     condition {
-      test     = "StringLike"
+      test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repository}:ref:refs/tags/v*"]
+      values   = ["repo:${var.github_repository}:environment:${var.environment}"]
     }
   }
 }
@@ -40,10 +41,6 @@ resource "aws_iam_role_policy" "github_deploy" {
   name = "deploy"
   role = aws_iam_role.github_deploy.id
   policy = jsonencode({ Version = "2012-10-17", Statement = [
-    { Effect = "Allow", Action = ["ecr:GetAuthorizationToken"], Resource = "*" },
-    { Effect = "Allow", Resource = aws_ecr_repository.app.arn, Action = [
-      "ecr:BatchCheckLayerAvailability", "ecr:BatchGetImage", "ecr:CompleteLayerUpload", "ecr:GetDownloadUrlForLayer",
-    "ecr:InitiateLayerUpload", "ecr:PutImage", "ecr:UploadLayerPart"] },
     { Effect = "Allow", Action = ["ecs:DescribeTaskDefinition", "ecs:RegisterTaskDefinition"], Resource = "*" },
     { Effect = "Allow", Action = ["ecs:UpdateService", "ecs:DescribeServices"], Resource = aws_ecs_service.app.id },
     { Effect = "Allow", Action = ["iam:PassRole"], Resource = [aws_iam_role.execution.arn, aws_iam_role.task.arn] },

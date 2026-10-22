@@ -1,0 +1,63 @@
+variable "region" {
+  description = "AWS region, e.g. us-east-2."
+  type        = string
+}
+
+variable "domain_name" {
+  description = "Host name users open for this stage, e.g. beta.ffs.example.com."
+  type        = string
+}
+
+variable "route53_zone_id" {
+  description = "Route 53 hosted zone for domain_name; empty to supply certificate_arn and create DNS yourself."
+  type        = string
+  default     = ""
+}
+
+variable "certificate_arn" {
+  description = "An issued ACM certificate for domain_name when route53_zone_id is empty."
+  type        = string
+  default     = ""
+}
+
+variable "ecr_repository_url" {
+  description = "deploy/aws/shared output ecr_repository_url."
+  type        = string
+}
+
+variable "image_tag" {
+  description = "sha-<12 hex> tag of an image the pipeline has pushed; used for the first deployment only."
+  type        = string
+}
+
+variable "github_repository" {
+  type    = string
+  default = "rengithfrancis-cyber/ffs-workbench"
+}
+
+variable "create_github_oidc_provider" {
+  description = "True only when this stage is alone in its AWS account (deploy/aws/shared creates the provider otherwise)."
+  type        = bool
+  default     = false
+}
+
+variable "alarm_email" {
+  type    = string
+  default = ""
+}
+
+variable "admin_bootstrap" {
+  description = "First-administrator task (docs/DEPLOYMENT.md); turn off again after the first sign-in."
+  type        = bool
+  default     = false
+}
+
+variable "admin_bootstrap_username" {
+  type    = string
+  default = "admin"
+}
+
+variable "admin_bootstrap_display_name" {
+  type    = string
+  default = "Workspace administrator"
+}

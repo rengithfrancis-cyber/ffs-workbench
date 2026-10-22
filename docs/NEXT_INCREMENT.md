@@ -12,7 +12,9 @@
 
 **Annex coverage first — owner decision 19 October 2026:** cover Annexes 9A–9F before the platform increments. The sequence is [ANNEX_COVERAGE_PLAN.md](ANNEX_COVERAGE_PLAN.md) (0.98.3 Annex 9E … 0.98.17 Annex 9A validation records); the platform sequence (PE decisions and study/tool-run flags, administrator role, project membership, single sign-in, issuance) resumes at 0.99.0. Defects and Codex findings are still fixed as they arrive.
 
-**Latest frozen implementation — 0.99.25:** fixes for Codex closure follow-ups R-37–R-39 ([REVIEW_FIXES_09925_INCREMENT.md](REVIEW_FIXES_09925_INCREMENT.md), EDR-H64); engine 0.61.0, inventory 2.0.22. R-37–R-39 closed by Codex against 1794939 ([CODEX_REVIEW_09925.md](CODEX_REVIEW_09925.md)): **all findings R-29–R-39 are closed**, no new findings. Open: PE qualification and decisions (EDR-H53–H64, 9.4.3.1, EDR-C123).
+**Latest frozen implementation — 0.99.26:** staged deployment pipeline ([STAGED_DEPLOYMENT_09926_INCREMENT.md](STAGED_DEPLOYMENT_09926_INCREMENT.md), EDR-H65); inventory 2.0.23, engine unchanged. Next: the owner's stand-up prerequisites (domain, state bucket, GitHub settings), then beta replaces `ffs-pe-eval` ([DEPLOYMENT.md](DEPLOYMENT.md#replacing-ffs-pe-eval)); Codex review ([CODEX_REVIEW_REQUEST_09926.md](CODEX_REVIEW_REQUEST_09926.md)).
+
+**0.99.25:** fixes for Codex closure follow-ups R-37–R-39 ([REVIEW_FIXES_09925_INCREMENT.md](REVIEW_FIXES_09925_INCREMENT.md), EDR-H64); engine 0.61.0, inventory 2.0.22. R-37–R-39 closed by Codex against 1794939 ([CODEX_REVIEW_09925.md](CODEX_REVIEW_09925.md)): **all findings R-29–R-39 are closed**, no new findings. Open: PE qualification and decisions (EDR-H53–H64, 9.4.3.1, EDR-C123).
 
 **0.99.24:** fixes for Codex review findings R-29–R-36 ([REVIEW_FIXES_09924_INCREMENT.md](REVIEW_FIXES_09924_INCREMENT.md), EDR-H63); engine 0.60.0, inventory 2.0.21. Codex closure ([CODEX_REVIEW_09924.md](CODEX_REVIEW_09924.md)): six closed; R-30/R-33 partially resolved, follow-ups R-37–R-39 fixed in 0.99.25.
 

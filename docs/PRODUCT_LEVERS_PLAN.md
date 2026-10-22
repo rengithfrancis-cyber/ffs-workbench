@@ -80,6 +80,7 @@ register, full verification and a frozen manifest. Versions are targets; an incr
 | 0.99.23 | STEPs 8/9 and the solution families | **Delivered** ([PART9_PARTIAL_SOLUTIONS_09923_INCREMENT.md](PART9_PARTIAL_SOLUTIONS_09923_INCREMENT.md)): negative K set to zero per 9.4.3.2; families reconciled; Part 9 completion plan delivered (EDR-H62). |
 | 0.99.24 | Codex review fixes R-29–R-36 | **Delivered** ([REVIEW_FIXES_09924_INCREMENT.md](REVIEW_FIXES_09924_INCREMENT.md)) (EDR-H63). |
 | 0.99.25 | Codex closure follow-ups R-37–R-39 | **Delivered** ([REVIEW_FIXES_09925_INCREMENT.md](REVIEW_FIXES_09925_INCREMENT.md)) (EDR-H64). |
+| 0.99.26 | Staged deployment pipeline (beta → gamma → prod; beta only stood up) | **Delivered** ([STAGED_DEPLOYMENT_09926_INCREMENT.md](STAGED_DEPLOYMENT_09926_INCREMENT.md)) (EDR-H65). |
 | 0.98.13 | Annex 9D I: applicability, data, heat input, modifying factors, girth and seam welds | **Delivered** ([ANNEX9D1_09813_INCREMENT.md](ANNEX9D1_09813_INCREMENT.md)): eleventh increment of the annex coverage plan. |
 | 0.98.12 | Weight functions (9B.14) | **Delivered** ([WEIGHTFN_09812_INCREMENT.md](WEIGHTFN_09812_INCREMENT.md)): tenth increment of the annex coverage plan; 9B.14.4 partial pending source review (EDR-C123). |
 | 0.98.11 | Nozzles, rings, bars and bolts, fillet welds, elbows, sleeves, clad (9B.7–9B.13, 9C.7–9C.13) | **Delivered** ([ATTACHMENTS_09811_INCREMENT.md](ATTACHMENTS_09811_INCREMENT.md)): ninth increment of the annex coverage plan. |

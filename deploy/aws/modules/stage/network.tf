@@ -5,10 +5,13 @@ data "aws_availability_zones" "available" {
 locals {
   name = "ffs-${var.environment}"
   azs  = slice(data.aws_availability_zones.available.names, 0, 2)
+  # Without a NAT gateway the tasks sit in the public subnets with a public address for outbound calls (ECR, Secrets Manager,
+  # CloudWatch); the app security group still admits only the load balancer. The database always stays in the private subnets.
+  task_subnets = var.nat_gateway ? aws_subnet.private[*].id : aws_subnet.public[*].id
 }
 
 resource "aws_vpc" "main" {
-  cidr_block           = "10.40.0.0/16"
+  cidr_block           = var.vpc_cidr
   enable_dns_hostnames = true
   enable_dns_support   = true
   tags                 = { Name = local.name }
@@ -37,13 +40,15 @@ resource "aws_subnet" "private" {
 }
 
 resource "aws_eip" "nat" {
+  count  = var.nat_gateway ? 1 : 0
   domain = "vpc"
   tags   = { Name = "${local.name}-nat" }
 }
 
-# One NAT gateway lets the private tasks reach ECR, Secrets Manager and CloudWatch.
+# With nat_gateway, one NAT gateway lets the private tasks reach ECR, Secrets Manager and CloudWatch.
 resource "aws_nat_gateway" "main" {
-  allocation_id = aws_eip.nat.id
+  count         = var.nat_gateway ? 1 : 0
+  allocation_id = aws_eip.nat[0].id
   subnet_id     = aws_subnet.public[0].id
   tags          = { Name = local.name }
   depends_on    = [aws_internet_gateway.main]
@@ -60,9 +65,12 @@ resource "aws_route_table" "public" {
 
 resource "aws_route_table" "private" {
   vpc_id = aws_vpc.main.id
-  route {
-    cidr_block     = "0.0.0.0/0"
-    nat_gateway_id = aws_nat_gateway.main.id
+  dynamic "route" {
+    for_each = var.nat_gateway ? [1] : []
+    content {
+      cidr_block     = "0.0.0.0/0"
+      nat_gateway_id = aws_nat_gateway.main[0].id
+    }
   }
   tags = { Name = "${local.name}-private" }
 }

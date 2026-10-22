@@ -1,28 +1,8 @@
 data "aws_caller_identity" "current" {}
 
-resource "aws_ecr_repository" "app" {
-  name                 = "ffs-workbench"
-  image_tag_mutability = "IMMUTABLE"
-  image_scanning_configuration {
-    scan_on_push = true
-  }
-  encryption_configuration {
-    encryption_type = "AES256"
-  }
-}
-
-resource "aws_ecr_lifecycle_policy" "app" {
-  repository = aws_ecr_repository.app.name
-  policy = jsonencode({ rules = [{
-    rulePriority = 1, description = "Keep the last 30 images",
-    selection    = { tagStatus = "any", countType = "imageCountMoreThan", countNumber = 30 },
-    action       = { type = "expire" }
-  }] })
-}
-
 resource "aws_cloudwatch_log_group" "app" {
   name              = "/ecs/${local.name}"
-  retention_in_days = 90
+  retention_in_days = var.log_retention_days
 }
 
 data "aws_iam_policy_document" "ecs_tasks_assume" {
@@ -85,7 +65,7 @@ resource "aws_ecs_task_definition" "app" {
   }
   container_definitions = jsonencode([{
     name         = "app"
-    image        = "${aws_ecr_repository.app.repository_url}:${var.image_tag}"
+    image        = "${var.ecr_repository_url}:${var.image_tag}"
     essential    = true
     portMappings = [{ containerPort = 8787, protocol = "tcp" }]
     environment = [
@@ -101,7 +81,7 @@ resource "aws_ecs_task_definition" "app" {
       logDriver = "awslogs"
       options = {
         awslogs-group         = aws_cloudwatch_log_group.app.name
-        awslogs-region        = var.region
+        awslogs-region        = data.aws_region.current.name
         awslogs-stream-prefix = "app"
       }
     }
@@ -123,16 +103,16 @@ resource "aws_ecs_service" "app" {
     rollback = true
   }
   network_configuration {
-    subnets          = aws_subnet.private[*].id
+    subnets          = local.task_subnets
     security_groups  = [aws_security_group.app.id]
-    assign_public_ip = false
+    assign_public_ip = !var.nat_gateway
   }
   load_balancer {
     target_group_arn = aws_lb_target_group.app.arn
     container_name   = "app"
     container_port   = 8787
   }
-  # CI deploys new task definition revisions on version tags; Terraform does not roll them back.
+  # The deploy pipeline (.github/workflows/deploy.yml) registers new task definition revisions; Terraform does not roll them back.
   lifecycle {
     ignore_changes = [task_definition, desired_count]
   }

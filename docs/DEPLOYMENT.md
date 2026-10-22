@@ -1,6 +1,6 @@
 # Deployment — PostgreSQL, production container, AWS and CI
 
-Application 0.93.1. **Production target chosen by the owner (2026-10-18): AWS** ([§ AWS](#aws)); the Docker Compose stack
+Application 0.99.26. **Production target chosen by the owner (2026-10-18): AWS**, deployed through beta → gamma → prod stages ([§ AWS](#aws)); the Docker Compose stack
 remains for a single Linux host or a test environment. The application runs in two configurations from the same code:
 
 | | Local workbench (default) | Production |
@@ -54,40 +54,70 @@ start and refuses a database whose schema is newer than it supports; it never al
 
 ## AWS
 
-`deploy/aws/` is Terraform for the production environment (EDR-H29):
+`deploy/aws/` is Terraform for a staged deployment (EDR-H29; stages since 0.99.26, EDR-H65), and `.github/workflows/deploy.yml`
+is the pipeline that promotes one image through the stages:
 
-| Part | AWS service |
-|---|---|
-| Network | A VPC across two availability zones: public subnets for the load balancer only; private subnets for the tasks and the database; one NAT gateway |
-| HTTPS | Application Load Balancer with an ACM certificate (TLS 1.2/1.3), HTTP redirected to HTTPS; only `domain_name` is forwarded, any other host gets 404 |
-| Application | ECS Fargate service (2 tasks by default, CPU auto-scaling to 4; 1 vCPU / 2 GB each), image in ECR (immutable tags, scanned on push), rolling deployments that roll back automatically when the new tasks fail `/api/ready` |
-| Database | RDS PostgreSQL 16: private, encrypted, TLS required, Multi-AZ (default), 14 days of automated backups with point-in-time restore, deletion protection, final snapshot |
-| Secrets | The database password is generated and held by RDS in Secrets Manager and reaches the tasks only as `FFS_DATABASE_PASSWORD`; nothing secret is in Terraform, the image or GitHub |
-| Operations | Logs in CloudWatch (90 days), alarms for unhealthy tasks, server errors, database CPU and free storage (email via SNS) |
-| Deployment | GitHub Actions assumes an AWS role through OIDC (no stored keys); only version tags of this repository may deploy, and the role can only push this image and update this service |
+| Directory | What it is | State |
+|---|---|---|
+| `deploy/aws/shared/` | The image repository (ECR, immutable tags, scanned on push), the GitHub Actions OIDC trust and the build role that only pipeline runs on `main` may assume | `ffs-workbench/shared.tfstate` |
+| `deploy/aws/modules/stage/` | One stage: network, database, ECS service, load balancer, optional Cognito sign-in, alarms and the stage's deploy role. Tested offline by `terraform test` (mock provider) | — |
+| `deploy/aws/stages/beta`, `gamma`, `prod` | Roots calling the module with each stage's sizing (`main.tf`); `versions.tf`, `variables.tf` and `outputs.tf` are identical in all three | `ffs-workbench/<stage>.tfstate` |
 
-Rough monthly cost at the defaults (us-east-1, on-demand, before free tier or savings plans): Fargate 2 tasks ≈ $72, RDS
-db.t4g.small Multi-AZ ≈ $55 plus storage, load balancer ≈ $20, NAT gateway ≈ $35, logs/secrets/ECR a few dollars — **about $190
-a month**; single-AZ database (`db_multi_az = false`) saves about $27. Check the AWS pricing calculator for your region.
+**Pipeline.** After CI succeeds on a push to `main`, the Deploy workflow builds the image **once** (tag `sha-<12 hex>`, pushed by
+the shared build role) and promotes that same image: **beta → gamma → prod**. Each stage job runs in the GitHub environment of the
+same name; the stage's AWS role trusts only that environment, so beta's credentials cannot touch prod. A stage job registers a
+task definition revision with the image, rolls the service (the ECS circuit breaker rolls back tasks that fail `/api/ready`),
+confirms the service runs exactly that image, and checks the edge (`scripts/smoke_deployment.py`). A stage runs only when it is
+listed in the repository variable `DEPLOY_STAGES`, and gamma and prod each need the previous stage to have succeeded in the same
+run. Configure the **prod** environment with required reviewers so a person approves every production deployment. Version tags
+(`v*`) still publish the image to GitHub Container Registry as release markers; they no longer deploy to AWS.
 
-### First deployment
+| Stage | Shape | Rough cost (us-east-2, on-demand) |
+|---|---|---|
+| beta | 1 task (1 vCPU / 2 GB), no NAT gateway (tasks in public subnets, inbound only from the load balancer), `db.t4g.micro` single-zone, 1-day backups, Cognito sign-in with MFA in front. Mirrors the hand-built `ffs-pe-eval` environment it replaces | about $75–90 a month plus storage, logs and transfer |
+| gamma | Prod-shaped: 2 tasks across two zones (scaling to 4), NAT gateway, `db.t4g.small` single-zone, 7-day backups, Cognito sign-in | about $150 a month |
+| prod | 2 tasks (scaling to 4), NAT gateway, `db.t4g.small` **Multi-AZ**, 14-day backups, Cognito sign-in until the firm-access decisions P-1–P-4 settle how accounts work | about $190 a month |
 
-What you need: an AWS account, an administrator (or equivalent) profile for the AWS CLI, Terraform 1.6 or later, a domain name
-(ideally a Route 53 hosted zone; otherwise an issued ACM certificate in the same region), and Docker to push the first image.
+Common to every stage: HTTPS only (ACM certificate, TLS 1.2/1.3, HTTP redirected), only `domain_name` is forwarded (any other host
+gets 404); RDS PostgreSQL 16, private, encrypted, TLS required, deletion protection and a final snapshot; the database password
+is generated by RDS in Secrets Manager and reaches the tasks only as `FFS_DATABASE_PASSWORD` (nothing secret in Terraform, the
+image or GitHub); CloudWatch logs and alarms for unhealthy tasks, server errors, database CPU and free storage (email via SNS).
 
-1. `cd deploy/aws && cp terraform.tfvars.example terraform.tfvars` and set `region`, `domain_name`, `route53_zone_id` (or
-   `certificate_arn`) and `alarm_email`. Optionally configure the S3 state backend in `versions.tf` first.
-2. Create the image repository first: `terraform init && terraform apply -target=aws_ecr_repository.app`.
-3. Push the first image (tag = the version in `image_tag`):
+**Current decision (owner, 22 October 2026):** build the whole pipeline but stand up **beta only**, replacing `ffs-pe-eval`;
+gamma and prod wait for PE qualification and the firm-access decisions. The Cognito sign-in is an outer gate: the application's own
+accounts still apply behind it.
+
+### One-time setup
+
+What you need: an AWS account, an administrator profile for the AWS CLI (or AWS CloudShell), Terraform 1.6 or later, and a domain
+name for the stages (ideally a Route 53 hosted zone; otherwise an issued ACM certificate in the same region). The load balancer
+needs a certificate for a name you control; it cannot use AWS's own load-balancer address.
+
+1. **State bucket** (once per account; any unique name):
    ```bash
-   aws ecr get-login-password --region <region> | docker login --username AWS --password-stdin <account>.dkr.ecr.<region>.amazonaws.com
-   docker build --platform linux/amd64 -t <ecr_repository_url>:0.93.1 . && docker push <ecr_repository_url>:0.93.1
+   aws s3api create-bucket --bucket <state-bucket> --region <region> --create-bucket-configuration LocationConstraint=<region>
+   aws s3api put-bucket-versioning --bucket <state-bucket> --versioning-configuration Status=Enabled
+   aws s3api put-public-access-block --bucket <state-bucket> --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
    ```
-4. `terraform apply` (about 15 minutes; RDS Multi-AZ is the slowest part). Without Route 53, point your DNS at the
-   `load_balancer_dns_name` output.
-5. Create the first administrator with a one-off task (the service answers nothing but sign-in until then). The password reaches
-   the task only as a Secrets Manager reference (0.97.2, review R-03); never put it in a task override, a command-line argument or
-   a committed file, where it would be kept in the task details, CloudTrail or the shell history.
+   (Omit `--create-bucket-configuration` in us-east-1.)
+2. **Shared layer:** `cd deploy/aws/shared`, copy `terraform.tfvars.example` to `terraform.tfvars` and `backend.hcl.example` to
+   `backend.hcl` and fill both in, then `terraform init -backend-config=backend.hcl && terraform apply`.
+3. Copy the `github_repository_variables` output into the repository's Actions **variables** (Settings → Secrets and variables →
+   Actions → Variables): `AWS_REGION`, `AWS_BUILD_ROLE_ARN`, `AWS_ECR_REPOSITORY`. Leave `DEPLOY_STAGES` unset for now.
+4. **First image:** from now on every green `main` build pushes `sha-<12 hex>` to ECR (the stage jobs are skipped while
+   `DEPLOY_STAGES` is empty). To build one at once, run the Deploy workflow by hand (Actions → Deploy → Run workflow) with the full
+   SHA of a `main` commit whose CI passed. Note the tag from the run's "Build image once" job.
+
+### Standing up a stage (beta first)
+
+1. `cd deploy/aws/stages/beta`; copy and fill `terraform.tfvars.example` (`image_tag` = the tag from step 4 above,
+   `ecr_repository_url` = the shared output) and `backend.hcl.example`; `terraform init -backend-config=backend.hcl`.
+2. `terraform apply` (about 10–15 minutes). Without Route 53, point your DNS at the `load_balancer_dns_name` output.
+3. **Invite the people who may reach the stage** in the Cognito user pool (`cognito_user_pool_id` output; console → Cognito →
+   Users → Create user, with an email invitation). Self-registration is off and every user must set up an authenticator (TOTP MFA).
+4. Create the first application administrator with a one-off task (the application answers nothing but sign-in until then). The
+   password reaches the task only as a Secrets Manager reference (0.97.2, review R-03); never put it in a task override, a
+   command-line argument or a committed file, where it would be kept in the task details, CloudTrail or the shell history.
    1. In `terraform.tfvars` set `admin_bootstrap = true`, `admin_bootstrap_username` and `admin_bootstrap_display_name`, then
       `terraform apply`. This adds an empty secret, read access to it for the execution role only, and a one-off task definition.
    2. Put a generated password into the secret (it is never typed, so it is not in the shell history):
@@ -95,48 +125,85 @@ What you need: an AWS account, an administrator (or equivalent) profile for the 
       aws secretsmanager put-secret-value --secret-id <admin_bootstrap.secret_arn> --secret-string "$(openssl rand -base64 24)"
       ```
    3. Run the task once (no overrides) and wait for it to stop; its log (stream prefix `admin-bootstrap`) names the account, never
-      the password:
+      the password. Subnets, security group and public-address setting come from the `migration_task` output:
       ```bash
       aws ecs run-task --cluster <cluster> --task-definition <admin_bootstrap.task_definition> --launch-type FARGATE \
-        --network-configuration "awsvpcConfiguration={subnets=[<private subnets>],securityGroups=[<security_group>]}"
+        --network-configuration "awsvpcConfiguration={subnets=[<subnets>],securityGroups=[<security_group>],assignPublicIp=<assign_public_ip>}"
       ```
    4. Read the password once (`aws secretsmanager get-secret-value --secret-id <arn> --query SecretString --output text`), sign
       in and change it at once (Verification & administration → Accounts → Change your password).
    5. Set `admin_bootstrap = false` and `terraform apply`: the secret is deleted without a recovery window, with its permission and
       the task definition. Then add the other accounts and set the workspace policy.
-6. Enable automatic deployments: copy the `github_variables` output into the repository's Actions **variables** (Settings →
-   Secrets and variables → Actions → Variables). From then on, `git tag v0.93.2 && git push origin v0.93.2` runs every check and,
-   if all pass, builds the image, pushes it to ECR and rolls it out.
+5. **Connect the pipeline:** create the GitHub environment `beta` (Settings → Environments) and set the stage's
+   `github_environment_variables` output as that environment's variables (`AWS_REGION`, `AWS_DEPLOY_ROLE_ARN`, `AWS_ECS_CLUSTER`,
+   `AWS_ECS_SERVICE`, `AWS_TASK_FAMILY`, `APP_URL`, `EDGE_SIGN_IN`). Then set the repository variable `DEPLOY_STAGES` to `beta`.
+   The next green `main` build deploys to beta automatically.
+
+Gamma and prod are stood up the same way, later, from their own directories. Before adding `prod` to `DEPLOY_STAGES` (for example
+`beta,gamma,prod`), give the `prod` GitHub environment **required reviewers** and restrict it to the `main` branch.
+
+### Replacing ffs-pe-eval
+
+`ffs-pe-eval` (us-east-2) was built by hand for the PE evaluation (docs/PE_EVALUATION_LAUNCH_PLAN.md): ECS Express mode, one task,
+`db.t4g.micro`, no NAT gateway, Cognito with MFA in front. On 22 October 2026 Codex upgraded it to application 0.99.25; its
+PostgreSQL database then held **nine saved assessments** (immutable records) and the evaluation accounts. Beta reproduces the shape
+from Terraform; the records must be carried across, not recreated. To switch over:
+
+1. Stand up beta as above, in the same account and region, but **skip the first-administrator step**: the copied database brings
+   its accounts with it (and `create_admin.py` refuses a workspace that already has one). Both environments run for a few days,
+   so expect roughly double the evaluation cost for that period.
+2. Freeze `ffs-pe-eval` for writes (tell the users; scale the service to zero tasks once the copy starts) and take a final RDS
+   snapshot.
+3. Copy the database logically into beta's still-empty database: `pg_dump` (custom format) from `ffs-pe-eval`'s database, then
+   `pg_restore --clean --if-exists --no-owner` into beta's — the sanctioned way to move append-only records
+   ([§ Backup and restore](#backup-and-restore)). The two databases are in different VPCs, so run one one-off task in each,
+   exchanging the dump through a private S3 object with short-lived presigned links, and delete the object afterwards.
+4. Verify before anyone uses beta: the same schema version, equal row counts per table, and identical SHA-256 fingerprints of every
+   assessment record on both sides (the check used for the 0.99.25 upgrade). Then repeat the launch plan's hosted acceptance checks
+   against beta's deployed image.
+5. Invite the evaluation users to beta's Cognito user pool (Cognito users and their authenticators cannot be copied; each person
+   sets up MFA again) and send them beta's address, which replaces the Express address.
+6. Only after the owner confirms beta, delete `ffs-pe-eval`: the Express service, its load balancer and target groups, its user
+   pool, the database (its final snapshot is kept), the ECR repository `ffs-pe-eval/workbench`, its alarms, roles and log group.
+   The budget alerts and the `ffs-pe-eval-alerts` SNS topic can be kept and pointed at beta's alarms.
+
+### Rollback
+
+A failed rollout rolls itself back (ECS circuit breaker) and the stage job fails, so later stages are not touched. To return a stage
+to an earlier version, run the Deploy workflow by hand with that earlier commit's SHA (its image is still in ECR; the repository
+keeps the last 60). It promotes through the stages again, with the prod approval. In an emergency, `aws ecs update-service
+--task-definition <family>:<earlier revision>` rolls one stage back at once.
 
 ### Moving the local workspace to AWS
 
 Optional — the local workspace holds one test project. Upload the file to a private S3 bucket, then run the copy once as a task
-inside the VPC with a short-lived download link:
+inside the stage's VPC with a short-lived download link:
 
 ```bash
 aws s3 cp data/workbench.sqlite s3://<bucket>/workbench.sqlite
 url=$(aws s3 presign s3://<bucket>/workbench.sqlite --expires-in 900)
 aws ecs run-task --cluster <cluster> --task-definition <task_definition> --launch-type FARGATE \
-  --network-configuration "awsvpcConfiguration={subnets=[<private subnets>],securityGroups=[<security_group>]}" \
+  --network-configuration "awsvpcConfiguration={subnets=[<subnets>],securityGroups=[<security_group>],assignPublicIp=<assign_public_ip>}" \
   --overrides '{"containerOverrides":[{"name":"app","command":["python","scripts/migrate_sqlite_to_postgres.py","--source","'"$url"'","--target","environment"]}]}'
 ```
 
-Values come from the `migration_task` output. `--target environment` uses the task's own database settings (the URL plus the
-password from Secrets Manager). The task's CloudWatch log shows the per-table report. The target must still be empty, so run it
-before anyone signs in, and delete the S3 object afterwards.
+Values come from the stage's `migration_task` output. `--target environment` uses the task's own database settings (the URL plus
+the password from Secrets Manager). The task's CloudWatch log shows the per-table report. The target must still be empty, so run
+it before anyone signs in, and delete the S3 object afterwards.
 
 ### Backups and restore on AWS
 
-RDS takes daily snapshots and keeps transaction logs for point-in-time restore (14 days by default). A restore creates a **new**
-instance (`aws rds restore-db-instance-to-point-in-time`); point the task definition's `FFS_DATABASE_URL` at it (or rename the
-instances) and redeploy. Test one restore after go-live. For long-term records, copy a manual snapshot (or a `pg_dump`) to another
-account or region.
+RDS takes daily snapshots and keeps transaction logs for point-in-time restore (1 day in beta, 7 in gamma, 14 in prod). A restore
+creates a **new** instance (`aws rds restore-db-instance-to-point-in-time`); point the task definition's `FFS_DATABASE_URL` at it
+(or rename the instances) and redeploy. Test one restore per stage after it goes live. For long-term records, copy a manual
+snapshot (or a `pg_dump`) to another account or region.
 
 ### Upgrades and teardown
 
-Application upgrades come through version tags (above). `terraform apply` changes the infrastructure; Terraform does not undo a
-version CI deployed. To remove everything, first set `deletion_protection = false` on the database and apply, then
-`terraform destroy` (a final snapshot is kept).
+Application upgrades come through the pipeline (above). `terraform apply` in a stage directory changes that stage's
+infrastructure only; Terraform does not undo a version the pipeline deployed. To remove a stage, first set `deletion_protection =
+false` on its database (and `deletion_protection = "INACTIVE"` on its user pool) and apply, then `terraform destroy` in that stage
+directory (a final snapshot is kept). Remove the stage from `DEPLOY_STAGES` first.
 
 ## Moving an existing SQLite workspace to PostgreSQL
 
@@ -214,9 +281,12 @@ migrated by opening it once with this release (back it up first).
 | JavaScript units and API contracts | `npm run test:unit`, `npm run test:study-data-api` |
 | Browser tests | the Playwright suite (`scripts/verify-browser.sh`); the report is uploaded when it fails |
 | Production image smoke test | builds the image, starts it on PostgreSQL, checks readiness, production mode, PDF output and the unprivileged user |
-| AWS infrastructure | `terraform fmt -check` and `terraform validate` of `deploy/aws` |
+| AWS infrastructure | `terraform fmt -check`, `terraform validate` of the shared layer, the stage module and the three stage roots, and `terraform test` (offline mock applies of the stage module) |
 | Publish image | on a version tag `v*` after every other job passes: pushes `ghcr.io/<owner>/<repo>:<version>` and `latest` |
-| Deploy to AWS | on a version tag, after every check passes, once the AWS variables are set: image to ECR, new task definition, rolling update, waits until stable |
+
+`.github/workflows/deploy.yml` (0.99.26) starts after CI succeeds on `main`: it builds the image once and promotes it through the
+stages listed in `DEPLOY_STAGES` (beta → gamma → prod, prod with a required approval). See [§ AWS](#aws). It does nothing until
+the AWS variables are set.
 
 Dependabot (`.github/dependabot.yml`) proposes weekly updates for pip, npm, the actions and the base image.
 

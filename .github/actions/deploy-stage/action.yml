@@ -1,0 +1,79 @@
+# One stage deployment (0.99.26, EDR-H65): register a task definition revision with the promoted image, roll the service and wait
+# for it (the ECS circuit breaker rolls back a failed rollout), confirm the service now runs exactly that image, then check the
+# public edge with scripts/smoke_deployment.py. Called by each stage job of .github/workflows/deploy.yml.
+name: Deploy one stage
+description: Roll an ECS service to an already-built image and verify it.
+inputs:
+  image:
+    description: Image URI with its sha-<12 hex> tag.
+    required: true
+  app-version:
+    description: APP_VERSION of the commit (checked through the edge when the stage has no outer sign-in).
+    required: true
+  role-arn:
+    required: true
+  region:
+    required: true
+  cluster:
+    required: true
+  service:
+    required: true
+  task-family:
+    required: true
+  url:
+    required: true
+  edge-sign-in:
+    description: cognito or none (the stage's EDGE_SIGN_IN variable).
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Stage configuration present
+      shell: bash
+      env:
+        ROLE: ${{ inputs.role-arn }}
+        URL: ${{ inputs.url }}
+        EDGE: ${{ inputs.edge-sign-in }}
+      run: |
+        [ -n "$ROLE" ] && [ -n "$URL" ] || { echo "::error::Set the Terraform github_environment_variables output as this environment's variables."; exit 1; }
+        case "$EDGE" in cognito|none) ;; *) echo "::error::EDGE_SIGN_IN must be cognito or none."; exit 1;; esac
+    - uses: aws-actions/configure-aws-credentials@v4
+      with:
+        role-to-assume: ${{ inputs.role-arn }}
+        aws-region: ${{ inputs.region }}
+    - name: Current task definition
+      shell: bash
+      run: aws ecs describe-task-definition --task-definition "${{ inputs.task-family }}" --query taskDefinition > task-definition.json
+    - id: render
+      uses: aws-actions/amazon-ecs-render-task-definition@v1
+      with:
+        task-definition: task-definition.json
+        container-name: app
+        image: ${{ inputs.image }}
+    - id: deploy
+      uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+      with:
+        task-definition: ${{ steps.render.outputs.task-definition }}
+        cluster: ${{ inputs.cluster }}
+        service: ${{ inputs.service }}
+        wait-for-service-stability: true
+        wait-for-minutes: 30
+    - name: The service runs exactly the promoted image
+      shell: bash
+      env:
+        CLUSTER: ${{ inputs.cluster }}
+        SERVICE: ${{ inputs.service }}
+        EXPECTED: ${{ inputs.image }}
+        REVISION: ${{ steps.deploy.outputs.task-definition-arn }}
+      run: |
+        primary=$(aws ecs describe-services --cluster "$CLUSTER" --services "$SERVICE" --query "services[0].deployments[?status=='PRIMARY'] | [0]")
+        echo "$primary"
+        running=$(echo "$primary" | jq -r .taskDefinition)
+        state=$(echo "$primary" | jq -r .rolloutState)
+        [ "$running" = "$REVISION" ] || { echo "::error::Primary deployment is $running, not $REVISION (rolled back?)."; exit 1; }
+        [ "$state" = "COMPLETED" ] || { echo "::error::Rollout state is $state."; exit 1; }
+        image=$(aws ecs describe-task-definition --task-definition "$running" --query "taskDefinition.containerDefinitions[?name=='app'] | [0].image" --output text)
+        [ "$image" = "$EXPECTED" ] || { echo "::error::Running image $image, expected $EXPECTED."; exit 1; }
+    - name: Edge checks
+      shell: bash
+      run: python3 scripts/smoke_deployment.py "${{ inputs.url }}" --edge "${{ inputs.edge-sign-in }}" --expect-version "${{ inputs.app-version }}"

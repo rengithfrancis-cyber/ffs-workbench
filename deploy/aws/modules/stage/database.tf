@@ -16,7 +16,7 @@ resource "aws_db_parameter_group" "main" {
   }
 }
 
-# Encrypted, private, Multi-AZ by default, automated backups and point-in-time recovery; the master password is generated and
+# Encrypted, private, Multi-AZ where the stage asks for it, automated backups and point-in-time recovery; the master password is generated and
 # rotated by RDS in Secrets Manager and reaches the tasks only as FFS_DATABASE_PASSWORD.
 resource "aws_db_instance" "main" {
   identifier                      = local.name
@@ -43,6 +43,6 @@ resource "aws_db_instance" "main" {
   deletion_protection             = true
   skip_final_snapshot             = false
   final_snapshot_identifier       = "${local.name}-final"
-  performance_insights_enabled    = true
+  performance_insights_enabled    = var.db_performance_insights
   enabled_cloudwatch_logs_exports = ["postgresql"]
 }

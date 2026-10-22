@@ -1,7 +1,8 @@
 # Continuous integration (0.93.0, docs/DEPLOYMENT.md#continuous-integration). Every push and pull request runs the same checks
 # as a local release freeze: Python on SQLite and on PostgreSQL, the JavaScript units, the frontend/API contracts, the browser
 # suite, a production-image smoke test and a Terraform check of deploy/aws. A version tag (v*) also publishes the image to GitHub
-# Container Registry and, once AWS is set up, deploys it to ECS (docs/DEPLOYMENT.md#aws).
+# Container Registry. Deployment to AWS is the separate Deploy workflow (deploy.yml), which starts after this one succeeds on main
+# and promotes one image through beta → gamma → prod (0.99.26, docs/DEPLOYMENT.md#aws).
 name: CI
 
 on:
@@ -162,18 +163,28 @@ jobs:
   terraform:
     name: AWS infrastructure (Terraform fmt and validate)
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: deploy/aws
+    env:
+      TF_PLUGIN_CACHE_DIR: ${{ github.workspace }}/.terraform-plugins
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: 1.9.8
-      - run: terraform fmt -check -recursive
-      - run: terraform init -backend=false -input=false
-      - run: terraform validate
+      - run: mkdir -p "$TF_PLUGIN_CACHE_DIR" && terraform fmt -check -recursive
+      - name: Validate the shared layer, the stage module and every stage root
+        run: |
+          for d in shared modules/stage stages/beta stages/gamma stages/prod; do
+            echo "::group::$d"
+            (cd "$d" && terraform init -backend=false -input=false && terraform validate) || exit 1
+            echo "::endgroup::"
+          done
+      - name: Offline mock applies of the stage module (terraform test)
+        working-directory: deploy/aws/modules/stage
+        run: terraform test
 
   publish:
     name: Publish image
@@ -205,43 +216,3 @@ jobs:
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
-
-  deploy-aws:
-    name: Deploy to AWS
-    # Runs on version tags once deploy/aws is applied and its github_variables output is set as repository variables.
-    if: startsWith(github.ref, 'refs/tags/v') && vars.AWS_DEPLOY_ROLE_ARN != ''
-    needs: [python-sqlite, python-postgres, javascript, browser, image, terraform]
-    runs-on: ubuntu-24.04
-    # The AWS role trusts only version-tag runs of this repository (deploy/aws/github.tf).
-    permissions:
-      contents: read
-      id-token: write
-    steps:
-      - uses: actions/checkout@v4
-      - uses: aws-actions/configure-aws-credentials@v4
-        with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
-          aws-region: ${{ vars.AWS_REGION }}
-      - id: ecr
-        uses: aws-actions/amazon-ecr-login@v2
-      - id: image
-        name: Build and push the image to ECR
-        run: |
-          image="${{ steps.ecr.outputs.registry }}/${{ vars.AWS_ECR_REPOSITORY }}:${GITHUB_REF_NAME#v}"
-          docker build -t "$image" .
-          docker push "$image"
-          echo "uri=$image" >> "$GITHUB_OUTPUT"
-      - name: Current task definition
-        run: aws ecs describe-task-definition --task-definition "${{ vars.AWS_TASK_FAMILY }}" --query taskDefinition > task-definition.json
-      - id: render
-        uses: aws-actions/amazon-ecs-render-task-definition@v1
-        with:
-          task-definition: task-definition.json
-          container-name: app
-          image: ${{ steps.image.outputs.uri }}
-      - uses: aws-actions/amazon-ecs-deploy-task-definition@v2
-        with:
-          task-definition: ${{ steps.render.outputs.task-definition }}
-          cluster: ${{ vars.AWS_ECS_CLUSTER }}
-          service: ${{ vars.AWS_ECS_SERVICE }}
-          wait-for-service-stability: true
