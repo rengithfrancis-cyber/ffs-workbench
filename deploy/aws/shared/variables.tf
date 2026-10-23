@@ -22,7 +22,7 @@ variable "stage_account_ids" {
 }
 
 variable "image_retention_count" {
-  description = "Images kept in the repository; older ones expire. Keep enough to roll prod back across several releases."
+  description = "Images never offered to a stage that are kept; older ones expire. Images a stage ran (keep-*) never expire."
   type        = number
   default     = 60
 }

@@ -11,3 +11,5 @@ alarm_email        = "admin@example.com"
 # admin_bootstrap              = true
 # admin_bootstrap_username     = "admin.name"
 # admin_bootstrap_display_name = "A. Name"
+# Restore target (docs/DEPLOYMENT.md#replacing-ffs-pe-eval): create the stage with no task and no pipeline deployment until the copy is verified.
+# app_paused = true

@@ -5,6 +5,11 @@
 # needs the one before it, so gamma and prod can only receive an image the previous stage accepted. Each stage job runs in the
 # GitHub environment of the same name: its AWS role trusts only that environment, and "prod" must be configured with required
 # reviewers so a person approves every production deployment. Nothing here creates infrastructure; that is Terraform's job.
+#
+# Two revisions are in play (0.99.28, Codex review R-41). The application revision (the commit being deployed, possibly an older
+# one when rolling back) is used only to build its image. The deployment tooling (this workflow, .github/actions/deploy-stage and
+# scripts/smoke_deployment.py) always comes from the pipeline revision, github.sha: the head of main that started this run. So a
+# rollback to a commit made before the pipeline existed still deploys with current, compatible tooling.
 name: Deploy
 
 on:
@@ -59,8 +64,9 @@ jobs:
         with:
           ref: ${{ steps.commit.outputs.sha }}
       - id: version
-        name: Application version
+        name: Application version (and a buildable revision)
         run: |
+          [ -f Dockerfile ] || { echo "::error::This revision has no Dockerfile and cannot be deployed."; exit 1; }
           v=$(sed -n "s/^APP_VERSION = '\(.*\)'$/\1/p" backend/app.py)
           [ -n "$v" ] || { echo "::error::APP_VERSION not found."; exit 1; }
           echo "app_version=$v" >> "$GITHUB_OUTPUT"
@@ -76,16 +82,43 @@ jobs:
           REGISTRY: ${{ steps.ecr.outputs.registry }}
           REPOSITORY: ${{ vars.AWS_ECR_REPOSITORY }}
           SHA: ${{ steps.commit.outputs.sha }}
+          EVENT: ${{ github.event_name }}
         run: |
           tag="sha-${SHA:0:12}"
           image="$REGISTRY/$REPOSITORY:$tag"
           if aws ecr describe-images --repository-name "$REPOSITORY" --image-ids imageTag="$tag" > /dev/null 2>&1; then
             echo "Image $tag already exists (tags are immutable); promoting it unchanged."
           else
+            if [ "$EVENT" = workflow_dispatch ]; then
+              echo "::warning::No image $tag in ECR: building it from source now. If this commit was built before, these bytes can differ."
+            fi
             docker build --label org.opencontainers.image.revision="$SHA" -t "$image" .
             docker push "$image"
           fi
           echo "image=$image" >> "$GITHUB_OUTPUT"
+      - name: Protect the image from cleanup before any stage can run it
+        # Codex review R-42: the repository's lifecycle policy never expires keep-* images (deploy/aws/shared/main.tf), so an image a
+        # stage runs, or may roll back to, stays pullable however many builds follow. Hand-started runs (first image, rollback) are
+        # protected even while DEPLOY_STAGES is empty, because their image may be named in a stage's terraform.tfvars.
+        if: vars.DEPLOY_STAGES != '' || github.event_name == 'workflow_dispatch'
+        env:
+          REPOSITORY: ${{ vars.AWS_ECR_REPOSITORY }}
+          SHA: ${{ steps.commit.outputs.sha }}
+        run: |
+          tag="sha-${SHA:0:12}"
+          keep="keep-${SHA:0:12}"
+          digest=$(aws ecr describe-images --repository-name "$REPOSITORY" --image-ids imageTag="$tag" --query 'imageDetails[0].imageDigest' --output text)
+          if ! aws ecr describe-images --repository-name "$REPOSITORY" --image-ids imageTag="$keep" > /dev/null 2>&1; then
+            aws ecr batch-get-image --repository-name "$REPOSITORY" --image-ids imageDigest="$digest" \
+              --accepted-media-types application/vnd.oci.image.index.v1+json application/vnd.oci.image.manifest.v1+json \
+                application/vnd.docker.distribution.manifest.list.v2+json application/vnd.docker.distribution.manifest.v2+json \
+              --query 'images[0]' > image.json
+            aws ecr put-image --repository-name "$REPOSITORY" --image-tag "$keep" --image-digest "$digest" \
+              --image-manifest "$(jq -r .imageManifest image.json)" --image-manifest-media-type "$(jq -r .imageManifestMediaType image.json)" > /dev/null
+          fi
+          kept=$(aws ecr describe-images --repository-name "$REPOSITORY" --image-ids imageTag="$keep" --query 'imageDetails[0].imageDigest' --output text)
+          [ "$kept" = "$digest" ] || { echo "::error::$keep points at $kept, not $digest."; exit 1; }
+          echo "Protected $digest as $keep."
 
   beta:
     name: Deploy to beta
@@ -100,10 +133,12 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - name: Deployment tooling from the pipeline revision, not the application revision (R-41)
+        uses: actions/checkout@v4
         with:
-          ref: ${{ needs.image.outputs.sha }}
-      - uses: ./.github/actions/deploy-stage
+          ref: ${{ github.sha }}
+          path: pipeline
+      - uses: ./pipeline/.github/actions/deploy-stage
         with:
           image: ${{ needs.image.outputs.image }}
           app-version: ${{ needs.image.outputs.app_version }}
@@ -114,6 +149,8 @@ jobs:
           task-family: ${{ vars.AWS_TASK_FAMILY }}
           url: ${{ vars.APP_URL }}
           edge-sign-in: ${{ vars.EDGE_SIGN_IN }}
+          cognito-domain: ${{ vars.COGNITO_DOMAIN }}
+          cognito-client-id: ${{ vars.COGNITO_CLIENT_ID }}
 
   gamma:
     name: Deploy to gamma
@@ -128,10 +165,12 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - name: Deployment tooling from the pipeline revision, not the application revision (R-41)
+        uses: actions/checkout@v4
         with:
-          ref: ${{ needs.image.outputs.sha }}
-      - uses: ./.github/actions/deploy-stage
+          ref: ${{ github.sha }}
+          path: pipeline
+      - uses: ./pipeline/.github/actions/deploy-stage
         with:
           image: ${{ needs.image.outputs.image }}
           app-version: ${{ needs.image.outputs.app_version }}
@@ -142,6 +181,8 @@ jobs:
           task-family: ${{ vars.AWS_TASK_FAMILY }}
           url: ${{ vars.APP_URL }}
           edge-sign-in: ${{ vars.EDGE_SIGN_IN }}
+          cognito-domain: ${{ vars.COGNITO_DOMAIN }}
+          cognito-client-id: ${{ vars.COGNITO_CLIENT_ID }}
 
   prod:
     name: Deploy to prod (approval required)
@@ -156,10 +197,12 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - name: Deployment tooling from the pipeline revision, not the application revision (R-41)
+        uses: actions/checkout@v4
         with:
-          ref: ${{ needs.image.outputs.sha }}
-      - uses: ./.github/actions/deploy-stage
+          ref: ${{ github.sha }}
+          path: pipeline
+      - uses: ./pipeline/.github/actions/deploy-stage
         with:
           image: ${{ needs.image.outputs.image }}
           app-version: ${{ needs.image.outputs.app_version }}
@@ -170,3 +213,5 @@ jobs:
           task-family: ${{ vars.AWS_TASK_FAMILY }}
           url: ${{ vars.APP_URL }}
           edge-sign-in: ${{ vars.EDGE_SIGN_IN }}
+          cognito-domain: ${{ vars.COGNITO_DOMAIN }}
+          cognito-client-id: ${{ vars.COGNITO_CLIENT_ID }}

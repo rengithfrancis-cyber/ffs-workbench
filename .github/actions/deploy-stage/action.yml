@@ -1,6 +1,7 @@
 # One stage deployment (0.99.26, EDR-H65): register a task definition revision with the promoted image, roll the service and wait
 # for it (the ECS circuit breaker rolls back a failed rollout), confirm the service now runs exactly that image, then check the
-# public edge with scripts/smoke_deployment.py. Called by each stage job of .github/workflows/deploy.yml.
+# public edge with scripts/smoke_deployment.py. Called by each stage job of .github/workflows/deploy.yml, from a checkout of the
+# pipeline revision (Codex review R-41): the smoke script is found next to this action, never in the application's checkout.
 name: Deploy one stage
 description: Roll an ECS service to an already-built image and verify it.
 inputs:
@@ -25,6 +26,14 @@ inputs:
   edge-sign-in:
     description: cognito or none (the stage's EDGE_SIGN_IN variable).
     required: true
+  cognito-domain:
+    description: Full host of the stage's Cognito domain (COGNITO_DOMAIN; empty without the outer sign-in).
+    required: false
+    default: ''
+  cognito-client-id:
+    description: The stage's load-balancer Cognito client (COGNITO_CLIENT_ID; empty without the outer sign-in).
+    required: false
+    default: 
 runs:
   using: composite
   steps:
@@ -34,13 +43,27 @@ runs:
         ROLE: ${{ inputs.role-arn }}
         URL: ${{ inputs.url }}
         EDGE: ${{ inputs.edge-sign-in }}
+        COGNITO_DOMAIN: ${{ inputs.cognito-domain }}
+        COGNITO_CLIENT_ID: ${{ inputs.cognito-client-id }}
       run: |
         [ -n "$ROLE" ] && [ -n "$URL" ] || { echo "::error::Set the Terraform github_environment_variables output as this environment's variables."; exit 1; }
         case "$EDGE" in cognito|none) ;; *) echo "::error::EDGE_SIGN_IN must be cognito or none."; exit 1;; esac
+        if [ "$EDGE" = cognito ] && { [ -z "$COGNITO_DOMAIN" ] || [ -z "$COGNITO_CLIENT_ID" ]; }; then
+          echo "::error::Set COGNITO_DOMAIN and COGNITO_CLIENT_ID from the Terraform github_environment_variables output."; exit 1
+        fi
     - uses: aws-actions/configure-aws-credentials@v4
       with:
         role-to-assume: ${{ inputs.role-arn }}
         aws-region: ${{ inputs.region }}
+    - name: The stage is not paused
+      # Codex review R-44: a stage with app_paused (e.g. a restore target) runs no task, and the pipeline must not start one.
+      shell: bash
+      env:
+        CLUSTER: ${{ inputs.cluster }}
+        SERVICE: ${{ inputs.service }}
+      run: |
+        desired=$(aws ecs describe-services --cluster "$CLUSTER" --services "$SERVICE" --query 'services[0].desiredCount' --output text)
+        [ "$desired" != "0" ] || { echo "::error::$SERVICE is paused (desired count 0, app_paused). Not deploying."; exit 1; }
     - name: Current task definition
       shell: bash
       run: aws ecs describe-task-definition --task-definition "${{ inputs.task-family }}" --query taskDefinition > task-definition.json
@@ -74,6 +97,24 @@ runs:
         [ "$state" = "COMPLETED" ] || { echo "::error::Rollout state is $state."; exit 1; }
         image=$(aws ecs describe-task-definition --task-definition "$running" --query "taskDefinition.containerDefinitions[?name=='app'] | [0].image" --output text)
         [ "$image" = "$EXPECTED" ] || { echo "::error::Running image $image, expected $EXPECTED."; exit 1; }
-    - name: Edge checks
+    - name: Edge checks, bound to this service's load balancer (Codex review R-43)
       shell: bash
-      run: python3 scripts/smoke_deployment.py "${{ inputs.url }}" --edge "${{ inputs.edge-sign-in }}" --expect-version "${{ inputs.app-version }}"
+      env:
+        CLUSTER: ${{ inputs.cluster }}
+        SERVICE: ${{ inputs.service }}
+        URL: ${{ inputs.url }}
+        EDGE: ${{ inputs.edge-sign-in }}
+        VERSION: ${{ inputs.app-version }}
+        COGNITO_DOMAIN: ${{ inputs.cognito-domain }}
+        COGNITO_CLIENT_ID: ${{ inputs.cognito-client-id }}
+      run: |
+        tg=$(aws ecs describe-services --cluster "$CLUSTER" --services "$SERVICE" --query 'services[0].loadBalancers[0].targetGroupArn' --output text)
+        lb=$(aws elbv2 describe-target-groups --target-group-arns "$tg" --query 'TargetGroups[0].LoadBalancerArns[0]' --output text)
+        dns=$(aws elbv2 describe-load-balancers --load-balancer-arns "$lb" --query 'LoadBalancers[0].DNSName' --output text)
+        rules="$RUNNER_TEMP/listener-rules.json"
+        for listener in $(aws elbv2 describe-listeners --load-balancer-arn "$lb" --query 'Listeners[?Protocol==`HTTPS`].ListenerArn' --output text); do
+          aws elbv2 describe-rules --listener-arn "$listener" --query Rules
+        done | jq -s 'add // []' > "$rules"
+        python3 "$GITHUB_ACTION_PATH/../../../scripts/smoke_deployment.py" "$URL" --edge "$EDGE" --expect-version "$VERSION" \
+          --cognito-domain "$COGNITO_DOMAIN" --cognito-client-id "$COGNITO_CLIENT_ID" \
+          --listener-rules "$rules" --target-group "$tg" --load-balancer-dns "$dns"

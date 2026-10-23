@@ -47,4 +47,5 @@ module "stage" {
   admin_bootstrap              = var.admin_bootstrap
   admin_bootstrap_username     = var.admin_bootstrap_username
   admin_bootstrap_display_name = var.admin_bootstrap_display_name
+  app_paused                   = var.app_paused
 }

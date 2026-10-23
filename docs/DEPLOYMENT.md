@@ -1,6 +1,6 @@
 # Deployment — PostgreSQL, production container, AWS and CI
 
-Application 0.99.26. **Production target chosen by the owner (2026-10-18): AWS**, deployed through beta → gamma → prod stages ([§ AWS](#aws)); the Docker Compose stack
+Application 0.99.28. **Production target chosen by the owner (2026-10-18): AWS**, deployed through beta → gamma → prod stages ([§ AWS](#aws)); the Docker Compose stack
 remains for a single Linux host or a test environment. The application runs in two configurations from the same code:
 
 | | Local workbench (default) | Production |
@@ -62,12 +62,20 @@ is the pipeline that promotes one image through the stages:
 | `deploy/aws/shared/` | The image repository (ECR, immutable tags, scanned on push), the GitHub Actions OIDC trust and the build role that only pipeline runs on `main` may assume | `ffs-workbench/shared.tfstate` |
 | `deploy/aws/modules/stage/` | One stage: network, database, ECS service, load balancer, optional Cognito sign-in, alarms and the stage's deploy role. Tested offline by `terraform test` (mock provider) | — |
 | `deploy/aws/stages/beta`, `gamma`, `prod` | Roots calling the module with each stage's sizing (`main.tf`); `versions.tf`, `variables.tf` and `outputs.tf` are identical in all three | `ffs-workbench/<stage>.tfstate` |
+| `deploy/aws/cutover/` | Temporary, for [replacing ffs-pe-eval](#replacing-ffs-pe-eval): a private transfer bucket and two one-off tasks, a dump next to the source database and a verified restore next to the target. Tested offline by `terraform test` | `ffs-workbench/cutover.tfstate` |
 
 **Pipeline.** After CI succeeds on a push to `main`, the Deploy workflow builds the image **once** (tag `sha-<12 hex>`, pushed by
 the shared build role) and promotes that same image: **beta → gamma → prod**. Each stage job runs in the GitHub environment of the
 same name; the stage's AWS role trusts only that environment, so beta's credentials cannot touch prod. A stage job registers a
 task definition revision with the image, rolls the service (the ECS circuit breaker rolls back tasks that fail `/api/ready`),
-confirms the service runs exactly that image, and checks the edge (`scripts/smoke_deployment.py`). A stage runs only when it is
+confirms the service runs exactly that image, and checks the edge (`scripts/smoke_deployment.py`): the URL's listener rule must
+forward to that service's target group, the host must resolve to its load balancer, and with the outer sign-in every anonymous
+request must redirect to that stage's own Cognito domain and client with that stage's callback (0.99.28, review R-43). The stage
+jobs take this tooling (the action and the smoke script) from the pipeline's own revision, the head of `main` that started the
+run; the commit being deployed is used only to build its image, so rolling back to a commit older than the pipeline works
+(review R-41). Before any stage can run an image, the pipeline tags it `keep-<12 hex>`, and the repository's cleanup never
+expires `keep-*` images: an image a stage runs or may roll back to stays in ECR however many builds follow (review R-42). Only
+images never offered to a stage are trimmed (the newest 60 are kept). A stage that is paused (`app_paused`) is refused. A stage runs only when it is
 listed in the repository variable `DEPLOY_STAGES`, and gamma and prod each need the previous stage to have succeeded in the same
 run. Configure the **prod** environment with required reviewers so a person approves every production deployment. Version tags
 (`v*`) still publish the image to GitHub Container Registry as release markers; they no longer deploy to AWS.
@@ -89,7 +97,8 @@ accounts still apply behind it.
 
 ### One-time setup
 
-What you need: an AWS account, an administrator profile for the AWS CLI (or AWS CloudShell), Terraform 1.6 or later, and a domain
+What you need: an AWS account, an administrator profile for the AWS CLI (or AWS CloudShell), Terraform 1.10 or later (the state
+backends use S3's native locking, `use_lockfile`, which older versions reject; CI checks every backend file with 1.11.4), and a domain
 name for the stages (ideally a Route 53 hosted zone; otherwise an issued ACM certificate in the same region). The load balancer
 needs a certificate for a name you control; it cannot use AWS's own load-balancer address.
 
@@ -136,7 +145,8 @@ needs a certificate for a name you control; it cannot use AWS's own load-balance
       the task definition. Then add the other accounts and set the workspace policy.
 5. **Connect the pipeline:** create the GitHub environment `beta` (Settings → Environments) and set the stage's
    `github_environment_variables` output as that environment's variables (`AWS_REGION`, `AWS_DEPLOY_ROLE_ARN`, `AWS_ECS_CLUSTER`,
-   `AWS_ECS_SERVICE`, `AWS_TASK_FAMILY`, `APP_URL`, `EDGE_SIGN_IN`). Then set the repository variable `DEPLOY_STAGES` to `beta`.
+   `AWS_ECS_SERVICE`, `AWS_TASK_FAMILY`, `APP_URL`, `EDGE_SIGN_IN`, `COGNITO_DOMAIN`, `COGNITO_CLIENT_ID`). Then set the
+   repository variable `DEPLOY_STAGES` to `beta`.
    The next green `main` build deploys to beta automatically.
 
 Gamma and prod are stood up the same way, later, from their own directories. Before adding `prod` to `DEPLOY_STAGES` (for example
@@ -147,32 +157,63 @@ Gamma and prod are stood up the same way, later, from their own directories. Bef
 `ffs-pe-eval` (us-east-2) was built by hand for the PE evaluation (docs/PE_EVALUATION_LAUNCH_PLAN.md): ECS Express mode, one task,
 `db.t4g.micro`, no NAT gateway, Cognito with MFA in front. On 22 October 2026 Codex upgraded it to application 0.99.25; its
 PostgreSQL database then held **nine saved assessments** (immutable records) and the evaluation accounts. Beta reproduces the shape
-from Terraform; the records must be carried across, not recreated. To switch over:
+from Terraform; the records must be carried across, not recreated. Nothing may write to either database while it is copied: the
+source is frozen, beta runs no task (its application would create or migrate tables at start) and the pipeline cannot deploy to it
+(0.99.28, review R-44). To switch over:
 
-1. Stand up beta as above, in the same account and region, but **skip the first-administrator step**: the copied database brings
-   its accounts with it (and `create_admin.py` refuses a workspace that already has one). Both environments run for a few days,
-   so expect roughly double the evaluation cost for that period.
-2. Freeze `ffs-pe-eval` for writes (tell the users; scale the service to zero tasks once the copy starts) and take a final RDS
-   snapshot.
-3. Copy the database logically into beta's still-empty database: `pg_dump` (custom format) from `ffs-pe-eval`'s database, then
-   `pg_restore --clean --if-exists --no-owner` into beta's — the sanctioned way to move append-only records
-   ([§ Backup and restore](#backup-and-restore)). The two databases are in different VPCs, so run one one-off task in each,
-   exchanging the dump through a private S3 object with short-lived presigned links, and delete the object afterwards.
-4. Verify before anyone uses beta: the same schema version, equal row counts per table, and identical SHA-256 fingerprints of every
-   assessment record on both sides (the check used for the 0.99.25 upgrade). Then repeat the launch plan's hosted acceptance checks
-   against beta's deployed image.
-5. Invite the evaluation users to beta's Cognito user pool (Cognito users and their authenticators cannot be copied; each person
+1. **Stand up beta paused.** Follow [Standing up a stage](#standing-up-a-stage-beta-first) steps 1–3 with `app_paused = true` in
+   `terraform.tfvars` before the first `terraform apply`, and **skip steps 4 and 5**: the copied database brings its accounts
+   (`create_admin.py` refuses a workspace that has one), and the pipeline is connected only at the end. A paused stage has zero
+   tasks and a scaling range of 0–0, and the deploy action refuses it. Confirm that nothing has run against beta's database:
+   ```bash
+   aws ecs describe-services --cluster <cluster> --services app --query 'services[0].[desiredCount,runningCount,pendingCount]'   # [0, 0, 0]
+   aws ecs list-tasks --cluster <cluster> --query 'length(taskArns)'                                                            # 0
+   ```
+   Check that the repository variable `DEPLOY_STAGES` does not contain `beta`. Both environments run for a few days, so expect
+   roughly double the evaluation cost for that period.
+2. **Freeze the source.** Tell the users, scale `ffs-pe-eval`'s service to zero tasks (`aws ecs update-service ... --desired-count
+   0`; for an Express-mode service also set its scaling minimum and maximum to 0), and wait until it reports no running or pending
+   task. Then take a manual snapshot and wait for it: `aws rds create-db-snapshot --db-instance-identifier <source db>
+   --db-snapshot-identifier ffs-pe-eval-cutover` and `aws rds wait db-snapshot-available --db-snapshot-identifier
+   ffs-pe-eval-cutover`. The source stays intact and can be started again until the owner accepts beta.
+3. **Create the copy tasks:** `cd deploy/aws/cutover`, copy and fill `terraform.tfvars.example` (the source's database and task
+   network; beta's `terraform output database` and `terraform output migration_task`) and `backend.hcl.example`, then
+   `terraform init -backend-config=backend.hcl && terraform apply`. The images are pinned: PostgreSQL 16 client tools and the AWS
+   CLI from the public ECR gallery.
+4. **Dump the source.** Run `terraform output -raw` of `run["dump"]` (an `aws ecs run-task` command that prints the task ARN), then
+   `aws ecs wait tasks-stopped --cluster <source cluster> --tasks <arn>` and
+   `aws ecs describe-tasks --cluster <source cluster> --tasks <arn> --query 'tasks[0].containers[].[name,exitCode]'`: both
+   containers must report exit code 0. The task fingerprints every table (row count and SHA-256 of all rows), dumps the
+   database (`pg_dump` custom format), fingerprints it again and fails if anything changed in between, then uploads the dump, its
+   SHA-256 and the fingerprint to the transfer bucket.
+5. **Restore into beta.** Run `run["restore"]` the same way, in beta's cluster; both exit codes must be 0. The task checks the
+   dump's SHA-256, **refuses a target that has any table**, restores with `pg_restore --single-transaction --exit-on-error` (so a
+   failure leaves beta's database empty, ready for another attempt), fingerprints beta's database and fails unless it is
+   byte-identical to the source's. The log group `/ffs/cutover` (kept for ten years and not deleted with the root) shows both
+   fingerprints and ends with "Restore complete". Any non-zero exit code: do not start beta; read the log, correct the cause and
+   run the restore again.
+6. **Start beta.** Set `app_paused = false`, `terraform apply` in `deploy/aws/stages/beta`, then
+   `aws ecs update-service --cluster <cluster> --service app --desired-count 1` (Terraform sets the task count only when it creates
+   the service) and `aws ecs wait services-stable --cluster <cluster> --services app`. Repeat the launch plan's hosted acceptance
+   checks against beta, including the nine assessments and their fingerprints in the application.
+7. **Connect the pipeline** ([Standing up a stage](#standing-up-a-stage-beta-first) step 5, with `COGNITO_DOMAIN` and
+   `COGNITO_CLIENT_ID`) and add `beta` to `DEPLOY_STAGES`.
+8. Invite the evaluation users to beta's Cognito user pool (Cognito users and their authenticators cannot be copied; each person
    sets up MFA again) and send them beta's address, which replaces the Express address.
-6. Only after the owner confirms beta, delete `ffs-pe-eval`: the Express service, its load balancer and target groups, its user
-   pool, the database (its final snapshot is kept), the ECR repository `ffs-pe-eval/workbench`, its alarms, roles and log group.
-   The budget alerts and the `ffs-pe-eval-alerts` SNS topic can be kept and pointed at beta's alarms.
+9. Only after the owner confirms beta, `terraform destroy` in `deploy/aws/cutover` (the transfer bucket and its dump, the task
+   definitions and roles; the log group stays) and delete `ffs-pe-eval`: the Express service, its load balancer and target groups,
+   its user pool, the database (its final snapshot is kept), the ECR repository `ffs-pe-eval/workbench`, its alarms, roles and log
+   group. The budget alerts and the `ffs-pe-eval-alerts` SNS topic can be kept and pointed at beta's alarms.
 
 ### Rollback
 
 A failed rollout rolls itself back (ECS circuit breaker) and the stage job fails, so later stages are not touched. To return a stage
-to an earlier version, run the Deploy workflow by hand with that earlier commit's SHA (its image is still in ECR; the repository
-keeps the last 60). It promotes through the stages again, with the prod approval. In an emergency, `aws ecs update-service
---task-definition <family>:<earlier revision>` rolls one stage back at once.
+to an earlier version, run the Deploy workflow by hand with that earlier commit's SHA. Every image a stage has run is still in ECR
+(`keep-*`, never expired), so the same bytes are deployed again; the stage jobs use the current deployment tooling, so any earlier
+commit with a Dockerfile can be deployed, including those from before the pipeline (an image that was never built in this
+repository, such as 0.99.25's, is built from that commit, with a warning in the run). It promotes through the stages again, with
+the prod approval. In an emergency, `aws ecs update-service --task-definition <family>:<earlier revision>` rolls one stage back at
+once.
 
 ### Moving the local workspace to AWS
 
@@ -277,11 +318,11 @@ migrated by opening it once with this release (back it up first).
 | Job | Runs |
 |---|---|
 | Python tests (SQLite) | the whole Python suite |
-| Python tests (PostgreSQL) | the whole suite again on a PostgreSQL 16 service (`scripts/run_tests_postgres.py`), plus `tests/test_postgres.py` (schema parity, append-only enforcement, writer serialisation, the verified copy of a seeded workspace with byte-identical API responses and reports) |
+| Python tests (PostgreSQL) | the whole suite again on a PostgreSQL 16 service (`scripts/run_tests_postgres.py`), plus `tests/test_postgres.py` (schema parity, append-only enforcement, writer serialisation, the verified copy of a seeded workspace with byte-identical API responses and reports), and `tests/test_cutover_restore.py` (the cutover dump and restore scripts run with the PostgreSQL 16 client tools) |
 | JavaScript units and API contracts | `npm run test:unit`, `npm run test:study-data-api` |
 | Browser tests | the Playwright suite (`scripts/verify-browser.sh`); the report is uploaded when it fails |
 | Production image smoke test | builds the image, starts it on PostgreSQL, checks readiness, production mode, PDF output and the unprivileged user |
-| AWS infrastructure | `terraform fmt -check`, `terraform validate` of the shared layer, the stage module and the three stage roots, and `terraform test` (offline mock applies of the stage module) |
+| AWS infrastructure | Terraform 1.11.4: `terraform fmt -check`, `terraform validate` of the shared layer, the stage module, the three stage roots and the cutover root, `terraform test` (offline mock applies of the stage module and the cutover tasks), and `terraform init` of every committed backend file against a local S3 emulator (`deploy/aws/tests/check_backends.sh`; no AWS access) |
 | Publish image | on a version tag `v*` after every other job passes: pushes `ghcr.io/<owner>/<repo>:<version>` and `latest` |
 
 `.github/workflows/deploy.yml` (0.99.26) starts after CI succeeds on `main`: it builds the image once and promotes it through the

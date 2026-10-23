@@ -61,3 +61,9 @@ variable "admin_bootstrap_display_name" {
   type    = string
   default = "Workspace administrator"
 }
+
+variable "app_paused" {
+  description = "No application task and no pipeline deployment, e.g. while restoring a database (docs/DEPLOYMENT.md#replacing-ffs-pe-eval)."
+  type        = bool
+  default     = false
+}

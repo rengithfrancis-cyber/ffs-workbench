@@ -1,7 +1,7 @@
 # A deployment stage root: the stage module with this stage's sizing (main.tf) and its own state. versions.tf, variables.tf and
 # outputs.tf are identical in every stage (tests/test_deploy_pipeline.py); only main.tf differs.
 terraform {
-  required_version = ">= 1.6"
+  required_version = ">= 1.10" # S3 native state locking (use_lockfile)
   required_providers {
     aws = {
       source  = "hashicorp/aws"

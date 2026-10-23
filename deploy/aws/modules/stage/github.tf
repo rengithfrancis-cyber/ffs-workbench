@@ -1,6 +1,6 @@
 # The pipeline deploys with short-lived credentials (OIDC); no AWS keys are stored in GitHub. Only jobs running in this stage's
-# GitHub environment (repo:<owner/name>:environment:<stage>) may assume this role, and it can only register task definitions and
-# update this stage's service. Images are pushed by the shared build role (deploy/aws/shared), never by a stage role.
+# GitHub environment (repo:<owner/name>:environment:<stage>) may assume this role, and it can only register task definitions,
+# update this stage's service and read the load balancer configuration. Images are pushed by the shared build role (deploy/aws/shared), never by a stage role.
 resource "aws_iam_openid_connect_provider" "github" {
   count           = var.create_github_oidc_provider ? 1 : 0
   url             = "https://token.actions.githubusercontent.com"
@@ -44,5 +44,10 @@ resource "aws_iam_role_policy" "github_deploy" {
     { Effect = "Allow", Action = ["ecs:DescribeTaskDefinition", "ecs:RegisterTaskDefinition"], Resource = "*" },
     { Effect = "Allow", Action = ["ecs:UpdateService", "ecs:DescribeServices"], Resource = aws_ecs_service.app.id },
     { Effect = "Allow", Action = ["iam:PassRole"], Resource = [aws_iam_role.execution.arn, aws_iam_role.task.arn] },
+    # Read-only: the deploy action confirms that APP_URL's listener rule forwards to this service (Codex review R-43). The Describe
+    # actions of Elastic Load Balancing do not support resource-level restrictions.
+    { Effect = "Allow", Resource = "*", Action = [
+      "elasticloadbalancing:DescribeListeners", "elasticloadbalancing:DescribeLoadBalancers", "elasticloadbalancing:DescribeRules",
+    "elasticloadbalancing:DescribeTargetGroups"] },
   ] })
 }

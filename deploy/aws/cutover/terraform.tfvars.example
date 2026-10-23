@@ -1,0 +1,25 @@
+# Copy to terraform.tfvars (ignored by git) and fill in. Destroy this root once the owner has accepted the copy.
+region = "us-east-2"
+name   = "ffs-cutover-beta"
+# ffs-pe-eval: its RDS endpoint, database, master user and RDS-managed master secret; the network of its application tasks.
+source_database = {
+  host             = "ffs-pe-eval.xxxxxxxx.us-east-2.rds.amazonaws.com"
+  name             = "ffs"
+  username         = "ffs"
+  secret_arn       = "arn:aws:secretsmanager:us-east-2:123456789012:secret:rds!db-..."
+  cluster          = "<ffs-pe-eval cluster>"
+  subnets          = ["subnet-..."]
+  security_group   = "sg-..."
+  assign_public_ip = true
+}
+# beta: `terraform output database` and `terraform output migration_task` in deploy/aws/stages/beta.
+target_database = {
+  host             = "ffs-beta.xxxxxxxx.us-east-2.rds.amazonaws.com"
+  name             = "ffs"
+  username         = "ffs"
+  secret_arn       = "arn:aws:secretsmanager:us-east-2:123456789012:secret:rds!db-..."
+  cluster          = "ffs-beta"
+  subnets          = ["subnet-..."]
+  security_group   = "sg-..."
+  assign_public_ip = true
+}

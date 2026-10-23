@@ -115,6 +115,26 @@ run "beta_shape" {
     condition     = aws_vpc.main.cidr_block == "10.41.0.0/16"
     error_message = "per-stage address range"
   }
+  assert {
+    condition     = aws_ecs_service.app.desired_count == 1 && aws_appautoscaling_target.app.min_capacity == 1
+    error_message = "an unpaused stage runs its tasks"
+  }
+  assert {
+    condition     = output.github_environment_variables.COGNITO_DOMAIN == "${aws_cognito_user_pool_domain.main[0].domain}.auth.us-east-2.amazoncognito.com" && output.github_environment_variables.COGNITO_CLIENT_ID == aws_cognito_user_pool_client.alb[0].id
+    error_message = "the pipeline is told the exact Cognito domain and client to expect (R-43)"
+  }
+}
+
+run "paused_restore_target" {
+  command   = apply
+  state_key = "paused" # a stage created paused, as the restore target is
+  variables {
+    app_paused = true
+  }
+  assert {
+    condition     = aws_ecs_service.app.desired_count == 0 && aws_appautoscaling_target.app.min_capacity == 0 && aws_appautoscaling_target.app.max_capacity == 0
+    error_message = "a paused stage runs no task and scaling cannot start one (R-44)"
+  }
 }
 
 run "prod_shape" {
@@ -154,6 +174,10 @@ run "no_outer_sign_in" {
   assert {
     condition     = length(aws_cognito_user_pool.main) == 0 && [for a in aws_lb_listener_rule.app.action : a.type] == ["forward"]
     error_message = "without cognito_sign_in the rule only forwards"
+  }
+  assert {
+    condition     = output.github_environment_variables.COGNITO_DOMAIN == "" && output.github_environment_variables.COGNITO_CLIENT_ID == ""
+    error_message = "no Cognito identity is expected without the outer sign-in"
   }
 }
 

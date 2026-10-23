@@ -68,6 +68,12 @@ variable "app_max_count" {
   type = number
 }
 
+variable "app_paused" {
+  description = "Run no application task (minimum and maximum capacity 0) and refuse pipeline deployments, e.g. while a database is restored."
+  type        = bool
+  default     = false
+}
+
 variable "app_cpu" {
   description = "Fargate CPU units per task (1024 = 1 vCPU)."
   type        = number

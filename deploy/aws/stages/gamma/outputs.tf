@@ -15,6 +15,10 @@ output "migration_task" {
   value = module.stage.migration_task
 }
 
+output "database" {
+  value = module.stage.database
+}
+
 output "database_secret_arn" {
   value = module.stage.database_secret_arn
 }

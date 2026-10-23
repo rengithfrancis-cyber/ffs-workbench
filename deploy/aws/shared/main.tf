@@ -10,13 +10,25 @@ resource "aws_ecr_repository" "app" {
   }
 }
 
+# Cleanup must never remove an image a stage runs or may roll back to (0.99.28, Codex review R-42). Before any stage deployment the
+# pipeline adds a keep-<12 hex> tag to the image it is about to promote (.github/workflows/deploy.yml). Rule 1 matches those images
+# first, and ECR never lets a lower-priority rule expire an image a higher-priority rule matched; its count is set so that it never
+# expires anything itself. Only images that were never offered to a stage (green main builds while DEPLOY_STAGES is empty) are
+# trimmed by rule 2. Deployed images are removed only by hand (delete the image), never by age or count.
 resource "aws_ecr_lifecycle_policy" "app" {
   repository = aws_ecr_repository.app.name
-  policy = jsonencode({ rules = [{
-    rulePriority = 1, description = "Keep the last ${var.image_retention_count} images",
-    selection    = { tagStatus = "any", countType = "imageCountMoreThan", countNumber = var.image_retention_count },
-    action       = { type = "expire" }
-  }] })
+  policy = jsonencode({ rules = [
+    {
+      rulePriority = 1, description = "Never expire images offered to a stage (keep-*)",
+      selection    = { tagStatus = "tagged", tagPatternList = ["keep-*"], countType = "imageCountMoreThan", countNumber = 10000 },
+      action       = { type = "expire" }
+    },
+    {
+      rulePriority = 2, description = "Keep the last ${var.image_retention_count} images never offered to a stage",
+      selection    = { tagStatus = "any", countType = "imageCountMoreThan", countNumber = var.image_retention_count },
+      action       = { type = "expire" }
+    },
+  ] })
 }
 
 # Stages in other accounts may pull (never push).

@@ -92,7 +92,7 @@ resource "aws_ecs_service" "app" {
   name                               = "app"
   cluster                            = aws_ecs_cluster.main.id
   task_definition                    = aws_ecs_task_definition.app.arn
-  desired_count                      = var.app_count
+  desired_count                      = var.app_paused ? 0 : var.app_count
   launch_type                        = "FARGATE"
   health_check_grace_period_seconds  = 60
   enable_execute_command             = false
@@ -123,8 +123,9 @@ resource "aws_appautoscaling_target" "app" {
   service_namespace  = "ecs"
   resource_id        = "service/${aws_ecs_cluster.main.name}/${aws_ecs_service.app.name}"
   scalable_dimension = "ecs:service:DesiredCount"
-  min_capacity       = var.app_count
-  max_capacity       = var.app_max_count
+  # app_paused holds the service at zero tasks (a restore target, docs/DEPLOYMENT.md#replacing-ffs-pe-eval); scaling cannot start one.
+  min_capacity = var.app_paused ? 0 : var.app_count
+  max_capacity = var.app_paused ? 0 : var.app_max_count
 }
 
 resource "aws_appautoscaling_policy" "cpu" {
