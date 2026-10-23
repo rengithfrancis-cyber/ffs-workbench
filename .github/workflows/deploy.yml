@@ -60,7 +60,7 @@ jobs:
           ok=$(gh run list -R "$GITHUB_REPOSITORY" --workflow ci.yml --commit "$SHA" --branch main --event push --json conclusion --jq '[.[] | select(.conclusion == "success")] | length')
           [ "$ok" -gt 0 ] || { echo "::error::CI has not succeeded on main for $SHA."; exit 1; }
           echo "sha=$SHA" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ steps.commit.outputs.sha }}
       - id: version
@@ -124,7 +124,7 @@ jobs:
           echo "Protected $digest as $keep."
           echo "image=$REGISTRY/$REPOSITORY:$keep" >> "$GITHUB_OUTPUT"
       - name: Cleanup tooling from the pipeline revision (R-41)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
           path: pipeline
@@ -157,7 +157,7 @@ jobs:
       id-token: write
     steps:
       - name: Deployment tooling from the pipeline revision, not the application revision (R-41)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
           path: pipeline
@@ -189,7 +189,7 @@ jobs:
       id-token: write
     steps:
       - name: Deployment tooling from the pipeline revision, not the application revision (R-41)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
           path: pipeline
@@ -221,7 +221,7 @@ jobs:
       id-token: write
     steps:
       - name: Deployment tooling from the pipeline revision, not the application revision (R-41)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
           path: pipeline
