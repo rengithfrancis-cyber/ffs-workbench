@@ -292,3 +292,20 @@ details.method-notes>p{margin:8px 0 0}
 .procedure-add{margin-top:10px}
 .basis-template-action{margin:0 0 12px;justify-content:flex-end}
 .journey ol{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+/* 0.99.27: assessment finder */
+.finder-card{margin:0 0 22px}.finder-card label{display:block;margin-bottom:10px;font-size:13px}.finder-card label small{font-size:11px;margin-left:6px}
+.finder-search{display:flex;gap:8px;margin:12px 0}.finder-search input{flex:1;min-width:0;border:1px solid var(--border);border-radius:7px;padding:10px 12px;background:var(--paper);color:var(--ink)}
+.finder-more{margin:4px 0 12px;font-size:12px}.finder-more summary{cursor:pointer;color:var(--muted);margin-bottom:10px}
+.finder-question{border:1px solid var(--warn-line);background:var(--warn-bg);border-radius:8px;padding:10px 12px;margin:10px 0;font-size:12px}.finder-question .template-chips{margin-top:8px}
+.finder-suggestions{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;margin:8px 0}
+.finder-count{font-size:11px;margin:10px 0 6px}.finder-results-list{display:grid;gap:10px}
+.finder-result{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--paper)}.finder-result header{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.finder-result h3{font-size:13px;margin:0 0 4px}.finder-result p{margin:0 0 6px;font-size:12px;line-height:1.5}.finder-result small{display:block;font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.5;overflow-wrap:anywhere}
+.finder-result .method-actions{margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11px}
+.finder-alternatives{font-size:11px;margin:4px 0}
+.chip.finder-label-match{background:var(--ok-bg);color:var(--ok-ink)}.chip.finder-label-needs{background:var(--warn-bg);color:var(--warn-ink)}.chip.finder-label-unsupported{background:var(--bad-bg);color:var(--bad-ink)}
+.finder-note{border:1px solid var(--warn-line);background:var(--warn-bg);color:var(--warn-ink);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.55;margin:8px 0 12px}.finder-note .inline-check{display:flex;gap:8px;align-items:center;margin-top:8px}
+select.finder-confirm{border-color:var(--amber);box-shadow:0 0 0 2px var(--warn-bg)}
+@media (max-width:640px){.finder-search{flex-direction:column}}
+
+dialog.finder-dialog{max-width:860px}.finder-dialog .finder-facets{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}

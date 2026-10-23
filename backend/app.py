@@ -49,10 +49,10 @@ from .templates import KIND as TEMPLATE_KIND, build as build_template
 from .storage import SCHEMA_VERSION, IssuanceConflict, RecordNotFound, RevisionConflict, Store
 from .issuance import ISSUANCE_VERSION, MAX_PACKAGE_BYTES, CONCLUSIONS as ISSUANCE_CONCLUSIONS, CONCLUSION_TITLES, archived_provenance, check_issuable as issuance_check, independence_statement as issuance_independence, payload as issuance_payload, with_supersession, now as now_iso
 from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_study
-from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate, IssuanceCreate
+from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate, IssuanceCreate, FinderSearch
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.99.26'
+APP_VERSION = '0.99.27'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
@@ -364,6 +364,17 @@ def create_app(db_path=None, access=None):
     def solution_guide(declaration: SolutionDeclaration):
         from .ffs.solution_guide import guide
         return guide(declaration.model_dump())
+
+    # ---- assessment finder (0.99.27, EDR-H66): the catalog and deterministic search; read-only, no model call
+    @app.get('/api/finder')
+    def finder_catalog():
+        from .finder import public_catalog
+        return public_catalog()
+
+    @app.post('/api/finder/search')
+    def finder_search(body: FinderSearch):
+        from .finder import search
+        return search(body.query, body.facts.model_dump(exclude_none=True), body.limit)
 
     # ---- materials library (0.86.0)
     @app.get('/api/library/groups')

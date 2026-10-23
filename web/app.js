@@ -234,9 +234,13 @@ async function selectExample(id) {
   state.example=exampleById(id);
   state.inputs=clone(state.example.inputs);state.result=null;state.draft=null;state.snapshot=null;state.pending=null;state.routeTitle=null;state.solutionRouteKey=null;state.sample=null;state.journeyStep=null;
   state.basis={};state.title=state.example.name;state.dirty=false;state.revisions=[];
-  state.coefficients={mode:'example'};state.fad=defaultFad();state.lookup=null;state.materialReference=null;state.loadCases=null;state.limitingFlaw=null;state.annex9i=null;state.methodC=null;state.solutionSelection=null;state.level3=null;state.tearing=null;state.solutionGuide=null;state.solutionGuideDecl=null;state.pressureReference='automatic';state.pressureSif='example_g0';state.crackLength='finite';state.crackType='surface';state.circumferential=null;state.sphere=null;state.plate=null;state.embedded=null;state.nozzle=null;state.bar=null;state.ring=null;state.fillet=null;state.remainingLife=null;state.lbbOptions=null;state.component=null;state.primaryProfile=null;state.profileBuilder=null;state.characterization=null;state.characterizationDraft=null;state.characterizationPreview=null;state.multipleFlaws=null;state.multipleFlawResult=null;state.material={mode:'supplied'};state.profiles={residual:{mode:'uniform'},secondary:{mode:'none'}};state.applicability={declarations:{},reviews:{}};state.screening=null;state.studyCase=null;
+  clearRouteState();
   state.tab='assessment';state.mode='workspace';clearError();renderNav();renderWorkspaceNav();render();
   await run();
+}
+// The route, method, material, load and screening state an assessment carries; cleared when another assessment or the calculator opens.
+function clearRouteState(){
+  state.coefficients={mode:'example'};state.fad=defaultFad();state.lookup=null;state.materialReference=null;state.loadCases=null;state.limitingFlaw=null;state.annex9i=null;state.methodC=null;state.solutionSelection=null;state.level3=null;state.tearing=null;state.solutionGuide=null;state.solutionGuideDecl=null;state.pressureReference='automatic';state.pressureSif='example_g0';state.crackLength='finite';state.crackType='surface';state.circumferential=null;state.sphere=null;state.plate=null;state.embedded=null;state.nozzle=null;state.bar=null;state.ring=null;state.fillet=null;state.remainingLife=null;state.lbbOptions=null;state.component=null;state.primaryProfile=null;state.profileBuilder=null;state.characterization=null;state.characterizationDraft=null;state.characterizationPreview=null;state.multipleFlaws=null;state.multipleFlawResult=null;state.material={mode:'supplied'};state.profiles={residual:{mode:'uniform'},secondary:{mode:'none'}};state.applicability={declarations:{},reviews:{}};state.screening=null;state.studyCase=null;
 }
 function units() { return state.inputs.unit_system==='US'?{length:'in',stress:'psi',temperature:'°F',toughness:'psi√in'}:{length:'mm',stress:'MPa',temperature:'°C',toughness:'MPa√m'}; }
 function field(key,label,unit,readonly=false,value=null) {
@@ -1316,12 +1320,14 @@ function renderHome() {
   ${tourDismissed()?'':`<div class="card getting-started" id="getting-started"><div class="card-head"><h2>Getting started</h2><button type="button" class="link-button" id="tour-dismiss">Got it, hide this</button></div><div class="card-body"><ol><li><b>1 · New assessment</b>Choose the project, describe the flaw (component, crack, surface, loading) and pick the solution the guide offers. No example needed.</li><li><b>2 · Enter what the solution needs</b>Only its inputs are shown; the list at the top says what is still missing and where.</li><li><b>3 · Run, check applicability, save</b>⌘/Ctrl+Enter runs; the Applicability tab lists what must be declared; a saved run is recalculated by the server and can no longer be changed.</li><li><b>4 · Report and review</b>Print the engineering report, compare runs, build parametric studies, and read the engineering basis under Verification &amp; administration.</li></ol></div></div>`}
   ${(()=>{const p=storedPending();return p&&!state.pending?`<div class="card resume-card" id="pending-card"><div class="card-body"><b>Unsaved new assessment:</b> ${esc(p.title||'Untitled')} <small>${esc(projectName(p.pending?.project_id)||'')} · kept in this browser since ${esc(new Date(p.saved_at).toLocaleString())}</small><div class="method-actions"><button type="button" class="button primary" id="resume-pending">Resume</button><button type="button" class="link-button" id="discard-pending">Discard</button></div></div></div>`:'';})()}
   <div class="home-metrics">${[['Projects',totals.projects],['Assessments',totals.drafts],['Saved runs',totals.runs],['Saved studies',totals.studies]].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>
+  <form class="card finder-card" id="home-finder"><div class="card-body"><label for="home-finder-query"><b>Find the right assessment</b> <small class="muted">Describe the flaw and what you need, or enter a solution code or a clause.</small></label><div class="finder-search"><input id="home-finder-query" type="search" maxlength="500" placeholder="e.g. circumferential crack at a girth weld, remaining life · KCSCLE1 · 9.5.2" autocomplete="off"><button type="submit" class="button primary" id="home-finder-go">Find</button></div></div></form>
   <div class="home-grid"><section><div class="section-head"><h2>Projects</h2>${archived?`<label class="inline-check"><input type="checkbox" id="show-archived" ${state.showArchived?'checked':''}> Show archived (${archived})</label>`:''}</div>
     ${projects.length?`<div class="project-cards">${projects.map(card).join('')}</div>`:`<div class="card empty-result" id="home-empty"><h3>Start with a project</h3><p>Projects group the assessments, saved runs and studies for one piece of equipment or one study. Create one, or or open a sample assessment to see a worked one.</p><button type="button" class="button primary" id="home-empty-project">+ New project</button></div>`}</section>
     <aside class="column-stack">${templatesCard()}<div class="card"><div class="card-head"><h2>Recent runs</h2><small>${state.runs.length} saved</small></div>${recent.length?`<div class="recent-list">${recent.map(r=>`<button type="button" class="recent-run" data-home-run="${r.id}"><span>${esc(r.name)}<small>${esc(projectName(r.project_id)||'No project')} · ${esc(new Date(r.created_at).toLocaleString())}</small></span><span aria-hidden="true">›</span></button>`).join('')}</div>`:'<div class="card-body plain-note">Saved runs appear here.</div>'}</div>
     <div class="card"><div class="card-head"><h2>Published examples</h2><small>${state.catalog.examples.length} source cases · reproduce the source</small></div><div class="card-body template-chips">${state.catalog.examples.map(e=>`<button type="button" class="template-chip" data-home-example="${e.id}">${esc(e.name)}<small>${esc(e.component)}</small></button>`).join('')}</div></div></aside></div>${sampleGallery()}`);
   $('#home-new-project').onclick=()=>openProjectDialog();
   $('#home-new-assessment').onclick=()=>openStartDialog();
+  $('#home-finder').onsubmit=e=>{e.preventDefault();openFinder($('#home-finder-query').value);};
   $('#home').querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>startSample(b.dataset.sample));
   bindTemplatesCard($('#home'));
   $('#home').querySelectorAll('[data-new-assessment]').forEach(b=>b.onclick=()=>openStartDialog(b.dataset.newAssessment));
@@ -1794,6 +1800,117 @@ function declarationFields(d,prefix){
     ${d.component==='fillet_tee_joint'?opt('attachment','Tee junction (9B.12.2)',[['flat_plate','Flat plate'],['longitudinal_cylinder','Longitudinal cylinder'],['circumferential_cylinder','Circumferential cylinder'],['sphere','Sphere']]):''}
     ${d.component==='nozzle'?opt('nozzle_position','Crack position (Figure 9B.26)',[['G','G · nozzle corner'],['A','A · nozzle neck, circumferential'],['B','B · nozzle neck, longitudinal'],['C_E','C and E · shell or run pipe'],['D_F','D and F · shell or run pipe']])+opt('shell','Nozzle shell',[['cylinder','Cylinder'],['sphere','Sphere'],['plate','Plate']]):''}</div>`;
 }
+// 0.99.27 (EDR-H66): the assessment finder. Search, filters and one question at a time over the server's catalog (backend/finder.py);
+// no model is called. A fact stays unknown until the user confirms it; a result opens the existing start dialog, a tool, a published
+// example or a worked sample. Finding a route is not an applicability check, a calculation or an acceptance.
+const FINDER_FACETS=['component','crack','orientation','loading','objective'],FINDER_MORE=['extent','surface','joint'],FINDER_DECL=['component','crack','orientation','extent','surface','loading','joint'];
+const FINDER_KIND={route:'Assessment route',tool:'Calculator tool',example:'Published example',sample:'Worked sample',residual:'Residual stress',restriction:'Restriction',scope:'Outside Part 9'};
+let finderTimer=null;
+async function loadFinderCatalog(){if(!state.finderCatalog||state.finderCatalog.error){try{state.finderCatalog=await api('/api/finder');}catch(e){state.finderCatalog={error:e.message,facets:{}};}}}
+function openFinder(query=''){
+  if($('#start-dialog').open)$('#start-dialog').close();
+  state.finder={query,facts:{},skipped:[],result:null,error:null,seq:0};
+  renderFinder();$('#finder-dialog').showModal();$('#finder-query').focus();
+  loadFinderCatalog().then(()=>{if(!state.finder)return;renderFinder();if(query)findAssessments();});
+}
+function finderValue(facet,value){return state.finderCatalog?.facets?.[facet]?.values?.[value]||String(value).replaceAll('_',' ');}
+function finderFacetLabel(facet){return state.finderCatalog?.facets?.[facet]?.label||facet;}
+function queueFind(){clearTimeout(finderTimer);finderTimer=setTimeout(findAssessments,250);}
+async function findAssessments(){
+  const f=state.finder;if(!f)return;const seq=++f.seq;
+  if(!f.query.trim()&&!Object.keys(f.facts).length){f.result=null;f.error=null;renderFinderResults();return;}
+  try{
+    const r=await api('/api/finder/search',{method:'POST',body:JSON.stringify({query:f.query,facts:f.facts,limit:12})});
+    if(state.finder!==f||seq!==f.seq)return;   // a late answer never overwrites a newer description or fact
+    f.result=r;f.error=null;
+  }catch(e){if(state.finder!==f||seq!==f.seq)return;f.result=null;f.error=e.message;}
+  renderFinderResults();
+}
+function setFinderFact(facet,value){
+  const f=state.finder;if(value)f.facts[facet]=value;else delete f.facts[facet];
+  f.skipped=f.skipped.filter(k=>k!==facet);f.result=null;   // a changed fact invalidates every result and selection made from the old ones
+  renderFinder();findAssessments();
+}
+function renderFinder(){
+  const f=state.finder,c=state.finderCatalog;if(!f)return;
+  const sel=k=>{const fc=c?.facets?.[k];if(!fc)return '';return `<div><label for="finder-${k}">${esc(fc.label)}</label><select id="finder-${k}" data-finder-fact="${k}"><option value="">Not known</option>${Object.entries(fc.values).map(([v,t])=>`<option value="${esc(v)}" ${f.facts[k]===v?'selected':''}>${esc(t)}</option>`).join('')}</select></div>`;};
+  $('#finder-form').innerHTML=`<div class="eyebrow">ASSESSMENT FINDER</div><h2 id="finder-title">Find the right assessment</h2>
+    <p class="plain-note">Describe the flaw and what you need, or enter a solution code (KCSCLE1) or a clause (9.5.2). Words only suggest facts; a fact counts once you confirm it. A match is not an applicability check or an acceptance.</p>
+    <div class="finder-search"><label class="sr-only" for="finder-query">Description, solution or clause</label><input id="finder-query" type="search" maxlength="500" value="${esc(f.query)}" placeholder="e.g. crack near a nozzle, need remaining life" autocomplete="off"></div>
+    ${c?.error?`<p class="field-help warn">The finder catalog could not be loaded: ${esc(c.error)}</p>`:''}
+    <div class="field-grid finder-facets">${FINDER_FACETS.map(sel).join('')}</div>
+    <details class="finder-more" ${FINDER_MORE.some(k=>f.facts[k])?'open':''}><summary>More facts (extent, cracked surface, weld)</summary><div class="field-grid finder-facets">${FINDER_MORE.map(sel).join('')}</div></details>
+    <div id="finder-results"></div>
+    <div class="dialog-actions"><small class="muted" id="finder-version">${c?.version?`Catalog ${esc(c.version)} · solution guide ${esc(c.guide_version)} · private templates not searched (deferred)`:''}</small><button type="button" class="button" id="finder-close">Close</button></div>`;
+  renderFinderResults();
+  $('#finder-query').oninput=e=>{f.query=e.target.value;f.skipped=[];queueFind();};
+  $('#finder-form').onsubmit=e=>{e.preventDefault();clearTimeout(finderTimer);findAssessments();};
+  $('#finder-form').querySelectorAll('[data-finder-fact]').forEach(el=>el.onchange=()=>setFinderFact(el.dataset.finderFact,el.value));
+  $('#finder-close').onclick=()=>{$('#finder-dialog').close();};
+}
+function finderSources(r){
+  if(!r.sources?.length)return '';
+  return `<small class="finder-sources">Sources: ${r.sources.map(s=>`<span title="${esc(s.title)}">${esc(s.source_id)}</span> <span class="muted">(${esc(s.implementation_status.replaceAll('_',' '))}; ${esc(s.qualification_status.replaceAll('_',' '))})</span>`).join(' · ')}</small>`;
+}
+function finderAction(r){
+  const d=r.destination||{};
+  if(d.action==='start')return `<button type="button" class="button primary" data-finder-start="${esc(r.id)}">Start assessment…</button>`;
+  if(d.action==='tool'){
+    if(d.needs_assessment&&!(state.mode==='workspace'&&(state.draft||state.pending)))return `<span class="muted">Works on an open assessment.</span> <button type="button" class="button" data-finder-start="${esc(r.id)}">Start an assessment first…</button>`;
+    return `<button type="button" class="button" data-finder-tool="${esc(d.tab)}">Open tool</button>`;
+  }
+  if(d.action==='example')return `<button type="button" class="button" data-finder-example="${esc(d.example_id)}">View example</button>`;
+  if(d.action==='sample')return `<button type="button" class="button" data-finder-sample="${esc(d.sample_id)}">Open worked sample</button>`;
+  return '';
+}
+function renderFinderResults(){
+  const f=state.finder,box=$('#finder-results');if(!f||!box)return;const r=f.result;
+  if(f.error){box.innerHTML=`<p class="field-help warn" id="finder-error">${esc(f.error)} Ordinary assessment start is unaffected.</p>`;return;}
+  if(!r){box.innerHTML=`<p class="plain-note" id="finder-empty">${f.query.trim()||Object.keys(f.facts).length?'Searching…':'Results appear as you type or confirm facts.'}</p>`;return;}
+  const sugg=r.suggestions.length?`<div class="finder-suggestions" id="finder-suggestions"><span class="muted">Suggested by your words, not yet confirmed:</span> ${r.suggestions.map(s=>`<button type="button" class="template-chip" data-finder-confirm="${esc(s.facet)}:${esc(s.value)}">${esc(finderFacetLabel(s.facet))}: ${esc(s.label)} · confirm</button>`).join(' ')}</div>`:'';
+  const conflicts=r.conflicts.length?r.conflicts.map(x=>`<p class="field-help warn" data-finder-conflict="${esc(x.facet)}">Conflicting ${esc(finderFacetLabel(x.facet).toLowerCase())}: ${x.values.map(v=>esc(finderValue(x.facet,v))).join(' or ')}. ${esc(x.question)}</p>`).join(''):'';
+  const q=r.questions.find(x=>!f.skipped.includes(x.facet)&&!(x.facet in f.facts));
+  const question=q?`<div class="finder-question" id="finder-question" data-facet="${esc(q.facet)}"><b>${esc(q.question)}</b><div class="template-chips">${Object.entries(state.finderCatalog?.facets?.[q.facet]?.values||{}).map(([v,t])=>`<button type="button" class="template-chip" data-finder-answer="${esc(q.facet)}:${esc(v)}">${esc(t)}</button>`).join('')}<button type="button" class="template-chip" data-finder-skip="${esc(q.facet)}">I don't know</button></div></div>`:'';
+  const cards=r.results.map(x=>`<article class="finder-result" data-finder-result="${esc(x.id)}" data-label="${esc(x.label)}"><header><span class="chip finder-label-${esc(x.label)}">${esc(x.label_text)}</span><small class="muted">${esc(FINDER_KIND[x.kind]||x.kind)}</small></header>
+      <h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p>
+      ${x.missing?.length?`<p class="field-help warn">Not yet known: ${x.missing.map(m=>esc(finderFacetLabel(m.facet).toLowerCase())).join(', ')}.</p>`:''}
+      ${x.required?.length?`<small>Needs: ${x.required.map(esc).join(' ')}</small>`:''}
+      ${x.alternatives?.length?`<div class="finder-alternatives">Supported alternatives: ${x.alternatives.map(a=>a.destination.action==='tool'?`<button type="button" class="link-button" data-finder-tool="${esc(a.destination.tab)}">${esc(a.title)}</button>`:esc(a.title)).join(' · ')}</div>`:''}
+      ${finderSources(x)}<div class="method-actions">${finderAction(x)}</div></article>`).join('');
+  box.innerHTML=`${conflicts}${sugg}${question}<p class="muted finder-count" id="finder-count">${r.total} found${r.exact?' · exact identifier':''}${r.total>r.results.length?` · showing ${r.results.length}`:''}</p>
+    <div class="finder-results-list">${cards||'<p class="plain-note">Nothing in the catalog matches. Change the words or the facts, or start an assessment from the description fields.</p>'}</div><p class="field-help">${esc(r.note)}</p>`;
+  box.querySelectorAll('[data-finder-confirm],[data-finder-answer]').forEach(b=>b.onclick=()=>{const [k,v]=(b.dataset.finderConfirm||b.dataset.finderAnswer).split(':');setFinderFact(k,v);});
+  box.querySelectorAll('[data-finder-skip]').forEach(b=>b.onclick=()=>{f.skipped.push(b.dataset.finderSkip);renderFinderResults();});
+  box.querySelectorAll('[data-finder-start]').forEach(b=>b.onclick=()=>startFromFinder(r.results.find(x=>x.id===b.dataset.finderStart),r));
+  box.querySelectorAll('[data-finder-tool]').forEach(b=>b.onclick=()=>{$('#finder-dialog').close();openTool(b.dataset.finderTool);});
+  box.querySelectorAll('[data-finder-example]').forEach(b=>b.onclick=()=>{$('#finder-dialog').close();selectExample(b.dataset.finderExample);});
+  box.querySelectorAll('[data-finder-sample]').forEach(b=>b.onclick=()=>{$('#finder-dialog').close();startSample(b.dataset.finderSample);});
+}
+// The start dialog from a finder result: the route's declaration with the confirmed facts, or (residual stress, a tool that needs an
+// assessment) the confirmed facts alone. Every fact the finder did not establish is listed and must be checked before Start.
+function startFromFinder(x,r){
+  if(!x)return;const f=state.finder,d=x.destination||{};
+  $('#finder-dialog').close();openStartDialog();if(!$('#start-dialog').open)return;
+  const st=state.start;
+  const decl=d.declaration?clone(d.declaration):{...clone(NEW_DECLARATION),...Object.fromEntries(FINDER_DECL.filter(k=>f.facts[k]).map(k=>[k,f.facts[k]]))};
+  const confirm=d.declaration?[...(d.confirm||[])]:FINDER_DECL.filter(k=>!f.facts[k]);
+  if(decl.component==='nozzle'&&!d.declaration)confirm.push('nozzle_position');
+  Object.assign(st,{decl,chosen:d.route||null,guide:null,finder:{version:r.version,entry:x.id,title:x.title,confirm,confirmed:false}});
+  normalizeDeclaration(st.decl);renderStart();fetchStartGuide();
+}
+// A calculator tool from the finder: in the open workspace, or a blank calculator session (the pressure method family, no inputs,
+// no project and no draft). Nothing is saved unless the user saves a tool run.
+async function openTool(tab){
+  if(state.mode==='workspace'&&state.example){state.tab=tab;render();return;}
+  if(!mayLeave())return;
+  state.generation++;state.example=exampleById('new-pressure');
+  state.inputs={unit_system:'US',inside_radius:null,thickness:null,depth:null,half_length:null,pressure:null,primary_stress:[0,0,0,0,0],residual_stress:null,yield_strength:null,toughness:null,temperature:null};
+  state.result=null;state.draft=null;state.snapshot=null;state.pending=null;state.routeTitle=null;state.solutionRouteKey=null;state.sample=null;state.journeyStep=null;
+  state.basis={};state.title='Calculator tools';state.dirty=false;state.revisions=[];
+  clearRouteState();state.coefficients={mode:'table_9b'};state.hole=null;state.arbitrary=null;state.teeJunction=null;state.fadCurve=null;
+  state.tab=tab;state.mode='workspace';clearError();renderNav();renderWorkspaceNav();render();
+  status(`Calculator tools · ${tab} · inputs are entered here; nothing is saved unless you save the tool run`);
+}
 // 0.99.5: an outside-surface longitudinal cylinder crack starts from the outside families (new-pressure-outside / new-stress-outside).
 const startable=c=>c.status==='available';
 function openStartDialog(projectId,templateId){
@@ -1828,7 +1945,17 @@ async function fetchStartGuide(){
   }catch(e){s.guide={candidates:[],empty_reason:e.message};}
   if($('#start-dialog').open)renderStart();
 }
-function startReady(){const s=state.start;return !!(s&&s.title.trim()&&s.chosen&&s.project_id&&(s.project_id!=='__new'||s.new_project.trim()));}
+function startReady(){const s=state.start;return !!(s&&s.title.trim()&&s.chosen&&s.project_id&&(s.project_id!=='__new'||s.new_project.trim())&&(!s.finder||!s.finder.confirm.length||s.finder.confirmed));}
+// 0.99.27: what the assessment finder carried into the dialog, and the facts it did not establish (checked before Start).
+function startFinderNote(s){
+  const DL={component:'component',crack:'crack',orientation:'orientation',extent:'extent',surface:'surface',loading:'loading',joint:'weld joint',nozzle_position:'crack position'};
+  if(!s.finder)return `<p class="plain-note"><button type="button" class="link-button" id="start-open-finder">Not sure which solution applies? Find the right assessment</button></p>`;
+  const c=s.finder.confirm,words=c.map(k=>DL[k]||k).join(', ');
+  return `<div class="finder-note" id="start-finder-note"><b>From the assessment finder</b> (catalog ${esc(s.finder.version)}): ${esc(s.finder.title)}.
+    ${c.length?` The finder did not establish the <b>${esc(words)}</b>; the values shown for them are the dialog's first options, not facts about this flaw. Check them below.
+    <label class="inline-check"><input type="checkbox" id="start-finder-confirm" ${s.finder.confirmed?'checked':''}> I have checked the ${esc(words)} against the flaw</label>`:' Every fact the route depends on was confirmed in the finder.'}
+    No numbers carry over: geometry, flaw size, loads and material are entered in the form.</div>`;
+}
 function renderStart(){
   const s=state.start,g=s.guide,cands=g?(g.candidates||[]):[],first=cands.find(startable);
   const word={not_implemented:'NOT AVAILABLE',tool_only:'TOOL ONLY',loading_not_supported:'LOADING NOT OFFERED'};
@@ -1836,7 +1963,7 @@ function renderStart(){
       <small>${c.solutions.map(x=>`${esc(x.code)} (${esc(x.clause||'—')})`).join('; ')}${c.solutions[0]?` · ${esc(c.solutions[0].title)}`:''}</small>${c.note?`<small>${esc(c.note)}</small>`:''}</span></label>`).join('')
     :`<p class="plain-note">${esc(g.empty_reason||'No solution is offered for this combination.')}</p>`;
   $('#start-form').innerHTML=(`<div class="eyebrow">NEW ASSESSMENT</div><h2 id="start-title">Start an assessment</h2>
-    <p class="plain-note">Describe the flaw; the workbench offers the Annex 9B solutions for it and opens the form with only the inputs that solution needs. Nothing is saved until the first run.</p>
+    <p class="plain-note">Describe the flaw; the workbench offers the Annex 9B solutions for it and opens the form with only the inputs that solution needs. Nothing is saved until the first run.</p>${startFinderNote(s)}
     <h3 class="section-title"><span class="section-number">1</span>Where it belongs</h3>
     <div class="field-grid"><div><label for="start-project">Project</label><select id="start-project">${state.projects.map(p=>`<option value="${p.id}" ${s.project_id===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}<option value="__new" ${s.project_id==='__new'?'selected':''}>+ New project…</option></select></div>
       ${s.project_id==='__new'?`<div><label for="start-new-project">New project name</label><input id="start-new-project" maxlength="120" value="${esc(s.new_project)}" autocomplete="off"></div>`:''}
@@ -1850,7 +1977,10 @@ function renderStart(){
     ${g&&g.residual?`<p class="field-help"><b>Weld residual stress:</b> ${esc(g.residual.text)}</p>`:''}
     <div class="dialog-actions"><button type="button" class="button" id="start-cancel">Cancel</button><button type="submit" class="button primary" id="start-submit" ${startReady()?'':'disabled'}>Start assessment</button></div>`);
   const f=$('#start-form');
-  f.querySelectorAll('[data-ns]').forEach(el=>el.onchange=()=>{s.decl[el.dataset.ns]=el.value;s.lastChanged=el.dataset.ns;normalizeDeclaration(s.decl);s.guide=null;renderStart();fetchStartGuide();});
+  if(s.finder)f.querySelectorAll('[data-ns]').forEach(el=>el.classList.toggle('finder-confirm',s.finder.confirm.includes(el.dataset.ns)));
+  if($('#start-finder-confirm'))$('#start-finder-confirm').onchange=e=>{s.finder.confirmed=e.target.checked;ready();};
+  if($('#start-open-finder'))$('#start-open-finder').onclick=()=>openFinder();
+  f.querySelectorAll('[data-ns]').forEach(el=>el.onchange=()=>{if(s.finder)s.finder.confirm=s.finder.confirm.filter(k=>k!==el.dataset.ns);s.decl[el.dataset.ns]=el.value;s.lastChanged=el.dataset.ns;normalizeDeclaration(s.decl);s.guide=null;renderStart();fetchStartGuide();});
   const ready=()=>{$('#start-submit').disabled=!startReady();};
   $('#start-project').onchange=e=>{s.project_id=e.target.value;renderStart();};
   if($('#start-new-project'))$('#start-new-project').oninput=e=>{s.new_project=e.target.value;ready();};
@@ -1919,6 +2049,7 @@ async function startNewAssessment(){
   state.solutionSelection={declaration:clone(s.decl),chosen:c.id,reason:c.id===first?.id
     ?'Recommended by the solution guide for the declared component, crack, orientation, surface and loading.'
     :'Chosen from the routes the solution guide offers for the declared component, crack, orientation, surface and loading.'};
+  if(s.finder)state.solutionSelection.reason+=` Found with the assessment finder (catalog ${s.finder.version}, ${s.finder.entry}); the facts it did not establish were checked in the start dialog.`;
   if(s.template&&templateById(s.template)){const t=templateById(s.template);applyTemplate(t);state.routeTitle=t.route_title||c.title;}
   Object.assign(state.applicability.declarations,{assessment_level:'level_2',...routeDeclarations()});
   state.tab='assessment';render();savePending();

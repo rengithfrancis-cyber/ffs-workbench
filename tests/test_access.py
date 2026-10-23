@@ -143,7 +143,7 @@ class AccountsModeTests(unittest.TestCase):
                 f"/api/rerun/assessment/{run['id']}", f"/api/rerun/assessment/{run['id']}/report",
                 f"/api/comments/assessment/{run['id']}", f"/api/reviews/assessment/{run['id']}",
                 '/api/users', '/api/audit', '/api/workspace', '/api/drafts', '/api/policy', '/api/policy/history',
-                '/api/development', '/api/coverage/export', '/api/catalog', '/api/journey']
+                '/api/development', '/api/coverage/export', '/api/catalog', '/api/journey', '/api/finder']
         for url in urls:
             signed = self.owner.get(url)
             self.assertNotIn(signed.status_code, (401, 403), f'signed-in {url}')

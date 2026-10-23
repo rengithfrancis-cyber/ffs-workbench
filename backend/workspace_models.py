@@ -339,3 +339,24 @@ class CommentCreate(BaseModel):
 
 
 PolicyDocument.model_rebuild()
+
+
+class FinderFacts(BaseModel):
+    """0.99.27 (EDR-H66): the facts the user has confirmed in the assessment finder; an absent fact is unknown, never a default."""
+    model_config = ConfigDict(extra='forbid')
+    component: Literal['cylinder', 'sphere', 'plate', 'nozzle', 'bar', 'bolt', 'ring_stiffened_cylinder', 'fillet_tee_joint', 'elbow', 'plate_with_hole'] | None = None
+    crack: Literal['surface', 'through_wall', 'embedded', 'corner'] | None = None
+    orientation: Literal['longitudinal', 'circumferential'] | None = None
+    extent: Literal['finite', 'full'] | None = None
+    surface: Literal['inside', 'outside'] | None = None
+    loading: Literal['pressure', 'membrane_bending', 'polynomial', 'force_moment'] | None = None
+    joint: Literal['none', 'longitudinal_seam', 'circumferential_girth', 'tee_fillet', 'nozzle_corner', 'branch_connection', 'repair'] | None = None
+    objective: Literal['assessment', 'screening', 'remaining_life', 'fatigue_growth', 'lbb', 'toughness', 'residual_stress', 'stress_input'] | None = None
+
+
+class FinderSearch(BaseModel):
+    """0.99.27: a finder search: words (a description, an identifier or a clause) and the confirmed facts."""
+    model_config = ConfigDict(extra='forbid')
+    query: str = Field(default='', max_length=500)
+    facts: FinderFacts = Field(default_factory=FinderFacts)
+    limit: int = Field(default=12, ge=1, le=50)

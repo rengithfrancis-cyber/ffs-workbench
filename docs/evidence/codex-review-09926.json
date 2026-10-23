@@ -1,0 +1,221 @@
+{
+  "reviewed_at_utc": "2026-10-23T07:41:34.596829+00:00",
+  "reviewer": "Codex, independent of implementing author Claude",
+  "commit": "e52b6dd27e414800b992301eefe77d4bb5351e61",
+  "base": "be5ea605acc16045c2d955cb3831a5e6c3d71744",
+  "application_version": "0.99.26",
+  "engine_version": "0.61.0",
+  "schema_version": 13,
+  "scope": "0.99.26 staged deployment, documentation and PyYAML follow-up; excludes concurrent working tree implementation",
+  "source": "/private/tmp/codex-review-09926-2h36li_5",
+  "source_hashes_of_changed_existing_files": {
+    ".github/actions/deploy-stage/action.yml": "1757b2060737fbb8bd10619e8bed7a21a8c5d60ff32bab68218a1e7e00139f69",
+    ".github/workflows/ci.yml": "f5b2b31a7e05071bb644dd61097e2bd6a77c7b15798435d09feed73508891651",
+    ".github/workflows/deploy.yml": "19636b9d433287cebf71c60f531ea7f517cf7efd1a648fd7d5ca14fb1c562ad1",
+    ".gitignore": "2707b8c65a7a2ce27ae3b2932c45dff8891f72b65e26c71f9478ede48fa69ecb",
+    "README.md": "87badb9a8a523eac693b372ba674dd0e7e242faa1d694e28c89a41aa541ac78c",
+    "backend/app.py": "4be53d3f59d18174cccfc6e647fcec7ee4262ccc2fd905453a9ed3bf49f7b296",
+    "backend/ffs/coverage.py": "3d03c6e61d0e9f6e84eaf8244a77bb71ce16c106c64bc353d33fd10b4da805f2",
+    "backend/ffs/data/coverage_2021.json": "4a6396a8ec7c39c8a24474bf9cf278abc65ccb1abd331db830e2e527a0f3aadd",
+    "deploy/aws/modules/stage/admin_bootstrap.tf": "e531488939e4ebc351755478f175634a4ec3dbc244becd9ded4969c8c5a3f244",
+    "deploy/aws/modules/stage/alarms.tf": "a49076da38cc2b490940af3dc7cb926160301c4d3d4dd451c83af316ef4a79ed",
+    "deploy/aws/modules/stage/app.tf": "54fd9953caa5d0de6ad4baca6f2b9805b3b5675a81f5ba0fd7267886fe582f79",
+    "deploy/aws/modules/stage/database.tf": "673de12a5515a77c93521882b9ef3aa4f609de7a9dec349e305f3488fc0968db",
+    "deploy/aws/modules/stage/edge.tf": "96d02386213f780038197fb6468e6f562abf31ff549b425282127b049aaf9bd8",
+    "deploy/aws/modules/stage/github.tf": "15beb40b05cacfc89f43c3c4586a3fd03e2ec6b3501b0167093aaf1678a11de8",
+    "deploy/aws/modules/stage/network.tf": "3a76c3ba1380adc30358f115c251d6ab62e9ccdefadad62577c7c349820007f9",
+    "deploy/aws/modules/stage/outputs.tf": "f1fb367ed34213ee0182260ff8ffc15331964f498373ca83058eb9e3adf868ba",
+    "deploy/aws/modules/stage/tests/stage.tftest.hcl": "672a3f95ae008d88def1591470c27825d7596a2d5a94f0d37e53a3a341b942d3",
+    "deploy/aws/modules/stage/variables.tf": "faeb295986026520de0a842b69762ea058bba23ee7901fcc0f33cc85a9fef1c4",
+    "deploy/aws/modules/stage/versions.tf": "065e41301b6e1af7783a619c42b9eaa5ec2d22c8c8dc0dbf8245bde2ead47785",
+    "deploy/aws/shared/backend.hcl.example": "8815a676e5c045bb4f9658fdfd3549e8c67558abeb75d1e0f7659a48481f042a",
+    "deploy/aws/shared/main.tf": "f0868a530158d8f10fe45502426449f0ee72e96dd08d2dd80f330fd02bde20fe",
+    "deploy/aws/shared/outputs.tf": "63b8030e1d41e1600ae22c513bcd600d8114712c28f1641dc1d27f5e4e4b8821",
+    "deploy/aws/shared/terraform.tfvars.example": "0dc43970306e558148525a8446e11e56e1adb58a1a2557f610cb73c408675cd4",
+    "deploy/aws/shared/variables.tf": "e233a8dbf1f38455f9d803ee43e54281a0e2d283787346f14f14cb7e5e57c7e5",
+    "deploy/aws/shared/versions.tf": "2998c647e44e21d3fb3ed4059b5dc20b073248221bafcece0866c817c77ed289",
+    "deploy/aws/stages/beta/backend.hcl.example": "c9fff0d6185690254ccc9b02cf805b65e5138f3f70a5643f300b99d2b53c7d4a",
+    "deploy/aws/stages/beta/main.tf": "ecd06c2ab9db0f7e5da69ab0efd8cf5729974a6b34fad05e3a0dd8ccc2358589",
+    "deploy/aws/stages/beta/outputs.tf": "c76eb6d7b63e7c884c8db8d9d2ef17933baea97f65a27cf5a98bc0dd1d475826",
+    "deploy/aws/stages/beta/terraform.tfvars.example": "a503aa1487a5d15e46d8b87486a22bc24c569800d543cd48e3b2c9526fea4a67",
+    "deploy/aws/stages/beta/variables.tf": "76bc245e6354e47e4626616cce96e498e19d3a884dff79fca226ac6d1d29947c",
+    "deploy/aws/stages/beta/versions.tf": "c68db78bb447f9503604d706bab110e9d6e04c2e1375d9bf0d24755a717b4daa",
+    "deploy/aws/stages/gamma/backend.hcl.example": "c80e376eb0658905149bdd690ca43ca3a39bb047cae7521b4df56150b9980183",
+    "deploy/aws/stages/gamma/main.tf": "c38d29ae686c3cc4268426d1266df9843562f2f0341e89a16e62a86b78d3ab2a",
+    "deploy/aws/stages/gamma/outputs.tf": "c76eb6d7b63e7c884c8db8d9d2ef17933baea97f65a27cf5a98bc0dd1d475826",
+    "deploy/aws/stages/gamma/terraform.tfvars.example": "cca74cfec10dc3e949680f1fea344d3939cc0df29965ca9871d32f31f1e814c5",
+    "deploy/aws/stages/gamma/variables.tf": "76bc245e6354e47e4626616cce96e498e19d3a884dff79fca226ac6d1d29947c",
+    "deploy/aws/stages/gamma/versions.tf": "c68db78bb447f9503604d706bab110e9d6e04c2e1375d9bf0d24755a717b4daa",
+    "deploy/aws/stages/prod/backend.hcl.example": "c4dab5c9f6bff5ce3b41b87fc52874ed0c024839a023dc5b320d248ab214df25",
+    "deploy/aws/stages/prod/main.tf": "9109778135c97459f6d21716c1d410919cb038d869291195395e6e0458e33da6",
+    "deploy/aws/stages/prod/outputs.tf": "c76eb6d7b63e7c884c8db8d9d2ef17933baea97f65a27cf5a98bc0dd1d475826",
+    "deploy/aws/stages/prod/terraform.tfvars.example": "2f692dc7b135843510b25f87e0ae3ccf644987aae051e670dd0a892f65dff8c5",
+    "deploy/aws/stages/prod/variables.tf": "76bc245e6354e47e4626616cce96e498e19d3a884dff79fca226ac6d1d29947c",
+    "deploy/aws/stages/prod/versions.tf": "c68db78bb447f9503604d706bab110e9d6e04c2e1375d9bf0d24755a717b4daa",
+    "docs/ANNEX9A_VALIDATION_RECORDS.md": "5021910b01152137e0969379b7f15ce4262f40f2af15137a3dc7f25931df7a35",
+    "docs/CODEX_REVIEW_REQUEST_09926.md": "72ba4952c6dabf9c4f7cb863d4803b7415613edf6349195c91a223e1eb1de64e",
+    "docs/COVERAGE_INTEGRATION_MATRIX.md": "93819780bca4f1a4cbae62993c203a97bab711f2f483e2571ba0c17619ff6acc",
+    "docs/DEPLOYMENT.md": "a31993454c319dbfa7680a1e7b283d3cd4f8a6686d59d23200154c6a7f859459",
+    "docs/ENGINEERING_DECISIONS_REGISTER.md": "5449c7610a620c9692160baea2fb24a0c3c91a1ed8e958733f6465d7ca218451",
+    "docs/NEXT_INCREMENT.md": "fbadaeea2e996b1548fecb214284361627e2e64d94645c822a5a1e0f99b6fe2e",
+    "docs/PART9_GAP_ANALYSIS.md": "7aeaec1a9517de87bfd08aa2383b47c81dca179d8edc03a9f86ccdcb0d75c0f9",
+    "docs/PRODUCT_LEVERS_PLAN.md": "ff3be8f49273c1ff9e516ae32214a79b7d2f8b8b430de4fca056b8eb7ff4d0c9",
+    "docs/STAGED_DEPLOYMENT_09926_INCREMENT.md": "19de29d02cc4442209343bf3dd5ae84d535e6a21325b1235a3f2c5b332286ea1",
+    "docs/evidence/stageddeploy-09926-cifix.json": "190c674dc2bfebf0f0baac66054ebbbbfad68999a8661d076d35650750dfe2c4",
+    "docs/evidence/stageddeploy-09926.json": "d52008b8dabcaf034fef0cd15e92dd6df4072b250b7fa16535c85ecf4f6c491e",
+    "requirements-dev.txt": "5f48bdc12b9333c4224f03f9d7911fa818913f2b75e5ff0404b9e4dde0ea16b9",
+    "scripts/build_coverage_inventory.py": "37e7fc515aad7d0414779d50439aa267f9500965024dee45abda2227e6dc3881",
+    "scripts/smoke_deployment.py": "d09b44d5ca5eb15efc64bba76f760c35ae5dcae464b9c6691fa71d83055642c7",
+    "tests/test_access.py": "86e31573082eca88a9283bdb378ef8560d72b3f97066e97a73ee983053233ab6",
+    "tests/test_deploy_pipeline.py": "891627120e102c3b7ea226fbf9045b159940bb46c64bd195bee1feae373679c9"
+  },
+  "review_note": {
+    "path": "docs/CODEX_REVIEW_09926.md",
+    "sha256": "b9ef5aaa9af45fc3a039600fac0d1314e6abb629d298773714117043bd4e2140"
+  },
+  "findings": [
+    {
+      "id": "R-40",
+      "severity": "Medium",
+      "status": "open",
+      "title": "Backend examples require a newer Terraform version than CI and declared minimum",
+      "evidence_kind": "executed parser reproduction"
+    },
+    {
+      "id": "R-41",
+      "severity": "Medium",
+      "status": "open",
+      "title": "Rollback to the preceding application revision removes required deployment tooling",
+      "evidence_kind": "workflow source and immutable Git file checks, successful target CI verified"
+    },
+    {
+      "id": "R-42",
+      "severity": "Medium",
+      "status": "open",
+      "title": "Count-based cleanup can delete active stage and rollback images",
+      "evidence_kind": "policy source, AWS documented semantics and offline count trace; no live ECR preview"
+    },
+    {
+      "id": "R-43",
+      "severity": "Medium",
+      "status": "open",
+      "title": "Cognito edge smoke check accepts another pool, client and callback",
+      "evidence_kind": "executed pinned script with injected responses"
+    },
+    {
+      "id": "R-44",
+      "severity": "Medium",
+      "status": "open",
+      "title": "Cutover procedure leaves destination service and automatic deployment active during restore",
+      "evidence_kind": "runbook and startup/readiness source trace; no PostgreSQL restore race executed"
+    }
+  ],
+  "checks": {
+    "python_focused": {
+      "run": 30,
+      "passed": 30,
+      "status": "passed",
+      "log": ".work/codex-review-09926/python-focused.log",
+      "scope": [
+        "test_deploy_pipeline",
+        "test_access"
+      ],
+      "database": "disposable SQLite",
+      "earlier_setup_failures": [
+        "python-focused-missing-deps.log",
+        "python-focused-import-path.log"
+      ]
+    },
+    "terraform_fmt": {
+      "status": "passed",
+      "version": "1.9.8",
+      "log": ".work/codex-review-09926/terraform-fmt.log"
+    },
+    "backend_configuration": {
+      "status": "four reproductions confirmed",
+      "exit_code_each": 1,
+      "finding": "R-40",
+      "log": ".work/codex-review-09926/backend-init-all.log"
+    },
+    "terraform_provider_validation": {
+      "status": "not independently run",
+      "reason": "provider installation failed: registry.terraform.io DNS lookup failed",
+      "log": ".work/codex-review-09926/provider-init.log"
+    },
+    "actionlint": {
+      "status": "passed",
+      "version": "1.7.7",
+      "shellcheck": false,
+      "log": ".work/codex-review-09926/actionlint.log"
+    },
+    "independent_probes": {
+      "status": "expected defect observations confirmed",
+      "results": ".work/codex-review-09926/probe-results.json",
+      "script": ".work/codex-review-09926/probes.py"
+    },
+    "author_evidence_audit": {
+      "status": "source hashes and reported log counts corroborated",
+      "path": ".work/codex-review-09926/author-evidence-audit.json",
+      "independent_full_suite_rerun": false
+    },
+    "github": {
+      "status": "six verification jobs passed; publish and deployment skipped",
+      "path": ".work/codex-review-09926/github-ci.json"
+    }
+  },
+  "tools": {
+    "terraform": {
+      "path": ".work/codex-review-09926/bin/terraform",
+      "sha256": "7d15d4cae23f0f85ddd543c5455ecf4b7a384386bb5c0f1da83470f5da543b3f"
+    },
+    "actionlint": {
+      "path": ".work/codex-review-09926/bin/actionlint",
+      "sha256": "00aba386d026da33be6e85dd5a46d7af4dd9e4d6cbdb02335f4b267162fd2d9e"
+    }
+  },
+  "artifacts": {
+    ".work/codex-review-09926/actionlint.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/codex-review-09926/author-evidence-audit.json": "9f3da917a62cd5381121373cc9ece8f6c770d77509807d9bd297e2a300e03dc0",
+    ".work/codex-review-09926/backend-init-all.log": "e0316dbfb1d7cb0c9e6c7f8f7ef3ce4d3ff95c86bc972ae34b37c49ece2ad3e9",
+    ".work/codex-review-09926/backend-init.log": "6424c301c6a34fab6e78b570989bed070ccfb7593420525f25e390659cbacebf",
+    ".work/codex-review-09926/github-ci.json": "a916e27aaea860d407ff6656da1ca5af6680a94b42d672e7b89bc9557e8f17dc",
+    ".work/codex-review-09926/probe-results.json": "f2bab284a8109c6969ff08f94953cfae7e483dd16e16dbd21fd935f4471d83fc",
+    ".work/codex-review-09926/probes.log": "f2bab284a8109c6969ff08f94953cfae7e483dd16e16dbd21fd935f4471d83fc",
+    ".work/codex-review-09926/probes.py": "3ccac525c968931e8c0ff0d077042f72220febb05030ad6cb7f13117cbb87226",
+    ".work/codex-review-09926/provider-init.log": "1ec242977839a10729d1f175c83c4bed61d9bd64a22d02e1cf0965cf97e16f16",
+    ".work/codex-review-09926/python-focused-import-path.log": "a97392e8eab2490c973f8a5c4bc8dc1091b238378f00c07a124f28b8d2b4312b",
+    ".work/codex-review-09926/python-focused-missing-deps.log": "4602f50e1412d51f31f2fca6a8b2ff134b96449ffdade0d8ee4ce3247c0f6f3a",
+    ".work/codex-review-09926/python-focused.log": "ecc8df29c49e0cccdd9e0d1f950b91ce9bf1f132c131671f26fc47d3030c281e",
+    ".work/codex-review-09926/rollback-target-ci.json": "bed899ca8ef4156792c2e0fffd8eb6c706e524b748a5a7961657a6bd4ccfbc37",
+    ".work/codex-review-09926/terraform-fmt.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".work/codex-review-09926/workspace.json": "c007709ed6778e83f3722e7bf660d5d7ea8299fbd4d298f61ebefd2dd24c096d"
+  },
+  "protected_files": {
+    "docs/PE_EVALUATION_LAUNCH_PLAN.md": {
+      "before": "36990102319f24f97a2fdecc2f99a7fb02c53f5a4853e940fbcea58f894a38dc",
+      "after": "36990102319f24f97a2fdecc2f99a7fb02c53f5a4853e940fbcea58f894a38dc",
+      "unchanged": true
+    },
+    "docs/ASSESSMENT_FINDER_BEDROCK_HANDOFF.md": {
+      "before": "5c9d79a5040f21da92fbc85ff56edab05f87fa408d5ba98f4d93a6bde438609b",
+      "after": "5c9d79a5040f21da92fbc85ff56edab05f87fa408d5ba98f4d93a6bde438609b",
+      "unchanged": true
+    },
+    "docs/AWS_DEPLOYMENT_09925.md": {
+      "before": "1a8821754b6a62f0c488ce4131ae8d8de2debe5314e37c266ce160e7a8fc1c61",
+      "after": "1a8821754b6a62f0c488ce4131ae8d8de2debe5314e37c266ce160e7a8fc1c61",
+      "unchanged": true
+    }
+  },
+  "primary_sources": [
+    "https://docs.aws.amazon.com/prescriptive-guidance/latest/terraform-aws-provider-best-practices/backend.html",
+    "https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html",
+    "https://www.postgresql.org/docs/16/app-pgrestore.html"
+  ],
+  "limits": [
+    "No live AWS changes or end-to-end deployment",
+    "No independent provider validate/mock apply because the provider could not be installed",
+    "No independent full PostgreSQL, browser or PDF suite rerun",
+    "No engineering acceptance or whole-product qualification"
+  ]
+}
