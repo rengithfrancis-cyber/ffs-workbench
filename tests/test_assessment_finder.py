@@ -230,7 +230,8 @@ class EvaluationFindingTests(unittest.TestCase):
 
     def test_worked_cases_follow_the_routes_they_illustrate(self):
         r = search('Circumferential surface crack on the outside at a pipe girth weld; membrane and bending stresses are known',
-                   {'component': 'cylinder', 'crack': 'surface', 'orientation': 'circumferential', 'surface': 'outside', 'loading': 'membrane_bending'}, limit=50)
+                   {'component': 'cylinder', 'crack': 'surface', 'orientation': 'circumferential', 'loading': 'membrane_bending'}, limit=50)
+        # (the cracked surface is left unconfirmed: every circumferential membrane-and-bending sample is an inside crack, R-45)
         kinds = [x['kind'] for x in r['results']]
         self.assertEqual(kinds[0], 'route')
         first_worked = next(i for i, k in enumerate(kinds) if k in ('sample', 'example'))
@@ -243,6 +244,44 @@ class EvaluationFindingTests(unittest.TestCase):
             questions = [q['facet'] for q in search(query, facts)['questions']]
             self.assertEqual(questions[0], first, query)
         self.assertEqual(search('zzqx unknown')['questions'], [])                              # nothing found or confirmed: nothing to narrow
+
+    def test_worked_cases_never_match_contradicting_facts(self):
+        """Codex review R-45 (0.99.30): a worked sample or published example states every fact of its fixed declaration that its route
+        depends on, so one contradicting a confirmed fact is not a match; asked for by its identifier it opens unchanged, as differing."""
+        outside = {'component': 'cylinder', 'crack': 'surface', 'orientation': 'longitudinal', 'surface': 'outside', 'extent': 'finite',
+                   'loading': 'pressure'}
+        worked = lambda r: {x['id']: x['label'] for x in r['results'] if x['kind'] in ('sample', 'example')}
+        found = worked(search('longitudinal cylinder crack', outside, limit=50))
+        self.assertNotIn('sample:sample-01', found)                                  # its declaration is an inside crack
+        for kind, sid in (('sample', 'sample-01'), ('example', 'sample-9-5')):
+            d = samples()[0]['declaration'] if kind == 'sample' else None
+            e = BY_ID[f'{kind}:{sid}']
+            self.assertEqual(e['facts']['surface'], ['inside'])
+            if d:
+                self.assertEqual(e['facts'], {k: [d[k]] for k in DIMENSIONS})       # every fact its route depends on
+        r = search('sample-01', {**outside, 'extent': 'full', 'loading': 'polynomial'})
+        self.assertTrue(r['exact'])
+        [x] = r['results']
+        self.assertEqual((x['id'], x['label'], x['label_text']), ('sample:sample-01', 'differs', 'Differs from confirmed facts'))
+        self.assertEqual({(d['facet'], d['confirmed'], d['case']) for d in x['differences']},
+                         {('surface', 'outside', 'inside'), ('extent', 'full', 'finite'), ('loading', 'polynomial', 'pressure')})
+        self.assertEqual(x['destination'], {'action': 'sample', 'sample_id': 'sample-01'})    # the fixed worked case, unchanged
+        inside = {**outside, 'surface': 'inside'}
+        found = worked(search('longitudinal cylinder crack', inside, limit=50))
+        self.assertEqual((found['sample:sample-01'], found['example:sample-9-5']), ('match', 'match'))
+        self.assertNotIn('example:demethanizer-cd1-1', found)                        # a stress-distribution example, not pressure
+        partial = {k: inside[k] for k in ('component', 'crack', 'orientation')}
+        x = next(x for x in search('longitudinal cylinder crack', partial, limit=50)['results'] if x['id'] == 'sample:sample-01')
+        self.assertEqual(x['label'], 'needs')                                        # three facts no longer make a match
+        self.assertEqual({m['facet'] for m in x['missing']}, {'extent', 'surface', 'loading'})
+        # a fact the sample's route does not depend on is not stated, so it cannot contradict (a plate has no inside or outside)
+        self.assertNotIn('surface', BY_ID['sample:sample-06']['facts'])
+        plate = {'component': 'plate', 'crack': 'surface', 'orientation': 'longitudinal', 'extent': 'finite', 'loading': 'membrane_bending',
+                 'surface': 'outside'}
+        self.assertEqual(worked(search('sample-06', plate))['sample:sample-06'], 'match')
+        for e in ENTRIES:                                                            # no worked case states a value its route rejects
+            if e['kind'] == 'sample':
+                self.assertTrue(all(len(v) == 1 for v in e['facts'].values()), e['id'])
 
     def test_hydrogen_blistering_is_outside_part_9(self):
         r = search('Hydrogen blistering in a vessel shell')

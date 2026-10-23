@@ -4,7 +4,7 @@ domain_name        = "ffs.example.com"
 route53_zone_id    = "Z0123456789ABCDEFGHIJ" # or leave empty and set certificate_arn
 # certificate_arn  = "arn:aws:acm:us-east-2:123456789012:certificate/..."
 ecr_repository_url = "123456789012.dkr.ecr.us-east-2.amazonaws.com/ffs-workbench" # deploy/aws/shared output
-image_tag          = "sha-0123456789ab"                                         # an image the pipeline pushed
+image_tag          = "keep-0123456789ab"                                        # the protected tag of a hand-started Deploy run
 alarm_email        = "admin@example.com"
 # create_github_oidc_provider = true  # only when this stage is alone in its AWS account
 # First administrator (docs/DEPLOYMENT.md): turn on, run the task once, sign in, then set back to false and apply.

@@ -35,8 +35,13 @@ variable "ecr_repository_url" {
 }
 
 variable "image_tag" {
-  description = "Image tag for the first deployment (sha-<12 hex> from the pipeline's image job); later deployments come from the pipeline."
+  description = "Image tag for the first deployment and the admin task: keep-<12 hex>, the protected tag of a hand-started Deploy run; later deployments come from the pipeline."
   type        = string
+  validation {
+    # R-42: only a protected image may be started; a sha-* tag alone can be deleted by the pipeline's cleanup.
+    condition     = can(regex("^keep-[0-9a-f]{12}$", var.image_tag))
+    error_message = "image_tag must be a protected keep-<12 hex> tag (run the Deploy workflow by hand for the commit; a sha-* image can be deleted)."
+  }
 }
 
 variable "github_repository" {
@@ -160,8 +165,8 @@ variable "finder_model_arns" {
     error_message = "Name the model resources (finder_model_arns) when finder_model_id is set."
   }
   validation {
-    condition     = alltrue([for a in var.finder_model_arns : can(regex("^arn:aws[a-z-]*:bedrock:[a-z0-9-]*:[0-9]*:(foundation-model|inference-profile)/[^*]+$", a))])
-    error_message = "finder_model_arns must be exact Bedrock foundation-model or inference-profile ARNs (no wildcards)."
+    condition     = alltrue([for a in var.finder_model_arns : can(regex("^arn:aws[a-z-]*:bedrock:[a-z0-9-]*:[0-9]*:(foundation-model|inference-profile)/[^*?]+$", a))])
+    error_message = "finder_model_arns must be exact Bedrock foundation-model or inference-profile ARNs (no * or ? wildcards)."
   }
 }
 

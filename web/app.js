@@ -230,7 +230,7 @@ async function perform(task) {
 }
 async function selectExample(id) {
   if(!mayLeave())return;
-  state.generation++;
+  state.generation++;state.toolSession=null;
   state.example=exampleById(id);
   state.inputs=clone(state.example.inputs);state.result=null;state.draft=null;state.snapshot=null;state.pending=null;state.routeTitle=null;state.solutionRouteKey=null;state.sample=null;state.journeyStep=null;
   state.basis={};state.title=state.example.name;state.dirty=false;state.revisions=[];
@@ -681,7 +681,7 @@ function bindLc(){
 }
 function chForm(){
   const i=state.inputs;
-  if(!state.chForm)state.chForm={unit_system:i.unit_system,use_transition:true,points:'-40, 5\n-20, 8\n0, 14\n20, 26\n40, 40\n60, 50\n80, 56\n100, 58',target_cv:15,epsilon_cvn:0.05,
+  if(!state.chForm)state.chForm={unit_system:i.unit_system,use_transition:true,points:blankTool()?'':'-40, 5\n-20, 8\n0, 14\n20, 26\n40, 40\n60, 50\n80, 56\n100, 58',target_cv:blankTool()?null:15,epsilon_cvn:0.05,
     use_exemption:true,curve:'A',specified_yield:i.yield_strength,steel_type:'carbon',sulfur:'low',charpy_energy:null,
     use_subsize_plate:false,cv_ss:null,tt_ss:null,t_ss:null,use_subsize_pipeline:false,specimen_size:'1/2',p_t_ss:0.197,p_t_std:0.394,t_nwt:null,p_temperature:null,p_cv_ss:null,p_cv_us_ss:null,p_sa_ss:null,p_tc_ss:null,
     use_parameters:false,j:null,ctod:null,m_ctod:1.5,p_yield:i.yield_strength,p_tensile:null,modulus:i.unit_system==='SI'?200000:29000000,poisson:0.3,
@@ -752,10 +752,10 @@ function bindCh(){
 }
 function teForm(){
   const i=state.inputs;
-  if(!state.teForm)state.teForm={unit_system:i.unit_system,temperature:i.temperature,crack_length:2*i.half_length,yield_strength:i.yield_strength,
+  if(!state.teForm)state.teForm={unit_system:i.unit_system,temperature:i.temperature,crack_length:per(i.half_length,c=>2*c),yield_strength:i.yield_strength,
     use_xi:true,xi_mode:'curve',rt_ndt:null,xi_curve:'A',xi_yield:i.yield_strength,xi_steel:'carbon',xi_cv:null,xi_chem:'unknown',
     use_mc:true,t0_method:'exemption_curve',t0:null,mc_curve:'A',mc_sulfur:'low',mc_yield:i.yield_strength,cv:null,cv_temperature:null,cv_upper_shelf:null,shear_area:null,t_reference:null,
-    test_temperature:null,test_toughness:null,test_thickness:1.0,probability:0.05,loading_rate:'static',k_rate_dynamic:null,nickel_percent:null,temper_grade:'',hydrogen_material:'',hydrogen_ppm:null,adj_basis:'',modern_cr_mo:false,
+    test_temperature:null,test_toughness:null,test_thickness:blankTool()?null:1.0,probability:0.05,loading_rate:'static',k_rate_dynamic:null,nickel_percent:null,temper_grade:'',hydrogen_material:'',hydrogen_ppm:null,adj_basis:'',modern_cr_mo:false,
     use_us:true,us_option:'A',us_cv:null,us_corr:'lower_bound',us_modulus:i.unit_system==='SI'?200000:29000000,us_chem:'unknown',
     use_es:false,es_fatt:null,es_yield:i.yield_strength,es_cv:null,use_wps:false,k1_wps:null,k2:null,wps_kmat:null,
     use_jr:false,jr_cv:null,jr_yield:i.yield_strength,jr_corr:'lower_bound',jr_delta_a:'0.1, 0.2, 0.5, 1, 2, 3',use_aus:false,aus_temperature:i.temperature,aus_condition:'wrought',aus_bound:'lower_bound',aus_modulus:null,source:''};
@@ -837,9 +837,9 @@ function bindTe(){
 }
 function glForm(){
   const i=state.inputs;
-  if(!state.glForm)state.glForm={unit_system:i.unit_system,use_cyclic:true,law:'paris_threshold',delta_k:20,r:0.1,k_max:null,c:i.unit_system==='SI'?6.89e-9:3.6e-10,n:3,threshold:i.unit_system==='SI'?2.0:1.8,modulus_ratio:1.0,walker_m:0.5,
+  if(!state.glForm)state.glForm={unit_system:i.unit_system,use_cyclic:true,law:'paris_threshold',delta_k:blankTool()?null:20,r:blankTool()?null:0.1,k_max:null,c:blankTool()?null:i.unit_system==='SI'?6.89e-9:3.6e-10,n:blankTool()?null:3,threshold:blankTool()?null:i.unit_system==='SI'?2.0:1.8,modulus_ratio:1.0,walker_m:0.5,
     c1:null,n1:null,c2:null,n2:null,c3:null,n3:null,transition_1:null,transition_2:null,forman_m:0.5,p:0.5,q:0.5,k_ic:null,closure_f:0.3,collipriest_a:1.0,crude:'sweet',h2s_ppm:null,
-    use_time:false,equation:'9F.171',t_k:30,d:null,t_n:2,t_hours:0,k_threshold:0,k_upper:null,use_conv:false,conv_kind:'cyclic',direction:'US_to_SI',conv_c:3.6e-10,conv_n:3,include_tables:false,source:''};
+    use_time:false,equation:'9F.171',t_k:30,d:null,t_n:2,t_hours:0,k_threshold:0,k_upper:null,use_conv:false,conv_kind:'cyclic',direction:'US_to_SI',conv_c:blankTool()?null:3.6e-10,conv_n:blankTool()?null:3,include_tables:false,source:''};
   return state.glForm;
 }
 function glView(){
@@ -1517,7 +1517,7 @@ async function refreshWorkspace() {
   renderWorkspaceNav();renderHistory();if(state.mode==='home')renderHome();syncControls();
 }
 function applyDraft(draft,revisions) {
-  state.generation++;state.draft=draft;state.pending=null;state.solutionRouteKey=null;state.routeTitle=null;state.title=draft.title;state.basis=clone(draft.basis);
+  state.generation++;state.toolSession=null;state.draft=draft;state.pending=null;state.solutionRouteKey=null;state.routeTitle=null;state.title=draft.title;state.basis=clone(draft.basis);
   state.inputs=clone(draft.calculation.inputs);state.example=exampleById(draft.calculation.example_id);
   state.result=null;state.snapshot=null;state.dirty=false;state.revisions=revisions;state.tab='assessment';state.studyCase=null;state.mode='workspace';
   loadOptions(draft.calculation);
@@ -1770,7 +1770,7 @@ async function openSnapshot(id) {
   if(!mayLeave())return;
   await perform(async()=>{
     const record=await api(`/api/assessments/${id}`);
-    state.generation++;state.example=exampleById(record.request.example_id);
+    state.generation++;state.toolSession=null;state.example=exampleById(record.request.example_id);
     state.inputs=clone(record.request.inputs);state.result=record.result;state.snapshot=record;state.draft=null;state.dirty=false;
     state.title=record.name;state.basis=clone(record.context?.basis||{});state.revisions=[];state.tab='assessment';state.studyCase=null;
     loadOptions(record.request);captureLookup();state.mode='workspace';
@@ -1817,11 +1817,12 @@ function finderValue(facet,value){return state.finderCatalog?.facets?.[facet]?.v
 function finderFacetLabel(facet){return state.finderCatalog?.facets?.[facet]?.label||facet;}
 function queueFind(){clearTimeout(finderTimer);finderTimer=setTimeout(findAssessments,250);}
 async function findAssessments(){
-  const f=state.finder;if(!f)return;const seq=++f.seq;
+  const f=state.finder;if(!f)return;const seq=++f.seq,query=f.query,facts=JSON.stringify(f.facts);
   if(!f.query.trim()&&!Object.keys(f.facts).length){f.result=null;f.error=null;renderFinderResults();return;}
   try{
-    const r=await api('/api/finder/search',{method:'POST',body:JSON.stringify({query:f.query,facts:f.facts,limit:12})});
-    if(state.finder!==f||seq!==f.seq)return;   // a late answer never overwrites a newer description or fact
+    const r=await api('/api/finder/search',{method:'POST',body:JSON.stringify({query,facts:f.facts,limit:12})});
+    // a late answer never overwrites a newer description or fact: the request count and the exact words and facts must still hold
+    if(state.finder!==f||seq!==f.seq||query!==f.query||facts!==JSON.stringify(f.facts))return;
     f.result=r;f.error=null;
   }catch(e){if(state.finder!==f||seq!==f.seq)return;f.result=null;f.error=e.message;}
   renderFinderResults();
@@ -1855,7 +1856,9 @@ function renderFinder(){
     <div id="finder-results"></div>
     <div class="dialog-actions"><small class="muted" id="finder-version">${c?.version?`Catalog ${esc(c.version)} · solution guide ${esc(c.guide_version)} · private templates not searched (deferred)`:''}</small><button type="button" class="button" id="finder-close">Close</button></div>`;
   renderFinderResults();
-  $('#finder-query').oninput=e=>{f.query=e.target.value;f.skipped=[];if(f.reading){f.rseq++;f.reading=null;}queueFind();};
+  // 0.99.30 (Codex review R-47): a changed description invalidates the pending search and the shown results at once, not when the
+  // debounced request starts, so an answer to the old words can neither be accepted nor acted on under the new ones.
+  $('#finder-query').oninput=e=>{f.query=e.target.value;f.skipped=[];f.seq++;f.result=null;f.error=null;if(f.reading){f.rseq++;f.reading=null;}renderFinderResults();queueFind();};
   if($('#finder-read'))$('#finder-read').onclick=readDescription;
   $('#finder-form').onsubmit=e=>{e.preventDefault();clearTimeout(finderTimer);findAssessments();};
   $('#finder-form').querySelectorAll('[data-finder-fact]').forEach(el=>el.onchange=()=>setFinderFact(el.dataset.finderFact,el.value));
@@ -1878,6 +1881,7 @@ function finderAction(r){
 }
 function renderFinderResults(){
   const f=state.finder,box=$('#finder-results');if(!f||!box)return;const r=f.result;
+  const live=fn=>(...a)=>{if(state.finder===f&&f.result===r)fn(...a);};   // R-47: a card acts only while its result is the current one
   if(f.error){box.innerHTML=`<p class="field-help warn" id="finder-error">${esc(f.error)} Ordinary assessment start is unaffected.</p>`;return;}
   if(!r){box.innerHTML=`<p class="plain-note" id="finder-empty">${f.query.trim()||Object.keys(f.facts).length?'Searching…':'Results appear as you type or confirm facts.'}</p>`;return;}
   const rd=f.reading,proposals=(rd?.proposals||[]).filter(p=>!(p.facet in f.facts));
@@ -1893,18 +1897,19 @@ function renderFinderResults(){
   const cards=r.results.map(x=>`<article class="finder-result" data-finder-result="${esc(x.id)}" data-label="${esc(x.label)}"><header><span class="chip finder-label-${esc(x.label)}">${esc(x.label_text)}</span><small class="muted">${esc(FINDER_KIND[x.kind]||x.kind)}</small></header>
       <h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p>
       ${x.missing?.length?`<p class="field-help warn">Not yet known: ${x.missing.map(m=>esc(finderFacetLabel(m.facet).toLowerCase())).join(', ')}.</p>`:''}
+      ${x.differences?.length?`<p class="field-help warn" data-finder-differences="${esc(x.id)}">This fixed worked case does not change to your facts. ${x.differences.map(d=>esc(d.text)).join(' ')}</p>`:''}
       ${x.required?.length?`<small>Needs: ${x.required.map(esc).join(' ')}</small>`:''}
       ${x.alternatives?.length?`<div class="finder-alternatives">Supported alternatives: ${x.alternatives.map(a=>a.destination.action==='tool'?`<button type="button" class="link-button" data-finder-tool="${esc(a.destination.tab)}">${esc(a.title)}</button>`:esc(a.title)).join(' · ')}</div>`:''}
       ${finderSources(x)}<div class="method-actions">${finderAction(x)}</div></article>`).join('');
   box.innerHTML=`${reading}${conflicts}${sugg}${question}<p class="muted finder-count" id="finder-count">${r.total} found${r.exact?' · exact identifier':''}${r.total>r.results.length?` · showing ${r.results.length}`:''}</p>
     <div class="finder-results-list">${cards||'<p class="plain-note">Nothing in the catalog matches. Change the words or the facts, or start an assessment from the description fields.</p>'}</div><p class="field-help">${esc(r.note)}</p>`;
-  box.querySelectorAll('[data-finder-confirm],[data-finder-answer]').forEach(b=>b.onclick=()=>{const [k,v]=(b.dataset.finderConfirm||b.dataset.finderAnswer).split(':');setFinderFact(k,v);});
+  box.querySelectorAll('[data-finder-confirm],[data-finder-answer]').forEach(b=>b.onclick=live(()=>{const [k,v]=(b.dataset.finderConfirm||b.dataset.finderAnswer).split(':');setFinderFact(k,v);}));
   box.querySelectorAll('[data-finder-model-confirm]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.finderModelConfirm.split(':');setFinderFact(k,v,true);});
   box.querySelectorAll('[data-finder-skip]').forEach(b=>b.onclick=()=>{f.skipped.push(b.dataset.finderSkip);renderFinderResults();});
-  box.querySelectorAll('[data-finder-start]').forEach(b=>b.onclick=()=>startFromFinder(r.results.find(x=>x.id===b.dataset.finderStart),r));
-  box.querySelectorAll('[data-finder-tool]').forEach(b=>b.onclick=()=>{$('#finder-dialog').close();openTool(b.dataset.finderTool);});
-  box.querySelectorAll('[data-finder-example]').forEach(b=>b.onclick=()=>{$('#finder-dialog').close();selectExample(b.dataset.finderExample);});
-  box.querySelectorAll('[data-finder-sample]').forEach(b=>b.onclick=()=>{$('#finder-dialog').close();startSample(b.dataset.finderSample);});
+  box.querySelectorAll('[data-finder-start]').forEach(b=>b.onclick=live(()=>startFromFinder(r.results.find(x=>x.id===b.dataset.finderStart),r)));
+  box.querySelectorAll('[data-finder-tool]').forEach(b=>b.onclick=live(()=>{$('#finder-dialog').close();openTool(b.dataset.finderTool);}));
+  box.querySelectorAll('[data-finder-example]').forEach(b=>b.onclick=live(()=>{$('#finder-dialog').close();selectExample(b.dataset.finderExample);}));
+  box.querySelectorAll('[data-finder-sample]').forEach(b=>b.onclick=live(()=>{$('#finder-dialog').close();startSample(b.dataset.finderSample);}));
 }
 // The start dialog from a finder result: the route's declaration with the confirmed facts, or (residual stress, a tool that needs an
 // assessment) the confirmed facts alone. Every fact the finder did not establish is listed and must be checked before Start.
@@ -1920,6 +1925,11 @@ function startFromFinder(x,r){
 }
 // A calculator tool from the finder: in the open workspace, or a blank calculator session (the pressure method family, no inputs,
 // no project and no draft). Nothing is saved unless the user saves a tool run.
+// 0.99.30 (Codex review R-46): a blank session also clears every tool's cached form, result and save preview, and its forms start
+// without example measurements (blankTool); a tool opened inside an open assessment keeps reusing that assessment's values.
+const TOOL_STATE=['br','ch','circ','coa','em','fw','gl','growth','infinite','lbb','lc','nz','ph','pl','rg','sa','sph','te','throughWall','wf'].flatMap(k=>[k+'Form',k+'Result']);
+const blankTool=()=>state.toolSession==='blank';
+const per=(v,fn)=>v==null?null:fn(v);   // a value derived from an assessment input, or blank when there is none
 async function openTool(tab){
   if(state.mode==='workspace'&&state.example){state.tab=tab;render();return;}
   if(!mayLeave())return;
@@ -1928,6 +1938,7 @@ async function openTool(tab){
   state.result=null;state.draft=null;state.snapshot=null;state.pending=null;state.routeTitle=null;state.solutionRouteKey=null;state.sample=null;state.journeyStep=null;
   state.basis={};state.title='Calculator tools';state.dirty=false;state.revisions=[];
   clearRouteState();state.coefficients={mode:'table_9b'};state.hole=null;state.arbitrary=null;state.teeJunction=null;state.fadCurve=null;
+  for(const k of TOOL_STATE)state[k]=null;state.multipleFlaws=null;state.multipleFlawResult=null;state.toolPreviews={};state.toolSession='blank';
   state.tab=tab;state.mode='workspace';clearError();renderNav();renderWorkspaceNav();render();
   status(`Calculator tools · ${tab} · inputs are entered here; nothing is saved unless you save the tool run`);
 }
@@ -2050,7 +2061,7 @@ async function startNewAssessment(){
   let projectId=s.project_id;
   if(projectId==='__new'){const p=await api('/api/projects',{method:'POST',body:JSON.stringify({name:s.new_project.trim(),description:''})});projectId=p.id;await refreshWorkspace();}
   $('#start-dialog').close();
-  state.generation++;
+  state.generation++;state.toolSession=null;
   state.example=exampleById(familyFor(c,s.decl));
   state.inputs={unit_system:s.units,inside_radius:null,thickness:null,depth:null,half_length:null,pressure:null,primary_stress:[0,0,0,0,0],residual_stress:null,yield_strength:null,toughness:null,temperature:null};
   state.result=null;state.draft=null;state.snapshot=null;state.revisions=[];state.dirty=false;state.studyCase=null;
@@ -2093,7 +2104,7 @@ function clearPending(){try{localStorage.removeItem(PENDING_KEY);}catch(e){}}
 function storedPending(){try{return JSON.parse(localStorage.getItem(PENDING_KEY)||'null');}catch(e){return null;}}
 function resumePending(){
   const p=storedPending();if(!p)return;
-  state.generation++;state.example=exampleById(p.calculation.example_id);state.inputs=clone(p.calculation.inputs);
+  state.generation++;state.toolSession=null;state.example=exampleById(p.calculation.example_id);state.inputs=clone(p.calculation.inputs);
   state.result=null;state.draft=null;state.snapshot=null;state.revisions=[];state.dirty=false;state.studyCase=null;
   state.title=p.title;state.basis=clone(p.basis||{});state.pending=p.pending;state.routeTitle=p.routeTitle;state.solutionGuideDecl=p.decl;state.solutionRouteKey=p.routeKey||null;
   loadOptions(p.calculation);state.relevance=null;state.relevanceKey=null;state.inputCheck=null;state.inputCheckKey=null;
@@ -3786,7 +3797,7 @@ function studyAction(action) {
 function openStudyCase(id) {
   if(!mayLeave())return;
   const entry=state.study.cases.find(c=>c.id===id),calculation=caseCalculation(state.study,id);
-  state.generation++;state.example=exampleById(calculation.example_id);
+  state.generation++;state.toolSession=null;state.example=exampleById(calculation.example_id);
   state.inputs=clone(calculation.inputs);loadOptions(calculation);
   state.result=null;state.snapshot=null;state.draft=null;state.dirty=false;state.revisions=[];state.basis={};
   state.title=`Study case · ${entry.label}`;state.studyCase=id;state.tab='assessment';
@@ -4614,8 +4625,8 @@ function bindWf(){
 // ---------------------------------------------------------------- cracks at fillet welds (9B.12.1, 9C.12.1)
 function fwForm(){
   const i=state.inputs;
-  if(!state.fwForm)state.fwForm={unit_system:i.unit_system,thickness:i.thickness,depth:Math.round(i.thickness*0.2*1e6)/1e6,half_length:Math.round(i.thickness*0.8*1e6)/1e6,
-    half_width:null,weld_toe_radius:Math.round(i.thickness*0.03*1e6)/1e6,weld_angle_degrees:45,attachment_length:i.thickness,
+  if(!state.fwForm)state.fwForm={unit_system:i.unit_system,thickness:i.thickness,depth:per(i.thickness,t=>Math.round(t*0.2*1e6)/1e6),half_length:per(i.thickness,t=>Math.round(t*0.8*1e6)/1e6),
+    half_width:null,weld_toe_radius:per(i.thickness,t=>Math.round(t*0.03*1e6)/1e6),weld_angle_degrees:45,attachment_length:i.thickness,
     membrane_stress:0,bending_stress:0,crack_face_pressure:0,residual_stress:0,restraint:'pin_jointed',
     yield_strength:i.yield_strength,toughness:i.toughness,deepest_constraint:'plane_strain',tip_constraint:'plane_stress',lr_max:1,source:''};
   return state.fwForm;
@@ -4675,7 +4686,7 @@ const PH_KINDS=[['tc1','Through-wall, single crack · KPHTC1'],['tc2','Through-w
 function phForm(){
   const i=state.inputs;
   if(!state.phForm)state.phForm={unit_system:i.unit_system,kind:'sc2',cracks:'two',thickness:i.thickness,hole_radius:i.thickness,
-    half_length:Math.round(i.thickness*0.4*1e6)/1e6,depth:Math.round(i.thickness*0.3*1e6)/1e6,half_width:null,biaxiality:0,
+    half_length:per(i.thickness,t=>Math.round(t*0.4*1e6)/1e6),depth:per(i.thickness,t=>Math.round(t*0.3*1e6)/1e6),half_width:null,biaxiality:0,
     membrane_stress:0,bending_stress:0,crack_face_pressure:0,residual_stress:0,
     yield_strength:i.yield_strength,toughness:i.toughness,deepest_constraint:'plane_strain',tip_constraint:'plane_stress',lr_max:1,source:''};
   return state.phForm;
@@ -4729,7 +4740,7 @@ function bindPh(){
 // ---------------------------------------------------------------- ring-stiffened cylinders (9B.9, 9C.9)
 function rgForm(){
   const i=state.inputs;
-  if(!state.rgForm)state.rgForm={unit_system:i.unit_system,configuration:'internal_pressure',cracks:'one',inside_radius:i.inside_radius,thickness:i.thickness,depth:Math.round(i.thickness*0.4*1e6)/1e6,ring_area:Math.round(4*i.thickness**2*1e6)/1e6,
+  if(!state.rgForm)state.rgForm={unit_system:i.unit_system,configuration:'internal_pressure',cracks:'one',inside_radius:i.inside_radius,thickness:i.thickness,depth:per(i.thickness,t=>Math.round(t*0.4*1e6)/1e6),ring_area:per(i.thickness,t=>Math.round(4*t**2*1e6)/1e6),
     pressure:i.pressure,stress_id:0,stress_od:0,residual_stress:0,yield_strength:i.yield_strength,toughness:i.toughness,constraint:'plane_strain',lr_max:1,source:''};
   return state.rgForm;
 }
@@ -4774,7 +4785,7 @@ function bindRg(){
 // ---------------------------------------------------------------- round bars and bolts (9B.11, 9C.11)
 function brForm(){
   const i=state.inputs;
-  if(!state.brForm)state.brForm={unit_system:i.unit_system,shape:'straight',loading:'stress',radius:i.thickness,depth:i.thickness/2,membrane_stress:0,bending_stress:0,axial_force:0,bending_moment:0,
+  if(!state.brForm)state.brForm={unit_system:i.unit_system,shape:'straight',loading:'stress',radius:i.thickness,depth:per(i.thickness,t=>t/2),membrane_stress:0,bending_stress:0,axial_force:0,bending_moment:0,
     residual_stress:0,yield_strength:i.yield_strength,toughness:i.toughness,constraint:'plane_strain',lr_max:1,source:''};
   return state.brForm;
 }
@@ -4828,7 +4839,7 @@ function bindBr(){
 // ---------------------------------------------------------------- nozzle corner cracks (9B.8, 9C.8)
 function nzForm(){
   const i=state.inputs;
-  if(!state.nzForm)state.nzForm={unit_system:i.unit_system,shell:'cylinder',loading:'membrane',thickness:i.thickness,nozzle_thickness:i.thickness,nozzle_diameter:i.inside_radius/2,depth:i.thickness/4,
+  if(!state.nzForm)state.nzForm={unit_system:i.unit_system,shell:'cylinder',loading:'membrane',thickness:i.thickness,nozzle_thickness:i.thickness,nozzle_diameter:per(i.inside_radius,r=>r/2),depth:per(i.thickness,t=>t/4),
     nominal_stress:0,scf:1,stress:[0,0,0,0],crack_face_pressure:0,reference_membrane_stress:null,residual_stress:0,residual:[0,0,0,0],
     yield_strength:i.yield_strength,toughness:i.toughness,deepest_constraint:'plane_strain',tip_constraint:'plane_stress',lr_max:1,source:''};
   return state.nzForm;
@@ -4894,7 +4905,7 @@ function bindNz(){
 // ---------------------------------------------------------------- embedded cracks (9B.3.7–9B.3.9, 9B.5.16–9B.5.19, 9B.6.8/9B.6.9)
 function emForm(){
   const i=state.inputs;
-  if(!state.emForm)state.emForm={unit_system:i.unit_system,component:'plate',orientation:'longitudinal',shape:'elliptical',loading:'membrane_bending',thickness:i.thickness,depth:i.depth/2,d1:i.thickness/2,
+  if(!state.emForm)state.emForm={unit_system:i.unit_system,component:'plate',orientation:'longitudinal',shape:'elliptical',loading:'membrane_bending',thickness:i.thickness,depth:per(i.depth,a=>a/2),d1:per(i.thickness,t=>t/2),
     half_length:i.half_length,half_width:null,inside_radius:i.inside_radius,membrane_stress:0,bending_stress:0,stress:[0,0,0,0,0],crack_face_pressure:0,residual:[0,0,0,0,0],
     yield_strength:i.yield_strength,toughness:i.toughness,deepest_constraint:'plane_strain',tip_constraint:'plane_stress',lr_max:1,source:''};
   return state.emForm;

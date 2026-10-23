@@ -46,7 +46,7 @@ jobs:
       id-token: write
     outputs:
       sha: ${{ steps.commit.outputs.sha }}
-      image: ${{ steps.push.outputs.image }}
+      image: ${{ steps.protect.outputs.image }}
       app_version: ${{ steps.version.outputs.app_version }}
     steps:
       - id: commit
@@ -96,12 +96,15 @@ jobs:
             docker push "$image"
           fi
           echo "image=$image" >> "$GITHUB_OUTPUT"
-      - name: Protect the image from cleanup before any stage can run it
-        # Codex review R-42: the repository's lifecycle policy never expires keep-* images (deploy/aws/shared/main.tf), so an image a
-        # stage runs, or may roll back to, stays pullable however many builds follow. Hand-started runs (first image, rollback) are
-        # protected even while DEPLOY_STAGES is empty, because their image may be named in a stage's terraform.tfvars.
+      - id: protect
+        name: Protect the image from cleanup before any stage can run it
+        # Codex review R-42: an image tagged keep-<12 hex> is never deleted (the cleanup step below and scripts/ecr_cleanup.py), so an
+        # image a stage runs, or may roll back to, stays pullable however many builds follow. Stages are given only the keep-* tag: the
+        # stage jobs deploy this step's output, and the stage module's image_tag (the first image, the admin task) accepts nothing else.
+        # Hand-started runs (first image, rollback) are protected even while DEPLOY_STAGES is empty, for that reason.
         if: vars.DEPLOY_STAGES != '' || github.event_name == 'workflow_dispatch'
         env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
           REPOSITORY: ${{ vars.AWS_ECR_REPOSITORY }}
           SHA: ${{ steps.commit.outputs.sha }}
         run: |
@@ -119,6 +122,26 @@ jobs:
           kept=$(aws ecr describe-images --repository-name "$REPOSITORY" --image-ids imageTag="$keep" --query 'imageDetails[0].imageDigest' --output text)
           [ "$kept" = "$digest" ] || { echo "::error::$keep points at $kept, not $digest."; exit 1; }
           echo "Protected $digest as $keep."
+          echo "image=$REGISTRY/$REPOSITORY:$keep" >> "$GITHUB_OUTPUT"
+      - name: Cleanup tooling from the pipeline revision (R-41)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: pipeline
+      - name: Delete old images that no stage can run
+        # The repository has no lifecycle policy (ECR rules can only expire, never keep, R-42). Only build-tagged images without a
+        # keep-* tag are candidates; the newest IMAGE_RETENTION_COUNT of them (default 60) and this run's image are kept.
+        env:
+          REPOSITORY: ${{ vars.AWS_ECR_REPOSITORY }}
+          KEEP: ${{ vars.IMAGE_RETENTION_COUNT || '60' }}
+          SHA: ${{ steps.commit.outputs.sha }}
+        run: |
+          aws ecr describe-images --repository-name "$REPOSITORY" --output json > images.json
+          python3 pipeline/scripts/ecr_cleanup.py images.json --keep "$KEEP" --current-tag "sha-${SHA:0:12}" > delete.jsonl
+          while read -r batch; do
+            failures=$(aws ecr batch-delete-image --repository-name "$REPOSITORY" --image-ids "$batch" --query 'length(failures)' --output text)
+            [ "$failures" = "0" ] || echo "::warning::$failures image(s) could not be deleted; the next run tries again."
+          done < delete.jsonl
 
   beta:
     name: Deploy to beta

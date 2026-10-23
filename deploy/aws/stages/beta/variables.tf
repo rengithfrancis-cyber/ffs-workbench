@@ -26,7 +26,7 @@ variable "ecr_repository_url" {
 }
 
 variable "image_tag" {
-  description = "sha-<12 hex> tag of an image the pipeline has pushed; used for the first deployment only."
+  description = "keep-<12 hex> (protected) tag of an image a hand-started Deploy run built; used for the first deployment only."
   type        = string
 }
 

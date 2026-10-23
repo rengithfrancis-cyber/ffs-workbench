@@ -14,6 +14,7 @@ Limits are enforced here, not by budget alerts: input length (the request model)
 a per-user hourly call limit (both counted from the audit log, which records model, prompt version, token counts, latency and outcome
 but never the description), a per-process concurrency limit, a timeout and no automatic retry. Any refusal or failure returns
 `available: false` with a reason, and the finder carries on with ordinary search."""
+import json
 import os
 import re
 import threading
@@ -161,6 +162,12 @@ def _failure(exc):
     return 'unavailable'
 
 
+def estimate_tokens(text, s):
+    """0.99.30 (Codex review R-48): the tokens charged to the monthly cap for a call the service did not measure (an error or a timeout
+    after the request was sent): a deliberately high estimate, two characters per input token plus the whole output allowance."""
+    return (len(SYSTEM) + len(json.dumps(SCHEMA)) + len(text) + 64) // 2 + s['max_output_tokens']
+
+
 class Interpreter:
     """One per application. `client` is injected by tests; otherwise a Bedrock runtime client is created on first use."""
 
@@ -197,9 +204,10 @@ class Interpreter:
         slot = self._slot(s['concurrency'])
         if not slot.acquire(blocking=False):
             return {**base, 'available': False, 'reason': 'busy', 'message': MESSAGES['busy']}
-        started, usage, outcome = time.monotonic(), {}, 'ok'
+        started, usage, outcome, invoked = time.monotonic(), {}, 'ok', False
         try:
             client = self.client or bedrock_client(s['region'], s['timeout_seconds'])
+            invoked = True                        # from here on the request may have reached the service
             response = client.converse(
                 modelId=s['model'], system=[{'text': SYSTEM}],
                 messages=[{'role': 'user', 'content': [{'text': f'<description>\n{text}\n</description>'}]}],
@@ -220,10 +228,16 @@ class Interpreter:
         finally:
             slot.release()
             latency = round((time.monotonic() - started) * 1000)
-            if outcome != 'unavailable' or usage:
-                self.store.audit(actor, 'finder_model_call', 'finder', None, {
-                    'model': s['model'], 'prompt_version': PROMPT_VERSION, 'outcome': outcome, 'latency_ms': latency,
-                    'input_tokens': int(usage.get('inputTokens') or 0), 'output_tokens': int(usage.get('outputTokens') or 0)})
+            # R-48: every attempt is audited (counts only, never the words). `invoked` separates a call that may have reached the service,
+            # which counts against the user's hourly limit, from a failure before it (no SDK); unmeasured tokens are null, not zero, and
+            # an invoked call without measured tokens is charged an estimate against the monthly cap.
+            measured = 'inputTokens' in usage or 'outputTokens' in usage
+            detail = {'model': s['model'], 'prompt_version': PROMPT_VERSION, 'outcome': outcome, 'latency_ms': latency, 'invoked': invoked,
+                      'tokens_measured': measured, 'input_tokens': int(usage.get('inputTokens') or 0) if measured else None,
+                      'output_tokens': int(usage.get('outputTokens') or 0) if measured else None}
+            if invoked and not measured:
+                detail['estimated_tokens'] = estimate_tokens(text, s)
+            self.store.audit(actor, 'finder_model_call', 'finder', None, detail)
         if outcome != 'ok':
             return {**base, 'available': False, 'reason': outcome, 'message': MESSAGES[outcome]}
         return {**base, 'available': True, 'proposals': proposals, 'conflicts': conflicts,

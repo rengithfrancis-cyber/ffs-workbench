@@ -398,7 +398,11 @@ class Store:
         with self.connect() as db:
             rows = db.execute(f'SELECT detail FROM audit_log WHERE {" AND ".join(where)}', args).fetchall()
         details = [json.loads(r['detail']) for r in rows]
-        return {'calls': len(details), 'tokens': sum(int(d.get('input_tokens') or 0) + int(d.get('output_tokens') or 0) for d in details)}
+        # 0.99.30 (R-48): calls are the attempts that may have reached the service; tokens are the measured ones plus the estimate
+        # charged for an invoked call the service did not measure. Entries written before 0.99.30 were all invoked calls.
+        invoked = [d for d in details if d.get('invoked', True)]
+        return {'calls': len(invoked), 'unmeasured': sum(1 for d in invoked if d.get('tokens_measured') is False),
+                'tokens': sum(int(d.get('input_tokens') or 0) + int(d.get('output_tokens') or 0) + int(d.get('estimated_tokens') or 0) for d in invoked)}
 
     def _save_audit(self, db, audit, record_type, record_id):
         """The `*_saved` entry of a save, written in the save's own transaction so a record never exists without its author."""

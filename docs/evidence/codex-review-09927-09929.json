@@ -1,0 +1,317 @@
+{
+  "reviewer": "Codex (independent of Claude-authored implementation)",
+  "reviewed_at_utc": "2026-10-23T15:00:21.008382+00:00",
+  "scope": "0.99.27 finder step 1; 0.99.28 R-40\u2013R-44 closure; 0.99.29 finder step 2",
+  "base": "e52b6dd27e414800b992301eefe77d4bb5351e61",
+  "revisions": {
+    "0.99.27": {
+      "sha": "dbb2bc1ebdb80a48e5de9acb814af8d5a0d0b512",
+      "source": "/var/folders/sv/_v8yfzw10z180g24c27j30bw0000gn/T/codex-review-0.99.27-vvyngr3x"
+    },
+    "0.99.28": {
+      "sha": "d46ecdee08df0dc374b1069efb14700edb323e2d",
+      "source": "/var/folders/sv/_v8yfzw10z180g24c27j30bw0000gn/T/codex-review-0.99.28-wgz97za3"
+    },
+    "0.99.29": {
+      "sha": "4fdf507cbfe9ef24917ee2714482dbe664118114",
+      "source": "/var/folders/sv/_v8yfzw10z180g24c27j30bw0000gn/T/codex-review-0.99.29-iii13xue"
+    }
+  },
+  "review_note": {
+    "path": "docs/CODEX_REVIEW_09927_09929.md",
+    "sha256": "bdf2af936dc65e61a8cf99fe8782bd3c5acc033e4ba76df6b9d925e170686f39"
+  },
+  "dispositions": {
+    "R-40": "closed",
+    "R-41": "closed",
+    "R-42": "open; partially corrected",
+    "R-43": "closed",
+    "R-44": "closed for reported code/runbook defect; live restore acceptance not performed"
+  },
+  "new_findings": [
+    {
+      "id": "R-45",
+      "severity": "Medium",
+      "title": "Worked samples contradict confirmed facts while claiming a match",
+      "evidence": [
+        "finder-probes-0.99.27.json",
+        "finder-probes-0.99.29.json"
+      ]
+    },
+    {
+      "id": "R-46",
+      "severity": "Medium",
+      "title": "Blank finder tool session retains old data/results and synthetic defaults",
+      "evidence": [
+        "ui-probes-0.99.27.json",
+        "ui-probes-0.99.29.json"
+      ]
+    },
+    {
+      "id": "R-47",
+      "severity": "Medium",
+      "title": "Old search response accepted during debounce interval",
+      "evidence": [
+        "ui-probes-0.99.27.json",
+        "ui-probes-0.99.29.json"
+      ]
+    },
+    {
+      "id": "R-48",
+      "severity": "Medium",
+      "title": "Unavailable model calls bypass audit and hourly count",
+      "evidence": [
+        "finder-probes-0.99.29.json"
+      ]
+    },
+    {
+      "id": "R-49",
+      "severity": "Low",
+      "title": "Exact model ARN validation accepts IAM question-mark wildcard",
+      "evidence": [
+        "pipeline-probes.json",
+        "terraform-arn-question.log",
+        "terraform-arn-star.log"
+      ]
+    }
+  ],
+  "independent_checks": {
+    "python": {
+      "0.99.27": {
+        "run": 42,
+        "passed": 42,
+        "skipped": 0
+      },
+      "0.99.28": {
+        "run": 38,
+        "passed": 36,
+        "skipped": 2
+      },
+      "0.99.29": {
+        "run": 62,
+        "passed": 62,
+        "skipped": 0
+      }
+    },
+    "javascript": {
+      "run": 62,
+      "passed": 62
+    },
+    "api_contracts": "passed",
+    "api_and_ui_probes": "reproduced reported findings on exact source revisions; UI via Node VM, not browser",
+    "search_only_evaluation": "same author-draft baseline reproduced; not a PE benchmark",
+    "pipeline_probes": "smoke/binding positives and negatives, old-app/current-tooling paths, offline retention traces, provider-free Terraform ARN plans",
+    "terraform_fmt": "passed",
+    "terraform_init_backend_disabled": "all six passed with local provider cache",
+    "terraform_validate_and_mock_apply": "not independently completed: AWS provider plugin handshake failure",
+    "actionlint": "passed, 1.7.7, shellcheck disabled"
+  },
+  "remote_ci": {
+    "39922139377": "all six verification jobs success; Publish image skipped",
+    "39937431269": "all six verification jobs success; Publish image skipped",
+    "39942033542": "all six verification jobs success; Publish image skipped",
+    "deployment": "corresponding Deploy runs skipped"
+  },
+  "limits": [
+    "No real Bedrock request, AWS operation, ECR lifecycle preview, deployment or live restore.",
+    "Local loopback binding and PostgreSQL shared-memory creation rejected with Operation not permitted; no independent browser/PG restore rerun.",
+    "Local provider-based Terraform validation failed at plugin startup; successful CI steps independently checked instead.",
+    "No full Python suite rerun; focused changed-path tests plus custom probes.",
+    "Author verification remains author verification; log/source audits do not relabel those runs independent.",
+    "Assistant review is not engineering qualification or PE acceptance."
+  ],
+  "protected_files": {
+    "docs/PE_EVALUATION_LAUNCH_PLAN.md": {
+      "before": "36990102319f24f97a2fdecc2f99a7fb02c53f5a4853e940fbcea58f894a38dc",
+      "after": "36990102319f24f97a2fdecc2f99a7fb02c53f5a4853e940fbcea58f894a38dc",
+      "unchanged": true
+    },
+    "docs/AWS_DEPLOYMENT_09925.md": {
+      "before": "1a8821754b6a62f0c488ce4131ae8d8de2debe5314e37c266ce160e7a8fc1c61",
+      "after": "1a8821754b6a62f0c488ce4131ae8d8de2debe5314e37c266ce160e7a8fc1c61",
+      "unchanged": true
+    }
+  },
+  "artifacts": [
+    {
+      "path": ".work/codex-review-09927-09929/actionlint.log",
+      "bytes": 8,
+      "sha256": "2a3954627795f50423fd88b74045fed1aa6fcc709aa93aa4113bc4d4ac5d9a30"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/author-evidence-audit.json",
+      "bytes": 10675,
+      "sha256": "afc8bae9fc0dfbe70ade027258a27f86a7ce879fc0cd455217e8ad662f275ae7"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/contracts.log",
+      "bytes": 707,
+      "sha256": "6d3fd1c4d604ad89ee12e1ee1832dc855b0b1f07677a78424ad1b41a14335b8c"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/environment-network.json",
+      "bytes": 77,
+      "sha256": "2e17ce6116633a7276f9bcdce6d92b650dd3f0a1af5b1d6878ef9663d90febf8"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/finder-probes-0.99.27.json",
+      "bytes": 1221,
+      "sha256": "cff4d56bb64c9bc30acaaac06f5de7506f94582ff1619d68ed728e3d774d1f5f"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/finder-probes-0.99.27.log",
+      "bytes": 1221,
+      "sha256": "cff4d56bb64c9bc30acaaac06f5de7506f94582ff1619d68ed728e3d774d1f5f"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/finder-probes-0.99.29.json",
+      "bytes": 1499,
+      "sha256": "d31fa3a4ba807ff9221b19aa9b1ec057e5c4e6295f89f660a90d157c9e403b6e"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/finder-probes-0.99.29.log",
+      "bytes": 1499,
+      "sha256": "d31fa3a4ba807ff9221b19aa9b1ec057e5c4e6295f89f660a90d157c9e403b6e"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/finder_probes.py",
+      "bytes": 3891,
+      "sha256": "226d3d5b74b563168859e4ae29996a64fd6609bfe8aabb809c7c724ddd76a061"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/focused-0.99.27.log",
+      "bytes": 8719,
+      "sha256": "dfb225debdc8e6ad2e83fce89ba605e548706005194c07cbed2be30282dee7ac"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/focused-0.99.28.log",
+      "bytes": 6873,
+      "sha256": "0ff3f5729be9ee2bd2124857480aa5fdf775a652dafb08ca55bf4d99499ffabb"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/focused-0.99.29.log",
+      "bytes": 12371,
+      "sha256": "b2f664311fe55233efb2a5aef8cd37e40d3982bf9d2420aed100e33bf219fe9d"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/github-ci.json",
+      "bytes": 34503,
+      "sha256": "13e976281dc4f021c0095ab078a1560e312b9db08321a640b26f0e1a29ecf92f"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/javascript-units-with-deps.log",
+      "bytes": 13319,
+      "sha256": "e1d45271132362ef6e60db5c9350429827f2c5af100d6e89cfe8a51cd1383537"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/javascript-units.log",
+      "bytes": 14498,
+      "sha256": "7ad77c77ea3948163b4b2ae5b6e26881fb59db16637a7c0d46ad41388deae6f9"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/pipeline-probes.json",
+      "bytes": 6169,
+      "sha256": "8f84508a997112a247ee184a4af3ff428841d1088ebc8a8fdaee6837a1a3b092"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/pipeline-probes.log",
+      "bytes": 6169,
+      "sha256": "8f84508a997112a247ee184a4af3ff428841d1088ebc8a8fdaee6837a1a3b092"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/pipeline_probes.py",
+      "bytes": 5881,
+      "sha256": "766c5601c951240f54e11ac0e629e458a627d72000305c28c4825e05aa640109"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/postgres-init.log",
+      "bytes": 1363,
+      "sha256": "14ddabc7f305d7b31929767421333d16de2d5c23cb2aeef485a1e977a4cd6910"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/postgres-workspace.json",
+      "bytes": 286,
+      "sha256": "c9e34562458f09983b43ba74e77fbc0d275ad2ac115f760f0b64ac38d744179c"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/protected-file-check.json",
+      "bytes": 460,
+      "sha256": "146732913f428f364c4322829acb76ad6e8c2ab2922657c776f719ebd3b084fa"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/reviewed-changes.json",
+      "bytes": 5806,
+      "sha256": "596a925f77f05b5a64d9fcb1f6dffd5228115fc4ee907d356cec009100840758"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/search-evaluation.json",
+      "bytes": 36275,
+      "sha256": "1563b1330638d23ea321f3044830c584d48361e9514a1e437095975fb8f29b29"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/search-evaluation.log",
+      "bytes": 408,
+      "sha256": "ea79a9d12836945330feb4a6838557409e0b721ab4e2f8f738a1f7ee55b1263e"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/terraform-arn-exact.log",
+      "bytes": 622,
+      "sha256": "1e40d9c6bbc0b09dddff62d2d1c822cdba6c8ecb03b963cca33eaf136ad8c543"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/terraform-arn-question.log",
+      "bytes": 622,
+      "sha256": "adff46cb140f1a47a4ca39cf432258868eda4235ec20f1dd4a9a90cbe3e34b78"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/terraform-arn-star.log",
+      "bytes": 556,
+      "sha256": "cc99d6ff48ddd55fbb221db0e1daa5b15e78e2b5707f1f80c011c4432b92d2d5"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/terraform-results.json",
+      "bytes": 509,
+      "sha256": "da74ee9d160ffd72281b12bbcae9649b552b1c19c0f05b7096c8d61360cdde5e"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/terraform-validation.log",
+      "bytes": 16452,
+      "sha256": "9a7fec8b1b49440bf09172fd27db60d70fc2c27792129b1010a750610aff8a4f"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/ui-probes-0.99.27.json",
+      "bytes": 1329,
+      "sha256": "3da595be024257a1e92d78198b08e6557fc205f611c7a461c79d9b20e41412fd"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/ui-probes-0.99.27.log",
+      "bytes": 1329,
+      "sha256": "3da595be024257a1e92d78198b08e6557fc205f611c7a461c79d9b20e41412fd"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/ui-probes-0.99.29-initial-stub-error.log",
+      "bytes": 461,
+      "sha256": "5e42d250bbcc3f3b4d4d86758233eec010fb6065708139c2f12b179a8f7e8c07"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/ui-probes-0.99.29.json",
+      "bytes": 1329,
+      "sha256": "ac458e511b16273464689367f427e1de0e78953015934f4e6c63f8feae72e454"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/ui-probes-0.99.29.log",
+      "bytes": 1329,
+      "sha256": "ac458e511b16273464689367f427e1de0e78953015934f4e6c63f8feae72e454"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/ui_probes.cjs",
+      "bytes": 4155,
+      "sha256": "976be2477aefbf435fd55bffa80774b48204f2ae809be778db568b6bc2aab295"
+    },
+    {
+      "path": ".work/codex-review-09927-09929/workspace.json",
+      "bytes": 897,
+      "sha256": "ba69b82468b2e4d41b69cb11468eac14968e41b6bac9acce53bbfa74bd8cb5e8"
+    }
+  ]
+}

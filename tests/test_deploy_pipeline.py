@@ -2,6 +2,7 @@
 Terraform itself is validated and mock-applied by the CI terraform job (deploy/aws/modules/stage/tests/stage.tftest.hcl and
 deploy/aws/cutover/tests/cutover.tftest.hcl), which also initializes every backend configuration (deploy/aws/tests/check_backends.sh).
 0.99.28 adds the corrections for Codex review R-40–R-44; tests/test_cutover_restore.py runs the cutover copy for real."""
+import json
 import os
 import re
 import subprocess
@@ -17,6 +18,7 @@ from fastapi.testclient import TestClient
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
+import ecr_cleanup as cleanup  # noqa: E402
 import smoke_deployment as smoke  # noqa: E402
 from backend.app import APP_VERSION, create_app  # noqa: E402
 
@@ -97,26 +99,69 @@ class TerraformLayoutTests(unittest.TestCase):
         self.assertNotIn('1.6 or later', (ROOT/'docs/DEPLOYMENT.md').read_text())
         self.assertIn('Terraform 1.10 or later', (ROOT/'docs/DEPLOYMENT.md').read_text())
 
-    def test_deployed_images_never_expire(self):
-        # R-42: the lifecycle policy matches keep-* first, and an image matched by a higher-priority rule cannot be expired by a
-        # lower-priority one (AWS ECR lifecycle evaluation rules); rule 1's count is never reached. The pipeline adds keep-<sha>
-        # before any stage job can run the image.
+    def test_only_protected_images_reach_a_stage_and_are_never_deleted(self):
+        # R-42 (0.99.30): an ECR lifecycle rule can only expire, so the repository has none and the pipeline deletes old images itself:
+        # only sha-* images without keep-*, never the run's own. Every image a stage can start carries keep-* (the stage jobs get the
+        # protect step's output, the action and the stage module refuse anything else), so it is never deleted, at any count.
         shared = (AWS/'shared/main.tf').read_text()
-        rules = re.findall(r'rulePriority = (\d+), description = "([^"]+)",\s*selection\s*=\s*\{([^}]*)\}', shared)
-        self.assertEqual([r[0] for r in rules], ['1', '2'])
-        self.assertIn('tagPatternList = ["keep-*"]', rules[0][2])
-        self.assertIn('countNumber = 10000', rules[0][2])
-        self.assertIn('tagStatus = "any"', rules[1][2])
-        expired = simulate_lifecycle(images=[('a', ['sha-a', 'keep-a'])] + [(f'n{i}', [f'sha-n{i}']) for i in range(200)], keep_count=60)
-        self.assertNotIn('a', expired)                                        # the oldest image, deployed, survives 200 newer builds
-        self.assertEqual(len(expired), 200 - 60)
+        self.assertNotIn('resource "aws_ecr_lifecycle_policy"', shared)
+        self.assertIn('"ecr:BatchDeleteImage"', shared)
+        self.assertNotIn('BatchDeleteImage', (AWS/'modules/stage/github.tf').read_text())   # stage roles cannot delete images
+        self.assertIn('IMAGE_RETENTION_COUNT', (AWS/'shared/outputs.tf').read_text())
+
+        def img(tag, n, *more):
+            return {'imageDigest': f'sha256:{tag}', 'imageTags': [tag, *more], 'imagePushedAt': f'2026-01-01T00:00:00+00:00' if n is None
+                    else 1767225600 + n}
+        build = lambda n: f'sha-{n:012x}'
+        deployed = img(build(0), 0, 'keep-' + build(0)[4:])
+        images = [deployed] + [img(build(i), i) for i in range(1, 201)]
+        gone = cleanup.removable(images, 60)
+        self.assertNotIn(deployed['imageDigest'], gone)                          # the oldest image, deployed, survives 200 newer builds
+        self.assertEqual(len(gone), 200 - 60)
+        self.assertEqual(set(gone), {f'sha256:{build(i)}' for i in range(1, 141)})  # the oldest unprotected ones
+        protected = [img(build(i), i, 'keep-' + build(i)[4:]) for i in range(20001)]
+        self.assertEqual(cleanup.removable(protected + images[1:], 60), gone)     # no count of protected images makes one expire
+        # the automatic-bootstrap case: a green main build while DEPLOY_STAGES is empty is not protected and is deleted in time, so
+        # a stage may not be started from it; the stage module refuses its sha-* tag (terraform test unprotected_image_refused)
+        bootstrap = img(build(999), -1)
+        self.assertIn(bootstrap['imageDigest'], cleanup.removable([bootstrap] + images[1:], 60))
+        module = (AWS/'modules/stage/variables.tf').read_text()
+        self.assertIn('condition     = can(regex("^keep-[0-9a-f]{12}$", var.image_tag))', module)
+        self.assertIn('run "unprotected_image_refused"', (AWS/'modules/stage/tests/stage.tftest.hcl').read_text())
+        for st in STAGES:
+            self.assertRegex((AWS/'stages'/st/'terraform.tfvars.example').read_text(), r'image_tag\s+= "keep-[0-9a-f]{12}"')
+        # untagged images, other tags and the run's own image are never touched; at least one image is always kept
+        odd = [{'imageDigest': 'sha256:u', 'imagePushedAt': 0}, img('release-1', 1), img(build(500), 2, 'latest')]
+        self.assertEqual(cleanup.removable(odd + [img(build(7), 3)], 1), [])
+        self.assertEqual(cleanup.removable([img(build(1), 1), img(build(2), 2)], 1, current_tag=build(1)), [])
+        with self.assertRaises(ValueError):
+            cleanup.removable(images, 0)
+        with tempfile.TemporaryDirectory() as tmp:                               # the command prints batches of at most 100
+            path = Path(tmp)/'images.json'
+            path.write_text(json.dumps({'imageDetails': [img(build(i), i) for i in range(260)]}))
+            out = subprocess.run([sys.executable, str(ROOT/'scripts/ecr_cleanup.py'), str(path), '--keep', '10'], capture_output=True,
+                                 text=True, check=True).stdout.splitlines()
+            self.assertEqual([len(json.loads(line)) for line in out], [100, 100, 50])
+
         image = workflow('deploy.yml')['jobs']['image']
-        protect = next(s for s in image['steps'] if s.get('name', '').startswith('Protect the image'))
+        names = [s.get('name', '') for s in image['steps']]
+        protect = next(s for s in image['steps'] if s.get('id') == 'protect')
         self.assertIn('keep="keep-${SHA:0:12}"', protect['run'])
         self.assertIn('[ "$kept" = "$digest" ]', protect['run'])                # the keep tag names the very same bytes
+        self.assertIn('echo "image=$REGISTRY/$REPOSITORY:$keep"', protect['run'])
+        self.assertEqual(image['outputs']['image'], '${{ steps.protect.outputs.image }}')   # stages receive only the protected tag
         self.assertIn("vars.DEPLOY_STAGES != ''", protect['if'])
         self.assertIn("github.event_name == 'workflow_dispatch'", protect['if'])
         self.assertEqual([s.get('id') for s in image['steps']].index('push') + 1, image['steps'].index(protect))
+        clean = image['steps'][names.index('Delete old images that no stage can run')]
+        self.assertGreater(names.index('Delete old images that no stage can run'), image['steps'].index(protect))
+        self.assertIn('python3 pipeline/scripts/ecr_cleanup.py', clean['run'])       # pipeline tooling (R-41), after the build
+        self.assertEqual(image['steps'][names.index('Cleanup tooling from the pipeline revision (R-41)')]['with'],
+                         {'ref': '${{ github.sha }}', 'path': 'pipeline'})
+        self.assertNotIn('if', clean)                                              # also while DEPLOY_STAGES is empty
+        action = (ROOT/'.github/actions/deploy-stage/action.yml').read_text()
+        self.assertIn('[[ "$IMAGE" =~ :keep-[0-9a-f]{12}$ ]]', action)
+        self.assertLess(action.index(':keep-[0-9a-f]{12}$'), action.index('amazon-ecs-deploy-task-definition'))
 
 
 class PipelineTests(unittest.TestCase):
@@ -204,15 +249,6 @@ class PipelineTests(unittest.TestCase):
         github = (AWS/'modules/stage/github.tf').read_text()
         self.assertIn('elasticloadbalancing:DescribeRules', github)
         self.assertNotIn('elasticloadbalancing:Modify', github)
-
-
-def simulate_lifecycle(images, keep_count):
-    """Digests the shared lifecycle policy would expire, by the documented ECR rules: images oldest first; rule 1 (keep-*, count
-    10000) is evaluated first and the images it matches are never considered by rule 2 (any, count keep_count)."""
-    matched = [d for d, tags in images if any(t.startswith('keep-') for t in tags)]
-    expired = matched[:max(0, len(matched) - 10000)]
-    rest = [d for d, _ in images if d not in matched]
-    return expired + rest[:max(0, len(rest) - keep_count)]
 
 
 def fake(responses):

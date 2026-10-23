@@ -75,9 +75,12 @@ forward to that service's target group, the host must resolve to its load balanc
 request must redirect to that stage's own Cognito domain and client with that stage's callback (0.99.28, review R-43). The stage
 jobs take this tooling (the action and the smoke script) from the pipeline's own revision, the head of `main` that started the
 run; the commit being deployed is used only to build its image, so rolling back to a commit older than the pipeline works
-(review R-41). Before any stage can run an image, the pipeline tags it `keep-<12 hex>`, and the repository's cleanup never
-expires `keep-*` images: an image a stage runs or may roll back to stays in ECR however many builds follow (review R-42). Only
-images never offered to a stage are trimmed (the newest 60 are kept). A stage that is paused (`app_paused`) is refused. A stage runs only when it is
+(review R-41). Before any stage can run an image, the pipeline tags it `keep-<12 hex>` and gives the stages only that tag; the
+stage configuration (first image, admin task) accepts no other. The repository has no ECR lifecycle policy, because an ECR rule can
+only expire images (a "keep" rule still expires them past its count). Instead each run deletes old images itself
+(`scripts/ecr_cleanup.py`): only images whose tags are all `sha-*`, keeping the newest `IMAGE_RETENTION_COUNT` (60) and the run's own.
+A `keep-*` image is never deleted by the pipeline, however many there are, so an image a stage runs or may roll back to stays in
+ECR; remove one only by hand, after checking that no stage uses it (0.99.30, review R-42). A stage that is paused (`app_paused`) is refused. A stage runs only when it is
 listed in the repository variable `DEPLOY_STAGES`, and gamma and prod each need the previous stage to have succeeded in the same
 run. Configure the **prod** environment with required reviewers so a person approves every production deployment. Version tags
 (`v*`) still publish the image to GitHub Container Registry as release markers; they no longer deploy to AWS.
@@ -114,14 +117,17 @@ needs a certificate for a name you control; it cannot use AWS's own load-balance
 2. **Shared layer:** `cd deploy/aws/shared`, copy `terraform.tfvars.example` to `terraform.tfvars` and `backend.hcl.example` to
    `backend.hcl` and fill both in, then `terraform init -backend-config=backend.hcl && terraform apply`.
 3. Copy the `github_repository_variables` output into the repository's Actions **variables** (Settings → Secrets and variables →
-   Actions → Variables): `AWS_REGION`, `AWS_BUILD_ROLE_ARN`, `AWS_ECR_REPOSITORY`. Leave `DEPLOY_STAGES` unset for now.
+   Actions → Variables): `AWS_REGION`, `AWS_BUILD_ROLE_ARN`, `AWS_ECR_REPOSITORY`, `IMAGE_RETENTION_COUNT`. Leave `DEPLOY_STAGES`
+   unset for now.
 4. **First image:** from now on every green `main` build pushes `sha-<12 hex>` to ECR (the stage jobs are skipped while
-   `DEPLOY_STAGES` is empty). To build one at once, run the Deploy workflow by hand (Actions → Deploy → Run workflow) with the full
-   SHA of a `main` commit whose CI passed. Note the tag from the run's "Build image once" job.
+   `DEPLOY_STAGES` is empty). Those images are **not protected** and the pipeline deletes the older ones, so a stage is never
+   started from one. Run the Deploy workflow by hand (Actions → Deploy → Run workflow) with the full SHA of a `main` commit whose CI
+   passed: a hand-started run adds the protected tag `keep-<12 hex>` to the same image. Note that tag from the run's "Build image
+   once" job (step "Protect the image…"). The stage configuration accepts only a `keep-<12 hex>` tag (review R-42).
 
 ### Standing up a stage (beta first)
 
-1. `cd deploy/aws/stages/beta`; copy and fill `terraform.tfvars.example` (`image_tag` = the tag from step 4 above,
+1. `cd deploy/aws/stages/beta`; copy and fill `terraform.tfvars.example` (`image_tag` = the `keep-` tag from step 4 above,
    `ecr_repository_url` = the shared output) and `backend.hcl.example`; `terraform init -backend-config=backend.hcl`.
 2. `terraform apply` (about 10–15 minutes). Without Route 53, point your DNS at the `load_balancer_dns_name` output.
 3. **Invite the people who may reach the stage** in the Cognito user pool (`cognito_user_pool_id` output; console → Cognito →

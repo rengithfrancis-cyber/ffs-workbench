@@ -168,6 +168,46 @@ class InterpretationTests(unittest.TestCase):
             self.assertEqual(TestClient(other).post('/api/finder/interpret', json={'query': TEXT}).json()['reason'], 'budget')
             self.assertEqual(len(fake.calls), 1)
 
+    def test_every_attempted_service_call_is_audited_and_limited(self):
+        """Codex review R-48 (0.99.30): a call that reached the service is audited and counted whatever its outcome, unmeasured tokens are
+        null (not zero) and charged as an estimate; a failure before any request (no SDK) is recorded as not invoked and not counted."""
+        with mock.patch.dict(os.environ, {'FFS_FINDER_USER_HOURLY_CALLS': '2'}):
+            fake = self.use(ServiceError('InternalServerException'))
+            self.assertEqual([self.interpret()['reason'] for _ in range(4)], ['unavailable', 'unavailable', 'rate', 'rate'])
+            self.assertEqual(len(fake.calls), 2)
+            entries = self.audit()
+            self.assertEqual(len(entries), 2)
+            for e in entries:
+                d = e['detail']
+                self.assertEqual((d['outcome'], d['invoked'], d['tokens_measured'], d['input_tokens'], d['output_tokens']),
+                                 ('unavailable', True, False, None, None))
+                self.assertGreater(d['estimated_tokens'], 700)                       # at least the whole output allowance
+            self.assertNotIn('nozzle', json.dumps(entries))
+            usage = self.app.state.finder_interpreter.store.model_usage('2000-01-01')
+            self.assertEqual((usage['calls'], usage['unmeasured']), (2, 2))
+            self.assertEqual(usage['tokens'], sum(e['detail']['estimated_tokens'] for e in entries))
+
+    def test_a_failure_before_the_request_is_recorded_but_not_counted(self):
+        with mock.patch.dict(os.environ, {'FFS_FINDER_USER_HOURLY_CALLS': '1'}), \
+                mock.patch('backend.finder_model.bedrock_client', side_effect=ImportError('no boto3')):
+            self.app.state.finder_interpreter.client = None
+            self.assertEqual([self.interpret()['reason'] for _ in range(3)], ['unavailable'] * 3)   # never 'rate': nothing was sent
+        entries = self.audit()
+        self.assertEqual([(e['detail']['invoked'], e['detail'].get('estimated_tokens')) for e in entries], [(False, None)] * 3)
+        self.assertEqual(self.app.state.finder_interpreter.store.model_usage('2000-01-01')['calls'], 0)
+
+    def test_measured_tokens_are_kept_and_a_timeout_is_charged_an_estimate(self):
+        with mock.patch.dict(os.environ, {'FFS_FINDER_MONTHLY_TOKENS': '1500'}):
+            fake = self.use(ReadTimeoutError('read timed out'))
+            self.assertEqual(self.interpret()['reason'], 'timeout')
+            self.assertEqual(self.interpret()['reason'], 'budget')                   # the estimate counts against the monthly cap
+            self.assertEqual(len(fake.calls), 1)
+        self.use(answer(tokens=(0, 0)))
+        self.interpret()
+        d = self.audit()[0]['detail']
+        self.assertEqual((d['tokens_measured'], d['input_tokens'], d['output_tokens']), (True, 0, 0))   # a measured zero stays zero
+        self.assertNotIn('estimated_tokens', d)
+
     def test_hourly_call_limit_per_user(self):
         with mock.patch.dict(os.environ, {'FFS_FINDER_USER_HOURLY_CALLS': '2'}):
             fake = self.use(ServiceError('ThrottlingException'))                 # failed calls count too

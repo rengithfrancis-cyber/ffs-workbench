@@ -56,7 +56,7 @@ variables {
   domain_name                 = "beta.ffs.example.com"
   certificate_arn             = "arn:aws:acm:us-east-2:123456789012:certificate/test"
   ecr_repository_url          = "123456789012.dkr.ecr.us-east-2.amazonaws.com/ffs-workbench"
-  image_tag                   = "sha-0123456789ab"
+  image_tag                   = "keep-0123456789ab"
   github_repository           = "owner/repo"
   workspace_name              = "FFS Workbench · beta"
   nat_gateway                 = false
@@ -96,7 +96,7 @@ run "beta_shape" {
     error_message = "the load balancer authenticates before forwarding"
   }
   assert {
-    condition     = jsondecode(aws_ecs_task_definition.app.container_definitions)[0].image == "123456789012.dkr.ecr.us-east-2.amazonaws.com/ffs-workbench:sha-0123456789ab"
+    condition     = jsondecode(aws_ecs_task_definition.app.container_definitions)[0].image == "123456789012.dkr.ecr.us-east-2.amazonaws.com/ffs-workbench:keep-0123456789ab"
     error_message = "the task runs the shared repository's image"
   }
   assert {
@@ -157,6 +157,23 @@ run "finder_model_needs_exact_resources" {
     finder_model_arns = ["arn:aws:bedrock:us-east-2::foundation-model/*"]
   }
   expect_failures = [var.finder_model_arns]
+}
+
+run "finder_model_refuses_single_character_wildcard" {
+  command = plan
+  variables {
+    finder_model_id   = "us.anthropic.test-model"
+    finder_model_arns = ["arn:aws:bedrock:us-east-2::foundation-model/anthropic.test-model-v?"] # IAM reads ? as a wildcard (R-49)
+  }
+  expect_failures = [var.finder_model_arns]
+}
+
+run "unprotected_image_refused" {
+  command = plan
+  variables {
+    image_tag = "sha-0123456789ab" # a build tag the pipeline's cleanup may delete (R-42)
+  }
+  expect_failures = [var.image_tag]
 }
 
 run "paused_restore_target" {

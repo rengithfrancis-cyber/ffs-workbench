@@ -22,7 +22,11 @@ variable "stage_account_ids" {
 }
 
 variable "image_retention_count" {
-  description = "Images never offered to a stage that are kept; older ones expire. Images a stage ran (keep-*) never expire."
+  description = "Unprotected images (sha-* only) the pipeline keeps; it deletes older ones. Images a stage may run (keep-*) are never deleted."
   type        = number
   default     = 60
+  validation {
+    condition     = var.image_retention_count >= 1
+    error_message = "Keep at least one image."
+  }
 }

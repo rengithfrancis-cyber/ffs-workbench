@@ -46,7 +46,10 @@ FACETS = {
                              'residual_stress': 'Weld residual stress', 'stress_input': 'Stress at the crack location'}},
 }
 DIMENSIONS = ('component', 'crack', 'orientation', 'extent', 'surface', 'loading')
-LABELS = {'match': 'Matches confirmed facts', 'needs': 'Needs information', 'tool': 'Tool only', 'unsupported': 'Unsupported combination'}
+LABELS = {'match': 'Matches confirmed facts', 'needs': 'Needs information', 'tool': 'Tool only', 'unsupported': 'Unsupported combination',
+          'differs': 'Differs from confirmed facts'}
+# 0.99.30 (Codex review R-45): the stress input of each published example's solution (all are finite longitudinal surface cracks in a cylinder).
+EXAMPLE_LOADING = {'KCSCLE1': 'pressure', 'KCSCLE2': 'polynomial'}
 
 # Curated synonyms: ordinary words → the facet value they suggest. A suggestion is shown for the user to confirm; it is never applied.
 SUGGEST = [
@@ -302,7 +305,8 @@ def _other_entries():
     for e in EXAMPLES.values():
         out.append({'id': f"example:{e['id']}", 'kind': 'example', 'title': f"{e['name']} · {e['project']}", 'status': 'example',
                     'summary': f"Published example: {e['component']}, {e['flaw'].lower()}, {e['method']}. Reproduces the source; opens with the source values.",
-                    'facts': {'component': ['cylinder'], 'crack': ['surface'], 'orientation': ['longitudinal'], 'surface': [e.get('surface', 'inside')]},
+                    'facts': {'component': ['cylinder'], 'crack': ['surface'], 'orientation': ['longitudinal'], 'extent': ['finite'],
+                              'surface': [e.get('surface', 'inside')], 'loading': [EXAMPLE_LOADING[e['method']]]},
                     'relevant': [], 'objective': ['assessment'], 'sources': [f"solution:{e['method']}"], 'required': [], 'exclusions': [],
                     'synonyms': [e['project'].lower(), e['name'].lower()], 'destination': {'action': 'example', 'example_id': e['id']}})
     for s in samples():
@@ -310,14 +314,29 @@ def _other_entries():
         out.append({'id': f"sample:{s['id']}", 'kind': 'sample', 'title': s['name'], 'status': 'sample', 'summary': s.get('summary') or s['route_title'],
                     'facts': {k: [d[k]] for k in ('component', 'crack', 'orientation') if d.get(k)}, 'relevant': [], 'objective': ['assessment'],
                     'sources': [], 'required': [], 'exclusions': [], 'synonyms': [(s.get('code') or '').lower(), s['project'].lower()],
-                    'destination': {'action': 'sample', 'sample_id': s['id']}, 'project': s['project']})
+                    'destination': {'action': 'sample', 'sample_id': s['id']}, 'project': s['project'], '_declaration': d, '_route': s['route']})
     return out
+
+
+def _worked_facts(entries):
+    """0.99.30 (Codex review R-45): a worked sample states every fact of its fixed declaration that matters to its route (the route entry's
+    relevant facts), so a confirmed fact it contradicts (an outside crack against an inside sample) is detected, never called a match."""
+    routes = [e for e in entries if e['kind'] == 'route']
+    for e in entries:
+        if e['kind'] != 'sample':
+            continue
+        d, rid = e.pop('_declaration'), e.pop('_route')
+        r = next((x for x in routes if x['route'] == rid and all(d[k] in x['facts'][k] for k in DIMENSIONS)), None)
+        if r is None:
+            raise ValueError(f"Worked sample {e['id']} has no route entry for its declaration.")
+        e['facts'] = {k: [d[k]] for k in DIMENSIONS if k in ('component', 'crack', 'orientation') or k in r['relevant']}
 
 
 @lru_cache(maxsize=1)
 def catalog():
     """The versioned catalog: every entry with resolved sources (titles and statuses from the coverage inventory)."""
     entries = _route_entries() + _tool_entries() + _other_entries()
+    _worked_facts(entries)
     ids = [e['id'] for e in entries]
     dup = {i for i in ids if ids.count(i) > 1}
     if dup:
@@ -450,7 +469,8 @@ def search(query='', facts=None, limit=12):
     rows = []
     for e in catalog()['entries']:
         conflicts, missing = _fact_check(e, facts)
-        if conflicts:
+        contrast = bool(conflicts) and exact is not None and e['id'] in exact and e['kind'] in ('sample', 'example')
+        if conflicts and not contrast:
             continue
         if exact is not None:
             if e['id'] not in exact:
@@ -472,7 +492,7 @@ def search(query='', facts=None, limit=12):
             if not any(v in e['facts'].get(k, []) or (k == 'objective' and v in e['objective']) for k, v in facts.items()):
                 continue
             score = 1.0
-        rows.append((e, score, missing))
+        rows.append((e, score, missing, conflicts))
     # Among equal scores: startable routes and restrictions, tools, tool-only routes, residual stress, worked cases, unsupported, scope.
     group = {('route', 'available'): 0, ('restriction', 'unsupported'): 0, ('tool', 'tool_only'): 1, ('route', 'tool_only'): 2, ('residual', 'available'): 3,
              ('sample', 'sample'): 4, ('example', 'example'): 5, ('route', 'not_implemented'): 6, ('scope', 'out_of_scope'): 7}
@@ -480,10 +500,10 @@ def search(query='', facts=None, limit=12):
     # 0.99.29 (evaluation case C02): worked cases (samples, published examples) follow every route, tool, restriction and scope entry the
     # words found, whatever their scores, so a worked case never hides the route it illustrates; an exact identifier is unaffected.
     worked = lambda e: exact is None and tokens and e['kind'] in ('sample', 'example')
-    rows.sort(key=lambda r: (bool(worked(r[0])), -r[1], group[(r[0]['kind'], r[0]['status'])], index[r[0]['id']]))
+    rows.sort(key=lambda r: (bool(worked(r[0])), bool(r[3]), -r[1], group[(r[0]['kind'], r[0]['status'])], index[r[0]['id']]))
     results = []
-    for e, score, missing in rows[:limit]:
-        results.append(_result(e, facts, missing, score))
+    for e, score, missing, conflicts in rows[:limit]:
+        results.append(_result(e, facts, missing, score, conflicts))
     return {'version': FINDER_VERSION, 'guide_version': GUIDE_VERSION, 'query': query, 'facts': facts, 'exact': bool(exact),
             'suggestions': [s for s in suggested if facts.get(s['facet']) != s['value']], 'conflicts': word_conflicts
             + [{'facet': s['facet'], 'values': [facts[s['facet']], s['value']], 'question': FACETS[s['facet']]['question']}
@@ -493,7 +513,7 @@ def search(query='', facts=None, limit=12):
                     'calculation and review steps still apply.'}
 
 
-def _result(e, facts, missing, score):
+def _result(e, facts, missing, score, conflicts=()):
     r = _public(e)
     r['score'] = round(score, 2)
     r['missing'] = [{'facet': k, 'question': FACETS[k]['question']} for k in missing]
@@ -520,8 +540,15 @@ def _result(e, facts, missing, score):
         r['label'] = 'needs' if any(k not in facts for k in e['facts']) else 'match'
         r['missing'] = [{'facet': k, 'question': FACETS[k]['question']} for k in e['facts'] if k not in facts]
         r['destination'] = {'action': 'start', 'declaration': None, 'route': None, 'confirm': []}
+    elif conflicts:
+        # R-45: a worked case asked for by its identifier that contradicts confirmed facts opens unchanged, labelled with the differences
+        r['label'] = 'differs'
+        r['differences'] = [{'facet': k, 'confirmed': facts[k], 'case': e['facts'][k][0], 'text':
+                             f"{FACETS[k]['label']}: this case is {FACETS[k]['values'][e['facts'][k][0]].lower()}; you confirmed "
+                             f"{FACETS[k]['values'][facts[k]].lower()}."} for k in conflicts if k in e['facts']]
     else:
-        unconfirmed = [k for k in ('component', 'crack', 'orientation') if k in e['facts'] and k not in facts]
+        # R-45: a worked case matches only when every fact it states (its route's relevant facts) is confirmed, and none contradicts it
+        unconfirmed = [k for k in e['facts'] if k not in facts]
         r['label'] = 'needs' if unconfirmed else 'match'
         r['missing'] = [{'facet': k, 'question': FACETS[k]['question']} for k in unconfirmed]
     if e.get('alternatives'):
@@ -548,7 +575,7 @@ def _consistent_routes(facts):
 def _questions(rows, facts):
     """The facts that would narrow the routes found, most dividing first: one question at a time is asked from this list."""
     counts = {}
-    for e, _, missing in rows:
+    for e, _, missing, *_ in rows:
         if e['kind'] == 'route':
             for k in missing:
                 counts[k] = counts.get(k, 0) + 1

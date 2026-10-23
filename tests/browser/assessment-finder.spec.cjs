@@ -1,4 +1,4 @@
-const {test,expect}=require('./fixtures.cjs');
+const {test,expect,openExample,tab}=require('./fixtures.cjs');
 
 // 0.99.27 (EDR-H66): the assessment finder (catalog and deterministic search, no model call).
 const busy=page=>expect(page.locator('body')).toHaveAttribute('aria-busy','false');
@@ -74,6 +74,29 @@ test('a calculator tool opens blank from Home, with nothing saved',async({page})
   await expect(page.locator('[data-tab="charpy"]')).toHaveAttribute('aria-selected','true');
   await expect(page.locator('#assessment-title')).toHaveText('Calculator tools');
   expect(await page.evaluate(()=>fetch('/api/drafts').then(r=>r.json()).then(d=>(d.items||d).length))).toBe(0);
+  // R-46 (0.99.30): no example measurements in a blank session
+  await expect(page.locator('#ch-points')).toHaveValue('');await expect(page.locator('#ch-target_cv')).toHaveValue('');
+  await expect(page.locator('#ch-result .chip')).toHaveText('NOT CALCULATED');
+});
+
+test('a blank tool session keeps nothing from an earlier assessment or tool use (R-46)',async({page})=>{
+  await openExample(page);
+  await tab(page,'Charpy & toughness · 9F.2/9F.3');
+  await page.locator('#ch-specified_yield').fill('777');await page.locator('#ch-source').fill('prior assessment');
+  const response=page.waitForResponse(r=>r.url().endsWith('/api/charpy-toughness'));
+  await page.locator('#ch-run').click();expect((await response).status()).toBe(200);
+  await expect(page.locator('#ch-result .chip')).toHaveText('CALCULATED');
+  await page.locator('#go-home').click();await busy(page);
+  await page.locator('#home-finder-query').fill('charpy');await page.locator('#home-finder-go').click();
+  await page.locator('[data-finder-result="tool:charpy"] [data-finder-tool="charpy"]').click();await busy(page);
+  await expect(page.locator('#assessment-title')).toHaveText('Calculator tools');
+  for(const id of ['#ch-points','#ch-target_cv','#ch-specified_yield','#ch-source'])await expect(page.locator(id)).toHaveValue('');
+  await expect(page.locator('#ch-result .chip')).toHaveText('NOT CALCULATED');
+  await expect(page.locator('#ch-result [data-save-tool]')).toHaveCount(0);
+  // inside an open assessment a tool still reuses that assessment's values
+  await openExample(page);
+  await tab(page,'Charpy & toughness · 9F.2/9F.3');
+  await expect(page.locator('#ch-points')).not.toHaveValue('');await expect(page.locator('#ch-specified_yield')).not.toHaveValue('');
 });
 
 test('a late search answer never overwrites a newer description',async({page})=>{
@@ -90,4 +113,27 @@ test('a late search answer never overwrites a newer description',async({page})=>
   await page.waitForTimeout(1800);
   await expect(page.locator('.finder-result').first()).toContainText('Bolt');
   await expect(page.locator('#finder-query')).toHaveValue('bolt');
+});
+
+test('an answer to the old words that arrives during the debounce is discarded, and old cards go at once (R-47)',async({page})=>{
+  let release,hold=true;const held=new Promise(r=>{release=r;});
+  await page.route('**/api/finder/search',async route=>{
+    const body=route.request().postDataJSON();
+    if(body.query==='plate'&&hold){hold=false;await held;}
+    else if(body.query.startsWith('bolt'))await new Promise(r=>setTimeout(r,1200));   // the new answers are slow
+    await route.continue();
+  });
+  await page.goto('/');await busy(page);
+  await page.locator('#home-finder-query').fill('plate');await page.locator('#home-finder-go').click();
+  await expect(page.locator('#finder-empty')).toBeVisible();
+  await page.locator('#finder-query').fill('bolt');
+  release();                                       // the plate answer arrives before the bolt request has even started
+  await page.waitForTimeout(600);
+  await expect(page.locator('.finder-result')).toHaveCount(0);
+  await expect(page.locator('#finder-empty')).toHaveText('Searching…');
+  await expect(page.locator('.finder-result').first()).toContainText('Bolt');
+  // results on screen disappear as soon as the words change, so a card for the old words cannot be chosen
+  await page.locator('#finder-query').fill('bolt thread');
+  await expect(page.locator('.finder-result')).toHaveCount(0);
+  await expect(page.locator('#finder-query')).toHaveValue('bolt thread');
 });
