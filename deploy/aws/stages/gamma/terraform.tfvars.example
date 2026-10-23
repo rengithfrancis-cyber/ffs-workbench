@@ -13,3 +13,7 @@ alarm_email        = "admin@example.com"
 # admin_bootstrap_display_name = "A. Name"
 # Restore target (docs/DEPLOYMENT.md#replacing-ffs-pe-eval): create the stage with no task and no pipeline deployment until the copy is verified.
 # app_paused = true
+# Finder description reading (0.99.29; docs/DEPLOYMENT.md): off unless a model is named. Confirm availability, pricing and quotas first.
+# finder_model_id       = "us.anthropic.<model>"
+# finder_model_arns     = ["arn:aws:bedrock:us-east-2:123456789012:inference-profile/us.anthropic.<model>", "arn:aws:bedrock:us-east-1::foundation-model/anthropic.<model>", "arn:aws:bedrock:us-east-2::foundation-model/anthropic.<model>", "arn:aws:bedrock:us-west-2::foundation-model/anthropic.<model>"]
+# finder_monthly_tokens = 2000000

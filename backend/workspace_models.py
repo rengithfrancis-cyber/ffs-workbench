@@ -354,6 +354,13 @@ class FinderFacts(BaseModel):
     objective: Literal['assessment', 'screening', 'remaining_life', 'fatigue_growth', 'lbb', 'toughness', 'residual_stress', 'stress_input'] | None = None
 
 
+class FinderInterpret(BaseModel):
+    """0.99.29 (EDR-H68): a description for the finder's model to read, with the facts already confirmed (never changed by the answer)."""
+    model_config = ConfigDict(extra='forbid')
+    query: str = Field(min_length=3, max_length=500)
+    facts: FinderFacts = Field(default_factory=FinderFacts)
+
+
 class FinderSearch(BaseModel):
     """0.99.27: a finder search: words (a description, an identifier or a clause) and the confirmed facts."""
     model_config = ConfigDict(extra='forbid')

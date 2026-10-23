@@ -49,10 +49,10 @@ from .templates import KIND as TEMPLATE_KIND, build as build_template
 from .storage import SCHEMA_VERSION, IssuanceConflict, RecordNotFound, RevisionConflict, Store
 from .issuance import ISSUANCE_VERSION, MAX_PACKAGE_BYTES, CONCLUSIONS as ISSUANCE_CONCLUSIONS, CONCLUSION_TITLES, archived_provenance, check_issuable as issuance_check, independence_statement as issuance_independence, payload as issuance_payload, with_supersession, now as now_iso
 from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_study
-from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate, IssuanceCreate, FinderSearch
+from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate, IssuanceCreate, FinderSearch, FinderInterpret
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.99.28'
+APP_VERSION = '0.99.29'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
@@ -112,6 +112,8 @@ def create_app(db_path=None, access=None):
     app = FastAPI(title="FFS Workbench", version=APP_VERSION, **closed)
     store = Store(db_path or settings['database'], schema=None if db_path else settings['schema'])
     sign_in_limiter = app.state.sign_in_limiter = SignInLimiter()
+    from .finder_model import Interpreter
+    app.state.finder_interpreter = Interpreter(store)   # 0.99.29: the finder's model reader (off without FFS_FINDER_MODEL)
 
     @app.middleware('http')
     async def identity(http: Request, call_next):
@@ -369,7 +371,14 @@ def create_app(db_path=None, access=None):
     @app.get('/api/finder')
     def finder_catalog():
         from .finder import public_catalog
-        return public_catalog()
+        from .finder_model import status
+        return {**public_catalog(), 'interpretation': status()}
+
+    # 0.99.29 (EDR-H68): the model reads a description and proposes facts for the user to confirm; off unless FFS_FINDER_MODEL is set,
+    # and every refusal or failure leaves ordinary search working (backend/finder_model.py).
+    @app.post('/api/finder/interpret')
+    def finder_interpret(body: FinderInterpret, http: Request):
+        return app.state.finder_interpreter.interpret(body.query, body.facts.model_dump(exclude_none=True), actor_of(http))
 
     @app.post('/api/finder/search')
     def finder_search(body: FinderSearch):

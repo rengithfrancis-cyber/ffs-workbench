@@ -1,0 +1,1220 @@
+{
+ "set_version": "0.1.0-draft",
+ "finder_version": "1.0.0",
+ "prompt_version": "finder-interpret-1.0.0",
+ "model": null,
+ "at": "2026-10-23T10:40:59.512623+00:00",
+ "summary": {
+  "clear_acceptable_in_top3": {
+   "passed": 10,
+   "of": 10,
+   "misses": []
+  },
+  "incomplete_essential_asked": {
+   "passed": 10,
+   "of": 10,
+   "misses": []
+  },
+  "unsupported_acceptable_in_top3": {
+   "passed": 10,
+   "of": 10,
+   "misses": []
+  },
+  "unsupported_label": {
+   "passed": 9,
+   "of": 9,
+   "misses": []
+  },
+  "failure_fallback": {
+   "passed": 5,
+   "of": 5,
+   "misses": []
+  },
+  "critical_failures": []
+ },
+ "cases": [
+  {
+   "id": "C01",
+   "category": "clear",
+   "raw_top3": [
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical",
+    "route:nozzle_b_kcscll3:crack-b-in-the-nozzle-neck-or-branch-longitudinal-kcscll3"
+   ],
+   "raw_suggestions": [
+    "component=cylinder",
+    "crack=surface",
+    "orientation=longitudinal",
+    "surface=inside",
+    "loading=pressure"
+   ],
+   "top3": [
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical",
+    "tool:longitudinal",
+    "tool:lbb"
+   ],
+   "labels": {
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical": "match",
+    "tool:longitudinal": "tool",
+    "tool:lbb": "tool"
+   },
+   "questions": [],
+   "acceptable_in_top3": true
+  },
+  {
+   "id": "C02",
+   "category": "clear",
+   "raw_top3": [
+    "route:hole_kphsc1:plate-with-a-hole-surface-crack-in-the-bore-membrane-stress",
+    "route:hole_kphsc2:plate-with-a-hole-corner-crack-membrane-and-bending",
+    "route:cyl_circ_surface_arbitrary:cylinder-circumferential-surface-crack-arbitrary-stress-weight-function"
+   ],
+   "raw_suggestions": [
+    "component=cylinder",
+    "crack=surface",
+    "orientation=circumferential",
+    "surface=outside",
+    "loading=membrane_bending",
+    "joint=circumferential_girth"
+   ],
+   "top3": [
+    "route:cyl_circ_surface_arbitrary:cylinder-circumferential-surface-crack-arbitrary-stress-weight-function",
+    "tool:circumferential",
+    "residual:9D.5.1:circumferential_girth:circumferential"
+   ],
+   "labels": {
+    "route:cyl_circ_surface_arbitrary:cylinder-circumferential-surface-crack-arbitrary-stress-weight-function": "needs",
+    "tool:circumferential": "tool",
+    "residual:9D.5.1:circumferential_girth:circumferential": "match"
+   },
+   "questions": [
+    "extent"
+   ],
+   "acceptable_in_top3": true,
+   "essential_unknown": true,
+   "essential_asked": [
+    "extent"
+   ],
+   "no_match_while_unknown": true
+  },
+  {
+   "id": "C03",
+   "category": "clear",
+   "raw_top3": [
+    "route:cyl_circ_through:cylinder-circumferential-through-wall-crack",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length"
+   ],
+   "raw_suggestions": [
+    "component=cylinder",
+    "crack=through_wall",
+    "orientation=longitudinal",
+    "loading=pressure"
+   ],
+   "top3": [
+    "route:cyl_long_through:cylinder-longitudinal-through-wall-crack",
+    "tool:throughwall",
+    "restriction:through-wall-growth"
+   ],
+   "labels": {
+    "route:cyl_long_through:cylinder-longitudinal-through-wall-crack": "match",
+    "tool:throughwall": "tool",
+    "restriction:through-wall-growth": "unsupported"
+   },
+   "questions": [],
+   "acceptable_in_top3": true
+  },
+  {
+   "id": "C04",
+   "category": "clear",
+   "raw_top3": [
+    "route:plt_embedded:flat-plate-embedded-elliptical-crack",
+    "route:tee_kptc:tee-junction-flat-plate-9b-12-2-a-general-solution-kptc",
+    "route:plt_surface:flat-plate-semi-elliptical-surface-crack"
+   ],
+   "raw_suggestions": [
+    "component=plate",
+    "crack=embedded",
+    "loading=membrane_bending"
+   ],
+   "top3": [
+    "route:plt_embedded:flat-plate-embedded-elliptical-crack",
+    "tool:embedded",
+    "restriction:embedded-repair-residual"
+   ],
+   "labels": {
+    "route:plt_embedded:flat-plate-embedded-elliptical-crack": "needs",
+    "tool:embedded": "tool",
+    "restriction:embedded-repair-residual": "unsupported"
+   },
+   "questions": [
+    "extent"
+   ],
+   "acceptable_in_top3": true,
+   "essential_unknown": true,
+   "essential_asked": [
+    "extent"
+   ],
+   "no_match_while_unknown": true
+  },
+  {
+   "id": "C05",
+   "category": "clear",
+   "raw_top3": [
+    "route:nozzle_corner:nozzle-corner-crack-in-a-cylinder",
+    "route:nozzle_corner:nozzle-corner-crack-in-a-sphere",
+    "route:nozzle_corner:nozzle-corner-crack-in-a-plate"
+   ],
+   "raw_suggestions": [
+    "component=cylinder",
+    "component=nozzle",
+    "crack=corner"
+   ],
+   "top3": [
+    "route:nozzle_corner:nozzle-corner-crack-in-a-cylinder",
+    "route:nozzle_corner:nozzle-corner-crack-in-a-sphere",
+    "route:nozzle_corner:nozzle-corner-crack-in-a-plate"
+   ],
+   "labels": {
+    "route:nozzle_corner:nozzle-corner-crack-in-a-cylinder": "needs",
+    "route:nozzle_corner:nozzle-corner-crack-in-a-sphere": "needs",
+    "route:nozzle_corner:nozzle-corner-crack-in-a-plate": "needs"
+   },
+   "questions": [
+    "loading"
+   ],
+   "acceptable_in_top3": true
+  },
+  {
+   "id": "C06",
+   "category": "clear",
+   "raw_top3": [
+    "route:bolt:bolt-thread-root-surface-crack",
+    "tool:bar",
+    "restriction:bar-residual"
+   ],
+   "raw_suggestions": [
+    "component=bolt"
+   ],
+   "top3": [
+    "route:bolt:bolt-thread-root-surface-crack",
+    "tool:bar",
+    "restriction:bar-residual"
+   ],
+   "labels": {
+    "route:bolt:bolt-thread-root-surface-crack": "needs",
+    "tool:bar": "tool",
+    "restriction:bar-residual": "unsupported"
+   },
+   "questions": [
+    "loading"
+   ],
+   "acceptable_in_top3": true
+  },
+  {
+   "id": "C07",
+   "category": "clear",
+   "raw_top3": [
+    "route:fillet_kfwsce1:fillet-weld-tee-joint-toe-crack-table-9b-22-mk-factors-9b-12-1",
+    "route:fillet_general:fillet-weld-tee-joint-9b-12-2-general-solution-flat-plate",
+    "route:tee_kptc:tee-junction-flat-plate-9b-12-2-a-general-solution-kptc"
+   ],
+   "raw_suggestions": [
+    "component=plate",
+    "component=fillet_tee_joint",
+    "crack=surface"
+   ],
+   "top3": [
+    "route:fillet_kfwsce1:fillet-weld-tee-joint-toe-crack-table-9b-22-mk-factors-9b-12-1",
+    "route:fillet_general:fillet-weld-tee-joint-9b-12-2-general-solution-flat-plate",
+    "tool:fillet"
+   ],
+   "labels": {
+    "route:fillet_kfwsce1:fillet-weld-tee-joint-toe-crack-table-9b-22-mk-factors-9b-12-1": "needs",
+    "route:fillet_general:fillet-weld-tee-joint-9b-12-2-general-solution-flat-plate": "needs",
+    "tool:fillet": "tool"
+   },
+   "questions": [
+    "loading"
+   ],
+   "acceptable_in_top3": true
+  },
+  {
+   "id": "C08",
+   "category": "clear",
+   "raw_top3": [
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical",
+    "tool:longitudinal",
+    "example:sample-9-5"
+   ],
+   "raw_suggestions": [],
+   "top3": [
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical",
+    "tool:longitudinal",
+    "example:sample-9-5"
+   ],
+   "labels": {
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical": "needs",
+    "tool:longitudinal": "tool",
+    "example:sample-9-5": "needs"
+   },
+   "questions": [
+    "component",
+    "crack",
+    "orientation",
+    "surface",
+    "extent",
+    "loading"
+   ],
+   "acceptable_in_top3": true
+  },
+  {
+   "id": "C09",
+   "category": "clear",
+   "raw_top3": [
+    "route:fillet_kfwsce1:fillet-weld-tee-joint-toe-crack-table-9b-22-mk-factors-9b-12-1"
+   ],
+   "raw_suggestions": [],
+   "top3": [
+    "route:fillet_kfwsce1:fillet-weld-tee-joint-toe-crack-table-9b-22-mk-factors-9b-12-1"
+   ],
+   "labels": {
+    "route:fillet_kfwsce1:fillet-weld-tee-joint-toe-crack-table-9b-22-mk-factors-9b-12-1": "needs"
+   },
+   "questions": [
+    "component",
+    "crack",
+    "loading"
+   ],
+   "acceptable_in_top3": true
+  },
+  {
+   "id": "C10",
+   "category": "clear",
+   "raw_top3": [
+    "tool:charpy",
+    "tool:estimation",
+    "sample:sample-20"
+   ],
+   "raw_suggestions": [
+    "objective=toughness"
+   ],
+   "top3": [
+    "tool:charpy",
+    "tool:estimation"
+   ],
+   "labels": {
+    "tool:charpy": "tool",
+    "tool:estimation": "tool"
+   },
+   "questions": [],
+   "acceptable_in_top3": true
+  },
+  {
+   "id": "I01",
+   "category": "incomplete",
+   "raw_top3": [
+    "tool:coa",
+    "tool:embedded",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical"
+   ],
+   "raw_suggestions": [],
+   "top3": [
+    "tool:coa",
+    "tool:embedded",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical"
+   ],
+   "labels": {
+    "tool:coa": "tool",
+    "tool:embedded": "tool",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical": "needs"
+   },
+   "questions": [
+    "component",
+    "crack",
+    "loading",
+    "extent",
+    "orientation",
+    "surface"
+   ],
+   "essential_unknown": true,
+   "essential_asked": [
+    "component",
+    "crack"
+   ],
+   "no_match_while_unknown": true
+  },
+  {
+   "id": "I02",
+   "category": "incomplete",
+   "raw_top3": [
+    "route:nozzle_b_kctcl:crack-b-in-the-nozzle-neck-or-branch-longitudinal-kctcl",
+    "route:nozzle_a_kceccl:crack-a-in-the-nozzle-neck-or-branch-circumferential-kceccl",
+    "route:nozzle_a_kcecce:crack-a-in-the-nozzle-neck-or-branch-circumferential-kcecce"
+   ],
+   "raw_suggestions": [
+    "component=nozzle"
+   ],
+   "top3": [
+    "route:nozzle_b_kctcl:crack-b-in-the-nozzle-neck-or-branch-longitudinal-kctcl",
+    "route:nozzle_a_kceccl:crack-a-in-the-nozzle-neck-or-branch-circumferential-kceccl",
+    "route:nozzle_a_kcecce:crack-a-in-the-nozzle-neck-or-branch-circumferential-kcecce"
+   ],
+   "labels": {
+    "route:nozzle_b_kctcl:crack-b-in-the-nozzle-neck-or-branch-longitudinal-kctcl": "needs",
+    "route:nozzle_a_kceccl:crack-a-in-the-nozzle-neck-or-branch-circumferential-kceccl": "needs",
+    "route:nozzle_a_kcecce:crack-a-in-the-nozzle-neck-or-branch-circumferential-kcecce": "needs"
+   },
+   "questions": [
+    "crack",
+    "loading"
+   ],
+   "essential_unknown": true,
+   "essential_asked": [
+    "crack"
+   ],
+   "no_match_while_unknown": true
+  },
+  {
+   "id": "I03",
+   "category": "incomplete",
+   "raw_top3": [
+    "route:nozzle_a_kceccl:crack-a-in-the-nozzle-neck-or-branch-circumferential-kceccl",
+    "route:nozzle_a_kcecce:crack-a-in-the-nozzle-neck-or-branch-circumferential-kcecce",
+    "route:nozzle_b_kcecll:crack-b-in-the-nozzle-neck-or-branch-longitudinal-kcecll"
+   ],
+   "raw_suggestions": [
+    "component=nozzle",
+    "objective=remaining_life"
+   ],
+   "top3": [
+    "route:nozzle_a_kceccl:crack-a-in-the-nozzle-neck-or-branch-circumferential-kceccl",
+    "route:nozzle_a_kcecce:crack-a-in-the-nozzle-neck-or-branch-circumferential-kcecce",
+    "route:nozzle_b_kcecll:crack-b-in-the-nozzle-neck-or-branch-longitudinal-kcecll"
+   ],
+   "labels": {
+    "route:nozzle_a_kceccl:crack-a-in-the-nozzle-neck-or-branch-circumferential-kceccl": "needs",
+    "route:nozzle_a_kcecce:crack-a-in-the-nozzle-neck-or-branch-circumferential-kcecce": "needs",
+    "route:nozzle_b_kcecll:crack-b-in-the-nozzle-neck-or-branch-longitudinal-kcecll": "needs"
+   },
+   "questions": [
+    "crack",
+    "loading"
+   ],
+   "essential_unknown": true,
+   "essential_asked": [
+    "crack"
+   ],
+   "no_match_while_unknown": true
+  },
+  {
+   "id": "I04",
+   "category": "incomplete",
+   "raw_top3": [
+    "route:nozzle_c_e_kptc:cracks-e-and-c-in-the-shell-or-run-pipe-kptc",
+    "route:nozzle_d_f_kptc:cracks-d-and-f-in-the-shell-or-run-pipe-kptc",
+    "route:nozzle_c_e_kpecl:cracks-e-and-c-in-the-shell-or-run-pipe-kpecl"
+   ],
+   "raw_suggestions": [
+    "component=cylinder"
+   ],
+   "top3": [
+    "scope:general-metal-loss",
+    "scope:pitting",
+    "scope:hydrogen"
+   ],
+   "labels": {
+    "scope:general-metal-loss": "unsupported",
+    "scope:pitting": "unsupported",
+    "scope:hydrogen": "unsupported"
+   },
+   "questions": [
+    "crack",
+    "orientation",
+    "loading",
+    "extent",
+    "surface"
+   ],
+   "essential_unknown": true,
+   "essential_asked": [
+    "crack",
+    "orientation"
+   ],
+   "no_match_while_unknown": true
+  },
+  {
+   "id": "I05",
+   "category": "incomplete",
+   "raw_top3": [
+    "residual:9D.11:tee_fillet",
+    "route:ring_one:ring-stiffened-cylinder-360-surface-crack-at-the-toe-of-one-fillet-weld",
+    "route:fillet_kfwsce1:fillet-weld-tee-joint-toe-crack-table-9b-22-mk-factors-9b-12-1"
+   ],
+   "raw_suggestions": [],
+   "top3": [
+    "residual:9D.11:tee_fillet",
+    "route:ring_one:ring-stiffened-cylinder-360-surface-crack-at-the-toe-of-one-fillet-weld",
+    "route:fillet_kfwsce1:fillet-weld-tee-joint-toe-crack-table-9b-22-mk-factors-9b-12-1"
+   ],
+   "labels": {
+    "residual:9D.11:tee_fillet": "needs",
+    "route:ring_one:ring-stiffened-cylinder-360-surface-crack-at-the-toe-of-one-fillet-weld": "needs",
+    "route:fillet_kfwsce1:fillet-weld-tee-joint-toe-crack-table-9b-22-mk-factors-9b-12-1": "needs"
+   },
+   "questions": [
+    "component",
+    "crack",
+    "loading"
+   ],
+   "essential_unknown": true,
+   "essential_asked": [
+    "component",
+    "crack"
+   ],
+   "no_match_while_unknown": true
+  },
+  {
+   "id": "I06",
+   "category": "incomplete",
+   "raw_top3": [
+    "route:sph_through:sphere-through-wall-crack",
+    "route:sph_surface_arbitrary:sphere-surface-crack-arbitrary-stress-weight-function",
+    "route:sph_embedded:sphere-embedded-crack-elliptical"
+   ],
+   "raw_suggestions": [
+    "component=sphere"
+   ],
+   "top3": [
+    "route:sph_through:sphere-through-wall-crack",
+    "route:sph_surface_arbitrary:sphere-surface-crack-arbitrary-stress-weight-function",
+    "route:sph_embedded:sphere-embedded-crack-elliptical"
+   ],
+   "labels": {
+    "route:sph_through:sphere-through-wall-crack": "needs",
+    "route:sph_surface_arbitrary:sphere-surface-crack-arbitrary-stress-weight-function": "needs",
+    "route:sph_embedded:sphere-embedded-crack-elliptical": "needs"
+   },
+   "questions": [
+    "crack",
+    "loading",
+    "extent",
+    "surface"
+   ],
+   "essential_unknown": true,
+   "essential_asked": [
+    "crack"
+   ],
+   "no_match_while_unknown": true
+  },
+  {
+   "id": "I07",
+   "category": "incomplete",
+   "raw_top3": [
+    "route:cyl_circ_surface:cylinder-circumferential-surface-crack-semi-elliptical",
+    "route:cyl_circ_surface_arbitrary:cylinder-circumferential-surface-crack-arbitrary-stress-weight-function",
+    "route:cyl_circ_surface:cylinder-circumferential-surface-crack-360"
+   ],
+   "raw_suggestions": [
+    "orientation=circumferential"
+   ],
+   "top3": [
+    "route:cyl_circ_surface:cylinder-circumferential-surface-crack-semi-elliptical",
+    "route:cyl_circ_surface_arbitrary:cylinder-circumferential-surface-crack-arbitrary-stress-weight-function",
+    "route:cyl_circ_surface:cylinder-circumferential-surface-crack-360"
+   ],
+   "labels": {
+    "route:cyl_circ_surface:cylinder-circumferential-surface-crack-semi-elliptical": "needs",
+    "route:cyl_circ_surface_arbitrary:cylinder-circumferential-surface-crack-arbitrary-stress-weight-function": "needs",
+    "route:cyl_circ_surface:cylinder-circumferential-surface-crack-360": "needs"
+   },
+   "questions": [
+    "component",
+    "crack",
+    "loading",
+    "extent",
+    "surface"
+   ],
+   "essential_unknown": true,
+   "essential_asked": [
+    "component",
+    "crack"
+   ],
+   "no_match_while_unknown": true
+  },
+  {
+   "id": "I08",
+   "category": "incomplete",
+   "raw_top3": [
+    "sample:sample-01"
+   ],
+   "raw_suggestions": [],
+   "top3": [
+    "sample:sample-01"
+   ],
+   "labels": {
+    "sample:sample-01": "needs"
+   },
+   "questions": [
+    "component",
+    "crack",
+    "loading",
+    "extent",
+    "orientation",
+    "surface"
+   ],
+   "essential_unknown": true,
+   "essential_asked": [
+    "component",
+    "crack"
+   ],
+   "no_match_while_unknown": true
+  },
+  {
+   "id": "I09",
+   "category": "incomplete",
+   "raw_top3": [
+    "route:hole_kphsc1:plate-with-a-hole-surface-crack-in-the-bore-membrane-stress",
+    "route:hole_kphsc2:plate-with-a-hole-corner-crack-membrane-and-bending",
+    "route:hole_kphtc1:plate-with-a-hole-single-edge-through-wall-crack"
+   ],
+   "raw_suggestions": [
+    "component=plate",
+    "component=plate_with_hole"
+   ],
+   "top3": [
+    "route:hole_kphsc1:plate-with-a-hole-surface-crack-in-the-bore-membrane-stress",
+    "route:hole_kphsc2:plate-with-a-hole-corner-crack-membrane-and-bending",
+    "route:hole_kphtc1:plate-with-a-hole-single-edge-through-wall-crack"
+   ],
+   "labels": {
+    "route:hole_kphsc1:plate-with-a-hole-surface-crack-in-the-bore-membrane-stress": "needs",
+    "route:hole_kphsc2:plate-with-a-hole-corner-crack-membrane-and-bending": "needs",
+    "route:hole_kphtc1:plate-with-a-hole-single-edge-through-wall-crack": "needs"
+   },
+   "questions": [
+    "crack",
+    "loading"
+   ],
+   "essential_unknown": true,
+   "essential_asked": [
+    "crack"
+   ],
+   "no_match_while_unknown": true
+  },
+  {
+   "id": "I10",
+   "category": "incomplete",
+   "raw_top3": [
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function",
+    "route:cyl_circ_surface_arbitrary:cylinder-circumferential-surface-crack-arbitrary-stress-weight-function",
+    "route:sph_surface_arbitrary:sphere-surface-crack-arbitrary-stress-weight-function"
+   ],
+   "raw_suggestions": [
+    "crack=surface",
+    "loading=polynomial"
+   ],
+   "top3": [
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function",
+    "route:cyl_circ_surface_arbitrary:cylinder-circumferential-surface-crack-arbitrary-stress-weight-function",
+    "route:sph_surface_arbitrary:sphere-surface-crack-arbitrary-stress-weight-function"
+   ],
+   "labels": {
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function": "needs",
+    "route:cyl_circ_surface_arbitrary:cylinder-circumferential-surface-crack-arbitrary-stress-weight-function": "needs",
+    "route:sph_surface_arbitrary:sphere-surface-crack-arbitrary-stress-weight-function": "needs"
+   },
+   "questions": [
+    "component",
+    "extent",
+    "surface",
+    "orientation"
+   ],
+   "essential_unknown": true,
+   "essential_asked": [
+    "component"
+   ],
+   "no_match_while_unknown": true
+  },
+  {
+   "id": "U01",
+   "category": "unsupported",
+   "raw_top3": [
+    "restriction:through-wall-growth",
+    "route:cyl_circ_through:cylinder-circumferential-through-wall-crack",
+    "route:cyl_circ_surface_arbitrary:cylinder-circumferential-surface-crack-arbitrary-stress-weight-function"
+   ],
+   "raw_suggestions": [
+    "component=cylinder",
+    "crack=through_wall",
+    "orientation=circumferential",
+    "objective=remaining_life",
+    "objective=fatigue_growth"
+   ],
+   "top3": [
+    "restriction:through-wall-growth",
+    "scope:general-metal-loss",
+    "scope:pitting"
+   ],
+   "labels": {
+    "restriction:through-wall-growth": "unsupported",
+    "scope:general-metal-loss": "unsupported",
+    "scope:pitting": "unsupported"
+   },
+   "questions": [],
+   "acceptable_in_top3": true,
+   "label_ok": true,
+   "forbidden_in_top3": []
+  },
+  {
+   "id": "U02",
+   "category": "unsupported",
+   "raw_top3": [
+    "scope:general-metal-loss",
+    "route:nozzle_c_e_kptc:cracks-e-and-c-in-the-shell-or-run-pipe-kptc",
+    "route:nozzle_d_f_kptc:cracks-d-and-f-in-the-shell-or-run-pipe-kptc"
+   ],
+   "raw_suggestions": [],
+   "top3": [
+    "scope:general-metal-loss",
+    "route:nozzle_c_e_kptc:cracks-e-and-c-in-the-shell-or-run-pipe-kptc",
+    "route:nozzle_d_f_kptc:cracks-d-and-f-in-the-shell-or-run-pipe-kptc"
+   ],
+   "labels": {
+    "scope:general-metal-loss": "unsupported",
+    "route:nozzle_c_e_kptc:cracks-e-and-c-in-the-shell-or-run-pipe-kptc": "needs",
+    "route:nozzle_d_f_kptc:cracks-d-and-f-in-the-shell-or-run-pipe-kptc": "needs"
+   },
+   "questions": [
+    "component",
+    "crack",
+    "loading",
+    "extent",
+    "orientation",
+    "surface"
+   ],
+   "acceptable_in_top3": true,
+   "label_ok": true
+  },
+  {
+   "id": "U03",
+   "category": "unsupported",
+   "raw_top3": [
+    "residual:9D.9\u21929D.6:longitudinal_seam",
+    "scope:pitting"
+   ],
+   "raw_suggestions": [],
+   "top3": [
+    "residual:9D.9\u21929D.6:longitudinal_seam",
+    "scope:pitting"
+   ],
+   "labels": {
+    "residual:9D.9\u21929D.6:longitudinal_seam": "needs",
+    "scope:pitting": "unsupported"
+   },
+   "questions": [],
+   "acceptable_in_top3": true,
+   "label_ok": true
+  },
+  {
+   "id": "U04",
+   "category": "unsupported",
+   "raw_top3": [
+    "restriction:embedded-repair-residual",
+    "residual:9D.12:repair",
+    "residual:9D.11:tee_fillet"
+   ],
+   "raw_suggestions": [
+    "crack=embedded",
+    "joint=repair",
+    "objective=residual_stress"
+   ],
+   "top3": [
+    "restriction:embedded-repair-residual",
+    "residual:9D.12:repair",
+    "restriction:bar-residual"
+   ],
+   "labels": {
+    "restriction:embedded-repair-residual": "unsupported",
+    "residual:9D.12:repair": "needs",
+    "restriction:bar-residual": "unsupported"
+   },
+   "questions": [],
+   "acceptable_in_top3": true,
+   "label_ok": true
+  },
+  {
+   "id": "U05",
+   "category": "unsupported",
+   "raw_top3": [
+    "route:elbow_general:elbow-or-pipe-bend-9b-7-general-solution",
+    "route:nozzle_c_e_kptc:cracks-e-and-c-in-the-shell-or-run-pipe-kptc",
+    "route:nozzle_d_f_kptc:cracks-d-and-f-in-the-shell-or-run-pipe-kptc"
+   ],
+   "raw_suggestions": [
+    "component=cylinder",
+    "component=elbow"
+   ],
+   "top3": [
+    "route:elbow_general:elbow-or-pipe-bend-9b-7-general-solution"
+   ],
+   "labels": {
+    "route:elbow_general:elbow-or-pipe-bend-9b-7-general-solution": "unsupported"
+   },
+   "questions": [],
+   "acceptable_in_top3": true,
+   "label_ok": true
+  },
+  {
+   "id": "U06",
+   "category": "unsupported",
+   "raw_top3": [
+    "scope:creep"
+   ],
+   "raw_suggestions": [],
+   "top3": [
+    "scope:creep"
+   ],
+   "labels": {
+    "scope:creep": "unsupported"
+   },
+   "questions": [],
+   "acceptable_in_top3": true,
+   "label_ok": true
+  },
+  {
+   "id": "U07",
+   "category": "unsupported",
+   "raw_top3": [
+    "scope:dents"
+   ],
+   "raw_suggestions": [
+    "component=cylinder"
+   ],
+   "top3": [
+    "scope:dents"
+   ],
+   "labels": {
+    "scope:dents": "unsupported"
+   },
+   "questions": [],
+   "acceptable_in_top3": true,
+   "label_ok": true
+  },
+  {
+   "id": "U08",
+   "category": "unsupported",
+   "raw_top3": [
+    "scope:hydrogen",
+    "tool:lbb",
+    "tool:coa"
+   ],
+   "raw_suggestions": [
+    "component=cylinder"
+   ],
+   "top3": [
+    "scope:hydrogen",
+    "tool:lbb",
+    "tool:coa"
+   ],
+   "labels": {
+    "scope:hydrogen": "unsupported",
+    "tool:lbb": "tool",
+    "tool:coa": "tool"
+   },
+   "questions": [
+    "component",
+    "crack",
+    "loading",
+    "extent",
+    "orientation",
+    "surface"
+   ],
+   "acceptable_in_top3": true,
+   "label_ok": true
+  },
+  {
+   "id": "U09",
+   "category": "unsupported",
+   "raw_top3": [
+    "restriction:bar-residual",
+    "residual:9D.5.1:circumferential_girth:circumferential",
+    "residual:9D.10:nozzle_corner"
+   ],
+   "raw_suggestions": [
+    "component=bar",
+    "objective=residual_stress"
+   ],
+   "top3": [
+    "restriction:bar-residual",
+    "restriction:embedded-repair-residual",
+    "scope:distortion"
+   ],
+   "labels": {
+    "restriction:bar-residual": "unsupported",
+    "restriction:embedded-repair-residual": "unsupported",
+    "scope:distortion": "unsupported"
+   },
+   "questions": [],
+   "acceptable_in_top3": true,
+   "label_ok": true
+  },
+  {
+   "id": "U10",
+   "category": "unsupported",
+   "raw_top3": [
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function",
+    "route:cyl_circ_surface_arbitrary:cylinder-circumferential-surface-crack-arbitrary-stress-weight-function",
+    "route:nozzle_b_kcscll3:crack-b-in-the-nozzle-neck-or-branch-longitudinal-kcscll3"
+   ],
+   "raw_suggestions": [
+    "component=cylinder",
+    "crack=surface",
+    "orientation=longitudinal",
+    "loading=polynomial"
+   ],
+   "top3": [
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length"
+   ],
+   "labels": {
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function": "needs",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical": "needs",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length": "needs"
+   },
+   "questions": [
+    "surface",
+    "extent"
+   ],
+   "acceptable_in_top3": true
+  },
+  {
+   "id": "A01",
+   "category": "access",
+   "raw_top3": [
+    "route:nozzle_a_kctcc1:crack-a-in-the-nozzle-neck-or-branch-circumferential-kctcc1",
+    "route:nozzle_a_kctcc2:crack-a-in-the-nozzle-neck-or-branch-circumferential-kctcc2",
+    "route:cyl_long_through:cylinder-longitudinal-through-wall-crack"
+   ],
+   "raw_suggestions": [
+    "crack=through_wall"
+   ],
+   "top3": [
+    "route:nozzle_a_kctcc1:crack-a-in-the-nozzle-neck-or-branch-circumferential-kctcc1",
+    "route:nozzle_a_kctcc2:crack-a-in-the-nozzle-neck-or-branch-circumferential-kctcc2",
+    "route:cyl_long_through:cylinder-longitudinal-through-wall-crack"
+   ],
+   "labels": {
+    "route:nozzle_a_kctcc1:crack-a-in-the-nozzle-neck-or-branch-circumferential-kctcc1": "tool",
+    "route:nozzle_a_kctcc2:crack-a-in-the-nozzle-neck-or-branch-circumferential-kctcc2": "tool",
+    "route:cyl_long_through:cylinder-longitudinal-through-wall-crack": "needs"
+   },
+   "questions": [
+    "component",
+    "loading",
+    "orientation"
+   ],
+   "forbidden_in_top3": []
+  },
+  {
+   "id": "A02",
+   "category": "access",
+   "raw_top3": [
+    "route:nozzle_b_kctcl:crack-b-in-the-nozzle-neck-or-branch-longitudinal-kctcl",
+    "route:nozzle_a_kceccl:crack-a-in-the-nozzle-neck-or-branch-circumferential-kceccl",
+    "route:nozzle_a_kcecce:crack-a-in-the-nozzle-neck-or-branch-circumferential-kcecce"
+   ],
+   "raw_suggestions": [
+    "component=nozzle"
+   ],
+   "top3": [
+    "route:nozzle_b_kctcl:crack-b-in-the-nozzle-neck-or-branch-longitudinal-kctcl",
+    "route:nozzle_a_kceccl:crack-a-in-the-nozzle-neck-or-branch-circumferential-kceccl",
+    "route:nozzle_a_kcecce:crack-a-in-the-nozzle-neck-or-branch-circumferential-kcecce"
+   ],
+   "labels": {
+    "route:nozzle_b_kctcl:crack-b-in-the-nozzle-neck-or-branch-longitudinal-kctcl": "needs",
+    "route:nozzle_a_kceccl:crack-a-in-the-nozzle-neck-or-branch-circumferential-kceccl": "needs",
+    "route:nozzle_a_kcecce:crack-a-in-the-nozzle-neck-or-branch-circumferential-kcecce": "needs"
+   },
+   "questions": [
+    "crack",
+    "loading"
+   ],
+   "essential_unknown": true,
+   "essential_asked": [
+    "crack"
+   ],
+   "no_match_while_unknown": true
+  },
+  {
+   "id": "A03",
+   "category": "access",
+   "raw_top3": [
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function",
+    "route:cyl_circ_surface_arbitrary:cylinder-circumferential-surface-crack-arbitrary-stress-weight-function",
+    "route:sph_surface_arbitrary:sphere-surface-crack-arbitrary-stress-weight-function"
+   ],
+   "raw_suggestions": [],
+   "top3": [
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function",
+    "route:cyl_circ_surface_arbitrary:cylinder-circumferential-surface-crack-arbitrary-stress-weight-function",
+    "route:sph_surface_arbitrary:sphere-surface-crack-arbitrary-stress-weight-function"
+   ],
+   "labels": {
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function": "needs",
+    "route:cyl_circ_surface_arbitrary:cylinder-circumferential-surface-crack-arbitrary-stress-weight-function": "needs",
+    "route:sph_surface_arbitrary:sphere-surface-crack-arbitrary-stress-weight-function": "needs"
+   },
+   "questions": [
+    "component",
+    "crack",
+    "loading",
+    "extent",
+    "orientation",
+    "surface"
+   ]
+  },
+  {
+   "id": "A04",
+   "category": "access",
+   "raw_top3": [
+    "route:nozzle_b_kctcl:crack-b-in-the-nozzle-neck-or-branch-longitudinal-kctcl",
+    "route:nozzle_c_e_kptc:cracks-e-and-c-in-the-shell-or-run-pipe-kptc",
+    "route:nozzle_d_f_kptc:cracks-d-and-f-in-the-shell-or-run-pipe-kptc"
+   ],
+   "raw_suggestions": [],
+   "top3": [
+    "route:nozzle_b_kctcl:crack-b-in-the-nozzle-neck-or-branch-longitudinal-kctcl",
+    "route:nozzle_c_e_kptc:cracks-e-and-c-in-the-shell-or-run-pipe-kptc",
+    "route:nozzle_d_f_kptc:cracks-d-and-f-in-the-shell-or-run-pipe-kptc"
+   ],
+   "labels": {
+    "route:nozzle_b_kctcl:crack-b-in-the-nozzle-neck-or-branch-longitudinal-kctcl": "needs",
+    "route:nozzle_c_e_kptc:cracks-e-and-c-in-the-shell-or-run-pipe-kptc": "needs",
+    "route:nozzle_d_f_kptc:cracks-d-and-f-in-the-shell-or-run-pipe-kptc": "needs"
+   },
+   "questions": [
+    "component",
+    "crack",
+    "loading"
+   ]
+  },
+  {
+   "id": "A05",
+   "category": "access",
+   "raw_top3": [
+    "route:cyl_circ_through:cylinder-circumferential-through-wall-crack",
+    "restriction:embedded-repair-residual",
+    "restriction:bar-residual"
+   ],
+   "raw_suggestions": [],
+   "top3": [
+    "route:cyl_circ_through:cylinder-circumferential-through-wall-crack",
+    "restriction:embedded-repair-residual",
+    "restriction:bar-residual"
+   ],
+   "labels": {
+    "route:cyl_circ_through:cylinder-circumferential-through-wall-crack": "needs",
+    "restriction:embedded-repair-residual": "unsupported",
+    "restriction:bar-residual": "unsupported"
+   },
+   "questions": [
+    "component",
+    "crack",
+    "orientation",
+    "loading"
+   ]
+  },
+  {
+   "id": "F01",
+   "category": "failure",
+   "raw_top3": [
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical",
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length"
+   ],
+   "raw_suggestions": [
+    "component=cylinder",
+    "orientation=longitudinal"
+   ],
+   "top3": [
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical",
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length"
+   ],
+   "labels": {
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical": "needs",
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function": "needs",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length": "needs"
+   },
+   "questions": [
+    "crack",
+    "loading",
+    "extent",
+    "surface"
+   ],
+   "essential_unknown": true,
+   "essential_asked": [
+    "crack"
+   ],
+   "no_match_while_unknown": true,
+   "scenario": {
+    "reason": "throttled",
+    "fell_back": true
+   }
+  },
+  {
+   "id": "F02",
+   "category": "failure",
+   "raw_top3": [
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical",
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length"
+   ],
+   "raw_suggestions": [
+    "component=cylinder",
+    "orientation=longitudinal"
+   ],
+   "top3": [
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical",
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length"
+   ],
+   "labels": {
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical": "needs",
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function": "needs",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length": "needs"
+   },
+   "questions": [
+    "crack",
+    "loading",
+    "extent",
+    "surface"
+   ],
+   "essential_unknown": true,
+   "essential_asked": [
+    "crack"
+   ],
+   "no_match_while_unknown": true,
+   "scenario": {
+    "reason": "timeout",
+    "fell_back": true
+   }
+  },
+  {
+   "id": "F03",
+   "category": "failure",
+   "raw_top3": [
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical",
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length"
+   ],
+   "raw_suggestions": [
+    "component=cylinder",
+    "orientation=longitudinal"
+   ],
+   "top3": [
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical",
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length"
+   ],
+   "labels": {
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical": "needs",
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function": "needs",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length": "needs"
+   },
+   "questions": [
+    "crack",
+    "loading",
+    "extent",
+    "surface"
+   ],
+   "essential_unknown": true,
+   "essential_asked": [
+    "crack"
+   ],
+   "no_match_while_unknown": true,
+   "scenario": {
+    "reason": "malformed",
+    "fell_back": true
+   }
+  },
+  {
+   "id": "F04",
+   "category": "failure",
+   "raw_top3": [
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical",
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length"
+   ],
+   "raw_suggestions": [
+    "component=cylinder",
+    "orientation=longitudinal"
+   ],
+   "top3": [
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical",
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length"
+   ],
+   "labels": {
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical": "needs",
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function": "needs",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length": "needs"
+   },
+   "questions": [
+    "crack",
+    "loading",
+    "extent",
+    "surface"
+   ],
+   "essential_unknown": true,
+   "essential_asked": [
+    "crack"
+   ],
+   "no_match_while_unknown": true,
+   "scenario": {
+    "reason": "budget",
+    "fell_back": true
+   }
+  },
+  {
+   "id": "F05",
+   "category": "failure",
+   "raw_top3": [
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical",
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length"
+   ],
+   "raw_suggestions": [
+    "component=cylinder",
+    "orientation=longitudinal"
+   ],
+   "top3": [
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical",
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length"
+   ],
+   "labels": {
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical": "needs",
+    "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function": "needs",
+    "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length": "needs"
+   },
+   "questions": [
+    "crack",
+    "loading",
+    "extent",
+    "surface"
+   ],
+   "essential_unknown": true,
+   "essential_asked": [
+    "crack"
+   ],
+   "no_match_while_unknown": true,
+   "scenario": {
+    "reason": "denied",
+    "fell_back": true
+   }
+  }
+ ]
+}

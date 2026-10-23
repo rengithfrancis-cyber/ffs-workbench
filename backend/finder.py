@@ -261,7 +261,7 @@ RESTRICTIONS = [
 SCOPE = [
     ('general-metal-loss', 'General or local metal loss (corrosion, erosion, thinning)', 'API 579-1 Parts 4 and 5', 'corrosion erosion thinning metal loss wall loss general local lta'),
     ('pitting', 'Pitting corrosion', 'API 579-1 Part 6', 'pitting pits pit'),
-    ('hydrogen', 'Hydrogen blisters, HIC and SOHIC damage', 'API 579-1 Part 7', 'blister blisters hic sohic hydrogen'),
+    ('hydrogen', 'Hydrogen blisters, HIC and SOHIC damage', 'API 579-1 Part 7', 'blister blisters blistering hic sohic hydrogen'),
     ('distortion', 'Weld misalignment and shell distortion (out-of-roundness, bulges)', 'API 579-1 Part 8', 'misalignment distortion out of roundness bulge peaking'),
     ('creep', 'Components operating in the creep range', 'API 579-1 Part 10', 'creep high temperature'),
     ('fire', 'Fire damage', 'API 579-1 Part 11', 'fire heat damage'),
@@ -477,7 +477,10 @@ def search(query='', facts=None, limit=12):
     group = {('route', 'available'): 0, ('restriction', 'unsupported'): 0, ('tool', 'tool_only'): 1, ('route', 'tool_only'): 2, ('residual', 'available'): 3,
              ('sample', 'sample'): 4, ('example', 'example'): 5, ('route', 'not_implemented'): 6, ('scope', 'out_of_scope'): 7}
     index = {e['id']: i for i, e in enumerate(catalog()['entries'])}
-    rows.sort(key=lambda r: (-r[1], group[(r[0]['kind'], r[0]['status'])], index[r[0]['id']]))
+    # 0.99.29 (evaluation case C02): worked cases (samples, published examples) follow every route, tool, restriction and scope entry the
+    # words found, whatever their scores, so a worked case never hides the route it illustrates; an exact identifier is unaffected.
+    worked = lambda e: exact is None and tokens and e['kind'] in ('sample', 'example')
+    rows.sort(key=lambda r: (bool(worked(r[0])), -r[1], group[(r[0]['kind'], r[0]['status'])], index[r[0]['id']]))
     results = []
     for e, score, missing in rows[:limit]:
         results.append(_result(e, facts, missing, score))
@@ -485,7 +488,7 @@ def search(query='', facts=None, limit=12):
             'suggestions': [s for s in suggested if facts.get(s['facet']) != s['value']], 'conflicts': word_conflicts
             + [{'facet': s['facet'], 'values': [facts[s['facet']], s['value']], 'question': FACETS[s['facet']]['question']}
                for s in suggested if s['facet'] in facts and facts[s['facet']] != s['value']],
-            'questions': _questions(rows, facts), 'total': len(rows), 'results': results,
+            'questions': _questions(rows, facts) or _questions(_consistent_routes(facts), facts), 'total': len(rows), 'results': results,
             'note': 'A match is not an applicability check, a calculation or an engineering acceptance; the start dialog, inputs, applicability, '
                     'calculation and review steps still apply.'}
 
@@ -526,6 +529,20 @@ def _result(e, facts, missing, score):
         r['alternatives'] = [{'id': a, 'title': by[a]['title'], 'destination': by[a]['destination']} for a in e['alternatives']]
     r['label_text'] = LABELS[r['label']]
     return r
+
+
+def _consistent_routes(facts):
+    """0.99.29 (evaluation cases I04, I08): when the words found no route, the questions come from every route consistent with the
+    confirmed facts, so a confirmed fact still leads to the next question; with no confirmed fact there is nothing to narrow."""
+    if not facts:
+        return []
+    rows = []
+    for e in catalog()['entries']:
+        if e['kind'] == 'route':
+            conflicts, missing = _fact_check(e, facts)
+            if not conflicts:
+                rows.append((e, 0, missing))
+    return rows
 
 
 def _questions(rows, facts):

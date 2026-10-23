@@ -388,6 +388,18 @@ class Store:
         with self.connect() as db:
             return self._audit_row(db, actor, action, record_type, record_id, detail)
 
+    def model_usage(self, since, user_id=None, any_user=True):
+        """0.99.29 (EDR-H68): calls and tokens of the finder's model since an ISO time, from its audit entries (counts only; the audit
+        never holds the description). One user's when any_user is False (user_id None: the open local workspace)."""
+        where, args = ["action='finder_model_call'", 'at>=?'], [since]
+        if not any_user:
+            where.append('user_id IS NULL' if user_id is None else 'user_id=?')
+            args += [] if user_id is None else [user_id]
+        with self.connect() as db:
+            rows = db.execute(f'SELECT detail FROM audit_log WHERE {" AND ".join(where)}', args).fetchall()
+        details = [json.loads(r['detail']) for r in rows]
+        return {'calls': len(details), 'tokens': sum(int(d.get('input_tokens') or 0) + int(d.get('output_tokens') or 0) for d in details)}
+
     def _save_audit(self, db, audit, record_type, record_id):
         """The `*_saved` entry of a save, written in the save's own transaction so a record never exists without its author."""
         if audit is not None:

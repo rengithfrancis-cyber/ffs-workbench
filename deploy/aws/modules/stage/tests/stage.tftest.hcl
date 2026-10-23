@@ -120,9 +120,43 @@ run "beta_shape" {
     error_message = "an unpaused stage runs its tasks"
   }
   assert {
+    condition     = length(aws_iam_role_policy.task_finder_model) == 0 && contains([for e in jsondecode(aws_ecs_task_definition.app.container_definitions)[0].environment : "${e.name}=${e.value}"], "FFS_FINDER_MODEL=")
+    error_message = "without a model the finder is search-only and the task has no Bedrock permission"
+  }
+  assert {
     condition     = output.github_environment_variables.COGNITO_DOMAIN == "${aws_cognito_user_pool_domain.main[0].domain}.auth.us-east-2.amazoncognito.com" && output.github_environment_variables.COGNITO_CLIENT_ID == aws_cognito_user_pool_client.alb[0].id
     error_message = "the pipeline is told the exact Cognito domain and client to expect (R-43)"
   }
+}
+
+run "finder_model_scoped_to_named_resources" {
+  command   = apply
+  state_key = "finder"
+  variables {
+    finder_model_id   = "us.anthropic.test-model"
+    finder_model_arns = ["arn:aws:bedrock:us-east-2:123456789012:inference-profile/us.anthropic.test-model", "arn:aws:bedrock:us-east-2::foundation-model/anthropic.test-model"]
+  }
+  assert {
+    condition     = jsondecode(aws_iam_role_policy.task_finder_model[0].policy).Statement[0].Action == ["bedrock:InvokeModel"] && length(jsondecode(aws_iam_role_policy.task_finder_model[0].policy).Statement) == 1
+    error_message = "the task may only invoke the model"
+  }
+  assert {
+    condition     = jsondecode(aws_iam_role_policy.task_finder_model[0].policy).Statement[0].Resource == ["arn:aws:bedrock:us-east-2:123456789012:inference-profile/us.anthropic.test-model", "arn:aws:bedrock:us-east-2::foundation-model/anthropic.test-model"]
+    error_message = "only the named model resources"
+  }
+  assert {
+    condition     = contains([for e in jsondecode(aws_ecs_task_definition.app.container_definitions)[0].environment : "${e.name}=${e.value}"], "FFS_FINDER_MODEL=us.anthropic.test-model")
+    error_message = "the application is told which model to use"
+  }
+}
+
+run "finder_model_needs_exact_resources" {
+  command = plan
+  variables {
+    finder_model_id   = "us.anthropic.test-model"
+    finder_model_arns = ["arn:aws:bedrock:us-east-2::foundation-model/*"]
+  }
+  expect_failures = [var.finder_model_arns]
 }
 
 run "paused_restore_target" {

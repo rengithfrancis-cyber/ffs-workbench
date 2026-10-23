@@ -223,3 +223,27 @@ class ApiTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class EvaluationFindingTests(unittest.TestCase):
+    """0.99.29: corrections found by the search-only run of the draft evaluation set (docs/finder_evaluation_set.json)."""
+
+    def test_worked_cases_follow_the_routes_they_illustrate(self):
+        r = search('Circumferential surface crack on the outside at a pipe girth weld; membrane and bending stresses are known',
+                   {'component': 'cylinder', 'crack': 'surface', 'orientation': 'circumferential', 'surface': 'outside', 'loading': 'membrane_bending'}, limit=50)
+        kinds = [x['kind'] for x in r['results']]
+        self.assertEqual(kinds[0], 'route')
+        first_worked = next(i for i, k in enumerate(kinds) if k in ('sample', 'example'))
+        self.assertFalse({'sample', 'example'} - set(kinds[first_worked:]) and set(kinds[first_worked:]) - {'sample', 'example'})
+        self.assertEqual(search('sample-05')['results'][0]['id'], 'sample:sample-05')        # an exact identifier is unaffected
+
+    def test_a_confirmed_fact_leads_to_a_question_when_the_words_find_no_route(self):
+        for query, facts, first in (('Pipe crack found by ultrasonic testing', {'component': 'cylinder'}, 'crack'),
+                                    ('Need a FAD assessment', {'objective': 'assessment'}, 'component')):
+            questions = [q['facet'] for q in search(query, facts)['questions']]
+            self.assertEqual(questions[0], first, query)
+        self.assertEqual(search('zzqx unknown')['questions'], [])                              # nothing found or confirmed: nothing to narrow
+
+    def test_hydrogen_blistering_is_outside_part_9(self):
+        r = search('Hydrogen blistering in a vessel shell')
+        self.assertEqual(r['results'][0]['id'], 'scope:hydrogen')

@@ -1,6 +1,6 @@
 # Deployment — PostgreSQL, production container, AWS and CI
 
-Application 0.99.28. **Production target chosen by the owner (2026-10-18): AWS**, deployed through beta → gamma → prod stages ([§ AWS](#aws)); the Docker Compose stack
+Application 0.99.29. **Production target chosen by the owner (2026-10-18): AWS**, deployed through beta → gamma → prod stages ([§ AWS](#aws)); the Docker Compose stack
 remains for a single Linux host or a test environment. The application runs in two configurations from the same code:
 
 | | Local workbench (default) | Production |
@@ -28,6 +28,8 @@ Both databases hold identical tables, columns and stored text (EDR-H28); the sam
 | `FFS_WORKERS`, `FFS_PORT` | Image only: server processes (default 2) and port (8787). |
 | `FFS_PDF_BROWSER`, `FFS_PDF_NO_SANDBOX` | Image only: the bundled Chromium for server-side PDF, run without its own sandbox inside the container. |
 | `FFS_WORKSPACE_NAME` | Workspace name shown in the app. |
+| `FFS_FINDER_MODEL` | Optional (0.99.29): the Amazon Bedrock model or inference profile id the assessment finder uses to read descriptions. Empty (the default): the finder is search-only. See [§ Finder description reading](#finder-description-reading-bedrock). |
+| `FFS_FINDER_REGION`, `FFS_FINDER_MONTHLY_TOKENS`, `FFS_FINDER_USER_HOURLY_CALLS`, `FFS_FINDER_CONCURRENCY`, `FFS_FINDER_TIMEOUT_SECONDS`, `FFS_FINDER_MAX_OUTPUT_TOKENS` | Optional limits for that model: region (default `AWS_REGION`), tokens per calendar month across every worker and task (2,000,000), calls per user per hour (30), simultaneous calls per process (4), timeout in seconds (15), output tokens per call (700). |
 
 `GET /api/health` reports version, mode and database kind; `GET /api/ready` answers 200 only when the database answers a query (503 otherwise) and is the probe for load balancers and orchestrators.
 
@@ -204,6 +206,31 @@ source is frozen, beta runs no task (its application would create or migrate tab
    definitions and roles; the log group stays) and delete `ffs-pe-eval`: the Express service, its load balancer and target groups,
    its user pool, the database (its final snapshot is kept), the ECR repository `ffs-pe-eval/workbench`, its alarms, roles and log
    group. The budget alerts and the `ffs-pe-eval-alerts` SNS topic can be kept and pointed at beta's alarms.
+
+### Finder description reading (Bedrock)
+
+Optional and off by default (0.99.29, EDR-H68). With it, **Read my description** in the assessment finder sends the user's description
+to one Bedrock model, which may only propose finder facts: each proposal is shown with the user's own words that support it and
+counts only when the user confirms it; routes, sources and destinations still come from the catalog and the solution guide. Without
+it, or whenever the model refuses, times out, is throttled or the monthly cap is reached, the finder carries on with search, filters
+and questions. Nothing is stored except an audit entry per call (model, prompt version, tokens, latency, outcome; never the words).
+
+Before enabling it in a stage, and only with the owner's approval of the cost:
+
+1. In the AWS account and region, confirm that the chosen model is available to the account (Bedrock console → Model access, or
+   `aws bedrock list-foundation-models`), that it supports the Converse API with tool use, its on-demand price, its quotas and, for a
+   cross-region inference profile, which regions it routes to. The account's plan and the US$200 a month hosting ceiling still
+   apply; budget alerts do not stop spending, the application's monthly token cap does.
+2. Run the evaluation set with the model on disposable data and review the result with the PE evaluation partners:
+   `FFS_FINDER_MODEL=<id> AWS_REGION=<region> python3 scripts/run_finder_evaluation.py --model --out report.json`
+   (needs AWS credentials allowed to invoke the model; the descriptions are the set's own prompts, not customer data).
+3. In the stage's `terraform.tfvars` set `finder_model_id`, `finder_model_arns` (the exact ARNs to invoke: the foundation model, or
+   the inference profile and each foundation model it routes to; wildcards are refused) and, if needed, `finder_monthly_tokens`;
+   `terraform apply`. The task role gains `bedrock:InvokeModel` on those ARNs only. The next pipeline deployment of the stage picks
+   up the new task definition (the deploy action starts from the latest registered revision).
+4. Check in the stage that **Read my description** appears and answers, and that the audit log has a `finder_model_call` entry.
+
+To turn it off, set `finder_model_id = ""` and apply (the permission is removed); the finder is search-only after the next deployment.
 
 ### Rollback
 

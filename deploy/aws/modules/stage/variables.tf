@@ -144,3 +144,29 @@ variable "admin_bootstrap_display_name" {
   type        = string
   default     = "Workspace administrator"
 }
+
+variable "finder_model_id" {
+  description = "Bedrock model or inference profile id for the finder's description reading (0.99.29); empty keeps the finder search-only."
+  type        = string
+  default     = ""
+}
+
+variable "finder_model_arns" {
+  description = "The only resources the task may invoke: the model's ARN, or the inference profile's ARN and the foundation-model ARNs it routes to."
+  type        = list(string)
+  default     = []
+  validation {
+    condition     = var.finder_model_id == "" || length(var.finder_model_arns) > 0
+    error_message = "Name the model resources (finder_model_arns) when finder_model_id is set."
+  }
+  validation {
+    condition     = alltrue([for a in var.finder_model_arns : can(regex("^arn:aws[a-z-]*:bedrock:[a-z0-9-]*:[0-9]*:(foundation-model|inference-profile)/[^*]+$", a))])
+    error_message = "finder_model_arns must be exact Bedrock foundation-model or inference-profile ARNs (no wildcards)."
+  }
+}
+
+variable "finder_monthly_tokens" {
+  description = "Model tokens the finder may use per calendar month across every task; calls stop at the cap and search carries on."
+  type        = number
+  default     = 2000000
+}

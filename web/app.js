@@ -1591,7 +1591,7 @@ function renderIdentity() {
   else host.innerHTML=`<span class="identity-user">Open workspace</span><button type="button" class="link-button" id="first-account">Create the first account</button>`;
   if($('#sign-in'))$('#sign-in').onclick=()=>openSignIn();
   if($('#first-account'))$('#first-account').onclick=()=>{const d=$('#account-dialog');$('#account-error').hidden=true;if(d&&d.showModal)d.showModal();};
-  if($('#sign-out'))$('#sign-out').onclick=async()=>{try{await api('/api/auth/logout',{method:'POST'});}catch{}if(state.session.access==='accounts'){location.reload();return;}state.session.user=null;state.reviewDraft=null;state.commentDraft=null;renderIdentity();status('Signed out');refreshIdentityCards();};
+  if($('#sign-out'))$('#sign-out').onclick=async()=>{try{await api('/api/auth/logout',{method:'POST'});}catch{}if(state.session.access==='accounts'){location.reload();return;}state.session.user=null;state.reviewDraft=null;state.commentDraft=null;state.finder=null;if($('#finder-dialog')?.open)$('#finder-dialog').close();renderIdentity();status('Signed out');refreshIdentityCards();};
 }
 function refreshIdentityCards(){if($('#review-card'))refreshReviewCard();if($('#comments-card'))refreshCommentsCard();if(state.mode==='dev'){state.audit=null;state.users=null;renderDevelopment();}}
 function openSignIn(){const d=$('#signin-dialog');if(!d||!d.showModal||d.open)return;$('#signin-error').hidden=true;$('#signin-password').value='';d.showModal();$('#signin-username').focus();}
@@ -1809,7 +1809,7 @@ let finderTimer=null;
 async function loadFinderCatalog(){if(!state.finderCatalog||state.finderCatalog.error){try{state.finderCatalog=await api('/api/finder');}catch(e){state.finderCatalog={error:e.message,facets:{}};}}}
 function openFinder(query=''){
   if($('#start-dialog').open)$('#start-dialog').close();
-  state.finder={query,facts:{},skipped:[],result:null,error:null,seq:0};
+  state.finder={query,facts:{},skipped:[],result:null,error:null,seq:0,reading:null,rseq:0,model:null};
   renderFinder();$('#finder-dialog').showModal();$('#finder-query').focus();
   loadFinderCatalog().then(()=>{if(!state.finder)return;renderFinder();if(query)findAssessments();});
 }
@@ -1826,8 +1826,20 @@ async function findAssessments(){
   }catch(e){if(state.finder!==f||seq!==f.seq)return;f.result=null;f.error=e.message;}
   renderFinderResults();
 }
-function setFinderFact(facet,value){
+// 0.99.29 (EDR-H68): "Read my description" asks the server's model (backend/finder_model.py) for proposed facts. A proposal is shown with
+// the user's own words that support it and counts only when confirmed; a refusal or failure leaves search, filters and questions as they are.
+async function readDescription(){
+  const f=state.finder;if(!f||f.query.trim().length<3)return;const seq=++f.rseq;
+  f.reading={pending:true};renderFinderResults();
+  let r;
+  try{r=await api('/api/finder/interpret',{method:'POST',body:JSON.stringify({query:f.query,facts:f.facts})});}
+  catch(e){r={available:false,message:`${e.message} Search, filters and questions work as usual.`};}
+  if(state.finder!==f||seq!==f.rseq)return;   // a late reading never replaces a newer description
+  f.reading={...r,query:f.query};renderFinderResults();
+}
+function setFinderFact(facet,value,fromModel=false){
   const f=state.finder;if(value)f.facts[facet]=value;else delete f.facts[facet];
+  if(fromModel&&f.reading?.model)f.model={model:f.reading.model,prompt_version:f.reading.prompt_version};
   f.skipped=f.skipped.filter(k=>k!==facet);f.result=null;   // a changed fact invalidates every result and selection made from the old ones
   renderFinder();findAssessments();
 }
@@ -1836,14 +1848,15 @@ function renderFinder(){
   const sel=k=>{const fc=c?.facets?.[k];if(!fc)return '';return `<div><label for="finder-${k}">${esc(fc.label)}</label><select id="finder-${k}" data-finder-fact="${k}"><option value="">Not known</option>${Object.entries(fc.values).map(([v,t])=>`<option value="${esc(v)}" ${f.facts[k]===v?'selected':''}>${esc(t)}</option>`).join('')}</select></div>`;};
   $('#finder-form').innerHTML=`<div class="eyebrow">ASSESSMENT FINDER</div><h2 id="finder-title">Find the right assessment</h2>
     <p class="plain-note">Describe the flaw and what you need, or enter a solution code (KCSCLE1) or a clause (9.5.2). Words only suggest facts; a fact counts once you confirm it. A match is not an applicability check or an acceptance.</p>
-    <div class="finder-search"><label class="sr-only" for="finder-query">Description, solution or clause</label><input id="finder-query" type="search" maxlength="500" value="${esc(f.query)}" placeholder="e.g. crack near a nozzle, need remaining life" autocomplete="off"></div>
+    <div class="finder-search"><label class="sr-only" for="finder-query">Description, solution or clause</label><input id="finder-query" type="search" maxlength="500" value="${esc(f.query)}" placeholder="e.g. crack near a nozzle, need remaining life" autocomplete="off">${c?.interpretation?.enabled?'<button type="button" class="button" id="finder-read" title="A language model proposes facts from your words; you confirm each one">Read my description</button>':''}</div>
     ${c?.error?`<p class="field-help warn">The finder catalog could not be loaded: ${esc(c.error)}</p>`:''}
     <div class="field-grid finder-facets">${FINDER_FACETS.map(sel).join('')}</div>
     <details class="finder-more" ${FINDER_MORE.some(k=>f.facts[k])?'open':''}><summary>More facts (extent, cracked surface, weld)</summary><div class="field-grid finder-facets">${FINDER_MORE.map(sel).join('')}</div></details>
     <div id="finder-results"></div>
     <div class="dialog-actions"><small class="muted" id="finder-version">${c?.version?`Catalog ${esc(c.version)} · solution guide ${esc(c.guide_version)} · private templates not searched (deferred)`:''}</small><button type="button" class="button" id="finder-close">Close</button></div>`;
   renderFinderResults();
-  $('#finder-query').oninput=e=>{f.query=e.target.value;f.skipped=[];queueFind();};
+  $('#finder-query').oninput=e=>{f.query=e.target.value;f.skipped=[];if(f.reading){f.rseq++;f.reading=null;}queueFind();};
+  if($('#finder-read'))$('#finder-read').onclick=readDescription;
   $('#finder-form').onsubmit=e=>{e.preventDefault();clearTimeout(finderTimer);findAssessments();};
   $('#finder-form').querySelectorAll('[data-finder-fact]').forEach(el=>el.onchange=()=>setFinderFact(el.dataset.finderFact,el.value));
   $('#finder-close').onclick=()=>{$('#finder-dialog').close();};
@@ -1867,9 +1880,15 @@ function renderFinderResults(){
   const f=state.finder,box=$('#finder-results');if(!f||!box)return;const r=f.result;
   if(f.error){box.innerHTML=`<p class="field-help warn" id="finder-error">${esc(f.error)} Ordinary assessment start is unaffected.</p>`;return;}
   if(!r){box.innerHTML=`<p class="plain-note" id="finder-empty">${f.query.trim()||Object.keys(f.facts).length?'Searching…':'Results appear as you type or confirm facts.'}</p>`;return;}
+  const rd=f.reading,proposals=(rd?.proposals||[]).filter(p=>!(p.facet in f.facts));
+  const reading=!rd?'':rd.pending?'<p class="plain-note" id="finder-reading">Reading your description…</p>':!rd.available?`<p class="field-help" id="finder-reading" data-reason="${esc(rd.reason||'')}">${esc(rd.message)}</p>`:
+    `<div class="finder-suggestions finder-reading" id="finder-reading"><span class="muted">Proposed from your words by a language model (${esc(rd.model)}), not yet confirmed:</span> ${proposals.map(p=>`<button type="button" class="template-chip" data-finder-model-confirm="${esc(p.facet)}:${esc(p.value)}" title="From your words: “${esc(p.evidence)}”">${esc(finderFacetLabel(p.facet))}: ${esc(p.label)} <span class="muted">“${esc(p.evidence)}”</span> · confirm</button>`).join(' ')||'<span class="muted">nothing further.</span>'}
+      ${(rd.conflicts||[]).map(x=>`<p class="field-help warn" data-finder-conflict="${esc(x.facet)}">Your description gives more than one ${esc(finderFacetLabel(x.facet).toLowerCase())}: ${x.values.map(v=>esc(finderValue(x.facet,v))).join(' or ')}. ${esc(x.question)}</p>`).join('')}
+      <small class="muted">${esc(rd.note)}</small></div>`;
   const sugg=r.suggestions.length?`<div class="finder-suggestions" id="finder-suggestions"><span class="muted">Suggested by your words, not yet confirmed:</span> ${r.suggestions.map(s=>`<button type="button" class="template-chip" data-finder-confirm="${esc(s.facet)}:${esc(s.value)}">${esc(finderFacetLabel(s.facet))}: ${esc(s.label)} · confirm</button>`).join(' ')}</div>`:'';
   const conflicts=r.conflicts.length?r.conflicts.map(x=>`<p class="field-help warn" data-finder-conflict="${esc(x.facet)}">Conflicting ${esc(finderFacetLabel(x.facet).toLowerCase())}: ${x.values.map(v=>esc(finderValue(x.facet,v))).join(' or ')}. ${esc(x.question)}</p>`).join(''):'';
-  const q=r.questions.find(x=>!f.skipped.includes(x.facet)&&!(x.facet in f.facts));
+  const asked=rd?.question&&!(rd.question.facet in f.facts)&&!f.skipped.includes(rd.question.facet)?rd.question:null;
+  const q=asked||r.questions.find(x=>!f.skipped.includes(x.facet)&&!(x.facet in f.facts));
   const question=q?`<div class="finder-question" id="finder-question" data-facet="${esc(q.facet)}"><b>${esc(q.question)}</b><div class="template-chips">${Object.entries(state.finderCatalog?.facets?.[q.facet]?.values||{}).map(([v,t])=>`<button type="button" class="template-chip" data-finder-answer="${esc(q.facet)}:${esc(v)}">${esc(t)}</button>`).join('')}<button type="button" class="template-chip" data-finder-skip="${esc(q.facet)}">I don't know</button></div></div>`:'';
   const cards=r.results.map(x=>`<article class="finder-result" data-finder-result="${esc(x.id)}" data-label="${esc(x.label)}"><header><span class="chip finder-label-${esc(x.label)}">${esc(x.label_text)}</span><small class="muted">${esc(FINDER_KIND[x.kind]||x.kind)}</small></header>
       <h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p>
@@ -1877,9 +1896,10 @@ function renderFinderResults(){
       ${x.required?.length?`<small>Needs: ${x.required.map(esc).join(' ')}</small>`:''}
       ${x.alternatives?.length?`<div class="finder-alternatives">Supported alternatives: ${x.alternatives.map(a=>a.destination.action==='tool'?`<button type="button" class="link-button" data-finder-tool="${esc(a.destination.tab)}">${esc(a.title)}</button>`:esc(a.title)).join(' · ')}</div>`:''}
       ${finderSources(x)}<div class="method-actions">${finderAction(x)}</div></article>`).join('');
-  box.innerHTML=`${conflicts}${sugg}${question}<p class="muted finder-count" id="finder-count">${r.total} found${r.exact?' · exact identifier':''}${r.total>r.results.length?` · showing ${r.results.length}`:''}</p>
+  box.innerHTML=`${reading}${conflicts}${sugg}${question}<p class="muted finder-count" id="finder-count">${r.total} found${r.exact?' · exact identifier':''}${r.total>r.results.length?` · showing ${r.results.length}`:''}</p>
     <div class="finder-results-list">${cards||'<p class="plain-note">Nothing in the catalog matches. Change the words or the facts, or start an assessment from the description fields.</p>'}</div><p class="field-help">${esc(r.note)}</p>`;
   box.querySelectorAll('[data-finder-confirm],[data-finder-answer]').forEach(b=>b.onclick=()=>{const [k,v]=(b.dataset.finderConfirm||b.dataset.finderAnswer).split(':');setFinderFact(k,v);});
+  box.querySelectorAll('[data-finder-model-confirm]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.finderModelConfirm.split(':');setFinderFact(k,v,true);});
   box.querySelectorAll('[data-finder-skip]').forEach(b=>b.onclick=()=>{f.skipped.push(b.dataset.finderSkip);renderFinderResults();});
   box.querySelectorAll('[data-finder-start]').forEach(b=>b.onclick=()=>startFromFinder(r.results.find(x=>x.id===b.dataset.finderStart),r));
   box.querySelectorAll('[data-finder-tool]').forEach(b=>b.onclick=()=>{$('#finder-dialog').close();openTool(b.dataset.finderTool);});
@@ -1895,7 +1915,7 @@ function startFromFinder(x,r){
   const decl=d.declaration?clone(d.declaration):{...clone(NEW_DECLARATION),...Object.fromEntries(FINDER_DECL.filter(k=>f.facts[k]).map(k=>[k,f.facts[k]]))};
   const confirm=d.declaration?[...(d.confirm||[])]:FINDER_DECL.filter(k=>!f.facts[k]);
   if(decl.component==='nozzle'&&!d.declaration)confirm.push('nozzle_position');
-  Object.assign(st,{decl,chosen:d.route||null,guide:null,finder:{version:r.version,entry:x.id,title:x.title,confirm,confirmed:false}});
+  Object.assign(st,{decl,chosen:d.route||null,guide:null,finder:{version:r.version,entry:x.id,title:x.title,confirm,confirmed:false,model:f.model}});
   normalizeDeclaration(st.decl);renderStart();fetchStartGuide();
 }
 // A calculator tool from the finder: in the open workspace, or a blank calculator session (the pressure method family, no inputs,
@@ -2050,6 +2070,7 @@ async function startNewAssessment(){
     ?'Recommended by the solution guide for the declared component, crack, orientation, surface and loading.'
     :'Chosen from the routes the solution guide offers for the declared component, crack, orientation, surface and loading.'};
   if(s.finder)state.solutionSelection.reason+=` Found with the assessment finder (catalog ${s.finder.version}, ${s.finder.entry}); the facts it did not establish were checked in the start dialog.`;
+  if(s.finder?.model)state.solutionSelection.reason+=` Some facts were proposed from the description by ${s.finder.model.model} (prompt ${s.finder.model.prompt_version}) and confirmed by the user.`;
   if(s.template&&templateById(s.template)){const t=templateById(s.template);applyTemplate(t);state.routeTitle=t.route_title||c.title;}
   Object.assign(state.applicability.declarations,{assessment_level:'level_2',...routeDeclarations()});
   state.tab='assessment';render();savePending();

@@ -67,3 +67,20 @@ variable "app_paused" {
   type        = bool
   default     = false
 }
+
+variable "finder_model_id" {
+  description = "Bedrock model or inference profile id for the finder's description reading; empty (the default) keeps it search-only."
+  type        = string
+  default     = ""
+}
+
+variable "finder_model_arns" {
+  description = "Exact model / inference-profile ARNs the application may invoke (required with finder_model_id)."
+  type        = list(string)
+  default     = []
+}
+
+variable "finder_monthly_tokens" {
+  type    = number
+  default = 2000000
+}

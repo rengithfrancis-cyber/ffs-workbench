@@ -33,10 +33,21 @@ resource "aws_iam_role_policy" "execution_secret" {
   }] })
 }
 
-# The application itself needs no AWS permissions.
+# The application needs no AWS permissions, except to call the finder's model when the stage names one (0.99.29, EDR-H68).
 resource "aws_iam_role" "task" {
   name               = "${local.name}-task"
   assume_role_policy = data.aws_iam_policy_document.ecs_tasks_assume.json
+}
+
+# Only Converse on the named model resources (the foundation model, or an inference profile and the models it routes to); no other
+# Bedrock operation, no agents, knowledge bases or model management. Without finder_model_id the finder is search-only.
+resource "aws_iam_role_policy" "task_finder_model" {
+  count = var.finder_model_id == "" ? 0 : 1
+  name  = "finder-model"
+  role  = aws_iam_role.task.id
+  policy = jsonencode({ Version = "2012-10-17", Statement = [{
+    Effect = "Allow", Action = ["bedrock:InvokeModel"], Resource = var.finder_model_arns
+  }] })
 }
 
 resource "aws_ecs_cluster" "main" {
@@ -75,6 +86,10 @@ resource "aws_ecs_task_definition" "app" {
       { name = "FFS_COOKIE_SECURE", value = "1" },
       { name = "FFS_WORKSPACE_NAME", value = var.workspace_name },
       { name = "FFS_WORKERS", value = "2" },
+      # The finder's model (empty: search-only) and its monthly token cap across every task (backend/finder_model.py).
+      { name = "FFS_FINDER_MODEL", value = var.finder_model_id },
+      { name = "FFS_FINDER_REGION", value = data.aws_region.current.name },
+      { name = "FFS_FINDER_MONTHLY_TOKENS", value = tostring(var.finder_monthly_tokens) },
     ]
     secrets = [{ name = "FFS_DATABASE_PASSWORD", valueFrom = "${aws_db_instance.main.master_user_secret[0].secret_arn}:password::" }]
     logConfiguration = {

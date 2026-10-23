@@ -48,4 +48,7 @@ module "stage" {
   admin_bootstrap_username     = var.admin_bootstrap_username
   admin_bootstrap_display_name = var.admin_bootstrap_display_name
   app_paused                   = var.app_paused
+  finder_model_id              = var.finder_model_id
+  finder_model_arns            = var.finder_model_arns
+  finder_monthly_tokens        = var.finder_monthly_tokens
 }
