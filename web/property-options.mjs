@@ -60,6 +60,10 @@ export function convertAssessmentUnits(inputs, material, profiles, target) {
   return result;
 }
 
+// 0.99.39 (UI-017): the published examples with a property-method preset; no other assessment offers the action.
+export const PROPERTY_PRESET_IDS = ['sample-9-5','demethanizer-cd1-1','demethanizer-cd2-1','demethanizer-ab1-1','demethanizer-ab2-1',
+  'demethanizer-cd1-2','demethanizer-cd2-2','demethanizer-ab1-2','demethanizer-ab2-2'];
+
 export function examplePropertyOptions(id, unitSystem) {
   const source={
     'sample-9-5':{temperature:51,page:'9-17'},

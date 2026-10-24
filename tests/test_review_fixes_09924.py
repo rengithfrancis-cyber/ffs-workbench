@@ -116,7 +116,8 @@ class TemplateAndMonitoringTests(unittest.TestCase):
         kept = templates.build({'name': 'x', 'declaration': DECL, 'calculation': b, 'keep_steps': ['geometry', 'loads', 'material', 'residual']})['calculation']
         self.assertEqual(kept['method_c'], b['method_c'])
         c = a9.body(primary_membrane=27000, primary_bending=600, primary_basis='Old linearisation')
-        t9 = templates.build({'name': 'y', 'declaration': DECL, 'calculation': c, 'keep_steps': ['geometry', 'residual']})['calculation']['annex_9i']
+        # 0.99.38 (UI-007): the declaration must describe the calculation's route — a stress polynomial (KCSCLE2) here
+        t9 = templates.build({'name': 'y', 'declaration': {**DECL, 'loading': 'polynomial'}, 'calculation': c, 'keep_steps': ['geometry', 'residual']})['calculation']['annex_9i']
         self.assertEqual((t9['primary_membrane'], t9['primary_bending'], t9['primary_basis'], t9['material_note']), (None, None, '', ''))
 
     def test_r34_through_wall_monitoring_uses_c(self):

@@ -12,24 +12,24 @@ author; independent closure review is separate. Updated with every package.
 | UI-004 | P1 | Cylinder component check runs on a flat plate with a stand-in radius | U2 | **Fixed** | 0.99.37: refused by the engine without a cylindrical shell (inside radius and pressure in use); the checkbox is unavailable with the reason and an existing block shows a removal action |
 | UI-005 | P1 | Ring methods accept incompatible crack geometry | U3 | **Fixed** | 0.99.38: ring routes only for the 360° circumferential inside toe crack (9B.9.1/9B.9.2); other declarations get a not-implemented row with the reason; the server refuses a contradictory selection (guide-based `selection_record`); sample-16/17 declarations corrected |
 | UI-006 | P1 | Ring pressure methods offered for membrane/bending loading | U3 | **Fixed** | 0.99.38: ring routes take pressure only; membrane/bending, polynomial and force/moment are not offered; the note says ring surface stresses enter the reference stress only |
-| UI-007 | P1 | Template start can undo the user's route selection | U4 | Open | |
-| UI-008 | P1 | Opening an example does not fully clear the previous calculation | U4 | Open | |
-| UI-009 | P1 | New assessment bypasses the unsaved-draft guard | U4 | Open | |
+| UI-007 | P1 | Template start can undo the user's route selection | U4 | **Fixed** | 0.99.39: changing the description or route in the start dialog detaches the template (with a note) instead of re-applying it; the server refuses a template whose declaration does not describe its calculation's route or whose stated route differs |
+| UI-008 | P1 | Opening an example does not fully clear the previous calculation | U4 | **Fixed** | 0.99.39: the example reset also clears hole, arbitrary-stress, tee junction, Method B, growth tool and the cached relevance/input checks; Example 9.5 after a hole route runs KCSCLE1 |
+| UI-009 | P1 | New assessment bypasses the unsaved-draft guard | U4 | **Fixed** | 0.99.39: every New-assessment entry asks before discarding a dirty saved draft as well as a pending one; Cancel keeps the edits |
 | UI-010 | P2 | Hole bore-surface vs corner cracks mapped wrongly | U3 | **Fixed** | 0.99.38: surface crack in the bore → KPHSC1, corner crack at the hole → KPHSC2; the corner label no longer says nozzle; sample-33 declaration corrected |
 | UI-011 | P2 | Nozzle/tee lists call integrated methods TOOL ONLY | U3 | **Fixed** | 0.99.38: every 9B.8.3 / 9B.12.2 listed method is an assessment route (9B.14 families via the arbitrary-stress route, KCTCC1/2 via the circumferential through-wall route); no tool-only rows |
 | UI-012 | P2 | Circumferential through-wall force/moment not offered | U3 | **Fixed** | 0.99.38: circumferential through-wall offers force and moment (zero pressure allowed); longitudinal force/moment still refused with its reason |
 | UI-013 | P2 | Nozzle/tee lists ignore extent and location-implied orientation | U3 | **Fixed** | 0.99.38: listed methods filtered by the extent their shape implies and the orientation their code fixes; nozzle A/B and tee attachments set the orientation; a filtered-out list explains what the declaration needs |
 | UI-014 | P2 | Residual menus expose server-refused combinations | U3 | **Fixed** | 0.99.38: `annex_9d_choices` derives the allowed weld/shell/direction/fit from the server guard itself and reaches the form through /api/input-relevance; refused options disabled, a saved refused value flagged; ring/fillet start-dialog joint is the tee |
-| UI-015 | P2 | FAD selector shows Table 9.3 while state holds published_example | U5 | Open | |
-| UI-016 | P2 | Annex 9I retained hidden after a route change | U4 | Open | |
-| UI-017 | P2 | Generic assessments offer the example property preset | U5 | Open | |
-| UI-018 | P2 | Eq. 9.23 selectable with an incompatible cut-off or Method B | U5 | Open | |
-| UI-019 | P2 | Walker exponent not exposed or serialized | U5 | Open | |
+| UI-015 | P2 | FAD selector shows Table 9.3 while state holds published_example | U5 | **Fixed** | 0.99.39: published-example ξ only on an unchanged published example; every other route defaults to Table 9.3; a stored mode the route cannot offer is not left behind a different displayed option |
+| UI-016 | P2 | Annex 9I retained hidden after a route change | U4 | **Fixed** | 0.99.39: an Annex 9I block retained on an unsupported route is shown as a conflict with a removal action |
+| UI-017 | P2 | Generic assessments offer the example property preset | U5 | **Fixed** | 0.99.39: the property-method preset appears only for the nine published examples that have one |
+| UI-018 | P2 | Eq. 9.23 selectable with an incompatible cut-off or Method B | U5 | **Fixed** | 0.99.39: Eq. 9.23 disabled (with the reason) unless Lr,max = 1.0 with no redundancy extension or Method B; a stored Eq. 9.23 in conflict offers a one-click change to Eq. 9.22 |
+| UI-019 | P2 | Walker exponent not exposed or serialized | U5 | **Fixed** | 0.99.39: Walker exponent shown for the Walker law, serialized and restored; a non-default m changes the computed life |
 | UI-020 | P2 | Busy state re-enables deliberately disabled controls | U5 | **Fixed** | 0.99.37 (needed by UI-003's locked fields): busy is an extra lock that releases only what it locked |
 | UI-021 | P2 | Library E claimed applied but not used | U1 | **Fixed** | 0.99.37: explicit mapping to methods that take E at the assessment temperature; a test-temperature E is never overwritten; each claimed value compared |
-| UI-022 | P2 | Outside reproduction drafts offer a refused Save as template | U5 | Open | |
-| UI-023 | P2 | Template fetch failure shown as "0 saved" | U5 | Open | |
-| UI-024 | P2 | Changed sample route keeps the sample guidance | U4 | Partly | 0.99.37 detaches it on a unit change; route/start-from changes in U4 |
+| UI-022 | P2 | Outside reproduction drafts offer a refused Save as template | U5 | **Fixed** | 0.99.39: drafts copied from the outside-surface report reproductions show why they cannot be templates instead of the action |
+| UI-023 | P2 | Template fetch failure shown as "0 saved" | U5 | **Fixed** | 0.99.39: loading, empty, failed and not-refreshed template states are distinct, with a retry; the start dialog says when templates could not be loaded |
+| UI-024 | P2 | Changed sample route keeps the sample guidance | U4 | **Fixed** | 0.99.37 detaches on a unit change; 0.99.39 detaches a worked sample (or template) when its description or route changes, with a note |
 | UI-025 | P2 | Finder offers remaining life for routes that refuse it | U3 | **Fixed** | 0.99.38: objectives stated per route by the guide (remaining life on surface cracks in cylinders, plates, spheres, at holes and the arbitrary families); a test runs every worked sample with remaining life to confirm |
 | UI-026 | P2 | Ordinary words treated as exact internal IDs | U3 | **Fixed** | 0.99.38: a tool tab is exact only as `tool:<id>`; "ring" returns the ring routes, ring + remaining life returns none (correctly unsupported) |
 | IA-01 | — | Production navigation: one New assessment, Learn, Reference, Tools | U6 | Open | |

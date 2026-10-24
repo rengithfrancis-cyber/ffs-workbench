@@ -57,9 +57,15 @@ def build(body, created_by=None):
     if ROUTES[calc['example_id']].get('surface') == 'outside' and not ROUTES[calc['example_id']].get('generic'):
         raise ValueError('An outside-surface report reproduction cannot be a template; start from its published example instead.')
     calc = to_family(calc)
-    route, route_title = body.get('route') or '', body.get('route_title') or ''
-    if not route:
-        route, route_title = matching_route(body['declaration'], calc)
+    # 0.99.38 (UI-007, EDR-H79): the declaration must describe the calculation's route. The route is derived from the two, never taken on trust;
+    # a stated route that differs, or a complete calculation no declared route matches, is refused.
+    route, route_title = matching_route(body['declaration'], calc)
+    if body.get('route') and route and body['route'] != route:
+        raise ValueError(f'The template\'s route "{body["route"]}" is not the route its calculation follows for the declared flaw ("{route}"); '
+                         'save the template again from the assessment.')
+    if not route and calculation_routable(calc):
+        raise ValueError('The declared flaw does not describe the route this calculation follows; update the flaw description (start dialog) '
+                         'so it matches the method before saving the template.')
     keep = list(dict.fromkeys(body.get('keep_steps') or []))
     basis = {k: v for k, v in (body.get('basis') or {}).items() if k != 'procedure' and isinstance(v, str)} if 'basis' in keep else {}
     for k in ('equipment_tag',):        # an equipment tag belongs to one assessment, never to a template
@@ -81,6 +87,15 @@ def to_family(calc):
     if (calc.get('fad') or {}).get('interaction_mode') == 'published_example':
         calc['fad']['interaction_mode'] = 'table_9_3'
     return calc
+
+
+def calculation_routable(calc):
+    from .ffs.models import CalculationRequest
+    try:
+        CalculationRequest.model_validate(calc)
+        return True
+    except Exception:  # noqa: BLE001 — an incomplete calculation is kept with its declaration; the start dialog offers the guide's routes
+        return False
 
 
 def matching_route(declaration, calc):

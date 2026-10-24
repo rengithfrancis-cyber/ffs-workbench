@@ -153,7 +153,7 @@ class SelectionTests(unittest.TestCase):
 class TemplateAndReportTests(unittest.TestCase):
     def test_r24_unkept_nested_loads_are_cleared(self):
         decl = {'component': 'plate', 'crack': 'surface', 'orientation': 'longitudinal', 'extent': 'finite', 'surface': 'inside',
-                'loading': 'arbitrary', 'joint': 'none'}
+                'loading': 'polynomial', 'joint': 'none'}   # 0.99.38 (UI-007): a declared loading the guide knows
         t = templates.build({'name': 'No loads', 'declaration': decl, 'calculation': arb.body('plate_semi'), 'keep_steps': ['geometry', 'material', 'residual']})
         pts = t['calculation']['arbitrary']['stress_points']
         self.assertEqual(pts, [[None, None]]*4)

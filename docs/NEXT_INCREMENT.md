@@ -16,7 +16,9 @@
 
 **UI remediation (owner request, 24 October 2026):** fix every finding of [Codex's UI review](CODEX_UI_APPLICABILITY_REVIEW_09931.md) per [the plan](CLAUDE_UI_REMEDIATION_PLAN.md); status in [UI_REMEDIATION_STATUS.md](UI_REMEDIATION_STATUS.md).
 
-**Latest frozen implementation — 0.99.38:** UI package U3, capability contract: ring, hole, nozzle/tee, circumferential force/moment, residual choices and finder objectives/search agree with the engines and the server ([UI_U3_09938_INCREMENT.md](UI_U3_09938_INCREMENT.md), EDR-H78); guide 1.4.0, engine 0.65.0, inventory 2.0.34. Next: U4 atomic transitions.
+**Latest frozen implementation — 0.99.39:** UI packages U4/U5: atomic transitions (template/sample detachment, complete example reset, unsaved-draft guard, Annex 9I conflict, server template validation) and controls equal to requests (FAD default, preset, Eq. 9.23, Walker m, outside reproduction templates, template list states) ([UI_U4_U5_09939_INCREMENT.md](UI_U4_U5_09939_INCREMENT.md), EDR-H79/H80); inventory 2.0.35. Every P1/P2 finding fixed; next: U6 navigation (IA-01/IA-02).
+
+**0.99.38:** UI package U3, capability contract: ring, hole, nozzle/tee, circumferential force/moment, residual choices and finder objectives/search agree with the engines and the server ([UI_U3_09938_INCREMENT.md](UI_U3_09938_INCREMENT.md), EDR-H78); guide 1.4.0, engine 0.65.0, inventory 2.0.34. Next: U4 atomic transitions.
 
 **0.99.37:** UI packages U1/U2: physical quantities preserved across unit changes (every provider and nested block), samples locked to their units, explicit library E mapping, load cases bound to the route's own loads or refused, the cylinder component check only on a cylinder, busy state no longer re-enables locked controls ([UI_U1_U2_09937_INCREMENT.md](UI_U1_U2_09937_INCREMENT.md), EDR-H76/H77); engine 0.64.0, inventory 2.0.33. Next: U3 capability mapping.
 
