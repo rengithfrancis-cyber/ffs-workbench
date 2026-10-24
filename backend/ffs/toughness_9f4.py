@@ -15,7 +15,7 @@ from .properties import TABLE_9F_2, k_from_j
 from .t0_shifts import adjust_t0
 from .toughness_9f import charpy_tref
 
-ESTIMATION_VERSION = '1.0.0'
+ESTIMATION_VERSION = '1.1.0'   # 1.1.0 (0.99.33): errata 23-879 items 17-19 (truncation reference, beta note, post-1990 J = 100)
 XI_TRUNCATION = {'unknown': (110.0, 100.0), 'qualified': (220.0, 200.0)}      # 9F.4.2.1(e): MPa√m, ksi√in
 GUIDANCE = {
     '9F.4.1': 'Toughness for an FFS assessment should come from tests on the material of interest (9F.3.3); when heat-specific data are not '
@@ -24,8 +24,9 @@ GUIDANCE = {
                 'T − T_ref (Figure 9F.2); the ASME XI RT_NDT is the greater of the drop-weight NDT and the Charpy temperature for 0.89 mm '
                 '(35 mils) lateral expansion and 68 J (50 ft·lb) minus 33 °C (60 °F); K_IC is the lower envelope of quasi-static data and K_IR '
                 'of static, dynamic and arrest data (Figure 9F.3); validated also for carbon-steel plates and weldments and several 2.25Cr-1Mo '
-                'heats; the curves are truncated at 110 MPa√m (100 ksi√in) for unknown chemistry or 220 MPa√m (200 ksi√in) for low-sulfur '
-                'carbon steel, X̄-controlled 1.25Cr-0.5Mo (X̄ ≤ 12) or J-controlled 2.25Cr-1Mo (J ≤ 120) unless data show a higher shelf.',
+                'heats; the curves are truncated in accordance with 9F.4.4.2(b) unless data show a higher shelf (errata 23-879 item 17): '
+                '110 MPa√m (100 ksi√in) for unknown chemistry, 220 MPa√m (200 ksi√in) for low-sulfur carbon steel, 1.25Cr-0.5Mo with X̄ ≤ 15 '
+                'or 2.25Cr-1Mo with J ≤ 150.',
     '9F.4.3.1': 'The Master Curve models the lower shelf and transition of ferritic steels: scatter follows one characteristic distribution '
                 '(three-parameter Weibull, slope four) and the curve shape is the same for all ferritic steels, only its position on the '
                 'temperature axis differs; standardised in ASTM E1921; service degradation is represented by shifting the curve to higher '
@@ -217,8 +218,8 @@ def upper_shelf_block(spec, si):
     if spec.option == 'B':
         k = {('unknown', True): 110.0, ('unknown', False): 100.0, ('qualified', True): 220.0, ('qualified', False): 200.0}[(spec.chemistry, si)]
         return {'option': 'B', 'chemistry': spec.chemistry, 'k_us': k, 'k_unit': 'MPa√m' if si else 'ksi√in', 'equations': ['9F.92' if spec.chemistry == 'qualified' else '9F.91'],
-                'notes': ['9F.4.4.2 Option B: 9F.91 for unknown chemistry; 9F.92 for low-sulfur carbon steel, 1.25Cr-0.5Mo with X̄ ≤ 15 or 2.25Cr-1Mo with J ≤ 150 '
-                          '(note the 9F.4.2.1(e) limits are X̄ ≤ 12 and J ≤ 120; both printed limits are recorded, EDR-C127).']}
+                'notes': ['9F.4.4.2 Option B: 9F.91 for unknown chemistry; 9F.92 for low-sulfur carbon steel, 1.25Cr-0.5Mo with X̄ ≤ 15 or 2.25Cr-1Mo with J ≤ 150. '
+                          'Errata 23-879 item 17 makes 9F.4.2.1(e) refer here, retiring its X̄ ≤ 12 / J ≤ 120 limits (EDR-C127, EDR-H72).']}
     j1, eq, factor = j1mm(spec.cv_upper_shelf, spec.correlation, si)
     jcrit = 0.7*j1
     k = k_from_j(jcrit, spec.modulus, spec.poisson, si)

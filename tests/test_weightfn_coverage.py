@@ -107,7 +107,7 @@ class CrackFrontTests(unittest.TestCase):
             r = client.post('/api/weight-function', json={**BASE, 'stress_points': UNIFORM, 'crack_front_angle': 45})
             self.assertEqual(r.status_code, 200, r.text)
             self.assertEqual(r.json()['crack_front']['status'], 'diagnostic_not_in_fad')
-            self.assertEqual(client.get('/api/development').json()['versions']['weight_function_calculator'], '1.3.0')
+            self.assertEqual(client.get('/api/development').json()['versions']['weight_function_calculator'], '1.4.0')
 
 
 if __name__ == '__main__':

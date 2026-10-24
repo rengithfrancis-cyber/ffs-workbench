@@ -80,13 +80,13 @@ def charpy_t28(spec, si):
     else:
         if not spec.cv > lower:
             raise ValueError('The average Charpy energy is at or below the lower shelf; Option B cannot estimate the reference temperature.')
-        # Printed condition "β = 0.25 if CV ≥ T28" compares energy with temperature; it is read as CV ≥ 28 J (20 ft-lb),
-        # which is equivalent to TCV ≥ T28 for the monotonic tanh model and keeps the extrapolation conservative.
+        # The 2021 printing compared energy with temperature ("CV ≥ T28"); errata 23-879 item 18 corrects it to CV ≥ 28 J (20 ft-lb),
+        # the reading this code already applied (EDR-A06).
         beta = 0.5 if beta_known else (0.25 if spec.cv >= target else 1.0)
         t_ref = spec.cv_temperature - beta*c*math.log((spec.cv-lower)*(upper-target)/((target-lower)*(upper-spec.cv)))
         equations.append('9F.70' if si else '9F.71')
         notes.append(f'β = {beta:g} ' + ('(C known from a tanh fit).' if beta_known else
-                     '(printed condition read as CV ≥ 28 J / 20 ft-lb, i.e. TCV ≥ T28; recorded interpretation).'))
+                     '(CV ≥ 28 J / 20 ft-lb, as corrected by errata 23-879 item 18).'))
     if spec.cv < (13.5 if si else 10.0):
         notes.append('CVN energy below 13.5 J (10 ft-lb): the source warns the reference-temperature estimate may be inaccurate.')
     if upper > (200.0 if si else 147.0):

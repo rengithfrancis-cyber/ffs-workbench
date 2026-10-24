@@ -25,7 +25,7 @@ test('workbook options: ASME XI toughness with Tref from the exemption curve and
   // sub-size Charpy helper
   await page.locator('#ss-cv').fill('30');await page.locator('#ss-tt').fill('60');await page.locator('#ss-t').fill('0.125');
   await page.locator('#ss-run').click();
-  await expect(page.locator('#ss-result')).toContainText('open source question');
+  await expect(page.locator('#ss-result')).toContainText('Tshift 63.8907 °F');await expect(page.locator('#ss-result')).toContainText('EDR-D14');   // errata 23-879 item 16 sign (0.99.33)
   await runCurrent(page);
   const saved=await saveSnapshot(page,'Workbook ASME XI');
   expect(saved.result.material.curve).toBe('KIR');

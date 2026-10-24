@@ -12,7 +12,7 @@ import math
 
 from .toughness_9f import D_EXEMPTION, C_TANH, CV_DEFAULT, asme_viii_toughness, charpy_tref, cv_lower, cv_upper, subsize_charpy
 
-CHARPY_VERSION = '1.0.0'
+CHARPY_VERSION = '1.1.0'   # 1.1.0 (0.99.33): errata 23-879 item 16, the 9F.3/9F.4 sign
 PIPELINE_CA = {'1/4': 22.0, '1/3': 28.0, '1/2': 36.0, '2/3': 41.0, 'full': 50.0}      # 9F.2.2(c) STEP 1 table
 PIPELINE_CB = {'1/4': 19.0, '1/3': 24.0, '1/2': 30.0, '2/3': 32.0, 'full': 33.0}
 MINIMUM_OF_THREE = [(3, 5, 1), (6, 10, 2), (11, 15, 3), (16, 20, 4), (21, 25, 5), (26, 30, 6)]   # Table 9F.1: n-th lowest value

@@ -49,7 +49,8 @@ def asme_viii_toughness(temperature, curve, sigma_msys, rate, si):
 
 
 def subsize_charpy(cv_ss, tt_ss, t_ss, si):
-    """9F.1–9F.4 as printed: C_V-std = C_V-ss·(t_std/t_ss); TT_std = TT_ss + T_shift with T_shift from 9F.3/9F.4."""
+    """9F.1–9F.4: C_V-std = C_V-ss·(t_std/t_ss); TT_std = TT_ss + T_shift with T_shift from 9F.3/9F.4 as corrected by errata 23-879
+    item 16 (leading minus sign, 0.99.33): the shift is positive for a sub-size specimen. The errata does not change Eq. 9F.1."""
     t_std = 10.0 if si else 10/25.4
     if not 0 < t_ss <= t_std:
         raise ValueError('9F.1 applies to a sub-size specimen thinner than the 10 mm standard specimen.')
@@ -58,8 +59,10 @@ def subsize_charpy(cv_ss, tt_ss, t_ss, si):
     inner = 2*ratio**0.25 - 1
     if inner <= 0:
         raise ValueError('9F.3/9F.4 is undefined for this specimen thickness (2(t_ss/10 mm)^0.25 − 1 ≤ 0).')
-    shift = (51.4 if si else 92.52)*math.log(inner)
+    shift = -(51.4 if si else 92.52)*math.log(inner)
     return {'cv_std': cv_std, 't_std': t_std, 't_shift': shift, 'tt_std': tt_ss + shift,
             'equations': ['9F.1', '9F.2', '9F.3' if si else '9F.4'],
-            'caution': ('As printed, 9F.3/9F.4 give a negative shift for a sub-size specimen, so TT_std < TT_ss; 9F.2.2(a)(2) states the '
-                        'full-size transition is at a higher temperature. The sign is an open source question (EDR-D13); confirm before use.')}
+            'source': 'Eqs. 9F.3/9F.4 as corrected by errata 23-879 item 16 (2023): leading minus sign',
+            'caution': ('With the errata sign the full-size transition is at a higher temperature than the sub-size one (TT_std > TT_ss), '
+                        'as 9F.2.2(a)(2) states. Eq. 9F.1 (energy scaled by t_std/t_ss) is unchanged by the errata; the owner workbook\'s '
+                        'inverse energy ratio remains an open decision (EDR-D14).')}

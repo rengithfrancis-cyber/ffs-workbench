@@ -139,7 +139,7 @@ class ClosedFormWeightFunctionTests(unittest.TestCase):
         k = plate_closed_form_coefficients(a, c, t)
         at, ac = 0.4, 0.4
         q = 1 + 1.464*ac**1.65
-        b0, b1, b2 = 1.10190 - 0.019863*ac - 0.043588*ac**2, 4.32489 - 14.9372*ac + 19.4389*ac**2 - 8.52318*ac**3, -3.03329 + 9.96083*ac - 12.582*ac**2 + 5.52318*ac**3
+        b0, b1, b2 = 1.10190 - 0.019863*ac - 0.043588*ac**2, 4.32489 - 14.9372*ac + 19.4389*ac**2 - 8.52318*ac**3, -3.03329 + 9.96083*ac - 12.582*ac**2 + 5.3462*ac**3     # 9B.56, errata 23-879 item 7
         y0 = b0 + b1*at**2 + b2*at**4
         a0, a1, a2 = 0.456128 - 0.114206*ac - 0.046523*ac**2, 3.022 - 10.8679*ac + 14.94*ac**2 - 6.8537*ac**3, -2.28655 + 7.88771*ac - 11.0675*ac**2 + 5.16354*ac**3
         y1 = a0 + a1*at**2 + a2*at**4
@@ -147,7 +147,7 @@ class ClosedFormWeightFunctionTests(unittest.TestCase):
         self.assertAlmostEqual(k['deepest']['m1'], m1, places=12); self.assertEqual(k['deepest']['m2'], 3.0)
         self.assertAlmostEqual(k['deepest']['m3'], 2*(math.pi/math.sqrt(2*q)*y0 - m1 - 4), places=12)
         f0 = (1.14326 + 0.0175996*at + 0.501001*at**2)*ac**(0.458320 - 0.102985*at - 0.398175*at**2)
-        f1 = (0.976770 - 0.131975*at - 0.484875*at**2)*ac**(0.448863 - 0.173295*at - 0.267775*at**2)
+        f1 = (0.976770 - 0.131975*at + 0.484875*at**2)*ac**(0.448863 - 0.173295*at - 0.267775*at**2)
         n1 = math.pi/math.sqrt(4*q)*(30*f1 - 18*f0) - 8
         n2 = math.pi/math.sqrt(4*q)*(60*f0 - 90*f1) + 15
         self.assertAlmostEqual(k['surface']['m1'], n1, places=12); self.assertAlmostEqual(k['surface']['m2'], n2, places=12)

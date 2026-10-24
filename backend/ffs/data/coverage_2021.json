@@ -1,8 +1,8 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "2.0.28",
-  "application_version": "0.99.31",
-  "engine_version": "0.61.0",
+  "version": "2.0.29",
+  "application_version": "0.99.33",
+  "engine_version": "0.62.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
     "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
@@ -51813,7 +51813,7 @@
       "work_package": "9F-MATERIALS",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "(a) stated, (b) as printed with the EDR-D13 sign question open, (c) the pipeline correlation in ft·lb, in and °F with the lower-shelf condition read as recorded in EDR-C126.",
+      "remaining": "(a) stated, (b) with the 9F.3/9F.4 sign of errata 23-879 item 16 (0.99.33; Eq. 9F.1 unchanged, EDR-D14 open), (c) the pipeline correlation in ft·lb, in and °F with the lower-shelf condition read as recorded in EDR-C126.",
       "implementation_files": [
         "backend/ffs/charpy_9f.py",
         "backend/ffs/toughness_9f.py",
@@ -51829,10 +51829,10 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_annex9f1_coverage.py::SubsizeTests::test_plate_corrections_as_printed",
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_plate_corrections_with_the_errata_sign",
         "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_steps_1_to_6_by_hand",
         "tests/test_annex9f1_coverage.py::SubsizeTests::test_pipeline_procedure_derives_the_missing_quantities",
-        "tests/test_workbook_options.py::ToughnessTests::test_subsize_as_printed_with_the_open_question"
+        "tests/test_workbook_options.py::ToughnessTests::test_subsize_with_the_errata_sign"
       ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
@@ -51853,7 +51853,7 @@
       "work_package": "9F-MATERIALS",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "remaining": "9F.3/9F.4 carry the errata 23-879 item 16 sign (0.99.33); independent review of the forms against the rendered pages; nothing here evaluates acceptance.",
       "implementation_files": [
         "backend/ffs/charpy_9f.py",
         "backend/ffs/toughness_9f.py",
@@ -51870,8 +51870,9 @@
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_annex9f1_coverage.py::SubsizeTests::test_plate_corrections_as_printed",
-        "tests/test_workbook_options.py::ToughnessTests::test_subsize_as_printed_with_the_open_question"
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_plate_corrections_with_the_errata_sign",
+        "tests/test_workbook_options.py::ToughnessTests::test_subsize_with_the_errata_sign",
+        "tests/test_errata_09933.py::Errata23879Tests::test_subsize_shift_is_positive"
       ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
@@ -51892,7 +51893,7 @@
       "work_package": "9F-MATERIALS",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "remaining": "9F.3/9F.4 carry the errata 23-879 item 16 sign (0.99.33); independent review of the forms against the rendered pages; nothing here evaluates acceptance.",
       "implementation_files": [
         "backend/ffs/charpy_9f.py",
         "backend/ffs/toughness_9f.py",
@@ -51909,8 +51910,9 @@
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_annex9f1_coverage.py::SubsizeTests::test_plate_corrections_as_printed",
-        "tests/test_workbook_options.py::ToughnessTests::test_subsize_as_printed_with_the_open_question"
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_plate_corrections_with_the_errata_sign",
+        "tests/test_workbook_options.py::ToughnessTests::test_subsize_with_the_errata_sign",
+        "tests/test_errata_09933.py::Errata23879Tests::test_subsize_shift_is_positive"
       ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
@@ -51972,7 +51974,7 @@
       "work_package": "9F-MATERIALS",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "remaining": "9F.3/9F.4 carry the errata 23-879 item 16 sign (0.99.33); independent review of the forms against the rendered pages; nothing here evaluates acceptance.",
       "implementation_files": [
         "backend/ffs/charpy_9f.py",
         "backend/ffs/toughness_9f.py",
@@ -51989,8 +51991,9 @@
       "definition_status": "standalone_label_located",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_annex9f1_coverage.py::SubsizeTests::test_plate_corrections_as_printed",
-        "tests/test_workbook_options.py::ToughnessTests::test_subsize_as_printed_with_the_open_question"
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_plate_corrections_with_the_errata_sign",
+        "tests/test_workbook_options.py::ToughnessTests::test_subsize_with_the_errata_sign",
+        "tests/test_errata_09933.py::Errata23879Tests::test_subsize_shift_is_positive"
       ],
       "dependencies": [
         "SOURCE-QUALIFICATION",
@@ -52011,7 +52014,7 @@
       "work_package": "9F-MATERIALS",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Independent review of the printed forms against the rendered pages; nothing here evaluates acceptance.",
+      "remaining": "9F.3/9F.4 carry the errata 23-879 item 16 sign (0.99.33); independent review of the forms against the rendered pages; nothing here evaluates acceptance.",
       "implementation_files": [
         "backend/ffs/charpy_9f.py",
         "backend/ffs/toughness_9f.py",
@@ -52028,8 +52031,9 @@
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_annex9f1_coverage.py::SubsizeTests::test_plate_corrections_as_printed",
-        "tests/test_workbook_options.py::ToughnessTests::test_subsize_as_printed_with_the_open_question"
+        "tests/test_annex9f1_coverage.py::SubsizeTests::test_plate_corrections_with_the_errata_sign",
+        "tests/test_workbook_options.py::ToughnessTests::test_subsize_with_the_errata_sign",
+        "tests/test_errata_09933.py::Errata23879Tests::test_subsize_shift_is_positive"
       ],
       "dependencies": [
         "SOURCE-QUALIFICATION",

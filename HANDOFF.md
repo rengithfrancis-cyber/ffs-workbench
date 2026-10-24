@@ -2,6 +2,12 @@
 
 Short handoff for continuing in a cloud session. The authoritative history is [docs/NEXT_INCREMENT.md](docs/NEXT_INCREMENT.md); read [CLAUDE.md](CLAUDE.md) and [AGENTS.md](AGENTS.md) first.
 
+> **Ownership, 24 October 2026 (owner's answer):** the **local session** is the single implementation owner from here on; the cloud
+> session that delivered 0.99.32 has stopped. A future cloud session must not implement unless the owner hands this note back to it;
+> fetch `main` first and read the latest NEXT_INCREMENT entry. Current work: the partial-entries plan
+> ([docs/CLAUDE_PARTIAL_COMPLETION_PLAN.md](docs/CLAUDE_PARTIAL_COMPLETION_PLAN.md)) after 0.99.33 (official errata), then the UI
+> remediation plan ([docs/CLAUDE_UI_REMEDIATION_PLAN.md](docs/CLAUDE_UI_REMEDIATION_PLAN.md)).
+
 ## Roles (still in force)
 
 - Claude is the temporary **single implementation owner** (AGENTS.md active exception). Codex does independent reviews and the AWS operations; it does not edit implementation files.

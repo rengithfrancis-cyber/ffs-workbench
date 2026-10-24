@@ -47,7 +47,7 @@ class EquationTests(unittest.TestCase):
     def test_temper_embrittlement_correlations(self):
         self.assertAlmostEqual(x_bar(0.01, 0.002, 0.01, 0.01), (0.1 + 0.01 + 0.04 + 0.01)*100, places=12)
         self.assertAlmostEqual(j_factor(0.5, 0.25, 0.01, 0.005), 0.75*0.015*10000, places=12)
-        self.assertEqual(J_VINTAGE, {'post_1990': 50.0, '1975_1990': 146.0, 'pre_1975': 230.0})
+        self.assertEqual(J_VINTAGE, {'post_1990': 100.0, '1975_1990': 146.0, 'pre_1975': 230.0})   # post-1990: errata 23-879 item 19
         for x in (10, 15, 23, 35):
             self.assertAlmostEqual(c_to_f(fatt_125cr(x, True)), fatt_125cr(x, False), delta=0.05)
         for j in (40, 50, 100, 146, 229, 300):

@@ -24,7 +24,7 @@ from .plate import g_infinite, plate_reference, width_factor
 from .sphere import mt_sphere, table_9b_18, table_9b_19_20
 from .through_wall import folias_mt
 
-CALCULATOR_VERSION = '1.3.0'   # 1.3.0 (0.98.12): K at any crack-front angle φ by 9B.14.4/9B.14.5(c) (Eqs. 9B.281–9B.300, EDR-C123); 1.2.0 (0.98.9): outside longitudinal families
+CALCULATOR_VERSION = '1.4.0'   # 1.4.0 (0.99.33): errata 23-879 items 7/8 in the 9B.3.6 closed form; 1.3.0 (0.98.12): K at any crack-front angle φ by 9B.14.4/9B.14.5(c) (Eqs. 9B.281–9B.300, EDR-C123); 1.2.0 (0.98.9): outside longitudinal families
 FAMILIES = {
     'plate_infinite': ('KPSCL2', 'RPSCL2', '9B.3.3 / 9C.3.3'),
     'plate_semi': ('KPSCE3', 'RPSCE3', '9B.3.6 / 9C.3.6'),
@@ -44,7 +44,7 @@ def plate_closed_form_coefficients(a, c, t):
     q = q_factor(a, c)
     b0 = 1.10190 - 0.019863*ac - 0.043588*ac**2                                       # 9B.54
     b1 = 4.32489 - 14.9372*ac + 19.4389*ac**2 - 8.52318*ac**3                          # 9B.55
-    b2 = -3.03329 + 9.96083*ac - 12.582*ac**2 + 5.52318*ac**3                          # 9B.56
+    b2 = -3.03329 + 9.96083*ac - 12.582*ac**2 + 5.3462*ac**3                           # 9B.56 as corrected by errata 23-879 item 7 (0.99.33)
     y0 = b0 + b1*at**2 + b2*at**4                                                       # 9B.53
     a0 = 0.456128 - 0.114206*ac - 0.046523*ac**2                                       # 9B.58
     a1 = 3.022 - 10.8679*ac + 14.94*ac**2 - 6.8537*ac**3                               # 9B.59
@@ -55,7 +55,7 @@ def plate_closed_form_coefficients(a, c, t):
     m3 = 2*(math.pi/math.sqrt(2*q)*y0 - m1 - 4)                                         # 9B.52
     alpha = 1.14326 + 0.0175996*at + 0.501001*at**2                                     # 9B.66
     beta = 0.458320 - 0.102985*at - 0.398175*at**2                                      # 9B.67
-    gamma = 0.976770 - 0.131975*at - 0.484875*at**2                                     # 9B.69
+    gamma = 0.976770 - 0.131975*at + 0.484875*at**2                                     # 9B.69 as corrected by errata 23-879 item 8 (0.99.33)
     delta = 0.448863 - 0.173295*at - 0.267775*at**2                                     # 9B.70
     f0 = alpha*ac**beta                                                                 # 9B.65
     f1 = gamma*ac**delta                                                                # 9B.68

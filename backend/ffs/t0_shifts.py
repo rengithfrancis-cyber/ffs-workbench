@@ -12,7 +12,7 @@ def j_factor(mn, si_, p, sn):
     return (mn + si_)*(p + sn)*10000                                        # 9F.112
 
 
-J_VINTAGE = {'post_1990': 50.0, '1975_1990': 146.0, 'pre_1975': 230.0}     # 9F.4.7.3(a)(1)(ii)
+J_VINTAGE = {'post_1990': 100.0, '1975_1990': 146.0, 'pre_1975': 230.0}    # 9F.4.7.3(a)(1)(ii); post-1990 J = 100 per errata 23-879 item 19 (0.99.33)
 
 
 def fatt_125cr(x, si):

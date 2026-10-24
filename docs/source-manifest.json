@@ -31,5 +31,14 @@
     "edition_label": "December 2021",
     "publication_status": "unverified",
     "qualification_note": "FOR ASME COMMITTEE USE ONLY footer; owner confirmed publication status unknown on 2026-10-15. Errata inventory and independent procedure review pending."
+  },
+  {
+    "filename": "R023879.pdf",
+    "page_or_slide_count": 108,
+    "sha256": "c157363b903ac77e78ae6e276aa2ec5fa54c96dac0c038d265eaa425964ee873",
+    "bytes": 11661161,
+    "title": "Errata 1 for API 579-1/ASME FFS-1 2021 Edition (D.A. Osage, 19 July 2023, version 4)",
+    "record": "ASME committee record 23-879, posted 2023-07-20",
+    "qualification_note": "Official errata downloaded from the ASME committee errata listing on 2026-10-24 (Codex research). Applied in 0.99.33 (EDR-H72); dispositions in backend/ffs/source_registry.py. Does not verify the publication status of the supplied base PDF."
   }
 ]

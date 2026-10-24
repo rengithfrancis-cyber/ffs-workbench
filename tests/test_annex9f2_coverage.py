@@ -170,10 +170,10 @@ class GuidanceTests(unittest.TestCase):
             body = {'unit_system': 'US', 'temperature': 40, 'crack_length': 2.0, 'asme_xi': {'curve': 'A', 'specified_yield': 36000},
                     'master_curve': {'t0_method': 'exemption_curve', 'exemption_curve': 'A', 'sulfur': 'low', 'specified_yield': 36000, **MC}, 'upper_shelf': {'option': 'B'}}
             res = client.post('/api/toughness-estimation', json=body); self.assertEqual(res.status_code, 200, res.text); out = res.json()
-            self.assertEqual(out['k_mat']['equation'], '9F.126'); self.assertEqual(out['estimation_version'], '1.0.0')
+            self.assertEqual(out['k_mat']['equation'], '9F.126'); self.assertEqual(out['estimation_version'], '1.1.0')
             self.assertEqual(client.post('/api/toughness-estimation', json={'unit_system': 'US', 'temperature': 40}).status_code, 422)
             self.assertEqual(client.post('/api/toughness-estimation', json={**body, 'austenitic': {'temperature': 2000, 'condition': 'wrought'}}).status_code, 422)
-            self.assertEqual(client.get('/api/development').json()['versions']['toughness_estimation_calculator'], '1.0.0')
+            self.assertEqual(client.get('/api/development').json()['versions']['toughness_estimation_calculator'], '1.1.0')
             project = client.post('/api/projects', json={'name': 'te'}).json()
             saved = client.post('/api/tool-runs', json={'tool': 'estimation', 'request': body, 'title': 'te', 'project_id': project['id'],
                                                         'expected_fingerprint': out['fingerprint'], 'idempotency_key': str(uuid.uuid4())})

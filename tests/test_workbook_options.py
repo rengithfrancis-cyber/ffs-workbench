@@ -105,11 +105,11 @@ class ToughnessTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Option A needs'):
             CalculationRequest.model_validate({**payload(), 'material': {'mode': 'upper_shelf_charpy', **BASE}})
 
-    def test_subsize_as_printed_with_the_open_question(self):
+    def test_subsize_with_the_errata_sign(self):
         r = subsize_charpy(30, 60, 0.125, False)
         self.assertAlmostEqual(r['cv_std'], 30*(10/25.4)/0.125, places=9)                   # 9F.1: C_V-std = C_V-ss·(t_std/t_ss)
-        self.assertAlmostEqual(r['t_shift'], -63.89073039147623, places=9)                  # 9F.4 as printed (the workbook uses +63.89)
-        self.assertIn('open source question', r['caution'])
+        self.assertAlmostEqual(r['t_shift'], 63.89073039147623, places=9)                   # 9F.4 with the errata 23-879 item 16 sign (as the workbook)
+        self.assertIn('EDR-D14', r['caution'])
         si = subsize_charpy(30, 15.56, 3.175, True)
         self.assertAlmostEqual(si['t_shift']*1.8, r['t_shift'], delta=0.1)
 

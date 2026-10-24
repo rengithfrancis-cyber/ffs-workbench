@@ -23,13 +23,13 @@ def run(**blocks):
 
 
 class SubsizeTests(unittest.TestCase):
-    def test_plate_corrections_as_printed(self):
+    def test_plate_corrections_with_the_errata_sign(self):
         s = run(subsize_plate={'cv_ss': 30, 'tt_ss': 60, 't_ss': 0.125})['subsize_plate']
         self.assertAlmostEqual(s['cv_std'], 30*(10/25.4)/0.125, places=12)                                # 9F.1: C_V-ss·(t_std/t_ss)
-        self.assertAlmostEqual(s['t_shift'], 92.52*math.log(2*(2.54*0.125)**0.25 - 1), places=12)         # 9F.4 as printed
-        self.assertEqual(s['equations'], ['9F.1', '9F.2', '9F.4']); self.assertIn('EDR-D13', s['caution'])
+        self.assertAlmostEqual(s['t_shift'], -92.52*math.log(2*(2.54*0.125)**0.25 - 1), places=12)        # 9F.4, errata 23-879 item 16
+        self.assertEqual(s['equations'], ['9F.1', '9F.2', '9F.4']); self.assertIn('EDR-D14', s['caution'])
         si = run(unit_system='SI', subsize_plate={'cv_ss': 40, 'tt_ss': 10, 't_ss': 5})['subsize_plate']
-        self.assertAlmostEqual(si['t_shift'], 51.4*math.log(2*0.5**0.25 - 1), places=12)                  # 9F.3
+        self.assertAlmostEqual(si['t_shift'], -51.4*math.log(2*0.5**0.25 - 1), places=12)                 # 9F.3, errata 23-879 item 16
 
     def test_pipeline_procedure_steps_1_to_6_by_hand(self):
         p = run(subsize_pipeline={'specimen_size': '1/2', 't_ss': 0.197, 't_nwt': 0.5, 'temperature': 40, 'cv_ss': 20, 'cv_us_ss': 40})['subsize_pipeline']
@@ -180,7 +180,7 @@ class GuidanceTests(unittest.TestCase):
         text = ' '.join(g['statement'] for g in r['guidance'])
         for needle in ('ASTM E1820', 'ASTM E1921', 'ISO 15653:2018', 'Table 9F.1', 'exemption curves A–D', '9F.4.2', 'retired component', 'dynamic J-R'):
             self.assertIn(needle, text)
-        self.assertEqual(r['disposition'], 'not_evaluated'); self.assertEqual(r['charpy_version'], '1.0.0')
+        self.assertEqual(r['disposition'], 'not_evaluated'); self.assertEqual(r['charpy_version'], '1.1.0')
         with self.assertRaises(ValidationError):
             CharpyToughnessRequest()
 
@@ -190,12 +190,12 @@ class GuidanceTests(unittest.TestCase):
                     'exemption': {'curve': 'A', 'specified_yield': 36000}, 'minimum_of_three': {'values': [90, 100, 120]}}
             r = client.post('/api/charpy-toughness', json=body)
             self.assertEqual(r.status_code, 200, r.text); out = r.json()
-            self.assertIsInstance(out['fingerprint'], str); self.assertEqual(out['charpy_version'], '1.0.0'); self.assertEqual(out['request']['exemption']['curve'], 'A')
+            self.assertIsInstance(out['fingerprint'], str); self.assertEqual(out['charpy_version'], '1.1.0'); self.assertEqual(out['request']['exemption']['curve'], 'A')
             self.assertAlmostEqual(out['exemption']['table_9_2']['value'], 89.4, places=6)
             self.assertEqual(client.post('/api/charpy-toughness', json={'unit_system': 'US', 'transition': {'points': [[0, 10], [10, 10], [20, 10], [30, 10]]}}).status_code, 422)
             self.assertEqual(client.post('/api/charpy-toughness', json={'unit_system': 'US'}).status_code, 422)
             versions = client.get('/api/development').json()
-            self.assertEqual(versions['versions']['charpy_toughness_calculator'], '1.0.0')
+            self.assertEqual(versions['versions']['charpy_toughness_calculator'], '1.1.0')
             project = client.post('/api/projects', json={'name': 'charpy'}).json()
             saved = client.post('/api/tool-runs', json={'tool': 'charpy', 'request': body, 'title': 'ch', 'project_id': project['id'],
                                                         'expected_fingerprint': out['fingerprint'], 'idempotency_key': str(uuid.uuid4())})
