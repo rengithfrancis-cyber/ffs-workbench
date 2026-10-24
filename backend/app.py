@@ -1434,9 +1434,11 @@ def create_app(db_path=None, access=None):
             runs = store.project_runs(project_id)
             for r in runs:
                 report_policy('assessment', r['id'], store.current_review('assessment', r['id']))
+            # 0.99.31: Project Access is printed once the project has a membership or visibility history (an open workspace has none).
+            access = store.project_membership(project_id)
             html = render_project_report(project, runs, studies, versions=development_versions(), reviews={r['id']: store.current_review('assessment', r['id']) for r in runs},
                                          comments={r['id']: store.comments('assessment', r['id']) for r in runs}, issuances=store.issuance_counts('assessment', [r['id'] for r in runs]),
-                                         access=store.project_membership(project_id))
+                                         access=access if access['history'] else None)
         except ValueError as exc:
             raise HTTPException(409, str(exc)) from exc
         return HTMLResponse(html, headers=REPORT_HEADERS)
