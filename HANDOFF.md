@@ -1,0 +1,31 @@
+# Session handoff — 24 October 2026
+
+Short handoff for continuing in a cloud session. The authoritative history is [docs/NEXT_INCREMENT.md](docs/NEXT_INCREMENT.md); read [CLAUDE.md](CLAUDE.md) and [AGENTS.md](AGENTS.md) first.
+
+## Roles (still in force)
+
+- Claude is the temporary **single implementation owner** (AGENTS.md active exception). Codex does independent reviews and the AWS operations; it does not edit implementation files.
+- Validating your own changes is implementation verification, not independent review. Say which one it is in every record.
+- Every increment adds its assumptions to [docs/ENGINEERING_DECISIONS_REGISTER.md](docs/ENGINEERING_DECISIONS_REGISTER.md) (latest: EDR-H69).
+
+## Done
+
+- **0.99.30** (`57f9b86`, pushed): fixes for Codex's 0.99.27–0.99.29 review: R-42 and R-45 to R-49 ([docs/REVIEW_FIXES_09930_INCREMENT.md](docs/REVIEW_FIXES_09930_INCREMENT.md)). Inventory 2.0.27, engine 0.61.0, schema 13. Evidence: `docs/evidence/reviewfixes-09930.json`.
+- Closure review requested: [docs/CODEX_REVIEW_REQUEST_09930.md](docs/CODEX_REVIEW_REQUEST_09930.md).
+- This commit also adds two Codex-authored cloud-operations records: `docs/AWS_DEPLOYMENT_09925.md` (new) and `docs/PE_EVALUATION_LAUNCH_PLAN.md` (updated). They are operations records. Don't rewrite them.
+
+## Next
+
+1. **Wait for Codex's closure review of 0.99.30.** When it arrives (expected as `docs/CODEX_REVIEW_09930.md`), commit it unchanged and fix confirmed findings in a new increment. Keep the existing R-IDs and number new ones from R-50 onward.
+2. Owner and PE items, not Claude's: Bedrock model access, price and quotas in the AWS account, cost approval, and the model run of the draft 40-prompt evaluation set. The PE trial (finder step 3) needs beta, and the owner has tabled the beta stand-up (23 Oct). Don't start beta work unprompted.
+3. If nothing is blocking, the finder's later increment (document-based technical questions, see [docs/ASSESSMENT_FINDER_BEDROCK_HANDOFF.md](docs/ASSESSMENT_FINDER_BEDROCK_HANDOFF.md) "Later increment") or the open P1 items in `docs/DEMO_READINESS_TODO.md` are candidates. Pick one, record the reason, and proceed.
+
+## Gotchas
+
+- **Source PDFs, .xlsx workbooks and .pptx are gitignored** (`*.pdf`, `*.xlsx`, `*.pptx`), so a cloud checkout doesn't have the API 579 / PTB-14 sources. Don't invent clause text or coefficients. Where a change needs the source, defer it to the local machine or use what is already in the repo (`backend/ffs/data/`, `docs/workbook_option_map.json`).
+- **Never open `data/workbench.sqlite`.** Tests and probes use throwaway data. Set `FFS_DB_PATH` to a temp path *before* importing the app.
+- Setup: `python3 -m venv .venv && .venv/bin/python -m pip install -r requirements-dev.txt`; `npm ci && npx playwright install chromium`. Tests: `.venv/bin/python -m pytest tests`, `npm run test:unit`, `npm run test:browser`.
+- **Git:** ordinary commits and pushes to `main` are allowed. **No version tags, GitHub releases or Dependabot merges without the owner's approval.**
+- **AWS:** apply nothing and call no model. The live `ffs-pe-eval` service is operated by Codex at the owner's request.
+- Commit messages follow `FFS Workbench 0.99.N: <summary>`. Each increment updates README, NEXT_INCREMENT.md, the EDR and an `*_INCREMENT.md` note, and freezes its verification JSON under `docs/evidence/`.
+- Local Claude memory (`~/.claude/...`) is not in the repo. The rules that matter are in this file and in CLAUDE.md/AGENTS.md.
