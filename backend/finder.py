@@ -130,6 +130,8 @@ def _route_entries():
                 e = seen.setdefault(key, {'candidate': c, 'facts': {k: set() for k in DIMENSIONS}, 'declaration': None, 'statuses': set(),
                                           'extra': extra})
                 e['statuses'].add(c['status'])
+                if c['status'] == 'available':
+                    e.setdefault('objectives', []).append(set(c.get('objectives') or ['assessment']))
                 if c['status'] in ('available', 'tool_only', 'not_implemented'):
                     for k in DIMENSIONS:
                         e['facts'][k].add(d[k])
@@ -151,7 +153,8 @@ def _route_entries():
         sources = ([f'solution:{x}' for x in codes if _has(f'solution:{x}')] + [x for x in _clause_ids(c['note'] + ' ' + title) if _has(x)]
                    + [f"clause:{s['clause']}" for s in c['solutions'] if s.get('clause') and _has(f"clause:{s['clause']}")])
         crack = facts['crack']
-        objective = ['assessment'] + (['remaining_life', 'fatigue_growth'] if status == 'available' and set(crack) - {'through_wall'} else [])
+        # 0.99.38 (UI-025, EDR-H78): the objectives the guide states for the route, never inferred from the crack form
+        objective = sorted(set().union(*e['objectives'])) if e.get('objectives') else ['assessment']
         slug = re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')
         ex = e['extra']
         extra_facts = {k: v for k, v in ex.items() if k in ('nozzle_position', 'attachment', 'shell')}
@@ -426,8 +429,11 @@ def _exact(query):
     up, low = q.upper(), q.lower()
     hits = []
     for e in catalog()['entries']:
-        ids = {e['id'].lower(), (e.get('route') or '').lower(), (e['destination'].get('tab') or '').lower(),
-               (e['destination'].get('sample_id') or '').lower(), (e['destination'].get('example_id') or '').lower()}
+        # 0.99.38 (UI-026, EDR-H78): a tool tab is an exact identifier only with the explicit 'tool:' prefix, so an ordinary word such as
+        # 'ring' never hides the route results; codes, clauses, entry, route, sample and example ids keep exact matching.
+        tab = (e['destination'].get('tab') or '').lower()
+        ids = {e['id'].lower(), (e.get('route') or '').lower(), (f'tool:{tab}' if tab else ''),
+               (e['destination'].get('sample_id') or '').lower(), (e['destination'].get('example_id') or '').lower()} - {''}
         codes = {s['source_id'].upper() for s in e['sources']} | {x['code'].upper() for x in e.get('solutions', [])}
         if low in ids or up in codes:
             hits.append(e['id'])

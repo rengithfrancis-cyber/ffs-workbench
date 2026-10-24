@@ -147,11 +147,12 @@ class SearchTests(unittest.TestCase):
         self.assertFalse([i for i in ids if i.startswith('route:')])
 
     def test_tool_only_and_unsupported_keep_their_status(self):
-        """AF-05: a tool-only nozzle position and the unimplemented elbow solution are labelled, never started."""
+        """AF-05: the unimplemented elbow solution is labelled, never started. Since 0.99.38 (UI-011) every 9B.8.3 nozzle-position method is an
+        assessment route (the 9B.14 families through the arbitrary-stress route), so the nozzle surface positions start like any route."""
         r = search('', {'component': 'nozzle', 'crack': 'surface'})
         listed = [x for x in r['results'] if x['kind'] == 'route']
         self.assertTrue(listed)
-        self.assertTrue(all(x['label'] == 'tool' and x['destination']['action'] == 'none' for x in listed))
+        self.assertFalse([x for x in listed if x['status'] == 'tool_only'])
         elbow = search('elbow')['results'][0]
         self.assertEqual((elbow['label'], elbow['destination']['action']), ('unsupported', 'none'))
 

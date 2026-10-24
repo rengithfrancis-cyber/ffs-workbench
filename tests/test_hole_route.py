@@ -92,7 +92,8 @@ class HoleRouteTests(unittest.TestCase):
         self.assertEqual({k: v['status'] for k, v in tw.items()}, {'hole_kphtc1': 'available', 'hole_kphtc2': 'available'})
         self.assertEqual((tw['hole_kphtc1']['route']['cracks'], tw['hole_kphtc2']['route']['shape']), ('one', 'tc2'))
         surf = {c['id']: c for c in guide(DECL_SURF)['candidates']}
-        self.assertEqual(sorted(surf), ['hole_kphsc1', 'hole_kphsc2'])
+        self.assertEqual(sorted(surf), ['hole_kphsc1'])                      # 0.99.38 (UI-010): bore surface crack only
+        self.assertEqual([c['id'] for c in guide({**DECL_SURF, 'crack': 'corner'})['candidates']], ['hole_kphsc2'])   # corner crack at the hole
         self.assertEqual(guide({**DECL_TW, 'crack': 'embedded'})['candidates'][0]['status'], 'not_implemented')
         r = calculate(CalculationRequest.model_validate(body(CASES['tc1 biaxial'], solution_selection={'declaration': DECL_TW, 'chosen': 'hole_kphtc1', 'reason': 't'},
                                                              applicability={'declarations': {'component': 'plate_with_hole', 'crack_surface': 'through_wall', 'crack_shape': 'through_wall'}})))
@@ -100,7 +101,8 @@ class HoleRouteTests(unittest.TestCase):
         self.assertEqual(r['solution_selection']['chosen']['id'], 'hole_kphtc1')
         self.assertEqual((checks['scope_component'], checks['scope_crack_surface'], checks['scope_crack_shape']), ('satisfied', 'satisfied', 'satisfied'))
         self.assertEqual(checks['level2_discontinuity_distance'], 'not_satisfied')             # the hole is a major structural discontinuity (Lmsd = 0)
-        t = templates.build({'name': 'Bolt-hole corner crack', 'declaration': DECL_SURF, 'calculation': body(CASES['sc2 corner one crack']), 'keep_steps': ['geometry', 'loads']})
+        # 0.99.38 (UI-010): a corner crack at the hole is declared as a corner crack; the old surface declaration no longer finds KPHSC2
+        t = templates.build({'name': 'Bolt-hole corner crack', 'declaration': {**DECL_SURF, 'crack': 'corner'}, 'calculation': body(CASES['sc2 corner one crack']), 'keep_steps': ['geometry', 'loads']})
         self.assertEqual((t['route'], t['calculation']['hole']['shape']), ('hole_kphsc2', 'sc2'))
 
     def test_saved_runs_and_reports(self):

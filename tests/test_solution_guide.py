@@ -52,7 +52,8 @@ class GuideTests(unittest.TestCase):
 
     def test_fillet_tee_joint_lists_both_routes_side_by_side(self):
         for att, code in (('flat_plate', 'KPSCE2'), ('longitudinal_cylinder', 'KCSCLE2'), ('circumferential_cylinder', 'KCSCCE2'), ('sphere', 'KSSCCE2')):
-            g = guide({'component': 'fillet_tee_joint', 'crack': 'surface', 'loading': 'membrane_bending', 'joint': 'tee_fillet', 'attachment': att})
+            orient = 'circumferential' if att == 'circumferential_cylinder' else 'longitudinal'   # 0.99.38 (UI-013): the attachment fixes it
+            g = guide({'component': 'fillet_tee_joint', 'crack': 'surface', 'loading': 'membrane_bending', 'joint': 'tee_fillet', 'attachment': att, 'orientation': orient})
             self.assertTrue(g['side_by_side']); self.assertIn('KFWSCE1', g['comparison'])
             self.assertEqual(g['available'], ['fillet_kfwsce1', 'fillet_general'])
             general = g['candidates'][1]

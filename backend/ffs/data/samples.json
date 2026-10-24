@@ -7404,8 +7404,8 @@
    "declaration": {
     "component": "ring_stiffened_cylinder",
     "crack": "surface",
-    "orientation": "longitudinal",
-    "extent": "finite",
+    "orientation": "circumferential",
+    "extent": "full",
     "surface": "inside",
     "loading": "pressure",
     "joint": "none",
@@ -7906,8 +7906,8 @@
    "declaration": {
     "component": "ring_stiffened_cylinder",
     "crack": "surface",
-    "orientation": "longitudinal",
-    "extent": "finite",
+    "orientation": "circumferential",
+    "extent": "full",
     "surface": "inside",
     "loading": "pressure",
     "joint": "none",
@@ -15727,7 +15727,7 @@
    "units": "US",
    "declaration": {
     "component": "plate_with_hole",
-    "crack": "surface",
+    "crack": "corner",
     "orientation": "longitudinal",
     "extent": "finite",
     "surface": "inside",
@@ -15737,8 +15737,8 @@
     "shell": null
    },
    "route": "hole_kphsc2",
-   "route_title": "Plate with a hole · corner crack (membrane and bending)",
-   "route_rank": 1,
+   "route_title": "Plate with a hole · corner crack at the hole (membrane and bending)",
+   "route_rank": 0,
    "basis": {
     "equipment_tag": "Starter case (illustrative)",
     "component": "Illustrative component for the route",

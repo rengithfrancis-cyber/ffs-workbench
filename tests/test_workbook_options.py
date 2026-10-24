@@ -57,10 +57,11 @@ class MapTests(unittest.TestCase):
             client.close()
 
     def test_nozzle_positions_follow_9b83(self):
-        a = guide({'component': 'nozzle', 'crack': 'through_wall', 'nozzle_position': 'A', 'loading': 'membrane_bending'})
-        self.assertEqual([c['solutions'][0]['code'] for c in a['candidates']], ['KCTCC1', 'KCTCC2'])   # the source also lists KCTCC2 for crack A
+        # 0.99.38 (UI-011/013): crack A is a circumferential neck crack; KCTCC1/KCTCC2 are one route (the loading picks the equation)
+        a = guide({'component': 'nozzle', 'crack': 'through_wall', 'nozzle_position': 'A', 'orientation': 'circumferential', 'loading': 'pressure'})
+        self.assertEqual([[s['code'] for s in c['solutions']] for c in a['candidates']], [['KCTCC1', 'KCTCC2']])
         d = guide({'component': 'nozzle', 'crack': 'surface', 'nozzle_position': 'D_F', 'loading': 'polynomial'})
-        self.assertEqual([(c['solutions'][0]['code'], c['status']) for c in d['candidates']], [('KPSCE3', 'tool_only')])
+        self.assertEqual([(c['solutions'][0]['code'], c['status'], c['geometry']) for c in d['candidates']], [('KPSCE3', 'available', 'arbitrary')])
         e = guide({'component': 'elbow', 'crack': 'surface'})
         self.assertIn('9B.7', e['candidates'][0]['note'])
 

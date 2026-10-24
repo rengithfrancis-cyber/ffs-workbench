@@ -147,18 +147,11 @@ test('Annex 9D.11 tee-joint profile at a fillet-weld toe crack: main-plate distr
   expect(tee.points[0].k_residual).toBeGreaterThan(0);expect(tee.fad.points[0].kr).toBeGreaterThan(plain.fad.points[0].kr);
   await expect(page.locator('svg[aria-label^="Resolved residual"]')).toBeVisible();
   await testInfo.attach('annex-9d-tee',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});
-  // A crack-face fit cannot feed the membrane-and-bending solution; a seam profile is not a tee joint.
-  await page.locator('#property-residual-profile_fit').selectOption('crack_face');
-  await page.locator('#run').click();
-  await expect(page.locator('#error')).toContainText('Applicability check not satisfied');
-  await expect(page.locator('[data-check="property_inputs"]')).toContainText('full-thickness');
-  await tab(page,'Material & stress');
-  await page.locator('#property-residual-profile_fit').selectOption('full_thickness');
-  await page.locator('#property-residual-weld').selectOption('longitudinal_seam');
-  await page.locator('#run').click();
-  await expect(page.locator('[data-check="property_inputs"]')).toContainText('tee joint');
-  await tab(page,'Material & stress');
-  await page.locator('#property-residual-weld').selectOption('tee_joint');
+  // A crack-face fit cannot feed the membrane-and-bending solution; a seam profile is not a tee joint. Since 0.99.38 (UI-014) the form does not
+  // offer them on a fillet toe (the server still refuses them: tests/test_capability_09938.py, tests/test_residual_9d*.py).
+  await expect(page.locator('#property-residual-profile_fit option[value="crack_face"]')).toBeDisabled();
+  await expect(page.locator('#property-residual-weld option[value="longitudinal_seam"]')).toBeDisabled();
+  await expect(page.locator('#property-residual-weld option[value="tee_joint"]')).toBeEnabled();
   await runCurrent(page);
   // Saved and reported: STEP 2 states the clause and STEP 9 shows the Eq. 9B.4/9B.5 reduction.
   const saved=await saveSnapshot(page,'Fillet toe crack with 9D.11.1 residual');

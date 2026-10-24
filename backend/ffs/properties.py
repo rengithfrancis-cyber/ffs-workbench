@@ -89,6 +89,44 @@ def check_annex_9d_target(request, option, detail):
                          'option for a circumferential flaw.')
 
 
+
+ANNEX_9D_WELDS = ('longitudinal_seam', 'circumferential_girth', 'repair', 'corner_joint', 'branch_connection', 'tee_joint')
+BUTT = ('longitudinal_seam', 'circumferential_girth')
+
+
+def butt_flaw(weld, direction):
+    """The flaw orientation a butt-weld profile is read for (9D.5/9D.6): seam perpendicular (blank) or girth parallel (blank) → longitudinal."""
+    if weld == 'longitudinal_seam':
+        return 'circumferential' if direction == 'parallel' else 'longitudinal'
+    return 'circumferential' if direction == 'perpendicular' else 'longitudinal'
+
+
+def annex_9d_choices(request):
+    """0.99.38 (UI-014, EDR-H78): the Annex 9D choices check_annex_9d_target accepts for this request's route, so the form offers only those.
+    {weld: {'shells': [...], 'directions': [...], 'fits': [...]}}; tests/test_residual_choices_09938.py proves it equals the guard exactly."""
+    out = {}
+    for weld in ANNEX_9D_WELDS:
+        butt = weld in BUTT
+        shells = ['cylinder', 'sphere', 'storage_tank'] if butt else [None]
+        directions = ['perpendicular', 'parallel'] if butt else [None]
+        allowed = {}
+        for shell in shells:
+            for direction in directions:
+                for fit in ('full_thickness', 'crack_face'):
+                    option = type('O', (), {'weld': weld, 'shell': shell})
+                    detail = {'flaw_orientation': butt_flaw(weld, direction) if butt else None, 'fit_range_x_over_t': 0.5 if fit == 'crack_face' else 1.0}
+                    try:
+                        check_annex_9d_target(request, option, detail)
+                    except ValueError:
+                        continue
+                    a = allowed.setdefault('shells', set()); a.add(shell)
+                    allowed.setdefault('directions', set()).add(direction)
+                    allowed.setdefault('fits', set()).add(fit)
+        if allowed:
+            out[weld] = {k: sorted(x for x in v if x is not None) for k, v in allowed.items()}
+    return out
+
+
 # Table 9F.2 (in·lb/in², °F) and 9F.2M (kJ/m², °C): Jc for austenitic stainless steels, Types 304/308/309/316/321/347 (PDF 917).
 TABLE_9F_2 = {'US': {'bands': ((32.0, 257.0), (752.0, 1022.0)),
                      'wrought': {'mean': (3840.0, 2400.0), 'lower_bound': (1224.0, 552.0)},

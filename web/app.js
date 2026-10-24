@@ -1869,13 +1869,19 @@ function normalizeDeclaration(d){
   if(d.component==='fillet_tee_joint'&&!d.attachment)d.attachment='flat_plate';
   if(d.component!=='fillet_tee_joint')d.attachment=null;
   if(d.component==='nozzle'){d.shell=d.shell||'cylinder';d.nozzle_position=d.nozzle_position||'G';if(d.nozzle_position==='G')d.crack='corner';else if(d.crack==='corner')d.crack='surface';}
-  else{d.shell=null;delete d.nozzle_position;}
+  else{d.shell=null;delete d.nozzle_position;if(d.crack==='corner'&&d.component!=='plate_with_hole')d.crack='surface';}
+  // 0.99.38 (UI-005/013, EDR-H78): facts the location fixes are set, not left to a default the method would contradict.
+  if(d.component==='nozzle'&&d.nozzle_position==='A')d.orientation='circumferential';
+  if(d.component==='nozzle'&&d.nozzle_position==='B')d.orientation='longitudinal';
+  if(d.component==='fillet_tee_joint'&&d.attachment==='longitudinal_cylinder')d.orientation='longitudinal';
+  if(d.component==='fillet_tee_joint'&&d.attachment==='circumferential_cylinder')d.orientation='circumferential';
+  if(d.component==='ring_stiffened_cylinder'){d.orientation='circumferential';d.extent='full';}
   return d;
 }
 function declarationFields(d,prefix){
   const opt=(k,label,vals)=>`<div><label for="${prefix}-${k}">${esc(label)}</label><select id="${prefix}-${k}" data-${prefix}="${k}">${vals.map(([v,t])=>`<option value="${v}" ${String(d[k]??'')===v?'selected':''}>${esc(t)}</option>`).join('')}</select></div>`;
   return `<div class="field-grid">${opt('component','Component',[['cylinder','Cylinder'],['sphere','Sphere'],['plate','Flat plate'],['nozzle','Nozzle'],['bar','Round bar'],['bolt','Bolt'],['ring_stiffened_cylinder','Ring-stiffened cylinder'],['fillet_tee_joint','Fillet-weld tee joint / tee junction'],['elbow','Elbow or pipe bend'],['plate_with_hole','Plate with a hole']])}
-    ${opt('crack','Crack',[['surface','Surface'],['through_wall','Through-wall'],['embedded','Embedded'],['corner','Corner (nozzle)']])}${opt('orientation','Orientation',[['longitudinal','Longitudinal'],['circumferential','Circumferential']])}
+    ${opt('crack','Crack',[['surface','Surface'],['through_wall','Through-wall'],['embedded','Embedded'],['corner','Corner (nozzle corner, or at a hole)']])}${opt('orientation','Orientation',[['longitudinal','Longitudinal'],['circumferential','Circumferential']])}
     ${opt('extent','Extent',[['finite','Finite length'],['full','360° / infinite length']])}${opt('surface','Surface',[['inside','Inside'],['outside','Outside']])}
     ${opt('loading','Loading',[['pressure','Pressure'],['membrane_bending','Membrane and bending'],['polynomial','Stress polynomial'],['force_moment','Force and moment']])}
     ${opt('joint','Weld joint at the flaw',jointsFor(d.component,d.joint).map(k=>[k,JOINTS[k]]))}
@@ -1886,10 +1892,10 @@ function declarationFields(d,prefix){
 // 0.99.31 (PE comment C-4): only the weld joints that occur on the declared component are offered; a value already recorded (a template,
 // a saved declaration) stays visible so the dialog never shows a joint other than the one it will send.
 const JOINTS={none:'No weld',longitudinal_seam:'Longitudinal seam',circumferential_girth:'Circumferential girth',tee_fillet:'Fillet-weld tee',nozzle_corner:'Nozzle corner joint',branch_connection:'Piping branch',repair:'Repair weld'};
-const SHELL_COMPONENTS=['cylinder','sphere','ring_stiffened_cylinder','elbow'],SHELL_JOINTS=['longitudinal_seam','circumferential_girth'];
+const SHELL_COMPONENTS=['cylinder','sphere','elbow'],SHELL_JOINTS=['longitudinal_seam','circumferential_girth'];
 function jointsFor(component,current){
   const list=SHELL_COMPONENTS.includes(component)?['none',...SHELL_JOINTS]:component==='nozzle'?['none','nozzle_corner','branch_connection']
-    :component==='fillet_tee_joint'?['none','tee_fillet']:['bar','bolt'].includes(component)?['none']:['plate','plate_with_hole'].includes(component)?['none',...SHELL_JOINTS,'repair']:Object.keys(JOINTS);
+    :['fillet_tee_joint','ring_stiffened_cylinder'].includes(component)?['none','tee_fillet']:['bar','bolt'].includes(component)?['none']:['plate','plate_with_hole'].includes(component)?['none',...SHELL_JOINTS,'repair']:Object.keys(JOINTS);
   return current&&!list.includes(current)?[...list,current]:list;
 }
 // 0.99.27 (EDR-H66): the assessment finder. Search, filters and one question at a time over the server's catalog (backend/finder.py);
@@ -2818,7 +2824,7 @@ function bindLevel3(){
 function relevanceKey(){
   if(!state.example)return '';
   const r=requestPayload(),g=['fillet','ring','bar','nozzle','embedded','plate','hole','arbitrary','sphere','circumferential'].find(k=>r[k]);
-  return JSON.stringify([r.example_id,r.crack_type||'',r.crack_length||'',g||'',g?[r[g].shape,r[g].loading,r[g].component,r[g].surface,r[g].shell||null,r[g].family||null]:null,(r.material||{}).mode,
+  return JSON.stringify([r.example_id,r.crack_type||'',r.crack_length||'',g||'',g?[r[g].shape,r[g].loading,r[g].component,r[g].surface,r[g].shell||null,r[g].family||null,r[g].orientation||null]:null,(r.material||{}).mode,
     ((r.stress_profiles||{}).residual||{}).mode,(r.fad||{}).interaction_mode,!!r.component,!!r.remaining_life,!!r.load_cases]);
 }
 async function refreshRelevance(){
@@ -2835,7 +2841,23 @@ function relevanceNote(n){
     ?`${n} input${n===1?'':'s'} this solution does not use ${n===1?'is':'are'} hidden.`
     :`${n} input${n===1?' is':'s are'} not used by the selected route and ${n===1?'is':'are'} greyed out; their values are kept but cannot affect the result.`;
 }
+// 0.99.38 (UI-014, EDR-H78): the Annex 9D choices the server guard accepts for the route (/api/input-relevance annex_9d_choices). Refused
+// options are disabled with the reason; a value already saved that the route refuses stays selected and is flagged, never silently changed.
+function applyResidualChoices(){
+  const ch=state.relevance?.annex_9d_choices;if(!ch)return;
+  const p=state.profiles?.residual;
+  for(const sel of document.querySelectorAll('[data-property-select="residual"]')){
+    const key=sel.dataset.key;if(!['weld','shell','direction','profile_fit'].includes(key))continue;
+    const allowed=key==='weld'?Object.keys(ch):(ch[p?.weld]||{})[{shell:'shells',direction:'directions',profile_fit:'fits'}[key]];
+    if(!allowed)continue;
+    for(const o of sel.options){const ok=allowed.includes(o.value);o.disabled=!ok;o.title=ok?'':'Not accepted for this route (the server refuses it)';}
+    const host=sel.parentElement;host.querySelector('.residual-refused')?.remove();
+    if(sel.value&&!allowed.includes(sel.value))host.insertAdjacentHTML('beforeend','<p class="field-help warn residual-refused">This choice is not accepted for the selected route; choose one of the enabled options.</p>');
+  }
+  if(!Object.keys(ch).length&&$('#residual-mode'))$('#residual-mode').querySelector('option[value="annex_9d"]')?.setAttribute('disabled','');
+}
 function applyRelevanceDom(){
+  applyResidualChoices();
   const form=$('#inputs-form');if(!form||!state.relevance)return;
   for(const [key,rel] of Object.entries(state.relevance.fields||{})){
     const input=form.querySelector(`#${key}`);if(!input)continue;

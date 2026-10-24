@@ -53,7 +53,7 @@ from .membership import MEMBERSHIP_VERSION, NEED_TITLES, ROLE_TITLES as PROJECT_
 from .workspace_models import ProjectMemberSet, ProjectVisibilitySet, TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate, IssuanceCreate, FinderSearch, FinderInterpret
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.99.37'
+APP_VERSION = '0.99.38'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
@@ -1553,7 +1553,16 @@ def create_app(db_path=None, access=None):
     def input_relevance_endpoint(request: dict):
         """0.93.0: which Assessment inputs the selected route uses; accepts the request as entered (may be incomplete)."""
         from .ffs.relevance import input_relevance
-        return input_relevance(request)
+        from types import SimpleNamespace
+        from .ffs.properties import annex_9d_choices
+        # 0.99.38 (UI-014, EDR-H78): the Annex 9D choices the server guard accepts for this route, for the residual-profile form
+        ns = lambda v: SimpleNamespace(**v) if isinstance(v, dict) else v
+        route = SimpleNamespace(**{g: ns(request.get(g)) for g in ('bar', 'fillet', 'ring', 'nozzle', 'plate', 'sphere', 'embedded', 'circumferential')})
+        try:
+            choices = annex_9d_choices(route)
+        except (AttributeError, KeyError, TypeError):
+            choices = None
+        return {**input_relevance(request), 'annex_9d_choices': choices}
 
     @app.get('/api/journey')
     def journey():

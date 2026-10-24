@@ -5,7 +5,7 @@ Solution titles and clauses come from the coverage inventory, not from this modu
 from .coverage import _inventory
 from .examples import ROUTES
 
-GUIDE_VERSION = '1.3.0'   # 1.3.0: the 9B.7–9B.13 / 9C.7–9C.13 general-solution clauses (0.98.11); 1.2.0: 9B.1/9C.1 general guidance (0.98.4)
+GUIDE_VERSION = '1.4.0'   # 1.4.0: UI review U3 (0.99.38, EDR-H78): ring, hole, nozzle/tee and circumferential force/moment corrected; 1.3.0: the 9B.7–9B.13 / 9C.7–9C.13 general-solution clauses (0.98.11); 1.2.0: 9B.1/9C.1 general guidance (0.98.4)
 LOADINGS = ('pressure', 'membrane_bending', 'polynomial', 'force_moment')
 
 
@@ -22,7 +22,9 @@ def solution_info(code):
             'reference_stress': {'code': pair['source_id'], 'clause': pair['parent_clause']} if pair else None}
 
 
-# 0.92.0: where each listed solution lives in this product, for the 9B.8.3 nozzle positions and the 9B.12.2 tee junctions.
+# 0.92.0: where each listed solution lives in this product, for the 9B.8.3 nozzle positions and the 9B.12.2 tee junctions. 0.99.38 (UI-011,
+# EDR-H78): every listed method is an assessment route now (the 9B.14 families through the arbitrary-stress route, KCTCC1/2 through the
+# circumferential through-wall route); TOOL_ONLY is kept only for the record of what 0.92.0 listed.
 TOOL_ONLY = {
     'KPSCE3': 'weight-function tool (9B.14, plate semi-elliptical)', 'KPSCL2': 'weight-function tool (9B.14, plate infinite)',
     'KCSCLL3': 'weight-function tool (9B.14)', 'KCSCLE3': 'weight-function tool (9B.14)', 'KCSCCL3': 'weight-function tool (9B.14)',
@@ -43,6 +45,18 @@ ASSESSMENT_ROUTES = {
     'KSECCE': ('embedded', {'component': 'sphere', 'shape': 'elliptical'}, {'polynomial': {'loading': 'polynomial'}}),
     'KNCC1': ('nozzle', {}, {'pressure': {'loading': 'membrane'}, 'membrane_bending': {'loading': 'membrane'}}),
     'KNCC2': ('nozzle', {}, {'polynomial': {'loading': 'cubic'}})}
+LISTED_ARBITRARY = {'KPSCE3': 'plate_semi', 'KPSCL2': 'plate_infinite', 'KCSCLL3': 'cyl_long_infinite', 'KCSCLE3': 'cyl_long_semi',
+                    'KCSCCL3': 'cyl_circ_360', 'KCSCCE3': 'cyl_circ_semi', 'KSSCCL3': 'sphere_360', 'KSSCCE3': 'sphere_semi'}
+# The fixed facts of each listed code: the extent its shape implies and, for cylinder codes, the orientation (UI-013).
+EXTENT_OF = {'KPECL': 'full', 'KCECLL': 'full', 'KCECCL': 'full', 'KSECCL': 'full', 'KPSCL2': 'full', 'KCSCLL3': 'full', 'KCSCCL3': 'full', 'KSSCCL3': 'full',
+             'KPECE2': 'finite', 'KCECLE': 'finite', 'KCECCE': 'finite', 'KSECCE': 'finite', 'KPSCE3': 'finite', 'KCSCLE3': 'finite', 'KCSCCE3': 'finite',
+             'KSSCCE3': 'finite'}
+ORIENTATION_OF = {'KCTCL': 'longitudinal', 'KCECLL': 'longitudinal', 'KCECLE': 'longitudinal', 'KCSCLL3': 'longitudinal', 'KCSCLE3': 'longitudinal',
+                  'KCTCC1': 'circumferential', 'KCTCC2': 'circumferential', 'KCECCL': 'circumferential', 'KCECCE': 'circumferential',
+                  'KCSCCL3': 'circumferential', 'KCSCCE3': 'circumferential'}
+CIRC_THROUGH_ROUTE = {'orientation': 'circumferential', 'crack_type': 'through_wall', 'shape': 'through_wall'}
+CIRC_THROUGH_LOADS = {'pressure': (['KCTCC1', 'KCTCC2'], {'loading': 'pressure'}), 'force_moment': (['KCTCC1', 'KCTCC2'], {'loading': 'pressure'}),
+                      'membrane_bending': (['KCTCC1'], {'loading': 'polynomial'}), 'polynomial': (['KCTCC1'], {'loading': 'polynomial'})}
 CRACK_OF = {'KPTC': 'through_wall', 'KCTCL': 'through_wall', 'KCTCC1': 'through_wall', 'KCTCC2': 'through_wall', 'KSTC': 'through_wall',
             'KPECL': 'embedded', 'KPECE2': 'embedded', 'KCECLL': 'embedded', 'KCECLE': 'embedded', 'KCECCL': 'embedded', 'KCECCE': 'embedded',
             'KSECCL': 'embedded', 'KSECCE': 'embedded', 'KNCC1': 'corner', 'KNCC2': 'corner'}
@@ -55,13 +69,29 @@ NOZZLE_POSITIONS = {   # 9B.8.3 (PDF 559), Figure 9B.26
 
 
 def listed_candidates(prefix, title, codes, d, *, tee=None):
-    """Candidates for a source list of solutions (9B.8.3 nozzle positions, 9B.12.2 tee junctions): assessment routes where the product
-    runs the solution in a saved assessment, tool-only where a calculator tool runs it."""
+    """Candidates for a source list of solutions (9B.8.3 nozzle positions, 9B.12.2 tee junctions), each an assessment route. A code whose
+    fixed extent or orientation contradicts the declaration is not offered (0.99.38, UI-013): the flaw's own geometry decides the method."""
     out = []
     want = d['crack']
+    note = 'Listed for this location by the source; σ(x) normal to the crack plane for the uncracked component (9B.8.3/9B.12.2).'
     for code in codes:
         crack = CRACK_OF.get(code, 'surface')
         if want != crack and not (want == 'corner' and crack == 'corner'):
+            continue
+        if EXTENT_OF.get(code, d.get('extent') or 'finite') != (d.get('extent') or 'finite'):
+            continue
+        if ORIENTATION_OF.get(code, d.get('orientation') or 'longitudinal') != (d.get('orientation') or 'longitudinal'):
+            continue
+        if code in LISTED_ARBITRARY:
+            c = _arbitrary(f'{prefix}_{code.lower()}', f'{title} · {code}', LISTED_ARBITRARY[code], d.get('surface') or 'inside'
+                           if not LISTED_ARBITRARY[code].startswith('plate') else None)
+            c['route']['tee_junction'] = tee
+            c['note'] = note + ' ' + c['note']
+            out.append(c)
+            continue
+        if code in ('KCTCC1', 'KCTCC2'):
+            if not any(o['id'] == f'{prefix}_kctcc' for o in out):
+                out.append(_c(f'{prefix}_kctcc', f'{title} · KCTCC1/KCTCC2', 'cylinder', {**CIRC_THROUGH_ROUTE, 'tee_junction': tee}, CIRC_THROUGH_LOADS, note=note))
             continue
         if code in ASSESSMENT_ROUTES:
             geom, route, loads = ASSESSMENT_ROUTES[code]
@@ -73,8 +103,15 @@ def listed_candidates(prefix, title, codes, d, *, tee=None):
         else:
             out.append(_c(f'{prefix}_{code.lower()}', f'{title} · {code}', 'tool', {}, {}, status='tool_only', listed=[code],
                           note=f'Listed for this location by the source; available in the {TOOL_ONLY.get(code, "calculator tools")}, not as an assessment route.'))
+    if not out:
+        same_crack = [c for c in codes if CRACK_OF.get(c, 'surface') == want]
+        if same_crack:
+            orients = sorted({ORIENTATION_OF[c] for c in same_crack if c in ORIENTATION_OF})
+            extents = sorted({'360° / infinite' if EXTENT_OF[c] == 'full' else 'finite' for c in same_crack if c in EXTENT_OF})
+            need = ((' or '.join(orients) + ' orientation') if orients else '') + ((' with ' if orients else '') + ' or '.join(extents) + ' extent' if extents else '')
+            out.append(_c(f'{prefix}_none', title, 'tool', {}, {}, status='not_implemented', listed=same_crack,
+                          note=f'The methods listed here for this crack form need {need}; declare the flaw\'s actual orientation and extent.'))
     return out
-
 
 def _c(cid, title, geometry, route, by_loading, *, note='', status='available', listed=None):
     """A candidate: `route` is what the request must carry; `by_loading` maps each supported declared loading to the solution
@@ -127,9 +164,9 @@ def candidates_for(d):
             # 0.99.7 (EDR-H46): an assessment route; the circumferential options carry the through-wall shape (crack_type stays 'surface' at the request level).
             out.append(_c('cyl_circ_through', 'Cylinder, circumferential through-wall crack', 'cylinder',
                           {'orientation': 'circumferential', 'crack_type': 'through_wall', 'shape': 'through_wall', 'tee_junction': None},
-                          {'pressure': (['KCTCC1', 'KCTCC2'], {'loading': 'pressure'}), 'membrane_bending': (['KCTCC1'], {'loading': 'polynomial'}),
-                           'polynomial': (['KCTCC1'], {'loading': 'polynomial'})},
+                          CIRC_THROUGH_LOADS,
                           note='Pressure with the end-cap axial stress, a net-section axial force and, with a net-section moment, KCTCC2 (Eqs. 9B.164/9B.170); '
+                               'force and moment alone are entered the same way with zero pressure (9B.5.3, Eqs. 9B.169–9B.175); '
                                'a membrane/bending or polynomial axial stress enters as σm, σb with crack-face pressure (Eq. 9B.162, KCTCC1).'))
         elif crack == 'embedded':
             shape = 'infinite' if extent == 'full' else 'elliptical'
@@ -176,8 +213,11 @@ def candidates_for(d):
                            'forces, moments and pressure); declare the component as a cylinder with that stress. No elbow-specific solution is built in.'))
     elif comp == 'plate_with_hole':
         # 0.99.8 (EDR-H47): assessment routes through the hole block; the declared crack picks the through-wall or surface/corner solutions.
+        # 0.99.38 (UI-010, EDR-H78): 9B.4.3 surface crack in the bore (KPHSC1) and 9B.4.4 corner crack at the hole (KPHSC2) are distinct
+        # crack forms (PDF 542): a corner declaration opens KPHSC2, a surface declaration KPHSC1 only.
         kinds = ((('KPHTC1', 'tc1', 'one', 'single edge through-wall crack'), ('KPHTC2', 'tc2', 'two', 'double edge through-wall cracks')) if crack == 'through_wall' else
-                 (('KPHSC1', 'sc1', None, 'surface crack in the bore (membrane stress)'), ('KPHSC2', 'sc2', None, 'corner crack (membrane and bending)')) if crack == 'surface' else ())
+                 (('KPHSC1', 'sc1', None, 'surface crack in the bore (membrane stress)'),) if crack == 'surface' else
+                 (('KPHSC2', 'sc2', None, 'corner crack at the hole (membrane and bending)'),) if crack == 'corner' else ())
         for code, shape, cracks, t in kinds:
             route = {'shape': shape, 'tee_junction': None, **({'cracks': cracks} if cracks else {})}
             out.append(_c(f'hole_{code.lower()}', f'Plate with a hole · {t}', 'hole', route, {'membrane_bending': ([code], {})},
@@ -185,7 +225,8 @@ def candidates_for(d):
                                '(through-wall) biaxiality ratio are entered with the hole options.'))
         if not kinds:
             out.append(_c('hole_other', 'Plate with a hole', 'hole', {}, {}, status='not_implemented', listed=['KPHTC1', 'KPHTC2', 'KPHSC1', 'KPHSC2'],
-                          note='9B.4 covers through-wall edge cracks and surface/corner cracks at a hole; declare the crack as through-wall or surface.'))
+                          note='9B.4 covers through-wall edge cracks, a surface crack in the bore and a corner crack at the hole; declare the crack as '
+                               'through-wall, surface (in the bore) or corner (at the hole).'))
     elif comp == 'nozzle' and d.get('nozzle_position', 'G') != 'G':
         title, codes = NOZZLE_POSITIONS[d['nozzle_position']]
         out += listed_candidates('nozzle_' + d['nozzle_position'].lower(), title, codes, d)
@@ -206,9 +247,20 @@ def candidates_for(d):
                 out.append(_c(f'bar_{shape}', f'Round bar, {t} surface crack', 'bar', {'shape': shape, 'tee_junction': None},
                               {'membrane_bending': ([code], {'loading': 'stress'}), 'force_moment': ([code], {'loading': 'force_moment'})}))
     elif comp == 'ring_stiffened_cylinder' and crack == 'surface':
+        # 0.99.38 (UI-005/006, EDR-H78): 9B.9.1/9B.9.2 (PDF 559–560) are 360° circumferential toe cracks under pressure; the saved route takes the
+        # internal ring and internal pressure (9B.9.1.2(e)). Any other orientation, extent or surface, and any other loading, has no ring method here.
+        fits = orient == 'circumferential' and extent == 'full' and surface == 'inside'
         for cracks, code, t in (('one', 'KRCSCCL1', 'at the toe of one fillet weld'), ('both', 'KRCSCCL2', 'at the toes of both fillet welds')):
-            out.append(_c(f'ring_{cracks}', f'Ring-stiffened cylinder, 360° surface crack {t}', 'ring', {'cracks': cracks, 'tee_junction': None},
-                          {'pressure': ([code], {}), 'membrane_bending': ([code], {})}))
+            if fits:
+                out.append(_c(f'ring_{cracks}', f'Ring-stiffened cylinder, 360° surface crack {t}', 'ring', {'cracks': cracks, 'tee_junction': None},
+                              {'pressure': ([code], {})},
+                              note='Internal ring, internal pressure (9B.9.1.2(e)): K = p·Mp·√(πa). The entered ring surface stresses enter the reference '
+                                   'stress only; they cannot replace the pressure as the crack driving load.'))
+            else:
+                out.append(_c(f'ring_{cracks}', f'Ring-stiffened cylinder, surface crack {t} (needs the 360° circumferential inside toe crack)', 'ring', {}, {}, status='not_implemented', listed=[code],
+                              note='9B.9.1/9B.9.2 are 360° circumferential toe cracks under pressure, here with an internal ring and the crack on the inside '
+                                   'surface: declare orientation circumferential, extent 360° and surface inside. The external-ring vacuum case is in the '
+                                   'ring calculator only.'))
     elif comp == 'fillet_tee_joint' and crack in ('through_wall', 'embedded'):
         from .engine import TEE_JUNCTION_SOLUTIONS
         att = d.get('attachment') or 'flat_plate'
@@ -224,6 +276,12 @@ def candidates_for(d):
                            'circumferential_cylinder': ('cylinder', {'orientation': 'circumferential', 'crack_type': 'surface', 'shape': 'semi_elliptical'}, 'KCSCCE2'),
                            'sphere': ('sphere', {'shape': 'semi_elliptical'}, 'KSSCCE2')}[att]
         geom, route, code = component_route
+        fixed = {'longitudinal_cylinder': 'longitudinal', 'circumferential_cylinder': 'circumferential'}.get(att)
+        if fixed and fixed != orient:      # 0.99.38 (UI-013, EDR-H78): the attachment fixes the flaw orientation
+            out.append(_c('fillet_general', f'Fillet-weld tee joint, 9B.12.2 general solution ({att.replace("_", " ")}, {fixed} crack only)', 'tool', {}, {},
+                          status='not_implemented', listed=[code],
+                          note=f'A crack at a {att.replace("_", " ")} junction is {fixed}; declare the orientation {fixed}.'))
+            return out
         out.append(_c('fillet_general', f'Fillet-weld tee joint, 9B.12.2 general solution ({att.replace("_", " ")})', geom, {**route, 'tee_junction': att},
                       {ld: ([code], {'loading': 'polynomial'} if geom != 'cylinder' or route.get('orientation') == 'circumferential' else {})
                        for ld in ('pressure', 'membrane_bending', 'polynomial')},   # σ(x) of the junction is always entered as a polynomial
@@ -268,12 +326,25 @@ def residual_clause(d):
 LONGITUDINAL_SHELLS = ('cylinder', 'ring_stiffened_cylinder', 'elbow')
 
 
+# 0.99.38 (UI-025, EDR-H78): the objectives each route supports. The remaining-life / fatigue-growth workflow grows surface cracks in
+# cylinders, plates, spheres, at holes (bore and corner) and in the arbitrary-stress families; the bar, bolt, ring, nozzle-corner, fillet-toe and
+# embedded engines refuse it, as does every through-wall crack (tests/test_capability_09938.py runs every worked sample to confirm).
+NO_GROWTH_GEOMETRY = ('bar', 'ring', 'nozzle', 'fillet', 'embedded', 'tool')
+
+
+def objectives(row):
+    route = row.get('route') or {}
+    through = route.get('crack_type') == 'through_wall' or route.get('shape') == 'through_wall' or str(route.get('shape', '')).startswith('tc')
+    growth = row['status'] == 'available' and row['geometry'] not in NO_GROWTH_GEOMETRY and not through
+    return ['assessment'] + (['remaining_life', 'fatigue_growth'] if growth else [])
+
+
 def guide(d):
     """Candidates with status, solutions (inventory titles and clauses) and the full route for the declared loading."""
     loading = d.get('loading') or 'pressure'
     rows = []
     for c in candidates_for(d):
-        row = {'id': c['id'], 'title': c['title'], 'geometry': c['geometry'], 'note': c['note'], 'status': c['status']}
+        row = {'id': c['id'], 'title': c['title'], 'geometry': c['geometry'], 'note': c['note'], 'status': c['status'], 'route': c['route']}
         if c['status'] == 'available':
             if loading in c['by_loading']:
                 codes, extra = c['by_loading'][loading]
@@ -287,6 +358,7 @@ def guide(d):
                     ', '.join(x.replace('_', ' ') for x in sorted(c['by_loading'])) + '.'
         else:
             row['solutions'] = [solution_info(x) for x in c['listed']]
+        row['objectives'] = objectives(row)
         rows.append(row)
     available = [r for r in rows if r['status'] == 'available']
     # 0.99.31 (PE comment C-5): why a longitudinal crack has no solution under net-section force and moment, instead of a bare refusal.
