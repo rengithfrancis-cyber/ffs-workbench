@@ -299,7 +299,7 @@ test('saved studies survive an actual server restart',async({page,appServer})=>{
   await openExample(page);await openStudies(page);await startStudy(page);await preview(page);
   const record=await save(page);
   await appServer.restart();await page.goto(appServer.url);await expect(page.locator('#home')).toBeVisible();
-  await page.locator('#project-nav [data-example="sample-9-5"]').click();await expect(page.locator('.results-row')).toBeVisible();
+  await page.locator('#nav-reference').click();await page.locator('#reference-view [data-example="sample-9-5"]').click();await expect(page.locator('.results-row')).toBeVisible();
   await openStudies(page);await expect(page.locator(`[data-saved-row="${record.id}"]`)).toBeVisible();
   await openSaved(page,record.id);await expect(row(page,'temperature-1')).toHaveAttribute('data-status','calculated');
   expect(await (await page.request.get(appServer.url+`/api/studies/${record.id}`)).json()).toEqual(record);

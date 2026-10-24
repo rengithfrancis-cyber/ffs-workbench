@@ -143,7 +143,7 @@ test('invalid or cancelled case data leaves inputs intact and partial ξ stays i
 test('outside study coefficients retain their own surface and cannot unlock changed geometry',async({page})=>{
   await openExample(page,'demethanizer-cd1-2');await start(page,'depth','.085');
   // The main editor can show a different method; the dialog must use the captured case.
-  await page.locator('[data-example="sample-9-5"]').click();await expect(page.locator('body')).toHaveAttribute('aria-busy','false');
+  await page.locator('#nav-reference').click();await page.locator('#reference-view [data-example="sample-9-5"]').click();   // 0.99.40 (U6)await expect(page.locator('body')).toHaveAttribute('aria-busy','false');
   await tab(page,'Studies');await preview(page);await openData(page,'depth-1');
   await expect(page.locator('#study-data-dialog')).toContainText('KCSCLE2 · outside surface · Table 9B.13');
   await expect(page.locator('#study-data-dialog')).toContainText('blocked even with manual rows');

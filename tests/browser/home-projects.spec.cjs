@@ -29,7 +29,7 @@ test('home dashboard: create, rename, delete-if-empty, archive and restore proje
   await expect(page.locator('.project-card')).toHaveCount(0);
   // A project with a saved run is archived, not deleted
   await page.locator('#home-new-project').click();await page.locator('#project-name').fill('Unit 7');await page.locator('#project-submit').click();await busy(page);
-  await page.locator('[data-home-example="sample-9-5"]').click();await busy(page);
+  await page.locator('#nav-reference').click();await page.locator('#reference-view [data-example="sample-9-5"]').click();await busy(page);
   await expect(page.locator('.results-row')).toBeVisible();
   // 0.94.0: the sidebar starts a new assessment from scratch; copying a template's inputs is on its Basis & revisions tab.
   await page.getByRole('tab',{name:'Basis & revisions',exact:true}).click();await page.locator('#basis-create').click();await page.locator('#draft-title').fill('Example 9.5 in Unit 7');

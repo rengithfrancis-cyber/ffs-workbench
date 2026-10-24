@@ -94,6 +94,7 @@ register, full verification and a frozen manifest. Versions are targets; an incr
 | 0.99.37 | UI remediation U1/U2: units, library, load cases, component check | **Delivered** ([UI_U1_U2_09937_INCREMENT.md](UI_U1_U2_09937_INCREMENT.md)) (EDR-H76/H77). |
 | 0.99.38 | UI remediation U3: capability contract | **Delivered** ([UI_U3_09938_INCREMENT.md](UI_U3_09938_INCREMENT.md)) (EDR-H78). |
 | 0.99.39 | UI remediation U4/U5: transitions and controls | **Delivered** ([UI_U4_U5_09939_INCREMENT.md](UI_U4_U5_09939_INCREMENT.md)) (EDR-H79/H80). |
+| 0.99.40 | UI remediation U6: production navigation | **Delivered** ([UI_U6_09940_INCREMENT.md](UI_U6_09940_INCREMENT.md)) (EDR-H81). |
 | 0.98.13 | Annex 9D I: applicability, data, heat input, modifying factors, girth and seam welds | **Delivered** ([ANNEX9D1_09813_INCREMENT.md](ANNEX9D1_09813_INCREMENT.md)): eleventh increment of the annex coverage plan. |
 | 0.98.12 | Weight functions (9B.14) | **Delivered** ([WEIGHTFN_09812_INCREMENT.md](WEIGHTFN_09812_INCREMENT.md)): tenth increment of the annex coverage plan; 9B.14.4 partial pending source review (EDR-C123). |
 | 0.98.11 | Nozzles, rings, bars and bolts, fillet welds, elbows, sleeves, clad (9B.7–9B.13, 9C.7–9C.13) | **Delivered** ([ATTACHMENTS_09811_INCREMENT.md](ATTACHMENTS_09811_INCREMENT.md)): ninth increment of the annex coverage plan. |

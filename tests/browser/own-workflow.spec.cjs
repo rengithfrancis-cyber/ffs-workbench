@@ -5,7 +5,7 @@ const FW1=samples.find(s=>s.code==='FW-1');
 
 async function completeSample(page,id){
   await page.locator('#go-home').click().catch(()=>{});await busy(page);
-  await page.locator(`[data-sample="${id}"]`).click();await page.locator('#start-submit').click();await busy(page);
+  await page.locator('#nav-learn').click();await page.locator(`[data-sample="${id}"]`).click();await page.locator('#start-submit').click();await busy(page);   // 0.99.40 (U6): samples are in Learn
   for(let guard=0;guard<12;guard++){
     if(await page.locator('#sample-fill').count()){await page.locator('#sample-fill').click();await busy(page);}
     await page.waitForLoadState('networkidle');await busy(page);

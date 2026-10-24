@@ -55,7 +55,7 @@ test('opening an example after a hole route clears the hole state (UI-008)',asyn
   await expect(page.locator('#hole-options')).toBeVisible();
   page.on('dialog',d=>d.accept());
   const calc=page.waitForResponse(r=>/\/api\/calculate$/.test(r.url()));
-  await page.locator('[data-example="sample-9-5"]').first().click();
+  await page.locator('#nav-reference').click();await page.locator('#reference-view [data-example="sample-9-5"]').click();   // 0.99.40 (U6)
   const result=await (await calc).json();await busy(page);
   expect(result.method).toBe('KCSCLE1');
   await expect(page.locator('#subtitle')).not.toContainText('KPHSC');

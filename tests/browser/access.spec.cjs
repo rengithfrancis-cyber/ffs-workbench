@@ -73,7 +73,7 @@ test('the approver who saved a run cannot accept it, and evidence flags cannot b
   await page.locator('#signin-username').fill('admin.one');await page.locator('#signin-password').fill(PASSWORD);
   await Promise.all([page.waitForEvent('load'),page.locator('#signin-form button[type="submit"]').click()]);
   await expect(page.locator('#home')).toBeVisible();await expect(page.locator('body')).toHaveAttribute('aria-busy','false');
-  await page.locator('#project-nav [data-example="sample-9-5"]').click();
+  await page.locator('#nav-reference').click();await page.locator('#reference-view [data-example="sample-9-5"]').click();
   await expect(page.locator('.results-row')).toBeVisible();
   await runCurrent(page);
   const saved=await saveSnapshot(page,'Run I saved myself');

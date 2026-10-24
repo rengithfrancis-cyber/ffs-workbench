@@ -40,8 +40,10 @@ for(const [id,tref,printedPage] of [['demethanizer-cd2-1',-13.3,39],['demethaniz
 
 test('Demethanizer coverage lists eight cases with bounded outside reproductions',async({page})=>{
   await openExample(page,'demethanizer-cd2-1');
-  await expect(page.locator('#project-nav [data-example]')).toHaveCount(9);
-  await expect(page.locator('#project-nav')).toContainText('outside-surface cases use bounded report reproduction');
+  await page.locator('#nav-reference').click();                          // 0.99.40 (U6): the reproductions are in Reference
+  await expect(page.locator('#reference-view [data-example]')).toHaveCount(9);
+  await expect(page.locator('#reference-view')).toContainText('outside-surface cases use bounded report reproduction');
+  await page.locator('#reference-view [data-example="demethanizer-cd2-1"]').click();await expect(page.locator('body')).toHaveAttribute('aria-busy','false');
   await tab(page,'Reference library');
   await expect(page.locator('#demethanizer-coverage')).toContainText('8 / 8 NUMERICAL CASES');
   await expect(page.locator('[data-coverage-case]')).toHaveCount(8);

@@ -310,3 +310,7 @@ select.finder-confirm{border-color:var(--amber);box-shadow:0 0 0 2px var(--warn-
 
 dialog.finder-dialog{max-width:860px}.finder-dialog .finder-facets{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
 .members-dialog{max-width:620px;width:calc(100% - 32px)}.members-dialog fieldset{border:0;padding:0;margin:14px 0}.members-dialog legend{font-size:12px;margin-bottom:6px}.members-table select,.member-add select{padding:7px 8px;border:1px solid var(--border);border-radius:4px;background:var(--paper);color:var(--ink);max-width:100%}.member-add{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}.member-add select{flex:1 1 160px}.members-history{margin-top:16px;font-size:12px}.members-history ul{margin:8px 0 0;padding-left:16px;line-height:1.7}.error-text{color:var(--bad-ink);font-size:12px;min-height:1em}
+
+/* 0.99.40 (UI review U6): folded calculator tabs and the Tools toggle; Home destinations */
+.tabs [hidden]{display:none!important}.tools-toggle{background:none;border:0;border-bottom:2px solid transparent;color:var(--accent,#0a66ff);font:inherit;font-weight:600;padding:0 2px 13px;cursor:pointer;white-space:nowrap}.tools-toggle:hover{border-bottom-color:currentColor}.nav-destination small{display:block}.sample-item[hidden],.sample-group[hidden]{display:none!important}
+#home-view-search{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--surface,#fff);color:inherit}

@@ -168,9 +168,15 @@ function circPayload() {
 }
 function circMethod() {const c=state.circumferential,p=c.loading==='pressure';if(c.shape==='through_wall')return p&&Number(c.moment)>0?'KCTCC2':'KCTCC1';return c.shape==='360'?(p?'KCSCCL1':'KCSCCL2'):(p?'KCSCCE1':'KCSCCE2');}
 
+// 0.99.40 (UI review U6 / IA-01, EDR-H81): the sidebar leads to three destinations — Learn (worked samples), Reference (the exact source
+// reproductions) and Tools (calculators) — instead of listing every source example permanently. Their ids, deep links and records are unchanged.
+const TOOL_TABS=['level1','growth','charpy','estimation','laws','coa','lbb','infinite','longitudinal','throughwall','circumferential','ring','plate','hole','embedded','sphere','nozzle','bar','fillet','weightfn','stressanalysis'];
 function renderNav() {
-  $('#project-nav').innerHTML = ['Demethanizer','Sample pressure vessel'].map(project => `<div class="project-group"><div class="project-title"><span class="folder">▱</span>${esc(project)}</div>${state.catalog.examples.filter(e=>e.project===project).map(e=>`<button class="case-button ${!state.draft&&!state.snapshot&&state.example?.id===e.id?'active':''}" data-example="${e.id}"><span>${esc(e.name)}<small>${esc(e.component)}</small></span></button>`).join('')}${project==='Demethanizer'?`<p class="soon-note">${state.catalog.demethanizer_cases.length} source cases · outside-surface cases use bounded report reproduction</p>`:''}</div>`).join('');
-  document.querySelectorAll('[data-example]').forEach(button=>button.onclick=()=>selectExample(button.dataset.example));
+  const n=state.journey?.samples?.length||0;
+  $('#project-nav').innerHTML=`<button type="button" class="case-button nav-destination" id="nav-learn" data-home-view="learn"><span>Learn<small>${n||''} worked samples to practise on</small></span></button>`
+    +`<button type="button" class="case-button nav-destination" id="nav-reference" data-home-view="reference"><span>Reference<small>${state.catalog.examples.length} exact source reproductions</small></span></button>`
+    +`<button type="button" class="case-button nav-destination" id="nav-tools" data-home-view="tools"><span>Tools<small>${TOOL_TABS.length} standalone calculators</small></span></button>`;
+  document.querySelectorAll('[data-home-view]').forEach(b=>b.onclick=()=>openHomeView(b.dataset.homeView));
 }
 function syncControls() {
   // 0.99.37 (UI-020): busy is an additional lock. A control a view rendered disabled (read-only, unavailable, unused) keeps that state;
@@ -1162,6 +1168,10 @@ function render() {
   if(state.tab!=='studies'&&state.savedOpenBusy)cancelSavedOpen();
   updateHeader();
   document.querySelectorAll('[data-tab]').forEach(b=>{const active=b.dataset.tab===state.tab;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});
+  // 0.99.40 (U6 / IA-01): an assessment shows its own steps; the calculators fold behind Tools unless a tool is active or the user opens them
+  {const show=state.showToolTabs||state.toolSession==='blank'||TOOL_TABS.includes(state.tab);
+   const row=$('#tool-tabs');if(row)row.hidden=!show;
+   const t=$('#tools-toggle');if(t){t.setAttribute('aria-expanded',String(show));t.textContent=show?'Hide tools ‹':'Tools ›';t.hidden=state.toolSession==='blank';}}
   $('#view').innerHTML=(journeyStrip()+samplePanel()+({assessment:assessmentView,applicability:applicabilityView,basis:basisView,toolruns:toolRunsView,method:methodView,properties:()=>propertiesView()+componentView(),level1:level1View,charpy:chView,estimation:teView,laws:glView,longitudinal:lcView,circumferential:circView,sphere:sphView,plate:plView,hole:phView,embedded:emView,nozzle:nzView,bar:brView,ring:rgView,fillet:fwView,weightfn:wfView,stressanalysis:saView,trace:traceView,compare:compareView,studies:studiesView,remaining:remainingLifeView,coa:coaView,growth:growthView,infinite:infiniteView,throughwall:throughWallView,lbb:lbbView,library:libraryView,plan:planView}[state.tab])());
   if (state.tab==='assessment') {bindForm();bindPrimaryProfile();loadFlawFigure();}
   if (state.tab==='applicability') bindApplicability();
@@ -1388,6 +1398,7 @@ function relativeDate(value) {
   return days<1?'today':days===1?'yesterday':days<30?`${days} days ago`:new Date(value).toLocaleDateString();
 }
 function renderHome() {
+  if(state.homeView&&state.homeView!=='home'){renderHomeView(state.homeView);return;}
   const archived=state.allProjects.filter(p=>p.archived_at).length;
   if(!archived)state.showArchived=false;
   const projects=state.showArchived?state.allProjects:state.projects;
@@ -1401,16 +1412,19 @@ function renderHome() {
       ${!drafts.length&&!runs.length?'<p class="plain-note">No assessments yet.</p>':''}${p.archived_at||!projectMay(p,'write')?'':`<div class="project-actions"><button type="button" class="button" data-new-assessment="${p.id}">+ New assessment</button></div>`}</article>`;
   };
   const recent=state.runs.slice(0,6);
-  $('#home').innerHTML=(`<div class="home-hero"><div><div class="eyebrow">${esc(state.workspace.demo?'DEMO WORKSPACE':'WORKSPACE')}</div><h1>${esc(state.workspace.name||'Local workspace')}</h1><p class="subtitle">Crack-like flaw assessments to API 579-1/ASME FFS-1:2021 Part 9: stress intensity, reference stress, failure assessment diagram, fatigue growth and leak-before-break, with every source and assumption recorded.</p></div><div class="heading-actions"><button type="button" class="button" id="home-example">Open an example</button><button type="button" class="button" id="home-new-project">+ New project</button><button type="button" class="button primary" id="home-new-assessment">+ New assessment</button></div></div>
+  $('#home').innerHTML=(`<div class="home-hero"><div><div class="eyebrow">${esc(state.workspace.demo?'DEMO WORKSPACE':'WORKSPACE')}</div><h1>${esc(state.workspace.name||'Local workspace')}</h1><p class="subtitle">Crack-like flaw assessments to API 579-1/ASME FFS-1:2021 Part 9: stress intensity, reference stress, failure assessment diagram, fatigue growth and leak-before-break, with every source and assumption recorded.</p></div><div class="heading-actions"><button type="button" class="button" id="home-new-project">+ New project</button><button type="button" class="button primary" id="home-new-assessment">+ New assessment</button></div></div>
   <div class="status-strip"><span class="status-chip">API 579-1 Part 9</span><span>Level 2 crack-like flaw calculations to API 579-1/ASME FFS-1:2021 Part 9, with every source and assumption recorded. The fitness-for-service decision remains with the assessing engineer.</span><button type="button" class="link-button" data-open-development>Verification <span class="version">v${esc((state.workspace.application_version||'').split('.').slice(0,2).join('.'))}</span></button></div>
   ${tourDismissed()?'':`<div class="card getting-started" id="getting-started"><div class="card-head"><h2>Getting started</h2><button type="button" class="link-button" id="tour-dismiss">Got it, hide this</button></div><div class="card-body"><ol><li><b>New assessment</b>Choose the project, describe the flaw (component, crack, surface, loading) and pick the solution the guide offers. No example needed.</li><li><b>Enter what the solution needs</b>Only its inputs are shown; the list at the top says what is still missing and where.</li><li><b>Run, check applicability, save</b>⌘/Ctrl+Enter runs; the Applicability tab lists what must be declared; a saved run is recalculated by the server and can no longer be changed.</li><li><b>Report and review</b>Print the engineering report, compare runs, build parametric studies, and read the engineering basis under Verification &amp; administration.</li></ol></div></div>`}
   ${(()=>{const p=storedPending();return p&&!state.pending?`<div class="card resume-card" id="pending-card"><div class="card-body"><b>Unsaved new assessment:</b> ${esc(p.title||'Untitled')} <small>${esc(projectName(p.pending?.project_id)||'')} · kept in this browser since ${esc(new Date(p.saved_at).toLocaleString())}</small><div class="method-actions"><button type="button" class="button primary" id="resume-pending">Resume</button><button type="button" class="link-button" id="discard-pending">Discard</button></div></div></div>`:'';})()}
   <div class="home-metrics">${[['Projects',totals.projects],['Assessments',totals.drafts],['Saved runs',totals.runs],['Saved studies',totals.studies]].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>
   <form class="card finder-card" id="home-finder"><div class="card-body"><label for="home-finder-query"><b>Find the right assessment</b> <small class="muted">Describe the flaw and what you need, or enter a solution code or a clause.</small></label><div class="finder-search"><input id="home-finder-query" type="search" maxlength="500" placeholder="e.g. circumferential crack at a girth weld, remaining life · KCSCLE1 · 9.5.2" autocomplete="off"><button type="submit" class="button primary" id="home-finder-go">Find</button></div></div></form>
   <div class="home-grid"><section><div class="section-head"><h2>Projects</h2>${archived?`<label class="inline-check"><input type="checkbox" id="show-archived" ${state.showArchived?'checked':''}> Show archived (${archived})</label>`:''}</div>
-    ${projects.length?`<div class="project-cards">${projects.map(card).join('')}</div>`:`<div class="card empty-result" id="home-empty"><h3>Start with a project</h3><p>Projects group the assessments, saved runs and studies for one piece of equipment or one study. Create one, or or open a sample assessment to see a worked one.</p><button type="button" class="button primary" id="home-empty-project">+ New project</button></div>`}</section>
+    ${projects.length?`<div class="project-cards">${projects.map(card).join('')}</div>`:`<div class="card empty-result" id="home-empty"><h3>Start with a project</h3><p>Projects group the assessments, saved runs and studies for one piece of equipment or one study. Create one, or practise on a worked sample in Learn.</p><button type="button" class="button primary" id="home-empty-project">+ New project</button></div>`}</section>
     <aside class="column-stack">${templatesCard()}<div class="card"><div class="card-head"><h2>Recent runs</h2><small>${state.runs.length} saved</small></div>${recent.length?`<div class="recent-list">${recent.map(r=>`<button type="button" class="recent-run" data-home-run="${r.id}"><span>${esc(r.name)}<small>${esc(projectName(r.project_id)||'No project')} · ${esc(new Date(r.created_at).toLocaleString())}</small></span><span aria-hidden="true">›</span></button>`).join('')}</div>`:'<div class="card-body plain-note">Saved runs appear here.</div>'}</div>
-    <div class="card"><div class="card-head"><h2>Published examples</h2><small>${state.catalog.examples.length} source cases · reproduce the source</small></div><div class="card-body template-chips">${state.catalog.examples.map(e=>`<button type="button" class="template-chip" data-home-example="${e.id}">${esc(e.name)}<small>${esc(e.component)}</small></button>`).join('')}</div></div></aside></div>${sampleGallery()}`);
+    <div class="card" id="home-destinations"><div class="card-head"><h2>Learn, reference and tools</h2></div><div class="recent-list">
+      <button type="button" class="recent-run" data-home-view="learn"><span>Learn<small>${(state.journey?.samples||[]).length} worked samples, grouped and searchable — practise a complete assessment</small></span><span aria-hidden="true">›</span></button>
+      <button type="button" class="recent-run" data-home-view="reference"><span>Reference<small>${state.catalog.examples.length} exact source reproductions with their fixed basis (PTB-14, Demethanizer report)</small></span><span aria-hidden="true">›</span></button>
+      <button type="button" class="recent-run" data-home-view="tools"><span>Tools<small>${TOOL_TABS.length} standalone calculators outside an assessment</small></span><span aria-hidden="true">›</span></button></div></div></aside></div>`);
   $('#home-new-project').onclick=()=>openProjectDialog();
   $('#home-new-assessment').onclick=()=>openStartDialog();
   $('#home-finder').onsubmit=e=>{e.preventDefault();openFinder($('#home-finder-query').value);};
@@ -1420,11 +1434,10 @@ function renderHome() {
   if($('#resume-pending'))$('#resume-pending').onclick=()=>resumePending();
   if($('#discard-pending'))$('#discard-pending').onclick=()=>{if(window.confirm('Discard the unsaved new assessment kept in this browser?')){clearPending();renderHome();}};
   if($('#home-empty-project'))$('#home-empty-project').onclick=()=>openProjectDialog();
-  $('#home-example').onclick=()=>selectExample('sample-9-5');
+  $('#home').querySelectorAll('[data-home-view]').forEach(b=>b.onclick=()=>openHomeView(b.dataset.homeView));
   if($('#show-archived'))$('#show-archived').onchange=e=>{state.showArchived=e.target.checked;renderHome();};
   $('#home').querySelectorAll('[data-home-draft]').forEach(b=>b.onclick=()=>openDraft(b.dataset.homeDraft));
   $('#home').querySelectorAll('[data-home-run]').forEach(b=>b.onclick=()=>openSnapshot(b.dataset.homeRun));
-  $('#home').querySelectorAll('[data-home-example]').forEach(b=>b.onclick=()=>selectExample(b.dataset.homeExample));
   $('#home').querySelectorAll('[data-open-development]').forEach(b=>b.onclick=()=>openDevelopment());
   if($('#tour-dismiss'))$('#tour-dismiss').onclick=()=>{try{localStorage.setItem('ffs-tour-dismissed','1');}catch(e){}render();};
   bindProjectActions($('#home'));
@@ -2315,6 +2328,40 @@ function bindJourney(){
 }
 function refreshJourney(){const j=$('#journey');if(j){j.outerHTML=journeyStrip();bindJourney();}const p=$('#sample-panel');if(p){p.outerHTML=samplePanel();bindSamplePanel();}}
 // ---- sample projects
+// 0.99.40 (UI review U6 / IA-01, EDR-H81): Learn, Reference and Tools are their own destinations (deep links #learn, #reference, #tools; the
+// browser's back button returns), so Home keeps the production workflow: projects, recent work, New assessment and your templates.
+const HOME_VIEWS={learn:'Learn',reference:'Reference',tools:'Tools'};
+function openHomeView(view){
+  if(state.busy)return;
+  if(state.mode==='workspace'&&!mayLeave())return;
+  state.homeView=HOME_VIEWS[view]?view:'home';state.mode='home';
+  const hash=state.homeView==='home'?'':'#'+state.homeView;
+  if(location.hash!==hash)history.pushState(null,'',hash||location.pathname);
+  render();window.scrollTo(0,0);
+}
+function homeViewShell(view,intro,body){
+  return `<div class="home-hero"><div><div class="eyebrow"><button type="button" class="link-button" id="home-back">‹ Home</button></div><h1>${esc(HOME_VIEWS[view])}</h1><p class="subtitle">${intro}</p></div></div>
+    <div class="card"><div class="card-body"><label for="home-view-search" class="sr-only">Search ${esc(HOME_VIEWS[view])}</label><input id="home-view-search" type="search" placeholder="Search ${esc(HOME_VIEWS[view].toLowerCase())}…" autocomplete="off"></div></div>${body}`;
+}
+function renderHomeView(view){
+  const tools=TOOL_TABS.map(id=>[id,document.querySelector(`[data-tab="${id}"]`)?.textContent||id]);
+  const body=view==='learn'?sampleGallery()
+    :view==='reference'?`<section class="card" id="reference-view"><div class="card-head"><h2>Source reproductions</h2><small>fixed basis · not templates</small></div><div class="card-body">
+      <p class="plain-note">Each reproduces a published calculation exactly — its coefficients, rounded interaction values and inputs come from the source. Use it to check the workbench against the source; to assess your own component start a new assessment or a worked sample in Learn. The four Demethanizer outside-surface cases use bounded report reproduction (the report's geometry and stresses).</p>
+      <div class="sample-groups">${[...new Set(state.catalog.examples.map(e=>e.project))].map(g=>`<div class="sample-group"><h3>${esc(g)}</h3>${state.catalog.examples.filter(e=>e.project===g).map(e=>`<button type="button" class="sample-item" data-example="${e.id}"><span><b>${esc(e.name)}</b><small>${esc(e.component)}</small></span><span class="sample-start">Open ›</span></button>`).join('')}</div>`).join('')}</div></div></section>`
+    :`<section class="card" id="tools-view"><div class="card-head"><h2>Calculators</h2><small>results are not saved unless you save the tool run</small></div><div class="card-body"><div class="sample-groups"><div class="sample-group">${tools.map(([id,label])=>`<button type="button" class="sample-item" data-open-tool="${id}"><span><b>${esc(label)}</b><small>${esc(id)}</small></span><span class="sample-start">Open ›</span></button>`).join('')}</div></div></div></section>`;
+  const intro={learn:'Worked samples to practise on: each starts like a new assessment with the values to enter at every step, and tells you whether your result matches.',
+    reference:'The published source calculations the workbench reproduces exactly, for verification. They are not templates for new work.',
+    tools:'Standalone calculators for a single solution or step; an assessment uses the same methods through its own route.'}[view];
+  $('#home').innerHTML=homeViewShell(view,intro,body);
+  $('#home-back').onclick=()=>openHomeView('home');
+  $('#home').querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>startSample(b.dataset.sample));
+  $('#home').querySelectorAll('[data-example]').forEach(b=>b.onclick=()=>selectExample(b.dataset.example));
+  $('#home').querySelectorAll('[data-open-tool]').forEach(b=>b.onclick=()=>openTool(b.dataset.openTool));
+  $('#home-view-search').oninput=e=>{const q=e.target.value.trim().toLowerCase();
+    $('#home').querySelectorAll('.sample-item').forEach(b=>{b.hidden=!!q&&!b.textContent.toLowerCase().includes(q);});
+    $('#home').querySelectorAll('.sample-group').forEach(g=>{g.hidden=![...g.querySelectorAll('.sample-item')].some(b=>!b.hidden);});};
+}
 function sampleGallery(){
   const list=state.journey?.samples||[];if(!list.length)return '';
   const groups=[...new Set(list.map(s=>s.project))];
@@ -2429,7 +2476,7 @@ function templatesCard(){
   const count=err?(known?`${list.length} known · not refreshed`:'not loaded'):known?`${list.length} saved`:'loading…';
   const failure=err?`<p class="field-help warn" id="templates-error">${esc(known?'The template list could not be refreshed; showing the templates loaded earlier.':'The templates could not be loaded, so none are shown — this is not an empty library.')} ${esc(err)} <button type="button" class="link-button" id="templates-retry">Retry</button></p>`:'';
   if(!known&&!err)return `<div class="card" id="templates-card"><div class="card-head"><h2>Your templates</h2><small>${count}</small></div><div class="card-body plain-note">Loading your templates…</div></div>`;
-  return `<div class="card" id="templates-card"><div class="card-head"><h2>Your templates</h2><small id="templates-count">${count}</small></div>${failure}${list.length?`<div class="recent-list">${list.map(t=>`<div class="template-row"><button type="button" class="recent-run" data-template-start="${t.id}"><span>${esc(t.name)}<small>${esc(t.route_title||'')}${t.description?' · '+esc(t.description):''}</small></span><span aria-hidden="true">Start ›</span></button><button type="button" class="link-button" data-template-retire="${t.id}" title="Retire this template (kept in its history)">Retire</button></div>`).join('')}</div>`:err?'':'<div class="card-body plain-note">Save any assessment as a template from its Basis &amp; revisions tab; it then starts new assessments with your route, methods and wording.</div>'}</div>`;
+  return `<div class="card" id="templates-card"><div class="card-head"><h2>Your templates</h2><small id="templates-count">${count}</small></div>${failure}${list.length?`<div class="recent-list">${list.map(t=>`<div class="template-row"><button type="button" class="recent-run" data-template-start="${t.id}"><span>${esc(t.name)}<small>${esc(t.route_title||'')}${t.description?' · '+esc(t.description):''}</small><small class="template-meta">${esc(t.calculation?.inputs?.unit_system==='SI'?'SI units':'US units')} · revision ${esc(String(t.revision||1))}${t.created_by?' · by '+esc(t.created_by):''}</small></span><span aria-hidden="true">Start ›</span></button><button type="button" class="link-button" data-template-retire="${t.id}" title="Retire this template (kept in its history)">Retire</button></div>`).join('')}</div>`:err?'':'<div class="card-body plain-note">Save any assessment as a template from its Basis &amp; revisions tab; it then starts new assessments with your route, methods and wording.</div>'}</div>`;
 }
 function bindTemplatesCard(root){
   if(root&&root.querySelector('#templates-retry'))root.querySelector('#templates-retry').onclick=()=>loadTemplates();
@@ -4216,7 +4263,10 @@ function openProjectDialog(project=null) {
   $('#project-dialog').showModal();
 }
 $('#new-project').onclick=()=>openProjectDialog();
-$('#go-home').onclick=()=>{if(state.busy||!mayLeave())return;state.mode='home';render();};
+$('#go-home').onclick=()=>openHomeView('home');
+if($('#tools-toggle'))$('#tools-toggle').onclick=()=>{state.showToolTabs=!(state.showToolTabs||TOOL_TABS.includes(state.tab));if(!state.showToolTabs&&TOOL_TABS.includes(state.tab))state.tab='assessment';render();};
+// 0.99.40 (U6): the browser's back and forward buttons move between Home and its destinations
+window.addEventListener('popstate',()=>{if(state.mode!=='home'||state.busy)return;const v=location.hash.slice(1);state.homeView=HOME_VIEWS[v]?v:'home';render();});
 $('#brand-home').onclick=event=>{event.preventDefault();$('#go-home').click();};
 $('#open-development').onclick=()=>openDevelopment();
 // P2-1 theme: 'system' follows prefers-color-scheme; light/dark set data-theme on <html>. Stored per browser only.
@@ -4335,6 +4385,7 @@ try {
   try{state.journey=await api('/api/journey');}catch(e){state.journey=null;}
   await Promise.all([loadTemplates(),loadPolicy()]);
   await refreshWorkspace();
+  state.homeView=HOME_VIEWS[location.hash.slice(1)]?location.hash.slice(1):'home';   // 0.99.40: deep links #learn, #reference, #tools
   renderNav();setMode('home');renderHome();status('Ready · choose a project, an assessment or an example');
 } catch(error) {if(!error?.gate){showError(error);status('Local service unavailable');}}
 // ---------------------------------------------------------------- remaining life (9.5.1.2 STEPs 1–7) in the assessment

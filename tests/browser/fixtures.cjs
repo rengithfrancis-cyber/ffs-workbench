@@ -91,11 +91,12 @@ const test=base.extend({
 });
 
 async function openExample(page,id='sample-9-5') {
-  // The app opens on Home; examples are opened from the sidebar template list.
+  // The app opens on Home; since 0.99.40 (U6) the source reproductions are opened from Reference.
   await page.goto('/');
   await expect(page.locator('body')).toHaveAttribute('aria-busy','false');
   await expect(page.locator('#home')).toBeVisible();
-  await page.locator(`#project-nav [data-example="${id}"]`).click();
+  await page.locator('#nav-reference').click();
+  await page.locator(`#reference-view [data-example="${id}"]`).click();
   await expect(page.locator('body')).toHaveAttribute('aria-busy','false');
   await expect(page.locator('#error')).toBeHidden();
   await expect(page.locator('.results-row')).toBeVisible();
@@ -104,7 +105,8 @@ async function reloadToExample(page,id='sample-9-5') {
   await page.reload();
   await expect(page.locator('#home')).toBeVisible();
   await expect(page.locator('body')).toHaveAttribute('aria-busy','false');
-  await page.locator(`#project-nav [data-example="${id}"]`).click();
+  await page.locator('#nav-reference').click();
+  await page.locator(`#reference-view [data-example="${id}"]`).click();
   await expect(page.locator('.results-row')).toBeVisible();
 }
 async function runCurrent(page) {
@@ -119,6 +121,8 @@ async function runCurrent(page) {
 async function tab(page,name){
   if(name==='Reference library'){await page.locator('#open-development').click();await page.locator('[data-devtab="library"]').click();return;}
   if(await page.locator('#workspace-view').isHidden()&&await page.locator('#dev-back').count())await page.locator('#dev-back').click();
+  const target=page.getByRole('tab',{name,exact:true,includeHidden:true});
+  if(await target.isHidden()&&await page.locator('#tools-toggle').isVisible())await page.locator('#tools-toggle').click();   // 0.99.40 (U6): calculators fold behind Tools
   await page.getByRole('tab',{name,exact:true}).click();
 }
 async function saveSnapshot(page,name) {

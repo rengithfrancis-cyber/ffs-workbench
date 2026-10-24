@@ -32,7 +32,7 @@ test('switching units keeps the J-test toughness and the flow-stress cut-off phy
 // 0.99.37 (UI-002): a worked sample keeps the units its values are stored in; its fill-in never copies them into another unit system.
 test('a worked sample starts in its own units',async({page})=>{
   await page.goto('/');await busy(page);
-  await page.locator('[data-sample="sample-01"]').click();
+  await page.locator('#nav-learn').click();await page.locator('[data-sample="sample-01"]').click();
   await expect(page.locator('#start-units')).toBeDisabled();
   await expect(page.locator('#start-units')).toHaveAttribute('title',/keeps the units/);
 });

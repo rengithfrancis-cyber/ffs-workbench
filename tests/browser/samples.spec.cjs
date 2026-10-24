@@ -11,7 +11,7 @@ for(const [n,group] of groups.entries()){
     await page.goto('/');await busy(page);
     for(const s of group){
       await page.locator('#go-home').click().catch(()=>{});await busy(page);
-      await page.locator(`[data-sample="${s.id}"]`).click();
+      await page.locator('#nav-learn').click();await page.locator(`[data-sample="${s.id}"]`).click();   // 0.99.40 (U6): samples are in Learn
       await expect(page.locator('#start-dialog')).toHaveJSProperty('open',true);
       await expect(page.locator(`input[name="start-route"][value="${s.route}"]`)).toBeChecked();
       await expect(page.locator('#start-title-input')).toHaveValue(s.name);
