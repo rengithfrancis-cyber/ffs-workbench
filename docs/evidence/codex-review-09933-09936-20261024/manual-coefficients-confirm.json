@@ -1,0 +1,161 @@
+{
+  "automatic_request": {
+    "example_id": "new-pressure",
+    "inputs": {
+      "unit_system": "US",
+      "inside_radius": 60,
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 1.5,
+      "pressure": 458,
+      "primary_stress": [
+        16500,
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual_stress": 0,
+      "yield_strength": 38000,
+      "toughness": 53523.1,
+      "temperature": 50
+    },
+    "coefficients": {
+      "mode": "table_9b"
+    },
+    "pressure_sif": "equation_9b_187",
+    "fad": {
+      "interaction_mode": "table_9_3",
+      "base_constraint": "plane_strain",
+      "edge_constraint": "plane_stress",
+      "lr_max": 1
+    }
+  },
+  "manual_request": {
+    "example_id": "new-pressure",
+    "inputs": {
+      "unit_system": "US",
+      "inside_radius": 60,
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 1.5,
+      "pressure": 458,
+      "primary_stress": [
+        16500,
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual_stress": 0,
+      "yield_strength": 38000,
+      "toughness": 53523.1,
+      "temperature": 50
+    },
+    "coefficients": {
+      "mode": "manual",
+      "method": "KCSCLE1",
+      "surface": "inside",
+      "a0": [
+        1.066832,
+        -0.6606939999999998,
+        4.031355400000001,
+        -3.8693300000000006,
+        -2.868810399999999,
+        6.450181199999999,
+        -2.7879899999999997
+      ],
+      "a1": [
+        0.2014498,
+        0.2079862,
+        1.5869954000000002,
+        -0.846668,
+        -1.5302140000000002,
+        1.7664706000000001,
+        -0.5981700000000001
+      ],
+      "geometry": {
+        "t_over_ri": 0.016666666666666666,
+        "a_over_c": 0.39999999999999997,
+        "a_over_t": 0.6
+      },
+      "source": "Exact same automatic Table 9B.12 rows, copied for review",
+      "entered_by": "Independent reviewer"
+    },
+    "pressure_sif": "equation_9b_187",
+    "fad": {
+      "interaction_mode": "table_9_3",
+      "base_constraint": "plane_strain",
+      "edge_constraint": "plane_stress",
+      "lr_max": 1
+    }
+  },
+  "automatic": {
+    "status": "outside_envelope",
+    "complete": true,
+    "governing": {
+      "location": "interior",
+      "angle": 85.77410821673128,
+      "kr": 0.8526434273495763
+    }
+  },
+  "manual": {
+    "status": "within_envelope",
+    "complete": true,
+    "front_present": false,
+    "points": [
+      {
+        "position": "base",
+        "constraint": "plane_strain",
+        "effective_length": 0.6,
+        "length_unit": "in",
+        "phi0": 1.0,
+        "kj": 0.0,
+        "x": 0.0,
+        "xi": 1.0,
+        "xi_source": "No secondary/residual driving force: interaction contribution is zero.",
+        "phi": 1.0,
+        "kr": 0.8504929477252329,
+        "missing": null,
+        "within_envelope": true
+      },
+      {
+        "position": "edge",
+        "constraint": "plane_stress",
+        "effective_length": 1.5,
+        "length_unit": "in",
+        "phi0": 1.0,
+        "kj": 0.0,
+        "x": 0.0,
+        "xi": 1.0,
+        "xi_source": "No secondary/residual driving force: interaction contribution is zero.",
+        "phi": 1.0,
+        "kr": 0.6689772130728578,
+        "missing": null,
+        "within_envelope": true
+      }
+    ],
+    "level_outcome": {
+      "level": 2,
+      "criterion": "met",
+      "points": [
+        {
+          "position": "base",
+          "lr": 0.7485359522230786,
+          "kr": 0.8504929477252329,
+          "within": true
+        },
+        {
+          "position": "edge",
+          "lr": 0.7485359522230786,
+          "kr": 0.6689772130728578,
+          "within": true
+        }
+      ],
+      "text": "Every assessment point evaluated is on or inside the FAD: the Level 2 numerical criterion is met (STEP 12.2). Level 2 eligibility is not established: a 9.2.2(e)(1) limit is not yet recorded (9.4.3.1).",
+      "crack_front": "K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.",
+      "disposition": "not_evaluated",
+      "level_2_eligibility": "indeterminate"
+    }
+  }
+}

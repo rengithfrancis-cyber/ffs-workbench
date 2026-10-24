@@ -1,6 +1,10 @@
 // Quantities use the assessment's unit system; dimensionless lookup bindings do not change.
 export const pressureFactor = 0.006894757293168361;
 export const sifFactor = pressureFactor * Math.sqrt(0.0254);
+// 0.99.37 (UI-001, EDR-H76): one factor per physical dimension, US → SI. Temperatures use temp(); intervals scale by 5/9.
+export const UNIT = {length: 25.4, area: 645.16, stress: pressureFactor, toughness: sifFactor, toughnessKsi: sifFactor*1000,
+  energy: 1.3558179483314004, jIntegral: 0.17512683524647636, force: 4.4482216152605, moment: 112.9848290276167,
+  heatInput: 1000/25.4, travelSpeed: 25.4/60};
 
 export function convertAssessmentUnits(inputs, material, profiles, target) {
   const result = structuredClone({inputs, material, profiles});
@@ -14,7 +18,18 @@ export function convertAssessmentUnits(inputs, material, profiles, target) {
   for(const key of ['pressure','residual_stress','yield_strength']) multiply(v,key,stress);
   v.primary_stress = v.primary_stress.map(x=>x == null ? x : x*stress);
   multiply(v,'toughness',toughness);v.temperature=temp(v.temperature);v.unit_system=target;
-  if(m.mode==='indexed_curve') {m.reference_temperature=temp(m.reference_temperature);multiply(m,'upper_shelf_toughness',toughness);}
+  const energy = si ? UNIT.energy : 1/UNIT.energy, jint = si ? UNIT.jIntegral : 1/UNIT.jIntegral, interval = si ? 5/9 : 9/5;
+  if(m.mode==='indexed_curve') {
+    m.reference_temperature=temp(m.reference_temperature);multiply(m,'upper_shelf_toughness',toughness);
+    multiply(m,'specified_yield',stress);multiply(m,'charpy_energy',energy);                 // 0.99.37 (UI-001): the exemption-curve T_ref inputs
+  }
+  if(m.mode==='asme_viii') multiply(m,'specified_yield',stress);
+  if(m.mode==='test_data') {
+    for(const k of ['modulus','test_yield','test_tensile'])multiply(m,k,stress);
+    multiply(m,'test_j',jint);multiply(m,'test_ctod',length);
+  }
+  if(m.mode==='upper_shelf_charpy') {multiply(m,'cv_upper_shelf',energy);multiply(m,'modulus',stress);}
+  if(m.mode==='austenitic_table') multiply(m,'modulus',stress);
   if(m.mode==='master_curve') {
     // Temperatures and stresses convert; Charpy energies (J ↔ ft-lb) and test toughness/J/CTOD use their own units.
     for(const k of ['reference_temperature','cv_temperature','t_reference','test_temperature'])m[k]=temp(m[k]);
@@ -24,11 +39,19 @@ export function convertAssessmentUnits(inputs, material, profiles, target) {
     for(const k of ['cv','cv_lower_shelf','cv_upper_shelf'])multiply(m,k,si?1.3558179483314004:1/1.3558179483314004);
     multiply(m,'test_toughness',si?sifFactor*1000:1/(sifFactor*1000));multiply(m,'test_j',si?0.17512683524647636:1/0.17512683524647636);
     for(const k of ['test_ctod','test_thickness'])multiply(m,k,length);
+    const adj = m.t0_adjustments;
+    if(adj) {
+      for(const k of ['k_rate_dynamic','k_rate_static'])multiply(adj,k,si?UNIT.toughnessKsi:1/UNIT.toughnessKsi);
+      if(adj.hydrogen)multiply(adj.hydrogen,'alternative_shift',interval);
+    }
+    if(m.constraint_9h)for(const k of ['primary_membrane','primary_bending'])multiply(m.constraint_9h,k,stress);
   }
   for(const p of Object.values(result.profiles)) {
     if(p.mode==='polynomial') p.coefficients=p.coefficients.map(x=>x == null ? x : x*stress);
     if(p.mode==='annex_9d') {
       multiply(p,'yield_strength',stress);multiply(p,'weld_width',length);multiply(p,'distance',length);multiply(p,'repair_depth',length);multiply(p,'corner_shell_thickness',length);multiply(p,'corner_shell_radius',length);
+      // 0.99.37 (UI-001): girth attenuation radius; heat input J/mm ↔ kJ/in (9D.5/9D.6) and travel speed mm/s ↔ in/min. Arc current and voltage keep their units.
+      multiply(p,'mean_radius',length);multiply(p,'heat_input_rate',si?UNIT.heatInput:1/UNIT.heatInput);multiply(p,'travel_speed',si?UNIT.travelSpeed:1/UNIT.travelSpeed);
     }
     if(p.mode==='weld_9_5') {
       multiply(p,'weld_width',length);multiply(p,'distance',length);multiply(p,'weld_yield_strength',stress);
@@ -93,3 +116,37 @@ export function shiftDecimal(value, places) {
     + (point < all.length ? '.' + all.slice(point) : '');
   return Number(text.replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, ''));
 }
+
+// 0.99.37 (UI-001, EDR-H76): the request blocks outside inputs/material/profiles that carry physical quantities. Each block converts once, nulls
+// and blank strings stay as they are, and text the user typed into a list field converts number by number. Leak rates keep the user's own unit.
+export function convertAssessmentExtras(blocks, from, target) {
+  const result = structuredClone(blocks);
+  if (from === target) return result;
+  const si = target === 'SI', f = d => si ? d : 1/d;
+  const stress = f(UNIT.stress), length = f(UNIT.length);
+  const temp = v => v == null || v === '' ? v : si ? (Number(v)-32)*5/9 : Number(v)*9/5+32;
+  const scale = (v, k) => v == null || v === '' || !Number.isFinite(Number(v)) ? v : Number(v)*k;
+  const scaleList = (v, k) => v == null || v === '' ? v : Array.isArray(v) ? v.map(x => scale(x, k))
+    : String(v).split(',').map(x => x.trim() === '' ? x : String(scale(x.trim(), k))).join(', ');
+  const {fad, materialReference, loadCases, tearing, lbbOptions, primaryProfile} = result;
+  if (fad) fad.tensile_strength = scale(fad.tensile_strength, stress);
+  if (materialReference && materialReference.unit_system !== target) {
+    for (const k of ['yield_strength','tensile_strength','modulus']) materialReference[k] = scale(materialReference[k], stress);
+    materialReference.temperature = temp(materialReference.temperature);materialReference.unit_system = target;
+  }
+  for (const c of loadCases?.cases || []) {
+    c.pressure = scale(c.pressure, stress);c.residual_stress = scale(c.residual_stress, stress);c.temperature = temp(c.temperature);
+    c.primary_stress = scaleList(c.primary_stress, stress);c.secondary_coefficients = scaleList(c.secondary_coefficients, stress);
+  }
+  if (tearing) {
+    tearing.modulus = scale(tearing.modulus, stress);tearing.max_extension = scale(tearing.max_extension, length);
+    tearing.jr_initiation = scale(tearing.jr_initiation, f(UNIT.jIntegral));
+    const n = Number(tearing.jr_n);
+    if (tearing.jr_c != null && tearing.jr_c !== '' && Number.isFinite(n)) tearing.jr_c = scale(tearing.jr_c, f(UNIT.jIntegral)/length**n);   // J/length^n
+    if (Array.isArray(tearing.increments)) tearing.increments = tearing.increments.map(x => scale(x, length));
+  }
+  if (lbbOptions) {lbbOptions.modulus = scale(lbbOptions.modulus, stress);lbbOptions.detectable_area = scale(lbbOptions.detectable_area, f(UNIT.area));}
+  if (primaryProfile?.points) primaryProfile.points = primaryProfile.points.map(([x, v]) => [x, scale(v, stress)]);
+  return result;
+}
+

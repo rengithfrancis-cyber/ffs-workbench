@@ -53,7 +53,7 @@ from .membership import MEMBERSHIP_VERSION, NEED_TITLES, ROLE_TITLES as PROJECT_
 from .workspace_models import ProjectMemberSet, ProjectVisibilitySet, TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate, IssuanceCreate, FinderSearch, FinderInterpret
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.99.36'
+APP_VERSION = '0.99.37'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
@@ -582,6 +582,15 @@ def create_app(db_path=None, access=None):
     @app.post('/api/applicability')
     def applicability(request: CalculationRequest):
         return evaluate_applicability(request)
+
+    # 0.99.37 (UI-003, EDR-H77): which load-case fields the route consumes and where each goes, for the Load cases form
+    @app.post('/api/load-case-fields')
+    def case_fields(request: CalculationRequest):
+        from .ffs.engine import load_case_fields
+        try:
+            return load_case_fields(request.model_copy(update={'load_cases': None, 'remaining_life': None}), calculate)
+        except (ValueError, OverflowError, ZeroDivisionError) as exc:
+            raise HTTPException(422, str(exc))
 
     @app.post('/api/crack-opening-area')
     def coa(request: CrackOpeningAreaRequest):

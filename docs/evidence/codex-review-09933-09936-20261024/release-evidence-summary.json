@@ -1,0 +1,542 @@
+[
+  {
+    "version": "0.99.33",
+    "revision": "08229c5",
+    "source_count": 899,
+    "mismatches": [
+      {
+        "path": "docs/ANNEX9A_VALIDATION_RECORDS.md",
+        "expected": "6b400709bb5f8c80c88436413a1f1bb50ba6305e8b7db93caa6dc4ca7fcb901f",
+        "actual": "d84b28f0b49061664815b47b4f92f6e7a0f93c0d40dc71ecf798a627166f3f0a"
+      }
+    ],
+    "missing_from_commit": [],
+    "checks": {
+      "python": {
+        "exists": true,
+        "declared": {
+          "run": 1076,
+          "passed": 1068,
+          "skipped": 8,
+          "log": ".work/verification/errata-09933/python-tests.log"
+        },
+        "sha256": "1599fb90fe248b357efe345aeb3616d53be8d2d2b6ebe0efe7d2b856f9b59577",
+        "tail": [
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "exit 0"
+        ],
+        "actual_test_summaries": [
+          "Ran 1076 tests in 63.417s",
+          "OK (skipped=8)"
+        ]
+      },
+      "javascript": {
+        "exists": true,
+        "declared": {
+          "passed": 62,
+          "log": ".work/verification/errata-09933/javascript-tests.log"
+        },
+        "sha256": "140ca64cf98a357085e762f7cdc3d0dbb3278b123246944f6172f20e8f72d245",
+        "tail": [
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 654.041917",
+          "exit 0"
+        ],
+        "actual_test_summaries": [
+          "# tests 62",
+          "# pass 62",
+          "# fail 0"
+        ]
+      },
+      "frontend_api_contracts": {
+        "exists": true,
+        "declared": {
+          "status": "passed",
+          "log": ".work/verification/errata-09933/contracts.log"
+        },
+        "sha256": "f0713c2f367abb24b89bc75122fc995d9108d665eb8c16169dbd7f45f632726c",
+        "tail": [
+          "    \"full pressure manual A1 and paired Pb survive helper/API\",",
+          "    \"full pressure study archive/report retain mode and calculation evidence\"",
+          "  ],",
+          "  \"engine_version\": \"0.62.0\"",
+          "}"
+        ],
+        "actual_test_summaries": []
+      },
+      "browser": {
+        "exists": true,
+        "declared": {
+          "browser_error_logs_empty": 189,
+          "log": ".work/verification/errata-09933/browser-run.log",
+          "start": "2026-10-24T18:42:05.524Z",
+          "expected": 189,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0,
+          "results": ".work/verification/errata-09933/browser-results.json"
+        },
+        "sha256": "cf7af8337ecfd92fcfeea8a39fc4fe8cc9d510b8ec3a828a2815164a88010d86",
+        "tail": [
+          "To open last HTML report run:",
+          "\u001b[36m\u001b[39m",
+          "\u001b[36m  npx playwright show-report\u001b[39m",
+          "\u001b[36m\u001b[39m",
+          "exit 0"
+        ],
+        "results_exist": true,
+        "actual_stats": {
+          "startTime": "2026-10-24T18:42:05.524Z",
+          "duration": 426642.68700000003,
+          "expected": 189,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "actual_test_summaries": []
+      },
+      "python_postgres_local": {
+        "exists": true,
+        "declared": {
+          "server": "local pgserver PostgreSQL 16.2 via scripts/run_tests_postgres.py, client tools on PATH, FFS_REQUIRE_PG_TOOLS=1",
+          "log": ".work/verification/errata-09933/python-postgres-local.log",
+          "log_sha256": "f0736539a12e9b2e69636e9e0c9d685c8199c39b165ef8b3a5c098c596904356",
+          "run": 1076,
+          "passed": 1066,
+          "skipped": 10
+        },
+        "sha256": "f0736539a12e9b2e69636e9e0c9d685c8199c39b165ef8b3a5c098c596904356",
+        "tail": [
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "exit 0"
+        ],
+        "matches_recorded_hash": true,
+        "actual_test_summaries": [
+          "Ran 1076 tests in 77.339s",
+          "OK (skipped=10)"
+        ]
+      }
+    },
+    "validation_doc_snapshot_exists": true,
+    "validation_doc_diff_summary": {
+      "added_links": [
+        "docs/evidence/errata-09933.json"
+      ],
+      "removed_links": [],
+      "other_lines_changed": false
+    }
+  },
+  {
+    "version": "0.99.34",
+    "revision": "17aa9ed",
+    "source_count": 902,
+    "mismatches": [
+      {
+        "path": "docs/ANNEX9A_VALIDATION_RECORDS.md",
+        "expected": "0e6e09ac25101073395ba46fac15aee53377bea0f67574e8d82fe253f2209684",
+        "actual": "11bc48d76a35629433c04697dc456f932fcf8f6857f2f31cf01f219a8db93a89"
+      }
+    ],
+    "missing_from_commit": [],
+    "checks": {
+      "python": {
+        "exists": true,
+        "declared": {
+          "run": 1080,
+          "passed": 1072,
+          "skipped": 8,
+          "log": ".work/verification/level2policy-09934/python-tests.log"
+        },
+        "sha256": "c116c7f3cab858d6b6bfe4ff72d3af587f3b450b50c296237eb3a567a9cbd35c",
+        "tail": [
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "exit 0"
+        ],
+        "actual_test_summaries": [
+          "Ran 1080 tests in 63.155s",
+          "OK (skipped=8)"
+        ]
+      },
+      "javascript": {
+        "exists": true,
+        "declared": {
+          "passed": 62,
+          "log": ".work/verification/level2policy-09934/javascript-tests.log"
+        },
+        "sha256": "5a7895d0217a626c1472f53c53f47cc76e964cfcdfc883cf0a60c2afa0087914",
+        "tail": [
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 655.083208",
+          "exit 0"
+        ],
+        "actual_test_summaries": [
+          "# tests 62",
+          "# pass 62",
+          "# fail 0"
+        ]
+      },
+      "frontend_api_contracts": {
+        "exists": true,
+        "declared": {
+          "status": "passed",
+          "log": ".work/verification/level2policy-09934/contracts.log"
+        },
+        "sha256": "f0713c2f367abb24b89bc75122fc995d9108d665eb8c16169dbd7f45f632726c",
+        "tail": [
+          "    \"full pressure manual A1 and paired Pb survive helper/API\",",
+          "    \"full pressure study archive/report retain mode and calculation evidence\"",
+          "  ],",
+          "  \"engine_version\": \"0.62.0\"",
+          "}"
+        ],
+        "actual_test_summaries": []
+      },
+      "browser": {
+        "exists": true,
+        "declared": {
+          "browser_error_logs_empty": 189,
+          "log": ".work/verification/level2policy-09934/browser-run.log",
+          "start": "2026-10-24T19:09:08.094Z",
+          "expected": 189,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0,
+          "results": ".work/verification/level2policy-09934/browser-results.json"
+        },
+        "sha256": "0e12b887d65f47d30e0f5b96f8e0683f178ed0effe1974452a7a757240fb0431",
+        "tail": [
+          "To open last HTML report run:",
+          "\u001b[36m\u001b[39m",
+          "\u001b[36m  npx playwright show-report\u001b[39m",
+          "\u001b[36m\u001b[39m",
+          "exit 0"
+        ],
+        "results_exist": true,
+        "actual_stats": {
+          "startTime": "2026-10-24T19:09:08.094Z",
+          "duration": 422509.6,
+          "expected": 189,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "actual_test_summaries": []
+      },
+      "python_postgres_local": {
+        "exists": true,
+        "declared": {
+          "server": "local pgserver PostgreSQL 16.2 via scripts/run_tests_postgres.py, client tools on PATH, FFS_REQUIRE_PG_TOOLS=1",
+          "log": ".work/verification/level2policy-09934/python-postgres-local.log",
+          "log_sha256": "272992a04a898f9912de99d6a6453bf26d33b9a7aa1c8981e281db8c794d16c7",
+          "run": 1080,
+          "passed": 1070,
+          "skipped": 10
+        },
+        "sha256": "272992a04a898f9912de99d6a6453bf26d33b9a7aa1c8981e281db8c794d16c7",
+        "tail": [
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "exit 0"
+        ],
+        "matches_recorded_hash": true,
+        "actual_test_summaries": [
+          "Ran 1080 tests in 77.772s",
+          "OK (skipped=10)"
+        ]
+      }
+    },
+    "validation_doc_snapshot_exists": true,
+    "validation_doc_diff_summary": {
+      "added_links": [
+        "docs/evidence/level2policy-09934.json"
+      ],
+      "removed_links": [],
+      "other_lines_changed": false
+    }
+  },
+  {
+    "version": "0.99.35",
+    "revision": "7f4c433",
+    "source_count": 905,
+    "mismatches": [
+      {
+        "path": "docs/ANNEX9A_VALIDATION_RECORDS.md",
+        "expected": "4ebc6b322c0389b0175458de8a5623c0fcdf218d454b49e47cf4c4ff34e26765",
+        "actual": "e37b8e2ea6ccb181f717a9374eee2c09cddf104ccd8290c6e1baefb4c2c8e7c4"
+      }
+    ],
+    "missing_from_commit": [],
+    "checks": {
+      "python": {
+        "exists": true,
+        "declared": {
+          "run": 1086,
+          "passed": 1078,
+          "skipped": 8,
+          "log": ".work/verification/kernel-09935/python-tests.log"
+        },
+        "sha256": "83c2daba7aea701f3f907cac5788a3c0cebf7811b92512eb7321615613ae9491",
+        "tail": [
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "exit 0"
+        ],
+        "actual_test_summaries": [
+          "Ran 1086 tests in 62.672s",
+          "OK (skipped=8)"
+        ]
+      },
+      "javascript": {
+        "exists": true,
+        "declared": {
+          "passed": 62,
+          "log": ".work/verification/kernel-09935/javascript-tests.log"
+        },
+        "sha256": "01e9354e2e73b5d040f9bfca6c4ae08cea21adf8cde615e4fe15621b5b555a21",
+        "tail": [
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 665.805625",
+          "exit 0"
+        ],
+        "actual_test_summaries": [
+          "# tests 62",
+          "# pass 62",
+          "# fail 0"
+        ]
+      },
+      "frontend_api_contracts": {
+        "exists": true,
+        "declared": {
+          "status": "passed",
+          "log": ".work/verification/kernel-09935/contracts.log"
+        },
+        "sha256": "f0713c2f367abb24b89bc75122fc995d9108d665eb8c16169dbd7f45f632726c",
+        "tail": [
+          "    \"full pressure manual A1 and paired Pb survive helper/API\",",
+          "    \"full pressure study archive/report retain mode and calculation evidence\"",
+          "  ],",
+          "  \"engine_version\": \"0.62.0\"",
+          "}"
+        ],
+        "actual_test_summaries": []
+      },
+      "browser": {
+        "exists": true,
+        "declared": {
+          "browser_error_logs_empty": 189,
+          "log": ".work/verification/kernel-09935/browser-run.log",
+          "start": "2026-10-24T19:23:44.231Z",
+          "expected": 189,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0,
+          "results": ".work/verification/kernel-09935/browser-results.json"
+        },
+        "sha256": "82ab166c969d95f280fba7b56e92b58272fa51d91576f29037209fb966d7814d",
+        "tail": [
+          "To open last HTML report run:",
+          "\u001b[36m\u001b[39m",
+          "\u001b[36m  npx playwright show-report\u001b[39m",
+          "\u001b[36m\u001b[39m",
+          "exit 0"
+        ],
+        "results_exist": true,
+        "actual_stats": {
+          "startTime": "2026-10-24T19:23:44.231Z",
+          "duration": 419913.335,
+          "expected": 189,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "actual_test_summaries": []
+      },
+      "python_postgres_local": {
+        "exists": true,
+        "declared": {
+          "server": "local pgserver PostgreSQL 16.2 via scripts/run_tests_postgres.py, client tools on PATH, FFS_REQUIRE_PG_TOOLS=1",
+          "log": ".work/verification/kernel-09935/python-postgres-local.log",
+          "log_sha256": "055b3a48b3c13578e32033e8de2f9333b93c6314282ada78f7cdeaef8cfe3b33",
+          "run": 1086,
+          "passed": 1076,
+          "skipped": 10
+        },
+        "sha256": "055b3a48b3c13578e32033e8de2f9333b93c6314282ada78f7cdeaef8cfe3b33",
+        "tail": [
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "exit 0"
+        ],
+        "matches_recorded_hash": true,
+        "actual_test_summaries": [
+          "Ran 1086 tests in 77.084s",
+          "OK (skipped=10)"
+        ]
+      }
+    },
+    "validation_doc_snapshot_exists": true,
+    "validation_doc_diff_summary": {
+      "added_links": [
+        "docs/evidence/kernel-09935.json"
+      ],
+      "removed_links": [],
+      "other_lines_changed": false
+    }
+  },
+  {
+    "version": "0.99.36",
+    "revision": "fbc9008",
+    "source_count": 910,
+    "mismatches": [
+      {
+        "path": "docs/ANNEX9A_VALIDATION_RECORDS.md",
+        "expected": "141f272a6334d624d0fb8bbe4a1716522ed40eb1cdd904ea7ae3104c8abaa5c1",
+        "actual": "12259c434bef065f39d36fb80b0e30e01937acb2e73a2ba2be8ef64a4ff4b106"
+      }
+    ],
+    "missing_from_commit": [],
+    "checks": {
+      "python": {
+        "exists": true,
+        "declared": {
+          "run": 1095,
+          "passed": 1087,
+          "skipped": 8,
+          "log": ".work/verification/crackfront-09936/python-tests.log"
+        },
+        "sha256": "553f7c6011c94338ac44977a913539bf52d3fee463a57971ba860cc8b885cc0a",
+        "tail": [
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "exit 0"
+        ],
+        "actual_test_summaries": [
+          "Ran 1095 tests in 66.404s",
+          "OK (skipped=8)"
+        ]
+      },
+      "javascript": {
+        "exists": true,
+        "declared": {
+          "passed": 62,
+          "log": ".work/verification/crackfront-09936/javascript-tests.log"
+        },
+        "sha256": "6176050522e2e9447f4a938fb9a119382104154b68907a81804811564002665e",
+        "tail": [
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 672.81475",
+          "exit 0"
+        ],
+        "actual_test_summaries": [
+          "# tests 62",
+          "# pass 62",
+          "# fail 0"
+        ]
+      },
+      "frontend_api_contracts": {
+        "exists": true,
+        "declared": {
+          "status": "passed",
+          "log": ".work/verification/crackfront-09936/contracts.log"
+        },
+        "sha256": "9262f97a833da62a59fd723392af799f32468821080617d52c3d28fc7b53209b",
+        "tail": [
+          "    \"full pressure manual A1 and paired Pb survive helper/API\",",
+          "    \"full pressure study archive/report retain mode and calculation evidence\"",
+          "  ],",
+          "  \"engine_version\": \"0.63.0\"",
+          "}"
+        ],
+        "actual_test_summaries": []
+      },
+      "browser": {
+        "exists": true,
+        "declared": {
+          "browser_error_logs_empty": 190,
+          "log": ".work/verification/crackfront-09936/browser-run.log",
+          "start": "2026-10-24T19:50:13.162Z",
+          "expected": 190,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0,
+          "results": ".work/verification/crackfront-09936/browser-results.json"
+        },
+        "sha256": "4779f27efdf521d2a532ffacb4631708b7a91e700a2111a2ed661f38ad8d1e6a",
+        "tail": [
+          "To open last HTML report run:",
+          "\u001b[36m\u001b[39m",
+          "\u001b[36m  npx playwright show-report\u001b[39m",
+          "\u001b[36m\u001b[39m",
+          "exit 0"
+        ],
+        "results_exist": true,
+        "actual_stats": {
+          "startTime": "2026-10-24T19:50:13.162Z",
+          "duration": 419043.225,
+          "expected": 190,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        },
+        "actual_test_summaries": []
+      },
+      "python_postgres_local": {
+        "exists": true,
+        "declared": {
+          "server": "local pgserver PostgreSQL 16.2 via scripts/run_tests_postgres.py, client tools on PATH, FFS_REQUIRE_PG_TOOLS=1",
+          "log": ".work/verification/crackfront-09936/python-postgres-local.log",
+          "log_sha256": "af8b4a8b5e2e5fb576dca413d7bc423c2772bb4064e30287bb3ef94cf8dcfb7d",
+          "run": 1095,
+          "passed": 1085,
+          "skipped": 10
+        },
+        "sha256": "af8b4a8b5e2e5fb576dca413d7bc423c2772bb4064e30287bb3ef94cf8dcfb7d",
+        "tail": [
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "exit 0"
+        ],
+        "matches_recorded_hash": true,
+        "actual_test_summaries": [
+          "Ran 1095 tests in 82.336s",
+          "OK (skipped=10)"
+        ]
+      }
+    },
+    "validation_doc_snapshot_exists": true,
+    "validation_doc_diff_summary": {
+      "added_links": [
+        "docs/evidence/crackfront-09936.json"
+      ],
+      "removed_links": [],
+      "other_lines_changed": false
+    }
+  }
+]

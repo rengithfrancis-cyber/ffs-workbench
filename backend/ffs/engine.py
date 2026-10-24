@@ -242,20 +242,78 @@ def ray_utilisation(lr, kr, lr_cap, limit=fad_ordinate):
     return 1/hi if hi > 0 else float('inf')
 
 
+# 0.99.37 (UI-003, EDR-H77): where a load-case primary stress goes. The routes that take σ(x) normal to the crack plane as a nested polynomial
+# receive the case polynomial there; every other route reads the assessment's own primary_stress (or does not use it, which the
+# perturbation check below detects and refuses).
+NESTED_PRIMARY = {'plate': 'stress', 'sphere': 'stress', 'embedded': 'stress', 'circumferential': 'axial_stress'}
+CASE_FIELDS = ('pressure', 'temperature', 'primary_stress', 'residual_stress', 'secondary_coefficients')
+
+
+def case_destinations(request):
+    """{field: where the override is applied} for this request's route."""
+    out = {'pressure': 'inputs.pressure', 'temperature': 'inputs.temperature', 'residual_stress': 'inputs.residual_stress',
+           'secondary_coefficients': 'stress_profiles.secondary', 'primary_stress': 'inputs.primary_stress'}
+    for route, key in NESTED_PRIMARY.items():
+        option = getattr(request, route, None)
+        if option is not None and getattr(option, 'loading', None) == 'polynomial':
+            out['primary_stress'] = f'{route}.{key}'
+    return out
+
+
 def _case_request(request, case):
-    """The request with one load case applied: inputs and the secondary profile; load cases and remaining life removed."""
+    """The request with one load case applied (to the route's own loads, case_destinations); load cases and remaining life removed."""
     data = request.model_dump()
     inputs = data['inputs']
+    destinations = case_destinations(request)
     for key in ('pressure', 'temperature', 'primary_stress', 'residual_stress'):
         value = getattr(case, key)
         if value is not None:
-            inputs[key] = value
+            target = destinations[key].split('.')
+            (data[target[0]] if target[0] != 'inputs' else inputs)[target[1]] = value
     if case.secondary_coefficients is not None:
         data.setdefault('stress_profiles', {})['secondary'] = {'mode': 'polynomial', 'coefficients': case.secondary_coefficients,
                                                               'source': f'Load case "{case.label}": secondary stress polynomial supplied with the case.'}
     data['load_cases'] = None
     data['remaining_life'] = None
     return CalculationRequest.model_validate(data)
+
+
+def _signature(res):
+    fad = res.get('fad') or {}
+    return (res.get('lr'), tuple((p.get('kp'), p.get('k_sr')) for p in res.get('points', [])),
+            tuple(p.get('kr') for p in fad.get('points', [])), (res.get('crack_front') or {}).get('governing'))
+
+
+def _perturbed(case, key, inputs):
+    """The case with one override moved by a clearly non-zero amount (a tenth of the yield strength for stresses, 15° for temperature)."""
+    step = 0.1*inputs.yield_strength
+    value = getattr(case, key)
+    moved = {'pressure': lambda v: v*1.25 + step*0.01 + 1.0, 'temperature': lambda v: v + 15.0, 'residual_stress': lambda v: abs(v)*1.5 + step,
+             'primary_stress': lambda v: [v[0] + step, *v[1:]], 'secondary_coefficients': lambda v: [v[0] + step, *v[1:]]}[key](value)
+    return case.model_copy(update={key: moved})
+
+
+def case_field_consumed(request, case, key, calculate_fn):
+    """Whether the route consumes this override: the case with the field perturbed must change a reported quantity (Lr, a K, a Kr)."""
+    try:
+        base = _signature(calculate_fn(_case_request(request, case)))
+        moved = _signature(calculate_fn(_case_request(request, _perturbed(case, key, request.inputs))))
+    except (ValueError, OverflowError, ZeroDivisionError):
+        return True                   # the solver reacted to the field (or refused the case on its own terms)
+    return base != moved
+
+
+def load_case_fields(request, calculate_fn):
+    """0.99.37 (UI-003): which load-case fields the request's route consumes, by the same perturbation, for the form."""
+    from .models import LoadCase
+    i, dest = request.inputs, case_destinations(request)
+    route, _, key = dest['primary_stress'].partition('.')
+    current = {'pressure': i.pressure if i.pressure is not None else 0.0, 'temperature': i.temperature if i.temperature is not None else 70.0,
+               'residual_stress': i.residual_stress or 0.0, 'secondary_coefficients': [0.0]*5,
+               'primary_stress': list(getattr(getattr(request, route), key) if route != 'inputs' else i.primary_stress)}
+    # each field on its own, at its present value: only the perturbation of that field differs between the two runs
+    return {k: {'used': case_field_consumed(request, LoadCase(label='probe', **{k: current[k]}), k, calculate_fn), 'applied_to': dest[k]}
+            for k in CASE_FIELDS}
 
 
 def load_cases_block(request, result, calculate_fn):
@@ -285,11 +343,17 @@ def load_cases_block(request, result, calculate_fn):
                 'input_hash': res.get('input_hash') if res else None, 'blocked': blocked}
 
     rows.append(summarise('Base case (entered inputs)', result, {}))
+    destinations = case_destinations(request)
     for case in spec.cases:
-        overrides = {k: getattr(case, k) for k in ('pressure', 'temperature', 'primary_stress', 'residual_stress', 'secondary_coefficients') if getattr(case, k) is not None}
+        overrides = {k: getattr(case, k) for k in CASE_FIELDS if getattr(case, k) is not None}
         try:
+            # 0.99.37 (UI-003, EDR-H77): an override the route does not consume is refused, never reported as an assessed case.
+            unused = [k for k in overrides if not case_field_consumed(request, case, k, calculate_fn)]
+            if unused:
+                raise ValueError('The selected route does not use the load-case ' + ', '.join(k.replace('_', ' ') for k in unused)
+                                 + ': changing it leaves every reported result unchanged. Enter the case on the route\'s own loads.')
             res = calculate_fn(_case_request(request, case))
-            rows.append(summarise(case.label, res, overrides, case.note))
+            rows.append({**summarise(case.label, res, overrides, case.note), 'applied_to': {k: destinations[k] for k in overrides}})
         except (ValueError, ValidationError) as exc:
             rows.append(summarise(case.label, None, overrides, case.note, blocked=str(exc)[:400]))
     complete = [i for i, r in enumerate(rows) if r['utilisation'] is not None]
@@ -372,6 +436,13 @@ def calculate(request: CalculationRequest):
             result['limitations'].append('Remaining life (9.5.1): numerical growth steps for the recorded mechanism and data; the Level 3 '
                                         'assessment, the STEP 6 conditions and the remaining-life disposition are not established.')
         if request.component is not None:
+            # 0.99.37 (UI-004, EDR-H77): the Annex 2C check is a cylinder calculation; it needs a route whose geometry is a cylindrical shell
+            # with its inside radius and pressure in use. A plate, bar or tee never lends it a neutral stand-in radius.
+            from .relevance import input_relevance
+            used = input_relevance(ENTERED.get().model_dump())['fields']
+            if not (used['inside_radius']['used'] and used['pressure']['used']):
+                raise ValueError('The Annex 2C / Part 3 component check uses the cylinder equations (2C.3.3.1) and needs a cylindrical shell with its '
+                                 'inside radius and pressure; the selected route has no such shell. Remove the component check.')
             # Inputs are covered by input_hash through the request record; the block is derived from them.
             result['component'] = component_block(request, to_us(request.inputs))
             result['limitations'].append('Annex 2C shell values and Part 3 brittle fracture steps are numerical checks for the entered '

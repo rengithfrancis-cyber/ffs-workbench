@@ -1,0 +1,80 @@
+{
+  "review_revision": "fbc900854bde2949e2a9a8421c98a9e92325ecd8",
+  "application_version": "0.99.36",
+  "review_date": "2026-10-24",
+  "disposition": "changes_required",
+  "implementation_owner": "Claude",
+  "independent_reviewer": "Codex",
+  "engineering_acceptance": "not_established_by_this_review",
+  "findings": [
+    {
+      "id": "R36-01",
+      "severity": "P1",
+      "title": "Crack-front search misses a failing near-surface region",
+      "status": "confirmed",
+      "baseline_location": "backend/ffs/crack_front.py:39-79",
+      "evidence": [
+        "search-confirm.json",
+        "independent_moments.py",
+        "api-probe.json"
+      ]
+    },
+    {
+      "id": "R36-02",
+      "severity": "P1",
+      "title": "Identical manual coefficients bypass whole-front assessment",
+      "status": "confirmed",
+      "baseline_location": "backend/ffs/engine.py:648-656",
+      "evidence": [
+        "manual-coefficients-confirm.json",
+        "api-probe.json"
+      ]
+    },
+    {
+      "id": "R36-03",
+      "severity": "P1",
+      "title": "Endpoint-only consumers understate utilization and misrank load cases",
+      "status": "confirmed",
+      "baseline_location": "backend/ffs/engine.py:272-278",
+      "evidence": [
+        "load-case-ranking-confirm.json",
+        "review-probe.json",
+        "rerun-response.json",
+        "api-probe.json"
+      ]
+    },
+    {
+      "id": "R36-04",
+      "severity": "P2",
+      "title": "Literal Level 2 eligibility omits the flaw-form condition",
+      "status": "confirmed",
+      "baseline_location": "backend/ffs/applicability.py:348,772-881",
+      "evidence": [
+        "review-probe.json"
+      ]
+    },
+    {
+      "id": "R36-05",
+      "severity": "P2",
+      "title": "Zero partial entries overstates original P3/P4/P5 delivery",
+      "status": "confirmed",
+      "baseline_location": "scripts/build_coverage_inventory.py:435",
+      "evidence": [
+        "closure-ledger.json",
+        "portable-reproductions.log"
+      ]
+    },
+    {
+      "id": "R36-06",
+      "severity": "P2",
+      "title": "Near-endpoint segmented integration drops a finite contribution",
+      "status": "confirmed",
+      "baseline_location": "backend/ffs/weight_function.py:100-101,133-159",
+      "evidence": [
+        "near-endpoint-diagnosis.json",
+        "near-endpoint-geometry-sweep.json",
+        "api-probe.json"
+      ]
+    }
+  ]
+}

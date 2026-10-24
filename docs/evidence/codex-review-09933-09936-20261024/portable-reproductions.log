@@ -1,0 +1,19 @@
+{
+  "status": "all six review reproductions confirmed",
+  "meaning": "Passing asserts defective baseline behavior; these are not product acceptance tests.",
+  "manual_automatic_statuses": [
+    "outside_envelope",
+    "within_envelope"
+  ],
+  "near_endpoint_uniform_ratio": 0.9729032654300599,
+  "unsupported_domains": [
+    {
+      "a_over_c": 1.5,
+      "refusal": "1 validation error for CalculationRequest\ninputs\n  Value error, This prototype supports a/c <= 1 only. [type=value_error, input_value={'unit_system': 'US', 'in...23.1, 'temperature': 50}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.11/v/value_error"
+    },
+    {
+      "a_over_c": 0.02,
+      "refusal": "a_over_c is outside the implemented 2021 cylinder domain [0.03125, 1.0]. See 9B.5.10.2(d)-(e); long-flaw extensions and a/c > 1 are not implemented."
+    }
+  ]
+}

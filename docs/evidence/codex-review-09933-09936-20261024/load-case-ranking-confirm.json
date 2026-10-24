@@ -1,0 +1,101 @@
+{
+  "request": {
+    "example_id": "new-pressure",
+    "inputs": {
+      "unit_system": "US",
+      "inside_radius": 60,
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 1.5,
+      "pressure": 458,
+      "primary_stress": [
+        16500,
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual_stress": 0,
+      "yield_strength": 38000,
+      "toughness": 53523.1,
+      "temperature": 50
+    },
+    "coefficients": {
+      "mode": "table_9b"
+    },
+    "pressure_sif": "equation_9b_187",
+    "fad": {
+      "interaction_mode": "table_9_3",
+      "base_constraint": "plane_strain",
+      "edge_constraint": "plane_stress",
+      "lr_max": 1
+    },
+    "load_cases": {
+      "basis": "Independent interior-max propagation review",
+      "cases": [
+        {
+          "label": "200 psi plus 18500 psi residual",
+          "pressure": 200,
+          "residual_stress": 18500
+        }
+      ]
+    }
+  },
+  "load_cases": {
+    "basis": "Independent interior-max propagation review",
+    "rule": "Governing case: highest FAD utilisation among the complete cases (ties keep the earlier case); each case is assessed on its own and acceptability is per case (9.4.3.2 STEP 12), not by the governing case alone.",
+    "cases": [
+      {
+        "label": "Base case (entered inputs)",
+        "overrides": {},
+        "note": "",
+        "pressure": null,
+        "lr": 0.7485359522230786,
+        "kr": 0.8504929477252329,
+        "status": "outside_envelope",
+        "within_envelope": false,
+        "utilisation": 0.9990185973568109,
+        "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+        "lbb_status": null,
+        "input_hash": "9a515d1d0bd3075cfade9947e2d4900887ed9828ddad0315d89e829e17317574",
+        "blocked": null
+      },
+      {
+        "label": "200 psi plus 18500 psi residual",
+        "overrides": {
+          "pressure": 200.0,
+          "residual_stress": 18500.0
+        },
+        "note": "",
+        "pressure": null,
+        "lr": 0.3268715948572395,
+        "kr": 0.9829720922297641,
+        "status": "outside_envelope",
+        "within_envelope": false,
+        "utilisation": 0.9985033574015075,
+        "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+        "lbb_status": null,
+        "input_hash": "446246f611a1b944daef96bcdb3798c4e5ef8acdeeaf50130de048926769f5eb",
+        "blocked": null
+      }
+    ],
+    "governing": {
+      "index": 0,
+      "label": "Base case (entered inputs)",
+      "utilisation": 0.9990185973568109
+    },
+    "blocked": [],
+    "lbb_note": null,
+    "note": "Each load case re-runs the full solution with the same flaw, coefficients and material; temperature-indexed toughness follows the case temperature. The STEP tables of this record print the base case; the governing case is named here and in the summary."
+  },
+  "base_actual_utilisation": 1.0005635120650305,
+  "second_case_actual": {
+    "governing": {
+      "location": "interior",
+      "angle": 86.1821133866636,
+      "kr": 0.9853166520325113
+    },
+    "utilisation": 1.0008071659633353,
+    "status": "outside_envelope"
+  }
+}

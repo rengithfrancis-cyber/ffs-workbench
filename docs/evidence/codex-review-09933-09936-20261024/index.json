@@ -1,0 +1,141 @@
+{
+  "review_revision": "fbc900854bde2949e2a9a8421c98a9e92325ecd8",
+  "review_date": "2026-10-24",
+  "disposition": "changes_required",
+  "finding_counts": {
+    "P1": 3,
+    "P2": 3
+  },
+  "review_document": {
+    "path": "docs/CODEX_REVIEW_09933_09936.md",
+    "sha256": "3882c0d9424ca2410c6787ab525ff603a768aaddf339cb2d990d3a1a1801dd6c"
+  },
+  "snapshot": "/Users/Jackie/Documents/ASME software/.work/partial-review-09936-tez7xemw/snapshot",
+  "git_archive_sha256": "a8189c0699cbdd5dd9033fad2dd7d9be8aa9c0d0ec41f94e54277ef44ad17c32",
+  "source_hashes_at_reviewed_revision": {
+    "backend/ffs/crack_front.py": "7557768caa3b502f1ea20d48d20d729d220a984c3e917565f5e3ad0238ccfd0a",
+    "backend/ffs/engine.py": "e2f25699307feefd990786b24a718eae739c507a6c231a144ae876f14e175d2a",
+    "backend/ffs/applicability.py": "281cd7d372f523f3a5250424f74022e4696ae8027d1f222d41d40e86a290c2ef",
+    "backend/ffs/weight_function.py": "2833a201c5674e27f759b64df697169de54b1feb3f0a568c58efde72c7a8f482",
+    "backend/ffs/models.py": "dde340df0d081a8139356b1849391f5b8aa27b72b0d095f182e7b91d31dbbd21",
+    "backend/ffs/coefficients.py": "9ee9da46fab274683d16f2d8d465d606d8b1f91b2085f18ac4b2842629233599",
+    "backend/ffs/data/coverage_2021.json": "879a1b27997e4c7a1be99ae741fd3cf752f26563efba31570044a4bfbcfaffe4",
+    "scripts/build_coverage_inventory.py": "eda8be7e24dc314d15be3d1d29fa3a4e4bf1de2e2b9045dda35c30ea4b288015",
+    "backend/studies.py": "f970117ae5f3671b9234e79eecc82def085f7182a1b9846935bb816aa7d95ff8",
+    "backend/rerun.py": "bb1bd90adc4dd7abd039e17e1ffa5d88028cbb5fd63364bf1dd529dca0a7b809",
+    "backend/comparison.py": "a79226d0dad82de1cdb0f718c1cc6849fae3bf47b06baa9658823c8db59ac4aa",
+    "backend/ffs/limiting_flaw.py": "5e4808179a86b63e11b970c5ed61e39401425e31c44203d050b3f21475801891",
+    "backend/ffs/tearing.py": "659d99747b8ae1f17251e945cc9e21b54b2a256952e641ef03ff6618f25ee1a9",
+    "backend/reports.py": "57d87d88972cb7672f6574e6407ce2b237de8d9c7941812b88eee76b7a09b1c6",
+    "web/app.js": "a97210f77a8b5867817e329b38ceb8a04d299c6311c1cb33f1bf12ba3426f4a6",
+    "docs/CLAUDE_PARTIAL_COMPLETION_PLAN.md": "034660c3035283eecc3c1d632c4dbfd6c8cca013c96baec28dee08efd9d8b83f",
+    "docs/CRACK_FRONT_FAD_09936_INCREMENT.md": "6ecc01b02f56d76b430150ea3f25905dced0de96ea4274c39fc043358097b3cf",
+    "tests/test_crack_front_09936.py": "4a46ebbe9038a213fbae0652422d6e5a8db752be1fcdff205da94b36a5cdb4a9",
+    "tests/test_crack_front_kernel_09935.py": "5473bbe11a1533532df0bde99aae72ce9fabeb0a87176b0af9a4d96297eae132",
+    "tests/test_errata_09933.py": "23359b5472cec1d3c3d2f666ddd5d8ac880018dfd5786aa2761a2cf10a3bb04d",
+    "tests/test_eligibility.py": "bcdd159f66e0bbf92b72ea6fc5960cff0752089732a61cd4c7101de96334b0e0",
+    "tests/test_weightfn_coverage.py": "bc2da7fb62acf0d66f5d832eee32c41c4a6317902a27c2600a9761f761216da4",
+    "tests/test_pressure_solution.py": "303e9a804c448d6aec7546fc8b366db4b494f0a65b51a686661517bf993a19a9"
+  },
+  "source_pdfs": [
+    {
+      "path": "/Users/Jackie/Documents/ASME software/API 579-ASME-FFS-1_2021.pdf",
+      "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66"
+    },
+    {
+      "path": "/Users/Jackie/Documents/ASME software/API_579-2_ASME_PTB-14_2023.pdf",
+      "sha256": "4fc450d2214038a00f3bffd9477a77598911cbb87d48df60e6d100676fed9d63"
+    },
+    {
+      "path": "/Users/Jackie/Documents/ASME software/.work/partial-scope-20261024/R023879.pdf",
+      "sha256": "c157363b903ac77e78ae6e276aa2ec5fa54c96dac0c038d265eaa425964ee873"
+    }
+  ],
+  "visually_inspected_page_renders": [
+    {
+      "path": "/Users/Jackie/Documents/ASME software/.work/partial-review-09936-tez7xemw/base-pages/.work/page-457.png",
+      "sha256": "1192014b51765b996b8400f4787937d1ca2edcc7ca9adf44e8eb85b61fd438fb"
+    },
+    {
+      "path": "/Users/Jackie/Documents/ASME software/.work/partial-review-09936-tez7xemw/base-pages/.work/page-469.png",
+      "sha256": "6df1cc9dc2db6a606565b06b3b2c1222b6f1a4d516337ae641634eb455621011"
+    },
+    {
+      "path": "/Users/Jackie/Documents/ASME software/.work/partial-review-09936-tez7xemw/base-pages/.work/page-568.png",
+      "sha256": "56b259ef1fb17e01d35284712ea93fcaf286d4c81c0a02aba07ab3f692e44eb4"
+    },
+    {
+      "path": "/Users/Jackie/Documents/ASME software/.work/partial-review-09936-tez7xemw/base-pages/.work/page-569.png",
+      "sha256": "84335f474f78a6a39a1c137e157a6e7bbe421918f8160835824e17771594fc3d"
+    },
+    {
+      "path": "/Users/Jackie/Documents/ASME software/.work/partial-review-09936-tez7xemw/ptb-pages/.work/page-398.png",
+      "sha256": "5fd9b72633ebe8759b60c0cbf1b2fa51b8df8436054ea1cfaf4f16871d16c6dc"
+    },
+    {
+      "path": "/Users/Jackie/Documents/ASME software/.work/partial-review-09936-tez7xemw/errata-pages/.work/page-10.png",
+      "sha256": "cdd8d81c92e937b55accae3f6d96859f424049cd773556016c635055e196002b"
+    },
+    {
+      "path": "/Users/Jackie/Documents/ASME software/.work/partial-review-09936-tez7xemw/errata-pages/.work/page-11.png",
+      "sha256": "bed4e6324445965b2a9e1995e7b178ed234f1a08dea8e6eef2511db0f332ac12"
+    },
+    {
+      "path": "/Users/Jackie/Documents/ASME software/.work/partial-review-09936-tez7xemw/errata-pages/.work/page-21.png",
+      "sha256": "d2bf029b448cb415417689c685c805d2175f08dd859f07c7ae703c2a1e3f39d7"
+    },
+    {
+      "path": "/Users/Jackie/Documents/ASME software/.work/partial-review-09936-tez7xemw/errata-pages/.work/page-22.png",
+      "sha256": "4e10eda9806535cfc9103d36f1dfd1872ee704fa0d508744d400714e840ff7b5"
+    },
+    {
+      "path": "/Users/Jackie/Documents/ASME software/.work/partial-review-09936-tez7xemw/errata-pages/.work/page-24.png",
+      "sha256": "14fef401a9600c632551b74ce5cabf8ea4aaf101a8ae52a550513522a438db99"
+    }
+  ],
+  "independent_checks": {
+    "focused_python": {
+      "run": 52,
+      "passed": 52,
+      "log": "focused-tests.log"
+    },
+    "six_finding_reproduction": {
+      "status": "confirmed_defective_baseline_behavior",
+      "log": "portable-reproductions.log"
+    },
+    "api": "Four calculation requests, one tool request, one saved record, two report requests and one rerun; isolated disposable databases; api-probe.json"
+  },
+  "author_verification": "Full suites inspected via release logs/manifests and source hashes; not independently rerun. See release-evidence-summary.json.",
+  "qualification": "None granted. Formula adoption and literal policy await separate engineering confirmation.",
+  "artifact_sha256": {
+    "README.md": "84d61b45679b08bb5c7b826bddb5c845fdee8d9fd9467a25b7802f80423fca24",
+    "api-probe.json": "1a6fba30e0d05336317fb9028f18e3641c0b2190ea72557c1bbb26c052b2e41f",
+    "api-probe.log": "1a6fba30e0d05336317fb9028f18e3641c0b2190ea72557c1bbb26c052b2e41f",
+    "api_probe.py": "43eaaa34629c6cb0f7811e8fa8320c5b261b66e1e6e6a671773785a394b66306",
+    "baseline.json": "eafbf58d708d640e6653da0f07cddfe2771561b61f2cc05aa823741cea991f98",
+    "closure-ledger.json": "62f0607333e03f016736da3806fa1ca62c8324c5b90b09c1c814097e650c5bfd",
+    "findings.json": "51c95b0acc011201109cc95a7a22812cef9a71ef28cd4172deb4361e762ff6e6",
+    "focused-tests.log": "9d0e6481290e5c71b761b3e268511d60dc43662fc0adaaf3e1428935495037d2",
+    "independent_moments.py": "8caa4db44a486eba88ca4c0c05a64c558c4081d9e6f6539f41ca122324241e37",
+    "load-case-ranking-confirm.json": "2cfeb028aaddbc24e249f887d7ffb8f74e4c9e255e3b9fd5bb8223c2abef3c05",
+    "manual-coefficients-confirm.json": "8a302ef7fbb6b5e625f7de5e3d98b2cb1bc47254cc2d7456d075e6c32bdafc11",
+    "near-endpoint-diagnosis.json": "378d4c9b88f15bc85ddfc0cf3f2f7304a7460d1a0216bfcaf4dd54eab2592922",
+    "near-endpoint-geometry-sweep.json": "dcd0155007e28bebbd55225203580d8ae472593c3b7b04141db79adeb1758a6b",
+    "portable-reproductions.log": "a1b8051e81cac19f584288d1629e4f0d8ccaca609c353a2f7a435d85dc4d4dbf",
+    "release-evidence-summary.json": "828fc3771fff94a31b432410c4eb6ea761427ab147a955d530c5be88fce989c2",
+    "release-evidence-verification.json": "e173395476699fe6d15789e9dc78c275394ddcf9c922a7935e986e880cd0ed1d",
+    "reproduce_findings.py": "64f39fe8e100f34224c6b3d680e133b49066c3c29913ecf450128870cad5da36",
+    "reproductions.log": "a1b8051e81cac19f584288d1629e4f0d8ccaca609c353a2f7a435d85dc4d4dbf",
+    "rerun-response.json": "89ee856de87e27414babc937dec15dc655f43e2a45a29a034e1fb25de3caa3a4",
+    "review-probe.json": "892963b1214923d8683f8d5c5fecfe0d3431e5938d5cbe012c7be733857f64ad",
+    "review_probe.py": "0ad80fbdc8df49ca170f076046cb458efece47ce8148769c11da927c3f14e393",
+    "saved-engineering-report.html": "b211bb63f0422ea9a8ce0740728fd7740f1ee9aa87b22e40ea1d15f550385879",
+    "saved-report.html": "ec585463721f6e0c2fb36d4b6c2e430e2168bc852e74dff2219149d6aeee2789",
+    "search-confirm.json": "9e2b7809dde414ae8c6feb13f2620b08b9062d9c5a8adffdc6dfe157e7ab3bbe",
+    "search-probe-positive.log": "d883f07328b194ba5840fba3d7a1391e5c7ff2d4bcc1cae56555a85026dbb267",
+    "search-probe.json": "519a4551f18a1814b8b1e1e7d0b023451764ab920581ca47b25409582cb650c6",
+    "search_confirm.py": "2f8df1daed8cfa58f634f089848b06a19ce67a4cf22f09fe275d34ebb8209887",
+    "search_probe.py": "8cc1de915289f79cc8b03b31d2db88646b96bd89dd475f5661eb75e3548108e6",
+    "tool-near-endpoint-confirm.json": "ea21bfa90f36d56e95f040eb9c549defeeffa20e9066a724ab32e2f4fc2c511e"
+  }
+}

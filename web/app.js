@@ -1,6 +1,6 @@
 import {plotAxes, studyPlotModel, studyPlotSvg, studyPlotDetail} from './study-plots.mjs';
 import {needsA1, geometryBinding, withManualCoefficients, dataSession, applyCaseData, xiContext, withManualXi} from './study-data.mjs';
-import {convertAssessmentUnits, examplePropertyOptions, formatSignificant, pressureFactor, shiftDecimal, sifFactor} from './property-options.mjs';
+import {convertAssessmentExtras, convertAssessmentUnits, examplePropertyOptions, formatSignificant, pressureFactor, shiftDecimal, sifFactor} from './property-options.mjs';
 import {MAX_CASES, LABEL_LIMIT, studyVariables, unitLabels, createStudy, baselineCase, parseCaseValues, variableNote, variableCases, addCase, replaceCase, renameCase, removeCase, caseCalculation, validateStudy, studyRequest, changedInputs, caseSummary, studyExport, describeValidationError, SAVED_PAGE_SIZE, saveCommand, retryKey, editableCopy, savedStudyExport, isOriginalPreviewNote, pageText, saveErrorMessage} from './studies.mjs';
 const $ = (selector) => document.querySelector(selector);
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -173,7 +173,12 @@ function renderNav() {
   document.querySelectorAll('[data-example]').forEach(button=>button.onclick=()=>selectExample(button.dataset.example));
 }
 function syncControls() {
-  document.querySelectorAll('button, input, select, textarea').forEach(el=>{el.disabled=state.busy;});
+  // 0.99.37 (UI-020): busy is an additional lock. A control a view rendered disabled (read-only, unavailable, unused) keeps that state;
+  // only the controls the busy lock disabled are released when the request completes.
+  document.querySelectorAll('button, input, select, textarea').forEach(el=>{
+    if(state.busy){if(!el.disabled){el.disabled=true;el.dataset.busyLock='1';}}
+    else if(el.dataset.busyLock){el.disabled=false;delete el.dataset.busyLock;}
+  });
   document.querySelectorAll('[data-not-used]').forEach(el=>{el.disabled=true;});
   $('#export').disabled=state.busy||!state.result;
   $('#export').title=state.result?'Download the current result as JSON':'Run the calculation first - JSON export needs a result';
@@ -1220,8 +1225,13 @@ function bindForm() {
     if(resultsCard) resultsCard.outerHTML=metrics();
   };
   $('#units').onchange=e=>{
-    const converted=convertAssessmentUnits(state.inputs,state.material,state.profiles,e.target.value);
+    if(state.sample&&e.target.value!==sampleById(state.sample)?.request.inputs.unit_system){state.sample=null;status('Sample guidance detached: its values are in the sample’s units (the entered values were converted)');}   // 0.99.37 (UI-002)
+    const from=state.inputs.unit_system,converted=convertAssessmentUnits(state.inputs,state.material,state.profiles,e.target.value);
     state.inputs=converted.inputs;state.material=converted.material;state.profiles=converted.profiles;
+    // 0.99.37 (UI-001, EDR-H76): the FAD tensile strength, the library material record, load cases, Method D, LBB and the primary profile basis.
+    const extras=convertAssessmentExtras({fad:state.fad,materialReference:state.materialReference,loadCases:state.loadCases,tearing:state.tearing,
+      lbbOptions:state.lbbOptions,primaryProfile:state.primaryProfile},from,e.target.value);
+    for(const [k,v] of Object.entries(extras))state[k]=v;
     if(state.fadCurve){
       const sf=e.target.value==='SI'?pressureFactor:1/pressureFactor;
       for(const key of ['modulus','tensile_strength'])if(state.fadCurve[key]!=null)state.fadCurve[key]*=sf;
@@ -2099,7 +2109,7 @@ function renderStart(){
   if($('#start-new-project'))$('#start-new-project').oninput=e=>{s.new_project=e.target.value;ready();};
   $('#start-title-input').oninput=e=>{s.title=e.target.value;ready();};
   $('#start-units').onchange=e=>{s.units=e.target.value;};
-  if(s.template)$('#start-units').disabled=true;
+  if(s.template||s.sample){$('#start-units').disabled=true;$('#start-units').title=s.sample?'A worked sample keeps the units its values are stored in (UI-002); change units after starting and the sample guidance is detached.':'';}
   if($('#start-from'))$('#start-from').onchange=e=>{const t=templateById(e.target.value);s.template=t?t.id:null;if(t){s.decl=clone(t.declaration);s.chosen=t.route||null;s.units=t.calculation.inputs.unit_system;}else{s.decl=clone(NEW_DECLARATION);s.chosen=null;}s.guide=null;renderStart();fetchStartGuide();};
   f.querySelectorAll('[name="start-route"]').forEach(r=>r.onchange=()=>{s.chosen=r.value;ready();});
   $('#start-cancel').onclick=()=>$('#start-dialog').close();
@@ -2327,6 +2337,8 @@ function setPath(obj,path,value){let o=obj;for(const k of path.slice(0,-1)){if(o
 function getPath(obj,path){return path.reduce((o,k)=>o==null?o:o[k],obj);}
 function fillSampleStep(step){
   const s=sampleById(state.sample);if(!s)return;
+  // 0.99.37 (UI-002): sample values are stored in the sample's units; never copy them into another unit system.
+  if(state.inputs.unit_system!==s.request.inputs.unit_system){state.sample=null;render();status('Sample guidance detached: the assessment is no longer in the sample’s units');return;}
   const req=s.request,vals=sampleValues(step);
   for(const v of vals){
     const [head]=v.path,raw=getPath(req,v.path);
@@ -2586,7 +2598,7 @@ function libraryCard(){
   if(!L){loadLibrary();return '<div class="card" id="library-card"><div class="card-body plain-note">Loading the materials library…</div></div>';}
   const mats=L.materials||[];
   return `<div class="card" id="library-card"><div class="card-head"><h2>Materials library · 2E.2.1</h2><span class="chip ${ref?'':'amber'}">${ref?'APPLIED':mats.length?mats.length+' MATERIALS':'EMPTY'}</span></div><div class="card-body basis-form">
-    ${ref?`<p class="plain-note" id="material-reference"><b>${esc(ref.name)}</b>${ref.specification?` · ${esc(ref.specification)}`:''} · revision ${ref.revision} at ${fmt(ref.temperature,1)} ${esc(u.temperature)}: yield ${fmt(ref.yield_strength,0)} ${esc(u.stress)}${ref.tensile_strength?`, tensile ${fmt(ref.tensile_strength,0)} ${esc(u.stress)}`:''}${ref.modulus?`, E ${fmt(ref.modulus,0)} ${esc(u.stress)}`:''}.<br><small>${esc(ref.provenance)}</small><br>${Math.abs(ref.yield_strength-state.inputs.yield_strength)>1e-6*Math.max(1,ref.yield_strength)?'<span class="warn">The yield strength input was edited after applying; the edit governs and both values are recorded.</span>':'The inputs match the library values; edit them freely — the record keeps both.'}</p><div class="method-actions"><button type="button" class="link-button" id="material-reference-clear">Remove the reference</button></div>`:'<p class="plain-note">Apply a library material to fill the yield strength (and the tensile strength and E when recorded) at the assessment temperature from Table 2E.7 or the specification minimums, with its provenance recorded on the run. Values stay editable.</p>'}
+    ${ref?`<p class="plain-note" id="material-reference"><b>${esc(ref.name)}</b>${ref.specification?` · ${esc(ref.specification)}`:''} · revision ${ref.revision} at ${fmt(ref.temperature,1)} ${esc(u.temperature)}: yield ${fmt(ref.yield_strength,0)} ${esc(u.stress)}${ref.tensile_strength?`, tensile ${fmt(ref.tensile_strength,0)} ${esc(u.stress)}`:''}${ref.modulus?`, E ${fmt(ref.modulus,0)} ${esc(u.stress)}`:''}.<br><small>${esc(ref.provenance)}</small><br>${Math.abs(ref.yield_strength-state.inputs.yield_strength)>1e-6*Math.max(1,ref.yield_strength)?'<span class="warn">The yield strength input was edited after applying; the edit governs and both values are recorded.</span>':'The inputs match the library values; edit them freely — the record keeps both.'}${materialAppliedNote(ref)}</p><div class="method-actions"><button type="button" class="link-button" id="material-reference-clear">Remove the reference</button></div>`:'<p class="plain-note">Apply a library material to fill, at the assessment temperature (Table 2E.7 or the specification minimums), the yield strength, the FAD tensile strength when recorded, and E where the active method uses E at the assessment temperature. A test-temperature E (test data, Master Curve test results) is never overwritten. Its provenance is recorded on the run; values stay editable.</p>'}
     <div class="field-grid"><div class="wide"><label for="library-material">Library material</label><select id="library-material"><option value="">— choose —</option>${mats.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}${m.specification?' · '+esc(m.specification):''} (rev ${m.revision}, ${esc(m.unit_system)})</option>`).join('')}</select></div>
     <div class="wide method-actions"><button type="button" class="button" id="library-apply" ${mats.length?'':'disabled'}>Apply at ${fmt(state.inputs.temperature,1)} ${esc(u.temperature)}</button><button type="button" class="link-button" id="library-manage">Manage the library</button><span id="library-error" class="field-help"></span></div></div></div></div>`;
 }
@@ -2600,10 +2612,31 @@ function bindLibraryCard(){
       state.materialReference={library_id:r.library_id,revision:r.revision,name:r.name,specification:r.specification,material_group:r.material_group,material_class:r.material_class,temperature:r.temperature,unit_system:r.unit_system,yield_strength:r.yield_strength,tensile_strength:r.tensile_strength,modulus:r.modulus,provenance:r.provenance};
       state.inputs.yield_strength=r.yield_strength;
       if(r.tensile_strength){state.fad=state.fad||defaultFad();state.fad.tensile_strength=r.tensile_strength;}
+      if(r.modulus)for(const [,obj,key] of assessmentModulusTargets())obj[key]=r.modulus;      // 0.99.37 (UI-021)
       if(state.fad&&r.material_class&&r.material_class!=='unknown'){state.fad.lr_max_basis=r.material_class;state.fad.cutoff_source=`Library material ${r.name}${r.specification?' ('+r.specification+')':''}, revision ${r.revision}: Figure 9.19 note 2 class ${r.material_class}`;}
-      status(`Applied ${r.name}: yield ${fmt(r.yield_strength,0)} ${units().stress}`);invalidate();render();
+      const eTo=r.modulus?assessmentModulusTargets().map(([label])=>label):[];
+      status(`Applied ${r.name}: yield ${fmt(r.yield_strength,0)} ${units().stress}${r.tensile_strength?', FAD tensile strength':''}${eTo.length?', E to '+eTo.join(', '):r.modulus?' (E recorded only: the active methods take no assessment-temperature E)':''}`);invalidate();render();
     }catch(e){$('#library-error').textContent=e.message;}
   };
+}
+// 0.99.37 (UI-021, EDR-H76): where a library E (at the assessment temperature) goes. Providers that take a test-temperature E are not listed.
+function assessmentModulusTargets(){
+  const t=[],m=state.material;
+  if(['upper_shelf_charpy','austenitic_table'].includes(m?.mode)&&!(m.mode==='upper_shelf_charpy'&&m.option==='B'))t.push(['the toughness method',m,'modulus']);
+  if(state.fadCurve)t.push(['the Method B curve',state.fadCurve,'modulus']);
+  if(state.methodC)t.push(['Method C',state.methodC,'modulus']);
+  if(state.tearing)t.push(['Method D',state.tearing,'modulus']);
+  if(state.lbbOptions)t.push(['leak-before-break',state.lbbOptions,'modulus']);
+  return t;
+}
+function materialAppliedNote(ref){
+  const near=(a,b)=>a!=null&&b!=null&&Math.abs(Number(a)-Number(b))<=1e-6*Math.max(1,Math.abs(Number(b)));
+  const rows=[];
+  if(ref.tensile_strength)rows.push(near(state.fad?.tensile_strength,ref.tensile_strength)?'FAD tensile strength matches':'<span class="warn">FAD tensile strength differs from the library value</span>');
+  if(ref.modulus){const t=assessmentModulusTargets();
+    rows.push(t.length?t.map(([label,obj,key])=>near(obj[key],ref.modulus)?`E in ${label} matches`:`<span class="warn">E in ${label} differs from the library value</span>`).join(' · ')
+      :'E recorded only: the active methods take no assessment-temperature E'+(['test_data','master_curve'].includes(state.material?.mode)?' (the test-temperature E is the test record’s own)':''));}
+  return rows.length?`<br><small id="material-applied">${rows.join(' · ')}</small>`:'';
 }
 function defaultDeclaration(){
   const geo=isFwj()?'fillet_tee_joint':isRng()?'ring_stiffened_cylinder':isBar()?(state.bar.shape==='bolt'?'bolt':'bar'):isNoz()?'nozzle':isEmb()?state.embedded.component:isArb()?arbDeclarations().component:isHole()?'plate_with_hole':isPlt()?'plate':isSph()?'sphere':'cylinder';
@@ -2858,7 +2891,7 @@ function loadCasesCard(){
   const rows=lc?lc.cases.map((c,i)=>`<tr data-case="${i}"><td><input data-case-field="label" data-case-index="${i}" value="${esc(c.label)}" maxlength="80" ${readonly?'disabled':''}></td><td><input type="number" step="any" data-case-field="pressure" data-case-index="${i}" value="${esc(c.pressure)}" placeholder="base" ${readonly?'disabled':''}></td><td><input type="number" step="any" data-case-field="temperature" data-case-index="${i}" value="${esc(c.temperature)}" placeholder="base" ${readonly?'disabled':''}></td><td><input type="number" step="any" data-case-field="residual_stress" data-case-index="${i}" value="${esc(c.residual_stress)}" placeholder="base" ${readonly?'disabled':''}></td><td><input data-case-field="primary_stress" data-case-index="${i}" value="${esc(c.primary_stress)}" placeholder="σ0, σ1, σ2, σ3, σ4" ${readonly?'disabled':''}></td><td>${readonly?'':`<button type="button" class="link-button" data-case-remove="${i}">Remove</button>`}</td></tr>`).join(''):'';
   const results=res?`<h3 class="section-title">Results · governing: ${esc(res.governing?res.governing.label:'none complete')}</h3><div class="scroll-table"><table class="trace-table load-case-results"><thead><tr><th>Case</th><th>Lr</th><th>Kr</th><th>Utilisation</th><th>Envelope</th></tr></thead><tbody>${res.cases.map((c,i)=>`<tr class="${i===gov?'governing':''}" data-case-result="${i}"><td>${esc(c.label)}${i===gov?' <span class="chip amber">GOVERNING</span>':''}</td><td>${c.lr==null?'—':fmt(c.lr,4)}</td><td>${c.kr==null?'—':fmt(c.kr,4)}</td><td>${c.utilisation==null?'—':fmt(c.utilisation,3)}</td><td>${c.blocked?`<span class="warn">blocked: ${esc(c.blocked.slice(0,120))}</span>`:esc((c.status||'').replaceAll('_',' '))}</td></tr>`).join('')}</tbody></table></div><p class="field-help">${esc(res.rule)}</p>`:'';
   return `<div class="card" id="load-cases-card"><div class="card-head"><h2>Load cases · 9.4.3.2 STEP 1</h2><span class="chip ${lc&&lc.cases.length?'':'amber'}">${lc&&lc.cases.length?lc.cases.length+' + BASE':'BASE ONLY'}</span></div><div class="card-body basis-form">
-    <p class="plain-note">The entered inputs are the base case. Add the other applicable load cases (operating, upset, start-up, hydrotest…); each runs with the same flaw, solution and material, and the governing case is reported with a table of all cases. Blank fields keep the base-case value; pressure and residual in ${esc(u.stress)}, temperature in ${esc(u.temperature)}.</p>
+    <p class="field-help" id="load-case-destinations"></p><p class="plain-note">The entered inputs are the base case. Add the other applicable load cases (operating, upset, start-up, hydrotest…); each runs with the same flaw, solution and material, and the governing case is reported with a table of all cases. Blank fields keep the base-case value; pressure and residual in ${esc(u.stress)}, temperature in ${esc(u.temperature)}.</p>
     ${lc?`<div class="scroll-table"><table class="trace-table load-case-table"><thead><tr><th>Label</th><th>Pressure</th><th>Temperature</th><th>Residual σ</th><th>Primary σ0…σ4</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
     <div class="field-grid"><div class="wide"><label for="load-cases-basis">Basis of the load cases</label><input id="load-cases-basis" maxlength="2000" value="${esc(lc.basis)}" ${readonly?'disabled':''}></div></div>`:''}
     ${readonly?'':`<div class="method-actions"><button type="button" class="button" id="load-case-add">Add a load case</button>${lc?`<button type="button" class="link-button" id="load-cases-clear">Remove all</button>`:''}</div>`}${results}</div></div>`;
@@ -2870,6 +2903,25 @@ function bindLoadCases(){
   if($('#load-cases-basis'))$('#load-cases-basis').oninput=e=>{state.loadCases.basis=e.target.value;invalidate();};
   card.querySelectorAll('[data-case-field]').forEach(el=>el.oninput=()=>{state.loadCases.cases[Number(el.dataset.caseIndex)][el.dataset.caseField]=el.value;invalidate();});
   card.querySelectorAll('[data-case-remove]').forEach(b=>b.onclick=()=>{state.loadCases.cases.splice(Number(b.dataset.caseRemove),1);if(!state.loadCases.cases.length)state.loadCases=null;invalidate();render();});
+  applyCaseFieldSupport(card);
+}
+// 0.99.37 (UI-003, EDR-H77): the server says which load-case fields the selected route consumes (by perturbation) and where each goes;
+// a field the route does not use is disabled with the reason, and a run with it is refused by the server as well.
+const CASE_FIELD_LABEL={pressure:'Pressure',temperature:'Temperature',residual_stress:'Residual stress',primary_stress:'Primary σ0…σ4'};
+async function applyCaseFieldSupport(card){
+  if(!state.loadCases||!state.example)return;
+  const payload=requestPayload();delete payload.load_cases;const key=JSON.stringify(payload);
+  if(state.caseFields?.key!==key){
+    try{state.caseFields={key,fields:await api('/api/load-case-fields',{method:'POST',body:key})};}
+    catch{state.caseFields={key,fields:null};}           // incomplete inputs: the run reports any refusal per case
+  }
+  const f=state.caseFields.fields;if(!f||!document.body.contains(card))return;
+  for(const [field,label] of Object.entries(CASE_FIELD_LABEL)){
+    const used=f[field]?.used!==false;
+    card.querySelectorAll(`[data-case-field="${field}"]`).forEach(el=>{if(!used){el.disabled=true;el.dataset.locked='unused';el.title=`${label}: the selected route does not use this input; enter the case on the route’s own loads.`;}});
+  }
+  const note=card.querySelector('#load-case-destinations');
+  if(note)note.textContent='Case values go to: '+Object.entries(CASE_FIELD_LABEL).map(([k,l])=>`${l} → ${f[k]?.used===false?'not used by this route':f[k]?.applied_to}`).join('; ')+'.';
 }
 function bindWpsApply(){
   document.querySelectorAll('[data-wps-apply]').forEach(b=>b.onclick=()=>{
@@ -3201,6 +3253,10 @@ function defaultComponent(){
 }
 function componentView(){
   const c=state.component,u=units();
+  // 0.99.37 (UI-004, EDR-H77): the Annex 2C check is a cylinder calculation; a route without a cylindrical shell (inside radius and pressure
+  // unused) cannot take it. An existing block on such a route is shown as a conflict with its removal, never left hidden in the request.
+  const rf=state.relevance?.fields,shell=!rf||(rf.inside_radius?.used!==false&&rf.pressure?.used!==false);
+  if(!shell)return `<div class="card" id="component-options"><div class="card-head"><h2>Component and brittle fracture · Annex 2C / Part 3</h2><label class="inline-check"><input id="component-enabled" type="checkbox" disabled data-not-used="1" ${c?'checked':''}> Include</label></div><div class="empty-result" id="component-unavailable">Not available for this route: the Annex 2C check uses the cylinder equations (2C.3.3.1) and needs a cylindrical shell with its inside radius and pressure, which this route does not use.${c?' <button type="button" class="link-button" id="component-remove">Remove the component check from this assessment</button>':''}</div></div>`;
   if(!c)return `<div class="card" id="component-options"><div class="card-head"><h2>Component and brittle fracture · Annex 2C / Part 3</h2><label class="inline-check"><input id="component-enabled" type="checkbox"> Include</label></div><div class="empty-result">Not included. Adds the Annex 2C shell thickness, MAWP and membrane stress at the assessment pressure, and the Part 3 brittle fracture screening, Level 1 MAT and Level 2 Method A steps, to this assessment and its engineering report.</div></div>`;
   const b=c.brittle_fracture,num=(k,label,unit,v,group)=>`<div><label for="cmp-${group}-${k}">${esc(label)}${unit?` (${esc(unit)})`:''}</label><input id="cmp-${group}-${k}" data-cmp="${group}" data-key="${k}" type="number" step="any" value="${v??''}"></div>`;
   const sel=(k,label,options,v,group)=>`<div><label for="cmp-${group}-${k}">${esc(label)}</label><select id="cmp-${group}-${k}" data-cmp-select="${group}" data-key="${k}">${options.map(([x,l])=>`<option value="${x}" ${String(v)===x?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`;
@@ -3222,6 +3278,7 @@ function componentView(){
   <div class="method-actions"><button type="button" class="button" id="cmp-from-report">Fill typical values</button></div></div></div>`;
 }
 function bindComponent(){
+  if($('#component-remove'))$('#component-remove').onclick=()=>{state.component=null;invalidate();render();status('Component check removed: the route has no cylindrical shell');};
   const box=$('#component-enabled');if(!box)return;
   box.onchange=e=>{state.component=e.target.checked?defaultComponent():null;invalidate();render();};
   if(!state.component)return;

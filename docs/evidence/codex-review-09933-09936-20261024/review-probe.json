@@ -1,0 +1,340 @@
+{
+  "baseline": "fbc900854bde2949e2a9a8421c98a9e92325ecd8",
+  "reference_request": {
+    "example_id": "new-pressure",
+    "inputs": {
+      "unit_system": "US",
+      "inside_radius": 60,
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 1.5,
+      "pressure": 458,
+      "primary_stress": [
+        16500,
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual_stress": 0,
+      "yield_strength": 38000,
+      "toughness": 53523.1,
+      "temperature": 50
+    },
+    "coefficients": {
+      "mode": "table_9b"
+    },
+    "pressure_sif": "equation_9b_187",
+    "fad": {
+      "interaction_mode": "table_9_3",
+      "base_constraint": "plane_strain",
+      "edge_constraint": "plane_stress",
+      "lr_max": 1
+    }
+  },
+  "interior_case": {
+    "lr": 0.7485359522230786,
+    "status": "outside_envelope",
+    "complete": true,
+    "endpoint_kr": {
+      "base": 0.8504929477252329,
+      "edge": 0.6689772130728578
+    },
+    "endpoint_within": {
+      "base": true,
+      "edge": true
+    },
+    "governing": {
+      "location": "interior",
+      "angle": 85.77410821673128,
+      "kr": 0.8526434273495763
+    },
+    "correct_utilisation": 1.0005635120650305
+  },
+  "load_case_summary": {
+    "basis": "Independent review of full-front propagation",
+    "rule": "Governing case: highest FAD utilisation among the complete cases (ties keep the earlier case); each case is assessed on its own and acceptability is per case (9.4.3.2 STEP 12), not by the governing case alone.",
+    "cases": [
+      {
+        "label": "Base case (entered inputs)",
+        "overrides": {},
+        "note": "",
+        "pressure": null,
+        "lr": 0.7485359522230786,
+        "kr": 0.8504929477252329,
+        "status": "outside_envelope",
+        "within_envelope": false,
+        "utilisation": 0.9990185973568109,
+        "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+        "lbb_status": null,
+        "input_hash": "087300177ea12460cac207728e44054eac3e4c2cca2da680c1d5ade72629731b",
+        "blocked": null
+      },
+      {
+        "label": "same load",
+        "overrides": {
+          "pressure": 458.0
+        },
+        "note": "",
+        "pressure": null,
+        "lr": 0.7485359522230786,
+        "kr": 0.8504929477252329,
+        "status": "outside_envelope",
+        "within_envelope": false,
+        "utilisation": 0.9990185973568109,
+        "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+        "lbb_status": null,
+        "input_hash": "1c8629e69152d97a591a297d8a69f58e1f30dfd6595257c20ba391096f2a3a7b",
+        "blocked": null
+      }
+    ],
+    "governing": {
+      "index": 0,
+      "label": "Base case (entered inputs)",
+      "utilisation": 0.9990185973568109
+    },
+    "blocked": [],
+    "lbb_note": null,
+    "note": "Each load case re-runs the full solution with the same flaw, coefficients and material; temperature-indexed toughness follows the case temperature. The STEP tables of this record print the base case; the governing case is named here and in the summary."
+  },
+  "study_summary": {
+    "total_cases": 2,
+    "counts": {
+      "calculated": 2,
+      "incomplete": 0,
+      "blocked": 0
+    },
+    "numerical_complete": true,
+    "envelope_status": "outside_envelope",
+    "max_lr": {
+      "case_id": "interior",
+      "label": "458 psi",
+      "value": 0.7485359522230786
+    },
+    "max_kr": {
+      "case_id": "interior",
+      "label": "458 psi",
+      "position": "base",
+      "value": 0.8504929477252329
+    }
+  },
+  "embedded_literal_policy": {
+    "request": {
+      "example_id": "new-pressure",
+      "inputs": {
+        "unit_system": "US",
+        "inside_radius": 20,
+        "thickness": 1,
+        "depth": 0.1,
+        "half_length": 0.4,
+        "pressure": 0,
+        "primary_stress": [
+          16500,
+          0,
+          0,
+          0,
+          0
+        ],
+        "residual_stress": 0,
+        "yield_strength": 38000,
+        "toughness": 53523.1,
+        "temperature": 50
+      },
+      "coefficients": {
+        "mode": "table_9b"
+      },
+      "fad": {
+        "interaction_mode": "table_9_3",
+        "base_constraint": "plane_strain",
+        "edge_constraint": "plane_stress",
+        "lr_max": 1
+      },
+      "embedded": {
+        "component": "plate",
+        "d1": 0.35,
+        "membrane_stress": 10000,
+        "bending_stress": 2000,
+        "half_width": 4,
+        "stress_source": "Independent review"
+      },
+      "applicability": {
+        "declarations": {
+          "component": "plate",
+          "crack_surface": "embedded",
+          "crack_shape": "elliptical"
+        }
+      }
+    },
+    "method": "KPECE1",
+    "component_geometry": "embedded",
+    "eligibility": {
+      "part_9_2_2_a_to_d": "incomplete",
+      "literal_9_4_3_1_cross_reference": "met",
+      "state": "eligible",
+      "required_level": null,
+      "interpretation": "owner_policy_literal",
+      "policy": "EDR-H73",
+      "note": "9.4.3.1 (PDF 469) states that the Level 2 Assessment applies to components and loading conditions satisfying 9.2.2(e)(1), which 9.2.2(e) introduces as Level 1 limits (PDF 457). Owner policy of 24 October 2026 (EDR-H73): the cross-reference is applied literally, so a component outside any 9.2.2(e)(1) limit is not eligible for a Level 2 Assessment and needs a Level 3 Assessment (9.4.4). This is a recorded project policy pending PE confirmation, not an issued interpretation; the official 2023 errata does not address it. The numerical calculation still runs, so source reproductions (for example the Demethanizer Level 2 cases, t > 1.5 in, Lmsd = 0) remain available, labelled as outside the Level 2 limits."
+    },
+    "checks": [
+      {
+        "id": "level2_wall_thickness",
+        "title": "Wall thickness at the flaw \u00b7 9.2.2(e)(1)(iii)",
+        "status": "satisfied",
+        "reason": "t = 1 in; limit t < 1.5 in. Meets the literal cross-referenced limit.",
+        "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+        "kind": "level_2_eligibility"
+      },
+      {
+        "id": "level2_crack_length",
+        "title": "Crack length \u00b7 9.2.2(e)(1)(iv)",
+        "status": "satisfied",
+        "reason": "2c = 0.8 in; limit 2c \u2264 8 in. Meets the literal cross-referenced limit.",
+        "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+        "kind": "level_2_eligibility"
+      },
+      {
+        "id": "level2_eligibility",
+        "title": "Level 2 eligibility \u00b7 9.4.3.1 \u2192 9.2.2(e)(1)",
+        "status": "satisfied",
+        "reason": "Every 9.2.2(e)(1) limit is met: the component is eligible for a Level 2 Assessment (9.4.3.1, literal policy EDR-H73).",
+        "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+        "kind": "level_2_eligibility"
+      }
+    ],
+    "level_outcome": {
+      "level": 2,
+      "criterion": "met",
+      "points": [
+        {
+          "position": "base",
+          "lr": 0.26791098600919105,
+          "kr": 0.0950301486852635,
+          "within": true
+        },
+        {
+          "position": "edge",
+          "lr": 0.26791098600919105,
+          "kr": 0.04647177575671278,
+          "within": true
+        }
+      ],
+      "text": "Every assessment point evaluated is on or inside the FAD: the Level 2 numerical criterion is met (STEP 12.2).",
+      "crack_front": "K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.",
+      "disposition": "not_evaluated",
+      "level_2_eligibility": "eligible"
+    }
+  },
+  "near_endpoint_segmented_kernel": [
+    {
+      "angle": 0.0001,
+      "uniform_ratio": 1.0,
+      "linear_ratio": 0.9999999999999999,
+      "g234": [
+        0.24273285368105071,
+        0.1403487513874974,
+        0.09141176098737977
+      ]
+    },
+    {
+      "angle": 0.001,
+      "uniform_ratio": 0.9999999999999996,
+      "linear_ratio": 1.0000000000000009,
+      "g234": [
+        0.24273387668822055,
+        0.14034910759150854,
+        0.0914119180411684
+      ]
+    },
+    {
+      "angle": 0.01,
+      "uniform_ratio": 0.9999999999999994,
+      "linear_ratio": 1.0,
+      "g234": [
+        0.24274399541723957,
+        0.14035260526558938,
+        0.09141344604640912
+      ]
+    },
+    {
+      "angle": 0.5,
+      "uniform_ratio": 1.0000000000000004,
+      "linear_ratio": 0.9999999999999999,
+      "g234": [
+        0.24326325267612736,
+        0.1405257532511239,
+        0.09148422103418277
+      ]
+    },
+    {
+      "angle": 45,
+      "uniform_ratio": 0.9999999999999999,
+      "linear_ratio": 1.0,
+      "g234": [
+        0.30942587685927114,
+        0.19930439871857794,
+        0.13395555822215977
+      ]
+    },
+    {
+      "angle": 89,
+      "uniform_ratio": 1.0000000000002205,
+      "linear_ratio": 1.0000000000004632,
+      "g234": [
+        0.32372807840658435,
+        0.22022342642911463,
+        0.154503918796637
+      ]
+    },
+    {
+      "angle": 89.9,
+      "uniform_ratio": 0.9999999999777219,
+      "linear_ratio": 0.9999999999532296,
+      "g234": [
+        0.3237307596045236,
+        0.2202267082170905,
+        0.1545053911926376
+      ]
+    },
+    {
+      "angle": 89.99,
+      "uniform_ratio": 1.0000000028609497,
+      "linear_ratio": 1.0000000060062344,
+      "g234": [
+        0.32373078639072095,
+        0.22022674098481348,
+        0.15450540584366534
+      ]
+    },
+    {
+      "angle": 89.999,
+      "uniform_ratio": 1.0000003580270949,
+      "linear_ratio": 1.0000007516366594,
+      "g234": [
+        0.3237307866585805,
+        0.22022674131248562,
+        0.1545054059901684
+      ]
+    },
+    {
+      "angle": 89.9999,
+      "uniform_ratio": 1.0000189589679214,
+      "linear_ratio": 1.0000398021700632,
+      "g234": [
+        0.3237307866612592,
+        0.2202267413157625,
+        0.15450540599163343
+      ]
+    },
+    {
+      "angle": 89.99999,
+      "uniform_ratio": 1.0044271929548574,
+      "linear_ratio": 1.0092943818262199,
+      "g234": [
+        0.32373078666128585,
+        0.2202267413157953,
+        0.15450540599164833
+      ]
+    }
+  ]
+}

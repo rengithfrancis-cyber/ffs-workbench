@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {convertAssessmentUnits, examplePropertyOptions, pressureFactor, sifFactor} from '../web/property-options.mjs';
+import {convertAssessmentExtras, convertAssessmentUnits, examplePropertyOptions, pressureFactor, sifFactor, UNIT} from '../web/property-options.mjs';
 
 const inputs={unit_system:'US',inside_radius:60,thickness:1,depth:.2,half_length:1.6,pressure:275,
   primary_stress:[16500,-1000,2000,-3000,1000],residual_stress:29520,yield_strength:38000,toughness:53523.1,temperature:50};
@@ -94,4 +94,68 @@ test('Master Curve Options B–D convert temperatures, temperature differences, 
   close(si.test_modulus,29e6*pressureFactor);
   const back=convertAssessmentUnits({...inputs,unit_system:'SI'},si,{residual:{mode:'uniform'},secondary:{mode:'none'}},'US').material;
   for(const k of ['cv','cv_temperature','tanh_c','t_reference','test_temperature','test_j','test_toughness','test_ctod','test_modulus'])close(back[k],material[k]);
+});
+
+// 0.99.37 (UI-001, EDR-H76): every dimensional field of every material provider and of the blocks outside inputs/material/profiles.
+const MODES = {
+  test_data: {mode:'test_data',test_input:'j',test_j:1000,test_ctod:0.01,modulus:29e6,test_yield:40000,test_tensile:70000,poisson:0.3},
+  upper_shelf_charpy: {mode:'upper_shelf_charpy',cv_upper_shelf:30,modulus:29e6,option:'A'},
+  austenitic_table: {mode:'austenitic_table',condition:'wrought',modulus:28e6},
+  asme_viii: {mode:'asme_viii',exemption_curve:'B',specified_yield:38000},
+  indexed_curve: {mode:'indexed_curve',curve:'KIC',reference_temperature:50,tref_method:'charpy_exemption',specified_yield:38000,charpy_energy:15},
+  master_curve: {mode:'master_curve',t0_method:'toughness_tests',test_temperature:-20,test_j:500,test_modulus:29e6,test_yield:50000,
+    t0_adjustments:{loading_rate:'dynamic',k_rate_dynamic:910,hydrogen:{concentration_ppm:2,material:'2.25cr_1mo',alternative_shift:18}},
+    constraint_9h:{primary_membrane:10000,primary_bending:2000}},
+};
+const leaves=(o,p='')=>Object.entries(o).flatMap(([k,v])=>v&&typeof v==='object'&&!Array.isArray(v)?leaves(v,p+k+'.'):[[p+k,v]]);
+
+test('the review J-test case: J 1000 in·lb/in² → 175.1268 kJ/m², E 29e6 psi → 199948 MPa, so K is unchanged',()=>{
+  const si=convertAssessmentUnits(inputs,MODES.test_data,{residual:{mode:'uniform'},secondary:{mode:'none'}},'SI').material;
+  close(si.test_j,175.12683524647636);close(si.modulus,29e6*pressureFactor);close(si.test_ctod,0.254);
+  close(si.test_yield,40000*pressureFactor);close(si.test_tensile,70000*pressureFactor);
+  // K = sqrt(J·E/(1 − ν²)): the same physical value in both systems (psi√in → MPa√m)
+  const kUS=Math.sqrt(1000*29e6/(1-0.09)), kSI=Math.sqrt(si.test_j*1000*si.modulus*1e6/(1-0.09))/1e6;
+  close(kSI, kUS*sifFactor);
+});
+
+test('every material provider round-trips US → SI → US and every numeric field changes in SI unless dimensionless',()=>{
+  const dimensionless=new Set(['poisson','test_m','probability','t0_adjustments.hydrogen.concentration_ppm']);
+  for(const [name,material] of Object.entries(MODES)) {
+    const profiles={residual:{mode:'uniform'},secondary:{mode:'none'}};
+    const si=convertAssessmentUnits(inputs,material,profiles,'SI'), us=convertAssessmentUnits(si.inputs,si.material,si.profiles,'US');
+    const before=Object.fromEntries(leaves(material)), mid=Object.fromEntries(leaves(si.material)), after=Object.fromEntries(leaves(us.material));
+    for(const [k,v] of Object.entries(before)) {
+      if(typeof v!=='number')continue;
+      close(after[k],v);
+      if(!dimensionless.has(k))assert.notEqual(mid[k],v,`${name}.${k} was not converted`);
+    }
+  }
+});
+
+test('Annex 9D girth radius, heat input and travel speed convert; arc current and voltage keep their units',()=>{
+  const profiles={residual:{mode:'annex_9d',weld:'circumferential_girth',yield_strength:38000,mean_radius:30,heat_input_rate:40,travel_speed:12,arc_current:200,arc_voltage:25},secondary:{mode:'none'}};
+  const r=convertAssessmentUnits(inputs,{mode:'supplied'},profiles,'SI').profiles.residual;
+  close(r.mean_radius,762);close(r.heat_input_rate,40*1000/25.4);close(r.travel_speed,12*25.4/60);
+  assert.equal(r.arc_current,200);assert.equal(r.arc_voltage,25);
+});
+
+test('the review flow cut-off and load-case case: tensile 70 ksi, case 100 psi at 100 °F',()=>{
+  const blocks={fad:{lr_max_basis:'flow_stress',tensile_strength:70000},materialReference:{unit_system:'US',temperature:100,yield_strength:40000,tensile_strength:70000,modulus:29e6},
+    loadCases:{basis:'B',cases:[{label:'Upset',pressure:'100',temperature:'100',residual_stress:'',primary_stress:'1000, 2000, 0, 0, 0',secondary_coefficients:''}]},
+    tearing:{modulus:29e6,jr_c:5000,jr_n:0.5,jr_initiation:600,max_extension:0.1},lbbOptions:{modulus:29e6,detectable_area:0.01,leak_rate:1,leak_rate_unit:'gpm'},
+    primaryProfile:{method:'points',points:[[0,10000],[1,5000]]}};
+  const si=convertAssessmentExtras(blocks,'US','SI');
+  close(si.fad.tensile_strength,70000*pressureFactor);                         // flow cut-off (40 + 70)/(2·40) = 1.375 stays 1.375
+  close(si.fad.tensile_strength/(40000*pressureFactor),1.75);
+  assert.equal(si.materialReference.unit_system,'SI');close(si.materialReference.temperature,37.77777777777778);
+  close(Number(si.loadCases.cases[0].pressure),0.6894757293168361);close(Number(si.loadCases.cases[0].temperature),37.77777777777778);
+  assert.equal(si.loadCases.cases[0].residual_stress,'');
+  close(Number(si.loadCases.cases[0].primary_stress.split(',')[1]),2000*pressureFactor);
+  close(si.tearing.jr_c,5000*UNIT.jIntegral/25.4**0.5);close(si.tearing.max_extension,2.54);
+  close(si.lbbOptions.detectable_area,6.4516);assert.equal(si.lbbOptions.leak_rate,1);
+  close(si.primaryProfile.points[0][1],10000*pressureFactor);assert.equal(si.primaryProfile.points[1][0],1);
+  const back=convertAssessmentExtras(si,'SI','US');
+  close(back.fad.tensile_strength,70000);close(Number(back.loadCases.cases[0].pressure),100);close(Number(back.loadCases.cases[0].temperature),100);
+  close(back.tearing.jr_c,5000);close(back.materialReference.yield_strength,40000);
+  assert.deepEqual(convertAssessmentExtras(blocks,'US','US'),blocks);
 });

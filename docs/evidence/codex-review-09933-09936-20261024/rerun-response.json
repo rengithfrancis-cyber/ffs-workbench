@@ -1,0 +1,83 @@
+{
+  "record_type": "assessment",
+  "record_id": "53b5cf74-c861-449b-a1b7-77db2ddfcb9c",
+  "rerun_at": "2026-10-24T20:48:38.830949+00:00",
+  "rerun_version": "1.1.0",
+  "current_versions": "application 0.99.36, engine 0.63.0",
+  "overwritten": false,
+  "name": "Independent review - interior controls",
+  "stored_versions": "engine 0.63.0",
+  "rerunnable": true,
+  "refusal": null,
+  "summary": [
+    {
+      "quantity": "Solution",
+      "stored": "KCSCLE1",
+      "current": "KCSCLE1",
+      "same": true
+    },
+    {
+      "quantity": "Engine version",
+      "stored": "0.63.0",
+      "current": "0.63.0",
+      "same": true
+    },
+    {
+      "quantity": "Lr",
+      "stored": 0.7485359522230786,
+      "current": 0.7485359522230786,
+      "same": true
+    },
+    {
+      "quantity": "Kr (largest point)",
+      "stored": 0.8504929477252329,
+      "current": 0.8504929477252329,
+      "same": true
+    },
+    {
+      "quantity": "Kmat",
+      "stored": 53.5231,
+      "current": 53.5231,
+      "same": true
+    },
+    {
+      "quantity": "FAD status",
+      "stored": "outside_envelope",
+      "current": "outside_envelope",
+      "same": true
+    },
+    {
+      "quantity": "Lr cut-off",
+      "stored": 1.0,
+      "current": 1.0,
+      "same": true
+    },
+    {
+      "quantity": "Applicability",
+      "stored": "not_satisfied",
+      "current": "not_satisfied",
+      "same": true
+    },
+    {
+      "quantity": "Disposition",
+      "stored": "not_evaluated",
+      "current": "not_evaluated",
+      "same": true
+    }
+  ],
+  "difference": {
+    "changed": [],
+    "added": [],
+    "removed": [],
+    "identity": [],
+    "counts": {
+      "changed": 0,
+      "added": 0,
+      "removed": 0,
+      "identity": 0,
+      "leaves": 985
+    },
+    "largest_relative_change": 0.0,
+    "identical": true
+  }
+}

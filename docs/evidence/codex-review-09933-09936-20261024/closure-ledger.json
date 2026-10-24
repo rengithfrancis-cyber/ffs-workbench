@@ -1,0 +1,2162 @@
+{
+  "prior_revision": "6531375",
+  "review_revision": "fbc9008",
+  "prior_partial_count": 26,
+  "current_statuses": {
+    "reference_only": 50,
+    "implemented_pending_review": 1602
+  },
+  "closure_rows": [
+    {
+      "before": {
+        "id": "clause:9.4.3.1",
+        "kind": "clause",
+        "area": "9",
+        "source_id": "9.4.3.1",
+        "title": "The Level 2 Assessment is applicable to components and loading conditions that satisfy the conditions",
+        "pdf_pages": [
+          469
+        ],
+        "parent_clause": null,
+        "located_by": "body",
+        "work_package": "P9-FAD",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Literal cross-reference to the 9.2.2(e)(1) geometry limits is checked and reported. Its interpretation for Level 2 is unresolved; failures are non-blocking and cannot be closed by review.",
+        "implementation_files": [
+          "backend/ffs/applicability.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "coverage_mode": "calculation",
+        "dependencies": [
+          "SOURCE-QUALIFICATION"
+        ]
+      },
+      "after": {
+        "id": "clause:9.4.3.1",
+        "kind": "clause",
+        "area": "9",
+        "source_id": "9.4.3.1",
+        "title": "The Level 2 Assessment is applicable to components and loading conditions that satisfy the conditions",
+        "pdf_pages": [
+          469
+        ],
+        "parent_clause": null,
+        "located_by": "body",
+        "work_package": "P9-FAD",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "The 9.2.2(e)(1) limits apply to Level 2 literally (owner policy 24 Oct 2026, EDR-H73, pending PE confirmation; not an issued interpretation): eligible, not eligible (Level 3 Assessment required, the Level 2 FAD shown for information) or indeterminate (a limit not recorded); a Level 3 record or a Level 1 declaration takes the Level 2 verdict out. Independent review and engineering qualification remain.",
+        "implementation_files": [
+          "backend/ffs/applicability.py",
+          "backend/ffs/engine.py",
+          "backend/reports.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "coverage_mode": "rule_check",
+        "validation_evidence": [
+          "tests/test_eligibility.py::LiteralLevel2PolicyTests::test_each_limit_on_both_sides_decides_the_verdict",
+          "tests/test_eligibility.py::LiteralLevel2PolicyTests::test_si_and_us_agree_away_from_the_printed_rounding",
+          "tests/test_eligibility.py::LiteralLevel2PolicyTests::test_unrecorded_lmsd_is_indeterminate_not_eligible",
+          "tests/test_eligibility.py::LiteralLevel2PolicyTests::test_level_3_record_or_level_1_declaration_takes_the_level_2_verdict_out",
+          "tests/test_eligibility.py::LiteralCrossReferenceTests::test_literal_failure_is_visible_but_does_not_block_or_change_numbers"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "solution:KCSCLE1",
+        "kind": "solution",
+        "area": "9B",
+        "source_id": "KCSCLE1",
+        "title": "Cylinder \u2013 Surface Crack, Longitudinal Direction \u2013 Semi-Elliptical Shape, Internal Pressure (KCSCLE1)",
+        "pdf_pages": [
+          550
+        ],
+        "parent_clause": "9B.5.10",
+        "located_by": "body",
+        "work_package": "9BC-CYLINDERS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, both crack-front end points (deepest and surface) with the STEPs 8/9 rule, heavy-wall 9C.124. Partial: K at intermediate crack-front positions needs the 9B.14.4 weight-function coefficients, whose printed M1\u2013M4 do not reproduce the reference loads in this transcription (EDR-C123); STEP 12.2 asks for the critical location along the front. Engineering qualification remains.",
+        "implementation_files": [
+          "backend/ffs/engine.py",
+          "backend/ffs/pressure.py",
+          "backend/ffs/longitudinal.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "method_code": "KCSCLE1",
+        "geometry_family": "cylinders",
+        "domain_rules": "See source clause and its notes; dimensional/loading applicability must be translated and validated before general use.",
+        "assessment_levels": "Selected through Part 9 eligibility; presence in the solution catalogue does not establish assessment-level applicability.",
+        "paired_solution": "RCSCLE1",
+        "coverage_mode": "calculation",
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "solution:KCSCLE1",
+        "kind": "solution",
+        "area": "9B",
+        "source_id": "KCSCLE1",
+        "title": "Cylinder \u2013 Surface Crack, Longitudinal Direction \u2013 Semi-Elliptical Shape, Internal Pressure (KCSCLE1)",
+        "pdf_pages": [
+          550
+        ],
+        "parent_clause": "9B.5.10",
+        "located_by": "body",
+        "work_package": "9BC-CYLINDERS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, heavy-wall 9C.124, the STEPs 8/9 rule. Since 0.99.36 (EDR-H75) the whole crack front is evaluated: the endpoints by 9B.14.3, the interior by the 9B.14.4 kernel as adopted by owner decision (EDR-H74), the governing complete FAD result over both (grid and refinement, FAD length sqrt(c^2 cos^2 phi + a^2 sin^2 phi), deepest-point constraint). The reference stress is a section property and unchanged. Remaining: the saved assessment takes 0.03125 <= a/c <= 1.0 (the code tables reach 2.0 and the long-crack blend below 0.03125, both offered by the longitudinal calculator only); the published-example reproductions stay endpoint-only; independent review and engineering qualification.",
+        "implementation_files": [
+          "backend/ffs/engine.py",
+          "backend/ffs/crack_front.py",
+          "backend/ffs/weight_function.py",
+          "backend/ffs/pressure.py",
+          "backend/ffs/longitudinal.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "method_code": "KCSCLE1",
+        "geometry_family": "cylinders",
+        "domain_rules": "See source clause and its notes; dimensional/loading applicability must be translated and validated before general use.",
+        "assessment_levels": "Selected through Part 9 eligibility; presence in the solution catalogue does not establish assessment-level applicability.",
+        "paired_solution": "RCSCLE1",
+        "coverage_mode": "calculation",
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "solution:KCSCLE2",
+        "kind": "solution",
+        "area": "9B",
+        "source_id": "KCSCLE2",
+        "title": "Cylinder \u2013 Surface Crack, Longitudinal Direction \u2013 Semi-Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution (KCSCLE2)",
+        "pdf_pages": [
+          551
+        ],
+        "parent_clause": "9B.5.11",
+        "located_by": "body",
+        "work_package": "9BC-CYLINDERS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, both crack-front end points (deepest and surface) with the STEPs 8/9 rule, heavy-wall 9C.124. Partial: K at intermediate crack-front positions needs the 9B.14.4 weight-function coefficients, whose printed M1\u2013M4 do not reproduce the reference loads in this transcription (EDR-C123); STEP 12.2 asks for the critical location along the front. Engineering qualification remains.",
+        "implementation_files": [
+          "backend/ffs/engine.py",
+          "backend/ffs/pressure.py",
+          "backend/ffs/longitudinal.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "method_code": "KCSCLE2",
+        "geometry_family": "cylinders",
+        "domain_rules": "See source clause and its notes; dimensional/loading applicability must be translated and validated before general use.",
+        "assessment_levels": "Selected through Part 9 eligibility; presence in the solution catalogue does not establish assessment-level applicability.",
+        "paired_solution": "RCSCLE2",
+        "coverage_mode": "calculation",
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "solution:KCSCLE2",
+        "kind": "solution",
+        "area": "9B",
+        "source_id": "KCSCLE2",
+        "title": "Cylinder \u2013 Surface Crack, Longitudinal Direction \u2013 Semi-Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution (KCSCLE2)",
+        "pdf_pages": [
+          551
+        ],
+        "parent_clause": "9B.5.11",
+        "located_by": "body",
+        "work_package": "9BC-CYLINDERS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, heavy-wall 9C.124, the STEPs 8/9 rule. Since 0.99.36 (EDR-H75) the whole crack front is evaluated: the endpoints by 9B.14.3, the interior by the 9B.14.4 kernel as adopted by owner decision (EDR-H74), the governing complete FAD result over both (grid and refinement, FAD length sqrt(c^2 cos^2 phi + a^2 sin^2 phi), deepest-point constraint). The reference stress is a section property and unchanged. Remaining: the saved assessment takes 0.03125 <= a/c <= 1.0 (the code tables reach 2.0 and the long-crack blend below 0.03125, both offered by the longitudinal calculator only); the published-example reproductions stay endpoint-only; independent review and engineering qualification.",
+        "implementation_files": [
+          "backend/ffs/engine.py",
+          "backend/ffs/crack_front.py",
+          "backend/ffs/weight_function.py",
+          "backend/ffs/pressure.py",
+          "backend/ffs/longitudinal.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "method_code": "KCSCLE2",
+        "geometry_family": "cylinders",
+        "domain_rules": "See source clause and its notes; dimensional/loading applicability must be translated and validated before general use.",
+        "assessment_levels": "Selected through Part 9 eligibility; presence in the solution catalogue does not establish assessment-level applicability.",
+        "paired_solution": "RCSCLE2",
+        "coverage_mode": "calculation",
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "clause:9B.14.4",
+        "kind": "clause",
+        "area": "9B",
+        "source_id": "9B.14.4",
+        "title": "If the \ud835\udc3a\ud835\udc3a0 and \ud835\udc3a\ud835\udc3a1 influence coefficients are known for a given position along the crack front defined by",
+        "pdf_pages": [
+          567
+        ],
+        "parent_clause": null,
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Eqs. 9B.281\u20139B.297 transcribed as printed and evaluated at any 0 < \u03c6 < \u03c0/2 as a diagnostic that does not enter the FAD: in this transcription the printed M1\u2013M4 reproduce the uniform and linear reference loads through the printed weight functions at only 0.66\u20130.85 and 0.84\u20130.96, and the printed G2\u2013G4 differ from the weight-function integrals by 3\u201310 %; the ratios are printed with every result for independent review of the source (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "clause:9B.14.4",
+        "kind": "clause",
+        "area": "9B",
+        "source_id": "9B.14.4",
+        "title": "If the \ud835\udc3a\ud835\udc3a0 and \ud835\udc3a\ud835\udc3a1 influence coefficients are known for a given position along the crack front defined by",
+        "pdf_pages": [
+          567
+        ],
+        "parent_clause": null,
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "K at any 0 < \u03c6 < \u03c0/2 by Eqs. 9B.281\u20139B.300. Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "equation:9B.281",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.281",
+        "title": "Equation 9B.281",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "definition_pdf_page": 568,
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "standalone_label_located",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "equation:9B.281",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.281",
+        "title": "Equation 9B.281",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "definition_pdf_page": 568,
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "standalone_label_located",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "equation:9B.282",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.282",
+        "title": "Equation 9B.282",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "definition_pdf_page": 568,
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "standalone_label_located",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "equation:9B.282",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.282",
+        "title": "Equation 9B.282",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "definition_pdf_page": 568,
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "standalone_label_located",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "equation:9B.283",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.283",
+        "title": "Equation 9B.283",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "equation:9B.283",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.283",
+        "title": "Equation 9B.283",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "equation:9B.284",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.284",
+        "title": "Equation 9B.284",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "definition_pdf_page": 568,
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "standalone_label_located",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "equation:9B.284",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.284",
+        "title": "Equation 9B.284",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "definition_pdf_page": 568,
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "standalone_label_located",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "equation:9B.285",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.285",
+        "title": "Equation 9B.285",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "equation:9B.285",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.285",
+        "title": "Equation 9B.285",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "equation:9B.286",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.286",
+        "title": "Equation 9B.286",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "equation:9B.286",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.286",
+        "title": "Equation 9B.286",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "equation:9B.287",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.287",
+        "title": "Equation 9B.287",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "definition_pdf_page": 568,
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "standalone_label_located",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "equation:9B.287",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.287",
+        "title": "Equation 9B.287",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "definition_pdf_page": 568,
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "standalone_label_located",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "equation:9B.288",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.288",
+        "title": "Equation 9B.288",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "equation:9B.288",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.288",
+        "title": "Equation 9B.288",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "equation:9B.289",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.289",
+        "title": "Equation 9B.289",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "equation:9B.289",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.289",
+        "title": "Equation 9B.289",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "equation:9B.290",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.290",
+        "title": "Equation 9B.290",
+        "pdf_pages": [
+          568,
+          569
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "definition_pdf_page": 568,
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "standalone_label_located",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "equation:9B.290",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.290",
+        "title": "Equation 9B.290",
+        "pdf_pages": [
+          568,
+          569
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "definition_pdf_page": 568,
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "standalone_label_located",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "equation:9B.291",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.291",
+        "title": "Equation 9B.291",
+        "pdf_pages": [
+          568,
+          569
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "equation:9B.291",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.291",
+        "title": "Equation 9B.291",
+        "pdf_pages": [
+          568,
+          569
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "equation:9B.292",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.292",
+        "title": "Equation 9B.292",
+        "pdf_pages": [
+          568,
+          569
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "definition_pdf_page": 568,
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "standalone_label_located",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "equation:9B.292",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.292",
+        "title": "Equation 9B.292",
+        "pdf_pages": [
+          568,
+          569
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "definition_pdf_page": 568,
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "standalone_label_located",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "equation:9B.293",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.293",
+        "title": "Equation 9B.293",
+        "pdf_pages": [
+          568,
+          569
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "definition_pdf_page": 568,
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "standalone_label_located",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "equation:9B.293",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.293",
+        "title": "Equation 9B.293",
+        "pdf_pages": [
+          568,
+          569
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "definition_pdf_page": 568,
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "standalone_label_located",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "equation:9B.294",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.294",
+        "title": "Equation 9B.294",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "equation:9B.294",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.294",
+        "title": "Equation 9B.294",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "equation:9B.295",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.295",
+        "title": "Equation 9B.295",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "equation:9B.295",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.295",
+        "title": "Equation 9B.295",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "equation:9B.296",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.296",
+        "title": "Equation 9B.296",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "equation:9B.296",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.296",
+        "title": "Equation 9B.296",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "equation:9B.297",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.297",
+        "title": "Equation 9B.297",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "equation:9B.297",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.297",
+        "title": "Equation 9B.297",
+        "pdf_pages": [
+          568
+        ],
+        "parent_clause": "9B.14.4",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "equation:9B.298",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.298",
+        "title": "Equation 9B.298",
+        "pdf_pages": [
+          569
+        ],
+        "parent_clause": "9B.14.5",
+        "located_by": "body",
+        "definition_pdf_page": 569,
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "standalone_label_located",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "equation:9B.298",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.298",
+        "title": "Equation 9B.298",
+        "pdf_pages": [
+          569
+        ],
+        "parent_clause": "9B.14.5",
+        "located_by": "body",
+        "definition_pdf_page": 569,
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "standalone_label_located",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "equation:9B.299",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.299",
+        "title": "Equation 9B.299",
+        "pdf_pages": [
+          569
+        ],
+        "parent_clause": "9B.14.5",
+        "located_by": "body",
+        "definition_pdf_page": 569,
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "standalone_label_located",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "equation:9B.299",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.299",
+        "title": "Equation 9B.299",
+        "pdf_pages": [
+          569
+        ],
+        "parent_clause": "9B.14.5",
+        "located_by": "body",
+        "definition_pdf_page": 569,
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "standalone_label_located",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "equation:9B.300",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.300",
+        "title": "Equation 9B.300",
+        "pdf_pages": [
+          569
+        ],
+        "parent_clause": "9B.14.5",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "equation:9B.300",
+        "kind": "equation",
+        "area": "9B",
+        "source_id": "9B.300",
+        "title": "Equation 9B.300",
+        "pdf_pages": [
+          569
+        ],
+        "parent_clause": "9B.14.5",
+        "located_by": "body",
+        "work_package": "9B-WEIGHT-FUNCTIONS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 \u2212 M1)/3 in Eq. 9B.291 and 910 for the \u03b7z coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at \u03c6 = \u03c0/2, only with 910). G2\u2013G4 are evaluated in an algebraically equivalent form free of cancellation near \u03c0/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5\u00b0\u201389.5\u00b0, PTB-14 Example 9.7 at 45\u00b0 and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
+        "implementation_files": [
+          "backend/ffs/weight_function.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "definition_status": "definition_location_review_required",
+        "coverage_mode": "calculation",
+        "validation_evidence": [
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+          "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
+          "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
+        ],
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "matching 9C reference stress and Part 9 applicability",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "solution:RCSCLE1",
+        "kind": "solution",
+        "area": "9C",
+        "source_id": "RCSCLE1",
+        "title": "Cylinder \u2013 Surface Crack, Longitudinal Direction \u2013 Semi-Elliptical Shape, Internal Pressure (RCSCLE1)",
+        "pdf_pages": [
+          790
+        ],
+        "parent_clause": "9C.5.10",
+        "located_by": "body",
+        "work_package": "9BC-CYLINDERS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, both crack-front end points (deepest and surface) with the STEPs 8/9 rule, heavy-wall 9C.124. Partial: K at intermediate crack-front positions needs the 9B.14.4 weight-function coefficients, whose printed M1\u2013M4 do not reproduce the reference loads in this transcription (EDR-C123); STEP 12.2 asks for the critical location along the front. Engineering qualification remains.",
+        "implementation_files": [
+          "backend/ffs/engine.py",
+          "backend/ffs/pressure.py",
+          "backend/ffs/longitudinal.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "method_code": "RCSCLE1",
+        "geometry_family": "cylinders",
+        "domain_rules": "See source clause and its notes; dimensional/loading applicability must be translated and validated before general use.",
+        "assessment_levels": "Selected through Part 9 eligibility; presence in the solution catalogue does not establish assessment-level applicability.",
+        "paired_solution": "KCSCLE1",
+        "coverage_mode": "calculation",
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "solution:RCSCLE1",
+        "kind": "solution",
+        "area": "9C",
+        "source_id": "RCSCLE1",
+        "title": "Cylinder \u2013 Surface Crack, Longitudinal Direction \u2013 Semi-Elliptical Shape, Internal Pressure (RCSCLE1)",
+        "pdf_pages": [
+          790
+        ],
+        "parent_clause": "9C.5.10",
+        "located_by": "body",
+        "work_package": "9BC-CYLINDERS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, heavy-wall 9C.124, the STEPs 8/9 rule. Since 0.99.36 (EDR-H75) the whole crack front is evaluated: the endpoints by 9B.14.3, the interior by the 9B.14.4 kernel as adopted by owner decision (EDR-H74), the governing complete FAD result over both (grid and refinement, FAD length sqrt(c^2 cos^2 phi + a^2 sin^2 phi), deepest-point constraint). The reference stress is a section property and unchanged. Remaining: the saved assessment takes 0.03125 <= a/c <= 1.0 (the code tables reach 2.0 and the long-crack blend below 0.03125, both offered by the longitudinal calculator only); the published-example reproductions stay endpoint-only; independent review and engineering qualification.",
+        "implementation_files": [
+          "backend/ffs/engine.py",
+          "backend/ffs/crack_front.py",
+          "backend/ffs/weight_function.py",
+          "backend/ffs/pressure.py",
+          "backend/ffs/longitudinal.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "method_code": "RCSCLE1",
+        "geometry_family": "cylinders",
+        "domain_rules": "See source clause and its notes; dimensional/loading applicability must be translated and validated before general use.",
+        "assessment_levels": "Selected through Part 9 eligibility; presence in the solution catalogue does not establish assessment-level applicability.",
+        "paired_solution": "KCSCLE1",
+        "coverage_mode": "calculation",
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    },
+    {
+      "before": {
+        "id": "solution:RCSCLE2",
+        "kind": "solution",
+        "area": "9C",
+        "source_id": "RCSCLE2",
+        "title": "Cylinder \u2013 Surface Crack, Longitudinal Direction \u2013 Semi-Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution (RCSCLE2)",
+        "pdf_pages": [
+          790
+        ],
+        "parent_clause": "9C.5.11",
+        "located_by": "body",
+        "work_package": "9BC-CYLINDERS",
+        "implementation_status": "partial",
+        "qualification_status": "not_qualified",
+        "remaining": "Inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, both crack-front end points (deepest and surface) with the STEPs 8/9 rule, heavy-wall 9C.124. Partial: K at intermediate crack-front positions needs the 9B.14.4 weight-function coefficients, whose printed M1\u2013M4 do not reproduce the reference loads in this transcription (EDR-C123); STEP 12.2 asks for the critical location along the front. Engineering qualification remains.",
+        "implementation_files": [
+          "backend/ffs/engine.py",
+          "backend/ffs/pressure.py",
+          "backend/ffs/longitudinal.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "method_code": "RCSCLE2",
+        "geometry_family": "cylinders",
+        "domain_rules": "See source clause and its notes; dimensional/loading applicability must be translated and validated before general use.",
+        "assessment_levels": "Selected through Part 9 eligibility; presence in the solution catalogue does not establish assessment-level applicability.",
+        "paired_solution": "KCSCLE2",
+        "coverage_mode": "calculation",
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      },
+      "after": {
+        "id": "solution:RCSCLE2",
+        "kind": "solution",
+        "area": "9C",
+        "source_id": "RCSCLE2",
+        "title": "Cylinder \u2013 Surface Crack, Longitudinal Direction \u2013 Semi-Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution (RCSCLE2)",
+        "pdf_pages": [
+          790
+        ],
+        "parent_clause": "9C.5.11",
+        "located_by": "body",
+        "work_package": "9BC-CYLINDERS",
+        "implementation_status": "implemented_pending_review",
+        "qualification_status": "not_qualified",
+        "remaining": "Inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, heavy-wall 9C.124, the STEPs 8/9 rule. Since 0.99.36 (EDR-H75) the whole crack front is evaluated: the endpoints by 9B.14.3, the interior by the 9B.14.4 kernel as adopted by owner decision (EDR-H74), the governing complete FAD result over both (grid and refinement, FAD length sqrt(c^2 cos^2 phi + a^2 sin^2 phi), deepest-point constraint). The reference stress is a section property and unchanged. Remaining: the saved assessment takes 0.03125 <= a/c <= 1.0 (the code tables reach 2.0 and the long-crack blend below 0.03125, both offered by the longitudinal calculator only); the published-example reproductions stay endpoint-only; independent review and engineering qualification.",
+        "implementation_files": [
+          "backend/ffs/engine.py",
+          "backend/ffs/crack_front.py",
+          "backend/ffs/weight_function.py",
+          "backend/ffs/pressure.py",
+          "backend/ffs/longitudinal.py"
+        ],
+        "validation_required": [
+          "source/domain interpretation",
+          "independent numerical benchmark",
+          "boundary and invalid-input checks",
+          "US/SI equivalence",
+          "saved results and report trace",
+          "engineering qualification"
+        ],
+        "method_code": "RCSCLE2",
+        "geometry_family": "cylinders",
+        "domain_rules": "See source clause and its notes; dimensional/loading applicability must be translated and validated before general use.",
+        "assessment_levels": "Selected through Part 9 eligibility; presence in the solution catalogue does not establish assessment-level applicability.",
+        "paired_solution": "KCSCLE2",
+        "coverage_mode": "calculation",
+        "dependencies": [
+          "SOURCE-QUALIFICATION",
+          "Part 9 input classification, method selection and assessment workflow"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "fixture_root": "/Users/Jackie/Documents/ASME software/.work/partial-review-09936-tez7xemw/api-fixture-drh3kxzk",
+  "cases": {
+    "auto_coefficients": {
+      "http_status": 200,
+      "fad_status": "outside_envelope",
+      "complete": true,
+      "front": {
+        "location": "interior",
+        "angle": 85.77410821673128,
+        "kr": 0.8526434273495763
+      },
+      "level_criterion": "not_met",
+      "load_case_governing": null
+    },
+    "manual_same_coefficients": {
+      "http_status": 200,
+      "fad_status": "within_envelope",
+      "complete": true,
+      "front": null,
+      "level_criterion": "met",
+      "load_case_governing": null
+    },
+    "missed_search_region": {
+      "http_status": 200,
+      "fad_status": "within_envelope",
+      "complete": true,
+      "front": {
+        "location": "edge",
+        "angle": 0.0,
+        "kr": 0.9823428724408546
+      },
+      "level_criterion": "met",
+      "load_case_governing": null
+    },
+    "wrong_load_case_ranking": {
+      "http_status": 200,
+      "fad_status": "outside_envelope",
+      "complete": true,
+      "front": {
+        "location": "interior",
+        "angle": 85.77410821673128,
+        "kr": 0.8526434273495763
+      },
+      "level_criterion": "not_met",
+      "load_case_governing": {
+        "index": 0,
+        "label": "Base case (entered inputs)",
+        "utilisation": 0.9990185973568109
+      }
+    }
+  },
+  "near_endpoint_tool": {
+    "http_status": 200,
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9729032654300599,
+      "linear_ratio": 0.9560157861152009
+    },
+    "k": 4228.9064326188845
+  },
+  "saved_record": {
+    "status": 201,
+    "fad_status": "outside_envelope",
+    "governing": {
+      "location": "interior",
+      "angle": 85.77410821673128,
+      "kr": 0.8526434273495763
+    }
+  },
+  "report": {
+    "http_status": 200,
+    "has_crack_front_evaluation_row": false,
+    "has_interior_word": true
+  },
+  "engineering-report": {
+    "http_status": 200,
+    "has_crack_front_evaluation_row": true,
+    "has_interior_word": true
+  },
+  "rerun_largest_kr_summary": {
+    "quantity": "Kr (largest point)",
+    "stored": 0.8504929477252329,
+    "current": 0.8504929477252329,
+    "same": true
+  }
+}
