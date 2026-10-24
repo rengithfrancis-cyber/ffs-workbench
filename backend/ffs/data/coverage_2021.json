@@ -1,7 +1,7 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "2.0.30",
-  "application_version": "0.99.34",
+  "version": "2.0.31",
+  "application_version": "0.99.35",
   "engine_version": "0.62.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
@@ -91,8 +91,8 @@
         "figure": 33
       },
       "statuses": {
-        "implemented_pending_review": 572,
-        "partial": 23,
+        "implemented_pending_review": 593,
+        "partial": 2,
         "reference_only": 5
       },
       "coverage_modes": {
@@ -26113,9 +26113,9 @@
       "parent_clause": null,
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Eqs. 9B.281–9B.297 transcribed as printed and evaluated at any 0 < φ < π/2 as a diagnostic that does not enter the FAD: in this transcription the printed M1–M4 reproduce the uniform and linear reference loads through the printed weight functions at only 0.66–0.85 and 0.84–0.96, and the printed G2–G4 differ from the weight-function integrals by 3–10 %; the ratios are printed with every result for independent review of the source (EDR-C123).",
+      "remaining": "K at any 0 < φ < π/2 by Eqs. 9B.281–9B.300. Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -26129,7 +26129,11 @@
       ],
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [
@@ -26496,9 +26500,9 @@
       "located_by": "body",
       "definition_pdf_page": 568,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -26513,7 +26517,11 @@
       "definition_status": "standalone_label_located",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [
@@ -26535,9 +26543,9 @@
       "located_by": "body",
       "definition_pdf_page": 568,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -26552,7 +26560,11 @@
       "definition_status": "standalone_label_located",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [
@@ -26573,9 +26585,9 @@
       "parent_clause": "9B.14.4",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -26590,7 +26602,11 @@
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [
@@ -26612,9 +26628,9 @@
       "located_by": "body",
       "definition_pdf_page": 568,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -26629,7 +26645,11 @@
       "definition_status": "standalone_label_located",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [
@@ -26650,9 +26670,9 @@
       "parent_clause": "9B.14.4",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -26667,7 +26687,11 @@
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [
@@ -26688,9 +26712,9 @@
       "parent_clause": "9B.14.4",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -26705,7 +26729,11 @@
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [
@@ -26727,9 +26755,9 @@
       "located_by": "body",
       "definition_pdf_page": 568,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -26744,7 +26772,11 @@
       "definition_status": "standalone_label_located",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [
@@ -26765,9 +26797,9 @@
       "parent_clause": "9B.14.4",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -26782,7 +26814,11 @@
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [
@@ -26803,9 +26839,9 @@
       "parent_clause": "9B.14.4",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -26820,7 +26856,11 @@
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [
@@ -26843,9 +26883,9 @@
       "located_by": "body",
       "definition_pdf_page": 568,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -26860,7 +26900,11 @@
       "definition_status": "standalone_label_located",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [
@@ -26882,9 +26926,9 @@
       "parent_clause": "9B.14.4",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -26899,7 +26943,11 @@
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [
@@ -26922,9 +26970,9 @@
       "located_by": "body",
       "definition_pdf_page": 568,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -26939,7 +26987,11 @@
       "definition_status": "standalone_label_located",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [
@@ -26962,9 +27014,9 @@
       "located_by": "body",
       "definition_pdf_page": 568,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -26979,7 +27031,11 @@
       "definition_status": "standalone_label_located",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [
@@ -27000,9 +27056,9 @@
       "parent_clause": "9B.14.4",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -27017,7 +27073,11 @@
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [
@@ -27038,9 +27098,9 @@
       "parent_clause": "9B.14.4",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -27055,7 +27115,11 @@
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [
@@ -27076,9 +27140,9 @@
       "parent_clause": "9B.14.4",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -27093,7 +27157,11 @@
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [
@@ -27114,9 +27182,9 @@
       "parent_clause": "9B.14.4",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -27131,7 +27199,11 @@
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [
@@ -27253,9 +27325,9 @@
       "located_by": "body",
       "definition_pdf_page": 569,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -27270,7 +27342,11 @@
       "definition_status": "standalone_label_located",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [
@@ -27292,9 +27368,9 @@
       "located_by": "body",
       "definition_pdf_page": 569,
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -27309,7 +27385,11 @@
       "definition_status": "standalone_label_located",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [
@@ -27330,9 +27410,9 @@
       "parent_clause": "9B.14.5",
       "located_by": "body",
       "work_package": "9B-WEIGHT-FUNCTIONS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).",
+      "remaining": "Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 (agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different weight-function shapes); the endpoints keep 9B.14.3. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/weight_function.py"
       ],
@@ -27347,7 +27427,11 @@
       "definition_status": "definition_location_review_required",
       "coverage_mode": "calculation",
       "validation_evidence": [
-        "tests/test_weightfn_coverage.py::CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_moments_reproduce_g0_g1_and_equal_g2_g4",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_stable_near_both_ends_against_60_digit_values",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_g4_diverges_at_the_deepest_point_with_the_printed_909",
+        "tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::test_ptb14_example_9_7_at_45_degrees",
+        "tests/test_weightfn_coverage.py::CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it",
         "tests/test_weightfn_coverage.py::CrackFrontTests::test_integrator_against_an_independent_quadrature"
       ],
       "dependencies": [

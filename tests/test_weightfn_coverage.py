@@ -41,14 +41,14 @@ class EndpointIdentityTests(unittest.TestCase):
 
 
 class CrackFrontTests(unittest.TestCase):
-    def test_printed_forms_transcribed_and_their_identity_ratios_recorded(self):
+    def test_adopted_kernel_and_the_printed_forms_beside_it(self):
         a, t, c = 0.25, 1.0, 0.8
         q = 1 + 1.464*(a/c)**1.65
         a0, a1, _ = lookup_coefficients('inside', {'t_over_ri': 0.0, 'a_over_c': a/c, 'a_over_t': a/t})
         for deg in (30, 45, 60):
             r = run(stress_points=UNIFORM, crack_front_angle=deg)
             cf = r['crack_front']
-            self.assertEqual(cf['status'], 'diagnostic_not_in_fad')
+            self.assertEqual(cf['status'], 'evaluated'); self.assertEqual(cf['kernel_form'], 'adopted')
             self.assertEqual([p['position'] for p in r['points']], ['deepest', 'surface'])        # the FAD keeps the two endpoints
             beta = deg/90
             self.assertAlmostEqual(cf['g0'], poly(a0, beta), places=12); self.assertAlmostEqual(cf['g1'], poly(a1, beta), places=12)
@@ -57,7 +57,8 @@ class CrackFrontTests(unittest.TestCase):
             self.assertAlmostEqual(m['z'], z, places=14)
             self.assertAlmostEqual(m['delta'], math.sqrt(1 + z), places=14); self.assertAlmostEqual(m['omega'], math.sqrt(1 - z), places=14)
             self.assertAlmostEqual(m['eta'], math.sqrt(1/z - 1), places=14)                                                  # 9B.294–9B.297
-            self.assertAlmostEqual(m['m2'], (m['m1'] - 3)/3, places=14)                                                       # 9B.291
+            self.assertAlmostEqual(m['m2'], (3 - m['m1'])/3, places=14)                                                       # 9B.291 as adopted (EDR-H74)
+            self.assertAlmostEqual(cf['as_printed']['wf']['m2'], (m['m1'] - 3)/3, places=14)                                  # 9B.291 as printed
             self.assertAlmostEqual(m['m4'], (1 + m['m3']*m['eta'])*z/(z - 1), places=12)                                       # 9B.293
             # Eq. 9B.290 and 9B.292 re-evaluated by hand from the printed forms.
             d, e, rq = m['delta'], m['eta'], math.sqrt(q)
@@ -67,13 +68,16 @@ class CrackFrontTests(unittest.TestCase):
             # Eq. 9B.283 by hand.
             g21 = 108 + 180*z + 576*z**2 - 864*z**3 + (1056 + 128*m1)*d*z**2.5
             g22 = m3*(45*e + 54*e*z + 72*e*z**2 - 315*m['omega']*z**2.5 + 144*e*z**3)
-            self.assertAlmostEqual(cf['g2_g4_printed'][0], rq/(945*math.pi)*(g21 + g22), places=12)
-            # The identity ratios are what an independent reviewer needs: in this transcription they are not 1 (EDR-C123).
-            ratios = cf['identity']
-            self.assertTrue(0.6 < ratios['uniform_ratio'] < 0.9 and 0.8 < ratios['linear_ratio'] < 1.0, ratios)
-            self.assertAlmostEqual(cf['k_weight_function']/(10000*cf['g0']*math.sqrt(math.pi*a/q)), ratios['uniform_ratio'], places=10)
-            self.assertNotAlmostEqual(cf['g2_g4_printed'][0], cf['g2_g4_integrated'][0], places=2)
-            self.assertTrue(any('independent review of the source (EDR-C123)' in n for n in r['notes']))
+            self.assertAlmostEqual(cf['as_printed']['g2_g4'][0], rq/(945*math.pi)*(g21 + g22), places=12)
+            self.assertAlmostEqual(cf['g2_g4'][0], rq/(945*math.pi)*(g21 + g22), places=10)          # G2 does not involve M2 or the 910 term
+            # The adopted kernel recovers the reference loads; the 2021 printed forms, kept beside it, do not (EDR-C123, EDR-H74).
+            ratios, printed = cf['identity'], cf['as_printed']['identity']
+            self.assertAlmostEqual(ratios['uniform_ratio'], 1.0, places=10); self.assertAlmostEqual(ratios['linear_ratio'], 1.0, places=10)
+            self.assertTrue(0.6 < printed['uniform_ratio'] < 0.9 and 0.8 < printed['linear_ratio'] < 1.0, printed)
+            self.assertAlmostEqual(cf['k_weight_function']/(10000*cf['g0']*math.sqrt(math.pi*a/q)), 1.0, places=10)
+            for got, integrated in zip(cf['g2_g4'], cf['g2_g4_integrated']):
+                self.assertAlmostEqual(got, integrated, places=4)        # the 400-point piecewise-linear x^k integration
+            self.assertTrue(any('EDR-H74' in n for n in r['notes']))
 
     def test_integrator_against_an_independent_quadrature(self):
         # The closed-form segment integration of Eqs. 9B.298–9B.300 is checked against a midpoint quadrature with the square-root substitutions.
@@ -106,8 +110,8 @@ class CrackFrontTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, TestClient(create_app(Path(d)/'t.sqlite')) as client:
             r = client.post('/api/weight-function', json={**BASE, 'stress_points': UNIFORM, 'crack_front_angle': 45})
             self.assertEqual(r.status_code, 200, r.text)
-            self.assertEqual(r.json()['crack_front']['status'], 'diagnostic_not_in_fad')
-            self.assertEqual(client.get('/api/development').json()['versions']['weight_function_calculator'], '1.4.0')
+            self.assertEqual(r.json()['crack_front']['status'], 'evaluated')
+            self.assertEqual(client.get('/api/development').json()['versions']['weight_function_calculator'], '1.5.0')
 
 
 if __name__ == '__main__':

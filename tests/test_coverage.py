@@ -64,7 +64,7 @@ class CoverageInventoryTests(unittest.TestCase):
         # 0.99.21 (EDR-H60): the Part 9 procedure has no unimplemented clause left; 9.8.x are mapped to the documentation checks.
         for identifier in ['9.8','9.8.1','9.8.2','9.8.3','9.8.4']:
             self.assertEqual(clauses[identifier]['implementation_status'],'implemented_pending_review',identifier)
-        self.assertEqual(clauses['9B.14.4']['implementation_status'],'partial')
+        self.assertEqual(clauses['9B.14.4']['implementation_status'],'implemented_pending_review')   # 0.99.35 (EDR-H74): adopted kernel
         # 0.16.0 maps these clauses to their own eligibility code, not by inheritance.
         # 0.99.34 (EDR-H73): 9.4.3.1 applied literally by owner policy, with its own eligibility verdict.
         self.assertEqual(clauses['9.4.3.1']['implementation_status'],'implemented_pending_review')

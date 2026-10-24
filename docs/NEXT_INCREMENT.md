@@ -14,7 +14,9 @@
 
 **Partial-entry completion (owner request, 24 October 2026):** execute [CLAUDE_PARTIAL_COMPLETION_PLAN.md](CLAUDE_PARTIAL_COMPLETION_PLAN.md) P0–P5 and close the 26 partial entries. Owner decisions the same day (EDR-H72): adopt the 9B.14.4 M2/910 corrections as an engineering adoption after independent re-derivation; apply 9.2.2(e)(1) literally to Level 2.
 
-**Latest frozen implementation — 0.99.34:** literal Level 2 eligibility (9.4.3.1 → 9.2.2(e)(1), owner policy): eligible / not eligible (Level 3 required) / indeterminate, in the checks, level outcome, report and UI; calculation not blocked ([LEVEL2_POLICY_09934_INCREMENT.md](LEVEL2_POLICY_09934_INCREMENT.md), EDR-H73); applicability register 0.22.0, inventory 2.0.30 (25 partial entries remain). Next: P2, the 9B.14.4 interior crack-front kernel.
+**Latest frozen implementation — 0.99.35:** the adopted 9B.14.4 interior crack-front kernel (owner decision; M2 = (3 − M1)/3, 910 in Eq. 9B.288), independently derived, cancellation-free and checked against PTB-14 Example 9.7 ([CRACK_FRONT_KERNEL_09935_INCREMENT.md](CRACK_FRONT_KERNEL_09935_INCREMENT.md), EDR-H74); weight-function calculator 1.5.0, inventory 2.0.31 (4 partial entries remain: KCSCLE1/2, RCSCLE1/2). Next: P3/P4, the full-front FAD for the longitudinal cylinder routes.
+
+**0.99.34:** literal Level 2 eligibility (9.4.3.1 → 9.2.2(e)(1), owner policy): eligible / not eligible (Level 3 required) / indeterminate, in the checks, level outcome, report and UI; calculation not blocked ([LEVEL2_POLICY_09934_INCREMENT.md](LEVEL2_POLICY_09934_INCREMENT.md), EDR-H73); applicability register 0.22.0, inventory 2.0.30 (25 partial entries remain). Next: P2, the 9B.14.4 interior crack-front kernel.
 
 **0.99.33:** official 2023 errata (record 23-879) applied: Eqs. 9B.56/9B.69, the 9F.3/9F.4 sign, the 9F.4.2.1(e) reference and post-1990 J = 100; every other item dispositioned ([ERRATA_09933_INCREMENT.md](ERRATA_09933_INCREMENT.md), EDR-H72); engine 0.62.0, inventory 2.0.29, schema unchanged. Next: P1 (9.4.3.1 literal Level 2 policy), then P2–P5.
 

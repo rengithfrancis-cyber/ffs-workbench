@@ -24,7 +24,7 @@ from .plate import g_infinite, plate_reference, width_factor
 from .sphere import mt_sphere, table_9b_18, table_9b_19_20
 from .through_wall import folias_mt
 
-CALCULATOR_VERSION = '1.4.0'   # 1.4.0 (0.99.33): errata 23-879 items 7/8 in the 9B.3.6 closed form; 1.3.0 (0.98.12): K at any crack-front angle φ by 9B.14.4/9B.14.5(c) (Eqs. 9B.281–9B.300, EDR-C123); 1.2.0 (0.98.9): outside longitudinal families
+CALCULATOR_VERSION = '1.5.0'   # 1.5.0 (0.99.35): the adopted 9B.14.4 kernel (EDR-H74); 1.4.0 (0.99.33): errata 23-879 items 7/8 in the 9B.3.6 closed form; 1.3.0 (0.98.12): K at any crack-front angle φ by 9B.14.4/9B.14.5(c) (Eqs. 9B.281–9B.300, EDR-C123); 1.2.0 (0.98.9): outside longitudinal families
 FAMILIES = {
     'plate_infinite': ('KPSCL2', 'RPSCL2', '9B.3.3 / 9C.3.3'),
     'plate_semi': ('KPSCE3', 'RPSCE3', '9B.3.6 / 9C.3.6'),
@@ -76,9 +76,19 @@ def wf_coefficients(g0, g1, q, deepest):
             'm3': 3*math.pi/math.sqrt(q)*(3*g0 - 10*g1) - 8}
 
 
-def crack_front_coefficients(g0, g1, q, phi):
+# 0.99.35 (EDR-H74): the 9B.14.4 forms as adopted by the owner's decision of 24 October 2026 (EDR-H72): Eq. 9B.291 with M2 = (3 − M1)/3 and
+# Eq. 9B.288 with 910 for the ηz coefficient. Evidence (docs/evidence/crack-front-derivation-20261024.*, crack-front-stable-form-20261024.py):
+# the printed M1/M3 (9B.290/9B.292) solve the G0/G1 moment conditions of 9B.298/9B.299 only with the reversed M2; G2–G4 then equal the exact
+# moments only with 910, the only value for which the G42 bracket vanishes at φ = π/2 (with 909, G4 diverges at the deepest point). Not an
+# issued correction; 'as_printed' keeps the 2021 forms for comparison.
+KERNEL_FORMS = ('adopted', 'as_printed')
+
+
+def crack_front_coefficients(g0, g1, q, phi, form='adopted'):
     """9B.14.4: M1–M4 (Eqs. 9B.290–9B.293) from G0/G1 at the crack-front angle φ, with z = sin φ, δ = √(1 + z), ω = √(1 − z), η = √(1/z − 1)
     (Eqs. 9B.294–9B.297); 0 < φ < π/2 (the endpoints use 9B.14.3)."""
+    if form not in KERNEL_FORMS:
+        raise ValueError(form)
     z = math.sin(phi)
     if not 0 < z < 1:
         raise ValueError('The 9B.14.4 crack-front coefficients are given for 0 < φ < π/2; use the 9B.14.3 forms at φ = 0 and φ = π/2.')
@@ -86,16 +96,28 @@ def crack_front_coefficients(g0, g1, q, phi):
     delta, omega, eta = math.sqrt(1 + z), math.sqrt(1 - z), math.sqrt(1/z - 1)
     m1 = ((-1050*math.pi*g1 + 105*math.pi*g0*(3 + 7*z) - 4*rq*(35 - 70*z + 35*z**2 + 189*delta*z**0.5 + 61*delta*z**1.5))
           / (rq*(168 + 152*z)*z**0.5*delta))                                                                                 # 9B.290
-    m2 = (m1 - 3)/3                                                                                                           # 9B.291
+    m2 = (3 - m1)/3 if form == 'adopted' else (m1 - 3)/3                                                                      # 9B.291 (EDR-H74)
     m3 = 2*(-105*math.pi*g1 + 45*math.pi*g0*z + rq*(28 + 24*z - 52*z**2 + 44*delta*z**1.5))/(rq*(-21 + 2*z + 19*z**2)*eta)    # 9B.292
     m4 = (1 + m3*eta)*z/(z - 1)                                                                                                # 9B.293
-    return {'m1': m1, 'm2': m2, 'm3': m3, 'm4': m4, 'z': z, 'delta': delta, 'omega': omega, 'eta': eta}
+    return {'m1': m1, 'm2': m2, 'm3': m3, 'm4': m4, 'z': z, 'delta': delta, 'omega': omega, 'eta': eta, 'g0': g0, 'g1': g1, 'form': form}
 
 
 def g2_g4_at_phi(m, q):
-    """9B.14.4: G2, G3, G4 at the angle φ from M1 and M3 (Eqs. 9B.281–9B.289)."""
+    """9B.14.4: G2, G3, G4 at the angle φ from M1 and M3 (Eqs. 9B.281–9B.289). The adopted form (EDR-H74) is evaluated with the M3 terms
+    combined: M3·η = n/(z − 1) with n = 2(−105πG1 + 45πG0z + √Q(28 + 24z − 52z² + 44δz^1.5))/(√Q(19z + 21)), and each M3 bracket of
+    9B.282/9B.285/9B.288 equals (z − 1) times a polynomial, so the (z − 1) cancels exactly and no precision is lost near φ = π/2; it equals
+    the printed arrangement (with 910) to rounding and, unlike it, holds to the deepest point."""
     z, d, w, e, m1, m3 = m['z'], m['delta'], m['omega'], m['eta'], m['m1'], m['m3']
     rq = math.sqrt(q)
+    if m.get('form', 'adopted') == 'adopted':
+        g0, g1 = m['g0'], m['g1']
+        n = 2*(-105*math.pi*g1 + 45*math.pi*g0*z + rq*(28 + 24*z - 52*z**2 + 44*d*z**1.5))/(rq*(19*z + 21))
+        g2 = rq/(945*math.pi)*(108 + 180*z + 576*z**2 - 864*z**3 + (1056 + 128*m1)*d*z**2.5 + n*(-171*z**2 - 99*z - 45))      # 9B.281–9B.283
+        g3 = rq/(13860*math.pi)*(880 + 1232*z + 2112*z**2 + 7040*z**3 - 11264*z**4 + (13056 + 1280*m1)*d*z**3.5
+                                 + n*(-2057*z**3 - 1353*z**2 - 825*z - 385))                                                     # 9B.284–9B.286
+        g4 = rq/(45045*math.pi)*(1820 + 2340*z + 3328*z**2 + 5824*z**3 + 19968*z**4 - 33280*z**5 + (37376 + 3072*m1)*d*z**4.5
+                                 + n*(-5681*z**4 - 4017*z**3 - 2769*z**2 - 1729*z - 819))                                        # 9B.287–9B.289 (910)
+        return [g2, g3, g4]
     g21 = 108 + 180*z + 576*z**2 - 864*z**3 + (1056 + 128*m1)*d*z**2.5                                                      # 9B.281
     g22 = m3*(45*e + 54*e*z + 72*e*z**2 - 315*w*z**2.5 + 144*e*z**3)                                                         # 9B.282
     g2 = rq/(945*math.pi)*(g21 + g22)                                                                                         # 9B.283
@@ -138,14 +160,19 @@ def wf_integrate_at_phi(points_xt, a, t, m, phi):
 
 
 def crack_front_block(points_xt, a, t, q, fw, phi_deg, g0, g1):
-    """0.98.12: the 9B.14.4 / 9B.14.5(c) forms at the angle φ, as printed, with the identity ratios that an independent reviewer needs (EDR-C123)."""
+    """0.98.12: the 9B.14.4 / 9B.14.5(c) forms at the angle φ with the identity ratios an independent reviewer needs (EDR-C123); since 0.99.35
+    (EDR-H74) evaluated with the adopted kernel, the as-printed forms kept beside it for comparison."""
     phi = math.radians(phi_deg)
-    m = crack_front_coefficients(g0, g1, q, phi)                                                    # 9B.290–9B.297
-    g234 = g2_g4_at_phi(m, q)                                                                       # 9B.281–9B.289
+    m = crack_front_coefficients(g0, g1, q, phi)                                                    # 9B.290–9B.297 (adopted)
+    g234 = g2_g4_at_phi(m, q)                                                                       # 9B.281–9B.289 (adopted)
+    printed = crack_front_coefficients(g0, g1, q, phi, form='as_printed')
     root = math.sqrt(math.pi*a/q)
     k_wf = wf_integrate_at_phi(points_xt, a, t, m, phi)*fw                                          # 9B.298–9B.300
     uniform = wf_integrate_at_phi([(0.0, 1.0), (1.0, 1.0)], a, t, m, phi)/(g0*root)
     linear = wf_integrate_at_phi([(0.0, 0.0), (1.0, 1.0)], a, t, m, phi)/(g1*(a/t)*root)
+    as_printed = {'wf': printed, 'g2_g4': g2_g4_at_phi(printed, q), 'k_weight_function': wf_integrate_at_phi(points_xt, a, t, printed, phi)*fw,
+                  'identity': {'uniform_ratio': wf_integrate_at_phi([(0.0, 1.0), (1.0, 1.0)], a, t, printed, phi)/(g0*root),
+                               'linear_ratio': wf_integrate_at_phi([(0.0, 0.0), (1.0, 1.0)], a, t, printed, phi)/(g1*(a/t)*root)}}
     g_int = [wf_integrate_at_phi([(i/400, (i/400)**k) for i in range(401)], a, t, m, phi)/((a/t)**k*root) for k in (2, 3, 4)]
     pm, pb = equivalent_membrane_bending(points_xt, t)
     # Eq. 9B.274 with the entered σ(x) reduced to a fourth-order fit is not attempted; the comparison uses the uniform-plus-linear part of σ(x)
@@ -156,12 +183,13 @@ def crack_front_block(points_xt, a, t, q, fw, phi_deg, g0, g1):
     if coeffs is not None:
         gs = [g0, g1, *g234]
         k_poly = sum(gs[i]*coeffs[i]*(a/t)**i for i in range(5))*root*fw                            # 9B.274
-    return {'angle_degrees': phi_deg, 'beta': phi_deg/90, 'g0': g0, 'g1': g1, 'wf': m, 'g2_g4_printed': g234, 'g2_g4_integrated': g_int,
+    return {'angle_degrees': phi_deg, 'beta': phi_deg/90, 'g0': g0, 'g1': g1, 'wf': m, 'g2_g4': g234, 'g2_g4_integrated': g_int,
             'k_weight_function': k_wf, 'k_polynomial_9b_274': k_poly, 'quartic_fit': coeffs,
-            'identity': {'uniform_ratio': uniform, 'linear_ratio': linear},
+            'identity': {'uniform_ratio': uniform, 'linear_ratio': linear}, 'kernel_form': 'adopted', 'kernel_basis': 'EDR-H74',
+            'as_printed': as_printed,
             'equations': ['9B.281', '9B.282', '9B.283', '9B.284', '9B.285', '9B.286', '9B.287', '9B.288', '9B.289', '9B.290', '9B.291', '9B.292', '9B.293',
                           '9B.294', '9B.295', '9B.296', '9B.297', '9B.298', '9B.299', '9B.300'],
-            'status': 'diagnostic_not_in_fad'}
+            'status': 'evaluated'}
 
 
 def _power_integral(p, lo, hi, const, slope):
@@ -352,9 +380,8 @@ def weight_function(spec):
     rows = lookups.pop('rows', None)
     crack_front = None
     if phi_deg is not None:
-        # 0.98.12 (EDR-C123): the 9B.14.4 / 9B.14.5(c) forms at an intermediate crack-front angle, reported as a diagnostic block that does not
-        # enter the FAD: in this transcription the printed M1–M4 do not reproduce the uniform and linear reference loads through the printed
-        # weight functions, nor the printed G2–G4 closed forms, so the block prints both K estimates and the identity ratios for review.
+        # 0.98.12 (EDR-C123) / 0.99.35 (EDR-H74): K at an intermediate crack-front angle by the adopted 9B.14.4 / 9B.14.5(c) kernel, with the
+        # as-printed forms beside it. This tool's FAD keeps the two endpoints; the assessment routes evaluate the whole front (0.99.36).
         if rows is None:
             raise ValueError('A crack-front angle applies to the semi-elliptical families with tabulated G0/G1 polynomials in β = 2φ/π '
                              '(not to the infinite-length families or the 9B.3.6 closed form).')
@@ -425,10 +452,12 @@ def weight_function(spec):
         status = 'within_envelope'
     governing = max(points, key=lambda pt: pt['fad']['kr'] or 0)['position'] if status != 'incomplete' else None
     if crack_front is not None:
-        notes.append(f"Crack-front angle φ = {phi_deg:g}° (diagnostic, not in the FAD): G0/G1 from the family polynomials at β = 2φ/π; M1–M4 by Eqs. 9B.290–9B.293; "
-                     "K by Eq. 9B.300 with the weight functions of Eqs. 9B.298/9B.299 and, for comparison, by Eq. 9B.274 with the printed G2–G4 of Eqs. 9B.281–9B.289. "
-                     f"As transcribed, the printed forms reproduce the uniform load at {crack_front['identity']['uniform_ratio']:.3f} and the linear load at "
-                     f"{crack_front['identity']['linear_ratio']:.3f} of the tabulated G0/G1 (the identities would give 1.000): the block is for independent review of the source (EDR-C123).")
+        ap = crack_front['as_printed']['identity']
+        notes.append(f"Crack-front angle φ = {phi_deg:g}° (not in this tool's FAD, which keeps the endpoints): G0/G1 from the family polynomials at β = 2φ/π; "
+                     "M1–M4 by Eqs. 9B.290–9B.293 and G2–G4 by Eqs. 9B.281–9B.289 as adopted by owner decision (EDR-H74: M2 = (3 − M1)/3, 910 in Eq. 9B.288; "
+                     "not an issued correction); K by Eq. 9B.300 with the weight functions of Eqs. 9B.298/9B.299 and by Eq. 9B.274. The adopted kernel reproduces "
+                     f"the uniform and linear loads at {crack_front['identity']['uniform_ratio']:.6f} and {crack_front['identity']['linear_ratio']:.6f}; the "
+                     f"2021 printed forms, kept for comparison, give {ap['uniform_ratio']:.3f} and {ap['linear_ratio']:.3f}.")
     notes += [f'{method}: K = ∫h(x,a)σ(x)dx (Eq. 9B.261) with h from Eqs. 9B.262/9B.263 and M/N from Eqs. 9B.267–9B.272 using the '
               f"family's tabulated G0/G1 ({clause}). The entered σ(x) is piecewise linear and each segment is integrated in closed form (EDR-C71).",
               'A uniform entered stress reproduces σ0·G0·√(πa/Q) exactly, and a linear stress σ1·G1·(a/t)·√(πa/Q) exactly (the weight-function identities).',

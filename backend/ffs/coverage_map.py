@@ -675,8 +675,8 @@ declare('clause', ['9B.12', '9C.12'], 'guidance', _FW + _GS, ['tests/test_fillet
         'Cracks at fillet welds: KFWSCE1 as a tool and in saved assessments, the tee-junction general solution as assessment routes. ' + _AT_REVIEW)
 
 # ---------------------------------------------------------------------------------------------------------------------
-# Annex 9B.14 — the weight-function method (0.98.12; docs/WEIGHTFN_09812_INCREMENT.md). The 9B.14.4 / 9B.14.5(c) crack-front forms are
-# transcribed as printed and reported as a diagnostic outside the FAD because they do not reproduce their reference loads here (EDR-C123).
+# Annex 9B.14 — the weight-function method (0.98.12; docs/WEIGHTFN_09812_INCREMENT.md). The 9B.14.4 / 9B.14.5(c) crack-front forms were a
+# diagnostic as printed (EDR-C123); since 0.99.35 they are evaluated with the kernel adopted by owner decision (EDR-H74).
 # ---------------------------------------------------------------------------------------------------------------------
 _WF = ['backend/ffs/weight_function.py']
 _TWF = 'tests/test_weightfn_coverage.py::'
@@ -686,10 +686,17 @@ declare('clause', ['9B.14', '9B.14.1', '9B.14.2', '9B.14.3', '9B.14.5'], 'calcul
          'tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators'],
         'K = ∫h(x,a)σ(x)dx (9B.261) with the endpoint weight functions (9B.262/9B.263), M/N from G0/G1 (9B.267–9B.272), the polynomial superposition (9B.273/9B.274) and the '
         'G2–G4 closed forms (9B.275–9B.280) for the eight …3 families; the uniform and linear identities (9B.264–9B.266) hold to 1e-10 and the closed forms equal the integrals. ' + _WF_REVIEW)
-declare('clause', ['9B.14.4'], 'calculation', _WF, [_TWF + 'CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded', _TWF + 'CrackFrontTests::test_integrator_against_an_independent_quadrature'],
-        'Eqs. 9B.281–9B.297 transcribed as printed and evaluated at any 0 < φ < π/2 as a diagnostic that does not enter the FAD: in this transcription the printed M1–M4 reproduce the uniform and '
-        'linear reference loads through the printed weight functions at only 0.66–0.85 and 0.84–0.96, and the printed G2–G4 differ from the weight-function integrals by 3–10 %; the ratios are '
-        'printed with every result for independent review of the source (EDR-C123).', status='partial')
+_TK = 'tests/test_crack_front_kernel_09935.py::AdoptedKernelTests::'
+_KERNEL_TESTS = [_TK + 'test_moments_reproduce_g0_g1_and_equal_g2_g4', _TK + 'test_stable_near_both_ends_against_60_digit_values',
+                 _TK + 'test_g4_diverges_at_the_deepest_point_with_the_printed_909', _TK + 'test_ptb14_example_9_7_at_45_degrees',
+                 _TWF + 'CrackFrontTests::test_adopted_kernel_and_the_printed_forms_beside_it', _TWF + 'CrackFrontTests::test_integrator_against_an_independent_quadrature']
+_KERNEL_NOTE = ('Adopted by owner decision of 24 Oct 2026 (EDR-H72/H74, not an issued correction): M2 = (3 − M1)/3 in Eq. 9B.291 and 910 for the ηz coefficient of '
+                'Eq. 9B.288, after an independent symbolic derivation (the printed M1/M3 solve the G0/G1 moment conditions only with that M2; G4 equals the exact '
+                'moment, and stays finite at φ = π/2, only with 910). G2–G4 are evaluated in an algebraically equivalent form free of cancellation near π/2 '
+                '(agreement with 60-digit arithmetic to 4e-16). Checked against exact moments at 0.5°–89.5°, PTB-14 Example 9.7 at 45° and the 9B.300 quadrature; '
+                'the 2021 printed forms are evaluated beside it for comparison. The interior forms do not converge to the 9B.14.3 endpoint values (different '
+                'weight-function shapes); the endpoints keep 9B.14.3. ' + _WF_REVIEW)
+declare('clause', ['9B.14.4'], 'calculation', _WF, _KERNEL_TESTS, 'K at any 0 < φ < π/2 by Eqs. 9B.281–9B.300. ' + _KERNEL_NOTE)
 declare('clause', ['9B.14.6'], 'guidance', _WF, [_TWF + 'EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms'],
         'Stated: numerical integration methods are in the cited references [42]/[43]; this product integrates the entered piecewise-linear σ(x) in closed form segment by segment, '
         'which the quadrature check and the identities confirm (EDR-C71). ' + _WF_REVIEW)
@@ -699,8 +706,7 @@ declare('equation', ['9B.261', '9B.262', '9B.263', '9B.264', '9B.265', '9B.266']
 declare('equation', [f'9B.{n}' for n in range(267, 281)], 'calculation', _WF, [_TWF + 'EndpointIdentityTests::test_eqs_9b_264_9b_266_identities_and_9b_14_3_closed_forms',
                                                                              'tests/test_weight_function.py::WeightFunctionOracleTest::test_quartic_matches_the_plate_circ_and_sphere_calculators'],
         'M/N from G0/G1, the polynomial superposition and the G2–G4 closed forms, checked against the weight-function integrals and the tabulated-family calculators. ' + _WF_REVIEW)
-declare('equation', [f'9B.{n}' for n in range(281, 301)], 'calculation', _WF, [_TWF + 'CrackFrontTests::test_printed_forms_transcribed_and_their_identity_ratios_recorded', _TWF + 'CrackFrontTests::test_integrator_against_an_independent_quadrature'],
-        'Transcribed as printed (9B.290/9B.292/9B.283 re-evaluated by hand in the tests) and evaluated as a diagnostic; the identity ratios they give are recorded for review (EDR-C123).', status='partial')
+declare('equation', [f'9B.{n}' for n in range(281, 301)], 'calculation', _WF, _KERNEL_TESTS, _KERNEL_NOTE)
 
 # ---------------------------------------------------------------------------------------------------------------------
 # Annex 9D.1–9D.6 — residual stress: scope, applicability, data, modifying factors, girth and seam welds (0.98.13; docs/ANNEX9D1_09813_INCREMENT.md)

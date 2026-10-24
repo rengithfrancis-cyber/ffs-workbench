@@ -29,11 +29,12 @@ test('weight-function tool: the …3 solutions with stress points, identities, f
   expect(closed.body.notes.some(n=>n.includes('9B.3.6 weight function'))).toBe(true);
   expect(closed.body.points[0].kp/r.body.points[0].kp).toBeCloseTo(1,0);
   await page.locator('#wf-plate_coefficients').selectOption('table_9b_12');
-  // 0.98.12: the 9B.14.4 crack-front diagnostic at φ = 45° (not in the FAD; the identity ratios are printed for review, EDR-C123).
+  // 0.98.12 / 0.99.35: K at φ = 45° by the adopted 9B.14.4 kernel (EDR-H74); this tool's FAD keeps the endpoints, the printed forms are shown beside it.
   await page.locator('#wf-crack_front_angle').fill('45');
   const cf=await calc(page);expect(cf.status,JSON.stringify(cf.body)).toBe(200);
-  expect(cf.body.crack_front.status).toBe('diagnostic_not_in_fad');expect(cf.body.points.length).toBe(2);
-  await expect(page.locator('#wf-crack-front')).toContainText('9B.14.4');
+  expect(cf.body.crack_front.status).toBe('evaluated');expect(cf.body.crack_front.kernel_form).toBe('adopted');expect(cf.body.points.length).toBe(2);
+  expect(cf.body.crack_front.identity.uniform_ratio).toBeCloseTo(1,9);expect(cf.body.crack_front.identity.linear_ratio).toBeCloseTo(1,9);
+  await expect(page.locator('#wf-crack-front')).toContainText('adopted kernel, EDR-H74');await expect(page.locator('#wf-crack-front')).toContainText('2021 printed forms');
   await page.locator('#wf-crack_front_angle').fill('');
   // Editing a stress point withdraws the result.
   await page.locator('[data-wf-row="2"][data-wf-col="1"]').fill('9000');
