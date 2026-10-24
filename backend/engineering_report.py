@@ -27,7 +27,7 @@ from .review_flags import review_flags
 from .comments import appendix_html as comments_appendix, threads as comment_threads
 from .reviews import label as review_label, mark as review_mark, unreviewed as review_unreviewed
 
-ENGINEERING_REPORT_VERSION = '2.41.0'  # 2.41.0: selected Level 3 method governs the level outcome; Method C not-evaluated state; monitoring dimension (0.99.24); 2.40.0: STEPs 8/9 negative K set to zero (0.99.23); 2.39.0: Level 3 Methods C and E (0.99.22); 2.38.0: remediation, monitoring and the 9.8.2 checklist (0.99.21); 2.37.0: declared STEP 6 conditions (0.99.20); 2.36.0: Annex 9I averaged-K band (0.99.19); 2.35.0: assessment level outcome and the limiting flaw size (0.99.18); 2.34.0: Table 9.1 datasheet and 9.3 data-requirements band (0.99.16); 2.33.0: Part 9 scope and basis band (0.99.15); 2.32.0: Eq. 9.23 FAD option and the Figure 9.20(a) tearing locus (0.99.14); 2.31.0: through-wall flaws in every representation never format the blank depth (KCTCC1/2, KPHTC1/2) and the Method D extension row (0.99.12, Codex R-26/R-27); 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
+ENGINEERING_REPORT_VERSION = '2.42.0'  # 2.42.0: the crack-front evaluation row (0.99.36); 2.41.0: selected Level 3 method governs the level outcome; Method C not-evaluated state; monitoring dimension (0.99.24); 2.40.0: STEPs 8/9 negative K set to zero (0.99.23); 2.39.0: Level 3 Methods C and E (0.99.22); 2.38.0: remediation, monitoring and the 9.8.2 checklist (0.99.21); 2.37.0: declared STEP 6 conditions (0.99.20); 2.36.0: Annex 9I averaged-K band (0.99.19); 2.35.0: assessment level outcome and the limiting flaw size (0.99.18); 2.34.0: Table 9.1 datasheet and 9.3 data-requirements band (0.99.16); 2.33.0: Part 9 scope and basis band (0.99.15); 2.32.0: Eq. 9.23 FAD option and the Figure 9.20(a) tearing locus (0.99.14); 2.31.0: through-wall flaws in every representation never format the blank depth (KCTCC1/2, KPHTC1/2) and the Method D extension row (0.99.12, Codex R-26/R-27); 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
 TOLERANCE = 1e-6
 
 # Page geometry (CSS px at 96 dpi): letter, 0.5 in margins → 7.5 in × 10 in printable.
@@ -3208,6 +3208,15 @@ def level_outcome_blocks(record):
             rows.append(('Comparison', text(lo['comparison']['note']) + ' Part 9 FAD status: ' + text(lo['comparison']['analytic_fad_status'].replace('_', ' ')) + '.'))
         if lo.get('crack_front'):
             rows.append(('Crack front', text(lo['crack_front'])))
+        cf = result.get('crack_front')
+        if cf:                                                     # 0.99.36 (EDR-H75): the whole-front evaluation
+            g = cf.get('governing')
+            rows.append(('Crack-front evaluation', (f'{len(cf["points"])} interior grid points (5°–85°) and a refinement to {cf["tolerance_degrees"]}°; governing: '
+                                                    + ('interior point at φ = ' + fr(g['angle']) + '°' if g['location'] == 'interior' else
+                                                       'deepest point (φ = 90°)' if g['location'] == 'base' else 'surface point (φ = 0°)')
+                                                    + f', K<sub>r</sub> = {fr(g["kr"])}. Interior kernel 9B.14.4 as adopted by owner decision (EDR-H74); '
+                                                    'FAD length √(c²cos²φ + a²sin²φ), deepest-point constraint (EDR-H75).') if g else
+                         '<span class="warn">Not complete</span> — ' + text(cf.get('note', ''))))
         for a in lo.get('actions', []):
             rows.append((f'Action ({text(lo["actions_clause"])})', text(a)))
         act = ((record.get('context') or {}).get('basis') or {}).get('next_action')

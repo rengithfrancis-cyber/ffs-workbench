@@ -1,8 +1,8 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "2.0.31",
-  "application_version": "0.99.35",
-  "engine_version": "0.62.0",
+  "version": "2.0.32",
+  "application_version": "0.99.36",
+  "engine_version": "0.63.0",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
     "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
@@ -91,8 +91,7 @@
         "figure": 33
       },
       "statuses": {
-        "implemented_pending_review": 593,
-        "partial": 2,
+        "implemented_pending_review": 595,
         "reference_only": 5
       },
       "coverage_modes": {
@@ -118,8 +117,7 @@
         "figure": 1
       },
       "statuses": {
-        "implemented_pending_review": 373,
-        "partial": 2,
+        "implemented_pending_review": 375,
         "reference_only": 4
       },
       "coverage_modes": {
@@ -18244,11 +18242,13 @@
       "parent_clause": "9B.5.10",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, both crack-front end points (deepest and surface) with the STEPs 8/9 rule, heavy-wall 9C.124. Partial: K at intermediate crack-front positions needs the 9B.14.4 weight-function coefficients, whose printed M1–M4 do not reproduce the reference loads in this transcription (EDR-C123); STEP 12.2 asks for the critical location along the front. Engineering qualification remains.",
+      "remaining": "Inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, heavy-wall 9C.124, the STEPs 8/9 rule. Since 0.99.36 (EDR-H75) the whole crack front is evaluated: the endpoints by 9B.14.3, the interior by the 9B.14.4 kernel as adopted by owner decision (EDR-H74), the governing complete FAD result over both (grid and refinement, FAD length sqrt(c^2 cos^2 phi + a^2 sin^2 phi), deepest-point constraint). The reference stress is a section property and unchanged. Remaining: the saved assessment takes 0.03125 <= a/c <= 1.0 (the code tables reach 2.0 and the long-crack blend below 0.03125, both offered by the longitudinal calculator only); the published-example reproductions stay endpoint-only; independent review and engineering qualification.",
       "implementation_files": [
         "backend/ffs/engine.py",
+        "backend/ffs/crack_front.py",
+        "backend/ffs/weight_function.py",
         "backend/ffs/pressure.py",
         "backend/ffs/longitudinal.py"
       ],
@@ -18810,11 +18810,13 @@
       "parent_clause": "9B.5.11",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, both crack-front end points (deepest and surface) with the STEPs 8/9 rule, heavy-wall 9C.124. Partial: K at intermediate crack-front positions needs the 9B.14.4 weight-function coefficients, whose printed M1–M4 do not reproduce the reference loads in this transcription (EDR-C123); STEP 12.2 asks for the critical location along the front. Engineering qualification remains.",
+      "remaining": "Inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, heavy-wall 9C.124, the STEPs 8/9 rule. Since 0.99.36 (EDR-H75) the whole crack front is evaluated: the endpoints by 9B.14.3, the interior by the 9B.14.4 kernel as adopted by owner decision (EDR-H74), the governing complete FAD result over both (grid and refinement, FAD length sqrt(c^2 cos^2 phi + a^2 sin^2 phi), deepest-point constraint). The reference stress is a section property and unchanged. Remaining: the saved assessment takes 0.03125 <= a/c <= 1.0 (the code tables reach 2.0 and the long-crack blend below 0.03125, both offered by the longitudinal calculator only); the published-example reproductions stay endpoint-only; independent review and engineering qualification.",
       "implementation_files": [
         "backend/ffs/engine.py",
+        "backend/ffs/crack_front.py",
+        "backend/ffs/weight_function.py",
         "backend/ffs/pressure.py",
         "backend/ffs/longitudinal.py"
       ],
@@ -37964,11 +37966,13 @@
       "parent_clause": "9C.5.10",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, both crack-front end points (deepest and surface) with the STEPs 8/9 rule, heavy-wall 9C.124. Partial: K at intermediate crack-front positions needs the 9B.14.4 weight-function coefficients, whose printed M1–M4 do not reproduce the reference loads in this transcription (EDR-C123); STEP 12.2 asks for the critical location along the front. Engineering qualification remains.",
+      "remaining": "Inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, heavy-wall 9C.124, the STEPs 8/9 rule. Since 0.99.36 (EDR-H75) the whole crack front is evaluated: the endpoints by 9B.14.3, the interior by the 9B.14.4 kernel as adopted by owner decision (EDR-H74), the governing complete FAD result over both (grid and refinement, FAD length sqrt(c^2 cos^2 phi + a^2 sin^2 phi), deepest-point constraint). The reference stress is a section property and unchanged. Remaining: the saved assessment takes 0.03125 <= a/c <= 1.0 (the code tables reach 2.0 and the long-crack blend below 0.03125, both offered by the longitudinal calculator only); the published-example reproductions stay endpoint-only; independent review and engineering qualification.",
       "implementation_files": [
         "backend/ffs/engine.py",
+        "backend/ffs/crack_front.py",
+        "backend/ffs/weight_function.py",
         "backend/ffs/pressure.py",
         "backend/ffs/longitudinal.py"
       ],
@@ -38003,11 +38007,13 @@
       "parent_clause": "9C.5.11",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, both crack-front end points (deepest and surface) with the STEPs 8/9 rule, heavy-wall 9C.124. Partial: K at intermediate crack-front positions needs the 9B.14.4 weight-function coefficients, whose printed M1–M4 do not reproduce the reference loads in this transcription (EDR-C123); STEP 12.2 asks for the critical location along the front. Engineering qualification remains.",
+      "remaining": "Inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, heavy-wall 9C.124, the STEPs 8/9 rule. Since 0.99.36 (EDR-H75) the whole crack front is evaluated: the endpoints by 9B.14.3, the interior by the 9B.14.4 kernel as adopted by owner decision (EDR-H74), the governing complete FAD result over both (grid and refinement, FAD length sqrt(c^2 cos^2 phi + a^2 sin^2 phi), deepest-point constraint). The reference stress is a section property and unchanged. Remaining: the saved assessment takes 0.03125 <= a/c <= 1.0 (the code tables reach 2.0 and the long-crack blend below 0.03125, both offered by the longitudinal calculator only); the published-example reproductions stay endpoint-only; independent review and engineering qualification.",
       "implementation_files": [
         "backend/ffs/engine.py",
+        "backend/ffs/crack_front.py",
+        "backend/ffs/weight_function.py",
         "backend/ffs/pressure.py",
         "backend/ffs/longitudinal.py"
       ],

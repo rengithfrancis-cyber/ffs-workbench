@@ -142,7 +142,10 @@ class FullPressureTests(unittest.TestCase):
     def test_mode_changes_invalidate_published_xi_and_manual_coordinate_binding(self):
         data=full_pressure();data['fad']['interaction_mode']='published_example'
         self.assertFalse(run(data)['fad']['complete'])
-        manual=bind_xi(full_pressure());self.assertTrue(run(manual)['fad']['complete'])
+        manual=bind_xi(full_pressure());bound=run(manual)
+        self.assertTrue(all(p['kr'] is not None for p in bound['fad']['points']))     # the bound ξ completes both endpoints
+        # 0.99.36 (EDR-H75): an endpoint-bound manual ξ cannot serve the interior front, so the assessment is not complete
+        self.assertFalse(bound['crack_front']['complete']);self.assertFalse(bound['fad']['complete'])
         manual['pressure_sif']='example_g0'
         changed=run(manual);self.assertFalse(changed['fad']['complete'])
         self.assertIn('different Lr/X',changed['fad']['points'][0]['missing'])

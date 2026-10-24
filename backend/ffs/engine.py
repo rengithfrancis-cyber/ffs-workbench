@@ -194,12 +194,18 @@ def level_outcome(request, result):
                 'text': 'Method E uses another recognized procedure recorded as documentation; the product does not evaluate its criterion.',
                 'comparison': {'analytic_fad_status': fad['status'], 'note': 'The Part 9 FAD of the run is shown for comparison only.'}, 'disposition': 'not_evaluated'}
     points = [{'position': p['position'], 'lr': result['lr'], 'kr': p.get('kr'), 'within': p.get('within_envelope')} for p in fad['points']]
+    governing_front = (fad.get('crack_front') or {}).get('governing')
+    if governing_front and governing_front['location'] == 'interior':      # 0.99.36 (EDR-H75)
+        points.append({'position': f"crack front φ = {governing_front['angle']:.4g}°", 'lr': result['lr'], 'kr': governing_front['kr'],
+                       'within': fad['kr_limit'] is not None and governing_front['kr'] <= fad['kr_limit']})
     criterion = 'met' if fad['status'] == 'within_envelope' else 'not_met' if fad['status'] == 'outside_envelope' else 'incomplete'
     text = {'met': f'Every assessment point evaluated is on or inside the FAD: the Level {level} numerical criterion is met (STEP 12.2).',
             'not_met': f'An assessment point is outside the FAD: the Level {level} numerical criterion is not met; {clause} lists the actions.',
             'incomplete': 'The FAD is incomplete; the criterion cannot be evaluated.'}[criterion]
     out = {'level': level, 'criterion': criterion, 'points': points, 'text': text,
-           'crack_front': 'K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.',
+           'crack_front': ('K and Kr are evaluated along the whole crack front; the governing location is listed (9.4.3.2 STEP 12.2, EDR-H75).'
+                           if fad.get('crack_front', {}).get('complete') else
+                           'K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.'),
            **({'actions_clause': clause, 'actions': actions} if criterion == 'not_met' else {}),
            'disposition': 'not_evaluated'}
     if level == 2:
@@ -639,6 +645,15 @@ def _calculate(request: CalculationRequest):
             result['limitations'].append('Automatic ξ uses Table 9.3 from the supplied copy with unverified publication status. '
                                         'Bilinear interpolation is an explicit implementation choice pending independent review. '
                                         'Manual ξ remains available; overall FFS acceptance is not evaluated.')
+        if request.coefficients.mode == 'table_9b':
+            # 0.99.36 (EDR-H75): the whole crack front. The endpoints above keep 9B.14.3; the interior uses the adopted 9B.14.4 kernel with
+            # G0/G1 from the same Table 9B.12/9B.13 rows at β = 2φ/π, and the governing complete FAD result decides the FAD status.
+            front = longitudinal_front(request, example, values, coefficients, q, lr, factor, full_pressure, outside, crack_pressure, result['fad'])
+            result['crack_front'] = front
+            payload['crack_front'] = {'complete': front['complete'], 'governing': front['governing']}
+            result['limitations'].append('Crack front: K, STEPs 8/9 and the FAD are evaluated along the whole front (endpoints by 9B.14.3, interior by '
+                                        'the 9B.14.4 kernel as adopted by owner decision, EDR-H74); FAD length √(c²cos²φ + a²sin²φ) and the deepest-point '
+                                        'constraint at interior points (EDR-H75).')
         if not result['fad']['complete']:
             result['limitations'].append('The FAD calculation is incomplete: see the missing interaction inputs for each point.')
     else:
@@ -650,6 +665,58 @@ def _calculate(request: CalculationRequest):
     payload['applicability'] = result['applicability']
     result['input_hash'] = hashlib.sha256(json.dumps(payload, sort_keys=True, allow_nan=False).encode()).hexdigest()
     return result
+
+
+def longitudinal_front(request, example, values, coefficients, q, lr, factor, full_pressure, outside, crack_pressure, fad):
+    """0.99.36 (EDR-H75): K and the FAD at interior crack-front angles of the longitudinal cylinder table routes (crack_front.py), folded into
+    the FAD: an interior point outside the envelope makes the FAD outside; an interior point that cannot be evaluated makes it incomplete."""
+    from .crack_front import evaluate_front, fad_length
+    from .weight_function import crack_front_coefficients, g2_g4_at_phi
+    r, t, a, c, pressure = (values[k] for k in ('inside_radius', 'thickness', 'depth', 'half_length', 'pressure'))
+    stress, root = values['primary_stress'], math.sqrt(math.pi*a/q)
+    beta_poly = lambda row, beta: sum(v*beta**i for i, v in enumerate(row))
+
+    def k_at(phi):
+        beta = 2*phi/math.pi
+        g0 = beta_poly(coefficients.a0, beta)
+        g1 = beta_poly(coefficients.a1, beta) if coefficients.a1 is not None else 0.0
+        gi = [g0, g1, *g2_g4_at_phi(crack_front_coefficients(g0, g1, q, phi), q)]
+        # the same primary forms as the endpoint points (engine loop above)
+        if full_pressure:
+            kp, _ = (equation_9b_188 if outside else equation_9b_187)(pressure, r, t, a, q, gi)
+        elif example['method'] == 'KCSCLE1':
+            kp = 2*pressure*(r + t)**2/((r + t)**2 - r**2)*gi[0]*root
+        else:
+            kp = (gi[0]*(stress[0] + crack_pressure) + sum(gi[i]*stress[i]*(a/t)**i for i in range(1, 5)))*root
+        residual, secondary = (sum(gi[i]*values[kind+'_profile'][i]*(a/t)**i for i in range(5))*root for kind in ('residual', 'secondary'))
+        if not all(math.isfinite(v) for v in (kp, residual, secondary, *gi)):
+            raise ValueError('Crack-front calculation exceeds the supported numerical range.')
+        return {'position': 'base', 'gi': gi, 'kp': kp*factor, 'k_residual': residual*factor, 'k_secondary': secondary*factor,
+                'k_sr': (residual + secondary)*factor, 'fad_length': fad_length(a, c, phi)}
+
+    # Interior points take the deepest-point constraint; an endpoint-bound manual or published ξ never serves them.
+    mode = request.fad.interaction_mode if request.fad.interaction_mode == 'table_9_3' else 'manual'
+    front_request = request.model_copy(update={'fad': request.fad.model_copy(update={'interaction_mode': mode, 'base': None})})
+
+    def kr_at(point):
+        return evaluate_fad(front_request, example, values, [point], lr, factor)['points'][0]
+
+    front = evaluate_front(k_at, kr_at, fad['points'])
+    if not front['complete']:
+        fad['complete'] = False
+        if fad['status'] == 'within_envelope':
+            fad['status'] = 'incomplete'
+        fad['governing_position'] = None
+    else:
+        governing = front['governing']
+        within = fad['kr_limit'] is not None and lr <= fad['lr_max'] and governing['kr'] <= fad['kr_limit']
+        if not within:
+            fad['status'] = 'outside_envelope'
+        if governing['location'] == 'interior':
+            fad['governing_position'] = 'interior'
+            fad['governing_angle'] = governing['angle']
+    fad['crack_front'] = {'complete': front['complete'], 'governing': front['governing'], 'policy': 'EDR-H75'}
+    return front
 
 
 def primary_profile_block(request, result):
