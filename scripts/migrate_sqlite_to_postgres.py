@@ -23,8 +23,9 @@ from backend.storage import SCHEMA_VERSION, Store  # noqa: E402
 
 # Parents before children, so every foreign key resolves as rows arrive; rowid order keeps a study's source ahead of its copy.
 TABLES = ('projects', 'project_archive', 'project_events', 'drafts', 'draft_revisions', 'assessments', 'studies', 'tool_runs',
-          'reviews', 'comments', 'users', 'sessions', 'audit_log', 'policies', 'library_items', 'issuances', 'issuance_files')
-IDENTITY = {'project_events': 'id', 'audit_log': 'id', 'library_items': 'row_id'}
+          'reviews', 'comments', 'users', 'sessions', 'audit_log', 'policies', 'library_items', 'issuances', 'issuance_files',
+          'project_members', 'project_visibility')
+IDENTITY = {'project_events': 'id', 'audit_log': 'id', 'library_items': 'row_id', 'project_members': 'id', 'project_visibility': 'id'}
 
 
 def _plain(value):

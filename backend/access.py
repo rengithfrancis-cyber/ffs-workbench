@@ -14,13 +14,16 @@ holds loopback names only), and while it is in force the application answers onl
 forwarded (403 and no content otherwise); requests naming a non-loopback host are already refused (400) by the trusted-host check. A server reachable from a network therefore cannot run open, whatever
 FFS_MODE says.
 
-Authorization inside the accounts mode is workspace-wide (every signed-in account reads the workspace's records). Project
-membership and firm isolation are E-02; see docs/ACCESS_MATRIX.md.
+Inside a workspace, 0.99.32 adds project membership (backend/membership.py, firm-access design §3): every route that names a project,
+a draft or a saved record checks the record's project, and lists leave out restricted projects the account is not a member of.
+PROJECT_CHECKS below states the check of each such route; tests/test_project_membership.py fails when a route that takes a record or
+project identifier, or lists or saves records, has none, and exercises every entry against a restricted project. Firm isolation
+stays one deployment per firm (E-02); see docs/ACCESS_MATRIX.md.
 """
 import ipaddress
 import os
 
-ACCESS_VERSION = '1.1.0'
+ACCESS_VERSION = '1.2.0'   # 1.2.0: project checks (0.99.32)
 MODES = ('local', 'accounts')
 LOCAL_RUN_MODES = ('local-development', 'demo')
 
@@ -90,3 +93,62 @@ def is_local_request(client_host, headers):
     is checked separately: in the local mode the trusted hosts are loopback names only (networked_hosts() forces accounts otherwise),
     so a request naming any other host is refused with 400 before it reaches the application."""
     return _loopback_address(client_host) and not any(name in headers for name in FORWARDING_HEADERS)
+
+
+# 0.99.32: the project check of every route that names a project, draft or record, or lists or saves records. "read", "write",
+# "comment", "review", "edit" and "manage" are the needs of backend/membership.py; a restricted project the account cannot see answers 404.
+PROJECT_CHECKS = {
+    ('GET', '/api/assessments'): 'list: leaves out restricted projects the account is not in',
+    ('POST', '/api/assessments'): 'standalone save; a named Level 3 study must be readable',
+    ('GET', '/api/assessments/{assessment_id}'): 'read',
+    ('GET', '/api/assessments/{assessment_id}/engineering-report'): 'read',
+    ('GET', '/api/assessments/{assessment_id}/engineering-report.pdf'): 'read',
+    ('GET', '/api/assessments/{assessment_id}/report'): 'read',
+    ('GET', '/api/assessments/{assessment_id}/report.pdf'): 'read',
+    ('GET', '/api/assessments/{assessment_id}/review-flags'): 'read',
+    ('GET', '/api/audit'): 'list: leaves out entries about restricted projects the account is not in and their records',
+    ('POST', '/api/compare'): 'read, every compared run',
+    ('GET', '/api/comments/{record_type}/{record_id}'): 'read',
+    ('POST', '/api/comments/{record_type}/{record_id}'): 'comment',
+    ('GET', '/api/drafts'): 'list: read on the named project, or leaves out restricted projects the account is not in',
+    ('POST', '/api/drafts'): 'write on the named project',
+    ('GET', '/api/drafts/{draft_id}'): 'read',
+    ('PUT', '/api/drafts/{draft_id}'): 'write',
+    ('GET', '/api/drafts/{draft_id}/revisions'): 'read',
+    ('GET', '/api/drafts/{draft_id}/revisions/{revision}'): 'read',
+    ('POST', '/api/drafts/{draft_id}/runs'): 'write; a named Level 3 study must be readable',
+    ('GET', '/api/issuances/{record_type}/{record_id}'): 'read',
+    ('POST', '/api/issuances/{record_type}/{record_id}'): 'review (with the approver account role and the independence rule)',
+    ('GET', '/api/issued/{issuance_id}/package.html'): "read on the issued record's project",
+    ('GET', '/api/issued/{issuance_id}/package.pdf'): "read on the issued record's project",
+    ('GET', '/api/projects'): 'list: leaves out restricted projects the account is not in (administrators see all to manage them)',
+    ('POST', '/api/projects'): 'any account; the signed-in creator becomes lead',
+    ('PATCH', '/api/projects/{project_id}'): 'edit',
+    ('DELETE', '/api/projects/{project_id}'): 'edit',
+    ('POST', '/api/projects/{project_id}/archive'): 'edit',
+    ('POST', '/api/projects/{project_id}/restore'): 'edit',
+    ('GET', '/api/projects/{project_id}/events'): 'read',
+    ('GET', '/api/projects/{project_id}/members'): 'read, or manage (administrator)',
+    ('POST', '/api/projects/{project_id}/members'): 'manage (project lead or administrator)',
+    ('DELETE', '/api/projects/{project_id}/members/{user_id}'): 'manage (project lead or administrator)',
+    ('PUT', '/api/projects/{project_id}/visibility'): 'manage (project lead or administrator)',
+    ('GET', '/api/projects/{project_id}/report'): 'read',
+    ('GET', '/api/projects/{project_id}/report.pdf'): 'read',
+    ('GET', '/api/rerun/{record_type}/{record_id}'): 'read',
+    ('GET', '/api/rerun/{record_type}/{record_id}/report'): 'read',
+    ('GET', '/api/rerun/{record_type}/{record_id}/report.pdf'): 'read',
+    ('GET', '/api/reviews/{record_type}/{record_id}'): 'read',
+    ('POST', '/api/reviews/{record_type}/{record_id}'): 'write to submit; review to review, return or accept',
+    ('GET', '/api/studies'): 'list: read on the named project, or leaves out restricted projects the account is not in',
+    ('POST', '/api/studies'): 'write on the named project; read on the source study',
+    ('GET', '/api/studies/{study_id}'): 'read',
+    ('GET', '/api/studies/{study_id}/report'): 'read',
+    ('GET', '/api/studies/{study_id}/report.pdf'): 'read',
+    ('GET', '/api/tool-runs'): 'list: read on the named project, or leaves out restricted projects the account is not in',
+    ('POST', '/api/tool-runs'): 'write on the named project',
+    ('GET', '/api/tool-runs/{run_id}'): 'read',
+    ('GET', '/api/tool-runs/{run_id}/report'): 'read',
+    ('GET', '/api/tool-runs/{run_id}/report.pdf'): 'read',
+}
+# Path parameters that name a project, draft or record: a route taking one must have a project check.
+RECORD_PARAMETERS = ('{assessment_id}', '{run_id}', '{study_id}', '{project_id}', '{draft_id}', '{record_id}', '{issuance_id}')

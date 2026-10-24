@@ -1293,9 +1293,12 @@ async function run() {
   // Also clears stale displayed results if calculation failed.
   render();
 }
+// 0.99.32: what the signed-in account may do in a project (the server re-checks every request); older rows carry no list.
+function projectMay(p,need){return !p||!Array.isArray(p.may)||p.may.includes(need);}
 function projectMenu(p) {
   const used=p.draft_count||p.run_count||p.study_count;
-  return `<details class="project-menu"><summary aria-label="Actions for ${esc(p.name)}" title="Project actions">⋯</summary><div class="menu-panel" role="menu">${used?`<a role="menuitem" class="menu-link" href="/api/projects/${encodeURIComponent(p.id)}/report" target="_blank" rel="noopener">Project report ↗</a><a role="menuitem" class="menu-link" href="/api/projects/${encodeURIComponent(p.id)}/report.pdf" target="_blank" rel="noopener">Project report PDF ↓</a>`:''}<button type="button" role="menuitem" data-project-action="rename" data-project="${p.id}">Rename</button>${p.archived_at?`<button type="button" role="menuitem" data-project-action="restore" data-project="${p.id}">Restore</button>`:`<button type="button" role="menuitem" data-project-action="archive" data-project="${p.id}">Archive</button>`}<button type="button" role="menuitem" class="danger" data-project-action="delete" data-project="${p.id}" ${used?'data-has-records="true" title="Projects with saved drafts, runs or studies are archived instead of deleted"':''}>Delete…</button></div></details>`;
+  const edit=projectMay(p,'edit'),read=projectMay(p,'read');
+  return `<details class="project-menu"><summary aria-label="Actions for ${esc(p.name)}" title="Project actions">⋯</summary><div class="menu-panel" role="menu">${used&&read?`<a role="menuitem" class="menu-link" href="/api/projects/${encodeURIComponent(p.id)}/report" target="_blank" rel="noopener">Project report ↗</a><a role="menuitem" class="menu-link" href="/api/projects/${encodeURIComponent(p.id)}/report.pdf" target="_blank" rel="noopener">Project report PDF ↓</a>`:''}<button type="button" role="menuitem" data-project-action="members" data-project="${p.id}">Members &amp; access…</button>${edit?`<button type="button" role="menuitem" data-project-action="rename" data-project="${p.id}">Rename</button>${p.archived_at?`<button type="button" role="menuitem" data-project-action="restore" data-project="${p.id}">Restore</button>`:`<button type="button" role="menuitem" data-project-action="archive" data-project="${p.id}">Archive</button>`}<button type="button" role="menuitem" class="danger" data-project-action="delete" data-project="${p.id}" ${used?'data-has-records="true" title="Projects with saved drafts, runs or studies are archived instead of deleted"':''}>Delete…</button>`:''}</div></details>`;
 }
 function projectById(id) {return state.allProjects.find(p=>p.id===id)||state.projects.find(p=>p.id===id);}
 function confirmAction({title,message,label,typed=null,danger=false,run}) {
@@ -1310,6 +1313,7 @@ function bindProjectActions(root) {
     event.preventDefault();b.closest('details')?.removeAttribute('open');
     const project=projectById(b.dataset.project);if(!project)return;
     const action=b.dataset.projectAction;
+    if(action==='members')return perform(()=>openMembersDialog(project));
     if(action==='rename')return openProjectDialog(project);
     if(action==='archive')return confirmAction({title:`Archive “${project.name}”?`,label:'Archive project',
       message:`The project and its ${project.draft_count} draft(s), ${project.run_count} saved run(s) and ${project.study_count} saved stud(ies) are hidden from the workspace. Nothing is deleted; you can restore it from Home → Show archived projects.`,
@@ -1326,6 +1330,37 @@ function bindProjectActions(root) {
     }
   });
 }
+// ---- project members and visibility (0.99.32, firm-access design §3)
+const PROJECT_ROLE_LABELS={lead:'Lead',engineer:'Engineer',reviewer:'Reviewer',reader:'Reader'};
+async function openMembersDialog(project) {
+  const [access,users]=await Promise.all([api(`/api/projects/${project.id}/members`),api('/api/users').catch(()=>[])]);
+  state.membersProject=project;renderMembersDialog(project,access,users);
+  if(!$('#members-dialog').open)$('#members-dialog').showModal();
+}
+function renderMembersDialog(project,access,users) {
+  const manage=access.may.includes('manage'),members=access.members,ids=new Set(members.map(m=>m.user_id));
+  const candidates=(users||[]).filter(u=>!ids.has(u.id)&&!u.disabled_at);
+  const roleSelect=(name,value,label)=>`<select name="${name}" aria-label="${esc(label)}" ${manage?'':'disabled'}>${access.roles.map(r=>`<option value="${r.code}" ${r.code===value?'selected':''} title="${esc(r.title)}">${PROJECT_ROLE_LABELS[r.code]}</option>`).join('')}</select>`;
+  const change=h=>h.kind==='visibility'?`Visibility set to <b>${esc(h.visibility)}</b>`:h.project_role?`${esc(h.display_name)}: <b>${esc(PROJECT_ROLE_LABELS[h.project_role]||h.project_role)}</b>`:`${esc(h.display_name)}: membership ended`;
+  $('#members-form').innerHTML=`<div class="eyebrow">PROJECT ACCESS</div><h2 id="members-title">${esc(project.name)}</h2>
+    <p>${access.visibility==='restricted'?'<b>Restricted.</b> Only the members below see this project and its records; to everyone else it does not exist.':'<b>Visible to the firm.</b> Every account of this workspace reads and works in this project; members with the lead role manage its access.'} Account roles still decide who may review and accept.</p>
+    <fieldset class="visibility-choice" ${manage?'':'disabled'}><legend>Visibility</legend>${access.visibilities.map(v=>`<label class="check-inline"><input type="radio" name="visibility" value="${v}" ${v===access.visibility?'checked':''}> ${v==='firm'?'Firm: every account':'Restricted: members only'}</label>`).join('')}</fieldset>
+    <table class="trace-table members-table"><thead><tr><th>Member</th><th>Project role</th><th></th></tr></thead><tbody>${members.length?members.map(m=>`<tr data-member="${m.user_id}"><td>${esc(m.display_name)}<small class="muted"> ${esc(m.username||'')}${m.disabled?' · disabled':''}</small></td><td>${roleSelect('role-'+m.user_id,m.project_role,'Project role of '+m.display_name)}</td><td>${manage?`<button type="button" class="link-button" data-remove-member="${m.user_id}">Remove</button>`:''}</td></tr>`).join(''):'<tr><td colspan="3" class="muted">No named members.</td></tr>'}</tbody></table>
+    ${manage?(users&&users.length?`<div class="member-add"><select id="member-add-user" aria-label="Account to add">${candidates.map(u=>`<option value="${u.id}">${esc(u.display_name)} (${esc(u.username)})</option>`).join('')}</select>${roleSelect('member-add-role','engineer','Project role for the new member')}<button type="button" class="button" id="member-add" ${candidates.length?'':'disabled'}>Add member</button></div>`:'<p class="plain-note">Project membership needs accounts; create them under Verification &amp; administration.</p>')+`<label for="members-reason">Reason for the change (recorded)</label><input id="members-reason" maxlength="500" autocomplete="off" placeholder="e.g. client confidentiality agreement">`:'<p class="plain-note">Only a project lead or an administrator changes the members and the visibility.</p>'}
+    ${access.history.length?`<details class="members-history"><summary>Membership changes (${access.history.length})</summary><ul>${access.history.map(h=>`<li><span class="mono">${esc(h.at.slice(0,16).replace('T',' '))}</span> ${change(h)} <small class="muted">by ${esc(h.by||'')}${h.reason?' · '+esc(h.reason):''}</small></li>`).join('')}</ul></details>`:''}
+    <p class="error-text" id="members-error" role="alert"></p>
+    <div class="dialog-actions"><button type="button" class="button primary" id="members-close">Close</button></div>`;
+  const reason=()=>($('#members-reason')?.value||'').trim();
+  const run=async(task,done)=>{try{$('#members-error').textContent='';const next=await task();await refreshWorkspace();
+    if(next&&next.visible===false){$('#members-dialog').close();status(`You are no longer a member of ${project.name}`);return;}
+    renderMembersDialog(project,next||await api(`/api/projects/${project.id}/members`),users);status(done);}catch(e){$('#members-error').textContent=e.message;}};
+  $('#members-close').onclick=()=>$('#members-dialog').close();
+  if(!manage)return;
+  $('#members-form').querySelectorAll('input[name=visibility]').forEach(input=>input.onchange=()=>run(()=>api(`/api/projects/${project.id}/visibility`,{method:'PUT',body:JSON.stringify({visibility:input.value,reason:reason()})}),`Project visibility · ${input.value}`));
+  $('#members-form').querySelectorAll('select[name^="role-"]').forEach(select=>select.onchange=()=>run(()=>api(`/api/projects/${project.id}/members`,{method:'POST',body:JSON.stringify({user_id:select.name.slice(5),project_role:select.value,reason:reason()})}),'Project role changed'));
+  $('#members-form').querySelectorAll('[data-remove-member]').forEach(b=>b.onclick=()=>run(()=>api(`/api/projects/${project.id}/members/${encodeURIComponent(b.dataset.removeMember)}`,{method:'DELETE'}),'Member removed'));
+  if($('#member-add'))$('#member-add').onclick=()=>run(()=>api(`/api/projects/${project.id}/members`,{method:'POST',body:JSON.stringify({user_id:$('#member-add-user').value,project_role:$('#members-form [name="member-add-role"]').value,reason:reason()})}),'Member added');
+}
 function relativeDate(value) {
   if(!value)return '';
   const days=Math.floor((Date.now()-new Date(value).getTime())/864e5);
@@ -1339,10 +1374,10 @@ function renderHome() {
   const card=p=>{
     const drafts=state.drafts.filter(d=>d.project_id===p.id),runs=state.runs.filter(r=>r.project_id===p.id);
     return `<article class="project-card ${p.archived_at?'archived':''}" data-project-card="${p.id}"><header><div><h3>${esc(p.name)}</h3><p>${esc(p.description||'No description')}</p></div>${projectMenu(p)}</header>
-      <div class="project-stats"><span><b>${p.draft_count}</b> drafts</span><span><b>${p.run_count}</b> saved runs</span><span><b>${p.study_count}</b> studies</span><span class="muted">Active ${esc(relativeDate(p.last_activity))}</span>${p.archived_at?'<span class="chip amber">ARCHIVED</span>':''}${p.run_count||p.study_count?`<a class="button primary project-report-link" data-project-report="${p.id}" href="/api/projects/${encodeURIComponent(p.id)}/report" target="_blank" rel="noopener">Project report ↗</a>`:''}</div>
+      <div class="project-stats"><span><b>${p.draft_count}</b> drafts</span><span><b>${p.run_count}</b> saved runs</span><span><b>${p.study_count}</b> studies</span><span class="muted">Active ${esc(relativeDate(p.last_activity))}</span>${p.archived_at?'<span class="chip amber">ARCHIVED</span>':''}${p.visibility==='restricted'?`<span class="chip" title="Visible to its members only">RESTRICTED</span>`:''}${p.project_role?`<span class="chip" title="Your role in this project">${esc((PROJECT_ROLE_LABELS[p.project_role]||p.project_role).toUpperCase())}</span>`:''}${p.run_count||p.study_count?`<a class="button primary project-report-link" data-project-report="${p.id}" href="/api/projects/${encodeURIComponent(p.id)}/report" target="_blank" rel="noopener">Project report ↗</a>`:''}</div>
       ${drafts.length?`<div class="project-items"><span class="item-label">Assessments</span>${drafts.map(d=>`<button type="button" class="item-link" data-home-draft="${d.id}">${esc(d.title)}<small>revision ${d.revision}</small></button>`).join('')}</div>`:''}
       ${runs.length?`<div class="project-items"><span class="item-label">Latest runs</span>${runs.slice(0,3).map(r=>`<button type="button" class="item-link" data-home-run="${r.id}">${esc(r.name)}<small>${esc(relativeDate(r.created_at))}</small></button>`).join('')}</div>`:''}
-      ${!drafts.length&&!runs.length?'<p class="plain-note">No assessments yet.</p>':''}${p.archived_at?'':`<div class="project-actions"><button type="button" class="button" data-new-assessment="${p.id}">+ New assessment</button></div>`}</article>`;
+      ${!drafts.length&&!runs.length?'<p class="plain-note">No assessments yet.</p>':''}${p.archived_at||!projectMay(p,'write')?'':`<div class="project-actions"><button type="button" class="button" data-new-assessment="${p.id}">+ New assessment</button></div>`}</article>`;
   };
   const recent=state.runs.slice(0,6);
   $('#home').innerHTML=(`<div class="home-hero"><div><div class="eyebrow">${esc(state.workspace.demo?'DEMO WORKSPACE':'WORKSPACE')}</div><h1>${esc(state.workspace.name||'Local workspace')}</h1><p class="subtitle">Crack-like flaw assessments to API 579-1/ASME FFS-1:2021 Part 9: stress intensity, reference stress, failure assessment diagram, fatigue growth and leak-before-break, with every source and assumption recorded.</p></div><div class="heading-actions"><button type="button" class="button" id="home-example">Open an example</button><button type="button" class="button" id="home-new-project">+ New project</button><button type="button" class="button primary" id="home-new-assessment">+ New assessment</button></div></div>

@@ -1,4 +1,4 @@
-# Session handoff — 24 October 2026
+# Session handoff — 24 October 2026 (updated after 0.99.32)
 
 Short handoff for continuing in a cloud session. The authoritative history is [docs/NEXT_INCREMENT.md](docs/NEXT_INCREMENT.md); read [CLAUDE.md](CLAUDE.md) and [AGENTS.md](AGENTS.md) first.
 
@@ -6,19 +6,23 @@ Short handoff for continuing in a cloud session. The authoritative history is [d
 
 - Claude is the temporary **single implementation owner** (AGENTS.md active exception). Codex does independent reviews and the AWS operations; it does not edit implementation files.
 - Validating your own changes is implementation verification, not independent review. Say which one it is in every record.
-- Every increment adds its assumptions to [docs/ENGINEERING_DECISIONS_REGISTER.md](docs/ENGINEERING_DECISIONS_REGISTER.md) (latest: EDR-H69).
+- Every increment adds its assumptions to [docs/ENGINEERING_DECISIONS_REGISTER.md](docs/ENGINEERING_DECISIONS_REGISTER.md) (latest: EDR-H71).
 
 ## Done
 
+- **0.99.32** project membership and visibility (firm access design §3): restricted projects, project roles, a project check on every record route (`backend/access.py` `PROJECT_CHECKS`, ACCESS_MATRIX.md column), schema 14, Members & access… on the project card ([docs/PROJECT_MEMBERSHIP_09932_INCREMENT.md](docs/PROJECT_MEMBERSHIP_09932_INCREMENT.md), EDR-H71). Review requested: [docs/CODEX_REVIEW_REQUEST_09932.md](docs/CODEX_REVIEW_REQUEST_09932.md). Coverage inventory not rebuilt (needs the source PDF; coverage unchanged).
+
+- **0.99.31** (`e374af9`, committed on the local machine while 0.99.32 was in progress): the PE comments of 24 October 2026, C-1 to C-6 ([docs/PE_COMMENTS_09931_INCREMENT.md](docs/PE_COMMENTS_09931_INCREMENT.md), EDR-H70, inventory 2.0.28), after Codex's partial-completion plan (`1eeee0d`, [docs/CLAUDE_PARTIAL_COMPLETION_PLAN.md](docs/CLAUDE_PARTIAL_COMPLETION_PLAN.md)). The cloud session's membership work was renumbered from 0.99.31 / EDR-H70 to 0.99.32 / EDR-H71 on top of it. **Two sessions implemented at the same time; AGENTS.md wants one implementation owner, so run one session at a time (fetch `main` first).**
 - **0.99.30** (`57f9b86`, pushed): fixes for Codex's 0.99.27–0.99.29 review: R-42 and R-45 to R-49 ([docs/REVIEW_FIXES_09930_INCREMENT.md](docs/REVIEW_FIXES_09930_INCREMENT.md)). Inventory 2.0.27, engine 0.61.0, schema 13. Evidence: `docs/evidence/reviewfixes-09930.json`.
 - Closure review requested: [docs/CODEX_REVIEW_REQUEST_09930.md](docs/CODEX_REVIEW_REQUEST_09930.md).
 - This commit also adds two Codex-authored cloud-operations records: `docs/AWS_DEPLOYMENT_09925.md` (new) and `docs/PE_EVALUATION_LAUNCH_PLAN.md` (updated). They are operations records. Don't rewrite them.
 
 ## Next
 
-1. **Wait for Codex's closure review of 0.99.30.** When it arrives (expected as `docs/CODEX_REVIEW_09930.md`), commit it unchanged and fix confirmed findings in a new increment. Keep the existing R-IDs and number new ones from R-50 onward.
+1. **Wait for Codex's reviews of 0.99.30 (closure) and 0.99.32.** When it arrives (expected as `docs/CODEX_REVIEW_09930.md`), commit it unchanged and fix confirmed findings in a new increment. Keep the existing R-IDs and number new ones from R-50 onward.
 2. Owner and PE items, not Claude's: Bedrock model access, price and quotas in the AWS account, cost approval, and the model run of the draft 40-prompt evaluation set. The PE trial (finder step 3) needs beta, and the owner has tabled the beta stand-up (23 Oct). Don't start beta work unprompted.
-3. If nothing is blocking, the finder's later increment (document-based technical questions, see [docs/ASSESSMENT_FINDER_BEDROCK_HANDOFF.md](docs/ASSESSMENT_FINDER_BEDROCK_HANDOFF.md) "Later increment") or the open P1 items in `docs/DEMO_READINESS_TODO.md` are candidates. Pick one, record the reason, and proceed.
+3. PE decisions M-1 (restriction from the first pilot) and M-2 (reader role) affect 0.99.32; the standalone-record deviation (EDR-H71) waits for M-1. The next platform item is single sign-in (firm access design §5), which needs the platform owner's P-3.
+4. If nothing is blocking, the finder's later increment (document-based technical questions, see [docs/ASSESSMENT_FINDER_BEDROCK_HANDOFF.md](docs/ASSESSMENT_FINDER_BEDROCK_HANDOFF.md) "Later increment") or the open P1 items in `docs/DEMO_READINESS_TODO.md` are candidates. Pick one, record the reason, and proceed.
 
 ## Gotchas
 
@@ -28,4 +32,5 @@ Short handoff for continuing in a cloud session. The authoritative history is [d
 - **Git:** ordinary commits and pushes to `main` are allowed. **No version tags, GitHub releases or Dependabot merges without the owner's approval.**
 - **AWS:** apply nothing and call no model. The live `ffs-pe-eval` service is operated by Codex at the owner's request.
 - Commit messages follow `FFS Workbench 0.99.N: <summary>`. Each increment updates README, NEXT_INCREMENT.md, the EDR and an `*_INCREMENT.md` note, and freezes its verification JSON under `docs/evidence/`.
+- **Cloud sessions without PyPI/npm** (24 Oct): FastAPI, Starlette, httpx, httpcore and psycopg can be cloned from their GitHub tags and put on `PYTHONPATH`; the image's Python 3.13 fails one frozen float fixture in `test_saved_studies` (also on the unchanged baseline); PostgreSQL 16 is installed (run it as the `postgres` user with its data under `/var/lib/postgresql`); the image's Playwright works through a local `node_modules/@playwright/test` shim. CI (`gh workflow run ci.yml --ref <branch>`) is the canonical Python 3.11 run.
 - Local Claude memory (`~/.claude/...`) is not in the repo. The rules that matter are in this file and in CLAUDE.md/AGENTS.md.

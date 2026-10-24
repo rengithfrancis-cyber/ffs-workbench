@@ -62,7 +62,7 @@ class PostgresTests(unittest.TestCase):
         import psycopg
         for table in tables:
             message = APPEND_ONLY[table].rstrip('.')
-            column = 'at' if table in ('project_events', 'audit_log') else 'sha256' if table == 'issuance_files' else 'created_at'
+            column = 'at' if table in ('project_events', 'audit_log', 'project_members', 'project_visibility') else 'sha256' if table == 'issuance_files' else 'created_at'
             for sql in (f'UPDATE {table} SET {column} = {column}', f'DELETE FROM {table}', f'TRUNCATE {table} CASCADE'):
                 with self.subTest(sql=sql), self.assertRaisesRegex(psycopg.IntegrityError, message):
                     with store.connect() as db:
@@ -126,6 +126,9 @@ class PostgresTests(unittest.TestCase):
                                     conclusion='other', conclusion_text='copy test', independence=independence_statement(None, None, 'none'))
             body['pdf_note'] = None
             Store(source).add_issuance('assessment', run['id'], body, {'html': b'<html>issued package bytes for the copy test</html>', 'pdf': b'%PDF-1.4 test'})
+            # 0.99.32: a visibility change, so the schema-14 tables travel too (the demo projects' creator is their lead; back to firm-visible).
+            Store(source).set_project_visibility(run['project_id'], 'restricted', None, 'copy test')
+            Store(source).set_project_visibility(run['project_id'], 'firm', None, 'copy test')
         fingerprint = hashlib.sha256(source.read_bytes()).hexdigest()
         migrate = runpy.run_path(str(ROOT/'scripts/migrate_sqlite_to_postgres.py'))['migrate']
         report = migrate(source, URL, self.schema)

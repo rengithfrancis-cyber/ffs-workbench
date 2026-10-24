@@ -19,6 +19,21 @@ class ProjectUpdate(ProjectCreate):
     """Rename or re-describe a project; saved runs, drafts and studies are not changed."""
 
 
+class ProjectMemberSet(BaseModel):
+    """0.99.32 (firm-access design §3): add an account to a project or change its project role."""
+    model_config = ConfigDict(extra="forbid")
+    user_id: str = Field(min_length=1, max_length=100)
+    project_role: Literal['lead', 'engineer', 'reviewer', 'reader']
+    reason: Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)] = ''
+
+
+class ProjectVisibilitySet(BaseModel):
+    """0.99.32: 'firm' (every account of the workspace) or 'restricted' (members only; needs a lead)."""
+    model_config = ConfigDict(extra="forbid")
+    visibility: Literal['firm', 'restricted']
+    reason: Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)] = ''
+
+
 class ProcedureConfirmation(BaseModel):
     """0.95.0: a company checklist step confirmed on an assessment (who, when, an optional note)."""
     model_config = ConfigDict(extra="forbid")

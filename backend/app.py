@@ -49,10 +49,11 @@ from .templates import KIND as TEMPLATE_KIND, build as build_template
 from .storage import SCHEMA_VERSION, IssuanceConflict, RecordNotFound, RevisionConflict, Store
 from .issuance import ISSUANCE_VERSION, MAX_PACKAGE_BYTES, CONCLUSIONS as ISSUANCE_CONCLUSIONS, CONCLUSION_TITLES, archived_provenance, check_issuable as issuance_check, independence_statement as issuance_independence, payload as issuance_payload, with_supersession, now as now_iso
 from .studies import MAX_CASES, MIN_CASES, STUDY_VERSION, StudyRequest, preview_study
-from .workspace_models import TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate, IssuanceCreate, FinderSearch, FinderInterpret
+from .membership import MEMBERSHIP_VERSION, NEED_TITLES, ROLE_TITLES as PROJECT_ROLE_TITLES, VISIBILITIES, can_see, needs_of, review_need
+from .workspace_models import ProjectMemberSet, ProjectVisibilitySet, TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate, IssuanceCreate, FinderSearch, FinderInterpret
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.99.31'
+APP_VERSION = '0.99.32'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
@@ -65,7 +66,7 @@ def development_versions():
             'coa_calculator': coa.COA_VERSION, 'stress_analysis_calculator': stress_analysis_module.STRESS_ANALYSIS_VERSION, 'crack_growth_calculator': growth.GROWTH_VERSION, 'rainflow_counter': rainflow_module.RAINFLOW_VERSION,
             'infinite_crack_calculator': infinite.CALCULATOR_VERSION, 'through_wall_calculator': tw.CALCULATOR_VERSION, 'longitudinal_crack_calculator': longitudinal_module.CALCULATOR_VERSION, 'charpy_toughness_calculator': charpy_module.CHARPY_VERSION, 'toughness_estimation_calculator': estimation_module.ESTIMATION_VERSION, 'growth_laws_calculator': laws_module.LAWS_VERSION, 'lbb_calculator': lbb_module.LBB_VERSION,
             'access_control': ACCESS_VERSION, 'run_report_template': RUN_REPORT_VERSION, 'report_qualification': QUALIFICATION_VERSION, 'rerun_comparison': RERUN_VERSION,
-            'review_record': REVIEW_VERSION, 'workspace_policy': POLICY_VERSION, 'issuance_record': ISSUANCE_VERSION,
+            'review_record': REVIEW_VERSION, 'workspace_policy': POLICY_VERSION, 'issuance_record': ISSUANCE_VERSION, 'project_membership': MEMBERSHIP_VERSION,
             'governing_source': dict(GOVERNING_SOURCE)}
 
 
@@ -161,6 +162,45 @@ def create_app(db_path=None, access=None):
     def actor_of(http):
         return getattr(http.state, 'actor', None)
 
+    # ---- project membership (0.99.32, firm-access design §3, EDR-H71): every route that names a project, draft or record checks it
+    MISSING = {'assessment': 'Assessment not found.', 'tool_run': 'Saved tool run not found.', 'study': 'Saved study not found.',
+               'draft': 'Assessment draft or revision not found.', 'project': 'Project not found.'}
+
+    def is_administrator(actor):
+        return bool(actor and may_manage_accounts(actor['role']))
+
+    def project_guard(http, project_id, need, missing='Project not found.', alternative=None):
+        """404 when the project does not exist for this account (restricted and not a member), 403 when its role lacks `need` (or
+        `alternative`). A standalone record (project_id None) and an unknown project pass; the route's own lookup answers the latter."""
+        if project_id is None:
+            return
+        actor = actor_of(http)
+        access, admin = store.project_access(project_id), is_administrator(actor)
+        if not can_see(actor, access, admin):
+            raise HTTPException(404, missing)
+        held = needs_of(actor, access, admin)
+        if need not in held and (alternative is None or alternative not in held):
+            raise HTTPException(403, f'Your role in this project does not allow you to {NEED_TITLES[need]} it; a project lead can change the membership.')
+
+    def record_guard(http, record_type, record_id, need, missing=None):
+        """The project check of a saved record or draft: the record's project decides; an unknown record passes to the route's lookup."""
+        exists, project_id = store.record_project(record_type, record_id)
+        if exists:
+            project_guard(http, project_id, need, missing or MISSING[record_type])
+
+    def hidden_for(http):
+        """The restricted projects this account does not see: their records are left out of every list."""
+        actor = actor_of(http)
+        return store.hidden_project_ids(actor['id'] if actor else None)
+
+    def project_view(http, project):
+        """A project row with its visibility and what the signed-in account may do in it (for the interface; the routes re-check)."""
+        actor = actor_of(http)
+        access, admin = store.project_access(project['id']), is_administrator(actor)
+        role = access['members'].get(actor['id']) if actor else None
+        return {**project, 'visibility': access['visibility'], 'project_role': role, 'may': sorted(needs_of(actor, access, admin)),
+                'member_count': len(access['members'])}
+
     def current_policy():
         return store.policy() or default_policy_record()
 
@@ -169,17 +209,22 @@ def create_app(db_path=None, access=None):
         checks = evaluate_policy(rec['policy'], request_dict, basis)
         return {'policy_name': rec['policy']['name'], 'sequence': rec['sequence'], 'checks': checks, 'blocking': [c['id'] for c in policy_blocking(checks)]}
 
-    def check_level3_study(request_dict):
-        # 9.4.4.2 (0.90.0): a Level 3 record that names a saved study must name one in this workspace.
+    def check_level3_study(request_dict, http=None):
+        # 9.4.4.2 (0.90.0): a Level 3 record that names a saved study must name one in this workspace (0.99.32: one the account may read).
         study_id = ((request_dict or {}).get('level3') or {}).get('study_id')
         if study_id:
+            message = f'The Level 3 uncertainty study "{study_id}" is not a saved study in this workspace (9.4.4.2).'
             try:
                 store.study(study_id)
+                if http is not None:
+                    record_guard(http, 'study', study_id, 'read', missing=message)
             except RecordNotFound as exc:
-                raise HTTPException(422, f'The Level 3 uncertainty study "{study_id}" is not a saved study in this workspace (9.4.4.2).') from exc
+                raise HTTPException(422, message) from exc
+            except HTTPException as exc:
+                raise HTTPException(422, message) from exc
 
-    def refuse_if_policy_blocks(request_dict, basis):
-        check_level3_study(request_dict)
+    def refuse_if_policy_blocks(request_dict, basis, http=None):
+        check_level3_study(request_dict, http)
         rec = current_policy()
         message = policy_refusal(rec['policy'], evaluate_policy(rec['policy'], request_dict, basis))
         if message:
@@ -333,9 +378,9 @@ def create_app(db_path=None, access=None):
         return {'ok': True}
 
     @app.get('/api/audit')
-    def audit_log(limit: int = Query(default=100, ge=1, le=500), offset: int = Query(default=0, ge=0),
+    def audit_log(http: Request, limit: int = Query(default=100, ge=1, le=500), offset: int = Query(default=0, ge=0),
                   record_type: str | None = None, record_id: str | None = None):
-        return store.audit_log(limit, offset, record_type, record_id)
+        return store.audit_log(limit, offset, record_type, record_id, hidden=hidden_for(http))
 
     @app.get('/api/policy')
     def policy_info():
@@ -646,21 +691,27 @@ def create_app(db_path=None, access=None):
 
     @app.post('/api/studies', status_code=201, responses={200: {'description': 'Identical save retry'}})
     def archive_study(request: SaveStudyRequest, response: Response, http: Request):
+        project_guard(http, request.project_id, 'write')
+        if request.source_study_id:
+            record_guard(http, 'study', request.source_study_id, 'read', missing='Source study not found.')
         record, created = save_study(store, request, audit=save_audit(http, 'study_saved', name=request.study.name))
         response.status_code = 201 if created else 200
         return record
 
     @app.get('/api/studies')
-    def saved_studies(project_id: str | None = Query(default=None, min_length=1, max_length=100),
+    def saved_studies(http: Request, project_id: str | None = Query(default=None, min_length=1, max_length=100),
                       limit: int = Query(default=50, ge=1, le=100), offset: int = Query(default=0, ge=0)):
-        return store.studies(project_id, limit, offset)
+        project_guard(http, project_id, 'read')
+        return store.studies(project_id, limit, offset, hidden=hidden_for(http))
 
     @app.get('/api/studies/{study_id}')
-    def saved_study(study_id: str):
+    def saved_study(study_id: str, http: Request):
+        record_guard(http, 'study', study_id, 'read')
         return store.study(study_id)
 
     @app.get('/api/studies/{study_id}/report', response_class=HTMLResponse)
-    def saved_study_report(study_id: str, issuance: str | None = None):
+    def saved_study_report(study_id: str, http: Request, issuance: str | None = None):
+        record_guard(http, 'study', study_id, 'read')
         record = store.study(study_id)
         report_policy('study', study_id, store.current_review('study', study_id))
         try:
@@ -682,12 +733,12 @@ def create_app(db_path=None, access=None):
     @app.post("/api/assessments", status_code=201)
     def save(request: SaveRequest, http: Request):
         calc_request = CalculationRequest.model_validate(request.model_dump(exclude={'name'}))
-        refuse_if_policy_blocks(calc_request.model_dump(), {})
+        refuse_if_policy_blocks(calc_request.model_dump(), {}, http)
         return store.save(request.name, calc_request.model_dump(), run(calc_request), audit=save_audit(http, 'run_saved', name=request.name))
 
     @app.get("/api/assessments")
-    def history():
-        rows = store.list()
+    def history(http: Request):
+        rows = store.list(hidden=hidden_for(http))
         for row in rows:
             record = store.get(row['id'])
             row['review_flags'] = review_flags(record.get('request') or {}, (record.get('context') or {}).get('basis') or {}) if record else []
@@ -711,6 +762,7 @@ def create_app(db_path=None, access=None):
     def reviews_for(record_type: str, record_id: str, http: Request):
         if record_type not in RECORD_TYPES or not store.record_exists(record_type, record_id):
             raise HTTPException(404, 'Record not found.')
+        record_guard(http, record_type, record_id, 'read', missing='Record not found.')
         history = store.reviews(record_type, record_id)
         current = history[-1] if history else unreviewed()
         # 0.98.0 (E-04): the independence rule in force and whether the signed-in account saved this record.
@@ -726,6 +778,7 @@ def create_app(db_path=None, access=None):
     def add_review(record_type: str, record_id: str, request: ReviewCreate, http: Request):
         if record_type not in RECORD_TYPES or not store.record_exists(record_type, record_id):
             raise HTTPException(404, 'Record not found.')
+        record_guard(http, record_type, record_id, review_need(request.state), missing='Record not found.')
         actor = actor_of(http)
         if actor and not may_review(actor['role'], request.state):
             raise HTTPException(403, f'A {actor["role"]} cannot record the outcome "{request.state}"; only an approver accepts, reviewers and approvers review or return'
@@ -760,9 +813,10 @@ def create_app(db_path=None, access=None):
         return review
 
     @app.get('/api/comments/{record_type}/{record_id}')
-    def comments_for(record_type: str, record_id: str):
+    def comments_for(record_type: str, record_id: str, http: Request):
         if record_type not in RECORD_TYPES or not store.record_exists(record_type, record_id):
             raise HTTPException(404, 'Record not found.')
+        record_guard(http, record_type, record_id, 'read', missing='Record not found.')
         comments = store.comments(record_type, record_id)
         return {'record_type': record_type, 'record_id': record_id, 'comments': comments, 'threads': comment_threads(comments),
                 'summary': comment_summary(comments), 'roles': list(ROLES)}
@@ -771,6 +825,7 @@ def create_app(db_path=None, access=None):
     def add_comment(record_type: str, record_id: str, request: CommentCreate, http: Request):
         if record_type not in RECORD_TYPES or not store.record_exists(record_type, record_id):
             raise HTTPException(404, 'Record not found.')
+        record_guard(http, record_type, record_id, 'comment', missing='Record not found.')
         if request.parent_id and request.resolves:
             raise HTTPException(422, 'A comment either replies to a parent or resolves a thread, not both.')
         actor = actor_of(http)
@@ -785,14 +840,19 @@ def create_app(db_path=None, access=None):
         return comment
 
     @app.get("/api/assessments/{assessment_id}")
-    def load(assessment_id: str):
+    def load_record(assessment_id: str, http: Request):
+        record_guard(http, 'assessment', assessment_id, 'read')
+        return load(assessment_id)
+
+    def load(assessment_id):
         result = store.get(assessment_id)
         if result is None:
             raise HTTPException(404, "Assessment not found.")
         return result
 
     @app.get("/api/assessments/{assessment_id}/review-flags")
-    def load_review_flags(assessment_id: str):
+    def load_review_flags(assessment_id: str, http: Request):
+        record_guard(http, 'assessment', assessment_id, 'read')
         record = store.get(assessment_id)
         if record is None:
             raise HTTPException(404, "Assessment not found.")
@@ -885,9 +945,10 @@ def create_app(db_path=None, access=None):
         return {'assessment': ENGINEERING_REPORT_VERSION, 'tool_run': TOOL_REPORT_VERSION, 'study': STUDY_REPORT_VERSION}[record_type]
 
     @app.get('/api/issuances/{record_type}/{record_id}')
-    def issuances_for(record_type: str, record_id: str):
+    def issuances_for(record_type: str, record_id: str, http: Request):
         if record_type not in RECORD_TYPES or not store.record_exists(record_type, record_id):
             raise HTTPException(404, 'Record not found.')
+        record_guard(http, record_type, record_id, 'read', missing='Record not found.')
         rows = with_supersession(store.issuances(record_type, record_id))
         latest, rendition = issuance_for(record_type, record_id) if rows else (None, None)
         return {'record_type': record_type, 'record_id': record_id, 'issuances': rows, 'current': latest, 'rendition': rendition,
@@ -897,6 +958,7 @@ def create_app(db_path=None, access=None):
     def add_issuance(record_type: str, record_id: str, request: IssuanceCreate, http: Request):
         if record_type not in RECORD_TYPES or not store.record_exists(record_type, record_id):
             raise HTTPException(404, 'Record not found.')
+        record_guard(http, record_type, record_id, 'review', missing='Record not found.')
         actor = actor_of(http)
         if actor is None and not request.issuer_name:
             raise HTTPException(422, 'An open workspace needs the issuer name.')
@@ -961,15 +1023,22 @@ def create_app(db_path=None, access=None):
             raise
         return {**row, 'superseded_by': None, 'current': True}
 
+    def issued_guard(http, issuance_id, missing):
+        issued = store.issuance(issuance_id)
+        if issued is not None and issued.get('record_type') in RECORD_TYPES:
+            record_guard(http, issued['record_type'], issued['record_id'], 'read', missing=missing)
+
     @app.get('/api/issued/{issuance_id}/package.html', response_class=HTMLResponse)
-    def issuance_package_html(issuance_id: str):
+    def issuance_package_html(issuance_id: str, http: Request):
+        issued_guard(http, issuance_id, 'Issuance not found.')
         stored = store.issuance_file(issuance_id, 'html')
         if stored is None:
             raise HTTPException(404, 'Issuance not found.')
         return Response(content=stored[1], media_type='text/html; charset=utf-8', headers={**REPORT_HEADERS, 'X-Issuance-SHA256': stored[0]})
 
     @app.get('/api/issued/{issuance_id}/package.pdf')
-    def issuance_package_pdf(issuance_id: str):
+    def issuance_package_pdf(issuance_id: str, http: Request):
+        issued_guard(http, issuance_id, 'No PDF was produced for this issuance (the renderer was unavailable at issuance), or the issuance does not exist.')
         stored = store.issuance_file(issuance_id, 'pdf')
         if stored is None:
             raise HTTPException(404, 'No PDF was produced for this issuance (the renderer was unavailable at issuance), or the issuance does not exist.')
@@ -977,14 +1046,16 @@ def create_app(db_path=None, access=None):
                                                                                  'X-Content-Type-Options': 'nosniff', 'X-Issuance-SHA256': stored[0]})
 
     @app.get('/api/assessments/{assessment_id}/report', response_class=HTMLResponse)
-    def report(assessment_id: str, issuance: str | None = None):
+    def report(assessment_id: str, http: Request, issuance: str | None = None):
+        record_guard(http, 'assessment', assessment_id, 'read')
         report_policy('assessment', assessment_id, store.current_review('assessment', assessment_id))
         iss, rendition = issuance_for('assessment', assessment_id, issuance)
         return HTMLResponse(render_report(load(assessment_id), review=store.current_review('assessment', assessment_id), comments=store.comments('assessment', assessment_id),
                                           saved_by=store.saved_by('assessment', assessment_id), issuance=iss, rendition=rendition), headers=REPORT_HEADERS)
 
     @app.get('/api/assessments/{assessment_id}/engineering-report', response_class=HTMLResponse)
-    def engineering_report(assessment_id: str, issuance: str | None = None):
+    def engineering_report(assessment_id: str, http: Request, issuance: str | None = None):
+        record_guard(http, 'assessment', assessment_id, 'read')
         record = load(assessment_id)
         review = store.current_review('assessment', assessment_id)
         rec = report_policy('assessment', assessment_id, review)
@@ -1242,6 +1313,7 @@ def create_app(db_path=None, access=None):
 
     @app.post('/api/tool-runs', status_code=201, responses={200: {'description': 'Identical save retry'}})
     def archive_tool_run(request: SaveToolRunRequest, response: Response, http: Request):
+        project_guard(http, request.project_id, 'write')
         try:
             record, created = save_tool_run(store, tool_registry, request, app_version=APP_VERSION, versions=development_versions(),
                                             audit=save_audit(http, 'tool_run_saved', tool=request.tool, title=request.title))
@@ -1251,17 +1323,20 @@ def create_app(db_path=None, access=None):
         return record
 
     @app.get('/api/tool-runs')
-    def saved_tool_runs(project_id: str | None = Query(default=None, min_length=1, max_length=100),
+    def saved_tool_runs(http: Request, project_id: str | None = Query(default=None, min_length=1, max_length=100),
                         limit: int = Query(default=50, ge=1, le=100), offset: int = Query(default=0, ge=0)):
-        return store.tool_runs(project_id, limit, offset)
+        project_guard(http, project_id, 'read')
+        return store.tool_runs(project_id, limit, offset, hidden=hidden_for(http))
 
     @app.get('/api/tool-runs/{run_id}')
-    def saved_tool_run(run_id: str):
+    def saved_tool_run(run_id: str, http: Request):
         # The stored record verbatim: no recalculation on reopen (P1-4).
+        record_guard(http, 'tool_run', run_id, 'read')
         return store.tool_run(run_id)
 
     @app.get('/api/tool-runs/{run_id}/report', response_class=HTMLResponse)
-    def saved_tool_run_report(run_id: str, issuance: str | None = None):
+    def saved_tool_run_report(run_id: str, http: Request, issuance: str | None = None):
+        record_guard(http, 'tool_run', run_id, 'read')
         report_policy('tool_run', run_id, store.current_review('tool_run', run_id))
         iss, rendition = issuance_for('tool_run', run_id, issuance)
         return HTMLResponse(tool_run_report(store.tool_run(run_id), review=store.current_review('tool_run', run_id), comments=store.comments('tool_run', run_id),
@@ -1286,7 +1361,9 @@ def create_app(db_path=None, access=None):
         return figure_payload(figure_selection(**request.model_dump()))
 
     @app.post('/api/compare')
-    def compare(request: CompareRequest):
+    def compare(request: CompareRequest, http: Request):
+        for assessment_id in request.assessment_ids:
+            record_guard(http, 'assessment', assessment_id, 'read')
         if len(set(request.assessment_ids)) != len(request.assessment_ids):
             raise HTTPException(422, 'Choose distinct saved runs to compare.')
         try:
@@ -1306,29 +1383,35 @@ def create_app(db_path=None, access=None):
         return development_summary(development_versions(), catalog_data.get('coverage'))
 
     @app.get('/api/projects')
-    def projects(include_archived: bool = False):
-        return store.projects(include_archived)
+    def projects(http: Request, include_archived: bool = False):
+        # Administrators see every project (they manage membership); everyone else does not see restricted projects they are not in.
+        hidden = set() if is_administrator(actor_of(http)) else hidden_for(http)
+        return [project_view(http, p) for p in store.projects(include_archived, hidden=hidden)]
 
     @app.post('/api/projects', status_code=201)
     def create_project(request: ProjectCreate, http: Request):
-        project = store.create_project(request.model_dump())
+        # 0.99.32: a signed-in creator becomes the project's first lead.
+        project = store.create_project(request.model_dump(), lead=actor_of(http))
         audit(http, 'project_created', 'project', project['id'], name=project['name'])
-        return project
+        return project_view(http, project)
 
     @app.patch('/api/projects/{project_id}')
     def update_project(project_id: str, request: ProjectUpdate, http: Request):
+        project_guard(http, project_id, 'edit')
         project = store.update_project(project_id, request.model_dump())
         audit(http, 'project_updated', 'project', project_id, name=project['name'])
         return project
 
     @app.post('/api/projects/{project_id}/archive')
     def archive_project(project_id: str, http: Request):
+        project_guard(http, project_id, 'edit')
         project = store.archive_project(project_id, True)
         audit(http, 'project_archived', 'project', project_id)
         return project
 
     @app.post('/api/projects/{project_id}/restore')
     def restore_project(project_id: str, http: Request):
+        project_guard(http, project_id, 'edit')
         project = store.archive_project(project_id, False)
         audit(http, 'project_restored', 'project', project_id)
         return project
@@ -1336,12 +1419,14 @@ def create_app(db_path=None, access=None):
     @app.delete('/api/projects/{project_id}')
     def delete_project(project_id: str, http: Request):
         # Permanent delete only for an empty project; otherwise 409 and the records are kept.
+        project_guard(http, project_id, 'edit')
         result = store.delete_project(project_id)
         audit(http, 'project_deleted', 'project', project_id)
         return result
 
     @app.get('/api/projects/{project_id}/report', response_class=HTMLResponse)
-    def project_report(project_id: str):
+    def project_report(project_id: str, http: Request):
+        project_guard(http, project_id, 'read')
         project = store.project(project_id)
         summaries = store.studies(project_id, 100, 0)['items']
         studies = [store.study(item['id']) for item in reversed(summaries)]
@@ -1349,51 +1434,108 @@ def create_app(db_path=None, access=None):
             runs = store.project_runs(project_id)
             for r in runs:
                 report_policy('assessment', r['id'], store.current_review('assessment', r['id']))
+            # 0.99.32: Project Access is printed once the project has a membership or visibility history (an open workspace has none).
+            access = store.project_membership(project_id)
             html = render_project_report(project, runs, studies, versions=development_versions(), reviews={r['id']: store.current_review('assessment', r['id']) for r in runs},
-                                         comments={r['id']: store.comments('assessment', r['id']) for r in runs}, issuances=store.issuance_counts('assessment', [r['id'] for r in runs]))
+                                         comments={r['id']: store.comments('assessment', r['id']) for r in runs}, issuances=store.issuance_counts('assessment', [r['id'] for r in runs]),
+                                         access=access if access['history'] else None)
         except ValueError as exc:
             raise HTTPException(409, str(exc)) from exc
         return HTMLResponse(html, headers=REPORT_HEADERS)
 
     @app.get('/api/projects/{project_id}/events')
-    def project_events(project_id: str):
+    def project_events(project_id: str, http: Request):
+        project_guard(http, project_id, 'read')
         store.project(project_id)
         return store.project_events(project_id)
 
+    @app.get('/api/projects/{project_id}/members')
+    def project_members(project_id: str, http: Request):
+        # Members read the membership; an administrator who is not a member reads it to manage the project.
+        project_guard(http, project_id, 'read', alternative='manage')
+        return {**store.project_membership(project_id), 'roles': [{'code': c, 'title': t} for c, t in PROJECT_ROLE_TITLES.items()],
+                'visibilities': list(VISIBILITIES), 'may': project_view(http, store.project(project_id))['may'], 'membership_version': MEMBERSHIP_VERSION}
+
+    @app.post('/api/projects/{project_id}/members')
+    def set_project_member(project_id: str, request: ProjectMemberSet, http: Request):
+        project_guard(http, project_id, 'manage')
+        store.project(project_id)
+        user = store.user(user_id=request.user_id)
+        if user is None:
+            raise HTTPException(404, 'Account not found.')
+        if user.get('disabled_at'):
+            raise HTTPException(422, 'A disabled account cannot be made a project member.')
+        try:
+            store.set_project_member(project_id, request.user_id, request.project_role, actor_of(http), request.reason,
+                                     audit=save_audit(http, 'project_member_set', user_id=request.user_id, username=user['username'], project_role=request.project_role))
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from exc
+        return project_members(project_id, http)
+
+    @app.delete('/api/projects/{project_id}/members/{user_id}')
+    def remove_project_member(project_id: str, user_id: str, http: Request):
+        project_guard(http, project_id, 'manage')
+        store.project(project_id)
+        try:
+            store.set_project_member(project_id, user_id, None, actor_of(http), audit=save_audit(http, 'project_member_removed', user_id=user_id))
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from exc
+        if store.project_access(project_id)['visibility'] == 'restricted' and not can_see(actor_of(http), store.project_access(project_id), is_administrator(actor_of(http))):
+            return {'project_id': project_id, 'removed': user_id, 'visible': False}   # a lead who removed themselves no longer sees the project
+        return project_members(project_id, http)
+
+    @app.put('/api/projects/{project_id}/visibility')
+    def set_project_visibility(project_id: str, request: ProjectVisibilitySet, http: Request):
+        project_guard(http, project_id, 'manage')
+        store.project(project_id)
+        try:
+            store.set_project_visibility(project_id, request.visibility, actor_of(http), request.reason,
+                                         audit=save_audit(http, 'project_visibility_set', visibility=request.visibility))
+        except ValueError as exc:
+            raise HTTPException(409, str(exc)) from exc
+        return project_members(project_id, http)
+
     @app.get('/api/drafts')
-    def drafts(project_id: str | None = None):
-        return store.drafts(project_id)
+    def drafts(http: Request, project_id: str | None = None):
+        project_guard(http, project_id, 'read')
+        return store.drafts(project_id, hidden=hidden_for(http))
 
     @app.post('/api/drafts', status_code=201)
     def create_draft(request: DraftCreate, http: Request):
+        project_guard(http, request.project_id, 'write')
         draft = store.create_draft(request.project_id, request.model_dump(exclude={'project_id'}))
         audit(http, 'draft_created', 'draft', draft['id'], project_id=request.project_id, title=draft.get('title'))
         return draft
 
     @app.get('/api/drafts/{draft_id}')
-    def draft(draft_id: str):
+    def draft(draft_id: str, http: Request):
+        record_guard(http, 'draft', draft_id, 'read')
         return store.draft(draft_id)
 
     @app.put('/api/drafts/{draft_id}')
     def update_draft(draft_id: str, request: DraftUpdate, http: Request):
+        record_guard(http, 'draft', draft_id, 'write', missing='Assessment draft not found.')
         draft = store.update_draft(draft_id, request.expected_revision, request.model_dump(exclude={'expected_revision'}))
         audit(http, 'draft_updated', 'draft', draft_id, revision=draft.get('revision'))
         return draft
 
     @app.get('/api/drafts/{draft_id}/revisions')
-    def revisions(draft_id: str):
+    def revisions(draft_id: str, http: Request):
+        record_guard(http, 'draft', draft_id, 'read')
         return store.revisions(draft_id)
 
     @app.get('/api/drafts/{draft_id}/revisions/{revision}')
-    def revision(draft_id: str, revision: int):
+    def revision(draft_id: str, revision: int, http: Request):
+        record_guard(http, 'draft', draft_id, 'read')
         return store.draft(draft_id, revision)
 
     @app.post('/api/drafts/{draft_id}/runs', status_code=201)
     def run_draft(draft_id: str, request: RunDraft, http: Request):
+        record_guard(http, 'draft', draft_id, 'write')
         saved_draft = store.draft(draft_id)
         if saved_draft['revision'] != request.expected_revision:
             raise RevisionConflict('This draft changed in another session. Reload it before running.')
-        refuse_if_policy_blocks(saved_draft['calculation'], saved_draft.get('basis') or {})
+        refuse_if_policy_blocks(saved_draft['calculation'], saved_draft.get('basis') or {}, http)
         result = run(CalculationRequest.model_validate(saved_draft['calculation']))
         return store.save_draft_run(draft_id, request.expected_revision, result,
                                     audit=save_audit(http, 'run_saved', draft_id=draft_id, revision=request.expected_revision))
@@ -1455,28 +1597,29 @@ def create_app(db_path=None, access=None):
         return {'available': browser is not None, 'renderer': 'headless Chromium print-to-PDF' if browser else None, 'pdf_version': PDF_VERSION}
 
     @app.get('/api/assessments/{assessment_id}/engineering-report.pdf')
-    def engineering_report_pdf(assessment_id: str):
-        return pdf_of(engineering_report(assessment_id), safe_name(load(assessment_id)['name']) + ' - engineering report.pdf')
+    def engineering_report_pdf(assessment_id: str, http: Request):
+        return pdf_of(engineering_report(assessment_id, http), safe_name(load(assessment_id)['name']) + ' - engineering report.pdf')
 
     @app.get('/api/assessments/{assessment_id}/report.pdf')
-    def report_pdf(assessment_id: str):
-        return pdf_of(report(assessment_id), safe_name(load(assessment_id)['name']) + ' - calculation record.pdf')
+    def report_pdf(assessment_id: str, http: Request):
+        return pdf_of(report(assessment_id, http), safe_name(load(assessment_id)['name']) + ' - calculation record.pdf')
 
     @app.get('/api/tool-runs/{run_id}/report.pdf')
-    def tool_run_report_pdf(run_id: str):
-        return pdf_of(saved_tool_run_report(run_id), safe_name(store.tool_run(run_id).get('title')) + '.pdf')
+    def tool_run_report_pdf(run_id: str, http: Request):
+        return pdf_of(saved_tool_run_report(run_id, http), safe_name(store.tool_run(run_id).get('title')) + '.pdf')
 
     @app.get('/api/studies/{study_id}/report.pdf')
-    def study_report_pdf(study_id: str):
-        return pdf_of(saved_study_report(study_id), safe_name(store.study(study_id)['preview']['name']) + ' - study.pdf')
+    def study_report_pdf(study_id: str, http: Request):
+        return pdf_of(saved_study_report(study_id, http), safe_name(store.study(study_id)['preview']['name']) + ' - study.pdf')
 
     @app.get('/api/projects/{project_id}/report.pdf')
-    def project_report_pdf(project_id: str):
-        return pdf_of(project_report(project_id), safe_name(store.project(project_id)['name']) + ' - engineering report.pdf')
+    def project_report_pdf(project_id: str, http: Request):
+        return pdf_of(project_report(project_id, http), safe_name(store.project(project_id)['name']) + ' - engineering report.pdf')
 
-    def rerun_record(record_type, record_id):
+    def rerun_record(record_type, record_id, http):
         if record_type not in RECORD_TYPES or not store.record_exists(record_type, record_id):
             raise HTTPException(404, 'Record not found.')
+        record_guard(http, record_type, record_id, 'read', missing='Record not found.')
         out = {'record_type': record_type, 'record_id': record_id, 'rerun_at': _dt.now(_tz.utc).isoformat(), 'rerun_version': RERUN_VERSION,
                'current_versions': f'application {APP_VERSION}, engine {ENGINE_VERSION}', 'overwritten': False}
         try:
@@ -1502,16 +1645,16 @@ def create_app(db_path=None, access=None):
         return out
 
     @app.get('/api/rerun/{record_type}/{record_id}')
-    def rerun(record_type: str, record_id: str):
-        return rerun_record(record_type, record_id)
+    def rerun(record_type: str, record_id: str, http: Request):
+        return rerun_record(record_type, record_id, http)
 
     @app.get('/api/rerun/{record_type}/{record_id}/report', response_class=HTMLResponse)
-    def rerun_report(record_type: str, record_id: str):
-        return HTMLResponse(rerun_html(rerun_record(record_type, record_id)), headers=REPORT_HEADERS)
+    def rerun_report(record_type: str, record_id: str, http: Request):
+        return HTMLResponse(rerun_html(rerun_record(record_type, record_id, http)), headers=REPORT_HEADERS)
 
     @app.get('/api/rerun/{record_type}/{record_id}/report.pdf')
-    def rerun_report_pdf(record_type: str, record_id: str):
-        rec = rerun_record(record_type, record_id)
+    def rerun_report_pdf(record_type: str, record_id: str, http: Request):
+        rec = rerun_record(record_type, record_id, http)
         return pdf_of(HTMLResponse(rerun_html(rec)), safe_name(rec['name']) + ' - re-run.pdf')
 
     app.mount("/", StaticFiles(directory=ROOT / "web", html=True), name="web")

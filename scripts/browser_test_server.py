@@ -19,6 +19,7 @@ def main():
     parser.add_argument('--database', required=True)
     parser.add_argument('--access', choices=('local', 'accounts'), default='local')
     parser.add_argument('--admin', help='accounts mode: provision this first administrator (password from FFS_ADMIN_PASSWORD)')
+    parser.add_argument('--admin-role', default='approver', help="the first account's role set (0.99.32: 'approver,administrator' to create accounts)")
     args = parser.parse_args()
     database = checked_database(args.database)
     # Set before importing backend.app, whose default application also reads this variable.
@@ -30,7 +31,7 @@ def main():
     if args.admin:
         from backend.identity import hash_password
         from backend.storage import Store
-        Store(database).create_first_user(args.admin, 'Test administrator', 'approver', hash_password(os.environ['FFS_ADMIN_PASSWORD']))
+        Store(database).create_first_user(args.admin, 'Test administrator', args.admin_role, hash_password(os.environ['FFS_ADMIN_PASSWORD']))
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
         sock.bind(('127.0.0.1', 0))
         port = sock.getsockname()[1]
