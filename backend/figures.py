@@ -9,7 +9,7 @@ from html import escape
 
 from .ffs.fad import fad_ordinate
 
-FIGURE_VERSION = '2.14.0'   # 2.14.0 (0.98.10): Figures 9B.24/9B.25 for embedded cracks in spheres; 2.13.0 (0.98.9): Figures 9B.17–9B.20 for cylinders
+FIGURE_VERSION = '2.15.0'   # 2.15.0 (0.99.31): caption cites the printed page only; 2.14.0 (0.98.10): Figures 9B.24/9B.25 for embedded cracks in spheres; 2.13.0 (0.98.9): Figures 9B.17–9B.20 for cylinders
 
 # Selected crack configuration → code figure and solution identifiers (2021 text: Annex 9B figures PDF 756–759,
 # clause titles 9B.5.1–9B.5.11 and 9C.5.1–9C.5.11).
@@ -283,8 +283,9 @@ def describe(sel):
 
 
 def caption(sel):
+    # 0.99.31 (PE comment C-6): the printed page an engineer finds in their own copy, not the page number of the supplied PDF file.
     return (f"Workbench drawing of the API 579-1/ASME FFS-1:2021 Figure {sel['figure_figure']} convention "
-            f"({sel['figure_title']}; PDF {sel['figure_pdf_page']}, printed {sel['figure_printed_page']}). "
+            f"({sel['figure_title']}; page {sel['figure_printed_page']}). "
             f"Stress intensity {sel['solution']} ({sel['solution_clause']}), reference stress {sel['reference_solution']} "
             f"({sel['reference_clause']}). Wall and crack are drawn enlarged for legibility; the labelled dimensions are the entered values.")
 

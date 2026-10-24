@@ -5,7 +5,7 @@ test('flaw figure follows the selected crack and the saved run opens an engineer
   const figure=page.locator('#flaw-figure');
   await expect(figure).toHaveAttribute('data-state','ready');
   await expect(figure).toHaveAttribute('data-figure','9B.15');await expect(figure).toHaveAttribute('data-solution','KCSCLE2');
-  await expect(page.locator('#flaw-figure-card')).toContainText('Figure 9B.15 · PDF 759');
+  await expect(page.locator('#flaw-figure-card')).toContainText('Figure 9B.15 · page 9B-235');
   await tab(page,'Method & coefficients');
   await page.locator('#coefficient-mode').selectOption('table_9b');await page.locator('#interaction-mode').selectOption('table_9_3');
   await tab(page,'Assessment');

@@ -204,7 +204,7 @@ class LimitsAndApiTests(unittest.TestCase):
             report = client.get(f"/api/tool-runs/{saved.json()['id']}/report")
             self.assertEqual(report.status_code, 200); self.assertIn('9B.188', report.text)
             versions = client.get('/api/development').json()['versions']
-            self.assertEqual((versions['longitudinal_crack_calculator'], versions['weight_function_calculator'], versions['flaw_figures']), ('1.0.0', '1.3.0', '2.14.0'))   # weight function 1.3.0 since 0.98.12, flaw figures 2.14.0 since 0.98.10
+            self.assertEqual((versions['longitudinal_crack_calculator'], versions['weight_function_calculator'], versions['flaw_figures']), ('1.0.0', '1.3.0', '2.15.0'))   # weight function 1.3.0 since 0.98.12, flaw figures 2.15.0 since 0.99.31
 
     def test_units_and_residual_profile(self):
         us = run(residual_profile=[5000, 0, 0, 0, 0])

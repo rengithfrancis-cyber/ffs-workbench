@@ -136,7 +136,7 @@ class ApiAndFigureTests(unittest.TestCase):
             self.assertEqual(r.status_code, 200, r.text)
             self.assertEqual(len(r.json()['limits']), 11)
             versions = client.get('/api/development').json()['versions']
-            self.assertEqual((versions['sphere_crack_calculator'], versions['flaw_figures']), ('1.1.0', '2.14.0'))
+            self.assertEqual((versions['sphere_crack_calculator'], versions['flaw_figures']), ('1.1.0', '2.15.0'))
 
 
 if __name__ == '__main__':

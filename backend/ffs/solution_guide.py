@@ -265,6 +265,9 @@ def residual_clause(d):
             'text': f'{clause}: {"seam" if seam else "girth"} weld, stress {"perpendicular" if perpendicular else "parallel"} to the weld{extra}.'}
 
 
+LONGITUDINAL_SHELLS = ('cylinder', 'ring_stiffened_cylinder', 'elbow')
+
+
 def guide(d):
     """Candidates with status, solutions (inventory titles and clauses) and the full route for the declared loading."""
     loading = d.get('loading') or 'pressure'
@@ -286,6 +289,12 @@ def guide(d):
             row['solutions'] = [solution_info(x) for x in c['listed']]
         rows.append(row)
     available = [r for r in rows if r['status'] == 'available']
+    # 0.99.31 (PE comment C-5): why a longitudinal crack has no solution under net-section force and moment, instead of a bare refusal.
+    loading_reason = None
+    if rows and not available and loading == 'force_moment' and d.get('orientation') == 'longitudinal' and d['component'] in LONGITUDINAL_SHELLS:
+        loading_reason = ('A net-section axial force and bending moment stress the shell axially, parallel to a longitudinal crack, so Annex 9B '
+                          'gives no longitudinal-crack solution for them; the hoop stress opens the crack. Declare pressure, or the hoop stress '
+                          'through the wall as membrane and bending or as a stress polynomial.')
     side_by_side = d['component'] == 'fillet_tee_joint'
     from .stress_analysis import GUIDANCE   # 0.98.4: the 9B.1 / 9C.1 general clauses, stated with the candidates
     general = [{'clause': k, 'statement': GUIDANCE[k]} for k in ('9B.1.2', '9B.1.3', '9B.1.4', '9B.1.5', '9C.1.3', '9C.1.4', '9C.1.5', '9C.1.6')]
@@ -295,6 +304,7 @@ def guide(d):
             'comparison': ('Two routes apply to a fillet-weld toe crack: KFWSCE1 with the Table 9B.22 weld-toe magnification (membrane and bending stress '
                            'in the main plate) and the 9B.12.2 general solution with σ(x) of the uncracked junction. The user chooses; the record lists both.')
             if side_by_side else None,
+            'loading_reason': loading_reason,
             'empty_reason': None if rows else 'No Annex 9B solution in this product matches the declaration; check the component and crack type.'}
 
 
