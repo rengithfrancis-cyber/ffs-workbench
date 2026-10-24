@@ -51,19 +51,20 @@ and the same request as the lead (never 404, so the refusals are the check and n
 
 Frozen as [docs/evidence/membership-09932.json](evidence/membership-09932.json).
 
-- **GitHub Actions CI run [40118543625](https://github.com/rengithfrancis-cyber/ffs-workbench/actions/runs/40118543625)** on `fa10ced`
-  (Python 3.11, the pinned requirements): **every job succeeded**: Python on SQLite, the whole suite against PostgreSQL, JavaScript
-  units and frontend/API contracts, the Playwright browser suite, the production image smoke test and the Terraform checks. Its logs
-  could not be downloaded from the cloud session (the log storage host is refused by its proxy); the manifest records the job and
-  step conclusions from the GitHub API.
+- **GitHub Actions CI run [40120276573](https://github.com/rengithfrancis-cyber/ffs-workbench/actions/runs/40120276573)** on `6860833`
+  (this increment on top of 0.99.31; Python 3.11, the pinned requirements): **every job succeeded**: Python on SQLite, the whole
+  suite against PostgreSQL, JavaScript units and frontend/API contracts, the Playwright browser suite, the production image smoke test
+  and the Terraform checks. The job logs could not be downloaded from the cloud session (the log storage host is refused by its
+  proxy); the manifest records the job and step conclusions from the GitHub API. The same suite also passed on the pre-merge code
+  (run [40118543625](https://github.com/rengithfrancis-cyber/ffs-workbench/actions/runs/40118543625)).
 - **Local runs in the cloud session**, where PyPI and npm are not reachable (FastAPI 0.115.12, Starlette 0.46.2, httpx 0.28.1, httpcore
-  1.0.9 and the psycopg 3.2.9 pure-Python driver from their GitHub tags; the image's Python 3.13 and Playwright 1.63.0; a throwaway
-  PostgreSQL 16): Python on SQLite 1069 run, 10 skipped, 1 failure; against PostgreSQL 1069 run, 12 skipped, the same failure; the
-  contracts check passed; the browser suite 180 passed, 7 failed. The Python failure and six browser failures (`saved-studies.spec.cjs`)
-  are one cause: Python 3.13 computes a last-digit-different study preview from the frozen fixture, so the frozen study hash no longer
-  matches. It fails identically on the unchanged 0.99.30 baseline in the same image and passes on CI. The seventh browser failure
-  (`figures-report.spec.cjs`) found that the Project Access section changed an open workspace's report; fixed in `fa10ced` (the section
-  is printed only once a project has a membership history) and passing on CI.
+  1.0.9 and the psycopg 3.2.9 pure-Python driver from their GitHub tags; the image's Python 3.13; a throwaway PostgreSQL 16): Python
+  on SQLite 1072 run, 10 skipped, 1 failure; against PostgreSQL 1072 run, 12 skipped, the same failure; the contracts check passed.
+  The failure is a last-digit floating-point difference under Python 3.13 against the frozen study fixture; it fails identically on
+  the unchanged 0.99.30 baseline in the same image and passes on CI. A local browser run on the pre-merge code (the image's
+  Playwright 1.63.0) had 180 passed and 7 failed: six `saved-studies.spec.cjs` tests from the same Python 3.13 study hash, and
+  `figures-report.spec.cjs`, which found that the Project Access section changed an open workspace's report (fixed: the section is
+  printed only once a project has a membership history).
 
 ## Not done
 
