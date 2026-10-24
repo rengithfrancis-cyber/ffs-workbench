@@ -25,10 +25,10 @@ Short handoff for continuing in a cloud session. The authoritative history is [d
 
 ## Next
 
-1. **Wait for Codex's reviews of 0.99.30 (closure) and 0.99.32.** When it arrives (expected as `docs/CODEX_REVIEW_09930.md`), commit it unchanged and fix confirmed findings in a new increment. Keep the existing R-IDs and number new ones from R-50 onward.
-2. Owner and PE items, not Claude's: Bedrock model access, price and quotas in the AWS account, cost approval, and the model run of the draft 40-prompt evaluation set. The PE trial (finder step 3) needs beta, and the owner has tabled the beta stand-up (23 Oct). Don't start beta work unprompted.
-3. PE decisions M-1 (restriction from the first pilot) and M-2 (reader role) affect 0.99.32; the standalone-record deviation (EDR-H71) waits for M-1. The next platform item is single sign-in (firm access design §5), which needs the platform owner's P-3.
-4. If nothing is blocking, the finder's later increment (document-based technical questions, see [docs/ASSESSMENT_FINDER_BEDROCK_HANDOFF.md](docs/ASSESSMENT_FINDER_BEDROCK_HANDOFF.md) "Later increment") or the open P1 items in `docs/DEMO_READINESS_TODO.md` are candidates. Pick one, record the reason, and proceed.
+1. **Independent review of 0.99.33–0.99.40** is requested: [docs/CODEX_REVIEW_REQUEST_09933_09940.md](docs/CODEX_REVIEW_REQUEST_09933_09940.md). Commit Codex's review unchanged when it arrives and fix confirmed findings (R-50 onward). The 0.99.30 and 0.99.32 reviews are also still outstanding.
+2. Both owner plans of 24 October are delivered: the partial-completion plan (no partial inventory entry remains, 0.99.33–0.99.36) and the UI remediation plan (all 26 findings and IA-01/IA-02, 0.99.37–0.99.40; [docs/UI_REMEDIATION_STATUS.md](docs/UI_REMEDIATION_STATUS.md)).
+3. Owner/PE items: PE confirmation of EDR-H72–H81 (the two owner decisions in particular); Bedrock model access and cost; the tabled beta stand-up.
+4. Known remaining scope: saved assessments take a/c ≤ 1 (code tables reach 2.0); other semi-elliptical routes evaluate only their endpoints; finder search of private templates is deferred.
 
 ## Gotchas
 
