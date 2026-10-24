@@ -61,7 +61,6 @@ PARTIAL = {
     '9.2.2': ('backend/ffs/applicability.py','9.2.2(a)-(d) are blocking user declarations for Level 2; (e)(1)(ii)-(v) geometry limits are checked literally through 9.4.3.1. The Level 1 tool (backend/ffs/level1.py) checks (e)(1)-(3) numerically where the inputs allow (R/t, t, 2c, Lmsd, S, SMYS, SMTS) and records the rest as declarations; evidence verification remains.'),
     '9C.14': ('backend/ffs/heavy_wall.py','Semi-elliptical axial inside crack (Table 9C.2) paired with full Eq. 9B.187 at base/edge; Table 9C.1 is used by the infinite-length calculator; Tables 9C.3, 9C.4, outside semi-elliptical cracks and other loadings remain.'),
     '9C.14.1': ('backend/ffs/heavy_wall.py','Eq. 9C.124 with interpolated Table 9C.2 internal-crack F_ref for 1 <= t/Ri <= 3, 0.2 <= a/t <= 0.8; interpolation approval and engineering qualification remain.'),
-    '9.4.3.1': ('backend/ffs/applicability.py','Literal cross-reference to the 9.2.2(e)(1) geometry limits is checked and reported. Its interpretation for Level 2 is unresolved; failures are non-blocking and cannot be closed by review.'),
     '9.3.6': ('backend/ffs/characterization.py','Single surface flaw: length (9.3.6.2), depth (9.3.6.3) and deep-flaw recategorization guidance (9.3.6.6). Multiple-flaw interaction, branched networks and embedded flaws remain.'),
     '9.3.6.2': ('backend/ffs/characterization.py','Option 1 and Option 2 (Eqs. 9.1-9.4) for a single flaw; branched-network rectangle remains a user step.'),
     '9.3.6.3': ('backend/ffs/characterization.py','Measured, oblique (Eqs. 9.6/9.7) and default surface depth (Eq. 9.5); through-wall default is identified but its solutions are not implemented.'),
@@ -616,7 +615,7 @@ def main():
                    'kinds':dict(Counter(r['kind'] for r in entries if r['area']==area)),
                    'statuses':dict(Counter(r['implementation_status'] for r in entries if r['area']==area)),
                    'coverage_modes':dict(Counter(r['coverage_mode'] for r in entries if r['area']==area and r['coverage_mode']))} for area,bounds in AREAS.items()}
-    document={'id':'api-579-2021-part9-af-coverage','version':'2.0.29','application_version':'0.99.33','engine_version':'0.62.0',
+    document={'id':'api-579-2021-part9-af-coverage','version':'2.0.30','application_version':'0.99.34','engine_version':'0.62.0',
               'source':{'filename':PDF.name,'sha256':SOURCE_HASH,'pdf_pages':1478,'publication_status':'unverified','owner_response':'Publication status unknown'},
               'scope':'All Part 9 and Annexes 9A–9F; mandatory dependencies are tracked, not silently excluded.',
               'inventory_status':'annexes_9a_to_9f_mapped_pending_independent_review_part_9_mapping_in_progress',

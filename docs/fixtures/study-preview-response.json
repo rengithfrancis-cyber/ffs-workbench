@@ -559,8 +559,8 @@
           "scope": "Numerical envelope check only. Method applicability, material selection and engineering review remain outstanding."
         },
         "applicability": {
-          "register_version": "0.21.0",
-          "scope_fingerprint": "785cdf44eab83d48ad831451d2d9e648bd55b89692212567862dc248c444b029",
+          "register_version": "0.22.0",
+          "scope_fingerprint": "72924a105f05d3bb58cfe8b719cd73bbb6cc0573f9dbbaee7b2da36db3bf8267",
           "status": "requires_review",
           "calculation_allowed": true,
           "blocking_checks": [],
@@ -569,7 +569,7 @@
           "counts": {
             "satisfied": 9,
             "not_satisfied": 0,
-            "requires_review": 24
+            "requires_review": 25
           },
           "checks": [
             {
@@ -689,32 +689,40 @@
               "title": "Radius-to-thickness ratio \u00b7 9.2.2(e)(1)(ii)",
               "status": "satisfied",
               "reason": "R/t = 60 (R inside radius, t current thickness); limit R/t \u2265 5. Meets the literal cross-referenced limit.",
-              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); literal reading, interpretation unresolved",
-              "kind": "source_interpretation"
+              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+              "kind": "level_2_eligibility"
             },
             {
               "id": "level2_wall_thickness",
               "title": "Wall thickness at the flaw \u00b7 9.2.2(e)(1)(iii)",
               "status": "satisfied",
               "reason": "t = 1 in; limit t < 1.5 in. Meets the literal cross-referenced limit.",
-              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); literal reading, interpretation unresolved",
-              "kind": "source_interpretation"
+              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+              "kind": "level_2_eligibility"
             },
             {
               "id": "level2_crack_length",
               "title": "Crack length \u00b7 9.2.2(e)(1)(iv)",
               "status": "satisfied",
               "reason": "2c = 3.2 in; limit 2c \u2264 8 in. Meets the literal cross-referenced limit.",
-              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); literal reading, interpretation unresolved",
-              "kind": "source_interpretation"
+              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+              "kind": "level_2_eligibility"
             },
             {
               "id": "level2_discontinuity_distance",
               "title": "Distance to major structural discontinuity \u00b7 9.2.2(e)(1)(v)",
               "status": "requires_review",
               "reason": "Lmsd not recorded. Limit Lmsd \u2265 1.8\u221a(Dt) = 19.718 in with D = 2R.",
-              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); literal reading, interpretation unresolved",
-              "kind": "source_interpretation"
+              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+              "kind": "level_2_eligibility"
+            },
+            {
+              "id": "level2_eligibility",
+              "title": "Level 2 eligibility \u00b7 9.4.3.1 \u2192 9.2.2(e)(1)",
+              "status": "requires_review",
+              "reason": "A 9.2.2(e)(1) limit is not established (for example Lmsd not recorded): Level 2 eligibility is indeterminate until it is (9.4.3.1, literal policy EDR-H73).",
+              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+              "kind": "level_2_eligibility"
             },
             {
               "id": "characterization",
@@ -869,7 +877,7 @@
               "id": "governing_source",
               "title": "Governing clauses and complete method domain",
               "status": "requires_review",
-              "reason": "The supplied December 2021 PDF is registered, but its FOR ASME COMMITTEE USE ONLY footer leaves publication status unverified. Applicable corrections, the interpretation of the 9.4.3.1 cross-reference to 9.2.2(e)(1), complete clause mapping and independent engineering review remain open. User attestations cannot close this source requirement.",
+              "reason": "The supplied December 2021 PDF is registered, but its FOR ASME COMMITTEE USE ONLY footer leaves publication status unverified. The official 2023 errata (record 23-879) is applied; the 9.4.3.1 cross-reference is applied literally by owner policy (EDR-H73) pending PE confirmation. Complete clause mapping and independent engineering review remain open. User attestations cannot close this source requirement.",
               "reference": "API 579-1 / ASME FFS-1:2021, Part 9 and dependencies; supplied source registered, qualification pending",
               "kind": "source_requirement",
               "source_record": {
@@ -897,8 +905,11 @@
           "level_2_eligibility": {
             "part_9_2_2_a_to_d": "incomplete",
             "literal_9_4_3_1_cross_reference": "incomplete",
-            "interpretation": "unresolved",
-            "note": "9.4.3.1 (PDF 469) states that the Level 2 Assessment applies to components and loading conditions satisfying 9.2.2(e)(1), which 9.2.2(e) introduces as Level 1 limits (PDF 457). Read literally, Level 2 is limited to these geometries. That reading conflicts with Level 2 solution domains (for example Table 9B.12 to t/Ri = 3) and with the supplied Demethanizer Level 2 assessments (t > 1.5 in, Lmsd = 0); PTB-14:2023 Example 9.5 checks the limits only as Level 1 conditions. The interpretation is unresolved: the literal check is reported, cannot be closed by a review, and does not block numerical calculation."
+            "state": "indeterminate",
+            "required_level": null,
+            "interpretation": "owner_policy_literal",
+            "policy": "EDR-H73",
+            "note": "9.4.3.1 (PDF 469) states that the Level 2 Assessment applies to components and loading conditions satisfying 9.2.2(e)(1), which 9.2.2(e) introduces as Level 1 limits (PDF 457). Owner policy of 24 October 2026 (EDR-H73): the cross-reference is applied literally, so a component outside any 9.2.2(e)(1) limit is not eligible for a Level 2 Assessment and needs a Level 3 Assessment (9.4.4). This is a recorded project policy pending PE confirmation, not an issued interpretation; the official 2023 errata does not address it. The numerical calculation still runs, so source reproductions (for example the Demethanizer Level 2 cases, t > 1.5 in, Lmsd = 0) remain available, labelled as outside the Level 2 limits."
           },
           "part9_basis": [
             {
@@ -920,7 +931,7 @@
           ],
           "scope": "Selected cylinder screening register. Full governing applicability and final FFS acceptance remain unestablished."
         },
-        "input_hash": "0419ae0a5c688724df9a896aa2679822b4688b73882aef2c3b609febbe00b4a0",
+        "input_hash": "1d1307937e50edfef1ede8147aa1ac8ad8e2e76c88669d94bde505c5d8a21598",
         "level_outcome": {
           "level": 2,
           "criterion": "met",
@@ -938,9 +949,10 @@
               "within": true
             }
           ],
-          "text": "Every assessment point evaluated is on or inside the FAD: the Level 2 numerical criterion is met (STEP 12.2).",
+          "text": "Every assessment point evaluated is on or inside the FAD: the Level 2 numerical criterion is met (STEP 12.2). Level 2 eligibility is not established: a 9.2.2(e)(1) limit is not yet recorded (9.4.3.1).",
           "crack_front": "K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.",
-          "disposition": "not_evaluated"
+          "disposition": "not_evaluated",
+          "level_2_eligibility": "indeterminate"
         }
       },
       "error": null
@@ -1209,8 +1221,8 @@
           "scope": "Numerical envelope check only. Method applicability, material selection and engineering review remain outstanding."
         },
         "applicability": {
-          "register_version": "0.21.0",
-          "scope_fingerprint": "4076c7a04efb8407588b477db32bf79fce72884b06dd5c6ee8c596d9cb3318b2",
+          "register_version": "0.22.0",
+          "scope_fingerprint": "c14c16a74dcc9e0eb561d88491f8315a28da6f7e525caba79a31e205d207aa06",
           "status": "requires_review",
           "calculation_allowed": true,
           "blocking_checks": [],
@@ -1219,7 +1231,7 @@
           "counts": {
             "satisfied": 8,
             "not_satisfied": 0,
-            "requires_review": 25
+            "requires_review": 26
           },
           "checks": [
             {
@@ -1339,32 +1351,40 @@
               "title": "Radius-to-thickness ratio \u00b7 9.2.2(e)(1)(ii)",
               "status": "satisfied",
               "reason": "R/t = 60 (R inside radius, t current thickness); limit R/t \u2265 5. Meets the literal cross-referenced limit.",
-              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); literal reading, interpretation unresolved",
-              "kind": "source_interpretation"
+              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+              "kind": "level_2_eligibility"
             },
             {
               "id": "level2_wall_thickness",
               "title": "Wall thickness at the flaw \u00b7 9.2.2(e)(1)(iii)",
               "status": "satisfied",
               "reason": "t = 1 in; limit t < 1.5 in. Meets the literal cross-referenced limit.",
-              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); literal reading, interpretation unresolved",
-              "kind": "source_interpretation"
+              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+              "kind": "level_2_eligibility"
             },
             {
               "id": "level2_crack_length",
               "title": "Crack length \u00b7 9.2.2(e)(1)(iv)",
               "status": "satisfied",
               "reason": "2c = 3.2 in; limit 2c \u2264 8 in. Meets the literal cross-referenced limit.",
-              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); literal reading, interpretation unresolved",
-              "kind": "source_interpretation"
+              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+              "kind": "level_2_eligibility"
             },
             {
               "id": "level2_discontinuity_distance",
               "title": "Distance to major structural discontinuity \u00b7 9.2.2(e)(1)(v)",
               "status": "requires_review",
               "reason": "Lmsd not recorded. Limit Lmsd \u2265 1.8\u221a(Dt) = 19.718 in with D = 2R.",
-              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); literal reading, interpretation unresolved",
-              "kind": "source_interpretation"
+              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+              "kind": "level_2_eligibility"
+            },
+            {
+              "id": "level2_eligibility",
+              "title": "Level 2 eligibility \u00b7 9.4.3.1 \u2192 9.2.2(e)(1)",
+              "status": "requires_review",
+              "reason": "A 9.2.2(e)(1) limit is not established (for example Lmsd not recorded): Level 2 eligibility is indeterminate until it is (9.4.3.1, literal policy EDR-H73).",
+              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+              "kind": "level_2_eligibility"
             },
             {
               "id": "characterization",
@@ -1519,7 +1539,7 @@
               "id": "governing_source",
               "title": "Governing clauses and complete method domain",
               "status": "requires_review",
-              "reason": "The supplied December 2021 PDF is registered, but its FOR ASME COMMITTEE USE ONLY footer leaves publication status unverified. Applicable corrections, the interpretation of the 9.4.3.1 cross-reference to 9.2.2(e)(1), complete clause mapping and independent engineering review remain open. User attestations cannot close this source requirement.",
+              "reason": "The supplied December 2021 PDF is registered, but its FOR ASME COMMITTEE USE ONLY footer leaves publication status unverified. The official 2023 errata (record 23-879) is applied; the 9.4.3.1 cross-reference is applied literally by owner policy (EDR-H73) pending PE confirmation. Complete clause mapping and independent engineering review remain open. User attestations cannot close this source requirement.",
               "reference": "API 579-1 / ASME FFS-1:2021, Part 9 and dependencies; supplied source registered, qualification pending",
               "kind": "source_requirement",
               "source_record": {
@@ -1547,8 +1567,11 @@
           "level_2_eligibility": {
             "part_9_2_2_a_to_d": "incomplete",
             "literal_9_4_3_1_cross_reference": "incomplete",
-            "interpretation": "unresolved",
-            "note": "9.4.3.1 (PDF 469) states that the Level 2 Assessment applies to components and loading conditions satisfying 9.2.2(e)(1), which 9.2.2(e) introduces as Level 1 limits (PDF 457). Read literally, Level 2 is limited to these geometries. That reading conflicts with Level 2 solution domains (for example Table 9B.12 to t/Ri = 3) and with the supplied Demethanizer Level 2 assessments (t > 1.5 in, Lmsd = 0); PTB-14:2023 Example 9.5 checks the limits only as Level 1 conditions. The interpretation is unresolved: the literal check is reported, cannot be closed by a review, and does not block numerical calculation."
+            "state": "indeterminate",
+            "required_level": null,
+            "interpretation": "owner_policy_literal",
+            "policy": "EDR-H73",
+            "note": "9.4.3.1 (PDF 469) states that the Level 2 Assessment applies to components and loading conditions satisfying 9.2.2(e)(1), which 9.2.2(e) introduces as Level 1 limits (PDF 457). Owner policy of 24 October 2026 (EDR-H73): the cross-reference is applied literally, so a component outside any 9.2.2(e)(1) limit is not eligible for a Level 2 Assessment and needs a Level 3 Assessment (9.4.4). This is a recorded project policy pending PE confirmation, not an issued interpretation; the official 2023 errata does not address it. The numerical calculation still runs, so source reproductions (for example the Demethanizer Level 2 cases, t > 1.5 in, Lmsd = 0) remain available, labelled as outside the Level 2 limits."
           },
           "part9_basis": [
             {
@@ -1570,7 +1593,7 @@
           ],
           "scope": "Selected cylinder screening register. Full governing applicability and final FFS acceptance remain unestablished."
         },
-        "input_hash": "836f77bbf22a6fae89645fbb2c40d54bc4c33768c8856ae8d32055d3ee42122c",
+        "input_hash": "97b2bf2fb77cb43c131421b373704e1ef916f47610d6d7a3ddcdb89b37499e7b",
         "level_outcome": {
           "level": 2,
           "criterion": "incomplete",
@@ -1588,9 +1611,10 @@
               "within": null
             }
           ],
-          "text": "The FAD is incomplete; the criterion cannot be evaluated.",
+          "text": "The FAD is incomplete; the criterion cannot be evaluated. Level 2 eligibility is not established: a 9.2.2(e)(1) limit is not yet recorded (9.4.3.1).",
           "crack_front": "K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.",
-          "disposition": "not_evaluated"
+          "disposition": "not_evaluated",
+          "level_2_eligibility": "indeterminate"
         }
       },
       "error": null
@@ -1633,5 +1657,5 @@
     "Each case retains its own coefficient, interaction and applicability evidence requirements. Full code applicability and equipment acceptance remain unevaluated.",
     "This preview is not saved to the workspace database. Export its JSON to retain the inputs and results."
   ],
-  "study_hash": "594542631eb299bf4f1c96f89aaed1db4e08046485025ad397dfb902da67804d"
+  "study_hash": "646ecd2c20e0dcac75ebb544284b3f8d211f31254a6b2a4bc07867abde1cf9c1"
 }

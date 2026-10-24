@@ -44,8 +44,11 @@ test('a literal Level 2 limit failure stays visible without blocking the Demetha
   expect(result.applicability.level_2_eligibility.literal_9_4_3_1_cross_reference).toBe('not_met');
   await tab(page,'Applicability');
   await expect(page.locator('[data-check="level2_wall_thickness"]')).toHaveAttribute('data-status','not_satisfied');
-  await expect(page.locator('[data-check="level2_wall_thickness"]')).toContainText('source interpretation');
-  await expect(page.locator('#level2-cross-reference-note')).toContainText('unresolved');
+  await expect(page.locator('[data-check="level2_wall_thickness"]')).toContainText('level 2 eligibility');
+  await expect(page.locator('[data-check="level2_eligibility"]')).toHaveAttribute('data-status','not_satisfied');   // 0.99.34 (EDR-H73): Level 3 required
+  await expect(page.locator('[data-check="level2_eligibility"]')).toContainText('Level 3 Assessment (9.4.4) is required');
+  expect(result.applicability.level_2_eligibility.state).toBe('not_eligible');expect(result.level_outcome.required_level).toBe(3);
+  await expect(page.locator('#level2-cross-reference-note')).toContainText('EDR-H73');
   await page.setViewportSize({width:390,height:844});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
   await testInfo.attach('eligibility-demethanizer-narrow',{body:await page.screenshot({fullPage:true}),contentType:'image/png'});

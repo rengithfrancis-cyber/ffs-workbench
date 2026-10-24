@@ -19,6 +19,7 @@ from backend.ffs.applicability import REVIEW_RULES, evaluate_applicability, scop
 from backend.ffs.models import CalculationRequest
 from backend.storage import Store
 from test_manual_fad import payload, run, to_si
+from test_pressure_solution import full_pressure
 
 ROOT = Path(__file__).resolve().parents[1]
 PART9 = {'design_basis': ('part_2_2_2_3', 'other'), 'creep_range': ('below_creep_range', 'in_creep_range'),
@@ -50,7 +51,9 @@ class LiteralCrossReferenceTests(unittest.TestCase):
         for key in ('radius_thickness', 'wall_thickness', 'crack_length'):
             self.assertEqual(check(result, 'level2_'+key)['status'], 'satisfied')
         self.assertEqual(result['level_2_eligibility']['literal_9_4_3_1_cross_reference'], 'met')
-        self.assertEqual(result['level_2_eligibility']['interpretation'], 'unresolved')
+        self.assertEqual(result['level_2_eligibility']['interpretation'], 'owner_policy_literal')
+        self.assertEqual(result['level_2_eligibility']['state'], 'eligible')
+        self.assertEqual(check(result, 'level2_eligibility')['status'], 'satisfied')
 
     def test_us_boundaries_are_inclusive_or_strict_as_printed(self):
         cases = [  # (inputs, row, expected status)
@@ -96,11 +99,18 @@ class LiteralCrossReferenceTests(unittest.TestCase):
         screening = result['applicability']
         self.assertEqual(check(screening, 'level2_wall_thickness')['status'], 'not_satisfied')
         self.assertEqual(check(screening, 'level2_discontinuity_distance')['status'], 'not_satisfied')
-        self.assertEqual(check(screening, 'level2_wall_thickness')['kind'], 'source_interpretation')
+        self.assertEqual(check(screening, 'level2_wall_thickness')['kind'], 'level_2_eligibility')
         self.assertEqual(screening['status'], 'not_satisfied')
         self.assertTrue(screening['calculation_allowed'])
         self.assertEqual(screening['blocking_checks'], [])
         self.assertEqual(screening['level_2_eligibility']['literal_9_4_3_1_cross_reference'], 'not_met')
+        # 0.99.34 (EDR-H73): the literal policy makes the component ineligible for Level 2 and names Level 3; numbers are unchanged
+        self.assertEqual(screening['level_2_eligibility']['state'], 'not_eligible')
+        self.assertEqual(screening['level_2_eligibility']['required_level'], 3)
+        self.assertEqual(check(screening, 'level2_eligibility')['status'], 'not_satisfied')
+        self.assertEqual(result['level_outcome']['required_level'], 3)
+        self.assertEqual(result['level_outcome']['actions'], ['Perform a Level 3 Assessment'])
+        self.assertTrue(result['level_outcome']['text'].startswith('Level 2 does not apply'))
         plain = run(payload('demethanizer-cd1-1'))
         self.assertEqual(result['points'], plain['points']); self.assertEqual(result['fad'], plain['fad'])
         self.assertFalse(screening['assessment_complete']); self.assertEqual(screening['disposition'], 'not_evaluated')
@@ -204,3 +214,44 @@ class EligibilityWorkflowTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class LiteralLevel2PolicyTests(unittest.TestCase):
+    """0.99.34 (EDR-H73): 9.4.3.1 applies 9.2.2(e)(1) literally; one verdict drives the applicability row, the summary and the level outcome."""
+
+    def verdict(self, data):
+        result = run(data)
+        return result['applicability']['level_2_eligibility']['state'], result['level_outcome']
+
+    def test_each_limit_on_both_sides_decides_the_verdict(self):
+        required = 1.8*math.sqrt(2*60*1)
+        cases = [({'inside_radius': 5, 'thickness': 1, 'depth': .2, 'half_length': 1.6}, 'eligible'),
+                 ({'inside_radius': 4.999, 'thickness': 1, 'depth': .2, 'half_length': 1.6}, 'not_eligible'),
+                 ({'thickness': 1.4999, 'depth': .2}, 'eligible'), ({'thickness': 1.5, 'depth': .2}, 'not_eligible'),
+                 ({'half_length': 4.0}, 'eligible'), ({'half_length': 4.0001}, 'not_eligible')]
+        for inputs, expected in cases:
+            with self.subTest(inputs=inputs):
+                data = with_declarations(full_pressure(), discontinuity_distance=1000); data['inputs'].update(inputs)
+                state, outcome = self.verdict(data)
+                self.assertEqual(state, expected)
+                self.assertEqual(outcome.get('required_level'), 3 if expected == 'not_eligible' else None)
+        self.assertEqual(self.verdict(with_declarations(full_pressure(), discontinuity_distance=required))[0], 'eligible')
+        self.assertEqual(self.verdict(with_declarations(full_pressure(), discontinuity_distance=required*(1-1e-9)))[0], 'not_eligible')
+
+    def test_si_and_us_agree_away_from_the_printed_rounding(self):
+        for thickness_in, expected in ((1.0, 'eligible'), (2.0, 'not_eligible')):
+            us = with_declarations(full_pressure(), discontinuity_distance=1000); us['inputs'].update(thickness=thickness_in, depth=.2)
+            si = to_si(us)
+            self.assertEqual(self.verdict(us)[0], expected); self.assertEqual(self.verdict(si)[0], expected)
+
+    def test_unrecorded_lmsd_is_indeterminate_not_eligible(self):
+        state, outcome = self.verdict(full_pressure())
+        self.assertEqual(state, 'indeterminate')
+        self.assertIsNone(outcome.get('required_level'))
+        self.assertIn('Level 2 eligibility is not established', outcome['text'])
+
+    def test_level_3_record_or_level_1_declaration_takes_the_level_2_verdict_out(self):
+        data = with_declarations(payload(), discontinuity_distance=1000, assessment_level='level_1')
+        self.assertEqual(screen(data)['level_2_eligibility']['state'], 'not_applicable')
+        self.assertIsNone(next((r for r in screen(data)['checks'] if r['id'] == 'level2_eligibility'), None))
+

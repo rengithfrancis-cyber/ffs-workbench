@@ -88,6 +88,7 @@ register, full verification and a frozen manifest. Versions are targets; an incr
 | 0.99.31 | PE comments of 24 Oct 2026 (C-1–C-6) | **Delivered** ([PE_COMMENTS_09931_INCREMENT.md](PE_COMMENTS_09931_INCREMENT.md)) (EDR-H70). |
 | 0.99.32 | Project membership and visibility (firm access design §3) | **Delivered** ([PROJECT_MEMBERSHIP_09932_INCREMENT.md](PROJECT_MEMBERSHIP_09932_INCREMENT.md)) (EDR-H71). |
 | 0.99.33 | Official 2023 errata (record 23-879), plan P0 | **Delivered** ([ERRATA_09933_INCREMENT.md](ERRATA_09933_INCREMENT.md)) (EDR-H72). |
+| 0.99.34 | Literal Level 2 eligibility (9.4.3.1), plan P1 | **Delivered** ([LEVEL2_POLICY_09934_INCREMENT.md](LEVEL2_POLICY_09934_INCREMENT.md)) (EDR-H73). |
 | 0.98.13 | Annex 9D I: applicability, data, heat input, modifying factors, girth and seam welds | **Delivered** ([ANNEX9D1_09813_INCREMENT.md](ANNEX9D1_09813_INCREMENT.md)): eleventh increment of the annex coverage plan. |
 | 0.98.12 | Weight functions (9B.14) | **Delivered** ([WEIGHTFN_09812_INCREMENT.md](WEIGHTFN_09812_INCREMENT.md)): tenth increment of the annex coverage plan; 9B.14.4 partial pending source review (EDR-C123). |
 | 0.98.11 | Nozzles, rings, bars and bolts, fillet welds, elbows, sleeves, clad (9B.7–9B.13, 9C.7–9C.13) | **Delivered** ([ATTACHMENTS_09811_INCREMENT.md](ATTACHMENTS_09811_INCREMENT.md)): ninth increment of the annex coverage plan. |

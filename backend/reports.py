@@ -23,6 +23,7 @@ def eligibility_rows(summary):
     word = lambda value: value.replace('_', ' ')
     return [('Part 9 9.2.2(a)–(d) declarations', word(summary['part_9_2_2_a_to_d'])),
             ('Literal 9.4.3.1 → 9.2.2(e)(1) limits', word(summary['literal_9_4_3_1_cross_reference'])),
+            *([('Level 2 eligibility', word(summary['state']) + ('; Level 3 required' if summary.get('required_level') == 3 else ''))] if summary.get('state') else []),
             ('Level 2 cross-reference interpretation', word(summary['interpretation'])+'. '+summary['note'])]
 
 

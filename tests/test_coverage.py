@@ -66,10 +66,11 @@ class CoverageInventoryTests(unittest.TestCase):
             self.assertEqual(clauses[identifier]['implementation_status'],'implemented_pending_review',identifier)
         self.assertEqual(clauses['9B.14.4']['implementation_status'],'partial')
         # 0.16.0 maps these clauses to their own eligibility code, not by inheritance.
-        self.assertEqual(clauses['9.4.3.1']['implementation_status'],'partial')
+        # 0.99.34 (EDR-H73): 9.4.3.1 applied literally by owner policy, with its own eligibility verdict.
+        self.assertEqual(clauses['9.4.3.1']['implementation_status'],'implemented_pending_review')
         for identifier in ['9.4.3','9.4.3.2','9.4.3.3','9.4.3.4','9.4.3.5','9.4.3.6']:      # 0.99.18/0.99.19 (EDR-H57/H58)
             self.assertEqual(clauses[identifier]['implementation_status'],'implemented_pending_review',identifier)
-        self.assertEqual(clauses['9.4.3.1']['implementation_files'],['backend/ffs/applicability.py'])
+        self.assertEqual(clauses['9.4.3.1']['implementation_files'],['backend/ffs/applicability.py','backend/ffs/engine.py','backend/reports.py'])
         # 0.99.15 (EDR-H54): 9.2.1-9.2.3 are mapped to the Part 9 scope and eligibility checks.
         self.assertEqual(clauses['9.2.2']['implementation_status'],'implemented_pending_review')
         self.assertEqual(clauses['9.2.2']['implementation_files'],['backend/ffs/applicability.py','backend/ffs/level1.py'])

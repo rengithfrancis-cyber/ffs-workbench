@@ -198,10 +198,22 @@ def level_outcome(request, result):
     text = {'met': f'Every assessment point evaluated is on or inside the FAD: the Level {level} numerical criterion is met (STEP 12.2).',
             'not_met': f'An assessment point is outside the FAD: the Level {level} numerical criterion is not met; {clause} lists the actions.',
             'incomplete': 'The FAD is incomplete; the criterion cannot be evaluated.'}[criterion]
-    return {'level': level, 'criterion': criterion, 'points': points, 'text': text,
-            'crack_front': 'K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.',
-            **({'actions_clause': clause, 'actions': actions} if criterion == 'not_met' else {}),
-            'disposition': 'not_evaluated'}
+    out = {'level': level, 'criterion': criterion, 'points': points, 'text': text,
+           'crack_front': 'K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.',
+           **({'actions_clause': clause, 'actions': actions} if criterion == 'not_met' else {}),
+           'disposition': 'not_evaluated'}
+    if level == 2:
+        # 0.99.34 (EDR-H73): the literal 9.4.3.1 policy. Outside a 9.2.2(e)(1) limit Level 2 does not apply; the numerical result is kept
+        # for information and the outcome names the Level 3 Assessment it needs.
+        eligibility = ((result.get('applicability') or {}).get('level_2_eligibility') or {}).get('state')
+        out['level_2_eligibility'] = eligibility
+        if eligibility == 'not_eligible':
+            out.update(required_level=3, actions_clause='9.4.4', actions=['Perform a Level 3 Assessment'],
+                       text='Level 2 does not apply: a 9.2.2(e)(1) limit is not met (9.4.3.1, applied literally by owner policy EDR-H73), so a '
+                            'Level 3 Assessment (9.4.4) is required. The Level 2 FAD result is shown for information only: ' + text)
+        elif eligibility == 'indeterminate':
+            out['text'] = text + ' Level 2 eligibility is not established: a 9.2.2(e)(1) limit is not yet recorded (9.4.3.1).'
+    return out
 
 
 def ray_utilisation(lr, kr, lr_cap, limit=fad_ordinate):

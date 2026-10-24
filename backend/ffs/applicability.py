@@ -38,7 +38,7 @@ from .properties import resolve_properties
 from .units import to_us
 from .source_registry import GOVERNING_SOURCE
 
-REGISTER_VERSION = '0.21.0'   # 0.21.0: Part 9 scope 9.1/9.2 declarations, Level 3 level and indication (0.99.15)
+REGISTER_VERSION = '0.22.0'   # 0.22.0: literal 9.4.3.1 Level 2 eligibility verdict (0.99.34, EDR-H73); 0.21.0: Part 9 scope 9.1/9.2 declarations, Level 3 level and indication (0.99.15)
 DECLARATION_FIELDS = [
     {'id': 'assessment_level', 'title': 'Assessment level', 'supported': 'level_2',
      'note': 'Level 3 when the run carries the Level 3 record (9.4.4); Level 2 otherwise; Level 1 by the Level 2 calculation within the 9.2.2(e)(1) limits (9.4.2.3). The Level 1 screening curves are a separate tool.',
@@ -118,11 +118,13 @@ NUMERIC_DECLARATIONS = [
      'group': 'part_9_eligibility', 'quantity': 'length', 'reference': '9.2.2(e)(1)(v), PDF 457'}]
 CROSS_REFERENCE_NOTE = (
     '9.4.3.1 (PDF 469) states that the Level 2 Assessment applies to components and loading conditions satisfying 9.2.2(e)(1), '
-    'which 9.2.2(e) introduces as Level 1 limits (PDF 457). Read literally, Level 2 is limited to these geometries. That reading '
-    'conflicts with Level 2 solution domains (for example Table 9B.12 to t/Ri = 3) and with the supplied Demethanizer Level 2 '
-    'assessments (t > 1.5 in, Lmsd = 0); PTB-14:2023 Example 9.5 checks the limits only as Level 1 conditions. The interpretation '
-    'is unresolved: the literal check is reported, cannot be closed by a review, and does not block numerical calculation.')
-CROSS_REFERENCE_SOURCE = 'Supplied 2021 9.4.3.1 (PDF 469) → 9.2.2(e)(1) (PDF 457); literal reading, interpretation unresolved'
+    'which 9.2.2(e) introduces as Level 1 limits (PDF 457). Owner policy of 24 October 2026 (EDR-H73): the cross-reference is applied '
+    'literally, so a component outside any 9.2.2(e)(1) limit is not eligible for a Level 2 Assessment and needs a Level 3 Assessment '
+    '(9.4.4). This is a recorded project policy pending PE confirmation, not an issued interpretation; the official 2023 errata does not '
+    'address it. The numerical calculation still runs, so source reproductions (for example the Demethanizer Level 2 cases, t > 1.5 in, '
+    'Lmsd = 0) remain available, labelled as outside the Level 2 limits.')
+CROSS_REFERENCE_SOURCE = 'Supplied 2021 9.4.3.1 (PDF 469) → 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)'
+LEVEL2_POLICY = 'owner_policy_literal'
 REVIEW_RULES = [
     {'id': 'inspection', 'title': 'Inspection, flaw sizing and thickness basis',
      'reference': 'Supplied 2021 Part 9, 9.3.6–9.3.7; full mapping and publication status under review',
@@ -337,8 +339,19 @@ def evaluate_applicability(request, result=None):
     for row in part9_scope_rows(request):
         add(*row[:5], kind=row[5])
     level2 = level2_cross_reference(request)
+    level2_state = level2_eligibility_state(request, declarations, level2['state'])
     for row in level2['rows']:
-        add(*row, kind='source_interpretation')
+        add(*row, kind='level_2_eligibility')
+    if level2_state != 'not_applicable':
+        # 0.99.34 (EDR-H73): the one Level 2 eligibility verdict, from the literal 9.4.3.1 → 9.2.2(e)(1) policy.
+        status, reason = {
+            'eligible': ('satisfied', 'Every 9.2.2(e)(1) limit is met: the component is eligible for a Level 2 Assessment (9.4.3.1, literal policy EDR-H73).'),
+            'not_eligible': ('not_satisfied', 'A 9.2.2(e)(1) limit is not met: under the literal policy (EDR-H73) Level 2 does not apply and a Level 3 '
+                                              'Assessment (9.4.4) is required. Add the Level 3 record to this assessment; the Level 2 FAD result is '
+                                              'shown for information only.'),
+            'indeterminate': ('requires_review', 'A 9.2.2(e)(1) limit is not established (for example Lmsd not recorded): Level 2 eligibility is '
+                                                 'indeterminate until it is (9.4.3.1, literal policy EDR-H73).')}[level2_state]
+        add('level2_eligibility', 'Level 2 eligibility · 9.4.3.1 → 9.2.2(e)(1)', status, reason, CROSS_REFERENCE_SOURCE, 'level_2_eligibility')
     if declarations.assessment_level == 'level_1' and request.level3 is None:
         # 0.99.18 (EDR-H57): 9.4.2.3 — Level 1 may use the Level 2 calculation subject to the 9.2.2(e)(1) limits; (e)(2)/(e)(3) load and material
         # limits are the engineer's statement (the Level 1 screening tool checks them numerically).
@@ -657,7 +670,8 @@ def evaluate_applicability(request, result=None):
 
     add('governing_source', 'Governing clauses and complete method domain', 'requires_review',
         'The supplied December 2021 PDF is registered, but its FOR ASME COMMITTEE USE ONLY footer leaves publication status unverified. '
-        'Applicable corrections, the interpretation of the 9.4.3.1 cross-reference to 9.2.2(e)(1), complete clause mapping and independent engineering review remain open. User attestations cannot close this source requirement.',
+        'The official 2023 errata (record 23-879) is applied; the 9.4.3.1 cross-reference is applied literally by owner policy (EDR-H73) pending PE confirmation. '
+        'Complete clause mapping and independent engineering review remain open. User attestations cannot close this source requirement.',
         'API 579-1 / ASME FFS-1:2021, Part 9 and dependencies; supplied source registered, qualification pending',
         'source_requirement', source_record=dict(GOVERNING_SOURCE))
     fad = result.get('fad') if result else None
@@ -672,7 +686,7 @@ def evaluate_applicability(request, result=None):
     add('numerical_fad', 'Numerical FAD completion and envelope', status, reason,
         'Selected Eq. 9.22 / cut-off workflow reproduced from PTB-14:2023 p. 9-21', 'result_check')
     counts = {state: sum(r['status'] == state for r in rows) for state in ('satisfied', 'not_satisfied', 'requires_review')}
-    blocking = [r['id'] for r in rows if r['status'] == 'not_satisfied' and r['kind'] not in ('result_check', 'source_interpretation')]
+    blocking = [r['id'] for r in rows if r['status'] == 'not_satisfied' and r['kind'] not in ('result_check', 'level_2_eligibility')]
     part9 = [r['status'] for r in rows if r['id'].startswith('part9_') and not r['id'].startswith('part9_scope_')]
     return {'register_version': REGISTER_VERSION, 'scope_fingerprint': scope,
             'status': 'not_satisfied' if counts['not_satisfied'] else 'requires_review',
@@ -682,7 +696,8 @@ def evaluate_applicability(request, result=None):
             'level_2_eligibility': {
                 'part_9_2_2_a_to_d': summary_state(part9),
                 'literal_9_4_3_1_cross_reference': level2['state'],
-                'interpretation': 'unresolved', 'note': CROSS_REFERENCE_NOTE},
+                'state': level2_state, 'required_level': 3 if level2_state == 'not_eligible' else None,
+                'interpretation': LEVEL2_POLICY, 'policy': 'EDR-H73', 'note': CROSS_REFERENCE_NOTE},
             'part9_basis': [{'clause': c, 'statement': s} for c, s in PART9_BASIS],
             'scope': 'Selected cylinder screening register. Full governing applicability and final FFS acceptance remain unestablished.'}
 
@@ -754,6 +769,14 @@ def part9_scope_rows(request):
     return rows
 
 
+def level2_eligibility_state(request, declarations, cross_state):
+    """0.99.34 (EDR-H73): eligible / not_eligible / indeterminate for a Level 2 run; not_applicable when the run carries the Level 3
+    record (9.4.4) or is declared Level 1 (9.4.2.3 has its own row)."""
+    if request.level3 is not None or declarations.assessment_level == 'level_1':
+        return 'not_applicable'
+    return {'met': 'eligible', 'not_met': 'not_eligible'}.get(cross_state, 'indeterminate')
+
+
 def summary_state(statuses):
     if 'not_satisfied' in statuses:
         return 'not_met'
@@ -777,8 +800,8 @@ def level2_cross_reference(request):
     def check(key, title, met, detail):
         status = 'satisfied' if met else 'not_satisfied'
         reason = (f'{detail} Meets the literal cross-referenced limit.' if met else
-                  f'{detail} Does not meet the limit under the literal reading; see the Level 2 cross-reference note '
-                  '(interpretation unresolved, non-blocking, not closable by review).')
+                  f'{detail} Does not meet the limit: under the literal policy (EDR-H73) the component is not eligible for a Level 2 '
+                  'Assessment; a Level 3 Assessment (9.4.4) is required. Not closable by review.')
         rows.append(('level2_'+key, title, status, reason, CROSS_REFERENCE_SOURCE))
         states.append(status)
 

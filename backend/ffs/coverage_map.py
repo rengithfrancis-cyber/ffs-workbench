@@ -994,8 +994,18 @@ declare('clause', ['9.2.1', '9.2.4'], 'rule_check', _AP, [_SC + 'test_exclusions
 declare('clause', ['9.2.2'], 'rule_check', ['backend/ffs/applicability.py', 'backend/ffs/level1.py'],
         ['tests/test_eligibility.py::Part9ConditionTests::test_unknown_met_and_failed_declarations', _SC + 'test_growing_flaw_goes_to_level_3_with_remaining_life'],
         '(a)–(d) are blocking declarations, (d) satisfied for a growing flaw only with the 9.5.1 remaining-life evaluation and the Level 3 record; (e)(1) is '
-        'checked literally (9.4.3.1 cross-reference, interpretation unresolved, EDR register); the Level 1 tool checks (e)(1)–(3) numerically where its inputs '
+        'checked literally (9.4.3.1 cross-reference, applied by owner policy EDR-H73); the Level 1 tool checks (e)(1)–(3) numerically where its inputs '
         'allow. ' + _P9_REVIEW)
+# 0.99.34 (EDR-H73): the 9.4.3.1 cross-reference applied literally by owner policy; one verdict drives the checks, summary and level outcome.
+declare('clause', ['9.4.3.1'], 'rule_check', ['backend/ffs/applicability.py', 'backend/ffs/engine.py', 'backend/reports.py'],
+        ['tests/test_eligibility.py::LiteralLevel2PolicyTests::test_each_limit_on_both_sides_decides_the_verdict',
+         'tests/test_eligibility.py::LiteralLevel2PolicyTests::test_si_and_us_agree_away_from_the_printed_rounding',
+         'tests/test_eligibility.py::LiteralLevel2PolicyTests::test_unrecorded_lmsd_is_indeterminate_not_eligible',
+         'tests/test_eligibility.py::LiteralLevel2PolicyTests::test_level_3_record_or_level_1_declaration_takes_the_level_2_verdict_out',
+         'tests/test_eligibility.py::LiteralCrossReferenceTests::test_literal_failure_is_visible_but_does_not_block_or_change_numbers'],
+        'The 9.2.2(e)(1) limits apply to Level 2 literally (owner policy 24 Oct 2026, EDR-H73, pending PE confirmation; not an issued '
+        'interpretation): eligible, not eligible (Level 3 Assessment required, the Level 2 FAD shown for information) or indeterminate '
+        '(a limit not recorded); a Level 3 record or a Level 1 declaration takes the Level 2 verdict out. ' + _P9_REVIEW)
 declare('clause', ['9.2.3'], 'rule_check', _AP, [_SC + 'test_level_3_indicated_by_gradients', _SC + 'test_growing_flaw_goes_to_level_3_with_remaining_life'],
         'Level 3 is indicated by growth or a remaining-life evaluation (b), declared gradients (c) or a failed 9.2.2(a)–(c) condition, and is satisfied by the '
         'Level 3 record; (a) advanced stress analysis is the engineer\'s judgement. ' + _P9_REVIEW)
