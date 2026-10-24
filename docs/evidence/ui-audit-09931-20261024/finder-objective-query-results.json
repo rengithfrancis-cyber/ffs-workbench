@@ -1,0 +1,576 @@
+{
+  "baseline": "e374af9154a0f992927b7959a21456dc32836af6",
+  "facts": {
+    "component": "ring_stiffened_cylinder",
+    "objective": "remaining_life"
+  },
+  "queries": {
+    "": {
+      "version": "1.0.0",
+      "guide_version": "1.3.0",
+      "query": "",
+      "facts": {
+        "component": "ring_stiffened_cylinder",
+        "objective": "remaining_life"
+      },
+      "exact": false,
+      "suggestions": [],
+      "conflicts": [],
+      "questions": [
+        {
+          "facet": "crack",
+          "question": "Does the crack break one surface, go through the wall, sit below the surface, or start at a nozzle corner?",
+          "routes": 2
+        },
+        {
+          "facet": "loading",
+          "question": "How will the stress at the crack be given: internal pressure, membrane and bending stress, a through-wall stress distribution, or net-section force and moment?",
+          "routes": 2
+        }
+      ],
+      "total": 4,
+      "results": [
+        {
+          "id": "route:ring_one:ring-stiffened-cylinder-360-surface-crack-at-the-toe-of-one-fillet-weld",
+          "kind": "route",
+          "title": "Ring-stiffened cylinder, 360\u00b0 surface crack at the toe of one fillet weld",
+          "route": "ring_one",
+          "status": "available",
+          "summary": "Solutions: KRCSCCL1 (9B.9.1)",
+          "solutions": [
+            {
+              "code": "KRCSCCL1",
+              "title": "Ring-Stiffened Cylinder \u2013 Surface Crack at the Toe of One Fillet Weld, Circumferential Direction \u2013 360 Degrees, Pressure Loading (KRCSCCL1)",
+              "clause": "9B.9.1"
+            }
+          ],
+          "facts": {
+            "component": [
+              "ring_stiffened_cylinder"
+            ],
+            "crack": [
+              "surface"
+            ],
+            "orientation": [
+              "circumferential",
+              "longitudinal"
+            ],
+            "extent": [
+              "finite",
+              "full"
+            ],
+            "surface": [
+              "inside",
+              "outside"
+            ],
+            "loading": [
+              "membrane_bending",
+              "pressure"
+            ]
+          },
+          "relevant": [
+            "component",
+            "crack",
+            "loading"
+          ],
+          "objective": [
+            "assessment",
+            "remaining_life",
+            "fatigue_growth"
+          ],
+          "sources": [
+            {
+              "id": "solution:KRCSCCL1",
+              "source_id": "KRCSCCL1",
+              "title": "Ring-Stiffened Cylinder \u2013 Surface Crack at the Toe of One Fillet Weld, Circumferential Direction \u2013 360 Degrees, Pressure Loading (KRCSCCL1)",
+              "pdf_pages": [
+                559
+              ],
+              "implementation_status": "implemented_pending_review",
+              "qualification_status": "not_qualified"
+            },
+            {
+              "id": "solution:RRCSCCL1",
+              "source_id": "RRCSCCL1",
+              "title": "Ring-Stiffened Cylinder \u2013 Internal Ring, Surface Crack at the Toe of One Fillet Weld, Circumferential Direction \u2013 360 Degrees, Pressure Loading (RRCSCCL1)",
+              "pdf_pages": [
+                797
+              ],
+              "implementation_status": "implemented_pending_review",
+              "qualification_status": "not_qualified"
+            },
+            {
+              "id": "clause:9B.9.1",
+              "source_id": "9B.9.1",
+              "title": "Ring-Stiffened Cylinder \u2013 Surface Crack at the Toe of One Fillet Weld, Circumferential Direction \u2013 360 Degrees, Pressure Loading (KRCSCCL1)",
+              "pdf_pages": [
+                559
+              ],
+              "implementation_status": "implemented_pending_review",
+              "qualification_status": "not_qualified"
+            }
+          ],
+          "listed_at": {},
+          "required": [
+            "Stress input: membrane and bending stress, internal pressure."
+          ],
+          "exclusions": [],
+          "destination": {
+            "action": "start",
+            "declaration": {
+              "component": "ring_stiffened_cylinder",
+              "crack": "surface",
+              "orientation": "longitudinal",
+              "extent": "finite",
+              "surface": "inside",
+              "loading": "pressure",
+              "joint": "none",
+              "attachment": null,
+              "shell": null,
+              "nozzle_position": "G"
+            },
+            "route": "ring_one",
+            "confirm": [
+              "crack",
+              "loading",
+              "joint"
+            ]
+          },
+          "score": 1.0,
+          "missing": [
+            {
+              "facet": "crack",
+              "question": "Does the crack break one surface, go through the wall, sit below the surface, or start at a nozzle corner?"
+            },
+            {
+              "facet": "loading",
+              "question": "How will the stress at the crack be given: internal pressure, membrane and bending stress, a through-wall stress distribution, or net-section force and moment?"
+            }
+          ],
+          "label": "needs",
+          "label_text": "Needs information"
+        },
+        {
+          "id": "route:ring_both:ring-stiffened-cylinder-360-surface-crack-at-the-toes-of-both-fillet-welds",
+          "kind": "route",
+          "title": "Ring-stiffened cylinder, 360\u00b0 surface crack at the toes of both fillet welds",
+          "route": "ring_both",
+          "status": "available",
+          "summary": "Solutions: KRCSCCL2 (9B.9.2)",
+          "solutions": [
+            {
+              "code": "KRCSCCL2",
+              "title": "Ring-Stiffened Cylinder \u2013 Surface Crack at the Toe of Both Fillet Welds, Circumferential Direction \u2013 360 Degrees, Pressure Loading (KRCSCCL2)",
+              "clause": "9B.9.2"
+            }
+          ],
+          "facts": {
+            "component": [
+              "ring_stiffened_cylinder"
+            ],
+            "crack": [
+              "surface"
+            ],
+            "orientation": [
+              "circumferential",
+              "longitudinal"
+            ],
+            "extent": [
+              "finite",
+              "full"
+            ],
+            "surface": [
+              "inside",
+              "outside"
+            ],
+            "loading": [
+              "membrane_bending",
+              "pressure"
+            ]
+          },
+          "relevant": [
+            "component",
+            "crack",
+            "loading"
+          ],
+          "objective": [
+            "assessment",
+            "remaining_life",
+            "fatigue_growth"
+          ],
+          "sources": [
+            {
+              "id": "solution:KRCSCCL2",
+              "source_id": "KRCSCCL2",
+              "title": "Ring-Stiffened Cylinder \u2013 Surface Crack at the Toe of Both Fillet Welds, Circumferential Direction \u2013 360 Degrees, Pressure Loading (KRCSCCL2)",
+              "pdf_pages": [
+                560
+              ],
+              "implementation_status": "implemented_pending_review",
+              "qualification_status": "not_qualified"
+            },
+            {
+              "id": "solution:RRCSCCL2",
+              "source_id": "RRCSCCL2",
+              "title": "Ring-Stiffened Cylinder \u2013 Internal Ring, Surface Crack at the Toe of Both Fillet Welds, Circumferential Direction \u2013 360 Degrees, Pressure Loading (RRCSCCL2)",
+              "pdf_pages": [
+                797
+              ],
+              "implementation_status": "implemented_pending_review",
+              "qualification_status": "not_qualified"
+            },
+            {
+              "id": "clause:9B.9.2",
+              "source_id": "9B.9.2",
+              "title": "Ring-Stiffened Cylinder \u2013 Surface Crack at the Toe of Both Fillet Welds, Circumferential Direction \u2013 360 Degrees, Pressure Loading (KRCSCCL2)",
+              "pdf_pages": [
+                560
+              ],
+              "implementation_status": "implemented_pending_review",
+              "qualification_status": "not_qualified"
+            }
+          ],
+          "listed_at": {},
+          "required": [
+            "Stress input: membrane and bending stress, internal pressure."
+          ],
+          "exclusions": [],
+          "destination": {
+            "action": "start",
+            "declaration": {
+              "component": "ring_stiffened_cylinder",
+              "crack": "surface",
+              "orientation": "longitudinal",
+              "extent": "finite",
+              "surface": "inside",
+              "loading": "pressure",
+              "joint": "none",
+              "attachment": null,
+              "shell": null,
+              "nozzle_position": "G"
+            },
+            "route": "ring_both",
+            "confirm": [
+              "crack",
+              "loading",
+              "joint"
+            ]
+          },
+          "score": 1.0,
+          "missing": [
+            {
+              "facet": "crack",
+              "question": "Does the crack break one surface, go through the wall, sit below the surface, or start at a nozzle corner?"
+            },
+            {
+              "facet": "loading",
+              "question": "How will the stress at the crack be given: internal pressure, membrane and bending stress, a through-wall stress distribution, or net-section force and moment?"
+            }
+          ],
+          "label": "needs",
+          "label_text": "Needs information"
+        },
+        {
+          "id": "restriction:through-wall-growth",
+          "kind": "restriction",
+          "title": "Remaining life or fatigue growth of a through-wall crack",
+          "status": "unsupported",
+          "summary": "The remaining-life and fatigue-growth workflows grow a surface, embedded or corner crack; a through-wall crack is the 9.5.2 leak-before-break case. No remaining-life result is offered for a through-wall crack.",
+          "facts": {
+            "crack": [
+              "through_wall"
+            ]
+          },
+          "relevant": [],
+          "objective": [
+            "remaining_life",
+            "fatigue_growth"
+          ],
+          "sources": [
+            {
+              "id": "clause:9.5.1",
+              "source_id": "9.5.1",
+              "title": "Subcritical Crack Growth",
+              "pdf_pages": [
+                475
+              ],
+              "implementation_status": "reference_only",
+              "qualification_status": "not_qualified"
+            },
+            {
+              "id": "clause:9.5.2",
+              "source_id": "9.5.2",
+              "title": "Leak-Before-Break Analysis",
+              "pdf_pages": [
+                477
+              ],
+              "implementation_status": "implemented_pending_review",
+              "qualification_status": "not_qualified"
+            }
+          ],
+          "required": [],
+          "exclusions": [
+            "The remaining-life and fatigue-growth workflows grow a surface, embedded or corner crack; a through-wall crack is the 9.5.2 leak-before-break case. No remaining-life result is offered for a through-wall crack."
+          ],
+          "alternatives": [
+            {
+              "id": "tool:lbb",
+              "title": "Leak-before-break \u00b7 9.5.2",
+              "destination": {
+                "action": "tool",
+                "tab": "lbb",
+                "needs_assessment": false
+              }
+            },
+            {
+              "id": "tool:coa",
+              "title": "Crack opening area \u00b7 9E",
+              "destination": {
+                "action": "tool",
+                "tab": "coa",
+                "needs_assessment": false
+              }
+            }
+          ],
+          "destination": {
+            "action": "none"
+          },
+          "score": 1.0,
+          "missing": [],
+          "label": "unsupported",
+          "label_text": "Unsupported combination"
+        },
+        {
+          "id": "tool:remaining",
+          "kind": "tool",
+          "title": "Remaining life \u00b7 9.5.1",
+          "status": "tool_only",
+          "summary": "The 9.5.1.2 remaining-life procedure on the open assessment: the growth mechanism, the limiting flaw size and the remaining time or cycles.",
+          "facts": {
+            "crack": [
+              "surface",
+              "embedded",
+              "corner"
+            ]
+          },
+          "relevant": [],
+          "objective": [
+            "remaining_life"
+          ],
+          "sources": [
+            {
+              "id": "clause:9.5.1",
+              "source_id": "9.5.1",
+              "title": "Subcritical Crack Growth",
+              "pdf_pages": [
+                475
+              ],
+              "implementation_status": "reference_only",
+              "qualification_status": "not_qualified"
+            },
+            {
+              "id": "clause:9.5.1.2",
+              "source_id": "9.5.1.2",
+              "title": "Evaluation and Analysis Procedures for Components with Growing Cracks",
+              "pdf_pages": [
+                476
+              ],
+              "implementation_status": "implemented_pending_review",
+              "qualification_status": "not_qualified"
+            }
+          ],
+          "required": [
+            "An open assessment of a surface, embedded or corner crack.",
+            "The growth mechanism and its rate data with their source."
+          ],
+          "exclusions": [],
+          "destination": {
+            "action": "tool",
+            "tab": "remaining",
+            "needs_assessment": true
+          },
+          "score": 1.0,
+          "missing": [],
+          "label": "tool",
+          "label_text": "Tool only"
+        }
+      ],
+      "note": "A match is not an applicability check, a calculation or an engineering acceptance; the start dialog, inputs, applicability, calculation and review steps still apply."
+    },
+    "ring": {
+      "version": "1.0.0",
+      "guide_version": "1.3.0",
+      "query": "ring",
+      "facts": {
+        "component": "ring_stiffened_cylinder",
+        "objective": "remaining_life"
+      },
+      "exact": true,
+      "suggestions": [],
+      "conflicts": [],
+      "questions": [
+        {
+          "facet": "crack",
+          "question": "Does the crack break one surface, go through the wall, sit below the surface, or start at a nozzle corner?",
+          "routes": 2
+        },
+        {
+          "facet": "loading",
+          "question": "How will the stress at the crack be given: internal pressure, membrane and bending stress, a through-wall stress distribution, or net-section force and moment?",
+          "routes": 2
+        }
+      ],
+      "total": 0,
+      "results": [],
+      "note": "A match is not an applicability check, a calculation or an engineering acceptance; the start dialog, inputs, applicability, calculation and review steps still apply."
+    },
+    "KRCSCCL1": {
+      "version": "1.0.0",
+      "guide_version": "1.3.0",
+      "query": "KRCSCCL1",
+      "facts": {
+        "component": "ring_stiffened_cylinder",
+        "objective": "remaining_life"
+      },
+      "exact": true,
+      "suggestions": [],
+      "conflicts": [],
+      "questions": [
+        {
+          "facet": "crack",
+          "question": "Does the crack break one surface, go through the wall, sit below the surface, or start at a nozzle corner?",
+          "routes": 1
+        },
+        {
+          "facet": "loading",
+          "question": "How will the stress at the crack be given: internal pressure, membrane and bending stress, a through-wall stress distribution, or net-section force and moment?",
+          "routes": 1
+        }
+      ],
+      "total": 1,
+      "results": [
+        {
+          "id": "route:ring_one:ring-stiffened-cylinder-360-surface-crack-at-the-toe-of-one-fillet-weld",
+          "kind": "route",
+          "title": "Ring-stiffened cylinder, 360\u00b0 surface crack at the toe of one fillet weld",
+          "route": "ring_one",
+          "status": "available",
+          "summary": "Solutions: KRCSCCL1 (9B.9.1)",
+          "solutions": [
+            {
+              "code": "KRCSCCL1",
+              "title": "Ring-Stiffened Cylinder \u2013 Surface Crack at the Toe of One Fillet Weld, Circumferential Direction \u2013 360 Degrees, Pressure Loading (KRCSCCL1)",
+              "clause": "9B.9.1"
+            }
+          ],
+          "facts": {
+            "component": [
+              "ring_stiffened_cylinder"
+            ],
+            "crack": [
+              "surface"
+            ],
+            "orientation": [
+              "circumferential",
+              "longitudinal"
+            ],
+            "extent": [
+              "finite",
+              "full"
+            ],
+            "surface": [
+              "inside",
+              "outside"
+            ],
+            "loading": [
+              "membrane_bending",
+              "pressure"
+            ]
+          },
+          "relevant": [
+            "component",
+            "crack",
+            "loading"
+          ],
+          "objective": [
+            "assessment",
+            "remaining_life",
+            "fatigue_growth"
+          ],
+          "sources": [
+            {
+              "id": "solution:KRCSCCL1",
+              "source_id": "KRCSCCL1",
+              "title": "Ring-Stiffened Cylinder \u2013 Surface Crack at the Toe of One Fillet Weld, Circumferential Direction \u2013 360 Degrees, Pressure Loading (KRCSCCL1)",
+              "pdf_pages": [
+                559
+              ],
+              "implementation_status": "implemented_pending_review",
+              "qualification_status": "not_qualified"
+            },
+            {
+              "id": "solution:RRCSCCL1",
+              "source_id": "RRCSCCL1",
+              "title": "Ring-Stiffened Cylinder \u2013 Internal Ring, Surface Crack at the Toe of One Fillet Weld, Circumferential Direction \u2013 360 Degrees, Pressure Loading (RRCSCCL1)",
+              "pdf_pages": [
+                797
+              ],
+              "implementation_status": "implemented_pending_review",
+              "qualification_status": "not_qualified"
+            },
+            {
+              "id": "clause:9B.9.1",
+              "source_id": "9B.9.1",
+              "title": "Ring-Stiffened Cylinder \u2013 Surface Crack at the Toe of One Fillet Weld, Circumferential Direction \u2013 360 Degrees, Pressure Loading (KRCSCCL1)",
+              "pdf_pages": [
+                559
+              ],
+              "implementation_status": "implemented_pending_review",
+              "qualification_status": "not_qualified"
+            }
+          ],
+          "listed_at": {},
+          "required": [
+            "Stress input: membrane and bending stress, internal pressure."
+          ],
+          "exclusions": [],
+          "destination": {
+            "action": "start",
+            "declaration": {
+              "component": "ring_stiffened_cylinder",
+              "crack": "surface",
+              "orientation": "longitudinal",
+              "extent": "finite",
+              "surface": "inside",
+              "loading": "pressure",
+              "joint": "none",
+              "attachment": null,
+              "shell": null,
+              "nozzle_position": "G"
+            },
+            "route": "ring_one",
+            "confirm": [
+              "crack",
+              "loading",
+              "joint"
+            ]
+          },
+          "score": 100.0,
+          "missing": [
+            {
+              "facet": "crack",
+              "question": "Does the crack break one surface, go through the wall, sit below the surface, or start at a nozzle corner?"
+            },
+            {
+              "facet": "loading",
+              "question": "How will the stress at the crack be given: internal pressure, membrane and bending stress, a through-wall stress distribution, or net-section force and moment?"
+            }
+          ],
+          "label": "needs",
+          "label_text": "Needs information"
+        }
+      ],
+      "note": "A match is not an applicability check, a calculation or an engineering acceptance; the start dialog, inputs, applicability, calculation and review steps still apply."
+    }
+  }
+}

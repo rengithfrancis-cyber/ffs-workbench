@@ -1,0 +1,784 @@
+{
+  "schema": "ui-audit-evidence/1.0",
+  "created_utc": "2026-10-24T18:27:43.305959+00:00",
+  "review_date": "2026-10-24",
+  "review_owner": "Codex",
+  "implementation_owner": "Claude",
+  "independent_review_scope": "Frozen unchanged revision; no application implementation edits made by this review.",
+  "baseline": {
+    "revision": "e374af9154a0f992927b7959a21456dc32836af6",
+    "application": "0.99.31",
+    "engine": "0.61.0",
+    "schema_version": 13,
+    "inventory": "2.0.28",
+    "workspace": ".work/ui-audit-20261024-u02oevvp",
+    "snapshot": ".work/ui-audit-20261024-u02oevvp/snapshot",
+    "archive": {
+      "path": ".work/ui-audit-20261024-u02oevvp/baseline.tar",
+      "bytes": 24709120,
+      "sha256": "09499ce379f9f69fbd3770fe55729bd362253b419e89b4c1e244e8dbd396666a"
+    },
+    "excluded": "Concurrent uncommitted 0.99.32 errata implementation and subsequent live changes."
+  },
+  "scope": {
+    "reviewers": 3,
+    "guide_evaluations": 3712,
+    "core_guide_evaluations": 1280,
+    "nozzle_guide_evaluations": 1920,
+    "tee_guide_evaluations": 512,
+    "workspace_views": 31,
+    "visible_select_instances_across_views": 179,
+    "public_source_reproductions": 9,
+    "guided_samples": 55,
+    "sample_groups": 11,
+    "private_templates_read": false,
+    "production_database_opened": false,
+    "confirmed_findings": 26,
+    "P1": 9,
+    "P2": 17,
+    "additional_recommendations": 2
+  },
+  "execution": {
+    "browser_runs": [
+      {
+        "name": "browser-evidence-initial",
+        "stats": {
+          "startTime": "2026-10-24T18:17:03.191Z",
+          "duration": 89231.726,
+          "expected": 7,
+          "skipped": 0,
+          "unexpected": 2,
+          "flaky": 0
+        }
+      },
+      {
+        "name": "browser-evidence-second",
+        "stats": {
+          "startTime": "2026-10-24T18:19:31.116Z",
+          "duration": 33903.954,
+          "expected": 11,
+          "skipped": 0,
+          "unexpected": 1,
+          "flaky": 0
+        }
+      },
+      {
+        "name": "browser-targeted-initial",
+        "stats": {
+          "startTime": "2026-10-24T18:20:47.027Z",
+          "duration": 19299.029,
+          "expected": 3,
+          "skipped": 0,
+          "unexpected": 1,
+          "flaky": 0
+        }
+      },
+      {
+        "name": "browser-finder-final",
+        "stats": {
+          "startTime": "2026-10-24T18:21:36.558Z",
+          "duration": 3622.0460000000003,
+          "expected": 1,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        }
+      }
+    ],
+    "distinct_browser_probes_completed": 15,
+    "completed_probe_titles": [
+      "UI surface inventory and desktop/narrow navigation",
+      "US to SI leaves extra load-case pressures and flow-stress tensile strength unchanged",
+      "US to SI leaves material modulus and Charpy energy numerically unchanged",
+      "disabled semantics are erased on read-only example datasheet selectors",
+      "finder advertises remaining life for ring route whose engine refuses growth",
+      "generic FAD re-enable shows automatic interaction but stores published example mode",
+      "generic property preset exposes a button that throws",
+      "hole route leaks into subsequently selected published example",
+      "incompatible FAD cutoff and Eq9.23 remain selectable until run rejection",
+      "outside reproduction still offers save as template although server refuses it",
+      "plate assessment exposes a cylinder-only component add-on and generic load-case inputs",
+      "ring guide permits longitudinal outside finite flaw and does not offer tee-fillet joint",
+      "sample geometry autofill copies US dimensions into a user-selected SI assessment",
+      "template reapplication overrides the revised description and chosen plate route",
+      "template retrieval failure is displayed as zero saved despite existing server record"
+    ],
+    "meaning": "Defect assertions passed when observed anomaly reproduced. Union of targeted runs, not a single clean full-suite run.",
+    "existing_targeted_browser_tests": {
+      "passed": 3,
+      "duration_seconds_approximately": 5.9,
+      "files": [
+        "tests/browser/input-relevance.spec.cjs",
+        "tests/browser/pe-comments-09931.spec.cjs"
+      ],
+      "command": "FFS_PYTHON=/usr/local/bin/python3 node '/Users/Jackie/Documents/ASME software/node_modules/@playwright/test/cli.js' test --config playwright.config.cjs --output ../browser-smoke-authorized --reporter=list tests/browser/input-relevance.spec.cjs tests/browser/pe-comments-09931.spec.cjs",
+      "cwd": ".work/ui-audit-20261024-u02oevvp/snapshot",
+      "result_evidence": "Observed tool command exit 0 and 3 passed output; original console output not separately saved as a log."
+    },
+    "audit_browser_command": "FFS_PYTHON=/usr/local/bin/python3 node '/Users/Jackie/Documents/ASME software/node_modules/@playwright/test/cli.js' test --config browser.config.cjs",
+    "audit_browser_cwd": ".work/ui-audit-20261024-u02oevvp",
+    "environment": "Installed system Python /usr/local/bin/python3; FastAPI 0.115.12, uvicorn 0.34.3, Pydantic 2.11.5; repository Playwright Chromium. Approved escalation for localhost. Isolated fixture storage.",
+    "initial_environment_failures": [
+      "Repository .venv lacked uvicorn.",
+      "Sandbox blocked localhost before approved browser execution."
+    ],
+    "numeric_runtime": "/usr/local/bin/python3 -B; model/engine imports only, no backend.app import",
+    "javascript_runtime": "node; actual extracted handlers executed with stubbed DOM/API context; distinguished from separate browser execution.",
+    "independent_corroboration": [
+      "Material unit invariance failures with valid isolated full-engine requests",
+      "Flow-stress cutoff unit failure",
+      "Plate load override vs actual driving-stress comparison",
+      "Plate cylinder-component computation from neutral geometry",
+      "Ring pressure-only SIF offered for membrane/bending declaration"
+    ]
+  },
+  "sources": [
+    {
+      "path": "API 579-ASME-FFS-1_2021.pdf",
+      "bytes": 37755195,
+      "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
+      "status": "supplied committee-use copy; issued-publication status unverified",
+      "pages": 1478,
+      "ui_audit_pages": {
+        "visual": [
+          542,
+          559
+        ],
+        "text": [
+          547,
+          560
+        ]
+      },
+      "qualification": "Critical applicability checks only; no whole-code compliance claim."
+    },
+    {
+      "path": "API_579-2_ASME_PTB-14_2023.pdf",
+      "bytes": 16323044,
+      "sha256": "4fc450d2214038a00f3bffd9477a77598911cbb87d48df60e6d100676fed9d63",
+      "status": "supplied committee-use copy",
+      "use": "Earlier partial-completion/source and example provenance context; not a new whole-publication review."
+    },
+    {
+      "path": ".work/partial-scope-20261024/R023879.pdf",
+      "bytes": 11661161,
+      "sha256": "c157363b903ac77e78ae6e276aa2ec5fa54c96dac0c038d265eaa425964ee873",
+      "status": "official ASME 2023 errata; downloaded during preceding partial-scope work",
+      "listing": "https://cstools.asme.org/csconnect/CommitteePages.cfm?Committee=N10000030&CommitteeErrata=yes",
+      "record": "23-879",
+      "posted": "2023-07-20",
+      "use": "Separate 0.99.32 errata work in flight; not included in frozen UI baseline."
+    }
+  ],
+  "known_limits": [
+    "No complete application regression suite.",
+    "No exhaustive calculation qualification or full API579/ASME applicability certification.",
+    "No private template contents or production records inspected.",
+    "No Safari/Firefox run or new print/PDF report layout audit.",
+    "Sample guidance state transition UI-024 was source-inspected, not separately browser-executed.",
+    "Original defect scripts retain original harness paths and assert old behavior; see README before rerunning.",
+    "EDR-A02 source interpretation and issued-source status remain unresolved; preceding partial implementation roadmap is separate."
+  ],
+  "documents": [
+    {
+      "path": "docs/CODEX_UI_APPLICABILITY_REVIEW_09931.md",
+      "bytes": 22037,
+      "sha256": "68cf82c8cfeba91f2c70f9468aa6855d0c1af2ce0099f0f3d7022011f6207140"
+    },
+    {
+      "path": "docs/CLAUDE_UI_REMEDIATION_PLAN.md",
+      "bytes": 19691,
+      "sha256": "0cb886d4a4e977a847a41be092041678864a0e9e49ae122fc7dfbe1b2e40727d"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/README.md",
+      "bytes": 7202,
+      "sha256": "9a72b4b16f93edfd7f44a4394f0b86961119d46255def6e539f10517aa745b79"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/applicability-findings.json",
+      "bytes": 3788,
+      "sha256": "f0500415b0c980ea39b0f4cbb1115757b447641989bb2061139aa81c888881e5"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/applicability-probe.py",
+      "bytes": 6849,
+      "sha256": "5b173deecd905be4fba98d02979aea3e7d611183322c1fa22ce36ddf4662c39d"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/applicability-results.json",
+      "bytes": 2087664,
+      "sha256": "36e7245978972dee707e3ee63326180eff50c34138df514b9f17ad7313621032"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/applicability-review.md",
+      "bytes": 12892,
+      "sha256": "f4f1e88bb76c945837031922ed1d7ff7c8b50e44569f26ddb9a2c0fceacf982f"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-config-final.cjs",
+      "bytes": 505,
+      "sha256": "67c12ee1e1c5996a8cdac336e865db294e4abb3b0b7d0e54eccffadae4e393d6"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/disabled-semantics-are-erased-on-read-only-example-datasheet-selectors/observed-errors.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/disabled-semantics-are-erased-on-read-only-example-datasheet-selectors/provenance.json",
+      "bytes": 224,
+      "sha256": "547bbd6c739742f16fc6666240f533cce87e2ba0c32b578064ad559b9d1f8c18"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/disabled-semantics-are-erased-on-read-only-example-datasheet-selectors/readonly-enabled-selects-screen.png",
+      "bytes": 525970,
+      "sha256": "1eca0cdeed27ebaffb94587fabee1caaeb7da89d20a02827c40145f415ca767f"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/disabled-semantics-are-erased-on-read-only-example-datasheet-selectors/readonly-enabled-selects.json",
+      "bytes": 1262,
+      "sha256": "f05af5a08ab4031f681d3c39afd92f3e2021098ec9c3c50585e85086eef38e3f"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/finder-advertises-remaining-life-for-ring-route-whose-engine-refuses-growth/finder-ordinary-word-collision-screen.png",
+      "bytes": 1112803,
+      "sha256": "31cfb0395e778cc3f52c047ed2b446be903a1ea32f6a1868b9bd1813fb6126f0"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/finder-advertises-remaining-life-for-ring-route-whose-engine-refuses-growth/finder-ordinary-word-collision.json",
+      "bytes": 96,
+      "sha256": "a17909035df3fe73d638ec7cbd13d3be4055baa79e5d3191a8bb530abf24efdc"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/finder-advertises-remaining-life-for-ring-route-whose-engine-refuses-growth/finder-ring-life-screen.png",
+      "bytes": 1117252,
+      "sha256": "ae0bcf08f44b74995910ce28de9ab22d6a3d69c6d012ffbb115a20aa32af398d"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/finder-advertises-remaining-life-for-ring-route-whose-engine-refuses-growth/finder-ring-life.json",
+      "bytes": 502,
+      "sha256": "1cdfcfdf98eea4d78347b7401f71a4ea9417bfe1d4e9e910a1631088e0623349"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/finder-advertises-remaining-life-for-ring-route-whose-engine-refuses-growth/observed-errors.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/finder-advertises-remaining-life-for-ring-route-whose-engine-refuses-growth/provenance.json",
+      "bytes": 225,
+      "sha256": "ff5bb4e5b9020766137a6d01d0ba5cc34de53bd37bd13a5b28fb456c75122e4d"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/generic-fad-re-enable-shows-automatic-interaction-but-stores-published-example-mode/generic-fad-toggle-screen.png",
+      "bytes": 384545,
+      "sha256": "bd1ea5600581b9c6cdca22cd0637575c21e956c1ca9e7d9cbdf6f0aded2252d4"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/generic-fad-re-enable-shows-automatic-interaction-but-stores-published-example-mode/generic-fad-toggle.json",
+      "bytes": 2575,
+      "sha256": "34321b290d2755adf7857301b50f31624f584162dcb45c25436d137fa03978fe"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/generic-fad-re-enable-shows-automatic-interaction-but-stores-published-example-mode/observed-errors.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/generic-fad-re-enable-shows-automatic-interaction-but-stores-published-example-mode/provenance.json",
+      "bytes": 236,
+      "sha256": "f6a35fa544e20e73de78a1f0a7a94594386928bd541f7f56d4a86402d1aae3d8"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/generic-property-preset-exposes-a-button-that-throws/generic-preset-screen.png",
+      "bytes": 351212,
+      "sha256": "f5c317c00a924a76cfba29bb54b08734a993a153231c0d4d70c635f46477c3b1"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/generic-property-preset-exposes-a-button-that-throws/generic-preset.json",
+      "bytes": 104,
+      "sha256": "2761690c25223cdb99a8b81e54eb7fabb62c414e151f648c83c7d75d03f18147"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/generic-property-preset-exposes-a-button-that-throws/observed-errors.json",
+      "bytes": 64,
+      "sha256": "4111dcae58ece9a047debb613b078a6e96b04b0c351991dab5e60c2251e4c956"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/generic-property-preset-exposes-a-button-that-throws/provenance.json",
+      "bytes": 205,
+      "sha256": "8f65640fbd72f8fe5ada5e75271f6e561dfc2289c79483b0e43a64a28bc504ac"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/hole-route-leaks-into-subsequently-selected-published-example/hole-leak-screen.png",
+      "bytes": 856147,
+      "sha256": "7eba7d8b9aaa00371d833235289a5b85aa76a1d5876248b70a143658c281153d"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/hole-route-leaks-into-subsequently-selected-published-example/hole-leak.json",
+      "bytes": 3688,
+      "sha256": "2e62abd4a085725f255b7ed714585b5d2598d4c77caa3822303e0f47abe76ca4"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/hole-route-leaks-into-subsequently-selected-published-example/observed-errors.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/hole-route-leaks-into-subsequently-selected-published-example/provenance.json",
+      "bytes": 214,
+      "sha256": "1a9ecbf331a299b959483cd2ccaee65ff22e90ec958d5a0036f113ffcd064304"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/incompatible-fad-cutoff-and-eq9-23-remain-selectable-until-run-rejection/incompatible-fad-screen.png",
+      "bytes": 510307,
+      "sha256": "3e5df253686a5e5c9200d3e0dd07f89b5e71772600f3994aee06b3c2dd751e92"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/incompatible-fad-cutoff-and-eq9-23-remain-selectable-until-run-rejection/incompatible-fad.json",
+      "bytes": 244,
+      "sha256": "ae3ae7ae08f630b540e7b365128413bb51a9f3b23efd573f9c12183557e73f32"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/incompatible-fad-cutoff-and-eq9-23-remain-selectable-until-run-rejection/observed-errors.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/incompatible-fad-cutoff-and-eq9-23-remain-selectable-until-run-rejection/provenance.json",
+      "bytes": 225,
+      "sha256": "83f3f53dbda1b7ba1d6c2509377fe806b021b642f2a1c08ef9e4ee5eb9159548"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/outside-reproduction-still-offers-save-as-template-although-server-refuses-it/observed-errors.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/outside-reproduction-still-offers-save-as-template-although-server-refuses-it/outside-template-screen.png",
+      "bytes": 373795,
+      "sha256": "f62d041e171ab059cffd1aeeddd82edc14af49dee2442ab10e6fd8f7edb5bd44"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/outside-reproduction-still-offers-save-as-template-although-server-refuses-it/outside-template.json",
+      "bytes": 155,
+      "sha256": "396f323bb98eef15caaf79a41bca4f11340cc52630e804a67579810c30062e9a"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/outside-reproduction-still-offers-save-as-template-although-server-refuses-it/provenance.json",
+      "bytes": 230,
+      "sha256": "0bde24502ebc145306dd07c70042bd75a26ec26ed662aeb56080dcb8f79b80e8"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/plate-assessment-exposes-a-cylinder-only-component-add-on-and-generic-load-case-inputs/observed-errors.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/plate-assessment-exposes-a-cylinder-only-component-add-on-and-generic-load-case-inputs/plate-unsupported-addons-screen.png",
+      "bytes": 392148,
+      "sha256": "e09648a75f21b15dd09f2ecf00ab00fcbcccc0850dbc11841c8ef901cb8a32df"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/plate-assessment-exposes-a-cylinder-only-component-add-on-and-generic-load-case-inputs/plate-unsupported-addons.json",
+      "bytes": 2043,
+      "sha256": "7fdbedb01a8741ede47e69eed2f2f0045e0093f1c820c1ec599892464d5af094"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/plate-assessment-exposes-a-cylinder-only-component-add-on-and-generic-load-case-inputs/provenance.json",
+      "bytes": 240,
+      "sha256": "253ddfdfb1343a5145fad3caef2dd7e864a070e2bee3a32f51e0b9b4f39a360e"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/ring-guide-permits-longitudinal-outside-finite-flaw-and-does-not-offer-tee-fillet-joint/observed-errors.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/ring-guide-permits-longitudinal-outside-finite-flaw-and-does-not-offer-tee-fillet-joint/provenance.json",
+      "bytes": 240,
+      "sha256": "3f374fb94a400ae69d09da0f7529493d74794a9455b96b2e0d036f05ad4f8ab1"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/ring-guide-permits-longitudinal-outside-finite-flaw-and-does-not-offer-tee-fillet-joint/ring-invalid-choice-screen.png",
+      "bytes": 1142923,
+      "sha256": "92aa1c0a3d54f7be7e873d10b36b94046f6481b6a542187a409ef5464d413a03"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/ring-guide-permits-longitudinal-outside-finite-flaw-and-does-not-offer-tee-fillet-joint/ring-invalid-choice.json",
+      "bytes": 1744,
+      "sha256": "edfaa61f610e337c8a44dd5dd71e659034b5581134e53b873a5a75d5e2b99618"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/sample-geometry-autofill-copies-us-dimensions-into-a-user-selected-si-assessment/observed-errors.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/sample-geometry-autofill-copies-us-dimensions-into-a-user-selected-si-assessment/provenance.json",
+      "bytes": 233,
+      "sha256": "d4d9a6b8e42960c980b4004c558b47ceffd33d3ebabf3af7885d9946684f1c9e"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/sample-geometry-autofill-copies-us-dimensions-into-a-user-selected-si-assessment/sample-unit-mismatch-screen.png",
+      "bytes": 517389,
+      "sha256": "761c0c72bd143bd7f92cf5bb0201b1a28f657fe5caa0ae30fe7dfa5db06c561a"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/sample-geometry-autofill-copies-us-dimensions-into-a-user-selected-si-assessment/sample-unit-mismatch.json",
+      "bytes": 55,
+      "sha256": "8bcadeeeede5524b384c520074e2c594dd9615263aa081e627351f8f817ca87d"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/template-reapplication-overrides-the-revised-description-and-chosen-plate-route/observed-errors.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/template-reapplication-overrides-the-revised-description-and-chosen-plate-route/provenance.json",
+      "bytes": 232,
+      "sha256": "48777e8e2d845866d9fee26cd43761d5de35ce890f589a2f2ab565a23cca95d4"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/template-reapplication-overrides-the-revised-description-and-chosen-plate-route/template-override-screen.png",
+      "bytes": 468096,
+      "sha256": "1d4ce67e41f5334b3e8225370bf34f3b733f0f9c3f29a6b1828a741bb6951bae"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/template-reapplication-overrides-the-revised-description-and-chosen-plate-route/template-override.json",
+      "bytes": 2957,
+      "sha256": "8ed6d864fe1bab7726c490950d6c0fde6054ecdadc1191b49642ff765ea95323"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/template-retrieval-failure-is-displayed-as-zero-saved-despite-existing-server-record/observed-errors.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/template-retrieval-failure-is-displayed-as-zero-saved-despite-existing-server-record/provenance.json",
+      "bytes": 238,
+      "sha256": "b42659a70bd48c6b3b910499e07c9acc8b9afab11011b0ec0a9d087c7f318b9d"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/template-retrieval-failure-is-displayed-as-zero-saved-despite-existing-server-record/template-fetch-failure-screen.png",
+      "bytes": 1114673,
+      "sha256": "39978c6562e75aa8c536e7e2a4c492c08f2161e8a99f18c740b39a0a8681cd12"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/template-retrieval-failure-is-displayed-as-zero-saved-despite-existing-server-record/template-fetch-failure.json",
+      "bytes": 203,
+      "sha256": "e5960f3c6337f0ad061528f5ef73a44fa3abdb62544a25fffe6663d7ca24c263"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/ui-surface-inventory-and-desktop-narrow-navigation/all-visible-assessment-surfaces.json",
+      "bytes": 215415,
+      "sha256": "bf04b27661949f84edbda334cff9474a67d825ed536ccd45a5d994662b9dbc1b"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/ui-surface-inventory-and-desktop-narrow-navigation/home-desktop-screen.png",
+      "bytes": 1114673,
+      "sha256": "39978c6562e75aa8c536e7e2a4c492c08f2161e8a99f18c740b39a0a8681cd12"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/ui-surface-inventory-and-desktop-narrow-navigation/home-desktop.json",
+      "bytes": 14027,
+      "sha256": "a04a8550bc5421c19f633bb00a088a70b234e6b50f6033d226e902cddd326b5e"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/ui-surface-inventory-and-desktop-narrow-navigation/home-narrow-screen.png",
+      "bytes": 906776,
+      "sha256": "464f5817c3aa8a1472c899078df520a67bb019a48712cb3380e395ad05d1308c"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/ui-surface-inventory-and-desktop-narrow-navigation/home-narrow.json",
+      "bytes": 43,
+      "sha256": "6ce59764edacbb5d71e86985868a3ee2df04633d78d6bf2d835b5174347bf030"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/ui-surface-inventory-and-desktop-narrow-navigation/observed-errors.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/ui-surface-inventory-and-desktop-narrow-navigation/provenance.json",
+      "bytes": 203,
+      "sha256": "482808002ac62a15d27eb3e63bb814af431aecb9c8c7bf4fa8957b5611513299"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/us-to-si-leaves-extra-load-case-pressures-and-flow-stress-tensile-strength-unchanged/cutoff-units-screen.png",
+      "bytes": 494838,
+      "sha256": "2c96b37cda3cbd7dfad577294dd58a8e580a1556aaf55fd7074f68980f14dbcf"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/us-to-si-leaves-extra-load-case-pressures-and-flow-stress-tensile-strength-unchanged/cutoff-units.json",
+      "bytes": 24,
+      "sha256": "a032d536ede874f34283943870b9c1b693e71e510ad2dbef73483405b6e0f84f"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/us-to-si-leaves-extra-load-case-pressures-and-flow-stress-tensile-strength-unchanged/load-case-units-screen.png",
+      "bytes": 435027,
+      "sha256": "a3ce8b0514561d155c47fb04a5c1c22bb534c33edf1a850c01770927a30a8eef"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/us-to-si-leaves-extra-load-case-pressures-and-flow-stress-tensile-strength-unchanged/load-case-units.json",
+      "bytes": 23,
+      "sha256": "162490c6fe26a9e0d81f03f186d8c967b680f9de852454b993664bb0ba3b79ba"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/us-to-si-leaves-extra-load-case-pressures-and-flow-stress-tensile-strength-unchanged/observed-errors.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/us-to-si-leaves-extra-load-case-pressures-and-flow-stress-tensile-strength-unchanged/provenance.json",
+      "bytes": 237,
+      "sha256": "54b358b5dea7c8eabdb490286a137a0758a75e05e6c4458d8dd6516a045711dd"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/us-to-si-leaves-material-modulus-and-charpy-energy-numerically-unchanged/material-units-screen.png",
+      "bytes": 360437,
+      "sha256": "87c13ee49b23f969f70a3c26433dca12f77d323f7f46693f19ecf8771e0c2cf3"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/us-to-si-leaves-material-modulus-and-charpy-energy-numerically-unchanged/material-units.json",
+      "bytes": 4713,
+      "sha256": "b906ad870800bbd079915f2e8a057644df270efe5f4c34e67eba65ed6034672f"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/us-to-si-leaves-material-modulus-and-charpy-energy-numerically-unchanged/observed-errors.json",
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-details/us-to-si-leaves-material-modulus-and-charpy-energy-numerically-unchanged/provenance.json",
+      "bytes": 225,
+      "sha256": "fc8a39750853c2d9a5cdb9b6cf4407b6c0ee604daa4deb7c1d2113fb62a245e7"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-probes.spec.cjs",
+      "bytes": 16812,
+      "sha256": "21a8dd084b323e1224a2109ea9f913afbef74c938997108437bc11a302974171"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/browser-runs.json",
+      "bytes": 676300,
+      "sha256": "e3afe690eddb78d9e707f89b61e0551803cc4c2702909a35d171057908406ce2"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/catalog-inventory.json",
+      "bytes": 24429,
+      "sha256": "8d10897d3aa821728fbefd8d540c0591017cde4c03e52ca74524ee0756eae718"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/catalog-probe.py",
+      "bytes": 4978,
+      "sha256": "e322f9b80d904092f4cf71ace3def5eeca1a1af74596cd2db9156b313627d6fc"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/controls-numeric-probe.py",
+      "bytes": 5957,
+      "sha256": "d5d633e5d8f024c4718c9392314bfc3cc6c575c54a0b855e846980aeefcca45e"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/controls-numeric-results.json",
+      "bytes": 20922,
+      "sha256": "0b1d3f2084276e5f04c07ded848d33b5f7d3c22a83cfd8110411c4f8f364d576"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/controls-probe.mjs",
+      "bytes": 6481,
+      "sha256": "d415be7b2fd8b9558703a0ecc81cc735f7905a1213e3f9a53a49f668cfd7a6c8"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/controls-review.md",
+      "bytes": 19611,
+      "sha256": "544470aef49cab1fcf64248e577df97e9e96bb51407f91c90f29034d4c77701d"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/controls-ui-results.json",
+      "bytes": 7313,
+      "sha256": "7c0c51da8529f84d61cd7509412b9315fdf41ea5443b6442b1fbd60a2122d4b4"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/finder-objective-query-results.json",
+      "bytes": 20332,
+      "sha256": "be75a411a5d2a34faa9b840a42f4ba2d6b091c0a0e3e83b59321d704aa9bea51"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/findings.json",
+      "bytes": 20480,
+      "sha256": "949a0d77a5fc7b1916bd09026bde4499ec68799ebbf45ef8ffd2ed62c843d67c"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/independent-crosscheck.json",
+      "bytes": 2493,
+      "sha256": "7d8620f36a51d85ae66b9654696fecc47be486f937b2732017764b4eefa78b4a"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/independent-crosscheck.md",
+      "bytes": 6178,
+      "sha256": "ea5bc8a78e2e378c1bdf7c75d323e401986d80fc8589db5c7fd9961c56b174e7"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/independent-crosscheck.py",
+      "bytes": 3434,
+      "sha256": "3a84bdeba53d6d811f918cbe77511121441e778409b1199bf328d4e99844bf99"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/navigation-probe.cjs",
+      "bytes": 5791,
+      "sha256": "993228444c46b9dbb5576d8f1f78ee255dbe97eb521f759d82812b74d30913db"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/navigation-results.json",
+      "bytes": 2487,
+      "sha256": "5f0397480eaffbf06f4cdae6b6c465c4c1f0fa521943dfa72e2a329d6c3bd546"
+    },
+    {
+      "path": "docs/evidence/ui-audit-09931-20261024/navigation-review.md",
+      "bytes": 14744,
+      "sha256": "a351439e799635e33878ad4512f03f128791408f0b2a04fd8700dbbf9a131f77"
+    }
+  ],
+  "original_workspace_outputs": [
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/applicability/FINDINGS.md",
+      "bytes": 12892,
+      "sha256": "f4f1e88bb76c945837031922ed1d7ff7c8b50e44569f26ddb9a2c0fceacf982f"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/applicability/findings.json",
+      "bytes": 3788,
+      "sha256": "f0500415b0c980ea39b0f4cbb1115757b447641989bb2061139aa81c888881e5"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/applicability/probe.json",
+      "bytes": 2087664,
+      "sha256": "36e7245978972dee707e3ee63326180eff50c34138df514b9f17ad7313621032"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/applicability/probe.py",
+      "bytes": 6849,
+      "sha256": "5b173deecd905be4fba98d02979aea3e7d611183322c1fa22ce36ddf4662c39d"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/controls-workflows/FINDINGS.md",
+      "bytes": 19611,
+      "sha256": "544470aef49cab1fcf64248e577df97e9e96bb51407f91c90f29034d4c77701d"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/controls-workflows/numeric.json",
+      "bytes": 20922,
+      "sha256": "0b1d3f2084276e5f04c07ded848d33b5f7d3c22a83cfd8110411c4f8f364d576"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/controls-workflows/probe.json",
+      "bytes": 7313,
+      "sha256": "7c0c51da8529f84d61cd7509412b9315fdf41ea5443b6442b1fbd60a2122d4b4"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/controls-workflows/probe.mjs",
+      "bytes": 6481,
+      "sha256": "d415be7b2fd8b9558703a0ecc81cc735f7905a1213e3f9a53a49f668cfd7a6c8"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/controls-workflows/probe.py",
+      "bytes": 5957,
+      "sha256": "d5d633e5d8f024c4718c9392314bfc3cc6c575c54a0b855e846980aeefcca45e"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/templates-navigation/crosscheck.json",
+      "bytes": 2493,
+      "sha256": "7d8620f36a51d85ae66b9654696fecc47be486f937b2732017764b4eefa78b4a"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/templates-navigation/crosscheck.md",
+      "bytes": 6178,
+      "sha256": "ea5bc8a78e2e378c1bdf7c75d323e401986d80fc8589db5c7fd9961c56b174e7"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/templates-navigation/crosscheck.py",
+      "bytes": 3434,
+      "sha256": "3a84bdeba53d6d811f918cbe77511121441e778409b1199bf328d4e99844bf99"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/templates-navigation/findings.md",
+      "bytes": 14744,
+      "sha256": "a351439e799635e33878ad4512f03f128791408f0b2a04fd8700dbbf9a131f77"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/templates-navigation/inventory.json",
+      "bytes": 24429,
+      "sha256": "8d10897d3aa821728fbefd8d540c0591017cde4c03e52ca74524ee0756eae718"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/templates-navigation/inventory.py",
+      "bytes": 4978,
+      "sha256": "e322f9b80d904092f4cf71ace3def5eeca1a1af74596cd2db9156b313627d6fc"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/templates-navigation/probe-results.json",
+      "bytes": 2487,
+      "sha256": "5f0397480eaffbf06f4cdae6b6c465c4c1f0fa521943dfa72e2a329d6c3bd546"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/templates-navigation/probe.cjs",
+      "bytes": 5791,
+      "sha256": "993228444c46b9dbb5576d8f1f78ee255dbe97eb521f759d82812b74d30913db"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/browser-evidence-initial/results.json",
+      "bytes": 8057344,
+      "sha256": "6c073d9e838185ed4a0c5e240a22cb56438cf6f0eaed215e5b6bbc5753ac82ab"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/browser-evidence-initial/audit-hole-route-leaks-int-03c6c--selected-published-example/trace.zip",
+      "bytes": 1114370,
+      "sha256": "13909c4123131eb8375d00118258169e58f067bf931493e914b8bd658a5ec29e"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/browser-evidence-initial/audit-outside-reproduction-f81f5--although-server-refuses-it/trace.zip",
+      "bytes": 729485,
+      "sha256": "aabaf48a90ea3682089f6692aa47c7a00f5ff4309c10e03c8d508c6faf6b3d91"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/browser-evidence-second/results.json",
+      "bytes": 10912057,
+      "sha256": "ee458e4ff0ecf348730abd2e71d4089c467025db6b85745d71a8b35891773cdf"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/browser-evidence-second/audit-plate-assessment-exp-f645e-nd-generic-load-case-inputs/trace.zip",
+      "bytes": 910957,
+      "sha256": "4be476a9b8dfc963636ac435a1f3b8a0384ccd52cbd057cf69dfe2abe0f8cf91"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/browser-targeted-initial/results.json",
+      "bytes": 2729076,
+      "sha256": "6046427f7591b06d467b0126d3efeda4748432af81dbb30a0e7494ca56e2cfa0"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/browser-targeted-initial/audit-finder-advertises-re-3482c-whose-engine-refuses-growth/trace.zip",
+      "bytes": 801532,
+      "sha256": "031ec267b6efcf44641af506a975874c88a4ca70b743207d1d9204d4816437ae"
+    },
+    {
+      "path": ".work/ui-audit-20261024-u02oevvp/browser-finder-final/results.json",
+      "bytes": 2978224,
+      "sha256": "f5f7da4f9a00b7d1dde0be38284c38455e4abc6f3dd82196307ab4a0283e05af"
+    }
+  ],
+  "packaging_checks": {
+    "status": "passed",
+    "javascript_sources_syntax_checked": 4,
+    "python_sources_compiled_without_execution": 4,
+    "json_files_parsed": 60,
+    "markdown_local_links_verified": 15,
+    "indexed_file_hashes_verified": 121,
+    "finding_ids_and_severity_counts_verified": true,
+    "completed_browser_probe_union_verified": 15,
+    "screenshots_preserved": 18,
+    "note": "Packaging verification only; no new application regression run. Index excludes its own hash."
+  }
+}

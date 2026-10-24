@@ -1,0 +1,6 @@
+{
+  "test": "finder advertises remaining life for ring route whose engine refuses growth",
+  "run": "browser-finder-final",
+  "status": "passed",
+  "meaning": "Observed behavior reproduced; not a product correctness pass."
+}

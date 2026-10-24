@@ -1,0 +1,629 @@
+{
+  "baseline": "e374af9154a0f992927b7959a21456dc32836af6",
+  "numeric": {
+    "test_J": {
+      "before_as_MPa_sqrt_m": 196.16166721178365,
+      "after_UI_units_switch_MPa_sqrt_m": 5645.1866105676145,
+      "ratio": 28.778235273015163,
+      "expected_SI_J": 175.12683524647636,
+      "expected_SI_modulus": 199947.96150188247
+    },
+    "upper_shelf": {
+      "before_as_MPa_sqrt_m": 96.88503335715335,
+      "after_UI_units_switch_MPa_sqrt_m": 958.7885977651962,
+      "ratio": 9.896147676708269
+    },
+    "austenitic": {
+      "before_as_MPa_sqrt_m": 213.24795232442787,
+      "after_UI_units_switch_MPa_sqrt_m": 2572.0389995846904,
+      "ratio": 12.061260009998508
+    },
+    "flow_stress_cutoff": {
+      "before": 1.375,
+      "after_UI_units_switch": 127.40802051393307,
+      "basis": "Figure 9.19 note 2(e): Lr,max = \u03c3f/\u03c3ys with \u03c3f = (\u03c3ys + \u03c3uts)/2 = (275.79 + 70000)/2 at the assessment temperature \u2192 127.408. Basis: probe"
+    }
+  },
+  "unsupported_profile_choices": [
+    {
+      "case": "bar_any",
+      "visible_weld_option": "longitudinal_seam",
+      "backend_error": "Annex 9D gives residual stresses at welded joints; the bar and bolt solutions have no weld joint here. Enter the residual stress as a uniform value with its basis."
+    },
+    {
+      "case": "fillet_seam",
+      "visible_weld_option": "longitudinal_seam",
+      "backend_error": "A crack at a fillet-weld toe takes the 9D.11 tee-joint distribution (main plate 9D.11.1 or stay plate 9D.11.2); select the tee joint."
+    },
+    {
+      "case": "fillet_crack_face_fit",
+      "visible_weld_option": "tee_joint",
+      "backend_error": "KFWSCE1 is a membrane-and-bending solution: fit the 9D.11.1 distribution over the whole thickness (full-thickness fit), not over the crack face."
+    },
+    {
+      "case": "ring_girth",
+      "visible_weld_option": "circumferential_girth",
+      "backend_error": "A 360\u00b0 crack at a ring-stiffener fillet-weld toe takes the 9D.11 tee-joint distribution with the shell as the main plate (EDR-C88); select the tee joint."
+    },
+    {
+      "case": "nozzle_seam",
+      "visible_weld_option": "longitudinal_seam",
+      "backend_error": "A nozzle corner crack takes the 9D.10 corner-joint or piping branch-connection distribution; select one of those."
+    },
+    {
+      "case": "plate_corner",
+      "visible_weld_option": "corner_joint",
+      "backend_error": "The 9D.10 distributions are for nozzle corner joints and branch connections; for a plate select a tee joint (9D.11), a butt weld (9D.9 \u2192 9D.6 for tank courses, 9D.5/9D.6 otherwise) or a repair weld (9D.12)."
+    },
+    {
+      "case": "sphere_cylinder_shell",
+      "visible_weld_option": "circumferential_girth",
+      "backend_error": "Select shell = sphere so the butt-weld clause is read as 9D.7 (circumferential weld) or 9D.8 (meridional seam)."
+    },
+    {
+      "case": "cylinder_tee",
+      "visible_weld_option": "tee_joint",
+      "backend_error": "The 9D.11 tee-joint distribution is for fillet-welded attachments (fillet-weld, ring-stiffener and plate cracks); the cylinder templates take seam, girth, repair and corner-joint profiles."
+    },
+    {
+      "case": "circumferential_repair",
+      "visible_weld_option": "repair",
+      "backend_error": "A circumferential flaw takes the girth-weld distribution perpendicular to the weld (9D.5.1) or the seam distribution parallel to the weld (9D.6.2); repair, corner-joint and tee-joint profiles are not available for it."
+    },
+    {
+      "case": "circumferential_wrong_direction",
+      "visible_weld_option": "longitudinal_seam",
+      "backend_error": "The selected butt-weld profile is for a longitudinal flaw. A circumferential flaw needs the girth weld with stress perpendicular to the weld (9D.5.1) or the seam with stress parallel to the weld (9D.6.2)."
+    }
+  ],
+  "ignored_load_case_controls": {
+    "request": {
+      "example_id": "sample-9-5",
+      "inputs": {
+        "unit_system": "US",
+        "inside_radius": 100,
+        "thickness": 1,
+        "depth": 0.3,
+        "half_length": 1.2,
+        "pressure": 0,
+        "primary_stress": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "residual_stress": 0,
+        "yield_strength": 40000,
+        "toughness": 80000,
+        "temperature": 70
+      },
+      "fad": {
+        "interaction_mode": "table_9_3"
+      },
+      "plate": {
+        "shape": "semi_elliptical",
+        "loading": "polynomial",
+        "stress": [
+          20000,
+          0,
+          0,
+          0,
+          0
+        ],
+        "half_width": 8,
+        "stress_source": "probe"
+      },
+      "load_cases": {
+        "basis": "UI probe",
+        "cases": [
+          {
+            "label": "Primary entered 5x",
+            "primary_stress": [
+              100000,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "label": "Pressure entered 1000",
+            "pressure": 1000
+          }
+        ]
+      }
+    },
+    "result": {
+      "basis": "UI probe",
+      "rule": "Governing case: highest FAD utilisation among the complete cases (ties keep the earlier case); each case is assessed on its own and acceptability is per case (9.4.3.2 STEP 12), not by the governing case alone.",
+      "cases": [
+        {
+          "label": "Base case (entered inputs)",
+          "overrides": {},
+          "note": "",
+          "pressure": null,
+          "lr": 0.7261269286287222,
+          "kr": 0.28153888696702317,
+          "status": "within_envelope",
+          "within_envelope": true,
+          "utilisation": 0.7261269286287221,
+          "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+          "lbb_status": null,
+          "input_hash": "056005eaeaf21f83efc5a5996bbadbc366f49c2591e32f66f58e1ce4a44ff87c",
+          "blocked": null
+        },
+        {
+          "label": "Primary entered 5x",
+          "overrides": {
+            "primary_stress": [
+              100000.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "note": "",
+          "pressure": null,
+          "lr": 0.7261269286287222,
+          "kr": 0.28153888696702317,
+          "status": "within_envelope",
+          "within_envelope": true,
+          "utilisation": 0.7261269286287221,
+          "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+          "lbb_status": null,
+          "input_hash": "db5fa388b91dbf4da51dde5e46bf6801f324e135ba1c32ce92ff5fcf41229dae",
+          "blocked": null
+        },
+        {
+          "label": "Pressure entered 1000",
+          "overrides": {
+            "pressure": 1000.0
+          },
+          "note": "",
+          "pressure": null,
+          "lr": 0.7261269286287222,
+          "kr": 0.28153888696702317,
+          "status": "within_envelope",
+          "within_envelope": true,
+          "utilisation": 0.7261269286287221,
+          "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+          "lbb_status": null,
+          "input_hash": "cd8378d18ca6771399f049572026ff9d8b8d81af068510699f2f4fb65d843c14",
+          "blocked": null
+        }
+      ],
+      "governing": {
+        "index": 0,
+        "label": "Base case (entered inputs)",
+        "utilisation": 0.7261269286287221
+      },
+      "blocked": [],
+      "lbb_note": null,
+      "note": "Each load case re-runs the full solution with the same flaw, coefficients and material; temperature-indexed toughness follows the case temperature. The STEP tables of this record print the base case; the governing case is named here and in the summary."
+    }
+  },
+  "hidden_annex_9i_after_route_change_error": "Annex 9I is implemented for semi-elliptical surface flaws on the longitudinal cylinder routes (KCSCLE1/KCSCLE2, Tables 9B.12/9B.13); it applies only to surface-breaking semi-elliptical flaws (9I.1.2).",
+  "component_on_plate_with_unused_inputs": {
+    "request": {
+      "example_id": "sample-9-5",
+      "inputs": {
+        "unit_system": "US",
+        "inside_radius": null,
+        "thickness": 1,
+        "depth": 0.3,
+        "half_length": 1.2,
+        "pressure": null,
+        "primary_stress": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "residual_stress": 0,
+        "yield_strength": 40000,
+        "toughness": 80000,
+        "temperature": 70
+      },
+      "fad": {
+        "interaction_mode": "table_9_3"
+      },
+      "plate": {
+        "shape": "semi_elliptical",
+        "loading": "polynomial",
+        "stress": [
+          20000,
+          0,
+          0,
+          0,
+          0
+        ],
+        "half_width": 8,
+        "stress_source": "probe"
+      },
+      "load_cases": null,
+      "component": {
+        "allowable_stress": 20000,
+        "thickness_nominal": 1
+      }
+    },
+    "variants": [
+      {
+        "neutral_variant": 0,
+        "method": "KPSCE2",
+        "component_geometry": "plate",
+        "component": {
+          "calculator_version": "1.0.0",
+          "name": "",
+          "formula": "annex_2c",
+          "unit_system": "US",
+          "us": {
+            "pressure": 0.0,
+            "radius": 60.0,
+            "thickness": 1.0,
+            "allowable": 20000.0,
+            "thickness_nominal": 1.0,
+            "loss": 0.0,
+            "fca": 0.0,
+            "supplemental_thickness": 0.0,
+            "e_longitudinal": 1.0,
+            "e_circumferential": 1.0,
+            "shell": {
+              "circumferential": {
+                "branch": "(a)",
+                "equations": [
+                  "2C.9",
+                  "2C.10",
+                  "2C.11"
+                ],
+                "tmin": 0.0,
+                "mawp": 330.03300330033005,
+                "sigma_m": 0.0
+              },
+              "longitudinal": {
+                "branch": "(c)",
+                "equations": [
+                  "2C.15",
+                  "2C.16",
+                  "2C.17"
+                ],
+                "tmin": 0.0,
+                "mawp": 671.1409395973154,
+                "sigma_m": 0.0
+              },
+              "tmin": 0.0,
+              "mawp": 330.03300330033005,
+              "sigma_max": 0.0,
+              "formula": "annex_2c",
+              "sigma_max_e1": 0.0
+            }
+          },
+          "notes": [],
+          "source_pdf_pages": [
+            99,
+            100
+          ],
+          "display": {
+            "tmin": 0.0,
+            "mawp": 330.03300330033005,
+            "sigma_max": 0.0,
+            "circumferential": {
+              "branch": "(a)",
+              "equations": [
+                "2C.9",
+                "2C.10",
+                "2C.11"
+              ],
+              "tmin": 0.0,
+              "mawp": 330.03300330033005,
+              "sigma_m": 0.0
+            },
+            "longitudinal": {
+              "branch": "(c)",
+              "equations": [
+                "2C.15",
+                "2C.16",
+                "2C.17"
+              ],
+              "tmin": 0.0,
+              "mawp": 671.1409395973154,
+              "sigma_m": 0.0
+            }
+          }
+        }
+      },
+      {
+        "neutral_variant": 1,
+        "method": "KPSCE2",
+        "component_geometry": "plate",
+        "component": {
+          "calculator_version": "1.0.0",
+          "name": "",
+          "formula": "annex_2c",
+          "unit_system": "US",
+          "us": {
+            "pressure": 2466.0,
+            "radius": 37.0,
+            "thickness": 1.0,
+            "allowable": 20000.0,
+            "thickness_nominal": 1.0,
+            "loss": 0.0,
+            "fca": 0.0,
+            "supplemental_thickness": 0.0,
+            "e_longitudinal": 1.0,
+            "e_circumferential": 1.0,
+            "shell": {
+              "circumferential": {
+                "branch": "(a)",
+                "equations": [
+                  "2C.9",
+                  "2C.10",
+                  "2C.11"
+                ],
+                "tmin": 4.9265674607459875,
+                "mawp": 531.9148936170212,
+                "sigma_m": 92721.6
+              },
+              "longitudinal": {
+                "branch": "(c)",
+                "equations": [
+                  "2C.15",
+                  "2C.16",
+                  "2C.17"
+                ],
+                "tmin": 2.2261530654070616,
+                "mawp": 1092.8961748633878,
+                "sigma_m": 45127.8
+              },
+              "tmin": 4.9265674607459875,
+              "mawp": 531.9148936170212,
+              "sigma_max": 92721.6,
+              "formula": "annex_2c",
+              "sigma_max_e1": 92721.6
+            }
+          },
+          "notes": [],
+          "source_pdf_pages": [
+            99,
+            100
+          ],
+          "display": {
+            "tmin": 4.9265674607459875,
+            "mawp": 531.9148936170212,
+            "sigma_max": 92721.6,
+            "circumferential": {
+              "branch": "(a)",
+              "equations": [
+                "2C.9",
+                "2C.10",
+                "2C.11"
+              ],
+              "tmin": 4.9265674607459875,
+              "mawp": 531.9148936170212,
+              "sigma_m": 92721.6
+            },
+            "longitudinal": {
+              "branch": "(c)",
+              "equations": [
+                "2C.15",
+                "2C.16",
+                "2C.17"
+              ],
+              "tmin": 2.2261530654070616,
+              "mawp": 1092.8961748633878,
+              "sigma_m": 45127.8
+            }
+          }
+        }
+      }
+    ]
+  },
+  "generic_FAD_reenable": {
+    "published_example": {
+      "status": "incomplete",
+      "complete": false,
+      "points": [
+        {
+          "position": "base",
+          "constraint": "plane_stress",
+          "effective_length": 0.30012249760775406,
+          "length_unit": "in",
+          "phi0": 1.0002041418426442,
+          "kj": 1.109947348008938,
+          "x": 0.025037594031933307,
+          "xi": null,
+          "xi_source": null,
+          "phi": null,
+          "kr": null,
+          "missing": "Published \u03be applies only to the original example loading, coefficients and constraint choices. Enter manual \u03be.",
+          "within_envelope": null
+        },
+        {
+          "position": "edge",
+          "constraint": "plane_stress",
+          "effective_length": 1.2000377108083689,
+          "length_unit": "in",
+          "phi0": 1.0000157127133757,
+          "kj": 0.6157290874266264,
+          "x": 0.025000278086235672,
+          "xi": null,
+          "xi_source": null,
+          "phi": null,
+          "kr": null,
+          "missing": "Published \u03be applies only to the original example loading, coefficients and constraint choices. Enter manual \u03be.",
+          "within_envelope": null
+        }
+      ]
+    },
+    "table_9_3": {
+      "status": "within_envelope",
+      "complete": true,
+      "points": [
+        {
+          "position": "base",
+          "constraint": "plane_stress",
+          "effective_length": 0.30012249760775406,
+          "length_unit": "in",
+          "phi0": 1.0002041418426442,
+          "kj": 1.109947348008938,
+          "x": 0.025037594031933307,
+          "xi": 1.0205496451360512,
+          "xi_source": "Supplied API 579-1/ASME FFS-1:2021, Table 9.3, printed p. 9-33 (PDF 487); publication status unverified; bilinear interpolation pending independent review.",
+          "phi": 1.020757982021119,
+          "kr": 0.15471119828820779,
+          "missing": null,
+          "xi_lookup": {
+            "xi": 1.0205496451360512,
+            "dataset_id": "api-579-2021-table-9.3",
+            "dataset_version": "1.0.0",
+            "dataset_sha256": "9c7fa236ef33fc82e5d8c132c29df4980dcc8d90d4e2092c91d9414d7233ac54",
+            "source": {
+              "id": "api-579-2021-user-copy",
+              "filename": "API 579-ASME-FFS-1_2021.pdf",
+              "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
+              "edition_label": "December 2021",
+              "pdf_page": 487,
+              "printed_page": "9-33",
+              "table": "9.3",
+              "publication_status": "unverified",
+              "visible_footer": "FOR ASME COMMITTEE USE ONLY"
+            },
+            "interpolation": "bilinear; project implementation choice requiring independent review",
+            "requested": {
+              "lr": 0.2536392382190524,
+              "x": 0.025037594031933307
+            },
+            "evaluated": {
+              "lr": 0.2536392382190524,
+              "x": 0.025037594031933307
+            },
+            "terminal_bins_used": {
+              "lr": false,
+              "x": false
+            },
+            "corners": [
+              {
+                "lr": 0.2,
+                "x": 0.02,
+                "xi": 1.012,
+                "weight": 0.3468342693776845
+              },
+              {
+                "lr": 0.2,
+                "x": 0.04,
+                "xi": 1.014,
+                "weight": 0.11677334843179173
+              },
+              {
+                "lr": 0.3,
+                "x": 0.02,
+                "xi": 1.027,
+                "weight": 0.4012860290256502
+              },
+              {
+                "lr": 0.3,
+                "x": 0.04,
+                "xi": 1.029,
+                "weight": 0.13510635316487357
+              }
+            ],
+            "verification": "source_transcription_checked_independent_review_pending"
+          },
+          "within_envelope": true
+        },
+        {
+          "position": "edge",
+          "constraint": "plane_stress",
+          "effective_length": 1.2000377108083689,
+          "length_unit": "in",
+          "phi0": 1.0000157127133757,
+          "kj": 0.6157290874266264,
+          "x": 0.025000278086235672,
+          "xi": 1.0205459135414814,
+          "xi_source": "Supplied API 579-1/ASME FFS-1:2021, Table 9.3, printed p. 9-33 (PDF 487); publication status unverified; bilinear interpolation pending independent review.",
+          "phi": 1.0205619490869076,
+          "kr": 0.08594040731048695,
+          "missing": null,
+          "xi_lookup": {
+            "xi": 1.0205459135414814,
+            "dataset_id": "api-579-2021-table-9.3",
+            "dataset_version": "1.0.0",
+            "dataset_sha256": "9c7fa236ef33fc82e5d8c132c29df4980dcc8d90d4e2092c91d9414d7233ac54",
+            "source": {
+              "id": "api-579-2021-user-copy",
+              "filename": "API 579-ASME-FFS-1_2021.pdf",
+              "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
+              "edition_label": "December 2021",
+              "pdf_page": 487,
+              "printed_page": "9-33",
+              "table": "9.3",
+              "publication_status": "unverified",
+              "visible_footer": "FOR ASME COMMITTEE USE ONLY"
+            },
+            "interpolation": "bilinear; project implementation choice requiring independent review",
+            "requested": {
+              "lr": 0.2536392382190524,
+              "x": 0.025000278086235672
+            },
+            "evaluated": {
+              "lr": 0.2536392382190524,
+              "x": 0.025000278086235672
+            },
+            "terminal_bins_used": {
+              "lr": false,
+              "x": false
+            },
+            "corners": [
+              {
+                "lr": 0.2,
+                "x": 0.02,
+                "xi": 1.012,
+                "weight": 0.3476992672122439
+              },
+              {
+                "lr": 0.2,
+                "x": 0.04,
+                "xi": 1.014,
+                "weight": 0.11590835059723234
+              },
+              {
+                "lr": 0.3,
+                "x": 0.02,
+                "xi": 1.027,
+                "weight": 0.40228682847597247
+              },
+              {
+                "lr": 0.3,
+                "x": 0.04,
+                "xi": 1.029,
+                "weight": 0.13410555371455127
+              }
+            ],
+            "verification": "source_transcription_checked_independent_review_pending"
+          },
+          "within_envelope": true
+        }
+      ]
+    }
+  },
+  "visible_incompatible_FAD_choice": "Eq. 9.23 applies only when Lr,max = 1.0 (Figure 9.19 note 4); the cut-off here is 1.25.",
+  "remaining_life_walker_after_serialization": {
+    "preset": "custom",
+    "law": "walker",
+    "c": 1e-10,
+    "n": 3.0,
+    "walker_m": 0.0,
+    "threshold_mode": "none",
+    "threshold": 0.0,
+    "min_load_factor": 0.1,
+    "target_cycles": 1000.0,
+    "step_fraction": 0.01,
+    "source": "probe",
+    "required_cycles": null,
+    "life_margin": 1.0,
+    "blocks": null,
+    "block_source": ""
+  }
+}

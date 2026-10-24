@@ -1,0 +1,6 @@
+{
+  "test": "UI surface inventory and desktop/narrow navigation",
+  "run": "browser-evidence-second",
+  "status": "passed",
+  "meaning": "Observed behavior reproduced; not a product correctness pass."
+}

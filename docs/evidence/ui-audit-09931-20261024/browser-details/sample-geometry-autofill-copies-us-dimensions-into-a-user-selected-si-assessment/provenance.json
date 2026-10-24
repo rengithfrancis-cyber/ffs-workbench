@@ -1,0 +1,6 @@
+{
+  "test": "sample geometry autofill copies US dimensions into a user-selected SI assessment",
+  "run": "browser-evidence-second",
+  "status": "passed",
+  "meaning": "Observed behavior reproduced; not a product correctness pass."
+}

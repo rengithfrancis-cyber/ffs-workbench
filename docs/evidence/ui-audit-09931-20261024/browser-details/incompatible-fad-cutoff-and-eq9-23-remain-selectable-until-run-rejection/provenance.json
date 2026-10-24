@@ -1,0 +1,6 @@
+{
+  "test": "incompatible FAD cutoff and Eq9.23 remain selectable until run rejection",
+  "run": "browser-evidence-second",
+  "status": "passed",
+  "meaning": "Observed behavior reproduced; not a product correctness pass."
+}

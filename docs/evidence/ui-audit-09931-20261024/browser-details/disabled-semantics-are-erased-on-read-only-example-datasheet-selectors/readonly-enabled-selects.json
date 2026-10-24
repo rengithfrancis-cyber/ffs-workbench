@@ -1,0 +1,70 @@
+{
+  "rows": [
+    {
+      "id": "ds-equipment_type",
+      "disabled": false,
+      "value": ""
+    },
+    {
+      "id": "ds-flaw_location",
+      "disabled": false,
+      "value": ""
+    },
+    {
+      "id": "ds-orientation_to_weld",
+      "disabled": false,
+      "value": ""
+    },
+    {
+      "id": "ds-pwht",
+      "disabled": false,
+      "value": ""
+    },
+    {
+      "id": "ds-stress_method",
+      "disabled": false,
+      "value": ""
+    },
+    {
+      "id": "ds-stress_linearization",
+      "disabled": false,
+      "value": ""
+    },
+    {
+      "id": "ds-elastic_plastic_stress",
+      "disabled": false,
+      "value": ""
+    },
+    {
+      "id": "ds-joint_efficiency",
+      "disabled": false,
+      "value": ""
+    },
+    {
+      "id": "ds-secondary_classification",
+      "disabled": false,
+      "value": ""
+    },
+    {
+      "id": "ds-strength_basis",
+      "disabled": false,
+      "value": ""
+    },
+    {
+      "id": "ds-residual_yield_basis",
+      "disabled": false,
+      "value": ""
+    },
+    {
+      "id": "ds-toughness_basis",
+      "disabled": false,
+      "value": ""
+    },
+    {
+      "id": "ds-uncertainty_treatment",
+      "disabled": false,
+      "value": ""
+    }
+  ],
+  "recordId": "831c5b90-a16b-43ae-8bfa-d50db60e9496"
+}

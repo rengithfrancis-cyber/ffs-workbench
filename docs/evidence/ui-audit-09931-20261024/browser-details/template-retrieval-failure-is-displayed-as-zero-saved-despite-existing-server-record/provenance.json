@@ -1,0 +1,6 @@
+{
+  "test": "template retrieval failure is displayed as zero saved despite existing server record",
+  "run": "browser-targeted-initial",
+  "status": "passed",
+  "meaning": "Observed behavior reproduced; not a product correctness pass."
+}

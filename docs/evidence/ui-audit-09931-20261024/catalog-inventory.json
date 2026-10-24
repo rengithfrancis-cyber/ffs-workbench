@@ -1,0 +1,678 @@
+{
+  "baseline": "e374af9154a0f992927b7959a21456dc32836af6",
+  "counts": {
+    "published_examples": 9,
+    "worked_samples": 55,
+    "worked_sample_groups": 11,
+    "generic_route_families": 4,
+    "outside_example_template_rejections": 4
+  },
+  "private_templates_read": false,
+  "examples": [
+    {
+      "id": "sample-9-5",
+      "name": "Example 9.5",
+      "project": "Sample pressure vessel",
+      "surface": "inside",
+      "method": "KCSCLE1",
+      "source": "Sample.pptx, slides 1\u20136; PTB-14:2023, printed pp. 9-13\u20139-22 (PDF 369\u2013378)",
+      "recommended_placement": "Reference/verification, outside everyday assessment start"
+    },
+    {
+      "id": "demethanizer-cd1-1",
+      "name": "CD1-1",
+      "project": "Demethanizer",
+      "surface": "inside",
+      "method": "KCSCLE2",
+      "source": "Demethanizer report, printed pp. 15\u201323 (PDF 16\u201324)",
+      "recommended_placement": "Reference/verification, outside everyday assessment start"
+    },
+    {
+      "id": "demethanizer-ab1-1",
+      "name": "AB1-1",
+      "project": "Demethanizer",
+      "surface": "inside",
+      "method": "KCSCLE2",
+      "source": "Demethanizer report, printed pp. 62\u201369 (PDF 63\u201370)",
+      "recommended_placement": "Reference/verification, outside everyday assessment start"
+    },
+    {
+      "id": "demethanizer-cd2-1",
+      "name": "CD2-1",
+      "project": "Demethanizer",
+      "surface": "inside",
+      "method": "KCSCLE2",
+      "source": "Demethanizer report, printed pp. 37\u201345 (PDF 38\u201346)",
+      "recommended_placement": "Reference/verification, outside everyday assessment start"
+    },
+    {
+      "id": "demethanizer-ab2-1",
+      "name": "AB2-1",
+      "project": "Demethanizer",
+      "surface": "inside",
+      "method": "KCSCLE2",
+      "source": "Demethanizer report, printed pp. 82\u201388 (PDF 83\u201389)",
+      "recommended_placement": "Reference/verification, outside everyday assessment start"
+    },
+    {
+      "id": "demethanizer-cd1-2",
+      "name": "CD1-2",
+      "project": "Demethanizer",
+      "surface": "outside",
+      "method": "KCSCLE2",
+      "source": "Demethanizer report, printed pp. 26\u201334 (PDF 27\u201335)",
+      "recommended_placement": "Reference/verification, outside everyday assessment start"
+    },
+    {
+      "id": "demethanizer-cd2-2",
+      "name": "CD2-2",
+      "project": "Demethanizer",
+      "surface": "outside",
+      "method": "KCSCLE2",
+      "source": "Demethanizer report, printed pp. 48\u201356 (PDF 49\u201357)",
+      "recommended_placement": "Reference/verification, outside everyday assessment start"
+    },
+    {
+      "id": "demethanizer-ab1-2",
+      "name": "AB1-2",
+      "project": "Demethanizer",
+      "surface": "outside",
+      "method": "KCSCLE2",
+      "source": "Demethanizer report, printed pp. 72\u201379 (PDF 73\u201380)",
+      "recommended_placement": "Reference/verification, outside everyday assessment start"
+    },
+    {
+      "id": "demethanizer-ab2-2",
+      "name": "AB2-2",
+      "project": "Demethanizer",
+      "surface": "outside",
+      "method": "KCSCLE2",
+      "source": "Demethanizer report, printed pp. 91\u201398 (PDF 92\u201399)",
+      "recommended_placement": "Reference/verification, outside everyday assessment start"
+    }
+  ],
+  "samples": [
+    {
+      "id": "sample-01",
+      "name": "Longitudinal surface crack in a cylindrical shell",
+      "code": "PTB-14 Ex. 9.5",
+      "project": "PTB-14 Example 9.5: cylindrical shell (start here)",
+      "route": "cyl_long_surface",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-02",
+      "name": "Longitudinal surface crack with leak-before-break",
+      "code": "PTB-14 Ex. 9.5",
+      "project": "PTB-14 Example 9.5: cylindrical shell (start here)",
+      "route": "cyl_long_surface",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-03",
+      "name": "Longitudinal surface crack with fatigue remaining life",
+      "code": "PTB-14 Ex. 9.5",
+      "project": "PTB-14 Example 9.5: cylindrical shell (start here)",
+      "route": "cyl_long_surface",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-04",
+      "name": "360\u00b0 circumferential surface crack in a pipe",
+      "code": "PTB-14 Ex. 9.6",
+      "project": "PTB-14 Examples 9.6\u20139.7: circumferential cracks in pipe",
+      "route": "cyl_circ_surface",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-05",
+      "name": "Circumferential surface crack under axial stress and bending",
+      "code": "PTB-14 Ex. 9.7",
+      "project": "PTB-14 Examples 9.6\u20139.7: circumferential cracks in pipe",
+      "route": "cyl_circ_surface",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-06",
+      "name": "Semi-elliptical surface crack in a plate",
+      "code": "PL-1",
+      "project": "Flat plates",
+      "route": "plt_surface",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-07",
+      "name": "Through-wall crack in a plate",
+      "code": "PL-2",
+      "project": "Flat plates",
+      "route": "plt_through",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-08",
+      "name": "Embedded elliptical flaw in a plate",
+      "code": "EM-1",
+      "project": "Embedded (subsurface) flaws",
+      "route": "plt_embedded",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-09",
+      "name": "Inside surface crack in a spherical shell",
+      "code": "SP-1",
+      "project": "Spherical shells",
+      "route": "sph_surface",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-10",
+      "name": "Through-wall crack in a spherical shell",
+      "code": "SP-2",
+      "project": "Spherical shells",
+      "route": "sph_through",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-11",
+      "name": "Embedded 360\u00b0 circumferential flaw in a cylinder",
+      "code": "EM-2",
+      "project": "Embedded (subsurface) flaws",
+      "route": "cyl_embedded",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-12",
+      "name": "Nozzle corner crack, membrane stress with Ktn",
+      "code": "NZ-1",
+      "project": "Nozzle corner cracks",
+      "route": "nozzle_corner",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-13",
+      "name": "Nozzle corner crack, stress distribution from FEA",
+      "code": "NZ-2",
+      "project": "Nozzle corner cracks",
+      "route": "nozzle_corner",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-14",
+      "name": "Straight-front crack in a round bar",
+      "code": "BR-1",
+      "project": "Round bars and bolts",
+      "route": "bar_straight",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-15",
+      "name": "Thread-root crack in a bolt",
+      "code": "BR-2",
+      "project": "Round bars and bolts",
+      "route": "bolt",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-16",
+      "name": "Circumferential crack at a ring-stiffener weld toe",
+      "code": "RG-1",
+      "project": "Ring-stiffened cylinders",
+      "route": "ring_one",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-17",
+      "name": "Circumferential cracks at both ring-stiffener weld toes",
+      "code": "RG-2",
+      "project": "Ring-stiffened cylinders",
+      "route": "ring_both",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-18",
+      "name": "Shallow weld-toe crack at a fillet-welded attachment",
+      "code": "FW-1",
+      "project": "Fillet-welded attachments",
+      "route": "fillet_kfwsce1",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-19",
+      "name": "Deep weld-toe crack at a fillet-welded attachment",
+      "code": "FW-2",
+      "project": "Fillet-welded attachments",
+      "route": "fillet_kfwsce1",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-20",
+      "name": "Demethanizer shell: longitudinal inside surface crack",
+      "code": "CD1-1",
+      "project": "Case study: demethanizer revalidation",
+      "route": "cyl_long_surface",
+      "family": "new-stress"
+    },
+    {
+      "id": "sample-21",
+      "name": "Demethanizer shell: the same crack at a = 0.1125 in",
+      "code": "CD1-1",
+      "project": "Case study: demethanizer revalidation",
+      "route": "cyl_long_surface",
+      "family": "new-stress"
+    },
+    {
+      "id": "sample-22",
+      "name": "Demethanizer shell: crack recategorized as through-wall",
+      "code": "CD1-1",
+      "project": "Case study: demethanizer revalidation",
+      "route": "cyl_long_through",
+      "family": "new-stress"
+    },
+    {
+      "id": "sample-23",
+      "name": "Demethanizer nozzle barrel: longitudinal inside surface crack",
+      "code": "AB1-1",
+      "project": "Case study: demethanizer revalidation",
+      "route": "cyl_long_surface",
+      "family": "new-stress"
+    },
+    {
+      "id": "sample-24",
+      "name": "Infinite-length longitudinal surface crack in a cylinder (pressure)",
+      "code": "SC-01",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "cyl_long_surface",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-25",
+      "name": "Infinite-length longitudinal surface crack in a cylinder (stress polynomial)",
+      "code": "SC-02",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "cyl_long_surface",
+      "family": "new-stress"
+    },
+    {
+      "id": "sample-26",
+      "name": "Circumferential surface crack in a cylinder (pressure)",
+      "code": "SC-03",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "cyl_circ_surface",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-27",
+      "name": "360\u00b0 circumferential surface crack under an axial stress distribution",
+      "code": "SC-04",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "cyl_circ_surface",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-28",
+      "name": "Circumferential through-wall crack in a cylinder (pressure)",
+      "code": "SC-05",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "cyl_circ_through",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-29",
+      "name": "Circumferential through-wall crack under pressure and bending",
+      "code": "SC-06",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "cyl_circ_through",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-30",
+      "name": "Through-wall crack at the edge of a hole in a plate",
+      "code": "SC-07",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "hole_kphtc1",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-31",
+      "name": "Two through-wall cracks at a hole in a plate",
+      "code": "SC-08",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "hole_kphtc2",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-32",
+      "name": "Surface crack in the bore of a hole",
+      "code": "SC-09",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "hole_kphsc1",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-33",
+      "name": "Corner crack at a hole in a plate",
+      "code": "SC-10",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "hole_kphsc2",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-34",
+      "name": "Semi-elliptical surface crack in a plate (stress distribution)",
+      "code": "SC-11",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "plt_surface",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-35",
+      "name": "Infinite-length surface crack in a plate",
+      "code": "SC-12",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "plt_surface_infinite",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-36",
+      "name": "Embedded elliptical flaw in a plate (stress distribution)",
+      "code": "SC-13",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "plt_embedded",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-37",
+      "name": "Infinite-length embedded flaw in a plate",
+      "code": "SC-14",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "plt_embedded",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-38",
+      "name": "Embedded elliptical longitudinal flaw in a cylinder",
+      "code": "SC-15",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "cyl_embedded",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-39",
+      "name": "Infinite-length embedded longitudinal flaw in a cylinder",
+      "code": "SC-16",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "cyl_embedded",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-40",
+      "name": "Embedded elliptical circumferential flaw in a cylinder",
+      "code": "SC-17",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "cyl_embedded",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-41",
+      "name": "Embedded elliptical flaw in a spherical shell",
+      "code": "SC-18",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "sph_embedded",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-42",
+      "name": "360\u00b0 embedded flaw in a spherical shell",
+      "code": "SC-19",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "sph_embedded",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-43",
+      "name": "Surface crack in a spherical shell (stress distribution)",
+      "code": "SC-20",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "sph_surface",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-44",
+      "name": "360\u00b0 circumferential crack in a spherical shell (pressure)",
+      "code": "SC-21",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "sph_surface",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-45",
+      "name": "360\u00b0 circumferential crack in a spherical shell (stress distribution)",
+      "code": "SC-22",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "sph_surface",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-46",
+      "name": "Semi-circular surface crack in a round bar",
+      "code": "SC-23",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "bar_semi_circular",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-47",
+      "name": "360\u00b0 circumferential crack in a round bar",
+      "code": "SC-24",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "bar_360",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-48",
+      "name": "Semi-elliptical surface crack in a plate under an arbitrary stress distribution",
+      "code": "SC-25",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "plt_surface_arbitrary",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-49",
+      "name": "Infinite-length surface crack in a plate under an arbitrary stress distribution",
+      "code": "SC-26",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "plt_surface_infinite_arbitrary",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-50",
+      "name": "Longitudinal surface crack in a cylinder under an arbitrary stress distribution",
+      "code": "SC-27",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "cyl_long_surface_arbitrary",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-51",
+      "name": "Infinite-length longitudinal crack in a cylinder under an arbitrary stress distribution",
+      "code": "SC-28",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "cyl_long_surface_arbitrary",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-52",
+      "name": "Circumferential surface crack in a cylinder under an arbitrary stress distribution",
+      "code": "SC-29",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "cyl_circ_surface_arbitrary",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-53",
+      "name": "360\u00b0 circumferential crack in a cylinder under an arbitrary stress distribution",
+      "code": "SC-30",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "cyl_circ_surface_arbitrary",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-54",
+      "name": "Surface crack in a spherical shell under an arbitrary stress distribution",
+      "code": "SC-31",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "sph_surface_arbitrary",
+      "family": "new-pressure"
+    },
+    {
+      "id": "sample-55",
+      "name": "360\u00b0 crack in a spherical shell under an arbitrary stress distribution",
+      "code": "SC-32",
+      "project": "Starter cases: one per remaining route (illustrative, for PE review)",
+      "route": "sph_surface_arbitrary",
+      "family": "new-pressure"
+    }
+  ],
+  "overlapping_worked_cases": [
+    {
+      "example": "sample-9-5",
+      "sample": "sample-01",
+      "sample_name": "Longitudinal surface crack in a cylindrical shell",
+      "same_problem_or_variant": true,
+      "identical_payload": false,
+      "explanation": "Sample uses a generic family and automatic lookup; benchmark reproduction retains original source coefficients/lookup. Variants may add life/LBB or change crack geometry."
+    },
+    {
+      "example": "sample-9-5",
+      "sample": "sample-02",
+      "sample_name": "Longitudinal surface crack with leak-before-break",
+      "same_problem_or_variant": true,
+      "identical_payload": false,
+      "explanation": "Sample uses a generic family and automatic lookup; benchmark reproduction retains original source coefficients/lookup. Variants may add life/LBB or change crack geometry."
+    },
+    {
+      "example": "sample-9-5",
+      "sample": "sample-03",
+      "sample_name": "Longitudinal surface crack with fatigue remaining life",
+      "same_problem_or_variant": true,
+      "identical_payload": false,
+      "explanation": "Sample uses a generic family and automatic lookup; benchmark reproduction retains original source coefficients/lookup. Variants may add life/LBB or change crack geometry."
+    },
+    {
+      "example": "demethanizer-cd1-1",
+      "sample": "sample-20",
+      "sample_name": "Demethanizer shell: longitudinal inside surface crack",
+      "same_problem_or_variant": true,
+      "identical_payload": false,
+      "explanation": "Sample uses a generic family and automatic lookup; benchmark reproduction retains original source coefficients/lookup. Variants may add life/LBB or change crack geometry."
+    },
+    {
+      "example": "demethanizer-cd1-1",
+      "sample": "sample-21",
+      "sample_name": "Demethanizer shell: the same crack at a = 0.1125 in",
+      "same_problem_or_variant": true,
+      "identical_payload": false,
+      "explanation": "Sample uses a generic family and automatic lookup; benchmark reproduction retains original source coefficients/lookup. Variants may add life/LBB or change crack geometry."
+    },
+    {
+      "example": "demethanizer-cd1-1",
+      "sample": "sample-22",
+      "sample_name": "Demethanizer shell: crack recategorized as through-wall",
+      "same_problem_or_variant": true,
+      "identical_payload": false,
+      "explanation": "Sample uses a generic family and automatic lookup; benchmark reproduction retains original source coefficients/lookup. Variants may add life/LBB or change crack geometry."
+    },
+    {
+      "example": "demethanizer-ab1-1",
+      "sample": "sample-23",
+      "sample_name": "Demethanizer nozzle barrel: longitudinal inside surface crack",
+      "same_problem_or_variant": true,
+      "identical_payload": false,
+      "explanation": "Sample uses a generic family and automatic lookup; benchmark reproduction retains original source coefficients/lookup. Variants may add life/LBB or change crack geometry."
+    }
+  ],
+  "outside_template_rejections": [
+    {
+      "example": "demethanizer-cd1-2",
+      "error": "An outside-surface report reproduction cannot be a template; start from its published example instead."
+    },
+    {
+      "example": "demethanizer-cd2-2",
+      "error": "An outside-surface report reproduction cannot be a template; start from its published example instead."
+    },
+    {
+      "example": "demethanizer-ab1-2",
+      "error": "An outside-surface report reproduction cannot be a template; start from its published example instead."
+    },
+    {
+      "example": "demethanizer-ab2-2",
+      "error": "An outside-surface report reproduction cannot be a template; start from its published example instead."
+    }
+  ],
+  "mismatched_template_accepted": {
+    "declaration_component": "cylinder",
+    "calculation_component": "plate",
+    "route": ""
+  },
+  "visible_entry_points": [
+    {
+      "name": "Sidebar + New assessment",
+      "source": "web/app.js:4113",
+      "behavior": "Description/templates dialog"
+    },
+    {
+      "name": "Home + New assessment and project-card New assessment",
+      "source": "web/app.js:1359-1363",
+      "behavior": "Same description/templates dialog"
+    },
+    {
+      "name": "Home Your templates and start-from selector",
+      "source": "web/app.js:2042,2351-2356",
+      "behavior": "Reuse saved company/user template"
+    },
+    {
+      "name": "Sidebar published-example navigation",
+      "source": "web/index.html:20; web/app.js:172-173",
+      "behavior": "Nine source reproductions, run immediately"
+    },
+    {
+      "name": "Home Open an example",
+      "source": "web/app.js:1367",
+      "behavior": "Immediately opens/runs Example 9.5"
+    },
+    {
+      "name": "Home Published examples card",
+      "source": "web/app.js:1357",
+      "behavior": "Same nine source reproductions"
+    },
+    {
+      "name": "Home Learn with the sample projects",
+      "source": "web/app.js:2247-2258",
+      "behavior": "55 guided sample assessments in 11 groups"
+    },
+    {
+      "name": "Finder result cards",
+      "source": "backend/finder.py:305-319; web/app.js:1911-1920",
+      "behavior": "Routes, tools, examples, samples; private templates excluded"
+    },
+    {
+      "name": "Circumferential calculator example buttons",
+      "source": "web/app.js:616,648",
+      "behavior": "PTB examples 9.6/9.7 overlap sample-04/sample-05"
+    },
+    {
+      "name": "Basis Save as template",
+      "source": "web/app.js:1611-1613,2318-2340",
+      "behavior": "Offered on drafts and saved runs with context, including unsupported copied outside reproductions; bare examples first require Copy into assessment"
+    },
+    {
+      "name": "Create project while in workspace",
+      "source": "web/app.js:4123",
+      "behavior": "Legacy draft dialog copies currently loaded example inputs/coefficient set"
+    }
+  ],
+  "limits": [
+    "No private-template record enumeration, normal database access, application API calls or browser execution.",
+    "Overlapping worked cases are not byte-identical reusable templates; removing their visible shortcuts must preserve historical IDs and immutable records."
+  ]
+}

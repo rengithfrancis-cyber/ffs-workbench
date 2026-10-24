@@ -1,0 +1,6 @@
+{
+  "test": "generic FAD re-enable shows automatic interaction but stores published example mode",
+  "run": "browser-evidence-second",
+  "status": "passed",
+  "meaning": "Observed behavior reproduced; not a product correctness pass."
+}

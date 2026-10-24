@@ -1,0 +1,6 @@
+{
+  "test": "ring guide permits longitudinal outside finite flaw and does not offer tee-fillet joint",
+  "run": "browser-evidence-second",
+  "status": "passed",
+  "meaning": "Observed behavior reproduced; not a product correctness pass."
+}

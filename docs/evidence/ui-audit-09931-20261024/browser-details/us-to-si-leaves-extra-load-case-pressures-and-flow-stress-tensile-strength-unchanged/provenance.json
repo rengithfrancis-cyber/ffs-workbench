@@ -1,0 +1,6 @@
+{
+  "test": "US to SI leaves extra load-case pressures and flow-stress tensile strength unchanged",
+  "run": "browser-evidence-second",
+  "status": "passed",
+  "meaning": "Observed behavior reproduced; not a product correctness pass."
+}

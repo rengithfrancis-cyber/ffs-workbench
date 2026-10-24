@@ -1,0 +1,6 @@
+{
+  "test": "generic property preset exposes a button that throws",
+  "run": "browser-evidence-second",
+  "status": "passed",
+  "meaning": "Observed behavior reproduced; not a product correctness pass."
+}

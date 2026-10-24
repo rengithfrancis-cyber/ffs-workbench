@@ -1,0 +1,7 @@
+{
+  "status": 422,
+  "body": {
+    "detail": "Eq. 9.23 applies only when Lr,max = 1.0 (Figure 9.19 note 4); the cut-off here is 1.25."
+  },
+  "message": "Eq. 9.23 applies only when Lr,max = 1.0 (Figure 9.19 note 4); the cut-off here is 1.25."
+}

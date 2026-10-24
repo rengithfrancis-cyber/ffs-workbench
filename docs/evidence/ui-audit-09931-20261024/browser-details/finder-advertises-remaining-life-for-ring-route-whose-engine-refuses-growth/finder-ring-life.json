@@ -1,0 +1,4 @@
+{
+  "objective": "remaining_life",
+  "card": "Needs information\nAssessment route\nRing-stiffened cylinder, 360° surface crack at the toe of one fillet weld\n\nSolutions: KRCSCCL1 (9B.9.1)\n\nNot yet known: crack form, stress input.\n\nNeeds: Stress input: membrane and bending stress, internal pressure.\nSources: KRCSCCL1 (implemented pending review; not qualified) · RRCSCCL1 (implemented pending review; not qualified) · 9B.9.1 (implemented pending review; not qualified)\nStart assessment…"
+}

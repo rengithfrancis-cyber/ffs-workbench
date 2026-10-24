@@ -1,0 +1,6 @@
+{
+  "test": "hole route leaks into subsequently selected published example",
+  "run": "browser-evidence-second",
+  "status": "passed",
+  "meaning": "Observed behavior reproduced; not a product correctness pass."
+}

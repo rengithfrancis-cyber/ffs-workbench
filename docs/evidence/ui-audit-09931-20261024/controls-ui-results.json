@@ -1,0 +1,300 @@
+{
+  "baseline": "e374af9154a0f992927b7959a21456dc32836af6",
+  "conversions": {
+    "upper_shelf": {
+      "before": {
+        "mode": "upper_shelf_charpy",
+        "cv_upper_shelf": 30,
+        "modulus": 29000000,
+        "poisson": 0.3,
+        "reference_source": "probe",
+        "applicability_note": "probe"
+      },
+      "after": {
+        "mode": "upper_shelf_charpy",
+        "cv_upper_shelf": 30,
+        "modulus": 29000000,
+        "poisson": 0.3,
+        "reference_source": "probe",
+        "applicability_note": "probe"
+      }
+    },
+    "austenitic": {
+      "before": {
+        "mode": "austenitic_table",
+        "condition": "wrought",
+        "bound": "lower_bound",
+        "modulus": 28000000,
+        "poisson": 0.3,
+        "reference_source": "probe",
+        "applicability_note": "probe"
+      },
+      "after": {
+        "mode": "austenitic_table",
+        "condition": "wrought",
+        "bound": "lower_bound",
+        "modulus": 28000000,
+        "poisson": 0.3,
+        "reference_source": "probe",
+        "applicability_note": "probe"
+      }
+    },
+    "test_j": {
+      "before": {
+        "mode": "test_data",
+        "test_input": "j",
+        "test_j": 1000,
+        "modulus": 29000000,
+        "poisson": 0.3,
+        "reference_source": "probe",
+        "applicability_note": "probe"
+      },
+      "after": {
+        "mode": "test_data",
+        "test_input": "j",
+        "test_j": 1000,
+        "modulus": 29000000,
+        "poisson": 0.3,
+        "reference_source": "probe",
+        "applicability_note": "probe"
+      }
+    },
+    "test_ctod": {
+      "before": {
+        "mode": "test_data",
+        "test_input": "ctod",
+        "test_ctod": 0.01,
+        "test_yield": 40000,
+        "test_tensile": 70000,
+        "test_m": 1.4,
+        "modulus": 29000000,
+        "poisson": 0.3,
+        "reference_source": "probe",
+        "applicability_note": "probe"
+      },
+      "after": {
+        "mode": "test_data",
+        "test_input": "ctod",
+        "test_ctod": 0.01,
+        "test_yield": 40000,
+        "test_tensile": 70000,
+        "test_m": 1.4,
+        "modulus": 29000000,
+        "poisson": 0.3,
+        "reference_source": "probe",
+        "applicability_note": "probe"
+      }
+    },
+    "asme_viii": {
+      "before": {
+        "mode": "asme_viii",
+        "specified_yield": 40000,
+        "exemption_curve": "A",
+        "rate": "static",
+        "reference_source": "probe",
+        "applicability_note": "probe"
+      },
+      "after": {
+        "mode": "asme_viii",
+        "specified_yield": 40000,
+        "exemption_curve": "A",
+        "rate": "static",
+        "reference_source": "probe",
+        "applicability_note": "probe"
+      }
+    },
+    "indexed_charpy": {
+      "before": {
+        "mode": "indexed_curve",
+        "curve": "KIC",
+        "tref_method": "charpy_exemption",
+        "specified_yield": 40000,
+        "charpy_energy": 30,
+        "exemption_curve": "A",
+        "steel_type": "carbon",
+        "reference_source": "probe",
+        "applicability_note": "probe"
+      },
+      "after": {
+        "mode": "indexed_curve",
+        "curve": "KIC",
+        "tref_method": "charpy_exemption",
+        "specified_yield": 40000,
+        "charpy_energy": 30,
+        "exemption_curve": "A",
+        "steel_type": "carbon",
+        "reference_source": "probe",
+        "applicability_note": "probe"
+      }
+    }
+  },
+  "extra_after": {
+    "inputs": {
+      "unit_system": "SI",
+      "inside_radius": 1270,
+      "thickness": 25.4,
+      "depth": 5.08,
+      "half_length": 25.4,
+      "pressure": 0.6894757293168361,
+      "residual_stress": 6.894757293168361,
+      "yield_strength": 275.79029172673444,
+      "temperature": 37.77777777777778,
+      "toughness": 87.90747952870038,
+      "primary_stress": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "material": {
+      "mode": "supplied"
+    },
+    "profiles": {
+      "residual": {
+        "mode": "annex_9d",
+        "yield_strength": 275.79029172673444,
+        "mean_radius": 50,
+        "heat_input_rate": 10,
+        "travel_speed": 5
+      },
+      "secondary": {
+        "mode": "none"
+      }
+    },
+    "applicability": {
+      "declarations": {}
+    },
+    "fad": {
+      "lr_max_basis": "flow_stress",
+      "tensile_strength": 70000,
+      "cutoff_source": "probe"
+    },
+    "loadCases": {
+      "basis": "probe",
+      "cases": [
+        {
+          "label": "case",
+          "pressure": 100,
+          "temperature": 100,
+          "residual_stress": 1000,
+          "primary_stress": "2000, 0, 0, 0, 0",
+          "secondary_coefficients": "1000, 0, 0, 0, 0"
+        }
+      ]
+    },
+    "materialReference": {
+      "unit_system": "US",
+      "temperature": 100,
+      "yield_strength": 40000,
+      "modulus": 29000000
+    },
+    "characterizationPreview": null,
+    "multipleFlawResult": null
+  },
+  "propertyPresetError": "No property-method preset is available for this example.",
+  "route_transition": {
+    "to": "plate",
+    "annex9i_retained": {
+      "material_note": "carbon steel",
+      "linearity_note": "linear",
+      "primary_membrane": 20000,
+      "primary_bending": 0,
+      "primary_basis": "probe"
+    },
+    "plate": {
+      "shape": "semi_elliptical",
+      "loading": "membrane_bending",
+      "half_width": null,
+      "membrane_stress": 0,
+      "bending_stress": 0,
+      "stress": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "crack_face_pressure": 0,
+      "restraint": "pin_jointed",
+      "stress_source": ""
+    }
+  },
+  "disabled_control_after_sync": {
+    "disabled": false
+  },
+  "walker_remaining_life_payload": {
+    "mechanism": "fatigue",
+    "growth": {
+      "preset": "custom",
+      "law": "walker",
+      "c": 1e-10,
+      "n": 3,
+      "threshold_mode": "none",
+      "threshold": 0,
+      "min_load_factor": 0.1,
+      "target_cycles": 1000,
+      "life_margin": 1,
+      "source": "probe"
+    },
+    "data_basis": "probe",
+    "environment": "air",
+    "remediation": "",
+    "future_conditions": "",
+    "monitoring": ""
+  },
+  "generic_fad_after_reenable": {
+    "base_constraint": "plane_stress",
+    "edge_constraint": "plane_stress",
+    "lr_max": 1,
+    "interaction_mode": "published_example",
+    "base": null,
+    "edge": null
+  },
+  "library_apply": {
+    "inputs": {
+      "unit_system": "US",
+      "inside_radius": 50,
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 1,
+      "pressure": 100,
+      "residual_stress": 1000,
+      "yield_strength": 42000,
+      "temperature": 100,
+      "toughness": 80000,
+      "primary_stress": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "material": {
+      "mode": "test_data",
+      "test_input": "j",
+      "test_j": 1000,
+      "modulus": 29000000,
+      "poisson": 0.3,
+      "reference_source": "probe",
+      "applicability_note": "probe"
+    },
+    "materialReference": {
+      "library_id": "material-1",
+      "revision": 1,
+      "name": "Probe library steel",
+      "temperature": 100,
+      "unit_system": "US",
+      "yield_strength": 42000,
+      "tensile_strength": 71000,
+      "modulus": 25000000,
+      "provenance": "probe"
+    },
+    "fad": {
+      "interaction_mode": "table_9_3",
+      "tensile_strength": 71000
+    }
+  }
+}

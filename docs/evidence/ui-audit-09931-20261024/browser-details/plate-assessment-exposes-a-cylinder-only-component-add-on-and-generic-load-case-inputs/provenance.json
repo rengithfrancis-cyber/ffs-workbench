@@ -1,0 +1,6 @@
+{
+  "test": "plate assessment exposes a cylinder-only component add-on and generic load-case inputs",
+  "run": "browser-targeted-initial",
+  "status": "passed",
+  "meaning": "Observed behavior reproduced; not a product correctness pass."
+}

@@ -1,0 +1,6 @@
+{
+  "test": "template reapplication overrides the revised description and chosen plate route",
+  "run": "browser-evidence-second",
+  "status": "passed",
+  "meaning": "Observed behavior reproduced; not a product correctness pass."
+}

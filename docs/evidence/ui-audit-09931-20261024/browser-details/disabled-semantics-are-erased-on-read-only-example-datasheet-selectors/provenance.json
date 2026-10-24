@@ -1,0 +1,6 @@
+{
+  "test": "disabled semantics are erased on read-only example datasheet selectors",
+  "run": "browser-targeted-initial",
+  "status": "passed",
+  "meaning": "Observed behavior reproduced; not a product correctness pass."
+}

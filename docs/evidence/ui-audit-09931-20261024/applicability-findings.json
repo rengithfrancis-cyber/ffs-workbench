@@ -1,0 +1,127 @@
+{
+  "baseline": "e374af9154a0f992927b7959a21456dc32836af6",
+  "probe_summary": {
+    "case_count": 1280,
+    "nozzle_case_count": 1920,
+    "tee_case_count": 512,
+    "candidate_status_counts": {
+      "available": 356,
+      "loading_not_supported": 492,
+      "not_implemented": 192
+    },
+    "available_declaration_count": 264,
+    "scope": "Guide declaration Cartesian grid, not independent engineering qualification of every combination."
+  },
+  "findings": [
+    {
+      "id": "AP-1",
+      "severity": "P1",
+      "title": "Ring methods offered for incompatible orientation, extent and surface",
+      "confidence": "confirmed",
+      "guide_probe_key": "ring_wrong_geometry",
+      "engine_probe_case": "ring_wrong_geometry",
+      "code_references": [
+        "backend/ffs/solution_guide.py:208",
+        "backend/ffs/solution_guide.py:340",
+        "backend/ffs/models.py:2282"
+      ],
+      "source_references": [
+        "9B.9.1.2(e)/(f), PDF559"
+      ]
+    },
+    {
+      "id": "AP-2",
+      "severity": "P1",
+      "title": "Membrane/bending declaration selects a pressure-only ring SIF",
+      "confidence": "confirmed",
+      "guide_probe_key": "ring_membrane",
+      "engine_probe_case": "ring_membrane",
+      "code_references": [
+        "backend/ffs/solution_guide.py:211",
+        "backend/ffs/ring.py:122"
+      ],
+      "source_references": [
+        "9B.226/9B.227, PDF559\u2013560"
+      ]
+    },
+    {
+      "id": "AP-3",
+      "severity": "P2",
+      "title": "Plate-hole corner crack misclassified as unavailable unless declared surface",
+      "confidence": "confirmed",
+      "guide_probe_key": "hole_corner",
+      "engine_probe_case": null,
+      "code_references": [
+        "backend/ffs/solution_guide.py:179",
+        "web/app.js:1826"
+      ],
+      "source_references": [
+        "9B.4.3/9B.4.4, PDF541\u2013542"
+      ]
+    },
+    {
+      "id": "AP-4",
+      "severity": "P2",
+      "title": "Obsolete tool-only capability tables hide integrated nozzle/tee methods",
+      "confidence": "confirmed",
+      "guide_probe_key": "nozzle_A_surface",
+      "engine_probe_case": null,
+      "code_references": [
+        "backend/ffs/solution_guide.py:26",
+        "backend/ffs/solution_guide.py:74"
+      ],
+      "source_references": [
+        "9B.8.3, PDF559"
+      ]
+    },
+    {
+      "id": "AP-5",
+      "severity": "P2",
+      "title": "Circumferential force/moment method hidden by loading classification",
+      "confidence": "confirmed",
+      "guide_probe_key": "cylinder_circ_force",
+      "engine_probe_case": "circ_force_supported_by_engine",
+      "code_references": [
+        "backend/ffs/solution_guide.py:127",
+        "backend/ffs/models.py:1604"
+      ],
+      "source_references": [
+        "9B.5.3/9B.169\u2013175, PDF547"
+      ]
+    },
+    {
+      "id": "AP-6",
+      "severity": "P2",
+      "title": "Nozzle/tee candidate lists ignore declared extent/orientation",
+      "confidence": "confirmed",
+      "guide_probe_key": "nozzle_A_embedded",
+      "engine_probe_case": "nozzle_finite_decl_infinite_route",
+      "code_references": [
+        "backend/ffs/solution_guide.py:61",
+        "backend/ffs/solution_guide.py:341"
+      ],
+      "source_references": [
+        "9B.8.3, PDF559"
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "probe.py",
+      "sha256": "5b173deecd905be4fba98d02979aea3e7d611183322c1fa22ce36ddf4662c39d",
+      "bytes": 6849
+    },
+    {
+      "name": "probe.json",
+      "sha256": "36e7245978972dee707e3ee63326180eff50c34138df514b9f17ad7313621032",
+      "bytes": 2087664
+    },
+    {
+      "name": "FINDINGS.md",
+      "sha256": "f4f1e88bb76c945837031922ed1d7ff7c8b50e44569f26ddb9a2c0fceacf982f",
+      "bytes": 12892
+    }
+  ],
+  "no_application_edits": true,
+  "no_database_or_server": true
+}

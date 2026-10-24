@@ -1,0 +1,102 @@
+{
+  "baseline": "e374af9154a0f992927b7959a21456dc32836af6",
+  "full_engine_units": {
+    "test_j": {
+      "before_toughness_MPa_root_m": 196.16166721178365,
+      "after_toughness_MPa_root_m": 5645.1866105676145,
+      "before_kr": [
+        0.03000950367434446,
+        0.014070337051437922
+      ],
+      "after_kr": [
+        0.0010427847082925142,
+        0.0004889228584711526
+      ]
+    },
+    "upper_shelf": {
+      "before_toughness_MPa_root_m": 96.88503335715335,
+      "after_toughness_MPa_root_m": 958.7885977651962,
+      "before_kr": [
+        0.060759789917778056,
+        0.028487999421615624
+      ],
+      "after_kr": [
+        0.00613974163509941,
+        0.0028786958675511114
+      ]
+    },
+    "austenitic": {
+      "before_toughness_MPa_root_m": 213.24795232442787,
+      "after_toughness_MPa_root_m": 2572.0389995846904,
+      "before_kr": [
+        0.027605021332170722,
+        0.012942964957725532
+      ],
+      "after_kr": [
+        0.0022887344530577065,
+        0.0010731022253890649
+      ]
+    }
+  },
+  "full_engine_flow_cutoff": {
+    "before": 1.375,
+    "after": 127.40802051393307
+  },
+  "generic_plate_load_cases": [
+    {
+      "label": "Base case (entered inputs)",
+      "lr": 0.7261269286287222,
+      "kr": 0.28153888696702317,
+      "status": "within_envelope"
+    },
+    {
+      "label": "Primary entered 5x",
+      "lr": 0.7261269286287222,
+      "kr": 0.28153888696702317,
+      "status": "within_envelope"
+    },
+    {
+      "label": "Pressure entered 1000",
+      "lr": 0.7261269286287222,
+      "kr": 0.28153888696702317,
+      "status": "within_envelope"
+    }
+  ],
+  "same_plate_with_actual_route_stress_5x": {
+    "lr": 3.6306346431436105,
+    "kr": 1.4076944348351155,
+    "status": "outside_envelope"
+  },
+  "generic_flat_plate_component": {
+    "method": "KPSCE2",
+    "geometry": "plate",
+    "component_radius_used": 60.0,
+    "component_pressure_used": 0.0,
+    "mawp": 330.03300330033005,
+    "requested_radius": null
+  },
+  "ring_membrane": {
+    "pressure": 0,
+    "stress_id": 3000,
+    "stress_od": 1500,
+    "points": [
+      {
+        "position": "deepest",
+        "mp": 67.696,
+        "g0_residual": 1.8291362,
+        "g_residual": [
+          1.8291362,
+          0.9551196,
+          0.6778132,
+          0.5408847999999999,
+          0.4557436
+        ],
+        "kp": 0.0,
+        "k_residual": 0.0,
+        "k_secondary": 0.0
+      }
+    ],
+    "selection_consistent": true,
+    "fad_status": "within_envelope"
+  }
+}

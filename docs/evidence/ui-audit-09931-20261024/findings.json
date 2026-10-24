@@ -1,0 +1,419 @@
+{
+  "baseline": "e374af9154a0f992927b7959a21456dc32836af6",
+  "implementation_owner": "Claude",
+  "findings": [
+    {
+      "id": "UI-001",
+      "severity": "P1",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Unit switching does not convert the complete calculation",
+      "consequence_or_action": "Changing US\u2192SI leaves newer material inputs, flow-stress tensile strength, load-case overrides and some residual-profile quantities at their old magnitudes while changing their units. Browser and engine reproductions confirm numerical corruption.",
+      "code_and_evidence": "`web/app.js:1215`, `web/property-options.mjs:4`; CW-01",
+      "reviewer_finding": "CW-01",
+      "implementation_package": "U1",
+      "evidence_methods": [
+        "extracted_handler",
+        "browser",
+        "full_engine",
+        "independent_crosscheck"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-002",
+      "severity": "P1",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Sample autofill copies source-unit numbers into the user's different units",
+      "consequence_or_action": "Sample-01 \u2192 choose SI \u2192 geometry autofill gives radius **60 mm** and depth **0.2 mm**, instead of 1524 mm and 5.08 mm. Loads/material steps have the same copying pattern. Browser-confirmed.",
+      "code_and_evidence": "`web/app.js:2058`, `:2286`; TN-03",
+      "reviewer_finding": "TN-03",
+      "implementation_package": "U1",
+      "evidence_methods": [
+        "extracted_handler",
+        "browser"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-003",
+      "severity": "P1",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Load-case controls accept primary loads that the selected solver ignores",
+      "consequence_or_action": "A plate's displayed 5\u00d7 primary-stress case still uses its original nested plate stress. The case is reported complete with its override recorded, but has the base result.",
+      "code_and_evidence": "`web/app.js:2813`, `backend/ffs/engine.py:227`; CW-02",
+      "reviewer_finding": "CW-02",
+      "implementation_package": "U2",
+      "evidence_methods": [
+        "browser_control_presence",
+        "full_engine",
+        "independent_crosscheck"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-004",
+      "severity": "P1",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Cylinder component checks can run on a flat plate using placeholder geometry",
+      "consequence_or_action": "The global Annex 2C/Part 3 add-on invokes cylinder formulas for a plate. A blank, supposedly unused radius becomes 60 in and produces a cylinder MAWP of 330.033 psi in that plate record. UI availability and numerical output reproduced.",
+      "code_and_evidence": "`web/app.js:1149`, `:3160`; `backend/ffs/engine.py:356`, `component_engine.py:22`, `relevance.py:78`; CW-03",
+      "reviewer_finding": "CW-03",
+      "implementation_package": "U2",
+      "evidence_methods": [
+        "browser_control_presence",
+        "full_engine",
+        "independent_crosscheck"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-005",
+      "severity": "P1",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Ring methods accept incompatible crack geometry",
+      "consequence_or_action": "A longitudinal, finite, outside-surface declaration receives a recommended 360\u00b0 circumferential internal-ring route and can be recorded as `solution_consistent=true`. Browser and engine confirmed.",
+      "code_and_evidence": "`backend/ffs/solution_guide.py:208`, `:340`; AP-1",
+      "reviewer_finding": "AP-1",
+      "implementation_package": "U3",
+      "evidence_methods": [
+        "guide_sweep",
+        "browser",
+        "full_engine",
+        "source_pages"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-006",
+      "severity": "P1",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Ring pressure methods are offered for membrane/bending loading",
+      "consequence_or_action": "With pressure zero and entered ID/OD axial stresses 3000/1500 psi, the offered ring route gives primary K=0 and a numerical FAD result within the envelope. Those axial stresses enter reference stress but not the pressure-only SIF.",
+      "code_and_evidence": "`solution_guide.py:210`, `backend/ffs/ring.py:122`; AP-2",
+      "reviewer_finding": "AP-2",
+      "implementation_package": "U3",
+      "evidence_methods": [
+        "guide_sweep",
+        "full_engine",
+        "independent_crosscheck",
+        "source_pages"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-007",
+      "severity": "P1",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Starting from a template can silently undo the user's route selection",
+      "consequence_or_action": "Start a cylinder template, change the description to flat plate and select its plate route. Starting reloads the original cylinder calculation and declaration. Browser-confirmed. Template creation can also retain an old declaration after the underlying route changes.",
+      "code_and_evidence": "`web/app.js:2030`, `:2122`, `:2333`, `:2341`; `backend/templates.py:53`; TN-02",
+      "reviewer_finding": "TN-02",
+      "implementation_package": "U4",
+      "evidence_methods": [
+        "extracted_handler",
+        "browser",
+        "template_model"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-008",
+      "severity": "P1",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Opening an example does not fully clear the previous calculation",
+      "consequence_or_action": "Hole, arbitrary-stress, tee and Method B state are omitted from the reset. In the browser, selecting Example 9.5 after a hole route shows **Example 9.5 / KPHSC2** and is blocked by applicability before calculation. Other retained options require their own regression cases.",
+      "code_and_evidence": "`web/app.js:236`, `:248`, `:69`; TN-01",
+      "reviewer_finding": "TN-01",
+      "implementation_package": "U4",
+      "evidence_methods": [
+        "extracted_handler",
+        "browser"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-009",
+      "severity": "P1",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "New assessment bypasses the unsaved-draft guard",
+      "consequence_or_action": "From a dirty saved draft, the New assessment path checks only pending-new work and can discard unsaved edits without invoking the normal save/discard/cancel guard. Exact-function transition probe confirmed; no live user record was used.",
+      "code_and_evidence": "`web/app.js:1987`, `:2106`, `:4113`; TN-04",
+      "reviewer_finding": "TN-04",
+      "implementation_package": "U4",
+      "evidence_methods": [
+        "extracted_handler"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-010",
+      "severity": "P2",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Plate-hole corner cracks are NOT IMPLEMENTED when declared as corner, but KPHSC2 appears when falsely declared surface. The UI calls the corner category \u201cCorner (nozzle)\u201d.",
+      "consequence_or_action": "Distinguish bore-surface KPHSC1 from hole-corner KPHSC2 throughout guide, finder, templates and stored declarations.",
+      "code_and_evidence": "`solution_guide.py:179`; `web/app.js:1826`, `:3084`; AP-3",
+      "reviewer_finding": "AP-3",
+      "implementation_package": "U3",
+      "evidence_methods": [
+        "guide_sweep",
+        "source_pages"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-011",
+      "severity": "P2",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Nozzle/tee lists call integrated arbitrary-stress and circumferential through-wall methods TOOL ONLY.",
+      "consequence_or_action": "Replace obsolete capability lists. Where a location adapter/evidence is missing, name that limitation rather than denying the underlying solver exists.",
+      "code_and_evidence": "`solution_guide.py:25`, `:66`; AP-4",
+      "reviewer_finding": "AP-4",
+      "implementation_package": "U3",
+      "evidence_methods": [
+        "guide_sweep",
+        "code_path_review"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-012",
+      "severity": "P2",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Circumferential through-wall force/moment calculations exist but their declaration returns LOADING NOT OFFERED.",
+      "consequence_or_action": "Map the user-facing load to the implemented branch, including zero pressure; retain the valid longitudinal-orientation exclusion.",
+      "code_and_evidence": "`solution_guide.py:127`; `models.py:1604`; AP-5",
+      "reviewer_finding": "AP-5",
+      "implementation_package": "U3",
+      "evidence_methods": [
+        "guide_sweep",
+        "full_engine",
+        "source_text"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-013",
+      "severity": "P2",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Nozzle/tee general lists ignore finite/full extent and location-implied orientation. A finite longitudinal declaration can be recorded consistent with a circumferential infinite embedded method.",
+      "consequence_or_action": "Filter or derive fixed facts; if an approximation is intentional, record it explicitly rather than claiming literal consistency.",
+      "code_and_evidence": "`solution_guide.py:61`, `:340`; AP-6",
+      "reviewer_finding": "AP-6",
+      "implementation_package": "U3",
+      "evidence_methods": [
+        "guide_sweep",
+        "full_engine",
+        "source_pages"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-014",
+      "severity": "P2",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Residual-stress menus expose many combinations already forbidden by the backend. Ring's start-dialog joints omit the tee/fillet choice needed for its toe profile.",
+      "consequence_or_action": "Generate joint/shell/direction/fit choices from the active route's supported residual providers. Ten rejected combinations are recorded.",
+      "code_and_evidence": "`web/app.js:1837`, `:2490`, `:2534`; `properties.py:14`; CW-04",
+      "reviewer_finding": "CW-04",
+      "implementation_package": "U3",
+      "evidence_methods": [
+        "browser_ring_joint_presence",
+        "code_path_review",
+        "backend_refusal_probes"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-015",
+      "severity": "P2",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Disable and re-enable FAD on a generic assessment: the selector displays Automatic Table 9.3, while state stores `published_example`.",
+      "consequence_or_action": "Use route-aware defaults and assert that visible selections equal serialized values. Browser and engine confirmed.",
+      "code_and_evidence": "`web/app.js:2976`, `:3328`, `:3617`; CW-05",
+      "reviewer_finding": "CW-05",
+      "implementation_package": "U5",
+      "evidence_methods": [
+        "extracted_handler",
+        "browser",
+        "full_engine"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-016",
+      "severity": "P2",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Enable Annex 9I then switch to a plate: its controls disappear but the request retains it and the server refuses the run.",
+      "consequence_or_action": "Revalidate dependent options on route changes; expose a repair/removal action instead of retaining hidden incompatible state.",
+      "code_and_evidence": "`web/app.js:2797`, `:3359`; `engine.py:372`; CW-06",
+      "reviewer_finding": "CW-06",
+      "implementation_package": "U4",
+      "evidence_methods": [
+        "extracted_handler",
+        "backend_refusal_probe"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-017",
+      "severity": "P2",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Generic assessments show \u201cLoad this example's property methods\u201d, which throws an uncaught no-preset error.",
+      "consequence_or_action": "Remove the action outside reference examples with an actual preset. Browser-confirmed.",
+      "code_and_evidence": "`web/app.js:2879`, `:2924`; `property-options.mjs:44`; CW-07",
+      "reviewer_finding": "CW-07",
+      "implementation_package": "U5",
+      "evidence_methods": [
+        "extracted_handler",
+        "browser"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-018",
+      "severity": "P2",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Eq. 9.23 remains selectable with a cutoff other than 1 or with Method B; the run later rejects it. Similar known incompatibilities exist for some material/growth options.",
+      "consequence_or_action": "Disable incompatible alternatives with their reason or offer an explicit dependent-setting change. Do not silently change assumptions.",
+      "code_and_evidence": "`web/app.js:3328`, `:3621`; `fad.py:167`; CW-08",
+      "reviewer_finding": "CW-08",
+      "implementation_package": "U5",
+      "evidence_methods": [
+        "code_path_review",
+        "browser",
+        "backend_refusal_probe"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-019",
+      "severity": "P2",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Remaining life offers Walker but does not expose or serialize its exponent. A stored m=0.5 is lost and defaults to 0.",
+      "consequence_or_action": "Complete the UI/serialization contract and test saved-request roundtrips against the standalone growth tool.",
+      "code_and_evidence": "`web/app.js:4194`, `:4224`; `models.py:1161`; CW-09",
+      "reviewer_finding": "CW-09",
+      "implementation_package": "U5",
+      "evidence_methods": [
+        "extracted_handler",
+        "model_default_probe"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-020",
+      "severity": "P2",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Global busy-state handling re-enables controls that a view deliberately disabled. Saved-context datasheet selects are visibly enabled despite their read-only rendering intent.",
+      "consequence_or_action": "Treat busy state as an additional lock, preserving each control's intrinsic availability. Browser-confirmed; this is not evidence that immutable storage was rewritten.",
+      "code_and_evidence": "`web/app.js:176`, `:1180`, `:1592`; CW-10",
+      "reviewer_finding": "CW-10",
+      "implementation_package": "U5",
+      "evidence_methods": [
+        "extracted_handler",
+        "browser"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-021",
+      "severity": "P2",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Applying a material-library entry says E is applied but changes only the reference record; the active toughness provider keeps its old modulus.",
+      "consequence_or_action": "Show and apply an explicit property-to-provider mapping. Distinguish assessment-temperature E from test-temperature E; compare every claimed applied value.",
+      "code_and_evidence": "`web/app.js:2547`, `:2553`; CW-11",
+      "reviewer_finding": "CW-11",
+      "implementation_package": "U1",
+      "evidence_methods": [
+        "extracted_handler"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-022",
+      "severity": "P2",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "An outside report reproduction copied into a project draft offers Save as template, then the server refuses it after the user fills the dialog.",
+      "consequence_or_action": "Hide/disable the action at that context boundary; any conversion to a general outside assessment must be separate and explicit. All four outside reproduction IDs are affected. Browser-confirmed for CD1-2.",
+      "code_and_evidence": "`web/app.js:1613`, `:2318`; `backend/templates.py:57`; TN-05",
+      "reviewer_finding": "TN-05",
+      "implementation_package": "U5",
+      "evidence_methods": [
+        "catalog_probe",
+        "browser"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-023",
+      "severity": "P2",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "A template fetch failure is rendered as \u201c0 saved\u201d, even when a template exists on the server.",
+      "consequence_or_action": "Separate empty, loading, failed and stale states; preserve known templates and offer retry. Browser failure injection confirmed.",
+      "code_and_evidence": "`web/app.js:2313`, `:2351`; TN-06",
+      "reviewer_finding": "TN-06",
+      "implementation_package": "U5",
+      "evidence_methods": [
+        "browser_failure_injection"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-024",
+      "severity": "P2",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Changing a sample's route or start-from choice can leave the original sample guidance/autofill/verdict attached.",
+      "consequence_or_action": "Detach the sample or make its setup fixed with an explicit editable-copy action. Exact state path inspected; this particular transition was not separately browser-executed.",
+      "code_and_evidence": "`web/app.js:2051`, `:2060`, `:2114`; TN-09",
+      "reviewer_finding": "TN-09",
+      "implementation_package": "U4",
+      "evidence_methods": [
+        "code_path_review"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-025",
+      "severity": "P2",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Finder assigns remaining-life/fatigue-growth objectives to all available non-through-wall routes, including ring methods whose engine rejects that workflow.",
+      "consequence_or_action": "Store objective support per route and shape; do not infer it from crack-form category. Browser confirmed KRCSCCL1 remains startable with Remaining life selected.",
+      "code_and_evidence": "`backend/finder.py:154`; `ring_engine.py:22`; analogous guards in nozzle/bar/fillet engines",
+      "reviewer_finding": "ROOT-01",
+      "implementation_package": "U3",
+      "evidence_methods": [
+        "browser",
+        "finder_model",
+        "code_path_review"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    },
+    {
+      "id": "UI-026",
+      "severity": "P2",
+      "status": "confirmed_on_frozen_baseline",
+      "description": "Ordinary search words can be treated as exact internal tool IDs and hide route results. With ring component and Remaining life, `ring` returns zero; blank text returns four results and KRCSCCL1 returns one.",
+      "consequence_or_action": "Reserve exclusive exact matching for real solution/clause IDs or explicit internal IDs. Rank ordinary-word tool matches alongside route results. Fix objective support independently.",
+      "code_and_evidence": "`backend/finder.py:421`, `:473`; [query evidence](evidence/ui-audit-09931-20261024/finder-objective-query-results.json); browser-confirmed",
+      "reviewer_finding": "ROOT-02",
+      "implementation_package": "U3",
+      "evidence_methods": [
+        "browser",
+        "finder_model"
+      ],
+      "closure_status": "not_retested_on_inflight_09932"
+    }
+  ],
+  "recommendations": [
+    {
+      "id": "IA-01",
+      "package": "U6",
+      "description": "Consolidate production navigation; retain source/sample records and identifiers."
+    },
+    {
+      "id": "IA-02",
+      "package": "U6",
+      "description": "Make access-scoped reusable templates a first-class search or chooser destination."
+    }
+  ]
+}

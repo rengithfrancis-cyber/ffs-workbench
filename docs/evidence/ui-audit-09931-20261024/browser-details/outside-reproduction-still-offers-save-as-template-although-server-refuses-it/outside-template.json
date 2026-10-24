@@ -1,0 +1,6 @@
+{
+  "status": 422,
+  "body": {
+    "detail": "An outside-surface report reproduction cannot be a template; start from its published example instead."
+  }
+}

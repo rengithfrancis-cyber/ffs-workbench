@@ -1,0 +1,106 @@
+{
+  "baseline": "e374af9154a0f992927b7959a21456dc32836af6",
+  "scope": "Exact extracted JavaScript functions with DOM/API stubs, no server or database",
+  "select_example": {
+    "id": "sample-9-5",
+    "request": {
+      "example_id": "sample-9-5",
+      "inputs": {
+        "unit_system": "US",
+        "depth": 0.2,
+        "half_length": 1.6
+      },
+      "coefficients": {
+        "mode": "example"
+      },
+      "fad": {
+        "interaction_mode": "published_example"
+      },
+      "pressure_reference": "automatic",
+      "pressure_sif": "example_g0",
+      "hole": {
+        "shape": "tc1",
+        "hole_radius": 1
+      },
+      "arbitrary": {
+        "family": "cyl_long_semi"
+      },
+      "tee_junction": {
+        "attachment": "sphere"
+      },
+      "fad_curve": {
+        "points": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0.5
+          ]
+        ]
+      },
+      "characterization": null,
+      "material": {
+        "mode": "supplied"
+      },
+      "stress_profiles": {
+        "residual": {
+          "mode": "uniform"
+        },
+        "secondary": {
+          "mode": "none"
+        }
+      },
+      "applicability": {
+        "declarations": {},
+        "reviews": {}
+      }
+    },
+    "unexpected_retained_keys": [
+      "hole",
+      "arbitrary",
+      "tee_junction",
+      "fad_curve"
+    ]
+  },
+  "template_changed_route": {
+    "chosen_in_dialog": "plt_surface",
+    "applied_first": "plt_surface",
+    "actual_plate": null,
+    "actual_example": "new-pressure",
+    "actual_chosen": "cyl_long_surface",
+    "actual_declaration": {
+      "component": "cylinder",
+      "crack": "surface",
+      "orientation": "longitudinal",
+      "extent": "finite",
+      "surface": "inside",
+      "loading": "pressure",
+      "joint": "none",
+      "attachment": null,
+      "shell": null
+    },
+    "actual_title": "Plate chosen in start dialog",
+    "status_message": "New assessment · Flat plate surface crack · enter the inputs listed at the top, then Run & save result"
+  },
+  "dirty_draft_start": {
+    "dirty": true,
+    "pending": false,
+    "mayLeave_calls": 0,
+    "new_start_created": true
+  },
+  "sample_units": {
+    "sample_units": "US",
+    "selected_units": "SI",
+    "actual_inputs": {
+      "unit_system": "SI",
+      "inside_radius": 60,
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 1.6
+    },
+    "expected_inside_radius_mm": 1524,
+    "expected_depth_mm": 5.08
+  }
+}

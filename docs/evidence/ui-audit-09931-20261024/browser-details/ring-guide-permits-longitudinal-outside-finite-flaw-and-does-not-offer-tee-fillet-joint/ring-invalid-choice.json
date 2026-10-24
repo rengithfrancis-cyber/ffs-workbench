@@ -1,0 +1,9 @@
+{
+  "jointOptions": [
+    "none",
+    "longitudinal_seam",
+    "circumferential_girth"
+  ],
+  "dialog": "NEW ASSESSMENT\nStart an assessment\n\nDescribe the flaw; the workbench offers the Annex 9B solutions for it and opens the form with only the inputs that solution needs.\n\nNot sure which solution applies? Find the right assessment\n\n1\nWHERE IT BELONGS\nProject\n+ New project…\nNew project name\nUnits\nUS customary (in, psi, °F)\nSI (mm, MPa, °C)\nAssessment title\n2\nDESCRIBE THE FLAW\nComponent\nCylinder\nSphere\nFlat plate\nNozzle\nRound bar\nBolt\nRing-stiffened cylinder\nFillet-weld tee joint / tee junction\nElbow or pipe bend\nPlate with a hole\nCrack\nSurface\nThrough-wall\nEmbedded\nCorner (nozzle)\nOrientation\nLongitudinal\nCircumferential\nExtent\nFinite length\n360° / infinite length\nSurface\nInside\nOutside\nLoading\nPressure\nMembrane and bending\nStress polynomial\nForce and moment\nWeld joint at the flaw\nNo weld\nLongitudinal seam\nCircumferential girth\n3\nCHOOSE THE SOLUTION\nRing-stiffened cylinder, 360° surface crack at the toe of one fillet weld RECOMMENDED\nKRCSCCL1 (9B.9.1) · Ring-Stiffened Cylinder – Surface Crack at the Toe of One Fillet Weld, Circumferential Direction – 360 Degrees, Pressure Loading (KRCSCCL1)\nRing-stiffened cylinder, 360° surface crack at the toes of both fillet welds\nKRCSCCL2 (9B.9.2) · Ring-Stiffened Cylinder – Surface Crack at the Toe of Both Fillet Welds, Circumferential Direction – 360 Degrees, Pressure Loading (KRCSCCL2)\n\nWeld residual stress: No weld at the flaw: residual stress is zero or a sourced uniform value with its basis (9.3.4.3); a zero value at a weld carries a review flag.\n\nCancel\nStart assessment",
+  "chosen": "ring_one"
+}

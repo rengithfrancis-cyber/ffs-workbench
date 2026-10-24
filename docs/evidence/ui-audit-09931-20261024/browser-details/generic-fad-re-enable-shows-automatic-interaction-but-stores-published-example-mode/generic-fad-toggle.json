@@ -1,0 +1,98 @@
+{
+  "visibleInteraction": "table_9_3",
+  "pending": {
+    "pending": {
+      "project_id": "a1561c94-f348-4e19-b2e6-d97d25cba978"
+    },
+    "title": "Audit assessment",
+    "basis": {
+      "author": ""
+    },
+    "routeTitle": "Cylinder, longitudinal surface crack, semi-elliptical",
+    "routeKey": "[\"new-pressure\",\"cylinder\",null,[\"surface\",\"finite\"],false]",
+    "decl": {
+      "component": "cylinder",
+      "crack": "surface",
+      "orientation": "longitudinal",
+      "extent": "finite",
+      "surface": "inside",
+      "loading": "pressure",
+      "joint": "none",
+      "attachment": null,
+      "shell": null
+    },
+    "calculation": {
+      "example_id": "new-pressure",
+      "inputs": {
+        "unit_system": "US",
+        "inside_radius": null,
+        "thickness": null,
+        "depth": null,
+        "half_length": null,
+        "pressure": null,
+        "primary_stress": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "residual_stress": null,
+        "yield_strength": null,
+        "toughness": null,
+        "temperature": null
+      },
+      "coefficients": {
+        "mode": "table_9b"
+      },
+      "fad": {
+        "base_constraint": "plane_stress",
+        "edge_constraint": "plane_stress",
+        "lr_max": 1,
+        "interaction_mode": "published_example",
+        "base": null,
+        "edge": null
+      },
+      "pressure_reference": "automatic",
+      "pressure_sif": "example_g0",
+      "solution_selection": {
+        "declaration": {
+          "component": "cylinder",
+          "crack": "surface",
+          "orientation": "longitudinal",
+          "extent": "finite",
+          "surface": "inside",
+          "loading": "pressure",
+          "joint": "none",
+          "attachment": null,
+          "shell": null
+        },
+        "chosen": "cyl_long_surface",
+        "reason": "Recommended by the solution guide for the declared component, crack, orientation, surface and loading."
+      },
+      "characterization": null,
+      "material": {
+        "mode": "supplied"
+      },
+      "stress_profiles": {
+        "residual": {
+          "mode": "uniform"
+        },
+        "secondary": {
+          "mode": "none"
+        }
+      },
+      "applicability": {
+        "declarations": {
+          "assessment_level": "level_2",
+          "component": "cylinder",
+          "orientation": "longitudinal",
+          "crack_surface": "inside",
+          "crack_shape": "semi_elliptical"
+        },
+        "reviews": {}
+      }
+    },
+    "saved_at": "2026-10-24T18:19:51.117Z"
+  }
+}
