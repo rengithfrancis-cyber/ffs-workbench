@@ -1,0 +1,154 @@
+{
+  "kind": "read-only scoping and source-research handoff",
+  "prepared_by": "Codex",
+  "prepared_date": "2026-10-24",
+  "indexed_at_utc": "2026-10-24T17:56:23.610220+00:00",
+  "implementation_owner": "Claude; no ownership transfer requested or performed",
+  "baseline": {
+    "revision": "57f9b86ae419eb19a9697310229fad6ef144821c",
+    "application": "0.99.30",
+    "engine": "0.61.0",
+    "schema": 13,
+    "inventory_version": "2.0.27",
+    "inventory_sha256": "dbdf5893e1e77f67cc31f6f2820dd336d6f0deded667da1e31c6b8653017f41e",
+    "entry_count": 1652,
+    "implementation_counts": {
+      "reference_only": 50,
+      "implemented_pending_review": 1576,
+      "partial": 26
+    },
+    "qualification_counts": {
+      "not_qualified": 1652
+    }
+  },
+  "workspace_observation": {
+    "head": "a443091afd9f24acd03d5f52f51d79942134219c",
+    "current_inventory_version": "2.0.28",
+    "current_partial_ids_match_baseline": true,
+    "note": "Concurrent Claude 0.99.31 edits observed. Research uses immutable 0.99.30; no existing application, test, plan or source-register file was edited by this task."
+  },
+  "sources": [
+    {
+      "path": "API 579-ASME-FFS-1_2021.pdf",
+      "bytes": 37755195,
+      "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
+      "kind": "supplied base PDF",
+      "pages": 1478,
+      "publication_status": "unverified; committee-use marking",
+      "visually_checked_pdf_pages": [
+        457,
+        469,
+        471,
+        472,
+        550,
+        551,
+        568,
+        569,
+        790
+      ]
+    },
+    {
+      "path": "API_579-2_ASME_PTB-14_2023.pdf",
+      "bytes": 16323044,
+      "sha256": "4fc450d2214038a00f3bffd9477a77598911cbb87d48df60e6d100676fed9d63",
+      "kind": "supplied worked-example PDF",
+      "publication_status": "unverified; committee-use marking",
+      "visually_checked_pdf_pages": [
+        370,
+        395,
+        396,
+        398
+      ]
+    },
+    {
+      "path": ".work/partial-scope-20261024/R023879.pdf",
+      "bytes": 11661161,
+      "sha256": "c157363b903ac77e78ae6e276aa2ec5fa54c96dac0c038d265eaa425964ee873",
+      "kind": "official errata download",
+      "pages": 108,
+      "committee_record": "23-879",
+      "listing_posted_date": "2023-07-20",
+      "document_date": "2023-07-19",
+      "document_version": 4,
+      "listing_url": "https://cstools.asme.org/csconnect/CommitteePages.cfm?Committee=N10000030&CommitteeErrata=yes",
+      "observed_download_url": "https://cstools.asme.org/csconnect/Filedownload.cfm?thisfile=R023879.pdf&dir=&46319.5748611",
+      "summary_pages_read_as_text": [
+        1,
+        2,
+        3
+      ],
+      "visually_checked_pdf_pages": [
+        10,
+        11,
+        21,
+        22,
+        23,
+        24
+      ],
+      "qualification": "Confirms identity of this errata; not a claim that all issued corrections have been acquired or implemented."
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/CLAUDE_PARTIAL_COMPLETION_PLAN.md",
+      "bytes": 24297,
+      "sha256": "034660c3035283eecc3c1d632c4dbfd6c8cca013c96baec28dee08efd9d8b83f"
+    },
+    {
+      "path": "docs/PARTIAL_COMPLETION_SOURCE_FINDINGS_20261024.md",
+      "bytes": 14901,
+      "sha256": "639dae7069d337e191a6afd56abdf121de40c64e6e49598dca741b3f96e8e142"
+    },
+    {
+      "path": "docs/evidence/partial-closure-20261024-probes.py",
+      "bytes": 8014,
+      "sha256": "f0a371d0ab5a9dea0b25049365f40cb963c7d9e0da87537eac64cac130ef9b3e"
+    },
+    {
+      "path": "docs/evidence/partial-closure-20261024-probes.json",
+      "bytes": 53708,
+      "sha256": "657f3109729cbcde5427bf83d4db2d572d15cfe33a1dec88efef99c4a9029d47"
+    }
+  ],
+  "verification": {
+    "probe_command": "python3 -B docs/evidence/partial-closure-20261024-probes.py",
+    "exit_code": 0,
+    "partial_identifiers_asserted": 26,
+    "other_explicit_limitation_groups": 14,
+    "coefficient_grid": {
+      "cases": 243,
+      "angles": [
+        5,
+        10,
+        20,
+        30,
+        45,
+        60,
+        70,
+        80,
+        85
+      ],
+      "max_candidate_identity_error": 9.592326932761353e-14,
+      "max_candidate_G_absolute_error": 7.763095721813329e-13,
+      "scope": "Algebraic coefficient grid, not validation of every geometry, table cell, or endpoint limit"
+    },
+    "max_quadrature_absolute_error": 2.2685765488361653e-09,
+    "full_application_tests_run": false,
+    "application_imported": false,
+    "normal_database_opened": false,
+    "browser_use": "Public official-source research and PDF acquisition only; no application/browser regression run.",
+    "external_inquiries_sent": false
+  },
+  "unresolved_information": [
+    "Issued-base publication identity and any further applicable corrections",
+    "Level 2 9.4.3.1 interpretation",
+    "Authority/derivation for proposed M2 and G42 changes; reference [34] not acquired",
+    "Interior-point constraint/interaction policy and endpoint numerical validation",
+    "Complete route-domain and dependency audit during implementation"
+  ],
+  "limits": [
+    "No application fix, deployment, model invocation, engineering acceptance, or independent closure review was performed.",
+    "Frozen probe evidence must not be represented as testing concurrent 0.99.31 work.",
+    "Source PDFs and renders under .work are local ignored research files; download/verify the errata in a different checkout."
+  ]
+}
