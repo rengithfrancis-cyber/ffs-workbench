@@ -3593,7 +3593,27 @@ def _study_matches(study, record):
             and (case.get('fillet') or {}).get('restraint') == (request.get('fillet') or {}).get('restraint'))
 
 
-def render_project_report(project, runs, studies, *, versions=None, generated=None, reviews=None, comments=None, issuances=None):
+def access_blocks(access):
+    """Project access (0.99.31, firm-access design §3): the visibility, the members and every membership change, as recorded."""
+    restricted = access['visibility'] == 'restricted'
+    blocks = [band('Project Access', [
+        ('Visibility', text('Restricted: members only' if restricted else 'Firm: every account of the workspace')),
+        ('Members', text(f"{len(access['members'])} named member(s)")),
+        ('Basis', text('Membership is an access control of this workspace; it is not an engineering qualification or an acceptance.'))])]
+    if access['members']:
+        blocks.append(grid('Project Members', ['Account', 'Project role', 'Account role'],
+                           [(text(m['display_name']), text(m['project_role']), text(m.get('account_role') or '')) for m in access['members']]))
+    if access['history']:
+        def change(h):
+            if h['kind'] == 'visibility':
+                return f"Visibility set to {h['visibility']}"
+            return f"{h['display_name']}: {h['project_role']}" if h['project_role'] else f"{h['display_name']}: membership ended"
+        blocks.append(grid('Membership Changes', ['When (UTC)', 'Change', 'By', 'Reason'],
+                           [(text(h['at'][:16].replace('T', ' ')), text(change(h)), text(h.get('by') or ''), text(h.get('reason') or '')) for h in access['history']]))
+    return blocks
+
+
+def render_project_report(project, runs, studies, *, versions=None, generated=None, reviews=None, comments=None, issuances=None, access=None):
     """Cover and contents, then one section per component, per draft (its latest run) and per saved study; paginated."""
     generated = generated or datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')
     latest = {}
@@ -3631,6 +3651,9 @@ def render_project_report(project, runs, studies, *, versions=None, generated=No
                                       flaw_name=f'Crack-Like Flaw #{flaw["name"]}' if flaw else None)))
         entries.append((study_anchor[study['id']], title))
     has_records = bool(entries)
+    if access is not None:
+        sections.append(('project-access', 'Project Access', access_blocks(access)))
+        entries.append(('project-access', 'Project Access'))
     sections.append(('qualification', 'Source and Method Qualification', [qualification_band(generated)]))
     entries.append(('qualification', 'Source and Method Qualification'))
     pages, first = paginate(sections, start_page=2)

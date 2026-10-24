@@ -22,9 +22,10 @@ class AppServer {
   constructor(directory,options={}){this.directory=directory;this.options=options;this.log='';this.child=null;}
   async start(){
     const python=process.env.FFS_PYTHON||'python3';
-    // serverOptions {access:'accounts', admin, password} starts the accounts mode with a provisioned administrator (0.97.0, E-01).
-    const {access,admin,password}=this.options;
-    const extra=[...(access?['--access',access]:[]),...(admin?['--admin',admin]:[])];
+    // serverOptions {access:'accounts', admin, password} starts the accounts mode with a provisioned administrator (0.97.0, E-01);
+    // adminRole sets its role set (0.99.31; default approver).
+    const {access,admin,password,adminRole}=this.options;
+    const extra=[...(access?['--access',access]:[]),...(admin?['--admin',admin]:[]),...(adminRole?['--admin-role',adminRole]:[])];
     this.child=spawn(python,['scripts/browser_test_server.py','--database',path.join(this.directory,'browser.sqlite'),...extra],{
       cwd:root,env:{...process.env,PYTHONUNBUFFERED:'1',...(password?{FFS_ADMIN_PASSWORD:password}:{})},stdio:['ignore','pipe','pipe']
     });

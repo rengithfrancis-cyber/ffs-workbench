@@ -85,6 +85,7 @@ register, full verification and a frozen manifest. Versions are targets; an incr
 | 0.99.28 | Pipeline review fixes R-40–R-44 | **Delivered** ([PIPELINE_FIXES_09928_INCREMENT.md](PIPELINE_FIXES_09928_INCREMENT.md)) (EDR-H67). |
 | 0.99.29 | Assessment finder, step 2: guided interpretation (Bedrock adapter off by default) | **Delivered** ([ASSESSMENT_FINDER_09929_INCREMENT.md](ASSESSMENT_FINDER_09929_INCREMENT.md)) (EDR-H68); no model called yet. |
 | 0.99.30 | Review fixes R-42, R-45–R-49 | **Delivered** ([REVIEW_FIXES_09930_INCREMENT.md](REVIEW_FIXES_09930_INCREMENT.md)) (EDR-H69). |
+| 0.99.31 | Project membership and visibility (firm access design §3) | **Delivered** ([PROJECT_MEMBERSHIP_09931_INCREMENT.md](PROJECT_MEMBERSHIP_09931_INCREMENT.md)) (EDR-H70). |
 | 0.98.13 | Annex 9D I: applicability, data, heat input, modifying factors, girth and seam welds | **Delivered** ([ANNEX9D1_09813_INCREMENT.md](ANNEX9D1_09813_INCREMENT.md)): eleventh increment of the annex coverage plan. |
 | 0.98.12 | Weight functions (9B.14) | **Delivered** ([WEIGHTFN_09812_INCREMENT.md](WEIGHTFN_09812_INCREMENT.md)): tenth increment of the annex coverage plan; 9B.14.4 partial pending source review (EDR-C123). |
 | 0.98.11 | Nozzles, rings, bars and bolts, fillet welds, elbows, sleeves, clad (9B.7–9B.13, 9C.7–9C.13) | **Delivered** ([ATTACHMENTS_09811_INCREMENT.md](ATTACHMENTS_09811_INCREMENT.md)): ninth increment of the annex coverage plan. |
