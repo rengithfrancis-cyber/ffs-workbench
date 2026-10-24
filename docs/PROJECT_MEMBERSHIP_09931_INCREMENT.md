@@ -49,16 +49,21 @@ and the same request as the lead (never 404, so the refusals are the check and n
 
 ## Verification (implementation verification, not independent review)
 
-Run in the cloud session, where PyPI and npm are not reachable: FastAPI 0.115.12, Starlette 0.46.2, httpx 0.28.1, httpcore 1.0.9 and
-psycopg 3.2.9 (pure-Python driver) were taken from their GitHub tags, Python was 3.13 and Playwright the image's 1.63.0, against a
-throwaway PostgreSQL 16 server. The canonical run on the pinned dependencies and Python 3.11 is the GitHub Actions CI run recorded in
-the evidence manifest.
+Frozen as [docs/evidence/membership-09931.json](evidence/membership-09931.json).
 
-- Python on SQLite: 1069 run, 10 skipped; one failure, `test_saved_studies ... test_save_exact_partial_preview_and_summary_without_creating_assessment_runs`,
-  is a last-digit floating-point difference against a frozen fixture under Python 3.13 that fails identically on the unchanged 0.99.30
-  baseline in the same container (CI on Python 3.11 passed it on 0.99.30).
-- Python against PostgreSQL (`scripts/run_tests_postgres.py`): 1069 run, 11 skipped, the same single fixture difference.
-- Browser suite and JavaScript units: see the evidence manifest.
+- **GitHub Actions CI run [40118543625](https://github.com/rengithfrancis-cyber/ffs-workbench/actions/runs/40118543625)** on `fa10ced`
+  (Python 3.11, the pinned requirements): **every job succeeded**: Python on SQLite, the whole suite against PostgreSQL, JavaScript
+  units and frontend/API contracts, the Playwright browser suite, the production image smoke test and the Terraform checks. Its logs
+  could not be downloaded from the cloud session (the log storage host is refused by its proxy); the manifest records the job and
+  step conclusions from the GitHub API.
+- **Local runs in the cloud session**, where PyPI and npm are not reachable (FastAPI 0.115.12, Starlette 0.46.2, httpx 0.28.1, httpcore
+  1.0.9 and the psycopg 3.2.9 pure-Python driver from their GitHub tags; the image's Python 3.13 and Playwright 1.63.0; a throwaway
+  PostgreSQL 16): Python on SQLite 1069 run, 10 skipped, 1 failure; against PostgreSQL 1069 run, 12 skipped, the same failure; the
+  contracts check passed; the browser suite 180 passed, 7 failed. The Python failure and six browser failures (`saved-studies.spec.cjs`)
+  are one cause: Python 3.13 computes a last-digit-different study preview from the frozen fixture, so the frozen study hash no longer
+  matches. It fails identically on the unchanged 0.99.30 baseline in the same image and passes on CI. The seventh browser failure
+  (`figures-report.spec.cjs`) found that the Project Access section changed an open workspace's report; fixed in `fa10ced` (the section
+  is printed only once a project has a membership history) and passing on CI.
 
 ## Not done
 
