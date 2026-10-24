@@ -1,0 +1,779 @@
+{
+  "baseline": "d65bd9e",
+  "original_plate_load_cases": {
+    "request": {
+      "example_id": "sample-9-5",
+      "inputs": {
+        "unit_system": "US",
+        "inside_radius": 100,
+        "thickness": 1,
+        "depth": 0.3,
+        "half_length": 1.2,
+        "pressure": 0,
+        "primary_stress": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "residual_stress": 0,
+        "yield_strength": 40000,
+        "toughness": 80000,
+        "temperature": 70
+      },
+      "fad": {
+        "interaction_mode": "table_9_3"
+      },
+      "plate": {
+        "shape": "semi_elliptical",
+        "loading": "polynomial",
+        "stress": [
+          20000,
+          0,
+          0,
+          0,
+          0
+        ],
+        "half_width": 8,
+        "stress_source": "probe"
+      },
+      "load_cases": {
+        "basis": "probe",
+        "cases": [
+          {
+            "label": "5x primary",
+            "primary_stress": [
+              100000,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "label": "ignored pressure",
+            "pressure": 1000
+          }
+        ]
+      }
+    },
+    "cases": {
+      "basis": "probe",
+      "rule": "Governing case: highest FAD utilisation among the complete cases (ties keep the earlier case); each case is assessed on its own and acceptability is per case (9.4.3.2 STEP 12), not by the governing case alone.",
+      "cases": [
+        {
+          "label": "Base case (entered inputs)",
+          "overrides": {},
+          "note": "",
+          "pressure": null,
+          "lr": 0.7261269286287222,
+          "kr": 0.28153888696702317,
+          "status": "within_envelope",
+          "within_envelope": true,
+          "utilisation": 0.7261269286287221,
+          "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+          "lbb_status": null,
+          "input_hash": "77a594db1af2e75b5d540d4a9dadf63fe80d67533fc68b287cd9d24bc60fbfa8",
+          "blocked": null
+        },
+        {
+          "label": "5x primary",
+          "overrides": {
+            "primary_stress": [
+              100000.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "note": "",
+          "pressure": null,
+          "lr": 3.6306346431436105,
+          "kr": 1.4076944348351155,
+          "status": "outside_envelope",
+          "within_envelope": false,
+          "utilisation": 3.6306346431436096,
+          "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+          "lbb_status": null,
+          "input_hash": "cd4b9a2add93792ced04d262509ae49c04661e47e133713734bdef6f657a6761",
+          "blocked": null,
+          "applied_to": {
+            "primary_stress": "plate.stress"
+          }
+        },
+        {
+          "label": "ignored pressure",
+          "overrides": {
+            "pressure": 1000.0
+          },
+          "note": "",
+          "pressure": null,
+          "lr": null,
+          "kr": null,
+          "status": "blocked",
+          "within_envelope": null,
+          "utilisation": null,
+          "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+          "lbb_status": null,
+          "input_hash": null,
+          "blocked": "The selected route does not use the load-case pressure: changing it leaves every reported result unchanged. Enter the case on the route's own loads."
+        }
+      ],
+      "governing": {
+        "index": 1,
+        "label": "5x primary",
+        "utilisation": 3.6306346431436096
+      },
+      "blocked": [
+        "ignored pressure"
+      ],
+      "lbb_note": null,
+      "note": "Each load case re-runs the full solution with the same flaw, coefficients and material; temperature-indexed toughness follows the case temperature. The STEP tables of this record print the base case; the governing case is named here and in the summary."
+    },
+    "direct_100ksi": {
+      "method": "KPSCE2",
+      "component_geometry": "plate",
+      "lr": 3.6306346431436105,
+      "kr": null,
+      "fad": {
+        "status": "outside_envelope",
+        "complete": true,
+        "lr": 3.6306346431436105,
+        "lr_max": 1.0,
+        "kr_limit": null,
+        "points": [
+          {
+            "position": "base",
+            "constraint": "plane_strain",
+            "effective_length": 0.3,
+            "length_unit": "in",
+            "phi0": 1.0,
+            "kj": 0.0,
+            "x": 0.0,
+            "xi": 1.0,
+            "xi_source": "No secondary/residual driving force: interaction contribution is zero.",
+            "phi": 1.0,
+            "kr": 1.4076944348351155,
+            "missing": null,
+            "within_envelope": false
+          },
+          {
+            "position": "edge",
+            "constraint": "plane_stress",
+            "effective_length": 1.2,
+            "length_unit": "in",
+            "phi0": 1.0,
+            "kj": 0.0,
+            "x": 0.0,
+            "xi": 1.0,
+            "xi_source": "No secondary/residual driving force: interaction contribution is zero.",
+            "phi": 1.0,
+            "kr": 0.7831940972137041,
+            "missing": null,
+            "within_envelope": false
+          }
+        ],
+        "governing_position": "base",
+        "cutoff_basis": "Entered Lr cut-off 1 (STEP 12.1; the conservative value 1.0 of PTB-14:2023 p. 9-21 unless a material basis is recorded).",
+        "lr_max_basis": "entered",
+        "lr_max_assessment": 1.0,
+        "curve_reference": "Part 9 Eq. 9.22, reproduced in PTB-14:2023 p. 9-21.",
+        "scope": "Numerical envelope check only. Method applicability, material selection and engineering review remain outstanding."
+      },
+      "component": null,
+      "material": {
+        "mode": "supplied",
+        "source": "Supplied fracture toughness input.",
+        "toughness": 80000.0,
+        "unit": "psi\u221ain"
+      }
+    }
+  },
+  "invalid_load_case_silently_dropped": {
+    "request": {
+      "example_id": "sample-9-5",
+      "inputs": {
+        "unit_system": "US",
+        "inside_radius": 100,
+        "thickness": 1,
+        "depth": 0.3,
+        "half_length": 1.2,
+        "pressure": 0,
+        "primary_stress": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "residual_stress": 0,
+        "yield_strength": 40000,
+        "toughness": 80000,
+        "temperature": 70
+      },
+      "fad": {
+        "interaction_mode": "table_9_3"
+      },
+      "plate": {
+        "shape": "semi_elliptical",
+        "loading": "polynomial",
+        "stress": [
+          20000,
+          0,
+          0,
+          0,
+          0
+        ],
+        "half_width": 8,
+        "stress_source": "probe"
+      },
+      "load_cases": {
+        "basis": "Probe of a malformed nonblank load",
+        "cases": [
+          {
+            "label": "5x intended",
+            "pressure": null,
+            "temperature": null,
+            "residual_stress": null,
+            "primary_stress": null,
+            "secondary_coefficients": null,
+            "note": ""
+          }
+        ]
+      }
+    },
+    "entered": {
+      "basis": "Probe of a malformed nonblank load",
+      "cases": [
+        {
+          "label": "5x intended",
+          "primary_stress": "100000,0,0,0,typo",
+          "pressure": "",
+          "temperature": "",
+          "residual_stress": ""
+        }
+      ]
+    },
+    "result": {
+      "basis": "Probe of a malformed nonblank load",
+      "rule": "Governing case: highest FAD utilisation among the complete cases (ties keep the earlier case); each case is assessed on its own and acceptability is per case (9.4.3.2 STEP 12), not by the governing case alone.",
+      "cases": [
+        {
+          "label": "Base case (entered inputs)",
+          "overrides": {},
+          "note": "",
+          "pressure": null,
+          "lr": 0.7261269286287222,
+          "kr": 0.28153888696702317,
+          "status": "within_envelope",
+          "within_envelope": true,
+          "utilisation": 0.7261269286287221,
+          "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+          "lbb_status": null,
+          "input_hash": "7b3968fd49582e405cef940cc9b2103a4a840620ebfc827366030dbdd03d79f0",
+          "blocked": null
+        },
+        {
+          "label": "5x intended",
+          "overrides": {},
+          "note": "",
+          "pressure": null,
+          "lr": 0.7261269286287222,
+          "kr": 0.28153888696702317,
+          "status": "within_envelope",
+          "within_envelope": true,
+          "utilisation": 0.7261269286287221,
+          "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+          "lbb_status": null,
+          "input_hash": "240d4ef2873e01cd44e3d43c0ad082134bcb3bc97cd99a1ff38dfdab741f7fe0",
+          "blocked": null,
+          "applied_to": {}
+        }
+      ],
+      "governing": {
+        "index": 0,
+        "label": "Base case (entered inputs)",
+        "utilisation": 0.7261269286287221
+      },
+      "blocked": [],
+      "lbb_note": null,
+      "note": "Each load case re-runs the full solution with the same flaw, coefficients and material; temperature-indexed toughness follows the case temperature. The STEP tables of this record print the base case; the governing case is named here and in the summary."
+    }
+  },
+  "plate_component_rejected": {
+    "error": "ValueError: The Annex 2C / Part 3 component check uses the cylinder equations (2C.3.3.1) and needs a cylindrical shell with its inside radius and pressure; the selected route has no such shell. Remove the component check."
+  },
+  "sphere_component": {
+    "request": {
+      "example_id": "sample-9-5",
+      "inputs": {
+        "unit_system": "US",
+        "inside_radius": 100,
+        "thickness": 2,
+        "depth": 0.5,
+        "half_length": 2,
+        "pressure": 300,
+        "primary_stress": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "residual_stress": 0,
+        "yield_strength": 40000,
+        "toughness": 100000,
+        "temperature": 70
+      },
+      "fad": {
+        "interaction_mode": "table_9_3"
+      },
+      "sphere": {
+        "shape": "semi_elliptical",
+        "surface": "inside",
+        "loading": "pressure"
+      },
+      "component": {
+        "allowable_stress": 20000,
+        "thickness_nominal": 2
+      }
+    },
+    "relevance": {
+      "geometry": "sphere",
+      "fields": {
+        "inside_radius": {
+          "used": true,
+          "reason": ""
+        },
+        "thickness": {
+          "used": true,
+          "reason": ""
+        },
+        "depth": {
+          "used": true,
+          "reason": ""
+        },
+        "half_length": {
+          "used": true,
+          "reason": ""
+        },
+        "pressure": {
+          "used": true,
+          "reason": ""
+        },
+        "residual_stress": {
+          "used": true,
+          "reason": ""
+        },
+        "yield_strength": {
+          "used": true,
+          "reason": ""
+        },
+        "toughness": {
+          "used": true,
+          "reason": ""
+        },
+        "temperature": {
+          "used": true,
+          "reason": ""
+        }
+      },
+      "unused": []
+    },
+    "result": {
+      "method": "KSSCCE1",
+      "component_geometry": "sphere",
+      "lr": 0.18938748385861776,
+      "kr": null,
+      "fad": {
+        "status": "within_envelope",
+        "complete": true,
+        "lr": 0.18938748385861776,
+        "lr_max": 1.0,
+        "kr_limit": 0.9949576439209094,
+        "points": [
+          {
+            "position": "base",
+            "constraint": "plane_strain",
+            "effective_length": 0.5,
+            "length_unit": "in",
+            "phi0": 1.0,
+            "kj": 0.0,
+            "x": 0.0,
+            "xi": 1.0,
+            "xi_source": "No secondary/residual driving force: interaction contribution is zero.",
+            "phi": 1.0,
+            "kr": 0.10662485785564019,
+            "missing": null,
+            "within_envelope": true
+          },
+          {
+            "position": "edge",
+            "constraint": "plane_stress",
+            "effective_length": 2.0,
+            "length_unit": "in",
+            "phi0": 1.0,
+            "kj": 0.0,
+            "x": 0.0,
+            "xi": 1.0,
+            "xi_source": "No secondary/residual driving force: interaction contribution is zero.",
+            "phi": 1.0,
+            "kr": 0.05738682206861745,
+            "missing": null,
+            "within_envelope": true
+          }
+        ],
+        "governing_position": "base",
+        "cutoff_basis": "Entered Lr cut-off 1 (STEP 12.1; the conservative value 1.0 of PTB-14:2023 p. 9-21 unless a material basis is recorded).",
+        "lr_max_basis": "entered",
+        "lr_max_assessment": 1.0,
+        "curve_reference": "Part 9 Eq. 9.22, reproduced in PTB-14:2023 p. 9-21.",
+        "scope": "Numerical envelope check only. Method applicability, material selection and engineering review remain outstanding."
+      },
+      "component": {
+        "calculator_version": "1.0.0",
+        "name": "",
+        "formula": "annex_2c",
+        "unit_system": "US",
+        "us": {
+          "pressure": 300.0,
+          "radius": 100.0,
+          "thickness": 2.0,
+          "allowable": 20000.0,
+          "thickness_nominal": 2.0,
+          "loss": 0.0,
+          "fca": 0.0,
+          "supplemental_thickness": 0.0,
+          "e_longitudinal": 1.0,
+          "e_circumferential": 1.0,
+          "shell": {
+            "circumferential": {
+              "branch": "(a)",
+              "equations": [
+                "2C.9",
+                "2C.10",
+                "2C.11"
+              ],
+              "tmin": 1.513622603430878,
+              "mawp": 395.25691699604744,
+              "sigma_m": 15180.0
+            },
+            "longitudinal": {
+              "branch": "(c)",
+              "equations": [
+                "2C.15",
+                "2C.16",
+                "2C.17"
+              ],
+              "tmin": 0.7477567298105683,
+              "mawp": 806.4516129032257,
+              "sigma_m": 7440.0
+            },
+            "tmin": 1.513622603430878,
+            "mawp": 395.25691699604744,
+            "sigma_max": 15180.0,
+            "formula": "annex_2c",
+            "sigma_max_e1": 15180.0
+          }
+        },
+        "notes": [],
+        "source_pdf_pages": [
+          99,
+          100
+        ],
+        "display": {
+          "tmin": 1.513622603430878,
+          "mawp": 395.25691699604744,
+          "sigma_max": 15180.0,
+          "circumferential": {
+            "branch": "(a)",
+            "equations": [
+              "2C.9",
+              "2C.10",
+              "2C.11"
+            ],
+            "tmin": 1.513622603430878,
+            "mawp": 395.25691699604744,
+            "sigma_m": 15180.0
+          },
+          "longitudinal": {
+            "branch": "(c)",
+            "equations": [
+              "2C.15",
+              "2C.16",
+              "2C.17"
+            ],
+            "tmin": 0.7477567298105683,
+            "mawp": 806.4516129032257,
+            "sigma_m": 7440.0
+          }
+        }
+      },
+      "material": {
+        "mode": "supplied",
+        "source": "Supplied fracture toughness input.",
+        "toughness": 100000.0,
+        "unit": "psi\u221ain"
+      }
+    }
+  },
+  "temperature_saturation": {
+    "request": {
+      "example_id": "sample-9-5",
+      "inputs": {
+        "unit_system": "US",
+        "inside_radius": 100,
+        "thickness": 1,
+        "depth": 0.3,
+        "half_length": 1.2,
+        "pressure": 0,
+        "primary_stress": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "residual_stress": 0,
+        "yield_strength": 40000,
+        "toughness": 80000,
+        "temperature": 300
+      },
+      "fad": {
+        "interaction_mode": "table_9_3"
+      },
+      "plate": {
+        "shape": "semi_elliptical",
+        "loading": "polynomial",
+        "stress": [
+          20000,
+          0,
+          0,
+          0,
+          0
+        ],
+        "half_width": 8,
+        "stress_source": "probe"
+      },
+      "material": {
+        "mode": "indexed_curve",
+        "curve": "KIC",
+        "reference_temperature": 0,
+        "upper_shelf_toughness": 100000,
+        "reference_source": "probe",
+        "applicability_note": "probe"
+      },
+      "load_cases": {
+        "basis": "probe",
+        "cases": [
+          {
+            "label": "hot 350F",
+            "temperature": 350
+          },
+          {
+            "label": "cold -100F",
+            "temperature": -100
+          }
+        ]
+      }
+    },
+    "available_fields": {
+      "pressure": {
+        "used": false,
+        "applied_to": "inputs.pressure"
+      },
+      "temperature": {
+        "used": false,
+        "applied_to": "inputs.temperature"
+      },
+      "primary_stress": {
+        "used": true,
+        "applied_to": "plate.stress"
+      },
+      "residual_stress": {
+        "used": true,
+        "applied_to": "inputs.residual_stress"
+      },
+      "secondary_coefficients": {
+        "used": true,
+        "applied_to": "stress_profiles.secondary"
+      }
+    },
+    "cases": {
+      "basis": "probe",
+      "rule": "Governing case: highest FAD utilisation among the complete cases (ties keep the earlier case); each case is assessed on its own and acceptability is per case (9.4.3.2 STEP 12), not by the governing case alone.",
+      "cases": [
+        {
+          "label": "Base case (entered inputs)",
+          "overrides": {},
+          "note": "",
+          "pressure": null,
+          "lr": 0.7261269286287222,
+          "kr": 0.22523110957361853,
+          "status": "within_envelope",
+          "within_envelope": true,
+          "utilisation": 0.7261269286287221,
+          "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+          "lbb_status": null,
+          "input_hash": "d7356eab11f80a8ab4d03371625de7f99afa3593b118bb8155ab406819b59aee",
+          "blocked": null
+        },
+        {
+          "label": "hot 350F",
+          "overrides": {
+            "temperature": 350.0
+          },
+          "note": "",
+          "pressure": null,
+          "lr": null,
+          "kr": null,
+          "status": "blocked",
+          "within_envelope": null,
+          "utilisation": null,
+          "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+          "lbb_status": null,
+          "input_hash": null,
+          "blocked": "The selected route does not use the load-case temperature: changing it leaves every reported result unchanged. Enter the case on the route's own loads."
+        },
+        {
+          "label": "cold -100F",
+          "overrides": {
+            "temperature": -100.0
+          },
+          "note": "",
+          "pressure": null,
+          "lr": 0.7261269286287222,
+          "kr": 0.6255377147520372,
+          "status": "within_envelope",
+          "within_envelope": true,
+          "utilisation": 0.8391056498220075,
+          "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+          "lbb_status": null,
+          "input_hash": "2841b45dfb0c52cb78c940eac2f44c38a1f0f261c901c83570ff602628c27d5b",
+          "blocked": null,
+          "applied_to": {
+            "temperature": "inputs.temperature"
+          }
+        }
+      ],
+      "governing": {
+        "index": 2,
+        "label": "cold -100F",
+        "utilisation": 0.8391056498220075
+      },
+      "blocked": [
+        "hot 350F"
+      ],
+      "lbb_note": null,
+      "note": "Each load case re-runs the full solution with the same flaw, coefficients and material; temperature-indexed toughness follows the case temperature. The STEP tables of this record print the base case; the governing case is named here and in the summary."
+    }
+  },
+  "J_invariance": {
+    "before_MPa_sqrt_m": 196.16166721178365,
+    "after_MPa_sqrt_m": 196.16166721178365
+  },
+  "annex_growth_units": {
+    "request_US": {
+      "preset": "custom",
+      "target_cycles": 10000,
+      "annex_law": {
+        "law": "paris_temperature",
+        "c": 1e-10,
+        "n": 3,
+        "threshold": 5,
+        "modulus_ratio": 1
+      }
+    },
+    "request_after_SI": {
+      "preset": "custom",
+      "law": "paris_threshold",
+      "c": null,
+      "n": null,
+      "walker_m": 0.0,
+      "threshold_mode": "barsom",
+      "threshold": 0.0,
+      "min_load_factor": 0.0,
+      "target_cycles": 10000.0,
+      "step_fraction": 0.01,
+      "source": "",
+      "required_cycles": null,
+      "life_margin": 1.0,
+      "blocks": null,
+      "block_source": "",
+      "annex_law": {
+        "law": "paris_temperature",
+        "c": 1e-10,
+        "n": 3.0,
+        "threshold": 5.0,
+        "modulus_ratio": 1.0,
+        "walker_m": 0.0,
+        "c1": null,
+        "n1": null,
+        "c2": null,
+        "n2": null,
+        "c3": null,
+        "n3": null,
+        "transition_1": null,
+        "transition_2": null,
+        "forman_m": 0.0,
+        "p": 0.0,
+        "q": 0.0,
+        "k_ic": null,
+        "closure_f": 0.0,
+        "collipriest_a": 1.0,
+        "crude": "sweet",
+        "h2s_ppm": null
+      }
+    },
+    "before_in_cycle": 1.0000000000000001e-07,
+    "expected_after_mm_cycle": 2.5400000000000002e-06,
+    "actual_after_mm_cycle": 1.3268062958373387e-07,
+    "actual_over_expected": 0.052236468340052696,
+    "expected_SI_C": 1.914371380335531e-09,
+    "expected_SI_threshold": 5.494217470543774
+  },
+  "sphere_linear_units": {
+    "request": {
+      "example_id": "sample-9-5",
+      "inputs": {
+        "unit_system": "SI",
+        "inside_radius": 2540,
+        "thickness": 25.4,
+        "depth": 7.619999999999999,
+        "half_length": 30.479999999999997,
+        "pressure": 0.6894757293168361,
+        "residual_stress": 0,
+        "yield_strength": 275.79029172673444,
+        "temperature": 37.77777777777778,
+        "toughness": 87.90747952870038,
+        "primary_stress": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "fad": {
+        "interaction_mode": "table_9_3"
+      },
+      "sphere": {
+        "shape": "through_wall",
+        "surface": "inside",
+        "loading": "membrane_bending",
+        "membrane_stress": 131.00038857019885,
+        "bending_stress": 6.894757293168361,
+        "linear_stress": [
+          20000,
+          -2000
+        ],
+        "stress_source": "probe"
+      }
+    },
+    "result": {
+      "error": "ValidationError: 1 validation error for CalculationRequest\nsphere\n  Value error, The membrane and bending stresses do not match \u03c30 + \u03c31\u00b7x/t (\u03c3m = \u03c30 + \u03c31/2, \u03c3b = \u2212\u03c31/2). [type=value_error, input_value={'shape': 'through_wall',...stress_source': 'probe'}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.11/v/value_error"
+    }
+  }
+}

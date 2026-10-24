@@ -1,0 +1,434 @@
+[
+  {
+    "version": "0.99.37",
+    "revision": "e20bc66",
+    "manifest": "docs/evidence/ui-u1u2-09937.json",
+    "source_count": 915,
+    "source_mismatches": [
+      {
+        "path": "docs/ANNEX9A_VALIDATION_RECORDS.md",
+        "expected": "63aae412d7531685cfbfe8cd08df594bfc468e005b6d02a8bcd9bc67f466c657",
+        "actual": "f3a08057c8fc2236a43f713062f240cca86e3628019eb89db79a6a0117e94a40",
+        "removed_line_count": 1,
+        "added_line_count": 1,
+        "added_manifest_links": [
+          "docs/evidence/ui-u1u2-09937.json"
+        ]
+      }
+    ],
+    "missing_from_commit": [],
+    "checks": {
+      "python": {
+        "declared": {
+          "run": 1102,
+          "passed": 1094,
+          "skipped": 8,
+          "log": ".work/verification/ui-u1u2-09937/python-tests.log"
+        },
+        "log_exists": true,
+        "log_sha256": "c62548fa50d47f5f4c1c09d27fb345f28cba5b0103a5fd37a94b4dd1b5ae57b3",
+        "summaries": [
+          "Ran 1102 tests in 68.972s",
+          "OK (skipped=8)"
+        ]
+      },
+      "javascript": {
+        "declared": {
+          "passed": 66,
+          "log": ".work/verification/ui-u1u2-09937/javascript-tests.log"
+        },
+        "log_exists": true,
+        "log_sha256": "9ff0a8ac5e3db178e3bfa05a4475195f626b67a92717c27758268b174d8e8d84",
+        "summaries": [
+          "# tests 66",
+          "# pass 66",
+          "# fail 0"
+        ]
+      },
+      "frontend_api_contracts": {
+        "declared": {
+          "status": "passed",
+          "log": ".work/verification/ui-u1u2-09937/contracts.log"
+        },
+        "log_exists": true,
+        "log_sha256": "cc246d20f2bc7d1d53710a2aae9c582234694f7927c6bd3bc78667dcb4e88f6c",
+        "summaries": [],
+        "tail": [
+          "    \"outside changed geometry remains blocked\",",
+          "    \"full pressure manual A1 and paired Pb survive helper/API\",",
+          "    \"full pressure study archive/report retain mode and calculation evidence\"",
+          "  ],",
+          "  \"engine_version\": \"0.64.0\"",
+          "}"
+        ]
+      },
+      "browser": {
+        "declared": {
+          "browser_error_logs_empty": 194,
+          "log": ".work/verification/ui-u1u2-09937/browser-run.log",
+          "start": "2026-10-24T20:57:32.031Z",
+          "expected": 194,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0,
+          "results": ".work/verification/ui-u1u2-09937/browser-results.json"
+        },
+        "log_exists": true,
+        "log_sha256": "ac519b47f4799308d88074e529b3ccd2e4ca438821380a38ff3f16ea014f522a",
+        "summaries": [
+          "  194 passed (7.1m)"
+        ],
+        "results_exist": true,
+        "actual_browser_stats": {
+          "startTime": "2026-10-24T20:57:32.031Z",
+          "duration": 425425.502,
+          "expected": 194,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        }
+      },
+      "python_postgres_local": {
+        "declared": {
+          "server": "local pgserver PostgreSQL 16.2 via scripts/run_tests_postgres.py, client tools on PATH, FFS_REQUIRE_PG_TOOLS=1",
+          "log": ".work/verification/ui-u1u2-09937/python-postgres-local.log",
+          "log_sha256": "b84352544535d4237633e640d1bc8ea919d5c7a9ccf3f53e1e30e51b7f02e6aa",
+          "run": 1102,
+          "passed": 1092,
+          "skipped": 10
+        },
+        "log_exists": true,
+        "log_sha256": "b84352544535d4237633e640d1bc8ea919d5c7a9ccf3f53e1e30e51b7f02e6aa",
+        "summaries": [
+          "Ran 1102 tests in 82.987s",
+          "OK (skipped=10)"
+        ],
+        "matches_recorded_hash": true
+      }
+    }
+  },
+  {
+    "version": "0.99.38",
+    "revision": "d80ba95",
+    "manifest": "docs/evidence/ui-u3-09938.json",
+    "source_count": 919,
+    "source_mismatches": [
+      {
+        "path": "docs/ANNEX9A_VALIDATION_RECORDS.md",
+        "expected": "df38cce3ab28bc6d2b8ce52d04b477d257669810a11ab2f1ffbe9fc7980bd788",
+        "actual": "b80f025bfb22b5526d2d7a5d92aaa6d9a64a9c393ef2081851b101bc89a07472",
+        "removed_line_count": 1,
+        "added_line_count": 1,
+        "added_manifest_links": [
+          "docs/evidence/ui-u3-09938.json"
+        ]
+      }
+    ],
+    "missing_from_commit": [],
+    "checks": {
+      "python": {
+        "declared": {
+          "run": 1112,
+          "passed": 1104,
+          "skipped": 8,
+          "log": ".work/verification/ui-u3-09938/python-tests.log"
+        },
+        "log_exists": true,
+        "log_sha256": "c1f05ee1a10151219d5f65e2abb80e0d47d3361d5bd140f4a44acf84e9feb316",
+        "summaries": [
+          "Ran 1112 tests in 71.050s",
+          "OK (skipped=8)"
+        ]
+      },
+      "javascript": {
+        "declared": {
+          "passed": 66,
+          "log": ".work/verification/ui-u3-09938/javascript-tests.log"
+        },
+        "log_exists": true,
+        "log_sha256": "e355c8cca7ca6e5ac86ad3a008581de0e6260634f57c5fa05464225fe7bef304",
+        "summaries": [
+          "# tests 66",
+          "# pass 66",
+          "# fail 0"
+        ]
+      },
+      "frontend_api_contracts": {
+        "declared": {
+          "status": "passed",
+          "log": ".work/verification/ui-u3-09938/contracts.log"
+        },
+        "log_exists": true,
+        "log_sha256": "271881ee9c9c11b4abf7e3f1bd33a1032023faa984ffd04fb0a5b8616a44a148",
+        "summaries": [],
+        "tail": [
+          "    \"outside changed geometry remains blocked\",",
+          "    \"full pressure manual A1 and paired Pb survive helper/API\",",
+          "    \"full pressure study archive/report retain mode and calculation evidence\"",
+          "  ],",
+          "  \"engine_version\": \"0.65.0\"",
+          "}"
+        ]
+      },
+      "browser": {
+        "declared": {
+          "browser_error_logs_empty": 195,
+          "log": ".work/verification/ui-u3-09938/browser-run.log",
+          "start": "2026-10-24T21:27:31.059Z",
+          "expected": 195,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0,
+          "results": ".work/verification/ui-u3-09938/browser-results.json"
+        },
+        "log_exists": true,
+        "log_sha256": "a0ee6cec2a41ffcbcb55415abed637b517ca26ead1959c276819adfe862e5b06",
+        "summaries": [
+          "  195 passed (7.2m)"
+        ],
+        "results_exist": true,
+        "actual_browser_stats": {
+          "startTime": "2026-10-24T21:27:31.059Z",
+          "duration": 432092.726,
+          "expected": 195,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        }
+      },
+      "python_postgres_local": {
+        "declared": {
+          "server": "local pgserver PostgreSQL 16.2 via scripts/run_tests_postgres.py, client tools on PATH, FFS_REQUIRE_PG_TOOLS=1",
+          "log": ".work/verification/ui-u3-09938/python-postgres-local.log",
+          "log_sha256": "c815a30b19e2eb1f8ba5baafbda8eb4a94928b8a6e2a150338f355bc9fb6963d",
+          "run": 1112,
+          "passed": 1102,
+          "skipped": 10
+        },
+        "log_exists": true,
+        "log_sha256": "c815a30b19e2eb1f8ba5baafbda8eb4a94928b8a6e2a150338f355bc9fb6963d",
+        "summaries": [
+          "Ran 1112 tests in 84.948s",
+          "OK (skipped=10)"
+        ],
+        "matches_recorded_hash": true
+      }
+    }
+  },
+  {
+    "version": "0.99.39",
+    "revision": "e9e050e",
+    "manifest": "docs/evidence/ui-u4u5-09939.json",
+    "source_count": 924,
+    "source_mismatches": [
+      {
+        "path": "docs/ANNEX9A_VALIDATION_RECORDS.md",
+        "expected": "8c8f44e15f9e347f90d67ae1acddb93fa52737c3de5b47a55933dab8f670a7f4",
+        "actual": "ece502496528c0f28f4ee2fd3a20f17a1fa7d4482cda72d5b8d9a2ac10e33fe9",
+        "removed_line_count": 1,
+        "added_line_count": 1,
+        "added_manifest_links": [
+          "docs/evidence/ui-u4u5-09939.json"
+        ]
+      }
+    ],
+    "missing_from_commit": [],
+    "checks": {
+      "python": {
+        "declared": {
+          "run": 1116,
+          "passed": 1108,
+          "skipped": 8,
+          "log": ".work/verification/ui-u4u5-09939/python-tests.log"
+        },
+        "log_exists": true,
+        "log_sha256": "f15948cf10c2a65c9dec4462ff5461514cc61879e4df78b754bfa9bc3adb3fce",
+        "summaries": [
+          "Ran 1116 tests in 71.041s",
+          "OK (skipped=8)"
+        ]
+      },
+      "javascript": {
+        "declared": {
+          "passed": 66,
+          "log": ".work/verification/ui-u4u5-09939/javascript-tests.log"
+        },
+        "log_exists": true,
+        "log_sha256": "b7d3a2a7eeecaaf7f72276e9199968f970a22fc370bcab89eb119347813a0aba",
+        "summaries": [
+          "# tests 66",
+          "# pass 66",
+          "# fail 0"
+        ]
+      },
+      "frontend_api_contracts": {
+        "declared": {
+          "status": "passed",
+          "log": ".work/verification/ui-u4u5-09939/contracts.log"
+        },
+        "log_exists": true,
+        "log_sha256": "271881ee9c9c11b4abf7e3f1bd33a1032023faa984ffd04fb0a5b8616a44a148",
+        "summaries": [],
+        "tail": [
+          "    \"outside changed geometry remains blocked\",",
+          "    \"full pressure manual A1 and paired Pb survive helper/API\",",
+          "    \"full pressure study archive/report retain mode and calculation evidence\"",
+          "  ],",
+          "  \"engine_version\": \"0.65.0\"",
+          "}"
+        ]
+      },
+      "browser": {
+        "declared": {
+          "browser_error_logs_empty": 204,
+          "log": ".work/verification/ui-u4u5-09939/browser-run.log",
+          "start": "2026-10-24T21:48:48.402Z",
+          "expected": 204,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0,
+          "results": ".work/verification/ui-u4u5-09939/browser-results.json"
+        },
+        "log_exists": true,
+        "log_sha256": "91a94f53ff51c918e313d6060605ac86888e808c3d64f792ecebefd960835da5",
+        "summaries": [
+          "  204 passed (7.3m)"
+        ],
+        "results_exist": true,
+        "actual_browser_stats": {
+          "startTime": "2026-10-24T21:48:48.402Z",
+          "duration": 438741.083,
+          "expected": 204,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        }
+      },
+      "python_postgres_local": {
+        "declared": {
+          "server": "local pgserver PostgreSQL 16.2 via scripts/run_tests_postgres.py, client tools on PATH, FFS_REQUIRE_PG_TOOLS=1",
+          "log": ".work/verification/ui-u4u5-09939/python-postgres-local.log",
+          "log_sha256": "4372241211198a7e11ca24a5a7e5d4fd0e146fa5a07a3c0e594d1009cb02c40b",
+          "run": 1116,
+          "passed": 1106,
+          "skipped": 10
+        },
+        "log_exists": true,
+        "log_sha256": "4372241211198a7e11ca24a5a7e5d4fd0e146fa5a07a3c0e594d1009cb02c40b",
+        "summaries": [
+          "Ran 1116 tests in 85.810s",
+          "OK (skipped=10)"
+        ],
+        "matches_recorded_hash": true
+      }
+    }
+  },
+  {
+    "version": "0.99.40",
+    "revision": "d65bd9e",
+    "manifest": "docs/evidence/ui-u6-09940.json",
+    "source_count": 927,
+    "source_mismatches": [
+      {
+        "path": "docs/ANNEX9A_VALIDATION_RECORDS.md",
+        "expected": "8754851b4a43c46d9afcc58f408d4033470fa6ecd7ac181cebf99d171b6f58b4",
+        "actual": "91e153bec105f65aa1114e6dc7235daf653cec3457845f3e768233d75dab6f09",
+        "removed_line_count": 1,
+        "added_line_count": 1,
+        "added_manifest_links": [
+          "docs/evidence/ui-u6-09940.json"
+        ]
+      }
+    ],
+    "missing_from_commit": [],
+    "checks": {
+      "python": {
+        "declared": {
+          "run": 1116,
+          "passed": 1108,
+          "skipped": 8,
+          "log": ".work/verification/ui-u6-09940/python-tests.log"
+        },
+        "log_exists": true,
+        "log_sha256": "3a7cbb8c8d33680521a1eb6c47621218b608dfa66e7528d18a55abef819ec24e",
+        "summaries": [
+          "Ran 1116 tests in 69.603s",
+          "OK (skipped=8)"
+        ]
+      },
+      "javascript": {
+        "declared": {
+          "passed": 66,
+          "log": ".work/verification/ui-u6-09940/javascript-tests.log"
+        },
+        "log_exists": true,
+        "log_sha256": "784a01187f5dc811a9b6e62861b66ef1bb0dade49450b645d9aebb2d114517ab",
+        "summaries": [
+          "# tests 66",
+          "# pass 66",
+          "# fail 0"
+        ]
+      },
+      "frontend_api_contracts": {
+        "declared": {
+          "status": "passed",
+          "log": ".work/verification/ui-u6-09940/contracts.log"
+        },
+        "log_exists": true,
+        "log_sha256": "271881ee9c9c11b4abf7e3f1bd33a1032023faa984ffd04fb0a5b8616a44a148",
+        "summaries": [],
+        "tail": [
+          "    \"outside changed geometry remains blocked\",",
+          "    \"full pressure manual A1 and paired Pb survive helper/API\",",
+          "    \"full pressure study archive/report retain mode and calculation evidence\"",
+          "  ],",
+          "  \"engine_version\": \"0.65.0\"",
+          "}"
+        ]
+      },
+      "browser": {
+        "declared": {
+          "browser_error_logs_empty": 208,
+          "log": ".work/verification/ui-u6-09940/browser-run.log",
+          "start": "2026-10-24T22:18:19.827Z",
+          "expected": 208,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0,
+          "results": ".work/verification/ui-u6-09940/browser-results.json"
+        },
+        "log_exists": true,
+        "log_sha256": "1e7915bf3d37d62a5f58cb21a169b69ae6a12db33a8f38545c115ea5d015fdbe",
+        "summaries": [
+          "  208 passed (7.6m)"
+        ],
+        "results_exist": true,
+        "actual_browser_stats": {
+          "startTime": "2026-10-24T22:18:19.827Z",
+          "duration": 455952.692,
+          "expected": 208,
+          "skipped": 0,
+          "unexpected": 0,
+          "flaky": 0
+        }
+      },
+      "python_postgres_local": {
+        "declared": {
+          "server": "local pgserver PostgreSQL 16.2 via scripts/run_tests_postgres.py, client tools on PATH, FFS_REQUIRE_PG_TOOLS=1",
+          "log": ".work/verification/ui-u6-09940/python-postgres-local.log",
+          "log_sha256": "ec1649aaf95628500c864242a324be96b1657be160b01c1f97b351939a0ef210",
+          "run": 1116,
+          "passed": 1106,
+          "skipped": 10
+        },
+        "log_exists": true,
+        "log_sha256": "ec1649aaf95628500c864242a324be96b1657be160b01c1f97b351939a0ef210",
+        "summaries": [
+          "Ran 1116 tests in 84.264s",
+          "OK (skipped=10)"
+        ],
+        "matches_recorded_hash": true
+      }
+    }
+  }
+]

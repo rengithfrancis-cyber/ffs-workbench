@@ -1,0 +1,11 @@
+test_issue_bind_rendition_supersede_and_refusals (test_issuance.ApiTests.test_issue_bind_rendition_supersede_and_refusals) ... ok
+test_every_report_has_a_pdf_matching_the_print_pagination (test_pdf_rerun.ApiTests.test_every_report_has_a_pdf_matching_the_print_pagination) ... /Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/PyPDF2/__init__.py:21: DeprecationWarning: PyPDF2 is deprecated. Please move to the pypdf library instead.
+  warnings.warn(
+ok
+test_pdf_carries_the_note_and_the_qualification (test_report_integrity.ReportIntegrityTests.test_pdf_carries_the_note_and_the_qualification) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 4.677s
+
+OK
+Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.

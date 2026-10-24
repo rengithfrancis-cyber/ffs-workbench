@@ -1,0 +1,681 @@
+{
+  "runs": [
+    {
+      "run": "browser-author",
+      "stats": {
+        "startTime": "2026-10-24T23:01:23.316Z",
+        "duration": 26781.236,
+        "expected": 18,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "original_results": "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/browser-author/results.json",
+      "original_results_sha256": "071d7c538a1d8aa49f5bd64f71758f88a0c46ae08c0e4950f8ec3d6415a7f342"
+    },
+    {
+      "run": "browser-independent",
+      "stats": {
+        "startTime": "2026-10-24T23:04:29.413Z",
+        "duration": 60979.568,
+        "expected": 9,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "original_results": "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/browser-independent/results.json",
+      "original_results_sha256": "ed279af837643ec7e85a643a558785cef56dfffe301e8aa1092686ac0edd7e98"
+    },
+    {
+      "run": "browser-extra",
+      "stats": {
+        "startTime": "2026-10-24T23:06:16.670Z",
+        "duration": 4247.85,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "original_results": "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/browser-extra/results.json",
+      "original_results_sha256": "6bb31ffeb6d875696a9a84092f4c49b081f4e2376e0b203892e1479896729b6b"
+    }
+  ],
+  "tests": [
+    {
+      "title": "ring, hole corner and residual choices follow the capability contract",
+      "run": "browser-author",
+      "status": "passed",
+      "duration_ms": 2216,
+      "attachments": [
+        {
+          "name": "browser-errors",
+          "path": "browser-details/ring-hole-corner-and-residual-choices-follow-the-capability-contract/browser-author-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/ring-hole-corner-and-residual-choices-follow-the-capability-contract/browser-author-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "a generic assessment: FAD re-enabled shows and sends Table 9.3; no example preset (UI-015, UI-017)",
+      "run": "browser-author",
+      "status": "passed",
+      "duration_ms": 1348,
+      "attachments": [
+        {
+          "name": "browser-errors",
+          "path": "browser-details/a-generic-assessment-fad-re-enabled-shows-and-sends-table-9-3-no-example-preset-ui-015-ui-017-/browser-author-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/a-generic-assessment-fad-re-enabled-shows-and-sends-table-9-3-no-example-preset-ui-015-ui-017-/browser-author-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "Eq. 9.23 is unavailable with a non-unit cut-off, with a repair to Eq. 9.22 (UI-018)",
+      "run": "browser-author",
+      "status": "passed",
+      "duration_ms": 1358,
+      "attachments": [
+        {
+          "name": "browser-errors",
+          "path": "browser-details/eq-9-23-is-unavailable-with-a-non-unit-cut-off-with-a-repair-to-eq-9-22-ui-018-/browser-author-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/eq-9-23-is-unavailable-with-a-non-unit-cut-off-with-a-repair-to-eq-9-22-ui-018-/browser-author-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "the Walker exponent is entered, sent and changes the growth (UI-019)",
+      "run": "browser-author",
+      "status": "passed",
+      "duration_ms": 1556,
+      "attachments": [
+        {
+          "name": "browser-errors",
+          "path": "browser-details/the-walker-exponent-is-entered-sent-and-changes-the-growth-ui-019-/browser-author-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/the-walker-exponent-is-entered-sent-and-changes-the-growth-ui-019-/browser-author-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "a draft copied from an outside-surface reproduction does not offer Save as template (UI-022)",
+      "run": "browser-author",
+      "status": "passed",
+      "duration_ms": 1557,
+      "attachments": [
+        {
+          "name": "browser-errors",
+          "path": "browser-details/a-draft-copied-from-an-outside-surface-reproduction-does-not-offer-save-as-template-ui-022-/browser-author-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/a-draft-copied-from-an-outside-surface-reproduction-does-not-offer-save-as-template-ui-022-/browser-author-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "a failed template fetch is not shown as an empty library (UI-023)",
+      "run": "browser-author",
+      "status": "passed",
+      "duration_ms": 1053,
+      "attachments": [
+        {
+          "name": "browser-errors",
+          "path": "browser-details/a-failed-template-fetch-is-not-shown-as-an-empty-library-ui-023-/browser-author-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/a-failed-template-fetch-is-not-shown-as-an-empty-library-ui-023-/browser-author-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "Home leads to new work and templates; Learn, Reference and Tools hold the rest (1440 px)",
+      "run": "browser-author",
+      "status": "passed",
+      "duration_ms": 1149,
+      "attachments": [
+        {
+          "name": "browser-errors",
+          "path": "browser-details/home-leads-to-new-work-and-templates-learn-reference-and-tools-hold-the-rest-1440-px-/browser-author-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/home-leads-to-new-work-and-templates-learn-reference-and-tools-hold-the-rest-1440-px-/browser-author-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "Home leads to new work and templates; Learn, Reference and Tools hold the rest (390 px)",
+      "run": "browser-author",
+      "status": "passed",
+      "duration_ms": 1134,
+      "attachments": [
+        {
+          "name": "browser-errors",
+          "path": "browser-details/home-leads-to-new-work-and-templates-learn-reference-and-tools-hold-the-rest-390-px-/browser-author-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/home-leads-to-new-work-and-templates-learn-reference-and-tools-hold-the-rest-390-px-/browser-author-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "deep links open a destination, and an assessment folds the calculators behind Tools",
+      "run": "browser-author",
+      "status": "passed",
+      "duration_ms": 1251,
+      "attachments": [
+        {
+          "name": "browser-errors",
+          "path": "browser-details/deep-links-open-a-destination-and-an-assessment-folds-the-calculators-behind-tools/browser-author-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/deep-links-open-a-destination-and-an-assessment-folds-the-calculators-behind-tools/browser-author-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "templates show their units, revision and author (IA-02)",
+      "run": "browser-author",
+      "status": "passed",
+      "duration_ms": 1039,
+      "attachments": [
+        {
+          "name": "browser-errors",
+          "path": "browser-details/templates-show-their-units-revision-and-author-ia-02-/browser-author-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/templates-show-their-units-revision-and-author-ia-02-/browser-author-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "a template is detached when its flaw description changes (UI-007)",
+      "run": "browser-author",
+      "status": "passed",
+      "duration_ms": 1140,
+      "attachments": [
+        {
+          "name": "browser-errors",
+          "path": "browser-details/a-template-is-detached-when-its-flaw-description-changes-ui-007-/browser-author-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/a-template-is-detached-when-its-flaw-description-changes-ui-007-/browser-author-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "New assessment asks before discarding unsaved edits of a saved draft (UI-009)",
+      "run": "browser-author",
+      "status": "passed",
+      "duration_ms": 1820,
+      "attachments": [
+        {
+          "name": "browser-errors",
+          "path": "browser-details/new-assessment-asks-before-discarding-unsaved-edits-of-a-saved-draft-ui-009-/browser-author-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/new-assessment-asks-before-discarding-unsaved-edits-of-a-saved-draft-ui-009-/browser-author-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "Annex 9I left from another route is shown with its removal, never hidden (UI-016)",
+      "run": "browser-author",
+      "status": "passed",
+      "duration_ms": 1938,
+      "attachments": [
+        {
+          "name": "browser-errors",
+          "path": "browser-details/annex-9i-left-from-another-route-is-shown-with-its-removal-never-hidden-ui-016-/browser-author-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/annex-9i-left-from-another-route-is-shown-with-its-removal-never-hidden-ui-016-/browser-author-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "opening an example after a hole route clears the hole state (UI-008)",
+      "run": "browser-author",
+      "status": "passed",
+      "duration_ms": 1363,
+      "attachments": [
+        {
+          "name": "browser-errors",
+          "path": "browser-details/opening-an-example-after-a-hole-route-clears-the-hole-state-ui-008-/browser-author-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/opening-an-example-after-a-hole-route-clears-the-hole-state-ui-008-/browser-author-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "switching units keeps the J-test toughness and the flow-stress cut-off physically unchanged",
+      "run": "browser-author",
+      "status": "passed",
+      "duration_ms": 1671,
+      "attachments": [
+        {
+          "name": "browser-errors",
+          "path": "browser-details/switching-units-keeps-the-j-test-toughness-and-the-flow-stress-cut-off-physically-unchanged/browser-author-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/switching-units-keeps-the-j-test-toughness-and-the-flow-stress-cut-off-physically-unchanged/browser-author-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "a worked sample starts in its own units",
+      "run": "browser-author",
+      "status": "passed",
+      "duration_ms": 1101,
+      "attachments": [
+        {
+          "name": "browser-errors",
+          "path": "browser-details/a-worked-sample-starts-in-its-own-units/browser-author-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/a-worked-sample-starts-in-its-own-units/browser-author-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "applying a library material sets E where the active method uses it and leaves a test-temperature E alone",
+      "run": "browser-author",
+      "status": "passed",
+      "duration_ms": 1475,
+      "attachments": [
+        {
+          "name": "browser-errors",
+          "path": "browser-details/applying-a-library-material-sets-e-where-the-active-method-uses-it-and-leaves-a-test-temperature-e-a/browser-author-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/applying-a-library-material-sets-e-where-the-active-method-uses-it-and-leaves-a-test-temperature-e-a/browser-author-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "a flat plate disables the load-case pressure and the cylinder component check",
+      "run": "browser-author",
+      "status": "passed",
+      "duration_ms": 1751,
+      "attachments": [
+        {
+          "name": "browser-errors",
+          "path": "browser-details/a-flat-plate-disables-the-load-case-pressure-and-the-cylinder-component-check/browser-author-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/a-flat-plate-disables-the-load-case-pressure-and-the-cylinder-component-check/browser-author-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "U3 regression: tee residual directions accepted by engine are disabled by choices contract",
+      "run": "browser-independent",
+      "status": "passed",
+      "duration_ms": 2128,
+      "attachments": [
+        {
+          "name": "tee-direction-evidence",
+          "path": "browser-details/u3-regression-tee-residual-directions-accepted-by-engine-are-disabled-by-choices-contract/browser-independent-tee-direction-evidence.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "tee-direction-screenshot",
+          "path": "browser-details/u3-regression-tee-residual-directions-accepted-by-engine-are-disabled-by-choices-contract/browser-independent-tee-direction-screenshot.png",
+          "content_type": "image/png"
+        },
+        {
+          "name": "browser-errors",
+          "path": "browser-details/u3-regression-tee-residual-directions-accepted-by-engine-are-disabled-by-choices-contract/browser-independent-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/u3-regression-tee-residual-directions-accepted-by-engine-are-disabled-by-choices-contract/browser-independent-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "U3 residual UI-013: full extent tee still offers a finite semi-elliptical general route",
+      "run": "browser-independent",
+      "status": "passed",
+      "duration_ms": 1247,
+      "attachments": [
+        {
+          "name": "full-extent-tee-screenshot",
+          "path": "browser-details/u3-residual-ui-013-full-extent-tee-still-offers-a-finite-semi-elliptical-general-route/browser-independent-full-extent-tee-screenshot.png",
+          "content_type": "image/png"
+        },
+        {
+          "name": "browser-errors",
+          "path": "browser-details/u3-residual-ui-013-full-extent-tee-still-offers-a-finite-semi-elliptical-general-route/browser-independent-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/u3-residual-ui-013-full-extent-tee-still-offers-a-finite-semi-elliptical-general-route/browser-independent-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "independent UI001: unit switch increases saved Annex-law remaining life",
+      "run": "browser-independent",
+      "status": "passed",
+      "duration_ms": 1969,
+      "attachments": [
+        {
+          "name": "unit-growth-reproduction",
+          "path": "browser-details/independent-ui001-unit-switch-increases-saved-annex-law-remaining-life/browser-independent-unit-growth-reproduction.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "browser-errors",
+          "path": "browser-details/independent-ui001-unit-switch-increases-saved-annex-law-remaining-life/browser-independent-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/independent-ui001-unit-switch-increases-saved-annex-law-remaining-life/browser-independent-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "independent UI004: spherical shell still offers and runs cylinder component equations",
+      "run": "browser-independent",
+      "status": "passed",
+      "duration_ms": 1571,
+      "attachments": [
+        {
+          "name": "sphere-component-reproduction",
+          "path": "browser-details/independent-ui004-spherical-shell-still-offers-and-runs-cylinder-component-equations/browser-independent-sphere-component-reproduction.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "browser-errors",
+          "path": "browser-details/independent-ui004-spherical-shell-still-offers-and-runs-cylinder-component-equations/browser-independent-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/independent-ui004-spherical-shell-still-offers-and-runs-cylinder-component-equations/browser-independent-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "independent UI003: capped toughness hides a real temperature load-case input",
+      "run": "browser-independent",
+      "status": "timedOut",
+      "duration_ms": 45434,
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "browser-details/independent-ui003-capped-toughness-hides-a-real-temperature-load-case-input/browser-independent-screenshot.png",
+          "content_type": "image/png"
+        },
+        {
+          "name": "browser-errors",
+          "path": "browser-details/independent-ui003-capped-toughness-hides-a-real-temperature-load-case-input/browser-independent-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/independent-ui003-capped-toughness-hides-a-real-temperature-load-case-input/browser-independent-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ],
+      "error": "\u001b[31mTest timeout of 45000ms exceeded.\u001b[39m"
+    },
+    {
+      "title": "review: a stale hole route changes the reference reproduction FAD default",
+      "run": "browser-independent",
+      "status": "passed",
+      "duration_ms": 1688,
+      "attachments": [
+        {
+          "name": "reference-after-hole",
+          "path": "browser-details/review-a-stale-hole-route-changes-the-reference-reproduction-fad-default/browser-independent-reference-after-hole.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "browser-errors",
+          "path": "browser-details/review-a-stale-hole-route-changes-the-reference-reproduction-fad-default/browser-independent-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/review-a-stale-hole-route-changes-the-reference-reproduction-fad-default/browser-independent-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "review: typing a non-unit entered cutoff leaves Eq 9.23 enabled",
+      "run": "browser-independent",
+      "status": "passed",
+      "duration_ms": 1241,
+      "attachments": [
+        {
+          "name": "cutoff-rejection",
+          "path": "browser-details/review-typing-a-non-unit-entered-cutoff-leaves-eq-9-23-enabled/browser-independent-cutoff-rejection.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "browser-errors",
+          "path": "browser-details/review-typing-a-non-unit-entered-cutoff-leaves-eq-9-23-enabled/browser-independent-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/review-typing-a-non-unit-entered-cutoff-leaves-eq-9-23-enabled/browser-independent-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "review: incomplete contradictory template presents cylinder then starts plate",
+      "run": "browser-independent",
+      "status": "passed",
+      "duration_ms": 1363,
+      "attachments": [
+        {
+          "name": "accepted-template",
+          "path": "browser-details/review-incomplete-contradictory-template-presents-cylinder-then-starts-plate/browser-independent-accepted-template.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "browser-errors",
+          "path": "browser-details/review-incomplete-contradictory-template-presents-cylinder-then-starts-plate/browser-independent-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/review-incomplete-contradictory-template-presents-cylinder-then-starts-plate/browser-independent-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "review: changing an already started sample to a plate retains cylinder guidance",
+      "run": "browser-independent",
+      "status": "passed",
+      "duration_ms": 1242,
+      "attachments": [
+        {
+          "name": "browser-errors",
+          "path": "browser-details/review-changing-an-already-started-sample-to-a-plate-retains-cylinder-guidance/browser-independent-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/review-changing-an-already-started-sample-to-a-plate-retains-cylinder-guidance/browser-independent-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "review: capture production destinations at desktop and mobile widths",
+      "run": "browser-independent",
+      "status": "passed",
+      "duration_ms": 1440,
+      "attachments": [
+        {
+          "name": "home-1440",
+          "path": "browser-details/review-capture-production-destinations-at-desktop-and-mobile-widths/browser-independent-home-1440.png",
+          "content_type": "image/png"
+        },
+        {
+          "name": "learn-1440",
+          "path": "browser-details/review-capture-production-destinations-at-desktop-and-mobile-widths/browser-independent-learn-1440.png",
+          "content_type": "image/png"
+        },
+        {
+          "name": "reference-1440",
+          "path": "browser-details/review-capture-production-destinations-at-desktop-and-mobile-widths/browser-independent-reference-1440.png",
+          "content_type": "image/png"
+        },
+        {
+          "name": "tools-1440",
+          "path": "browser-details/review-capture-production-destinations-at-desktop-and-mobile-widths/browser-independent-tools-1440.png",
+          "content_type": "image/png"
+        },
+        {
+          "name": "home-390",
+          "path": "browser-details/review-capture-production-destinations-at-desktop-and-mobile-widths/browser-independent-home-390.png",
+          "content_type": "image/png"
+        },
+        {
+          "name": "learn-390",
+          "path": "browser-details/review-capture-production-destinations-at-desktop-and-mobile-widths/browser-independent-learn-390.png",
+          "content_type": "image/png"
+        },
+        {
+          "name": "reference-390",
+          "path": "browser-details/review-capture-production-destinations-at-desktop-and-mobile-widths/browser-independent-reference-390.png",
+          "content_type": "image/png"
+        },
+        {
+          "name": "tools-390",
+          "path": "browser-details/review-capture-production-destinations-at-desktop-and-mobile-widths/browser-independent-tools-390.png",
+          "content_type": "image/png"
+        },
+        {
+          "name": "browser-errors",
+          "path": "browser-details/review-capture-production-destinations-at-desktop-and-mobile-widths/browser-independent-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/review-capture-production-destinations-at-desktop-and-mobile-widths/browser-independent-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "independent UI003: malformed nonblank polynomial silently becomes an assessed unchanged case",
+      "run": "browser-extra",
+      "status": "passed",
+      "duration_ms": 2000,
+      "attachments": [
+        {
+          "name": "invalid-case-reproduction",
+          "path": "browser-details/independent-ui003-malformed-nonblank-polynomial-silently-becomes-an-assessed-unchanged-case/browser-extra-invalid-case-reproduction.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "browser-errors",
+          "path": "browser-details/independent-ui003-malformed-nonblank-polynomial-silently-becomes-an-assessed-unchanged-case/browser-extra-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/independent-ui003-malformed-nonblank-polynomial-silently-becomes-an-assessed-unchanged-case/browser-extra-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    },
+    {
+      "title": "independent UI003: capped toughness hides a real temperature load-case input",
+      "run": "browser-extra",
+      "status": "passed",
+      "duration_ms": 1638,
+      "attachments": [
+        {
+          "name": "temperature-saturation-reproduction",
+          "path": "browser-details/independent-ui003-capped-toughness-hides-a-real-temperature-load-case-input/browser-extra-temperature-saturation-reproduction.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "browser-errors",
+          "path": "browser-details/independent-ui003-capped-toughness-hides-a-real-temperature-load-case-input/browser-extra-browser-errors.json",
+          "content_type": "application/json"
+        },
+        {
+          "name": "server-log",
+          "path": "browser-details/independent-ui003-capped-toughness-hides-a-real-temperature-load-case-input/browser-extra-server-log.txt",
+          "content_type": "text/plain"
+        }
+      ]
+    }
+  ]
+}

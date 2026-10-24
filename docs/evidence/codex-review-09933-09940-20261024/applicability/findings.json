@@ -1,0 +1,83 @@
+{
+  "baseline": "d65bd9e",
+  "application_version": "0.99.40",
+  "review_kind": "independent read-only closure",
+  "closure": {
+    "UI-005": "closed",
+    "UI-006": "closed",
+    "UI-010": "closed",
+    "UI-011": "closed for obsolete tool-only availability labels",
+    "UI-012": "closed",
+    "UI-013": "partial: surface tee extent remains contradictory",
+    "UI-014": "partial: new empty tee direction contract; inherited arbitrary target defect",
+    "UI-025": "closed for workflow availability",
+    "UI-026": "closed for original ring/tool exact-match collision"
+  },
+  "findings": [
+    {
+      "local_id": "A",
+      "severity": "P1",
+      "related_original": ["UI-013"],
+      "status": "confirmed remaining defect",
+      "title": "Full-extent tee declarations still calculate finite surface cracks as consistent",
+      "locations": ["backend/ffs/solution_guide.py:274", "backend/ffs/solution_guide.py:285", "backend/ffs/solution_guide.py:427"],
+      "reproduction": "probe.py: full extent tee flat_plate / longitudinal_cylinder / circumferential_cylinder / sphere",
+      "api_evidence": "api-probe.json: full extent tee flat_plate",
+      "observed": "Guide available, /api/calculate 200, declared extent full, actual semi_elliptical KPSCE2 / KCSCLE2 / KCSCCE2 / KSSCCE2, solution_consistent true",
+      "expected": "Withhold finite route or choose applicable infinite/360 route; record intentional approximation explicitly",
+      "source": "Supplied 2021 PDF532, printed9B-8, 9B.3.5 and9B.3.5.2(c), visually checked",
+      "browser_probe": "independent-u3.spec.cjs: full extent tee"
+    },
+    {
+      "local_id": "B",
+      "severity": "P2",
+      "related_original": ["UI-014"],
+      "status": "confirmed new 0.99.38 regression",
+      "title": "Valid tee residual directions are all disabled by the new choice contract",
+      "locations": ["backend/ffs/properties.py:111", "backend/ffs/properties.py:126", "web/app.js:2638", "web/app.js:2918"],
+      "reproduction": "probe.py: tee residual sample-16 / sample-18 / sample-34, both directions",
+      "api_evidence": "api-probe.json: tee residual sample-16 perpendicular",
+      "observed": "tee_joint.directions=[]; UI disables perpendicular and parallel, flags default refused; all6 direct calculations succeed",
+      "expected": "Choice contract includes both directions accepted for tee-joint routes",
+      "source": "Confirmed UI/backend mismatch; calculated clauses9D.11.1.1 and9D.11.1.2",
+      "browser_probe": "independent-u3.spec.cjs: tee residual directions"
+    },
+    {
+      "local_id": "C",
+      "severity": "P1",
+      "related_original": ["UI-014"],
+      "status": "confirmed preexisting engine guard gap inherited by new menu contract",
+      "title": "Arbitrary circumferential crack routes accept longitudinal residual distribution and refuse correct direction",
+      "locations": ["backend/ffs/properties.py:70", "backend/ffs/properties.py:80", "backend/ffs/properties.py:86", "backend/app.py:1560"],
+      "reproduction": "probe.py: arbitrary circumferential residual sample-52 / sample-53 perpendicular vs parallel and Eq9D25 comparisons",
+      "api_evidence": "api-probe.json: three sample53 residual cases",
+      "observed": "KCSCCE3/KCSCCL3 receive9D.6.1 longitudinal flaw polynomial; API offers perpendicular and returns200, parallel rejected422",
+      "expected": "Resolve actual arbitrary family orientation; circumferential flaw at longitudinal seam takes parallel9D.6.2/Eq9D.25 when source conditions hold",
+      "source": "Supplied 2021 PDF825–826, printed9D-7/8, 9D.6.1 vs9D.6.2 and Eqs9D.22/9D.25; both pages visually checked",
+      "impact": {
+        "wrong_k_residual_ksi_sqrt_in": 22.047883727847662,
+        "wrong_kr": 0.7136917340336373,
+        "wrong_fad_status": "within_envelope",
+        "correct_equation_comparison_k_residual_ksi_sqrt_in": 50.18234392961004,
+        "correct_equation_comparison_kr": 1.5753037389798028,
+        "correct_equation_comparison_fad_status": "outside_envelope",
+        "qualification": "Source uniform Eq9D.25 entered as sourced polynomial with same effective residual yield and no attenuation; numerical status is not engineering acceptance"
+      }
+    }
+  ],
+  "coverage": {
+    "author_tests_passed": 10,
+    "worked_samples_in_author_objective_test": 55,
+    "independent_declarations": 2432,
+    "candidate_rows": 1760,
+    "available_rows": 568,
+    "loading_not_supported_rows": 712,
+    "not_implemented_rows": 480,
+    "unique_available_route_definitions": 48,
+    "independent_calculation_attempts": 66,
+    "newly_listed_route_variants_calculated": 14,
+    "new_nozzle_remaining_life_variants_calculated": 10,
+    "isolated_http_cases": 5,
+    "browser_tests_prepared_for_root": 2
+  }
+}

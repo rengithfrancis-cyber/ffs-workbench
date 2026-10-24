@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "checks": [
+    "inside blocked → manual coefficients → incomplete → manual ξ → calculated",
+    "standalone calculation identical",
+    "archive / reopen / report retain manual evidence",
+    "US / SI Kr parity",
+    "applicability bindings preserved; disposition not evaluated",
+    "KCSCLE2 A1 / outside table binding / zero crack-face pressure",
+    "outside changed geometry remains blocked",
+    "full pressure manual A1 and paired Pb survive helper/API",
+    "full pressure study archive/report retain mode and calculation evidence"
+  ],
+  "engine_version": "0.65.0"
+}

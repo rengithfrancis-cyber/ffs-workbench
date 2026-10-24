@@ -1,0 +1,266 @@
+{
+  "baseline": "d65bd9e",
+  "test_j": {
+    "before": {
+      "mode": "test_data",
+      "test_input": "j",
+      "test_j": 1000,
+      "modulus": 29000000,
+      "poisson": 0.3,
+      "reference_source": "probe",
+      "applicability_note": "probe"
+    },
+    "after": {
+      "mode": "test_data",
+      "test_input": "j",
+      "test_j": 175.12683524647636,
+      "modulus": 199947.96150188247,
+      "poisson": 0.3,
+      "reference_source": "probe",
+      "applicability_note": "probe"
+    }
+  },
+  "extras_after": {
+    "inputs": {
+      "unit_system": "SI",
+      "inside_radius": 2540,
+      "thickness": 25.4,
+      "depth": 7.619999999999999,
+      "half_length": 30.479999999999997,
+      "pressure": 0.6894757293168361,
+      "residual_stress": 0,
+      "yield_strength": 275.79029172673444,
+      "temperature": 37.77777777777778,
+      "toughness": 87.90747952870038,
+      "primary_stress": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "material": {
+      "mode": "supplied"
+    },
+    "profiles": {
+      "residual": {
+        "mode": "uniform"
+      },
+      "secondary": {
+        "mode": "none"
+      }
+    },
+    "applicability": {
+      "declarations": {}
+    },
+    "fad": {
+      "lr_max_basis": "flow_stress",
+      "tensile_strength": 482.63301052178525
+    },
+    "loadCases": {
+      "basis": "probe",
+      "cases": [
+        {
+          "label": "case",
+          "pressure": 0.6894757293168361,
+          "temperature": 37.77777777777778,
+          "primary_stress": "13.789514586336722, 0, 0, 0, 0"
+        }
+      ]
+    },
+    "characterizationPreview": null,
+    "multipleFlawResult": null
+  },
+  "annex_growth": {
+    "before": {
+      "enabled": true,
+      "mechanism": "fatigue",
+      "preset": "custom",
+      "law": "paris_temperature",
+      "annex": {
+        "c": 1e-10,
+        "n": 3,
+        "threshold": 5,
+        "modulus_ratio": 1
+      },
+      "target_cycles": 10000,
+      "data_basis": "probe",
+      "environment": "air"
+    },
+    "after": {
+      "enabled": true,
+      "mechanism": "fatigue",
+      "preset": "custom",
+      "law": "paris_temperature",
+      "annex": {
+        "c": 1e-10,
+        "n": 3,
+        "threshold": 5,
+        "modulus_ratio": 1
+      },
+      "target_cycles": 10000,
+      "data_basis": "probe",
+      "environment": "air"
+    },
+    "standalone_after": {
+      "enabled": true,
+      "mechanism": "fatigue",
+      "preset": "custom",
+      "law": "paris_temperature",
+      "annex": {
+        "c": 1e-10,
+        "n": 3,
+        "threshold": 5,
+        "modulus_ratio": 1
+      },
+      "target_cycles": 10000,
+      "data_basis": "probe",
+      "environment": "air"
+    }
+  },
+  "sphere_after": {
+    "shape": "through_wall",
+    "surface": "inside",
+    "loading": "membrane_bending",
+    "membrane_stress": 131.00038857019885,
+    "bending_stress": 6.894757293168361,
+    "linear_stress": [
+      20000,
+      -2000
+    ],
+    "stress_source": "probe"
+  },
+  "invalid_load_case": {
+    "entered": {
+      "basis": "Probe of a malformed nonblank load",
+      "cases": [
+        {
+          "label": "5x intended",
+          "primary_stress": "100000,0,0,0,typo",
+          "pressure": "",
+          "temperature": "",
+          "residual_stress": ""
+        }
+      ]
+    },
+    "payload": {
+      "basis": "Probe of a malformed nonblank load",
+      "cases": [
+        {
+          "label": "5x intended",
+          "pressure": null,
+          "temperature": null,
+          "residual_stress": null,
+          "primary_stress": null,
+          "secondary_coefficients": null,
+          "note": ""
+        }
+      ]
+    }
+  },
+  "disabled_preserved": {
+    "initial": true,
+    "final": true,
+    "dataset": {}
+  },
+  "disabled_during_busy": {
+    "initial": false,
+    "final": false,
+    "dataset": {
+      "locked": "unused"
+    }
+  },
+  "library": {
+    "test_data": {
+      "inputs": {
+        "unit_system": "US",
+        "inside_radius": 100,
+        "thickness": 1,
+        "depth": 0.3,
+        "half_length": 1.2,
+        "pressure": 100,
+        "residual_stress": 0,
+        "yield_strength": 42000,
+        "temperature": 100,
+        "toughness": 80000,
+        "primary_stress": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "material": {
+        "mode": "test_data",
+        "modulus": 29000000,
+        "option": "A"
+      },
+      "materialReference": {
+        "library_id": "mat",
+        "revision": 1,
+        "name": "Probe",
+        "temperature": 100,
+        "unit_system": "US",
+        "yield_strength": 42000,
+        "tensile_strength": 71000,
+        "modulus": 25000000,
+        "provenance": "probe"
+      },
+      "fad": {
+        "interaction_mode": "table_9_3",
+        "tensile_strength": 71000
+      }
+    },
+    "upper_shelf_charpy": {
+      "inputs": {
+        "unit_system": "US",
+        "inside_radius": 100,
+        "thickness": 1,
+        "depth": 0.3,
+        "half_length": 1.2,
+        "pressure": 100,
+        "residual_stress": 0,
+        "yield_strength": 42000,
+        "temperature": 100,
+        "toughness": 80000,
+        "primary_stress": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "material": {
+        "mode": "upper_shelf_charpy",
+        "modulus": 25000000,
+        "option": "A"
+      },
+      "materialReference": {
+        "library_id": "mat",
+        "revision": 1,
+        "name": "Probe",
+        "temperature": 100,
+        "unit_system": "US",
+        "yield_strength": 42000,
+        "tensile_strength": 71000,
+        "modulus": 25000000,
+        "provenance": "probe"
+      },
+      "fad": {
+        "interaction_mode": "table_9_3",
+        "tensile_strength": 71000
+      }
+    }
+  },
+  "sample_detached": null,
+  "sample_wrong_unit_fill": {
+    "sample": null,
+    "inputs": {
+      "unit_system": "SI",
+      "depth": 7
+    }
+  }
+}

@@ -1,0 +1,690 @@
+
+Running 18 tests using 1 worker
+
+  ✘   1 .work/review-09940-p9loztjm/snapshot/tests/browser/capability-09938.spec.cjs:5:1 › ring, hole corner and residual choices follow the capability contract (770ms)
+  ✘   2 .work/review-09940-p9loztjm/snapshot/tests/browser/controls-09939.spec.cjs:13:1 › a generic assessment: FAD re-enabled shows and sends Table 9.3; no example preset (UI-015, UI-017) (460ms)
+  ✘   3 .work/review-09940-p9loztjm/snapshot/tests/browser/controls-09939.spec.cjs:23:1 › Eq. 9.23 is unavailable with a non-unit cut-off, with a repair to Eq. 9.22 (UI-018) (471ms)
+  ✘   4 .work/review-09940-p9loztjm/snapshot/tests/browser/controls-09939.spec.cjs:34:1 › the Walker exponent is entered, sent and changes the growth (UI-019) (462ms)
+  ✘   5 .work/review-09940-p9loztjm/snapshot/tests/browser/controls-09939.spec.cjs:53:1 › template fetch failure › a failed template fetch is not shown as an empty library (UI-023) (460ms)
+  ✘   6 .work/review-09940-p9loztjm/snapshot/tests/browser/controls-09939.spec.cjs:64:1 › a draft copied from an outside-surface reproduction does not offer Save as template (UI-022) (464ms)
+  ✘   7 .work/review-09940-p9loztjm/snapshot/tests/browser/navigation-09940.spec.cjs:6:3 › Home leads to new work and templates; Learn, Reference and Tools hold the rest (1440 px) (459ms)
+  ✘   8 .work/review-09940-p9loztjm/snapshot/tests/browser/navigation-09940.spec.cjs:6:3 › Home leads to new work and templates; Learn, Reference and Tools hold the rest (390 px) (462ms)
+  ✘   9 .work/review-09940-p9loztjm/snapshot/tests/browser/navigation-09940.spec.cjs:28:1 › deep links open a destination, and an assessment folds the calculators behind Tools (460ms)
+  ✘  10 .work/review-09940-p9loztjm/snapshot/tests/browser/navigation-09940.spec.cjs:43:1 › templates show their units, revision and author (IA-02) (468ms)
+  ✘  11 .work/review-09940-p9loztjm/snapshot/tests/browser/transitions-09939.spec.cjs:5:1 › a template is detached when its flaw description changes (UI-007) (488ms)
+  ✘  12 .work/review-09940-p9loztjm/snapshot/tests/browser/transitions-09939.spec.cjs:22:1 › New assessment asks before discarding unsaved edits of a saved draft (UI-009) (465ms)
+  ✘  13 .work/review-09940-p9loztjm/snapshot/tests/browser/transitions-09939.spec.cjs:42:1 › Annex 9I left from another route is shown with its removal, never hidden (UI-016) (462ms)
+  ✘  14 .work/review-09940-p9loztjm/snapshot/tests/browser/transitions-09939.spec.cjs:52:1 › opening an example after a hole route clears the hole state (UI-008) (464ms)
+  ✘  15 .work/review-09940-p9loztjm/snapshot/tests/browser/units-09937.spec.cjs:7:1 › switching units keeps the J-test toughness and the flow-stress cut-off physically unchanged (467ms)
+  ✘  16 .work/review-09940-p9loztjm/snapshot/tests/browser/units-09937.spec.cjs:33:1 › a worked sample starts in its own units (462ms)
+  ✘  17 .work/review-09940-p9loztjm/snapshot/tests/browser/units-09937.spec.cjs:42:1 › applying a library material sets E where the active method uses it and leaves a test-temperature E alone (465ms)
+  ✘  18 .work/review-09940-p9loztjm/snapshot/tests/browser/units-09937.spec.cjs:63:1 › a flat plate disables the load-case pressure and the cylinder component check (459ms)
+
+
+  1) .work/review-09940-p9loztjm/snapshot/tests/browser/capability-09938.spec.cjs:5:1 › ring, hole corner and residual choices follow the capability contract 
+
+    Error: Test server exited (1). Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 36, in main
+        sock.bind(('127.0.0.1', 0))
+    PermissionError: [Errno 1] Operation not permitted
+
+
+       at fixtures.cjs:39
+
+      37 |       const timer=setTimeout(()=>finish(new Error('Test server startup timed out. '+this.log)),15000);
+      38 |       child.once('error',error=>finish(error));
+    > 39 |       child.once('exit',code=>finish(new Error(`Test server exited (${code}). ${this.log}`)));
+         |                                      ^
+      40 |       child.stdout.on('data',data=>{
+      41 |         output+=data.toString();
+      42 |         const match=output.match(/^FFS_BROWSER_SERVER=(.+)$/m);
+        at ChildProcess.<anonymous> (/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/tests/browser/fixtures.cjs:39:38)
+
+    attachment #1: server-log (text/plain) ─────────────────────────────────────────────────────────
+    Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", l...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .work/review-09940-p9loztjm/browser-focused/capability-09938-ring-hole-89564-low-the-capability-contract/trace.zip
+    Usage:
+
+        npx playwright show-trace .work/review-09940-p9loztjm/browser-focused/capability-09938-ring-hole-89564-low-the-capability-contract/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) .work/review-09940-p9loztjm/snapshot/tests/browser/controls-09939.spec.cjs:13:1 › a generic assessment: FAD re-enabled shows and sends Table 9.3; no example preset (UI-015, UI-017) 
+
+    Error: Test server exited (1). Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 36, in main
+        sock.bind(('127.0.0.1', 0))
+    PermissionError: [Errno 1] Operation not permitted
+
+
+       at fixtures.cjs:39
+
+      37 |       const timer=setTimeout(()=>finish(new Error('Test server startup timed out. '+this.log)),15000);
+      38 |       child.once('error',error=>finish(error));
+    > 39 |       child.once('exit',code=>finish(new Error(`Test server exited (${code}). ${this.log}`)));
+         |                                      ^
+      40 |       child.stdout.on('data',data=>{
+      41 |         output+=data.toString();
+      42 |         const match=output.match(/^FFS_BROWSER_SERVER=(.+)$/m);
+        at ChildProcess.<anonymous> (/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/tests/browser/fixtures.cjs:39:38)
+
+    attachment #1: server-log (text/plain) ─────────────────────────────────────────────────────────
+    Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", l...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .work/review-09940-p9loztjm/browser-focused/controls-09939-a-generic-a-9ecc7-ample-preset-UI-015-UI-017-/trace.zip
+    Usage:
+
+        npx playwright show-trace .work/review-09940-p9loztjm/browser-focused/controls-09939-a-generic-a-9ecc7-ample-preset-UI-015-UI-017-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) .work/review-09940-p9loztjm/snapshot/tests/browser/controls-09939.spec.cjs:23:1 › Eq. 9.23 is unavailable with a non-unit cut-off, with a repair to Eq. 9.22 (UI-018) 
+
+    Error: Test server exited (1). Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 36, in main
+        sock.bind(('127.0.0.1', 0))
+    PermissionError: [Errno 1] Operation not permitted
+
+
+       at fixtures.cjs:39
+
+      37 |       const timer=setTimeout(()=>finish(new Error('Test server startup timed out. '+this.log)),15000);
+      38 |       child.once('error',error=>finish(error));
+    > 39 |       child.once('exit',code=>finish(new Error(`Test server exited (${code}). ${this.log}`)));
+         |                                      ^
+      40 |       child.stdout.on('data',data=>{
+      41 |         output+=data.toString();
+      42 |         const match=output.match(/^FFS_BROWSER_SERVER=(.+)$/m);
+        at ChildProcess.<anonymous> (/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/tests/browser/fixtures.cjs:39:38)
+
+    attachment #1: server-log (text/plain) ─────────────────────────────────────────────────────────
+    Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", l...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .work/review-09940-p9loztjm/browser-focused/controls-09939-Eq-9-23-is--9f6df-a-repair-to-Eq-9-22-UI-018-/trace.zip
+    Usage:
+
+        npx playwright show-trace .work/review-09940-p9loztjm/browser-focused/controls-09939-Eq-9-23-is--9f6df-a-repair-to-Eq-9-22-UI-018-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) .work/review-09940-p9loztjm/snapshot/tests/browser/controls-09939.spec.cjs:34:1 › the Walker exponent is entered, sent and changes the growth (UI-019) 
+
+    Error: Test server exited (1). Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 36, in main
+        sock.bind(('127.0.0.1', 0))
+    PermissionError: [Errno 1] Operation not permitted
+
+
+       at fixtures.cjs:39
+
+      37 |       const timer=setTimeout(()=>finish(new Error('Test server startup timed out. '+this.log)),15000);
+      38 |       child.once('error',error=>finish(error));
+    > 39 |       child.once('exit',code=>finish(new Error(`Test server exited (${code}). ${this.log}`)));
+         |                                      ^
+      40 |       child.stdout.on('data',data=>{
+      41 |         output+=data.toString();
+      42 |         const match=output.match(/^FFS_BROWSER_SERVER=(.+)$/m);
+        at ChildProcess.<anonymous> (/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/tests/browser/fixtures.cjs:39:38)
+
+    attachment #1: server-log (text/plain) ─────────────────────────────────────────────────────────
+    Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", l...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .work/review-09940-p9loztjm/browser-focused/controls-09939-the-Walker--d2292--changes-the-growth-UI-019-/trace.zip
+    Usage:
+
+        npx playwright show-trace .work/review-09940-p9loztjm/browser-focused/controls-09939-the-Walker--d2292--changes-the-growth-UI-019-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) .work/review-09940-p9loztjm/snapshot/tests/browser/controls-09939.spec.cjs:53:1 › template fetch failure › a failed template fetch is not shown as an empty library (UI-023) 
+
+    Error: Test server exited (1). Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 36, in main
+        sock.bind(('127.0.0.1', 0))
+    PermissionError: [Errno 1] Operation not permitted
+
+
+       at fixtures.cjs:39
+
+      37 |       const timer=setTimeout(()=>finish(new Error('Test server startup timed out. '+this.log)),15000);
+      38 |       child.once('error',error=>finish(error));
+    > 39 |       child.once('exit',code=>finish(new Error(`Test server exited (${code}). ${this.log}`)));
+         |                                      ^
+      40 |       child.stdout.on('data',data=>{
+      41 |         output+=data.toString();
+      42 |         const match=output.match(/^FFS_BROWSER_SERVER=(.+)$/m);
+        at ChildProcess.<anonymous> (/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/tests/browser/fixtures.cjs:39:38)
+
+    attachment #1: server-log (text/plain) ─────────────────────────────────────────────────────────
+    Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", l...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .work/review-09940-p9loztjm/browser-focused/controls-09939-template-fe-9da9a-as-an-empty-library-UI-023-/trace.zip
+    Usage:
+
+        npx playwright show-trace .work/review-09940-p9loztjm/browser-focused/controls-09939-template-fe-9da9a-as-an-empty-library-UI-023-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) .work/review-09940-p9loztjm/snapshot/tests/browser/controls-09939.spec.cjs:64:1 › a draft copied from an outside-surface reproduction does not offer Save as template (UI-022) 
+
+    Error: Test server exited (1). Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 36, in main
+        sock.bind(('127.0.0.1', 0))
+    PermissionError: [Errno 1] Operation not permitted
+
+
+       at fixtures.cjs:39
+
+      37 |       const timer=setTimeout(()=>finish(new Error('Test server startup timed out. '+this.log)),15000);
+      38 |       child.once('error',error=>finish(error));
+    > 39 |       child.once('exit',code=>finish(new Error(`Test server exited (${code}). ${this.log}`)));
+         |                                      ^
+      40 |       child.stdout.on('data',data=>{
+      41 |         output+=data.toString();
+      42 |         const match=output.match(/^FFS_BROWSER_SERVER=(.+)$/m);
+        at ChildProcess.<anonymous> (/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/tests/browser/fixtures.cjs:39:38)
+
+    attachment #1: server-log (text/plain) ─────────────────────────────────────────────────────────
+    Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", l...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .work/review-09940-p9loztjm/browser-focused/controls-09939-a-draft-cop-709ab-er-Save-as-template-UI-022-/trace.zip
+    Usage:
+
+        npx playwright show-trace .work/review-09940-p9loztjm/browser-focused/controls-09939-a-draft-cop-709ab-er-Save-as-template-UI-022-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) .work/review-09940-p9loztjm/snapshot/tests/browser/navigation-09940.spec.cjs:6:3 › Home leads to new work and templates; Learn, Reference and Tools hold the rest (1440 px) 
+
+    Error: Test server exited (1). Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 36, in main
+        sock.bind(('127.0.0.1', 0))
+    PermissionError: [Errno 1] Operation not permitted
+
+
+       at fixtures.cjs:39
+
+      37 |       const timer=setTimeout(()=>finish(new Error('Test server startup timed out. '+this.log)),15000);
+      38 |       child.once('error',error=>finish(error));
+    > 39 |       child.once('exit',code=>finish(new Error(`Test server exited (${code}). ${this.log}`)));
+         |                                      ^
+      40 |       child.stdout.on('data',data=>{
+      41 |         output+=data.toString();
+      42 |         const match=output.match(/^FFS_BROWSER_SERVER=(.+)$/m);
+        at ChildProcess.<anonymous> (/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/tests/browser/fixtures.cjs:39:38)
+
+    attachment #1: server-log (text/plain) ─────────────────────────────────────────────────────────
+    Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", l...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .work/review-09940-p9loztjm/browser-focused/navigation-09940-Home-lead-563b0-ools-hold-the-rest-1440-px-/trace.zip
+    Usage:
+
+        npx playwright show-trace .work/review-09940-p9loztjm/browser-focused/navigation-09940-Home-lead-563b0-ools-hold-the-rest-1440-px-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) .work/review-09940-p9loztjm/snapshot/tests/browser/navigation-09940.spec.cjs:6:3 › Home leads to new work and templates; Learn, Reference and Tools hold the rest (390 px) 
+
+    Error: Test server exited (1). Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 36, in main
+        sock.bind(('127.0.0.1', 0))
+    PermissionError: [Errno 1] Operation not permitted
+
+
+       at fixtures.cjs:39
+
+      37 |       const timer=setTimeout(()=>finish(new Error('Test server startup timed out. '+this.log)),15000);
+      38 |       child.once('error',error=>finish(error));
+    > 39 |       child.once('exit',code=>finish(new Error(`Test server exited (${code}). ${this.log}`)));
+         |                                      ^
+      40 |       child.stdout.on('data',data=>{
+      41 |         output+=data.toString();
+      42 |         const match=output.match(/^FFS_BROWSER_SERVER=(.+)$/m);
+        at ChildProcess.<anonymous> (/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/tests/browser/fixtures.cjs:39:38)
+
+    attachment #1: server-log (text/plain) ─────────────────────────────────────────────────────────
+    Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", l...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .work/review-09940-p9loztjm/browser-focused/navigation-09940-Home-lead-7a5fa-Tools-hold-the-rest-390-px-/trace.zip
+    Usage:
+
+        npx playwright show-trace .work/review-09940-p9loztjm/browser-focused/navigation-09940-Home-lead-7a5fa-Tools-hold-the-rest-390-px-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) .work/review-09940-p9loztjm/snapshot/tests/browser/navigation-09940.spec.cjs:28:1 › deep links open a destination, and an assessment folds the calculators behind Tools 
+
+    Error: Test server exited (1). Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 36, in main
+        sock.bind(('127.0.0.1', 0))
+    PermissionError: [Errno 1] Operation not permitted
+
+
+       at fixtures.cjs:39
+
+      37 |       const timer=setTimeout(()=>finish(new Error('Test server startup timed out. '+this.log)),15000);
+      38 |       child.once('error',error=>finish(error));
+    > 39 |       child.once('exit',code=>finish(new Error(`Test server exited (${code}). ${this.log}`)));
+         |                                      ^
+      40 |       child.stdout.on('data',data=>{
+      41 |         output+=data.toString();
+      42 |         const match=output.match(/^FFS_BROWSER_SERVER=(.+)$/m);
+        at ChildProcess.<anonymous> (/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/tests/browser/fixtures.cjs:39:38)
+
+    attachment #1: server-log (text/plain) ─────────────────────────────────────────────────────────
+    Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", l...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .work/review-09940-p9loztjm/browser-focused/navigation-09940-deep-link-98ee3-he-calculators-behind-Tools/trace.zip
+    Usage:
+
+        npx playwright show-trace .work/review-09940-p9loztjm/browser-focused/navigation-09940-deep-link-98ee3-he-calculators-behind-Tools/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) .work/review-09940-p9loztjm/snapshot/tests/browser/navigation-09940.spec.cjs:43:1 › templates show their units, revision and author (IA-02) 
+
+    Error: Test server exited (1). Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 36, in main
+        sock.bind(('127.0.0.1', 0))
+    PermissionError: [Errno 1] Operation not permitted
+
+
+       at fixtures.cjs:39
+
+      37 |       const timer=setTimeout(()=>finish(new Error('Test server startup timed out. '+this.log)),15000);
+      38 |       child.once('error',error=>finish(error));
+    > 39 |       child.once('exit',code=>finish(new Error(`Test server exited (${code}). ${this.log}`)));
+         |                                      ^
+      40 |       child.stdout.on('data',data=>{
+      41 |         output+=data.toString();
+      42 |         const match=output.match(/^FFS_BROWSER_SERVER=(.+)$/m);
+        at ChildProcess.<anonymous> (/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/tests/browser/fixtures.cjs:39:38)
+
+    attachment #1: server-log (text/plain) ─────────────────────────────────────────────────────────
+    Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", l...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .work/review-09940-p9loztjm/browser-focused/navigation-09940-templates-aff0a--revision-and-author-IA-02-/trace.zip
+    Usage:
+
+        npx playwright show-trace .work/review-09940-p9loztjm/browser-focused/navigation-09940-templates-aff0a--revision-and-author-IA-02-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) .work/review-09940-p9loztjm/snapshot/tests/browser/transitions-09939.spec.cjs:5:1 › a template is detached when its flaw description changes (UI-007) 
+
+    Error: Test server exited (1). Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 36, in main
+        sock.bind(('127.0.0.1', 0))
+    PermissionError: [Errno 1] Operation not permitted
+
+
+       at fixtures.cjs:39
+
+      37 |       const timer=setTimeout(()=>finish(new Error('Test server startup timed out. '+this.log)),15000);
+      38 |       child.once('error',error=>finish(error));
+    > 39 |       child.once('exit',code=>finish(new Error(`Test server exited (${code}). ${this.log}`)));
+         |                                      ^
+      40 |       child.stdout.on('data',data=>{
+      41 |         output+=data.toString();
+      42 |         const match=output.match(/^FFS_BROWSER_SERVER=(.+)$/m);
+        at ChildProcess.<anonymous> (/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/tests/browser/fixtures.cjs:39:38)
+
+    attachment #1: server-log (text/plain) ─────────────────────────────────────────────────────────
+    Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", l...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .work/review-09940-p9loztjm/browser-focused/transitions-09939-a-templa-60feb-description-changes-UI-007-/trace.zip
+    Usage:
+
+        npx playwright show-trace .work/review-09940-p9loztjm/browser-focused/transitions-09939-a-templa-60feb-description-changes-UI-007-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) .work/review-09940-p9loztjm/snapshot/tests/browser/transitions-09939.spec.cjs:22:1 › New assessment asks before discarding unsaved edits of a saved draft (UI-009) 
+
+    Error: Test server exited (1). Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 36, in main
+        sock.bind(('127.0.0.1', 0))
+    PermissionError: [Errno 1] Operation not permitted
+
+
+       at fixtures.cjs:39
+
+      37 |       const timer=setTimeout(()=>finish(new Error('Test server startup timed out. '+this.log)),15000);
+      38 |       child.once('error',error=>finish(error));
+    > 39 |       child.once('exit',code=>finish(new Error(`Test server exited (${code}). ${this.log}`)));
+         |                                      ^
+      40 |       child.stdout.on('data',data=>{
+      41 |         output+=data.toString();
+      42 |         const match=output.match(/^FFS_BROWSER_SERVER=(.+)$/m);
+        at ChildProcess.<anonymous> (/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/tests/browser/fixtures.cjs:39:38)
+
+    attachment #1: server-log (text/plain) ─────────────────────────────────────────────────────────
+    Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", l...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .work/review-09940-p9loztjm/browser-focused/transitions-09939-New-asse-85998-ts-of-a-saved-draft-UI-009-/trace.zip
+    Usage:
+
+        npx playwright show-trace .work/review-09940-p9loztjm/browser-focused/transitions-09939-New-asse-85998-ts-of-a-saved-draft-UI-009-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) .work/review-09940-p9loztjm/snapshot/tests/browser/transitions-09939.spec.cjs:42:1 › Annex 9I left from another route is shown with its removal, never hidden (UI-016) 
+
+    Error: Test server exited (1). Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 36, in main
+        sock.bind(('127.0.0.1', 0))
+    PermissionError: [Errno 1] Operation not permitted
+
+
+       at fixtures.cjs:39
+
+      37 |       const timer=setTimeout(()=>finish(new Error('Test server startup timed out. '+this.log)),15000);
+      38 |       child.once('error',error=>finish(error));
+    > 39 |       child.once('exit',code=>finish(new Error(`Test server exited (${code}). ${this.log}`)));
+         |                                      ^
+      40 |       child.stdout.on('data',data=>{
+      41 |         output+=data.toString();
+      42 |         const match=output.match(/^FFS_BROWSER_SERVER=(.+)$/m);
+        at ChildProcess.<anonymous> (/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/tests/browser/fixtures.cjs:39:38)
+
+    attachment #1: server-log (text/plain) ─────────────────────────────────────────────────────────
+    Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", l...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .work/review-09940-p9loztjm/browser-focused/transitions-09939-Annex-9I-01b81-emoval-never-hidden-UI-016-/trace.zip
+    Usage:
+
+        npx playwright show-trace .work/review-09940-p9loztjm/browser-focused/transitions-09939-Annex-9I-01b81-emoval-never-hidden-UI-016-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) .work/review-09940-p9loztjm/snapshot/tests/browser/transitions-09939.spec.cjs:52:1 › opening an example after a hole route clears the hole state (UI-008) 
+
+    Error: Test server exited (1). Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 36, in main
+        sock.bind(('127.0.0.1', 0))
+    PermissionError: [Errno 1] Operation not permitted
+
+
+       at fixtures.cjs:39
+
+      37 |       const timer=setTimeout(()=>finish(new Error('Test server startup timed out. '+this.log)),15000);
+      38 |       child.once('error',error=>finish(error));
+    > 39 |       child.once('exit',code=>finish(new Error(`Test server exited (${code}). ${this.log}`)));
+         |                                      ^
+      40 |       child.stdout.on('data',data=>{
+      41 |         output+=data.toString();
+      42 |         const match=output.match(/^FFS_BROWSER_SERVER=(.+)$/m);
+        at ChildProcess.<anonymous> (/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/tests/browser/fixtures.cjs:39:38)
+
+    attachment #1: server-log (text/plain) ─────────────────────────────────────────────────────────
+    Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", l...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .work/review-09940-p9loztjm/browser-focused/transitions-09939-opening--0f8d8-ears-the-hole-state-UI-008-/trace.zip
+    Usage:
+
+        npx playwright show-trace .work/review-09940-p9loztjm/browser-focused/transitions-09939-opening--0f8d8-ears-the-hole-state-UI-008-/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) .work/review-09940-p9loztjm/snapshot/tests/browser/units-09937.spec.cjs:7:1 › switching units keeps the J-test toughness and the flow-stress cut-off physically unchanged 
+
+    Error: Test server exited (1). Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 36, in main
+        sock.bind(('127.0.0.1', 0))
+    PermissionError: [Errno 1] Operation not permitted
+
+
+       at fixtures.cjs:39
+
+      37 |       const timer=setTimeout(()=>finish(new Error('Test server startup timed out. '+this.log)),15000);
+      38 |       child.once('error',error=>finish(error));
+    > 39 |       child.once('exit',code=>finish(new Error(`Test server exited (${code}). ${this.log}`)));
+         |                                      ^
+      40 |       child.stdout.on('data',data=>{
+      41 |         output+=data.toString();
+      42 |         const match=output.match(/^FFS_BROWSER_SERVER=(.+)$/m);
+        at ChildProcess.<anonymous> (/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/tests/browser/fixtures.cjs:39:38)
+
+    attachment #1: server-log (text/plain) ─────────────────────────────────────────────────────────
+    Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", l...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .work/review-09940-p9loztjm/browser-focused/units-09937-switching-unit-d5dda-ut-off-physically-unchanged/trace.zip
+    Usage:
+
+        npx playwright show-trace .work/review-09940-p9loztjm/browser-focused/units-09937-switching-unit-d5dda-ut-off-physically-unchanged/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) .work/review-09940-p9loztjm/snapshot/tests/browser/units-09937.spec.cjs:33:1 › a worked sample starts in its own units 
+
+    Error: Test server exited (1). Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 36, in main
+        sock.bind(('127.0.0.1', 0))
+    PermissionError: [Errno 1] Operation not permitted
+
+
+       at fixtures.cjs:39
+
+      37 |       const timer=setTimeout(()=>finish(new Error('Test server startup timed out. '+this.log)),15000);
+      38 |       child.once('error',error=>finish(error));
+    > 39 |       child.once('exit',code=>finish(new Error(`Test server exited (${code}). ${this.log}`)));
+         |                                      ^
+      40 |       child.stdout.on('data',data=>{
+      41 |         output+=data.toString();
+      42 |         const match=output.match(/^FFS_BROWSER_SERVER=(.+)$/m);
+        at ChildProcess.<anonymous> (/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/tests/browser/fixtures.cjs:39:38)
+
+    attachment #1: server-log (text/plain) ─────────────────────────────────────────────────────────
+    Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", l...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .work/review-09940-p9loztjm/browser-focused/units-09937-a-worked-sample-starts-in-its-own-units/trace.zip
+    Usage:
+
+        npx playwright show-trace .work/review-09940-p9loztjm/browser-focused/units-09937-a-worked-sample-starts-in-its-own-units/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) .work/review-09940-p9loztjm/snapshot/tests/browser/units-09937.spec.cjs:42:1 › applying a library material sets E where the active method uses it and leaves a test-temperature E alone 
+
+    Error: Test server exited (1). Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 36, in main
+        sock.bind(('127.0.0.1', 0))
+    PermissionError: [Errno 1] Operation not permitted
+
+
+       at fixtures.cjs:39
+
+      37 |       const timer=setTimeout(()=>finish(new Error('Test server startup timed out. '+this.log)),15000);
+      38 |       child.once('error',error=>finish(error));
+    > 39 |       child.once('exit',code=>finish(new Error(`Test server exited (${code}). ${this.log}`)));
+         |                                      ^
+      40 |       child.stdout.on('data',data=>{
+      41 |         output+=data.toString();
+      42 |         const match=output.match(/^FFS_BROWSER_SERVER=(.+)$/m);
+        at ChildProcess.<anonymous> (/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/tests/browser/fixtures.cjs:39:38)
+
+    attachment #1: server-log (text/plain) ─────────────────────────────────────────────────────────
+    Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", l...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .work/review-09940-p9loztjm/browser-focused/units-09937-applying-a-lib-1f427--a-test-temperature-E-alone/trace.zip
+    Usage:
+
+        npx playwright show-trace .work/review-09940-p9loztjm/browser-focused/units-09937-applying-a-lib-1f427--a-test-temperature-E-alone/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) .work/review-09940-p9loztjm/snapshot/tests/browser/units-09937.spec.cjs:63:1 › a flat plate disables the load-case pressure and the cylinder component check 
+
+    Error: Test server exited (1). Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 36, in main
+        sock.bind(('127.0.0.1', 0))
+    PermissionError: [Errno 1] Operation not permitted
+
+
+       at fixtures.cjs:39
+
+      37 |       const timer=setTimeout(()=>finish(new Error('Test server startup timed out. '+this.log)),15000);
+      38 |       child.once('error',error=>finish(error));
+    > 39 |       child.once('exit',code=>finish(new Error(`Test server exited (${code}). ${this.log}`)));
+         |                                      ^
+      40 |       child.stdout.on('data',data=>{
+      41 |         output+=data.toString();
+      42 |         const match=output.match(/^FFS_BROWSER_SERVER=(.+)$/m);
+        at ChildProcess.<anonymous> (/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/tests/browser/fixtures.cjs:39:38)
+
+    attachment #1: server-log (text/plain) ─────────────────────────────────────────────────────────
+    Traceback (most recent call last):
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", line 44, in <module>
+        main()
+      File "/Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/snapshot/scripts/browser_test_server.py", l...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .work/review-09940-p9loztjm/browser-focused/units-09937-a-flat-plate-d-40894-he-cylinder-component-check/trace.zip
+    Usage:
+
+        npx playwright show-trace .work/review-09940-p9loztjm/browser-focused/units-09937-a-flat-plate-d-40894-he-cylinder-component-check/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18 failed
+    .work/review-09940-p9loztjm/snapshot/tests/browser/capability-09938.spec.cjs:5:1 › ring, hole corner and residual choices follow the capability contract 
+    .work/review-09940-p9loztjm/snapshot/tests/browser/controls-09939.spec.cjs:13:1 › a generic assessment: FAD re-enabled shows and sends Table 9.3; no example preset (UI-015, UI-017) 
+    .work/review-09940-p9loztjm/snapshot/tests/browser/controls-09939.spec.cjs:23:1 › Eq. 9.23 is unavailable with a non-unit cut-off, with a repair to Eq. 9.22 (UI-018) 
+    .work/review-09940-p9loztjm/snapshot/tests/browser/controls-09939.spec.cjs:34:1 › the Walker exponent is entered, sent and changes the growth (UI-019) 
+    .work/review-09940-p9loztjm/snapshot/tests/browser/controls-09939.spec.cjs:53:1 › template fetch failure › a failed template fetch is not shown as an empty library (UI-023) 
+    .work/review-09940-p9loztjm/snapshot/tests/browser/controls-09939.spec.cjs:64:1 › a draft copied from an outside-surface reproduction does not offer Save as template (UI-022) 
+    .work/review-09940-p9loztjm/snapshot/tests/browser/navigation-09940.spec.cjs:6:3 › Home leads to new work and templates; Learn, Reference and Tools hold the rest (1440 px) 
+    .work/review-09940-p9loztjm/snapshot/tests/browser/navigation-09940.spec.cjs:6:3 › Home leads to new work and templates; Learn, Reference and Tools hold the rest (390 px) 
+    .work/review-09940-p9loztjm/snapshot/tests/browser/navigation-09940.spec.cjs:28:1 › deep links open a destination, and an assessment folds the calculators behind Tools 
+    .work/review-09940-p9loztjm/snapshot/tests/browser/navigation-09940.spec.cjs:43:1 › templates show their units, revision and author (IA-02) 
+    .work/review-09940-p9loztjm/snapshot/tests/browser/transitions-09939.spec.cjs:5:1 › a template is detached when its flaw description changes (UI-007) 
+    .work/review-09940-p9loztjm/snapshot/tests/browser/transitions-09939.spec.cjs:22:1 › New assessment asks before discarding unsaved edits of a saved draft (UI-009) 
+    .work/review-09940-p9loztjm/snapshot/tests/browser/transitions-09939.spec.cjs:42:1 › Annex 9I left from another route is shown with its removal, never hidden (UI-016) 
+    .work/review-09940-p9loztjm/snapshot/tests/browser/transitions-09939.spec.cjs:52:1 › opening an example after a hole route clears the hole state (UI-008) 
+    .work/review-09940-p9loztjm/snapshot/tests/browser/units-09937.spec.cjs:7:1 › switching units keeps the J-test toughness and the flow-stress cut-off physically unchanged 
+    .work/review-09940-p9loztjm/snapshot/tests/browser/units-09937.spec.cjs:33:1 › a worked sample starts in its own units 
+    .work/review-09940-p9loztjm/snapshot/tests/browser/units-09937.spec.cjs:42:1 › applying a library material sets E where the active method uses it and leaves a test-temperature E alone 
+    .work/review-09940-p9loztjm/snapshot/tests/browser/units-09937.spec.cjs:63:1 › a flat plate disables the load-case pressure and the cylinder component check 

@@ -1,0 +1,15 @@
+test_circumferential_through_wall_offers_force_and_moment (test_capability_09938.HoleNozzleTeeCircTests.test_circumferential_through_wall_offers_force_and_moment) ... ok
+test_hole_bore_surface_and_corner_are_distinct (test_capability_09938.HoleNozzleTeeCircTests.test_hole_bore_surface_and_corner_are_distinct) ... ok
+test_no_listed_method_is_tool_only_and_lists_respect_extent_and_orientation (test_capability_09938.HoleNozzleTeeCircTests.test_no_listed_method_is_tool_only_and_lists_respect_extent_and_orientation) ... ok
+test_nozzle_a_finite_embedded_offers_only_the_elliptical_method (test_capability_09938.HoleNozzleTeeCircTests.test_nozzle_a_finite_embedded_offers_only_the_elliptical_method) ... ok
+test_an_ordinary_word_does_not_hide_the_routes (test_capability_09938.ObjectiveAndSearchTests.test_an_ordinary_word_does_not_hide_the_routes) ... ok
+test_remaining_life_objective_matches_the_engine_for_every_worked_sample (test_capability_09938.ObjectiveAndSearchTests.test_remaining_life_objective_matches_the_engine_for_every_worked_sample) ... ok
+test_the_ten_refused_combinations_of_the_review_are_not_offered (test_capability_09938.ResidualChoiceTests.test_the_ten_refused_combinations_of_the_review_are_not_offered) ... ok
+test_ring_needs_the_360_circumferential_inside_toe_crack (test_capability_09938.RingTests.test_ring_needs_the_360_circumferential_inside_toe_crack) ... ok
+test_ring_pressure_method_is_not_offered_for_other_loading (test_capability_09938.RingTests.test_ring_pressure_method_is_not_offered_for_other_loading) ... ok
+test_server_refuses_a_contradictory_ring_declaration (test_capability_09938.RingTests.test_server_refuses_a_contradictory_ring_declaration) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 4.355s
+
+OK

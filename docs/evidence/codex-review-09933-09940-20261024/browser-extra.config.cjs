@@ -1,0 +1,2 @@
+const {defineConfig}=require('@playwright/test');
+module.exports=defineConfig({testDir:'.',testMatch:['controls/browser-probes.spec.cjs','controls/browser-invalid-case.spec.cjs'],testIgnore:['**/snapshot/**'],grep:/independent UI003/,workers:1,retries:0,timeout:45000,expect:{timeout:8000},outputDir:'./browser-extra',reporter:[['list'],['json',{outputFile:'./browser-extra/results.json'}]],use:{browserName:'chromium',viewport:{width:1440,height:1000},locale:'en-US',timezoneId:'UTC',trace:'retain-on-failure',screenshot:'only-on-failure'}});

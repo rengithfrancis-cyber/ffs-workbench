@@ -1,0 +1,12 @@
+test_cylinder_keeps_its_component_check (test_load_cases_09937.ComponentGeometryTests.test_cylinder_keeps_its_component_check) ... ok
+test_plate_with_blank_radius_is_refused (test_load_cases_09937.ComponentGeometryTests.test_plate_with_blank_radius_is_refused) ... ok
+test_cylinder_cases_unchanged (test_load_cases_09937.LoadCaseBindingTests.test_cylinder_cases_unchanged) ... ok
+test_field_support_for_the_form (test_load_cases_09937.LoadCaseBindingTests.test_field_support_for_the_form) ... ok
+test_membrane_bending_plate_refuses_a_polynomial_case (test_load_cases_09937.LoadCaseBindingTests.test_membrane_bending_plate_refuses_a_polynomial_case) ... ok
+test_review_plate_case_reaches_the_plate_stress (test_load_cases_09937.LoadCaseBindingTests.test_review_plate_case_reaches_the_plate_stress) ... ok
+test_unused_overrides_are_refused_with_the_reason (test_load_cases_09937.LoadCaseBindingTests.test_unused_overrides_are_refused_with_the_reason) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.292s
+
+OK

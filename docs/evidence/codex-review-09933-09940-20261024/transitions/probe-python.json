@@ -1,0 +1,191 @@
+{
+  "baseline": "d65bd9e",
+  "scope": "Pure engine and template build; no server/database",
+  "incomplete_template": {
+    "accepted": true,
+    "route": "",
+    "declaration": {
+      "component": "cylinder",
+      "crack": "surface",
+      "orientation": "longitudinal",
+      "extent": "finite",
+      "surface": "inside",
+      "loading": "pressure",
+      "joint": "none",
+      "attachment": null,
+      "shell": null
+    },
+    "calculation_plate": {
+      "shape": "semi_elliptical",
+      "loading": "membrane_bending",
+      "membrane_stress": 20000,
+      "bending_stress": 0,
+      "stress_source": "independent review probe"
+    },
+    "template": {
+      "name": "Incomplete mismatched template",
+      "description": "",
+      "declaration": {
+        "component": "cylinder",
+        "crack": "surface",
+        "orientation": "longitudinal",
+        "extent": "finite",
+        "surface": "inside",
+        "loading": "pressure",
+        "joint": "none",
+        "attachment": null,
+        "shell": null
+      },
+      "route": "",
+      "route_title": "",
+      "keep_steps": [
+        "geometry",
+        "loads",
+        "material",
+        "residual"
+      ],
+      "calculation": {
+        "example_id": "new-pressure",
+        "inputs": {
+          "unit_system": "US",
+          "inside_radius": 60.0,
+          "thickness": null,
+          "depth": 0.2,
+          "half_length": 1.6,
+          "pressure": 275.0,
+          "primary_stress": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "residual_stress": 29520.0,
+          "yield_strength": 38000.0,
+          "toughness": 53523.1,
+          "temperature": null
+        },
+        "coefficients": {
+          "mode": "table_9b"
+        },
+        "fad": {
+          "base_constraint": "plane_strain",
+          "edge_constraint": "plane_strain",
+          "lr_max": 1.0,
+          "interaction_mode": "table_9_3",
+          "base": null,
+          "edge": null,
+          "lr_max_basis": "unknown",
+          "tensile_strength": null,
+          "cutoff_source": null
+        },
+        "fad_curve": null,
+        "pressure_reference": "neglect_small_bending",
+        "pressure_sif": "example_g0",
+        "crack_length": "finite",
+        "crack_type": "surface",
+        "lbb": null,
+        "circumferential": null,
+        "remaining_life": null,
+        "sphere": null,
+        "plate": {
+          "shape": "semi_elliptical",
+          "loading": "membrane_bending",
+          "membrane_stress": 20000,
+          "bending_stress": 0,
+          "stress_source": "independent review probe"
+        },
+        "hole": null,
+        "arbitrary": null,
+        "embedded": null,
+        "nozzle": null,
+        "bar": null,
+        "ring": null,
+        "fillet": null,
+        "tee_junction": null,
+        "material_reference": null,
+        "load_cases": null,
+        "ductile_tearing": null,
+        "level3": null,
+        "limiting_flaw": null,
+        "annex_9i": null,
+        "method_c": null,
+        "component": null,
+        "primary_profile": null,
+        "characterization": null,
+        "material": {
+          "mode": "supplied"
+        },
+        "stress_profiles": {
+          "residual": {
+            "mode": "uniform",
+            "source": "PTB-14:2023 Example 9.5 printed residual stress (benchmark reproduction)."
+          },
+          "secondary": {
+            "mode": "none"
+          }
+        },
+        "applicability": {
+          "declarations": {
+            "assessment_level": "unknown",
+            "component": "unknown",
+            "crack_surface": "unknown",
+            "orientation": "unknown",
+            "crack_shape": "unknown",
+            "stress_coordinate": "unknown",
+            "material_family": "unknown",
+            "weld_condition": "unknown",
+            "design_basis": "unknown",
+            "creep_range": "unknown",
+            "dynamic_loading": "unknown",
+            "crack_growth": "unknown",
+            "discontinuity_distance": null
+          },
+          "reviews": {}
+        }
+      },
+      "basis": {},
+      "template_version": "1.0.4"
+    }
+  },
+  "complete_mismatch": {
+    "accepted": false,
+    "error": "The declared flaw does not describe the route this calculation follows; update the flaw description (start dialog) so it matches the method before saving the template."
+  },
+  "reference_fad": {
+    "published_example": {
+      "method": "KCSCLE1",
+      "lr": 0.44545227615913224,
+      "status": "within_envelope",
+      "points": [
+        {
+          "position": "base",
+          "kr": 0.8893887087279022,
+          "xi": 1.101218
+        },
+        {
+          "position": "edge",
+          "kr": 0.29631808290169026,
+          "xi": 1.098344
+        }
+      ]
+    },
+    "table_9_3": {
+      "method": "KCSCLE1",
+      "lr": 0.44545227615913224,
+      "status": "within_envelope",
+      "points": [
+        {
+          "position": "base",
+          "kr": 0.8893886035488391,
+          "xi": 1.1012178062089588
+        },
+        {
+          "position": "edge",
+          "kr": 0.2963180946545591,
+          "xi": 1.0983440662188884
+        }
+      ]
+    }
+  }
+}

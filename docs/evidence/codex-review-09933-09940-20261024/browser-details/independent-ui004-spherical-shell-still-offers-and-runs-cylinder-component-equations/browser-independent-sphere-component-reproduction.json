@@ -1,0 +1,943 @@
+{
+  "request": {
+    "example_id": "sample-9-5",
+    "inputs": {
+      "unit_system": "US",
+      "inside_radius": 100,
+      "thickness": 2,
+      "depth": 0.5,
+      "half_length": 2,
+      "pressure": 300,
+      "primary_stress": [
+        16500,
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual_stress": 0,
+      "yield_strength": 40000,
+      "toughness": 100000,
+      "temperature": 50
+    },
+    "coefficients": {
+      "mode": "example"
+    },
+    "fad": {
+      "base_constraint": "plane_strain",
+      "edge_constraint": "plane_stress",
+      "lr_max": 1,
+      "interaction_mode": "table_9_3",
+      "base": null,
+      "edge": null
+    },
+    "pressure_reference": "automatic",
+    "pressure_sif": "example_g0",
+    "sphere": {
+      "shape": "semi_elliptical",
+      "surface": "inside",
+      "loading": "pressure"
+    },
+    "component": {
+      "name": "Cylindrical shell",
+      "allowable_stress": 20000,
+      "e_longitudinal": 1,
+      "e_circumferential": 1,
+      "thickness_nominal": 2,
+      "loss": 0,
+      "fca": 0,
+      "supplemental_thickness": 0,
+      "formula": "annex_2c",
+      "brittle_fracture": null
+    },
+    "characterization": null,
+    "material": {
+      "mode": "supplied"
+    },
+    "stress_profiles": {
+      "residual": {
+        "mode": "uniform"
+      },
+      "secondary": {
+        "mode": "none"
+      }
+    },
+    "applicability": {
+      "declarations": {},
+      "reviews": {}
+    }
+  },
+  "result": {
+    "status": "partial",
+    "disposition": "not_evaluated",
+    "engine_version": "0.65.0",
+    "standard": "API 579-1 / ASME FFS-1",
+    "edition": "2021",
+    "points": [
+      {
+        "position": "base",
+        "angle": 90,
+        "location": "deepest_point",
+        "crack_front_point": "deepest",
+        "fad_length": 0.5,
+        "gi": [
+          1.172097469999997,
+          0.6938547550000002,
+          0.5260740779422456,
+          0.43783588104433646,
+          0.3822627035571514
+        ],
+        "kp": 10.66248578556402,
+        "k_residual": 0,
+        "k_secondary": 0,
+        "k_sr": 0
+      },
+      {
+        "position": "edge",
+        "angle": 0,
+        "location": "surface_point",
+        "crack_front_point": "surface",
+        "fad_length": 2,
+        "gi": [
+          0.62943693,
+          0.090861765,
+          0.032937584694549424,
+          0.016464525194549377,
+          0.00973471628628432
+        ],
+        "kp": 5.738682206861745,
+        "k_residual": 0,
+        "k_secondary": 0,
+        "k_sr": 0
+      }
+    ],
+    "trace": [
+      {
+        "name": "Thickness / inside radius",
+        "symbol": "t/Ri",
+        "value": 0.02,
+        "unit": "ratio",
+        "reference": "Geometry; Tables 9B.19/9B.20 axis"
+      },
+      {
+        "name": "Relative crack depth",
+        "symbol": "a/t",
+        "value": 0.25,
+        "unit": "ratio",
+        "reference": "Geometry"
+      },
+      {
+        "name": "Aspect ratio",
+        "symbol": "a/c",
+        "value": 0.25,
+        "unit": "ratio",
+        "reference": "Tables 9B.19/9B.20 axis"
+      },
+      {
+        "name": "Shape factor",
+        "symbol": "Q",
+        "value": 1.148642188533191,
+        "unit": "ratio",
+        "reference": "Eq. 9B.15"
+      },
+      {
+        "name": "Primary membrane stress",
+        "symbol": "Pm",
+        "value": 7.425742574257426,
+        "unit": "ksi",
+        "reference": "9C.109"
+      },
+      {
+        "name": "Primary bending stress",
+        "symbol": "Pb",
+        "value": 0.0749926330414325,
+        "unit": "ksi",
+        "reference": "9C.110"
+      },
+      {
+        "name": "Shell parameter (crack depth)",
+        "symbol": "λa",
+        "value": 0.5142080512788574,
+        "unit": "ratio",
+        "reference": "9C.19"
+      },
+      {
+        "name": "Bulging factor (sphere)",
+        "symbol": "Mt",
+        "value": 1.0663321589473864,
+        "unit": "ratio",
+        "reference": "9C.15"
+      },
+      {
+        "name": "Surface correction factor",
+        "symbol": "Ms",
+        "value": 1.015797145654495,
+        "unit": "ratio",
+        "reference": "9C.18"
+      },
+      {
+        "name": "Bending factor",
+        "symbol": "g",
+        "value": 0.991788120944788,
+        "unit": "ratio",
+        "reference": "9C.32"
+      },
+      {
+        "name": "Reference stress",
+        "symbol": "σref",
+        "value": 7.57549935434471,
+        "unit": "ksi",
+        "reference": "9C.85 (RSSCCE1)"
+      },
+      {
+        "name": "Load ratio",
+        "symbol": "Lr",
+        "value": 0.18938748385861776,
+        "unit": "ratio",
+        "reference": "σref / σys"
+      },
+      {
+        "name": "Resolved fracture toughness",
+        "symbol": "Kmat",
+        "value": 100,
+        "unit": "ksi√in",
+        "reference": "Supplied fracture toughness input."
+      }
+    ],
+    "lr": 0.18938748385861776,
+    "sif_unit": "ksi√in",
+    "source": "Sphere crack KSSCCE1/RSSCCE1: supplied API 579-1/ASME FFS-1:2021 9B.6.5 and 9C.6.5 (PDF 554, 555, 556, 776, 777, 787, 790, 794, 795). Starting input template: Sample.pptx, slides 1–6; PTB-14:2023, printed pp. 9-13–9-22 (PDF 369–378)",
+    "coefficient_source": "Supplied API 579-1/ASME FFS-1:2021 Table 9B.19 (PDF 721–740); interpolation as recorded (project choice, EDR-B14); publication status unverified.",
+    "coefficient_provenance": {
+      "mode": "sphere_tables",
+      "method": "KSSCCE1",
+      "surface": "inside",
+      "table": "9B.19",
+      "source": "Supplied API 579-1/ASME FFS-1:2021 Table 9B.19 (PDF 721–740); interpolation as recorded (project choice, EDR-B14); publication status unverified.",
+      "verification": "transcribed_pending_review",
+      "entered_by": "Automatic table lookup",
+      "geometry": {
+        "t_over_ri": 0.02,
+        "a_over_t": 0.25,
+        "a_over_c": 0.25
+      },
+      "table_lookup": {
+        "table": "9B.19",
+        "surface": "inside",
+        "corners": [
+          {
+            "ratios": [
+              0.016666666666666666,
+              0.25,
+              0.2
+            ],
+            "weight": 0.675,
+            "pdf_page": 724
+          },
+          {
+            "ratios": [
+              0.016666666666666666,
+              0.25,
+              0.4
+            ],
+            "weight": 0.22499999999999995,
+            "pdf_page": 724
+          },
+          {
+            "ratios": [
+              0.05,
+              0.25,
+              0.2
+            ],
+            "weight": 0.07500000000000001,
+            "pdf_page": 725
+          },
+          {
+            "ratios": [
+              0.05,
+              0.25,
+              0.4
+            ],
+            "weight": 0.024999999999999994,
+            "pdf_page": 725
+          }
+        ],
+        "dataset_sha256": "7f554d3ad92ac709b6f9b57a7f53d261849db98a84fc849d2ccf5c39b87cac43",
+        "interpolation": "Trilinear on the A coefficients in t/Ri, a/c and a/t (project choice, as Tables 9B.12/9B.13). A block that is not printed (a/c = 0.03125 at t/Ri = 0.2 and 1/3; a/c = 0.0625 at t/Ri = 1/3) cannot be interpolated."
+      }
+    },
+    "method": "KSSCCE1",
+    "component_geometry": "sphere",
+    "reference_stress_basis": "RSSCCE1: Eqs. 9C.85, 9C.86, 9C.32, 9C.18, 9C.19, 9C.15, 9C.109, 9C.110.",
+    "primary_loading": {
+      "surface": "inside",
+      "component": "sphere",
+      "stress_coordinate": "crack_surface_x_over_t",
+      "crack_face_pressure": 300,
+      "pressure_unit": "psi",
+      "equation": "9B.211",
+      "description": "Sphere crack under internal pressure (Eq. 9B.211); crack-face pressure is included for an inside or through-wall crack; Pm/Pb from Eqs. 9C.109/9C.110. The template's cylinder hoop polynomial is not used."
+    },
+    "material": {
+      "mode": "supplied",
+      "source": "Supplied fracture toughness input.",
+      "toughness": 100000,
+      "unit": "psi√in"
+    },
+    "stress_profiles": {
+      "residual": {
+        "mode": "uniform",
+        "coordinate": "x = 0 at the cracked surface (the inside surface of the cylinder templates; for an embedded crack the surface from which d1 is measured); σ(x) = Σ σi (x/t)^i",
+        "unit": "psi",
+        "source": "Supplied uniform residual stress input.",
+        "coefficients": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "secondary": {
+        "mode": "none",
+        "coordinate": "x = 0 at the cracked surface (the inside surface of the cylinder templates; for an embedded crack the surface from which d1 is measured); σ(x) = Σ σi (x/t)^i",
+        "unit": "psi",
+        "source": "No secondary stress supplied.",
+        "coefficients": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "sphere_solution": {
+      "method": "KSSCCE1",
+      "reference_method": "RSSCCE1",
+      "shape": "semi_elliptical",
+      "surface": "inside",
+      "loading": "pressure",
+      "k_equation": "9B.211",
+      "q": 1.148642188533191,
+      "t_over_ri": 0.02,
+      "a_over_t": 0.25,
+      "a_over_c": 0.25,
+      "reference_stress": {
+        "branch": "RSSCCE1",
+        "pm": 7425.742574257426,
+        "pb": 74.9926330414325,
+        "alpha": 0.125,
+        "lambda_a": 0.5142080512788574,
+        "mt": 1.0663321589473864,
+        "ms": 1.015797145654495,
+        "g": 0.991788120944788,
+        "sigma_ref": 7575.49935434471,
+        "equations": [
+          "9C.85",
+          "9C.86",
+          "9C.32",
+          "9C.18",
+          "9C.19",
+          "9C.15",
+          "9C.109",
+          "9C.110"
+        ]
+      },
+      "lr": 0.18938748385861776,
+      "stress_unit": "psi",
+      "length_unit": "in",
+      "k_unit": "psi√in",
+      "points": [
+        {
+          "position": "deepest",
+          "g": {
+            "G0": 1.172097469999997,
+            "G1": 0.6938547550000002,
+            "G2": 0.5260740779422456,
+            "G3": 0.43783588104433646,
+            "G4": 0.3822627035571514
+          },
+          "kp": 10662.485785564018,
+          "k_residual": 0
+        },
+        {
+          "position": "surface",
+          "g": {
+            "G0": 0.62943693,
+            "G1": 0.090861765,
+            "G2": 0.032937584694549424,
+            "G3": 0.016464525194549377,
+            "G4": 0.00973471628628432
+          },
+          "kp": 5738.682206861745,
+          "k_residual": 0
+        }
+      ],
+      "notes": [
+        "G2–G4 from the 9B.14.3 weight-function relations (deepest point and surface point); K(φ) = K(π − φ) (9B.6.5.2(d)(3)).",
+        "Pressure forms include crack-face pressure for an inside crack (Eqs. 9B.205, 9B.208, 9B.211); an outside crack has none.",
+        "Residual stress enters through G0–G4 (surface cracks) or its membrane and bending equivalents (through-wall crack); no crack-face pressure.",
+        "Applicability, load classification, toughness basis and engineering review are not established by this calculator."
+      ],
+      "clauses": [
+        "9B.6.5",
+        "9C.6.5"
+      ],
+      "calculator_version": "1.1.0"
+    },
+    "resolved_inputs_us": {
+      "toughness": 100000,
+      "residual_profile": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "secondary_profile": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "limitations": [
+      "Semi-elliptical crack in a sphere: deepest point (base) and surface point (edge); K(φ) = K(π − φ).",
+      "Influence coefficients from Table 9B.19 by interpolation (project choice); transcription pending independent review (EDR-B14).",
+      "Sphere crack under internal pressure (Eq. 9B.211); crack-face pressure is included for an inside or through-wall crack; Pm/Pb from Eqs. 9C.109/9C.110. The template's cylinder hoop polynomial is not used.",
+      "Residual and secondary profiles are applied as the stress normal to the crack plane, x from the cracked surface (EDR-C41). The cylinder weld residual-profile methods are not available for spheres.",
+      "The template's A0/A1 coefficients and cylinder hoop polynomial are not used (EDR-C40).",
+      "No published worked example exists for these sphere solutions; the pressure forms are checked against the thick-sphere Lamé stress.",
+      "Code applicability and final FFS acceptance are not established.",
+      "Automatic ξ uses Table 9.3 from the supplied copy with unverified publication status. Bilinear interpolation is an explicit implementation choice pending independent review.",
+      "Annex 2C shell values and Part 3 brittle fracture steps are numerical checks for the entered component data; the equipment MAT and code acceptance are not established."
+    ],
+    "fad": {
+      "status": "within_envelope",
+      "complete": true,
+      "lr": 0.18938748385861776,
+      "lr_max": 1,
+      "kr_limit": 0.9949576439209094,
+      "points": [
+        {
+          "position": "base",
+          "constraint": "plane_strain",
+          "effective_length": 0.5,
+          "length_unit": "in",
+          "phi0": 1,
+          "kj": 0,
+          "x": 0,
+          "xi": 1,
+          "xi_source": "No secondary/residual driving force: interaction contribution is zero.",
+          "phi": 1,
+          "kr": 0.10662485785564019,
+          "missing": null,
+          "within_envelope": true
+        },
+        {
+          "position": "edge",
+          "constraint": "plane_stress",
+          "effective_length": 2,
+          "length_unit": "in",
+          "phi0": 1,
+          "kj": 0,
+          "x": 0,
+          "xi": 1,
+          "xi_source": "No secondary/residual driving force: interaction contribution is zero.",
+          "phi": 1,
+          "kr": 0.05738682206861745,
+          "missing": null,
+          "within_envelope": true
+        }
+      ],
+      "governing_position": "base",
+      "cutoff_basis": "Entered Lr cut-off 1 (STEP 12.1; the conservative value 1.0 of PTB-14:2023 p. 9-21 unless a material basis is recorded).",
+      "lr_max_basis": "entered",
+      "lr_max_assessment": 1,
+      "curve_reference": "Part 9 Eq. 9.22, reproduced in PTB-14:2023 p. 9-21.",
+      "scope": "Numerical envelope check only. Method applicability, material selection and engineering review remain outstanding."
+    },
+    "applicability": {
+      "register_version": "0.22.0",
+      "scope_fingerprint": "249aab202fd5373b2435c05d7f9093e538e7cf0614adddb3b77dc6e75799bd31",
+      "status": "not_satisfied",
+      "calculation_allowed": true,
+      "blocking_checks": [],
+      "assessment_complete": false,
+      "disposition": "not_evaluated",
+      "counts": {
+        "satisfied": 8,
+        "not_satisfied": 2,
+        "requires_review": 24
+      },
+      "checks": [
+        {
+          "id": "scope_assessment_level",
+          "title": "Assessment level",
+          "status": "requires_review",
+          "reason": "No condition has been declared.",
+          "reference": "Implemented solution scope; declaration is user supplied.",
+          "kind": "declaration"
+        },
+        {
+          "id": "scope_component",
+          "title": "Component geometry",
+          "status": "requires_review",
+          "reason": "No condition has been declared.",
+          "reference": "Implemented solution scope; declaration is user supplied.",
+          "kind": "declaration"
+        },
+        {
+          "id": "scope_crack_surface",
+          "title": "Crack surface",
+          "status": "requires_review",
+          "reason": "No condition has been declared.",
+          "reference": "Implemented solution scope; declaration is user supplied.",
+          "kind": "declaration"
+        },
+        {
+          "id": "scope_crack_shape",
+          "title": "Crack shape",
+          "status": "requires_review",
+          "reason": "No condition has been declared.",
+          "reference": "Implemented solution scope; declaration is user supplied.",
+          "kind": "declaration"
+        },
+        {
+          "id": "scope_orientation",
+          "title": "Crack orientation",
+          "status": "requires_review",
+          "reason": "No condition has been declared.",
+          "reference": "Implemented solution scope; declaration is user supplied.",
+          "kind": "declaration"
+        },
+        {
+          "id": "part9_design_basis",
+          "title": "Original design criteria",
+          "status": "requires_review",
+          "reason": "Not declared. 9.2.2(a) applies to both Level 1 and Level 2.",
+          "reference": "Supplied 2021 Part 9, 9.2.2(a) (PDF 457); declaration is user supplied",
+          "kind": "declaration"
+        },
+        {
+          "id": "part9_creep_range",
+          "title": "Not operating in the creep range",
+          "status": "requires_review",
+          "reason": "Not declared. 9.2.2(b) applies to both Level 1 and Level 2.",
+          "reference": "Supplied 2021 Part 9, 9.2.2(b) (PDF 457); declaration is user supplied",
+          "kind": "declaration"
+        },
+        {
+          "id": "part9_dynamic_loading",
+          "title": "Dynamic loading effects not significant",
+          "status": "requires_review",
+          "reason": "Not declared. 9.2.2(c) applies to both Level 1 and Level 2.",
+          "reference": "Supplied 2021 Part 9, 9.2.2(c) (PDF 457); declaration is user supplied",
+          "kind": "declaration"
+        },
+        {
+          "id": "part9_crack_growth",
+          "title": "No crack growth in service",
+          "status": "requires_review",
+          "reason": "Not declared. 9.2.2(d) applies to both Level 1 and Level 2.",
+          "reference": "Supplied 2021 Part 9, 9.2.2(d) (PDF 457); declaration is user supplied",
+          "kind": "declaration"
+        },
+        {
+          "id": "part9_scope_flaw_type",
+          "title": "Crack-like flaw type",
+          "status": "requires_review",
+          "reason": "Not declared. Part 9 covers planar flaws with a sharp root: cracks, lack of fusion or penetration, sharp groove-like corrosion and branched environmental cracks (9.1.3).",
+          "reference": "Supplied 2021 Part 9, 9.1.3 (PDF 456); declaration is user supplied",
+          "kind": "declaration"
+        },
+        {
+          "id": "part9_scope_damage_mechanism",
+          "title": "Damage mechanism",
+          "status": "requires_review",
+          "reason": "Not declared. Knowledge of the mechanism (Annex 2B) affects the material properties used in the assessment; an appropriate crack growth rate; the permissible crack extension before final fracture or the time between inspections; the mode of final failure (unstable fracture, ligament yielding, leak); interactions between mechanisms (corrosion and fatigue, creep and fatigue, hydrogen and temper embrittlement, environmental cracking) (9.1.6(b)).",
+          "reference": "Supplied 2021 Part 9, 9.1.6(a)–(b) (PDF 456); declaration is user supplied",
+          "kind": "declaration"
+        },
+        {
+          "id": "part9_scope_predominant_crack",
+          "title": "Predominant crack",
+          "status": "satisfied",
+          "reason": "Not declared; required when the cracking is multiple or branched (9.1.6(c)).",
+          "reference": "Supplied 2021 Part 9, 9.1.6(c) (PDF 457); declaration is user supplied",
+          "kind": "declaration"
+        },
+        {
+          "id": "part9_scope_design_code",
+          "title": "Pressurized component to a recognized code",
+          "status": "requires_review",
+          "reason": "Not declared. Part 9 covers pressure vessels, piping and tanks designed to a recognized code or industry standard (9.2.1).",
+          "reference": "Supplied 2021 Part 9, 9.2.1 (PDF 457); declaration is user supplied",
+          "kind": "declaration"
+        },
+        {
+          "id": "part9_scope_level3_indicated",
+          "title": "Level 3 indication",
+          "status": "satisfied",
+          "reason": "No 9.2.3 condition is declared; Level 1 or Level 2 may apply.",
+          "reference": "Supplied 2021 Part 9, 9.2.3 (PDF 458); declaration is user supplied",
+          "kind": "automatic"
+        },
+        {
+          "id": "level2_radius_thickness",
+          "title": "Radius-to-thickness ratio · 9.2.2(e)(1)(ii)",
+          "status": "satisfied",
+          "reason": "R/t = 50 (R inside radius, t current thickness); limit R/t ≥ 5. Meets the literal cross-referenced limit.",
+          "reference": "Supplied 2021 9.4.3.1 (PDF 469) → 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+          "kind": "level_2_eligibility"
+        },
+        {
+          "id": "level2_wall_thickness",
+          "title": "Wall thickness at the flaw · 9.2.2(e)(1)(iii)",
+          "status": "not_satisfied",
+          "reason": "t = 2 in; limit t < 1.5 in. Does not meet the limit: under the literal policy (EDR-H73) the component is not eligible for a Level 2 Assessment; a Level 3 Assessment (9.4.4) is required. Not closable by review.",
+          "reference": "Supplied 2021 9.4.3.1 (PDF 469) → 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+          "kind": "level_2_eligibility"
+        },
+        {
+          "id": "level2_crack_length",
+          "title": "Crack length · 9.2.2(e)(1)(iv)",
+          "status": "satisfied",
+          "reason": "2c = 4 in; limit 2c ≤ 8 in. Meets the literal cross-referenced limit.",
+          "reference": "Supplied 2021 9.4.3.1 (PDF 469) → 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+          "kind": "level_2_eligibility"
+        },
+        {
+          "id": "level2_discontinuity_distance",
+          "title": "Distance to major structural discontinuity · 9.2.2(e)(1)(v)",
+          "status": "requires_review",
+          "reason": "Lmsd not recorded. Limit Lmsd ≥ 1.8√(Dt) = 36 in with D = 2R.",
+          "reference": "Supplied 2021 9.4.3.1 (PDF 469) → 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+          "kind": "level_2_eligibility"
+        },
+        {
+          "id": "level2_eligibility",
+          "title": "Level 2 eligibility · 9.4.3.1 → 9.2.2(e)(1)",
+          "status": "not_satisfied",
+          "reason": "A 9.2.2(e)(1) limit is not met: under the literal policy (EDR-H73) Level 2 does not apply and a Level 3 Assessment (9.4.4) is required. Add the Level 3 record to this assessment; the Level 2 FAD result is shown for information only.",
+          "reference": "Supplied 2021 9.4.3.1 (PDF 469) → 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+          "kind": "level_2_eligibility"
+        },
+        {
+          "id": "characterization",
+          "title": "Flaw characterization · 9.3.6",
+          "status": "requires_review",
+          "reason": "No 9.3.6 characterization is recorded; the entered a and c are used as the assessment dimensions without a recorded derivation.",
+          "reference": "Supplied 2021 Part 9, 9.3.6.2–9.3.6.6 (PDF 462–466, 488–498)",
+          "kind": "automatic"
+        },
+        {
+          "id": "geometry",
+          "title": "Implemented sphere crack geometry bounds",
+          "status": "satisfied",
+          "reason": "The check below enforces the table t/Ri, a/t and a/c ranges, the unprinted blocks, the KSTC λ project limits and the Mt range without extrapolation; full assessment eligibility remains open.",
+          "reference": "Supplied 2021 9B.6.1–9B.6.6, 9C.6.1–9C.6.6 (PDF 554–556, 794–795)",
+          "kind": "automatic"
+        },
+        {
+          "id": "coefficient_binding",
+          "title": "Table 9B.19 influence coefficients and domain",
+          "status": "satisfied",
+          "reason": "KSSCCE1 / RSSCCE1 at t/Ri = 0.02, a/t = 0.25, a/c = 0.25. Transcription and interpolation remain pending independent review.",
+          "reference": "Supplied 2021 Table 9B.19",
+          "kind": "automatic"
+        },
+        {
+          "id": "property_inputs",
+          "title": "Material/profile numerical prerequisites",
+          "status": "satisfied",
+          "reason": "Selected provider inputs are numerically valid. This does not verify material or weld eligibility.",
+          "reference": "Selected provider limits; MATERIAL_STRESS_METHODS.md",
+          "kind": "automatic"
+        },
+        {
+          "id": "inspection",
+          "title": "Inspection, flaw sizing and thickness basis",
+          "status": "requires_review",
+          "reason": "No completed review recorded.",
+          "reference": "Supplied 2021 Part 9, 9.3.6–9.3.7; full mapping and publication status under review",
+          "kind": "engineering_review",
+          "requirement": "Record inspection method, sizing uncertainty, assessment thickness and treatment of corrosion allowances.",
+          "evidence": "",
+          "reviewer": "",
+          "bound_scope": null,
+          "stale": false
+        },
+        {
+          "id": "flaw_interaction",
+          "title": "Flaw interaction and characterization",
+          "status": "requires_review",
+          "reason": "No completed review recorded.",
+          "reference": "Supplied 2021 Part 9, 9.3.6; full characterization mapping under review",
+          "kind": "engineering_review",
+          "requirement": "Review nearby flaws, interaction/grouping and the represented semi-elliptical dimensions.",
+          "evidence": "",
+          "reviewer": "",
+          "bound_scope": null,
+          "stale": false
+        },
+        {
+          "id": "discontinuities",
+          "title": "Structural discontinuities",
+          "status": "requires_review",
+          "reason": "No completed review recorded.",
+          "reference": "Supplied 2021, 9.2.2(e)(1)(v) (PDF 457) and 9.4.3.1 (PDF 469); Lmsd distance checked separately",
+          "kind": "engineering_review",
+          "requirement": "Establish whether the selected cylinder solution represents the flaw location and any nearby nozzle, junction or other discontinuity. The recorded Lmsd distance check does not establish this.",
+          "evidence": "",
+          "reviewer": "",
+          "bound_scope": null,
+          "stale": false
+        },
+        {
+          "id": "load_classification",
+          "title": "Loading and stress-coordinate evidence",
+          "status": "requires_review",
+          "reason": "No completed review recorded.",
+          "reference": "PTB-14:2023 p. 9-16; Demethanizer printed pp. 18–22",
+          "kind": "engineering_review",
+          "requirement": "Review load cases, primary/secondary/residual classification, polynomial origin and crack-face pressure. The pressure branch uses pressure as its primary load.",
+          "evidence": "",
+          "reviewer": "",
+          "bound_scope": null,
+          "stale": false
+        },
+        {
+          "id": "material_basis",
+          "title": "Strength and toughness applicability",
+          "status": "requires_review",
+          "reason": "No completed review recorded.",
+          "reference": "9F.4.2 as reproduced in PTB-14:2023 p. 9-17; full conditions pending",
+          "kind": "engineering_review",
+          "requirement": "Record material condition, temperature-dependent strength evidence, toughness/curve choice, Tref and any required upper-shelf limit.",
+          "evidence": "",
+          "reviewer": "",
+          "bound_scope": null,
+          "stale": false
+        },
+        {
+          "id": "coefficient_evidence",
+          "title": "Coefficient and interaction data review",
+          "status": "requires_review",
+          "reason": "No completed review recorded.",
+          "reference": "Supplied 2021 Tables 9B.12 / 9B.13 / 9.3; table transcription and independent review are separate",
+          "kind": "engineering_review",
+          "requirement": "Independently check coefficient provenance, geometry/domain, interpolation and the base/edge interaction lookups.",
+          "evidence": "",
+          "reviewer": "",
+          "bound_scope": null,
+          "stale": false
+        },
+        {
+          "id": "reference_stress",
+          "title": "Reference-stress branch and FAD choices",
+          "status": "requires_review",
+          "reason": "No completed review recorded.",
+          "reference": "Supplied 2021 9C.2.3, 9C.5.10–11, 9C.14; PDF 776–778, 785, 790, 799–800",
+          "kind": "engineering_review",
+          "requirement": "Review net-section/collapse branch, rectangular-area correction, bending treatment, shell versus heavy-wall method, crack-tip constraints and the FAD cut-off. Full 9B.187 mode uses 9C.85 with Pb = p/2 for t/Ri < 1 and Eq. 9C.124 / Table 9C.2 (interpolated F_ref) for 1 ≤ t/Ri ≤ 3; the change of method at t/Ri = 1 is discontinuous.",
+          "evidence": "",
+          "reviewer": "",
+          "bound_scope": null,
+          "stale": false
+        },
+        {
+          "id": "service_conditions",
+          "title": "Service conditions and assessment interval",
+          "status": "requires_review",
+          "reason": "No completed review recorded.",
+          "reference": "Supplied 2021, 9.2.3 and 9.5; 9.2.2(a)-(d) are separate declarations; referenced dependencies under review",
+          "kind": "engineering_review",
+          "requirement": "Review temperature regime, damage mechanism, operating envelope, crack-growth requirements and intended assessment interval, including the evidence behind the 9.2.2(a)-(d) declarations.",
+          "evidence": "",
+          "reviewer": "",
+          "bound_scope": null,
+          "stale": false
+        },
+        {
+          "id": "independent_review",
+          "title": "Independent engineering review",
+          "status": "requires_review",
+          "reason": "No completed review recorded.",
+          "reference": "Project release requirement; not an authenticated approval signature",
+          "kind": "engineering_review",
+          "requirement": "Record the independent reviewer and the calculation/evidence package reviewed. This record does not confer equipment acceptance.",
+          "evidence": "",
+          "reviewer": "",
+          "bound_scope": null,
+          "stale": false
+        },
+        {
+          "id": "governing_source",
+          "title": "Governing clauses and complete method domain",
+          "status": "requires_review",
+          "reason": "The supplied December 2021 PDF is registered, but its FOR ASME COMMITTEE USE ONLY footer leaves publication status unverified. The official 2023 errata (record 23-879) is applied; the 9.4.3.1 cross-reference is applied literally by owner policy (EDR-H73) pending PE confirmation. Complete clause mapping and independent engineering review remain open. User attestations cannot close this source requirement.",
+          "reference": "API 579-1 / ASME FFS-1:2021, Part 9 and dependencies; supplied source registered, qualification pending",
+          "kind": "source_requirement",
+          "source_record": {
+            "id": "api-579-2021-user-copy",
+            "filename": "API 579-ASME-FFS-1_2021.pdf",
+            "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
+            "edition_label": "December 2021",
+            "pdf_pages": 1478,
+            "publication_status": "unverified",
+            "publication_note": "Supplied PDF carries FOR ASME COMMITTEE USE ONLY. Owner confirmed publication status is unknown.",
+            "errata_status": "errata_1_2023_applied",
+            "errata": "errata-23-879",
+            "procedure_review": "partial_mapping_only"
+          }
+        },
+        {
+          "id": "numerical_fad",
+          "title": "Numerical FAD completion and envelope",
+          "status": "satisfied",
+          "reason": "All calculated points lie within the selected numerical envelope. This alone does not establish equipment acceptance.",
+          "reference": "Selected Eq. 9.22 / cut-off workflow reproduced from PTB-14:2023 p. 9-21",
+          "kind": "result_check"
+        }
+      ],
+      "level_2_eligibility": {
+        "part_9_2_2_a_to_d": "incomplete",
+        "literal_9_4_3_1_cross_reference": "not_met",
+        "state": "not_eligible",
+        "required_level": 3,
+        "interpretation": "owner_policy_literal",
+        "policy": "EDR-H73",
+        "note": "9.4.3.1 (PDF 469) states that the Level 2 Assessment applies to components and loading conditions satisfying 9.2.2(e)(1), which 9.2.2(e) introduces as Level 1 limits (PDF 457). Owner policy of 24 October 2026 (EDR-H73): the cross-reference is applied literally, so a component outside any 9.2.2(e)(1) limit is not eligible for a Level 2 Assessment and needs a Level 3 Assessment (9.4.4). This is a recorded project policy pending PE confirmation, not an issued interpretation; the official 2023 errata does not address it. The numerical calculation still runs, so source reproductions (for example the Demethanizer Level 2 cases, t > 1.5 in, Lmsd = 0) remain available, labelled as outside the Level 2 limits."
+      },
+      "part9_basis": [
+        {
+          "clause": "9.1.1",
+          "statement": "The assessment procedures of Part 9 are based on the Failure Assessment Diagram (FAD) method; Annex 9A gives the background."
+        },
+        {
+          "clause": "9.1.2",
+          "statement": "The stress analysis concepts and methods are those of ASME Section VIII, Division 2, Part 5."
+        },
+        {
+          "clause": "9.1.5",
+          "statement": "Brittle fracture of an existing component may be assessed by postulating a reference flaw and solving for the MAT (Part 3) with the Level 2 or Level 3 procedure; the Annex 9J Level 2 MAT procedure is not implemented here."
+        },
+        {
+          "clause": "9.4.1.2",
+          "statement": "The assessment levels follow Part 2 and differ from those of BS PD6493, BS 7910 and R-6."
+        }
+      ],
+      "scope": "Selected cylinder screening register. Full governing applicability and final FFS acceptance remain unestablished."
+    },
+    "input_hash": "4c7059c0857562ea0a433dbbff596f39d2d9f613c13aa1e6528c1583177eb290",
+    "level_outcome": {
+      "level": 2,
+      "criterion": "met",
+      "points": [
+        {
+          "position": "base",
+          "lr": 0.18938748385861776,
+          "kr": 0.10662485785564019,
+          "within": true
+        },
+        {
+          "position": "edge",
+          "lr": 0.18938748385861776,
+          "kr": 0.05738682206861745,
+          "within": true
+        }
+      ],
+      "text": "Level 2 does not apply: a 9.2.2(e)(1) limit is not met (9.4.3.1, applied literally by owner policy EDR-H73), so a Level 3 Assessment (9.4.4) is required. The Level 2 FAD result is shown for information only: Every assessment point evaluated is on or inside the FAD: the Level 2 numerical criterion is met (STEP 12.2).",
+      "crack_front": "K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.",
+      "disposition": "not_evaluated",
+      "level_2_eligibility": "not_eligible",
+      "required_level": 3,
+      "actions_clause": "9.4.4",
+      "actions": [
+        "Perform a Level 3 Assessment"
+      ]
+    },
+    "component": {
+      "calculator_version": "1.0.0",
+      "name": "Cylindrical shell",
+      "formula": "annex_2c",
+      "unit_system": "US",
+      "us": {
+        "pressure": 300,
+        "radius": 100,
+        "thickness": 2,
+        "allowable": 20000,
+        "thickness_nominal": 2,
+        "loss": 0,
+        "fca": 0,
+        "supplemental_thickness": 0,
+        "e_longitudinal": 1,
+        "e_circumferential": 1,
+        "shell": {
+          "circumferential": {
+            "branch": "(a)",
+            "equations": [
+              "2C.9",
+              "2C.10",
+              "2C.11"
+            ],
+            "tmin": 1.513622603430878,
+            "mawp": 395.25691699604744,
+            "sigma_m": 15180
+          },
+          "longitudinal": {
+            "branch": "(c)",
+            "equations": [
+              "2C.15",
+              "2C.16",
+              "2C.17"
+            ],
+            "tmin": 0.7477567298105683,
+            "mawp": 806.4516129032257,
+            "sigma_m": 7440
+          },
+          "tmin": 1.513622603430878,
+          "mawp": 395.25691699604744,
+          "sigma_max": 15180,
+          "formula": "annex_2c",
+          "sigma_max_e1": 15180
+        }
+      },
+      "notes": [],
+      "source_pdf_pages": [
+        99,
+        100
+      ],
+      "display": {
+        "tmin": 1.513622603430878,
+        "mawp": 395.25691699604744,
+        "sigma_max": 15180,
+        "circumferential": {
+          "branch": "(a)",
+          "equations": [
+            "2C.9",
+            "2C.10",
+            "2C.11"
+          ],
+          "tmin": 1.513622603430878,
+          "mawp": 395.25691699604744,
+          "sigma_m": 15180
+        },
+        "longitudinal": {
+          "branch": "(c)",
+          "equations": [
+            "2C.15",
+            "2C.16",
+            "2C.17"
+          ],
+          "tmin": 0.7477567298105683,
+          "mawp": 806.4516129032257,
+          "sigma_m": 7440
+        }
+      }
+    }
+  }
+}

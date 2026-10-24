@@ -1,0 +1,107 @@
+{
+  "baseline": "d65bd9e",
+  "scope": "Exact extracted JavaScript functions with DOM/API stubs",
+  "example_after_hole": {
+    "cleared": true,
+    "fad": {
+      "base_constraint": "plane_strain",
+      "edge_constraint": "plane_stress",
+      "lr_max": 1,
+      "interaction_mode": "table_9_3",
+      "base": null,
+      "edge": null
+    }
+  },
+  "example_after_same_example": {
+    "fad": {
+      "base_constraint": "plane_strain",
+      "edge_constraint": "plane_stress",
+      "lr_max": 1,
+      "interaction_mode": "published_example",
+      "base": null,
+      "edge": null
+    }
+  },
+  "dirty_guard": {
+    "asked": 1,
+    "startCreated": false,
+    "dialogOpen": false
+  },
+  "detach": {
+    "template": null,
+    "sample": null,
+    "detached": "The template “Template” was detached because you changed the flaw description; this starts a new assessment from your description."
+  },
+  "cutoff_edit": {
+    "current": 0.9,
+    "shouldBlock": "Eq. 9.23 applies only with Lr,max = 1.0 (Figure 9.19 note 4); the selected cut-off basis gives another value.",
+    "optionStillEnabled": true,
+    "renderCount": 0
+  },
+  "annex_conflict": {
+    "shown": true,
+    "removal": true,
+    "removed": true
+  },
+  "walker": {
+    "sent": 0.5,
+    "restored": 0.5,
+    "resent": 0.5
+  },
+  "templatesFailure": {
+    "kept": 1,
+    "error": "test fetch error",
+    "markup": "<div class=\"card\" id=\"templates-card\"><div class=\"card-head\"><h2>Your templates</h2><small id=\"templates-count\">1 known · not refreshed</small></div><p class=\"field-help warn\" id=\"templates-error\">The template list could not be refreshed; showing the templates loaded earlier. test fetch error <button type=\"button\" class=\"link-button\" id=\"templates-retry\">Retry</button></p><div class=\"recent-list\"><div class=\"template-row\"><button type=\"button\" class=\"recent-run\" data-template-start=\"t\"><span>Retained<small></small><small class=\"template-meta\">SI units · revision 1</small></span><span aria-hidden=\"true\">Start ›</span></button><button type=\"button\" class=\"link-button\" data-template-retire=\"t\" title=\"Retire this template (kept in its history)\">Retire</button></div></div></div>"
+  },
+  "genericFad": {
+    "base_constraint": "plane_strain",
+    "edge_constraint": "plane_stress",
+    "lr_max": 1,
+    "interaction_mode": "table_9_3",
+    "base": null,
+    "edge": null
+  },
+  "startedSampleRouteChange": {
+    "sample": "sample-01",
+    "plate": {
+      "shape": "semi_elliptical",
+      "loading": "membrane_bending",
+      "half_width": null,
+      "membrane_stress": 0,
+      "bending_stress": 0,
+      "stress": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "crack_face_pressure": 0,
+      "restraint": "pin_jointed",
+      "stress_source": ""
+    }
+  },
+  "incompleteTemplateStart": {
+    "displayedRoute": "cyl_long_surface",
+    "templateRoute": "",
+    "actualPlate": {
+      "stress": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "membrane_stress": 20000,
+      "bending_stress": 0,
+      "crack_face_pressure": 0,
+      "half_width": null,
+      "restraint": "pin_jointed",
+      "loading": "membrane_bending",
+      "shape": "semi_elliptical",
+      "stress_source": "independent review probe"
+    },
+    "routeTitle": "Longitudinal cylinder, semi-elliptical surface crack",
+    "selection": null
+  }
+}

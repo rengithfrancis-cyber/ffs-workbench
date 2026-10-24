@@ -1,0 +1,54 @@
+
+Running 10 tests using 1 worker
+
+  ✓   1 .work/review-09940-p9loztjm/applicability/independent-u3.spec.cjs:4:1 › U3 regression: tee residual directions accepted by engine are disabled by choices contract (2.1s)
+  ✓   2 .work/review-09940-p9loztjm/applicability/independent-u3.spec.cjs:17:1 › U3 residual UI-013: full extent tee still offers a finite semi-elliptical general route (1.2s)
+  ✓   3 .work/review-09940-p9loztjm/controls/browser-probes.spec.cjs:7:1 › independent UI001: unit switch increases saved Annex-law remaining life (2.0s)
+  ✓   4 .work/review-09940-p9loztjm/controls/browser-probes.spec.cjs:28:1 › independent UI004: spherical shell still offers and runs cylinder component equations (1.6s)
+  ✘   5 .work/review-09940-p9loztjm/controls/browser-probes.spec.cjs:41:1 › independent UI003: capped toughness hides a real temperature load-case input (45.4s)
+  ✓   6 .work/review-09940-p9loztjm/transitions/browser-cases.spec.cjs:7:1 › review: a stale hole route changes the reference reproduction FAD default (1.7s)
+  ✓   7 .work/review-09940-p9loztjm/transitions/browser-cases.spec.cjs:21:1 › review: typing a non-unit entered cutoff leaves Eq 9.23 enabled (1.2s)
+  ✓   8 .work/review-09940-p9loztjm/transitions/browser-cases.spec.cjs:34:1 › review: incomplete contradictory template presents cylinder then starts plate (1.4s)
+  ✓   9 .work/review-09940-p9loztjm/transitions/browser-cases.spec.cjs:50:1 › review: changing an already started sample to a plate retains cylinder guidance (1.2s)
+  ✓  10 .work/review-09940-p9loztjm/visual-browser.spec.cjs:2:1 › review: capture production destinations at desktop and mobile widths (1.4s)
+
+
+  1) .work/review-09940-p9loztjm/controls/browser-probes.spec.cjs:41:1 › independent UI003: capped toughness hides a real temperature load-case input 
+
+    [31mTest timeout of 45000ms exceeded.[39m
+
+    Error: locator.selectOption: Test timeout of 45000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('#property-material-curve')[22m
+
+
+      46 |   await page.locator('#interaction-mode').selectOption('table_9_3');
+      47 |   await tab(page,'Material & stress');await page.locator('#material-mode').selectOption('indexed_curve');
+    > 48 |   await page.locator('#property-material-curve').selectOption('KIC');await page.locator('#property-reference_temperature').fill('0');
+         |                                                  ^
+      49 |   await page.locator('#property-upper_shelf_toughness').fill('100');await page.locator('#property-material-reference_source').fill('Independent review');await page.locator('#property-material-applicability_note').fill('Temperature-indexed curve');
+      50 |   await tab(page,'Assessment');await fillInputs(page,[['thickness','1'],['depth','0.3'],['half_length','1.2'],['yield_strength','40000'],['residual_stress','0'],['temperature','300']]);
+      51 |   const sent=page.waitForRequest(r=>/\/api\/calculate$/.test(r.url())&&r.method()==='POST');await runCurrent(page);const request=JSON.parse((await sent).postData());
+        at /Users/Jackie/Documents/ASME software/.work/review-09940-p9loztjm/controls/browser-probes.spec.cjs:48:50
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .work/review-09940-p9loztjm/browser-independent/controls-browser-probes-in-abb35-temperature-load-case-input/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .work/review-09940-p9loztjm/browser-independent/controls-browser-probes-in-abb35-temperature-load-case-input/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    .work/review-09940-p9loztjm/browser-independent/controls-browser-probes-in-abb35-temperature-load-case-input/trace.zip
+    Usage:
+
+        npx playwright show-trace .work/review-09940-p9loztjm/browser-independent/controls-browser-probes-in-abb35-temperature-load-case-input/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    .work/review-09940-p9loztjm/controls/browser-probes.spec.cjs:41:1 › independent UI003: capped toughness hides a real temperature load-case input 
+  9 passed (1.0m)

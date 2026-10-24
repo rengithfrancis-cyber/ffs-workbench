@@ -1,0 +1,251 @@
+[
+  {
+    "name": "tee residual sample-16 perpendicular",
+    "relevance_status": 200,
+    "calculate_status": 200,
+    "method": "KRCSCCL1",
+    "fad_status": "within_envelope",
+    "choices": {
+      "tee_joint": {
+        "shells": [],
+        "directions": [],
+        "fits": [
+          "crack_face",
+          "full_thickness"
+        ]
+      }
+    }
+  },
+  {
+    "name": "full extent tee flat_plate",
+    "relevance_status": 200,
+    "calculate_status": 200,
+    "method": "KPSCE2",
+    "fad_status": "within_envelope",
+    "choices": {
+      "longitudinal_seam": {
+        "shells": [
+          "cylinder",
+          "sphere",
+          "storage_tank"
+        ],
+        "directions": [
+          "parallel",
+          "perpendicular"
+        ],
+        "fits": [
+          "crack_face",
+          "full_thickness"
+        ]
+      },
+      "circumferential_girth": {
+        "shells": [
+          "cylinder",
+          "sphere",
+          "storage_tank"
+        ],
+        "directions": [
+          "parallel",
+          "perpendicular"
+        ],
+        "fits": [
+          "crack_face",
+          "full_thickness"
+        ]
+      },
+      "repair": {
+        "shells": [],
+        "directions": [],
+        "fits": [
+          "crack_face",
+          "full_thickness"
+        ]
+      },
+      "tee_joint": {
+        "shells": [],
+        "directions": [],
+        "fits": [
+          "crack_face",
+          "full_thickness"
+        ]
+      }
+    }
+  },
+  {
+    "name": "arbitrary circumferential residual sample-53 perpendicular",
+    "relevance_status": 200,
+    "calculate_status": 200,
+    "method": "KCSCCL3",
+    "fad_status": "within_envelope",
+    "choices": {
+      "longitudinal_seam": {
+        "shells": [
+          "cylinder",
+          "storage_tank"
+        ],
+        "directions": [
+          "perpendicular"
+        ],
+        "fits": [
+          "crack_face",
+          "full_thickness"
+        ]
+      },
+      "circumferential_girth": {
+        "shells": [
+          "cylinder",
+          "storage_tank"
+        ],
+        "directions": [
+          "parallel"
+        ],
+        "fits": [
+          "crack_face",
+          "full_thickness"
+        ]
+      },
+      "repair": {
+        "shells": [],
+        "directions": [],
+        "fits": [
+          "crack_face",
+          "full_thickness"
+        ]
+      },
+      "corner_joint": {
+        "shells": [],
+        "directions": [],
+        "fits": [
+          "crack_face",
+          "full_thickness"
+        ]
+      },
+      "branch_connection": {
+        "shells": [],
+        "directions": [],
+        "fits": [
+          "crack_face",
+          "full_thickness"
+        ]
+      }
+    }
+  },
+  {
+    "name": "arbitrary circumferential residual sample-53 parallel",
+    "relevance_status": 200,
+    "calculate_status": 422,
+    "method": null,
+    "fad_status": null,
+    "choices": {
+      "longitudinal_seam": {
+        "shells": [
+          "cylinder",
+          "storage_tank"
+        ],
+        "directions": [
+          "perpendicular"
+        ],
+        "fits": [
+          "crack_face",
+          "full_thickness"
+        ]
+      },
+      "circumferential_girth": {
+        "shells": [
+          "cylinder",
+          "storage_tank"
+        ],
+        "directions": [
+          "parallel"
+        ],
+        "fits": [
+          "crack_face",
+          "full_thickness"
+        ]
+      },
+      "repair": {
+        "shells": [],
+        "directions": [],
+        "fits": [
+          "crack_face",
+          "full_thickness"
+        ]
+      },
+      "corner_joint": {
+        "shells": [],
+        "directions": [],
+        "fits": [
+          "crack_face",
+          "full_thickness"
+        ]
+      },
+      "branch_connection": {
+        "shells": [],
+        "directions": [],
+        "fits": [
+          "crack_face",
+          "full_thickness"
+        ]
+      }
+    }
+  },
+  {
+    "name": "arbitrary circumferential correct Eq9D25 comparison sample-53",
+    "relevance_status": 200,
+    "calculate_status": 200,
+    "method": "KCSCCL3",
+    "fad_status": "outside_envelope",
+    "choices": {
+      "longitudinal_seam": {
+        "shells": [
+          "cylinder",
+          "storage_tank"
+        ],
+        "directions": [
+          "perpendicular"
+        ],
+        "fits": [
+          "crack_face",
+          "full_thickness"
+        ]
+      },
+      "circumferential_girth": {
+        "shells": [
+          "cylinder",
+          "storage_tank"
+        ],
+        "directions": [
+          "parallel"
+        ],
+        "fits": [
+          "crack_face",
+          "full_thickness"
+        ]
+      },
+      "repair": {
+        "shells": [],
+        "directions": [],
+        "fits": [
+          "crack_face",
+          "full_thickness"
+        ]
+      },
+      "corner_joint": {
+        "shells": [],
+        "directions": [],
+        "fits": [
+          "crack_face",
+          "full_thickness"
+        ]
+      },
+      "branch_connection": {
+        "shells": [],
+        "directions": [],
+        "fits": [
+          "crack_face",
+          "full_thickness"
+        ]
+      }
+    }
+  }
+]

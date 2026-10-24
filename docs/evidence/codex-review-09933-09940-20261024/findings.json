@@ -1,0 +1,207 @@
+{
+  "revision": "d65bd9eaa79bf45611b784c3f96aa2088ae3fb3a",
+  "date": "2026-10-24",
+  "disposition": "changes_required",
+  "implementation_owner": "Claude",
+  "independent_reviewer": "Codex",
+  "finding_counts": {
+    "P1": 9,
+    "P2": 8,
+    "carried_forward": 6,
+    "ui_followups": 11
+  },
+  "findings": [
+    {
+      "id": "R-50",
+      "severity": "P1",
+      "previous_id": "R36-01",
+      "related_ui_ids": [],
+      "title": "Crack-front search misses a failing near-surface region",
+      "baseline_location": "backend/ffs/crack_front.py:39-79",
+      "evidence": "engineering-recheck.log",
+      "status": "confirmed_open"
+    },
+    {
+      "id": "R-51",
+      "severity": "P1",
+      "previous_id": "R36-02",
+      "related_ui_ids": [],
+      "title": "Identical manual coefficients bypass the front",
+      "baseline_location": "backend/ffs/engine.py:719-727",
+      "evidence": "engineering-recheck.log",
+      "status": "confirmed_open"
+    },
+    {
+      "id": "R-52",
+      "severity": "P1",
+      "previous_id": "R36-03",
+      "related_ui_ids": [],
+      "title": "Consumers discard the interior governing point",
+      "baseline_location": "backend/ffs/engine.py:330-336",
+      "evidence": "engineering-recheck.log",
+      "status": "confirmed_open"
+    },
+    {
+      "id": "R-53",
+      "severity": "P2",
+      "previous_id": "R36-04",
+      "related_ui_ids": [],
+      "title": "Literal eligibility omits flaw form",
+      "baseline_location": "backend/ffs/applicability.py:348,772-881",
+      "evidence": "engineering-recheck.log",
+      "status": "confirmed_open"
+    },
+    {
+      "id": "R-54",
+      "severity": "P2",
+      "previous_id": "R36-05",
+      "related_ui_ids": [],
+      "title": "Inventory closure overstates P3/P4/P5 completion",
+      "baseline_location": "scripts/build_coverage_inventory.py:435",
+      "evidence": "engineering-recheck.log",
+      "status": "confirmed_open"
+    },
+    {
+      "id": "R-55",
+      "severity": "P2",
+      "previous_id": "R36-06",
+      "related_ui_ids": [],
+      "title": "Near-endpoint integration omits finite contribution",
+      "baseline_location": "backend/ffs/weight_function.py:100-101,133-159",
+      "evidence": "engineering-recheck.log",
+      "status": "confirmed_open"
+    },
+    {
+      "id": "R-56",
+      "severity": "P1",
+      "previous_id": null,
+      "related_ui_ids": [
+        "UI-001"
+      ],
+      "title": "US/SI conversion changes Annex-law remaining life by19.14x",
+      "baseline_location": "web/app.js:1246-1281,4407-4421",
+      "evidence": "controls/FINDINGS.md",
+      "status": "confirmed_open"
+    },
+    {
+      "id": "R-57",
+      "severity": "P1",
+      "previous_id": null,
+      "related_ui_ids": [
+        "UI-004"
+      ],
+      "title": "Sphere accepts cylinder component equations",
+      "baseline_location": "backend/ffs/engine.py:439-446",
+      "evidence": "controls/FINDINGS.md",
+      "status": "confirmed_open"
+    },
+    {
+      "id": "R-58",
+      "severity": "P1",
+      "previous_id": null,
+      "related_ui_ids": [
+        "UI-003"
+      ],
+      "title": "Malformed load-case polynomial silently discarded",
+      "baseline_location": "web/app.js:2948-2951",
+      "evidence": "controls/FINDINGS.md",
+      "status": "confirmed_open"
+    },
+    {
+      "id": "R-59",
+      "severity": "P1",
+      "previous_id": null,
+      "related_ui_ids": [
+        "UI-014"
+      ],
+      "title": "Arbitrary circumferential crack gets longitudinal residual distribution",
+      "baseline_location": "backend/ffs/properties.py:70-89",
+      "evidence": "applicability/FINDINGS.md",
+      "status": "confirmed_open"
+    },
+    {
+      "id": "R-60",
+      "severity": "P1",
+      "previous_id": null,
+      "related_ui_ids": [
+        "UI-007"
+      ],
+      "title": "Incomplete template bypasses structural route validation",
+      "baseline_location": "backend/templates.py:62-68,92-112",
+      "evidence": "transitions/closure.md",
+      "status": "confirmed_open"
+    },
+    {
+      "id": "R-61",
+      "severity": "P1",
+      "previous_id": null,
+      "related_ui_ids": [
+        "UI-013"
+      ],
+      "title": "Full extent tee declaration selects finite crack route",
+      "baseline_location": "backend/ffs/solution_guide.py:269-289,403-430",
+      "evidence": "applicability/FINDINGS.md",
+      "status": "confirmed_open"
+    },
+    {
+      "id": "R-62",
+      "severity": "P2",
+      "previous_id": null,
+      "related_ui_ids": [
+        "UI-003"
+      ],
+      "title": "Toughness cap incorrectly disables temperature load cases",
+      "baseline_location": "backend/ffs/engine.py:287-316,351-354",
+      "evidence": "controls/FINDINGS.md",
+      "status": "confirmed_open"
+    },
+    {
+      "id": "R-63",
+      "severity": "P2",
+      "previous_id": null,
+      "related_ui_ids": [
+        "UI-014"
+      ],
+      "title": "Both valid tee residual directions disabled",
+      "baseline_location": "backend/ffs/properties.py:110-126",
+      "evidence": "applicability/FINDINGS.md",
+      "status": "confirmed_open"
+    },
+    {
+      "id": "R-64",
+      "severity": "P2",
+      "previous_id": null,
+      "related_ui_ids": [
+        "UI-008"
+      ],
+      "title": "Reference FAD default depends on previous route",
+      "baseline_location": "web/app.js:250-264,3171-3175",
+      "evidence": "transitions/closure.md",
+      "status": "confirmed_open"
+    },
+    {
+      "id": "R-65",
+      "severity": "P2",
+      "previous_id": null,
+      "related_ui_ids": [
+        "UI-018"
+      ],
+      "title": "Entered cutoff edit leaves invalid Eq9.23 option",
+      "baseline_location": "web/app.js:3162-3168,3532,3824-3827",
+      "evidence": "transitions/closure.md",
+      "status": "confirmed_open"
+    },
+    {
+      "id": "R-66",
+      "severity": "P2",
+      "previous_id": null,
+      "related_ui_ids": [
+        "UI-024"
+      ],
+      "title": "Active sample retains guidance after route change",
+      "baseline_location": "web/app.js:2383-2425,3564-3659",
+      "evidence": "transitions/closure.md",
+      "status": "confirmed_open"
+    }
+  ]
+}

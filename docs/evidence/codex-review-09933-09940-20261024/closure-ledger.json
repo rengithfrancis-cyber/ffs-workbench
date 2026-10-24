@@ -1,0 +1,169 @@
+{
+  "revision": "d65bd9eaa79bf45611b784c3f96aa2088ae3fb3a",
+  "ui_closed_count": 17,
+  "ui_followup_count": 9,
+  "navigation_recommendations_closed": 2,
+  "meaning": "Closed for the reported defect within examined paths; no engineering qualification. UI008 original missing-block reset is fixed but a destination-default regression remains.",
+  "entries": [
+    {
+      "id": "UI-001",
+      "status": "followup_required",
+      "findings": [
+        "R-56"
+      ]
+    },
+    {
+      "id": "UI-002",
+      "status": "closed_within_reviewed_scope",
+      "findings": []
+    },
+    {
+      "id": "UI-003",
+      "status": "followup_required",
+      "findings": [
+        "R-58",
+        "R-62"
+      ]
+    },
+    {
+      "id": "UI-004",
+      "status": "followup_required",
+      "findings": [
+        "R-57"
+      ]
+    },
+    {
+      "id": "UI-005",
+      "status": "closed_within_reviewed_scope",
+      "findings": []
+    },
+    {
+      "id": "UI-006",
+      "status": "closed_within_reviewed_scope",
+      "findings": []
+    },
+    {
+      "id": "UI-007",
+      "status": "followup_required",
+      "findings": [
+        "R-60"
+      ]
+    },
+    {
+      "id": "UI-008",
+      "status": "followup_required",
+      "findings": [
+        "R-64"
+      ]
+    },
+    {
+      "id": "UI-009",
+      "status": "closed_within_reviewed_scope",
+      "findings": []
+    },
+    {
+      "id": "UI-010",
+      "status": "closed_within_reviewed_scope",
+      "findings": []
+    },
+    {
+      "id": "UI-011",
+      "status": "closed_within_reviewed_scope",
+      "findings": []
+    },
+    {
+      "id": "UI-012",
+      "status": "closed_within_reviewed_scope",
+      "findings": []
+    },
+    {
+      "id": "UI-013",
+      "status": "followup_required",
+      "findings": [
+        "R-61"
+      ]
+    },
+    {
+      "id": "UI-014",
+      "status": "followup_required",
+      "findings": [
+        "R-59",
+        "R-63"
+      ]
+    },
+    {
+      "id": "UI-015",
+      "status": "closed_within_reviewed_scope",
+      "findings": []
+    },
+    {
+      "id": "UI-016",
+      "status": "closed_within_reviewed_scope",
+      "findings": []
+    },
+    {
+      "id": "UI-017",
+      "status": "closed_within_reviewed_scope",
+      "findings": []
+    },
+    {
+      "id": "UI-018",
+      "status": "followup_required",
+      "findings": [
+        "R-65"
+      ]
+    },
+    {
+      "id": "UI-019",
+      "status": "closed_within_reviewed_scope",
+      "findings": []
+    },
+    {
+      "id": "UI-020",
+      "status": "closed_within_reviewed_scope",
+      "findings": []
+    },
+    {
+      "id": "UI-021",
+      "status": "closed_within_reviewed_scope",
+      "findings": []
+    },
+    {
+      "id": "UI-022",
+      "status": "closed_within_reviewed_scope",
+      "findings": []
+    },
+    {
+      "id": "UI-023",
+      "status": "closed_within_reviewed_scope",
+      "findings": []
+    },
+    {
+      "id": "UI-024",
+      "status": "followup_required",
+      "findings": [
+        "R-66"
+      ]
+    },
+    {
+      "id": "UI-025",
+      "status": "closed_within_reviewed_scope",
+      "findings": []
+    },
+    {
+      "id": "UI-026",
+      "status": "closed_within_reviewed_scope",
+      "findings": []
+    },
+    {
+      "id": "IA-01",
+      "status": "closed_within_reviewed_scope",
+      "findings": []
+    },
+    {
+      "id": "IA-02",
+      "status": "closed_within_reviewed_scope",
+      "findings": []
+    }
+  ]
+}

@@ -1,0 +1,371 @@
+[
+  {
+    "id": "sample-9-5",
+    "published_example": {
+      "status": "within_envelope",
+      "points": [
+        {
+          "position": "base",
+          "kr": 0.8893887087279022,
+          "xi": 1.101218,
+          "status": null,
+          "reason": null
+        },
+        {
+          "position": "edge",
+          "kr": 0.29631808290169026,
+          "xi": 1.098344,
+          "status": null,
+          "reason": null
+        }
+      ]
+    },
+    "table_9_3": {
+      "status": "within_envelope",
+      "points": [
+        {
+          "position": "base",
+          "kr": 0.8893886035488391,
+          "xi": 1.1012178062089588,
+          "status": null,
+          "reason": null
+        },
+        {
+          "position": "edge",
+          "kr": 0.2963180946545591,
+          "xi": 1.0983440662188884,
+          "status": null,
+          "reason": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "demethanizer-cd1-1",
+    "published_example": {
+      "status": "within_envelope",
+      "points": [
+        {
+          "position": "base",
+          "kr": 0.8414052555991847,
+          "xi": 1.1826,
+          "status": null,
+          "reason": null
+        },
+        {
+          "position": "edge",
+          "kr": 0.38837597124560813,
+          "xi": 1.1827,
+          "status": null,
+          "reason": null
+        }
+      ]
+    },
+    "table_9_3": {
+      "status": "within_envelope",
+      "points": [
+        {
+          "position": "base",
+          "kr": 0.8413997726211991,
+          "xi": 1.1825711814716084,
+          "status": null,
+          "reason": null
+        },
+        {
+          "position": "edge",
+          "kr": 0.388377016128423,
+          "xi": 1.1827120992966111,
+          "status": null,
+          "reason": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "demethanizer-ab1-1",
+    "published_example": {
+      "status": "within_envelope",
+      "points": [
+        {
+          "position": "base",
+          "kr": 0.7824145671669985,
+          "xi": 1.0,
+          "status": null,
+          "reason": null
+        },
+        {
+          "position": "edge",
+          "kr": 0.3713652572461521,
+          "xi": 1.0,
+          "status": null,
+          "reason": null
+        }
+      ]
+    },
+    "table_9_3": {
+      "status": "within_envelope",
+      "points": [
+        {
+          "position": "base",
+          "kr": 0.7824145671669985,
+          "xi": 1.0,
+          "status": null,
+          "reason": null
+        },
+        {
+          "position": "edge",
+          "kr": 0.3713652572461521,
+          "xi": 1.0,
+          "status": null,
+          "reason": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "demethanizer-cd2-1",
+    "published_example": {
+      "status": "within_envelope",
+      "points": [
+        {
+          "position": "base",
+          "kr": 0.8393635951767615,
+          "xi": 1.1905,
+          "status": null,
+          "reason": null
+        },
+        {
+          "position": "edge",
+          "kr": 0.37134959188981,
+          "xi": 1.1906,
+          "status": null,
+          "reason": null
+        }
+      ]
+    },
+    "table_9_3": {
+      "status": "within_envelope",
+      "points": [
+        {
+          "position": "base",
+          "kr": 0.8393568742459958,
+          "xi": 1.19046250642366,
+          "status": null,
+          "reason": null
+        },
+        {
+          "position": "edge",
+          "kr": 0.3713518214394415,
+          "xi": 1.1906286233602263,
+          "status": null,
+          "reason": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "demethanizer-ab2-1",
+    "published_example": {
+      "status": "within_envelope",
+      "points": [
+        {
+          "position": "base",
+          "kr": 0.750282400590638,
+          "xi": 1.0,
+          "status": null,
+          "reason": null
+        },
+        {
+          "position": "edge",
+          "kr": 0.3698087879701095,
+          "xi": 1.0,
+          "status": null,
+          "reason": null
+        }
+      ]
+    },
+    "table_9_3": {
+      "status": "within_envelope",
+      "points": [
+        {
+          "position": "base",
+          "kr": 0.750282400590638,
+          "xi": 1.0,
+          "status": null,
+          "reason": null
+        },
+        {
+          "position": "edge",
+          "kr": 0.3698087879701095,
+          "xi": 1.0,
+          "status": null,
+          "reason": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "demethanizer-cd1-2",
+    "published_example": {
+      "status": "within_envelope",
+      "points": [
+        {
+          "position": "base",
+          "kr": 0.8335870969217755,
+          "xi": 1.1825,
+          "status": null,
+          "reason": null
+        },
+        {
+          "position": "edge",
+          "kr": 0.3843755657188396,
+          "xi": 1.1826,
+          "status": null,
+          "reason": null
+        }
+      ]
+    },
+    "table_9_3": {
+      "status": "within_envelope",
+      "points": [
+        {
+          "position": "base",
+          "kr": 0.8335822406346759,
+          "xi": 1.182474523886694,
+          "status": null,
+          "reason": null
+        },
+        {
+          "position": "edge",
+          "kr": 0.38437717013563877,
+          "xi": 1.1826185628477492,
+          "status": null,
+          "reason": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "demethanizer-cd2-2",
+    "published_example": {
+      "status": "within_envelope",
+      "points": [
+        {
+          "position": "base",
+          "kr": 0.8323066749056568,
+          "xi": 1.1904,
+          "status": null,
+          "reason": null
+        },
+        {
+          "position": "edge",
+          "kr": 0.3514788569084873,
+          "xi": 1.1905,
+          "status": null,
+          "reason": null
+        }
+      ]
+    },
+    "table_9_3": {
+      "status": "within_envelope",
+      "points": [
+        {
+          "position": "base",
+          "kr": 0.8322978895457283,
+          "xi": 1.1903510806355542,
+          "status": null,
+          "reason": null
+        },
+        {
+          "position": "edge",
+          "kr": 0.3514802952696054,
+          "xi": 1.1905193085022197,
+          "status": null,
+          "reason": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "demethanizer-ab1-2",
+    "published_example": {
+      "status": "within_envelope",
+      "points": [
+        {
+          "position": "base",
+          "kr": 0.7853892797009612,
+          "xi": 1.2012,
+          "status": null,
+          "reason": null
+        },
+        {
+          "position": "edge",
+          "kr": 0.26569923877177387,
+          "xi": 1.2016,
+          "status": null,
+          "reason": null
+        }
+      ]
+    },
+    "table_9_3": {
+      "status": "within_envelope",
+      "points": [
+        {
+          "position": "base",
+          "kr": 0.7853921283656246,
+          "xi": 1.2012201481551572,
+          "status": null,
+          "reason": null
+        },
+        {
+          "position": "edge",
+          "kr": 0.2656978099093517,
+          "xi": 1.2015692975573193,
+          "status": null,
+          "reason": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "demethanizer-ab2-2",
+    "published_example": {
+      "status": "within_envelope",
+      "points": [
+        {
+          "position": "base",
+          "kr": 0.8072981785571518,
+          "xi": 1.1943,
+          "status": null,
+          "reason": null
+        },
+        {
+          "position": "edge",
+          "kr": 0.273194079646529,
+          "xi": 1.1946,
+          "status": null,
+          "reason": null
+        }
+      ]
+    },
+    "table_9_3": {
+      "status": "within_envelope",
+      "points": [
+        {
+          "position": "base",
+          "kr": 0.8072959806916576,
+          "xi": 1.1942849304681435,
+          "status": null,
+          "reason": null
+        },
+        {
+          "position": "edge",
+          "kr": 0.2731936181560391,
+          "xi": 1.1945903871987738,
+          "status": null,
+          "reason": null
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,114 @@
+{
+  "us": {
+    "request": {
+      "example_id": "sample-9-5",
+      "inputs": {
+        "unit_system": "US",
+        "inside_radius": 60,
+        "thickness": 1,
+        "depth": 0.2,
+        "half_length": 1.6,
+        "pressure": 275,
+        "primary_stress": [
+          16500,
+          0,
+          0,
+          0,
+          0
+        ],
+        "residual_stress": 29520,
+        "yield_strength": 38000,
+        "toughness": 53523.1,
+        "temperature": 50
+      },
+      "coefficients": {
+        "mode": "table_9b"
+      },
+      "fad": {
+        "interaction_mode": "table_9_3"
+      },
+      "remaining_life": {
+        "mechanism": "fatigue",
+        "growth": {
+          "preset": "custom",
+          "target_cycles": 100000000.0,
+          "annex_law": {
+            "law": "paris_temperature",
+            "c": 1e-10,
+            "n": 3,
+            "threshold": 5,
+            "modulus_ratio": 1
+          }
+        },
+        "data_basis": "probe",
+        "environment": "air"
+      }
+    },
+    "stop": "fad_outside_envelope",
+    "life": 59646.67665599809,
+    "initial": {
+      "a": 0.2,
+      "c": 1.6
+    },
+    "final": {
+      "a": 0.22563534648627404,
+      "c": 1.6011825525105838
+    }
+  },
+  "bad_si": {
+    "request": {
+      "example_id": "sample-9-5",
+      "inputs": {
+        "unit_system": "SI",
+        "inside_radius": 1524.0,
+        "thickness": 25.4,
+        "depth": 5.08,
+        "half_length": 40.64,
+        "pressure": 1.8960582556212993,
+        "primary_stress": [
+          113.76349533727796,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "residual_stress": 203.53323529433,
+        "yield_strength": 262.0007771403977,
+        "toughness": 58.81351021953229,
+        "temperature": 10.0
+      },
+      "coefficients": {
+        "mode": "table_9b"
+      },
+      "fad": {
+        "interaction_mode": "table_9_3"
+      },
+      "remaining_life": {
+        "mechanism": "fatigue",
+        "growth": {
+          "preset": "custom",
+          "target_cycles": 100000000.0,
+          "annex_law": {
+            "law": "paris_temperature",
+            "c": 1e-10,
+            "n": 3,
+            "threshold": 5,
+            "modulus_ratio": 1
+          }
+        },
+        "data_basis": "probe",
+        "environment": "air"
+      }
+    },
+    "stop": "fad_outside_envelope",
+    "life": 1141858.907223702,
+    "initial": {
+      "a": 5.08,
+      "c": 40.64
+    },
+    "final": {
+      "a": 5.731137800751359,
+      "c": 40.67003683376884
+    }
+  }
+}

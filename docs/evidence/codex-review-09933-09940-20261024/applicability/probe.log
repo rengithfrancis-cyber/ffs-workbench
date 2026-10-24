@@ -1,0 +1,411 @@
+{
+  "matrix": {
+    "declarations": 2432,
+    "candidate_status_counts": {
+      "not_implemented": 480,
+      "loading_not_supported": 712,
+      "available": 568
+    },
+    "unique_available_routes": 48,
+    "new_listed_exercised": 14,
+    "new_listed_unmatched": []
+  },
+  "probes": [
+    {
+      "name": "ring sample-16 orientation=longitudinal",
+      "status": "refused",
+      "method": null,
+      "error": "The chosen route \"ring_one\" is not implemented: 9B.9.1/9B.9.2 are 360\u00b0 circumferential toe cracks under pressure, here with an internal ring and the crack on the inside surface: declare orientation circumferential, extent 360\u00b0 and surface inside. The external-ring vacuum case is in the ring calculator only."
+    },
+    {
+      "name": "ring sample-16 orientation=circumferential",
+      "status": "calculated",
+      "method": "KRCSCCL1",
+      "error": null
+    },
+    {
+      "name": "ring sample-16 extent=finite",
+      "status": "refused",
+      "method": null,
+      "error": "The chosen route \"ring_one\" is not implemented: 9B.9.1/9B.9.2 are 360\u00b0 circumferential toe cracks under pressure, here with an internal ring and the crack on the inside surface: declare orientation circumferential, extent 360\u00b0 and surface inside. The external-ring vacuum case is in the ring calculator only."
+    },
+    {
+      "name": "ring sample-16 extent=full",
+      "status": "calculated",
+      "method": "KRCSCCL1",
+      "error": null
+    },
+    {
+      "name": "ring sample-16 surface=inside",
+      "status": "calculated",
+      "method": "KRCSCCL1",
+      "error": null
+    },
+    {
+      "name": "ring sample-16 surface=outside",
+      "status": "refused",
+      "method": null,
+      "error": "The chosen route \"ring_one\" is not implemented: 9B.9.1/9B.9.2 are 360\u00b0 circumferential toe cracks under pressure, here with an internal ring and the crack on the inside surface: declare orientation circumferential, extent 360\u00b0 and surface inside. The external-ring vacuum case is in the ring calculator only."
+    },
+    {
+      "name": "ring sample-16 loading=pressure",
+      "status": "calculated",
+      "method": "KRCSCCL1",
+      "error": null
+    },
+    {
+      "name": "ring sample-16 loading=membrane_bending",
+      "status": "refused",
+      "method": null,
+      "error": "The chosen route \"ring_one\" is loading not supported: Internal ring, internal pressure (9B.9.1.2(e)): K = p\u00b7Mp\u00b7\u221a(\u03c0a). The entered ring surface stresses enter the reference stress only; they cannot replace the pressure as the crack driving load. Declared loading membrane bending is not offered; supported: pressure."
+    },
+    {
+      "name": "ring sample-16 loading=polynomial",
+      "status": "refused",
+      "method": null,
+      "error": "The chosen route \"ring_one\" is loading not supported: Internal ring, internal pressure (9B.9.1.2(e)): K = p\u00b7Mp\u00b7\u221a(\u03c0a). The entered ring surface stresses enter the reference stress only; they cannot replace the pressure as the crack driving load. Declared loading polynomial is not offered; supported: pressure."
+    },
+    {
+      "name": "ring sample-16 loading=force_moment",
+      "status": "refused",
+      "method": null,
+      "error": "The chosen route \"ring_one\" is loading not supported: Internal ring, internal pressure (9B.9.1.2(e)): K = p\u00b7Mp\u00b7\u221a(\u03c0a). The entered ring surface stresses enter the reference stress only; they cannot replace the pressure as the crack driving load. Declared loading force moment is not offered; supported: pressure."
+    },
+    {
+      "name": "ring sample-17 orientation=longitudinal",
+      "status": "refused",
+      "method": null,
+      "error": "The chosen route \"ring_both\" is not implemented: 9B.9.1/9B.9.2 are 360\u00b0 circumferential toe cracks under pressure, here with an internal ring and the crack on the inside surface: declare orientation circumferential, extent 360\u00b0 and surface inside. The external-ring vacuum case is in the ring calculator only."
+    },
+    {
+      "name": "ring sample-17 orientation=circumferential",
+      "status": "calculated",
+      "method": "KRCSCCL2",
+      "error": null
+    },
+    {
+      "name": "ring sample-17 extent=finite",
+      "status": "refused",
+      "method": null,
+      "error": "The chosen route \"ring_both\" is not implemented: 9B.9.1/9B.9.2 are 360\u00b0 circumferential toe cracks under pressure, here with an internal ring and the crack on the inside surface: declare orientation circumferential, extent 360\u00b0 and surface inside. The external-ring vacuum case is in the ring calculator only."
+    },
+    {
+      "name": "ring sample-17 extent=full",
+      "status": "calculated",
+      "method": "KRCSCCL2",
+      "error": null
+    },
+    {
+      "name": "ring sample-17 surface=inside",
+      "status": "calculated",
+      "method": "KRCSCCL2",
+      "error": null
+    },
+    {
+      "name": "ring sample-17 surface=outside",
+      "status": "refused",
+      "method": null,
+      "error": "The chosen route \"ring_both\" is not implemented: 9B.9.1/9B.9.2 are 360\u00b0 circumferential toe cracks under pressure, here with an internal ring and the crack on the inside surface: declare orientation circumferential, extent 360\u00b0 and surface inside. The external-ring vacuum case is in the ring calculator only."
+    },
+    {
+      "name": "ring sample-17 loading=pressure",
+      "status": "calculated",
+      "method": "KRCSCCL2",
+      "error": null
+    },
+    {
+      "name": "ring sample-17 loading=membrane_bending",
+      "status": "refused",
+      "method": null,
+      "error": "The chosen route \"ring_both\" is loading not supported: Internal ring, internal pressure (9B.9.1.2(e)): K = p\u00b7Mp\u00b7\u221a(\u03c0a). The entered ring surface stresses enter the reference stress only; they cannot replace the pressure as the crack driving load. Declared loading membrane bending is not offered; supported: pressure."
+    },
+    {
+      "name": "ring sample-17 loading=polynomial",
+      "status": "refused",
+      "method": null,
+      "error": "The chosen route \"ring_both\" is loading not supported: Internal ring, internal pressure (9B.9.1.2(e)): K = p\u00b7Mp\u00b7\u221a(\u03c0a). The entered ring surface stresses enter the reference stress only; they cannot replace the pressure as the crack driving load. Declared loading polynomial is not offered; supported: pressure."
+    },
+    {
+      "name": "ring sample-17 loading=force_moment",
+      "status": "refused",
+      "method": null,
+      "error": "The chosen route \"ring_both\" is loading not supported: Internal ring, internal pressure (9B.9.1.2(e)): K = p\u00b7Mp\u00b7\u221a(\u03c0a). The entered ring surface stresses enter the reference stress only; they cannot replace the pressure as the crack driving load. Declared loading force moment is not offered; supported: pressure."
+    },
+    {
+      "name": "new listed nozzle_b_kcscle3 {\"family\": \"cyl_long_semi\", \"surface\": \"inside\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KCSCLE3",
+      "error": null
+    },
+    {
+      "name": "new listed remaining life nozzle_b_kcscle3 {\"family\": \"cyl_long_semi\", \"surface\": \"inside\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KCSCLE3",
+      "error": null
+    },
+    {
+      "name": "new listed nozzle_c_e_kpsce3 {\"family\": \"plate_semi\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KPSCE3",
+      "error": null
+    },
+    {
+      "name": "new listed remaining life nozzle_c_e_kpsce3 {\"family\": \"plate_semi\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KPSCE3",
+      "error": null
+    },
+    {
+      "name": "new listed nozzle_d_f_kpsce3 {\"family\": \"plate_semi\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KPSCE3",
+      "error": null
+    },
+    {
+      "name": "new listed remaining life nozzle_d_f_kpsce3 {\"family\": \"plate_semi\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KPSCE3",
+      "error": null
+    },
+    {
+      "name": "new listed nozzle_b_kcscle3 {\"family\": \"cyl_long_semi\", \"surface\": \"outside\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KCSCLE3",
+      "error": null
+    },
+    {
+      "name": "new listed remaining life nozzle_b_kcscle3 {\"family\": \"cyl_long_semi\", \"surface\": \"outside\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KCSCLE3",
+      "error": null
+    },
+    {
+      "name": "new listed nozzle_b_kcscll3 {\"family\": \"cyl_long_infinite\", \"surface\": \"inside\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KCSCLL3",
+      "error": null
+    },
+    {
+      "name": "new listed remaining life nozzle_b_kcscll3 {\"family\": \"cyl_long_infinite\", \"surface\": \"inside\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KCSCLL3",
+      "error": null
+    },
+    {
+      "name": "new listed nozzle_b_kcscll3 {\"family\": \"cyl_long_infinite\", \"surface\": \"outside\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KCSCLL3",
+      "error": null
+    },
+    {
+      "name": "new listed remaining life nozzle_b_kcscll3 {\"family\": \"cyl_long_infinite\", \"surface\": \"outside\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KCSCLL3",
+      "error": null
+    },
+    {
+      "name": "new listed nozzle_a_kcscce3 {\"family\": \"cyl_circ_semi\", \"surface\": \"inside\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KCSCCE3",
+      "error": null
+    },
+    {
+      "name": "new listed remaining life nozzle_a_kcscce3 {\"family\": \"cyl_circ_semi\", \"surface\": \"inside\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KCSCCE3",
+      "error": null
+    },
+    {
+      "name": "new listed nozzle_a_kcscce3 {\"family\": \"cyl_circ_semi\", \"surface\": \"outside\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KCSCCE3",
+      "error": null
+    },
+    {
+      "name": "new listed remaining life nozzle_a_kcscce3 {\"family\": \"cyl_circ_semi\", \"surface\": \"outside\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KCSCCE3",
+      "error": null
+    },
+    {
+      "name": "new listed nozzle_a_kcsccl3 {\"family\": \"cyl_circ_360\", \"surface\": \"inside\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KCSCCL3",
+      "error": null
+    },
+    {
+      "name": "new listed remaining life nozzle_a_kcsccl3 {\"family\": \"cyl_circ_360\", \"surface\": \"inside\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KCSCCL3",
+      "error": null
+    },
+    {
+      "name": "new listed nozzle_a_kcsccl3 {\"family\": \"cyl_circ_360\", \"surface\": \"outside\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KCSCCL3",
+      "error": null
+    },
+    {
+      "name": "new listed remaining life nozzle_a_kcsccl3 {\"family\": \"cyl_circ_360\", \"surface\": \"outside\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KCSCCL3",
+      "error": null
+    },
+    {
+      "name": "new listed nozzle_a_kctcc {\"crack_type\": \"through_wall\", \"loading\": \"pressure\", \"orientation\": \"circumferential\", \"shape\": \"through_wall\", \"tee_junction\": null}",
+      "status": "calculated",
+      "method": "KCTCC1",
+      "error": null
+    },
+    {
+      "name": "new listed nozzle_a_kctcc {\"crack_type\": \"through_wall\", \"loading\": \"polynomial\", \"orientation\": \"circumferential\", \"shape\": \"through_wall\", \"tee_junction\": null}",
+      "status": "refused",
+      "method": null,
+      "error": "1 validation error for CalculationRequest\ncircumferential\n  Value error, The polynomial form needs the axial stress coefficients \u03c30\u2013\u03c34 normal to the crack plane. [type=value_error, input_value={'shape': 'through_wall',...ue, 'stress_source': ''}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.11/v/value_error"
+    },
+    {
+      "name": "new listed tee_kctcc {\"crack_type\": \"through_wall\", \"loading\": \"pressure\", \"orientation\": \"circumferential\", \"shape\": \"through_wall\", \"tee_junction\": \"circumferential_cylinder\"}",
+      "status": "calculated",
+      "method": "KCTCC1",
+      "error": null
+    },
+    {
+      "name": "new listed tee_kctcc {\"crack_type\": \"through_wall\", \"loading\": \"polynomial\", \"orientation\": \"circumferential\", \"shape\": \"through_wall\", \"tee_junction\": \"circumferential_cylinder\"}",
+      "status": "refused",
+      "method": null,
+      "error": "1 validation error for CalculationRequest\ncircumferential\n  Value error, The polynomial form needs the axial stress coefficients \u03c30\u2013\u03c34 normal to the crack plane. [type=value_error, input_value={'shape': 'through_wall',...ue, 'stress_source': ''}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.11/v/value_error"
+    },
+    {
+      "name": "original nozzle mismatch rejects longitudinal finite infinite route",
+      "status": "refused",
+      "method": null,
+      "error": "The chosen solution route \"nozzle_a_kceccl\" is not a candidate for the recorded declaration; candidates: nozzle_a_none."
+    },
+    {
+      "name": "finite nozzle rejects infinite choice",
+      "status": "refused",
+      "method": null,
+      "error": "The chosen solution route \"nozzle_a_kceccl\" is not a candidate for the recorded declaration; candidates: nozzle_a_kcecce."
+    },
+    {
+      "name": "finite nozzle elliptical positive",
+      "status": "calculated",
+      "method": "KCECCE",
+      "error": null
+    },
+    {
+      "name": "hole sample-32",
+      "status": "calculated",
+      "method": "KPHSC1",
+      "error": null
+    },
+    {
+      "name": "hole sample-33",
+      "status": "calculated",
+      "method": "KPHSC2",
+      "error": null
+    },
+    {
+      "name": "circ through force moment pressure zero",
+      "status": "calculated",
+      "method": "KCTCC2",
+      "error": null
+    },
+    {
+      "name": "full extent tee flat_plate",
+      "status": "calculated",
+      "method": "KPSCE2",
+      "error": null
+    },
+    {
+      "name": "full extent tee longitudinal_cylinder",
+      "status": "calculated",
+      "method": "KCSCLE2",
+      "error": null
+    },
+    {
+      "name": "full extent tee circumferential_cylinder",
+      "status": "calculated",
+      "method": "KCSCCE2",
+      "error": null
+    },
+    {
+      "name": "full extent tee sphere",
+      "status": "calculated",
+      "method": "KSSCCE2",
+      "error": null
+    },
+    {
+      "name": "tee residual sample-16 perpendicular",
+      "status": "calculated",
+      "method": "KRCSCCL1",
+      "error": null
+    },
+    {
+      "name": "tee residual sample-16 parallel",
+      "status": "calculated",
+      "method": "KRCSCCL1",
+      "error": null
+    },
+    {
+      "name": "tee residual sample-18 perpendicular",
+      "status": "calculated",
+      "method": "KFWSCE1",
+      "error": null
+    },
+    {
+      "name": "tee residual sample-18 parallel",
+      "status": "calculated",
+      "method": "KFWSCE1",
+      "error": null
+    },
+    {
+      "name": "tee residual sample-34 perpendicular",
+      "status": "calculated",
+      "method": "KPSCE2",
+      "error": null
+    },
+    {
+      "name": "tee residual sample-34 parallel",
+      "status": "calculated",
+      "method": "KPSCE2",
+      "error": null
+    },
+    {
+      "name": "arbitrary circumferential residual sample-52 perpendicular",
+      "status": "calculated",
+      "method": "KCSCCE3",
+      "error": null
+    },
+    {
+      "name": "arbitrary circumferential residual sample-52 parallel",
+      "status": "refused",
+      "method": null,
+      "error": "The selected butt-weld profile is for a circumferential flaw. The longitudinal cylinder crack needs the seam with stress perpendicular to the weld (9D.6.1) or the girth weld with stress parallel (9D.5.2); use the circumferential crack option for a circumferential flaw."
+    },
+    {
+      "name": "arbitrary circumferential correct Eq9D25 comparison sample-52",
+      "status": "calculated",
+      "method": "KCSCCE3",
+      "error": null
+    },
+    {
+      "name": "arbitrary circumferential residual sample-53 perpendicular",
+      "status": "calculated",
+      "method": "KCSCCL3",
+      "error": null
+    },
+    {
+      "name": "arbitrary circumferential residual sample-53 parallel",
+      "status": "refused",
+      "method": null,
+      "error": "The selected butt-weld profile is for a circumferential flaw. The longitudinal cylinder crack needs the seam with stress perpendicular to the weld (9D.6.1) or the girth weld with stress parallel (9D.5.2); use the circumferential crack option for a circumferential flaw."
+    },
+    {
+      "name": "arbitrary circumferential correct Eq9D25 comparison sample-53",
+      "status": "calculated",
+      "method": "KCSCCL3",
+      "error": null
+    }
+  ]
+}
