@@ -6,7 +6,7 @@ import copy
 from .ffs.examples import ROUTES
 from .ffs.journey import step_of
 
-TEMPLATE_VERSION = '1.0.6'  # 1.0.6: an empty route block is a block; a missing declaration is derived from the route (0.99.43, Codex T42-1/2); 1.0.5: the route is matched on the calculation's structural route facts, so an incomplete contradiction is refused; stored templates are reconciled on reading (0.99.42, R-60); 1.0.4: Method C K_SR follows the residual step (0.99.25, R-37); 1.0.3: Annex 9I and Method C follow their steps; Method C kept only with geometry, loads and material (0.99.24, R-33); 1.0.2: the Method B curve and the Method D J-R material data belong to the material step (0.99.13, Codex R-28); 1.0.1: nested rows cleared when their step is not kept (0.99.12, Codex R-24)
+TEMPLATE_VERSION = '1.0.7'  # 1.0.7: a derived declaration keeps the engineer's prior loading and orientation or refuses, never guesses; it is marked declaration_derived; a malformed or multi-block calculation is refused (0.99.44, EDR-H85); 1.0.6: an empty route block is a block; a missing declaration is derived from the route (0.99.43, Codex T42-1/2); 1.0.5: the route is matched on the calculation's structural route facts, so an incomplete contradiction is refused; stored templates are reconciled on reading (0.99.42, R-60); 1.0.4: Method C K_SR follows the residual step (0.99.25, R-37); 1.0.3: Annex 9I and Method C follow their steps; Method C kept only with geometry, loads and material (0.99.24, R-33); 1.0.2: the Method B curve and the Method D J-R material data belong to the material step (0.99.13, Codex R-28); 1.0.1: nested rows cleared when their step is not kept (0.99.12, Codex R-24)
 KIND = 'assessment_template'
 CLEARABLE = ('geometry', 'loads', 'material', 'residual')
 
@@ -61,10 +61,19 @@ def build(body, created_by=None):
     # a stated route that differs, or a complete calculation no declared route matches, is refused.
     # 0.99.43 (Codex T42-2): a template saved after a route edit has no valid declaration of its own; the server derives the one the
     # calculation's route answers (never a guessed loading), or refuses.
-    if not body.get('declaration'):
-        body = {**body, 'declaration': declaration_for(calc)}
-    # 0.99.42 (R-60, EDR-H83): the route is matched on the calculation's structural route facts, so an incomplete calculation is checked too.
-    route, route_title = matching_route(body['declaration'], calc)
+    # 0.99.44 (EDR-H85): the loading and orientation are the engineer's statements, which the route alone does not fix (KCTCL takes a
+    # pressure or a membrane-and-bending declaration). They come from the declaration made before the route edit (prior_declaration) when
+    # the new route offers them, or from the route when it offers only one; otherwise the template is refused rather than given a guess.
+    derived = not body.get('declaration')
+    if derived:
+        try:
+            declaration, route, route_title = derive_declaration(calc, body.get('prior_declaration'))
+        except (KeyError, TypeError, AttributeError, StopIteration) as exc:
+            raise ValueError('The calculation is not a well-formed assessment; save the template again from the assessment.') from exc
+        body = {**body, 'declaration': declaration}
+    else:
+        # 0.99.42 (R-60, EDR-H83): the route is matched on the calculation's structural route facts, so an incomplete calculation is checked too.
+        route, route_title = matching_route(body['declaration'], calc)
     if body.get('route') and route and body['route'] != route:
         raise ValueError(f'The template\'s route "{body["route"]}" is not the route its calculation follows for the declared flaw ("{route}"); '
                          'save the template again from the assessment.')
@@ -75,7 +84,7 @@ def build(body, created_by=None):
     basis = {k: v for k, v in (body.get('basis') or {}).items() if k != 'procedure' and isinstance(v, str)} if 'basis' in keep else {}
     for k in ('equipment_tag',):        # an equipment tag belongs to one assessment, never to a template
         basis.pop(k, None)
-    return {'name': body['name'], 'description': body.get('description', ''), 'declaration': body['declaration'], 'route': route,
+    return {'name': body['name'], 'description': body.get('description', ''), 'declaration': body['declaration'], 'declaration_derived': derived, 'route': route,
             'route_title': route_title, 'keep_steps': keep, 'calculation': clear_unkept(calc, keep), 'basis': basis,
             'template_version': TEMPLATE_VERSION}
 
@@ -94,13 +103,19 @@ def to_family(calc):
     return calc
 
 
-def declaration_for(calc):
-    """0.99.43 (Codex T42-2): the flaw declaration the calculation's structural route answers — component, crack form, extent and surface
-    from the route block, then the loading (and orientation, which a sphere route does not fix) for which the guide offers that route."""
+def declaration_for(calc, prior=None):
+    return derive_declaration(calc, prior)[0]
+
+
+def derive_declaration(calc, prior=None):
+    """(declaration, route, route title). 0.99.43 (Codex T42-2): the flaw declaration the calculation's structural route answers — component, crack form, extent and surface
+    from the route block. 0.99.44 (EDR-H85): the loading and orientation, which the route does not always fix, are kept from `prior` (the
+    engineer's declaration before the route edit) when the route offers them, taken from the route when it offers only one, and otherwise
+    refused; nothing is guessed."""
     from .ffs.solution_guide import LOADINGS, entered_route_of
     r = entered_route_of(calc)
     g = r['geometry']
-    shape, fam = r.get('shape'), r.get('family') or ''
+    shape, fam = r.get('shape'), str(r.get('family') or '')
     component = {'cylinder': 'cylinder', 'sphere': 'sphere', 'plate': 'plate', 'hole': 'plate_with_hole', 'nozzle': 'nozzle', 'ring': 'ring_stiffened_cylinder',
                  'fillet': 'fillet_tee_joint', 'bar': 'bolt' if shape == 'bolt' else 'bar',
                  'embedded': r.get('component'), 'arbitrary': 'plate' if fam.startswith('plate') else 'sphere' if fam.startswith('sphere') else 'cylinder'}[g]
@@ -114,15 +129,27 @@ def declaration_for(calc):
             'shell': r.get('shell') if g == 'nozzle' else None}
     if g == 'nozzle':
         base['nozzle_position'] = 'G'
-    orientations = ['circumferential' if r.get('orientation') == 'circumferential' or fam.startswith('cyl_circ') or g == 'ring' else 'longitudinal']
-    orientations += [o for o in ('longitudinal', 'circumferential') if o not in orientations]
-    for orientation in orientations:
-        for loading in LOADINGS:
-            d = {**base, 'orientation': orientation, 'loading': loading}
-            if matching_route(d, calc)[0]:
-                return d
-    raise ValueError('No flaw description the solution guide offers matches the route this calculation follows; describe the flaw in the '
-                     'start dialog before saving the template.')
+    offered = [(o, loading, *m) for o in ('longitudinal', 'circumferential') for loading in LOADINGS
+               for m in [matching_route({**base, 'orientation': o, 'loading': loading}, calc)] if m[0]]
+    if not offered:
+        raise ValueError('No flaw description the solution guide offers matches the route this calculation follows; describe the flaw in the '
+                         'start dialog before saving the template.')
+    prior = prior or {}
+
+    def choose(i, name):
+        values = list(dict.fromkeys(x[i] for x in offered))
+        stated = prior.get(name)
+        if stated in values:
+            return stated
+        if len(values) == 1:
+            return values[0]
+        raise ValueError(f'The route this calculation follows can be declared with more than one {name} ({", ".join(v.replace("_", " ") for v in values)}); '
+                         f'state the flaw\'s {name} in the start dialog before saving the template.')
+    orientation = choose(0, 'orientation')
+    offered = [x for x in offered if x[0] == orientation]
+    loading = choose(1, 'loading')
+    route, title = next(x[2:] for x in offered if x[1] == loading)
+    return {**base, 'orientation': orientation, 'loading': loading}, route, title
 
 
 def route_check(item):

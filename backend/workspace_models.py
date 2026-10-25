@@ -311,6 +311,7 @@ class TemplateCreate(BaseModel):
     name: Name
     description: Text = ''
     declaration: SolutionDeclaration | None = None     # 0.99.43 (T42-2): omitted → derived from the calculation's route (templates.declaration_for)
+    prior_declaration: SolutionDeclaration | None = None   # 0.99.44 (EDR-H85): the declaration before a route edit; its loading/orientation are kept when the route offers them
     route: Annotated[str, StringConstraints(max_length=80)] = ''
     route_title: Annotated[str, StringConstraints(max_length=300)] = ''
     calculation: dict

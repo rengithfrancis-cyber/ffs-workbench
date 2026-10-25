@@ -47,3 +47,22 @@ Codex's closure review stopped at its usage limit before a review was written; i
 | T42-4 | P2 | A late solution-guide response replaces the focused input (R-65 path) | **Fixed** | 0.99.43: the response replaces only the guide card |
 | C1 | — | Sample guidance follows into another draft on the same route (R-66 path) | **Fixed** | 0.99.43: opening a draft or saved run clears the sample guidance |
 | (controls) | — | B31.12 Eq. 9F.170 range (R < 0.5) not recorded in an integration | **Fixed** | 0.99.43: rate-law warnings met during the growth are recorded and stated |
+
+## Multi-agent code review of 0.99.43 (24 October 2026)
+
+An automated `/code-review ultra` run by the owner on `a9bbaec`, before deployment; not Codex's independent review. All repaired in
+[0.99.44](REVIEW_REPAIR_09944_INCREMENT.md); independent review pending.
+
+| # | Issue (short) | Status | Increment / evidence |
+|---|---|---|---|
+| 1 | Repair profile passes the whole-wall guard when its recorded range is a/t ≥ 1 | **Fixed** | Refused by the weld on every whole-wall consumer; unreachable through validated inputs before (depth < t) |
+| 2 | Derived template declaration takes the first offered loading | **Fixed** | The prior declaration's loading/orientation kept, the only one taken, or refused; `declaration_derived` |
+| 3 | Malformed template calculation gives a 500 | **Fixed** | 422 with the reason |
+| 4 | An empty placeholder block decides the route | **Fixed** | More than one route block refused |
+| 5 | Second-piece endpoints inconsistent near φ = π/2 | **Fixed (rounding level)** | Mapped from a − a(1 − s); collinear-breakpoint invariance test |
+| 6 | Growth warnings from trials never recorded | **Fixed** | Only recorded states and accepted predictors |
+| 7 | Duplicate guide match in template build | **Fixed** | `derive_declaration` returns the route |
+| 8 | Third through-wall rule | **Fixed** | `relevance.through_wall` shared |
+| 9 | Sample reset copied, route key left behind | **Fixed** | `detachSample()` |
+| 10 | Late guide response loses focus inside the card | **Fixed** | Focus and caret restored; browser test |
+

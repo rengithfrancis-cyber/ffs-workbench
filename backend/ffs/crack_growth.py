@@ -16,7 +16,7 @@ blocks. An infinite-length crack grows in depth only.
 import copy
 import math
 
-GROWTH_VERSION = '1.4.0'  # 1.4.0: rate-law range warnings met during the growth are recorded (0.99.43); 1.3.0: Kr of the governing point over the whole crack front in each step's record (0.99.41, R-52)
+GROWTH_VERSION = '1.4.1'  # 1.4.1: only the warnings of evaluations the recorded growth used (0.99.44, EDR-H85); 1.4.0: rate-law range warnings met during the growth are recorded (0.99.43); 1.3.0: Kr of the governing point over the whole crack front in each step's record (0.99.41, R-52)
 
 PRESETS = {
     'barsom_martensitic': {'table': '9F.4/9F.4M', 'label': 'Barsom upper bound · martensitic steels (yield 80–300 ksi / 552–2068 MPa), room temperature, air',
@@ -85,23 +85,34 @@ def integrate(start, rates, *, target_cycles, thickness, limits, step_fraction=0
     rates returns (da_dn, dc_dn, info) or raises StopIteration(reason) when the state is not evaluable.
     limits(a, c) returns a stop reason or None. Block size keeps Δa ≤ step_fraction·min(a, t) and Δc ≤ step_fraction·c.
     with_time: rates is called as rates(a, c, n) for a rate that depends on the elapsed cycles or time (Eq. 9F.172).
+    0.99.44 (EDR-H85): info may carry 'law_warnings'; they are taken out of the step record and returned as result['law_warnings'] only for
+    the evaluations whose rates the recorded growth used (each recorded state and the predictor of each accepted step), never for a
+    trial that ended the integration.
     """
     a, c = start
     n = 0.0
     history = []
+    used = set()
+
+    def keep(info):
+        used.update(info.pop('law_warnings', ()))
+        return info
+
+    def done(**r):
+        return {**r, 'history': history, 'law_warnings': sorted(used)}
     if with_time:
         timed = rates
         rates = lambda a_, c_, at=None: timed(a_, c_, n if at is None else at)
     try:
         da, dc, info = rates(a, c)
     except StopIteration as stop:
-        return {'cycles': 0.0, 'a': a, 'c': c, 'stop': str(stop), 'history': history}
-    history.append({'cycles': n, 'a': a, 'c': c, **info})
+        return done(cycles=0.0, a=a, c=c, stop=str(stop))
+    history.append({'cycles': n, 'a': a, 'c': c, **keep(info)})
     for _ in range(max_steps):
         if n >= target_cycles:
-            return {'cycles': n, 'a': a, 'c': c, 'stop': 'target_cycles', 'history': history}
+            return done(cycles=n, a=a, c=c, stop='target_cycles')
         if da <= 0 and dc <= 0:
-            return {'cycles': target_cycles, 'a': a, 'c': c, 'stop': 'below_threshold', 'history': history}
+            return done(cycles=target_cycles, a=a, c=c, stop='below_threshold')
         block = target_cycles - n
         if da > 0:
             block = min(block, step_fraction*min(a, thickness)/da)
@@ -121,24 +132,25 @@ def integrate(start, rates, *, target_cycles, thickness, limits, step_fraction=0
                     low = mid
             n += low*block; a += low*block*da; c += low*block*dc
             history.append({'cycles': n, 'a': a, 'c': c, 'stop_step': True})
-            return {'cycles': n, 'a': a, 'c': c, 'stop': reason, 'history': history}
+            return done(cycles=n, a=a, c=c, stop=reason)
         try:
-            da2, dc2, _ = rates(*trial, n + block) if with_time else rates(*trial)
+            da2, dc2, info2 = rates(*trial, n + block) if with_time else rates(*trial)
         except StopIteration as stop:
-            return {'cycles': n, 'a': a, 'c': c, 'stop': str(stop), 'history': history}
+            return done(cycles=n, a=a, c=c, stop=str(stop))
+        keep(info2)                                    # the predictor's rates enter the accepted step (or the recorded trial state)
         a_new, c_new = a + block*(da + da2)/2, c + block*(dc + dc2)/2
         reason = limits(a_new, c_new)
         if reason:
             n += block; a, c = trial
             history.append({'cycles': n, 'a': a, 'c': c, 'stop_step': True})
-            return {'cycles': n, 'a': a, 'c': c, 'stop': reason, 'history': history}
+            return done(cycles=n, a=a, c=c, stop=reason)
         n += block; a, c = a_new, c_new
         try:
             da, dc, info = rates(a, c)
         except StopIteration as stop:
-            return {'cycles': n, 'a': a, 'c': c, 'stop': str(stop), 'history': history}
-        history.append({'cycles': n, 'a': a, 'c': c, **info})
-    return {'cycles': n, 'a': a, 'c': c, 'stop': 'step_limit', 'history': history}
+            return done(cycles=n, a=a, c=c, stop=str(stop))
+        history.append({'cycles': n, 'a': a, 'c': c, **keep(info)})
+    return done(cycles=n, a=a, c=c, stop='step_limit')
 
 
 LIMITING_STOPS = {'fad_outside_envelope': 'Assessment point at full load leaves the FAD (9.5.1.2 STEP 5).',
@@ -223,8 +235,6 @@ def crack_growth(request):
     steps = load_steps(request.growth)
     cycles_per_block = sum(n for n, _, _ in steps)
     trace = {'fad': []}
-    law_warnings = set()
-
     def evaluate(a, c):
         data = copy.deepcopy(payload)
         data['inputs'].update(depth=a, half_length=c)
@@ -232,13 +242,14 @@ def crack_growth(request):
             result = calculate(CalculationRequest.model_validate(data))
         except Exception as exc:  # geometry or numerical domain reached
             raise StopIteration('solution_domain: '+str(exc).splitlines()[0][:200])
+        law_warnings = set()                          # 0.99.44: this evaluation's own; integrate keeps those of the recorded growth
         rows = {point['position']: tip_rate(spec, unit, steps, point['kp'], point['k_sr'], law_warnings) for point in result['points']}
         edge = rows.get('edge', (None, None, 0.0))   # an infinite-length crack has no surface tip
         fad = result.get('fad')
         kr = {p['position']: p['kr'] for p in fad['points']} if fad else {}
         info = {'delta_k_base': rows['base'][0], 'delta_k_edge': edge[0], 'r_base': rows['base'][1], 'r_edge': edge[1],
                 'lr': result['lr'], 'fad_status': fad['status'] if fad else None,
-                'kr_base': kr.get('base'), 'kr_edge': kr.get('edge'), 'kr_governing': governing_kr(fad)}
+                'kr_base': kr.get('base'), 'kr_edge': kr.get('edge'), 'kr_governing': governing_kr(fad), 'law_warnings': law_warnings}
         if fad and fad['status'] == 'outside_envelope':
             trace['fad'].append((a, c))
             raise StopIteration('fad_outside_envelope')
@@ -255,7 +266,7 @@ def crack_growth(request):
                        thickness=t, limits=limits, step_fraction=request.growth.step_fraction)
     length = 'mm' if unit == 'SI' else 'in'
     life = remaining_life(result, request.growth)
-    return {'growth_version': GROWTH_VERSION, **result, 'remaining_life': life, 'law_warnings': sorted(law_warnings), 'unit': length, 'k_unit': 'MPa√m' if unit == 'SI' else 'ksi√in',
+    return {'growth_version': GROWTH_VERSION, **result, 'remaining_life': life, 'law_warnings': result['law_warnings'], 'unit': length, 'k_unit': 'MPa√m' if unit == 'SI' else 'ksi√in',
             'law': spec.annex_law.law if getattr(spec, 'annex_law', None) else spec.law, 'law_c': spec.c, 'law_n': spec.n, 'walker_m': getattr(spec, 'walker_m', None),
             **({'annex_law': spec.annex_law.model_dump()} if getattr(spec, 'annex_law', None) else {}),
             'threshold_mode': spec.threshold_mode, 'threshold': getattr(spec, 'threshold', None),

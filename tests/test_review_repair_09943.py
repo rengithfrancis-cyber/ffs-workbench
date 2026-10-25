@@ -107,15 +107,23 @@ class TemplateTests(unittest.TestCase):
             templates.build(read('empty-circ-template.json'))                                          # 0.99.42: accepted, consistent
 
     def test_a_derived_declaration_answers_every_sample_route(self):
+        # 0.99.44 (EDR-H85): with no prior declaration a route that more than one loading or orientation can declare is refused, not
+        # given the first one; every answer given is the sample's route (tests/test_review_repair_09944.py keeps the prior's statements)
         from backend.templates import declaration_for, matching_route, to_family
         for s in samples():
             calc = to_family(copy.deepcopy(s['request']))
             with self.subTest(sample=s['id']):
-                self.assertEqual(matching_route(declaration_for(calc), calc)[0], s['route'])
+                try:
+                    declaration = declaration_for(calc)
+                except ValueError as exc:
+                    self.assertIn('more than one', str(exc))
+                    continue
+                self.assertEqual(matching_route(declaration, calc)[0], s['route'])
 
     def test_an_edited_route_saves_with_its_own_declaration(self):
         from backend import templates
-        t = templates.build({**read('edited-plate-template.json'), 'declaration': None})               # Codex T42-2
+        body = read('edited-plate-template.json')                                                      # Codex T42-2
+        t = templates.build({**body, 'declaration': None, 'prior_declaration': body['declaration']})   # 0.99.44: the earlier declaration goes with it
         self.assertEqual((t['route'], t['declaration']['loading']), ('plt_surface', 'membrane_bending'))
 
     def test_a_legacy_alternative_route_is_reconciled(self):

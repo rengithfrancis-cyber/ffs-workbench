@@ -7,11 +7,27 @@ FIELDS = ('inside_radius', 'thickness', 'depth', 'half_length', 'pressure', 'res
 TEMPERATURE_MODES = {'indexed_curve', 'master_curve', 'asme_viii', 'austenitic_table'}
 
 
+def _get(obj, k):
+    return obj.get(k) if isinstance(obj, dict) else getattr(obj, k, None)
+
+
 def geometry(req):
+    """The route block of a request as entered (dict) or validated (CalculationRequest)."""
     for g in ('fillet', 'ring', 'bar', 'nozzle', 'embedded', 'plate', 'sphere', 'circumferential', 'hole', 'arbitrary'):
-        if req.get(g):
+        if _get(req, g):
             return g
     return 'cylinder'
+
+
+def through_wall(req):
+    """0.99.44 (EDR-H85): the one rule for a through-wall crack, used by the input relevance and by the residual-profile guard
+    (properties.whole_wall_consumer): the cylinder template's through-wall crack type, a through-wall plate, sphere or circumferential
+    crack, or a through-thickness crack at a hole (tc shapes)."""
+    g = geometry(req)
+    opt = _get(req, g) or {}
+    return bool((g == 'cylinder' and _get(req, 'crack_type') == 'through_wall')
+                or (g in ('plate', 'sphere', 'circumferential') and _get(opt, 'shape') == 'through_wall')
+                or (g == 'hole' and str(_get(opt, 'shape') or 'sc2').startswith('tc')))
 
 
 def input_relevance(req):
@@ -21,8 +37,7 @@ def input_relevance(req):
     ex = ROUTES.get(req.get('example_id'), {})
     material = (req.get('material') or {}).get('mode', 'supplied')
     residual = ((req.get('stress_profiles') or {}).get('residual') or {}).get('mode', 'uniform')
-    through_wall = ((g == 'cylinder' and req.get('crack_type') == 'through_wall') or (g in ('plate', 'sphere', 'circumferential') and opt.get('shape') == 'through_wall')
-                    or (g == 'hole' and str(opt.get('shape', 'sc2')).startswith('tc')))
+    tw = through_wall(req)
     full = ((g == 'cylinder' and req.get('crack_length') == 'infinite') or (g in ('circumferential', 'sphere') and opt.get('shape') == '360')
             or (g in ('plate', 'embedded') and opt.get('shape') == 'infinite') or g in ('nozzle', 'bar', 'ring')
             or (g == 'arbitrary' and not str(opt.get('family', '')).endswith('semi')))
@@ -51,7 +66,7 @@ def input_relevance(req):
         # With the published-example interaction, every geometry, load and yield input decides whether the source's ξ/Φ may be reused (fad.py).
         unused('pressure', 'Not used: an outside-surface crack has no crack-face pressure; the hoop stress is the entered polynomial (x from the outside surface).'
                if ex.get('generic') else 'Not used: the outside-surface report template keeps its source primary polynomial.')
-    if through_wall:
+    if tw:
         unused('depth', 'Not used: a through-wall crack has no depth (a = t).')
     if full:
         unused('half_length', 'Not used: the crack is 360° or of infinite length, so it has no half-length.')

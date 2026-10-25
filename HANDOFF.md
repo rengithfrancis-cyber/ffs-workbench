@@ -1,4 +1,4 @@
-# Session handoff — 24 October 2026 (updated after 0.99.43)
+# Session handoff — 24 October 2026 (updated after 0.99.44)
 
 Short handoff for continuing in a cloud session. The authoritative history is [docs/NEXT_INCREMENT.md](docs/NEXT_INCREMENT.md); read [CLAUDE.md](CLAUDE.md) and [AGENTS.md](AGENTS.md) first.
 
@@ -12,7 +12,7 @@ Short handoff for continuing in a cloud session. The authoritative history is [d
 
 - Claude is the temporary **single implementation owner** (AGENTS.md active exception). Codex does independent reviews and the AWS operations; it does not edit implementation files.
 - Validating your own changes is implementation verification, not independent review. Say which one it is in every record.
-- Every increment adds its assumptions to [docs/ENGINEERING_DECISIONS_REGISTER.md](docs/ENGINEERING_DECISIONS_REGISTER.md) (latest: EDR-H84).
+- Every increment adds its assumptions to [docs/ENGINEERING_DECISIONS_REGISTER.md](docs/ENGINEERING_DECISIONS_REGISTER.md) (latest: EDR-H85).
 
 ## Done
 
@@ -25,9 +25,9 @@ Short handoff for continuing in a cloud session. The authoritative history is [d
 
 ## Next
 
-1. **Codex's closure review of 0.99.33–0.99.40** ([docs/CODEX_REVIEW_09933_09940.md](docs/CODEX_REVIEW_09933_09940.md)) did **not** accept closure: R-50–R-66. 0.99.41 fixed R-50–R-56, R-58 and R-59; 0.99.42 fixed R-57 and R-60–R-66. Status per finding: [docs/CODEX_REVIEW_09933_09940_REPAIR_STATUS.md](docs/CODEX_REVIEW_09933_09940_REPAIR_STATUS.md). Codex's closure review of 0.99.41–0.99.42 was interrupted by its usage limit; its notes are in `docs/evidence/codex-review-09941-09942-partial-20261024/` and 0.99.43 repairs every issue they name. Closure review requested for 0.99.41–0.99.43: [docs/CODEX_REVIEW_REQUEST_09941_09943.md](docs/CODEX_REVIEW_REQUEST_09941_09943.md); commit Codex's answer unchanged and on its own. The 0.99.30 and 0.99.32 reviews are also still outstanding.
+1. **Codex's closure review of 0.99.33–0.99.40** ([docs/CODEX_REVIEW_09933_09940.md](docs/CODEX_REVIEW_09933_09940.md)) did **not** accept closure: R-50–R-66. 0.99.41 fixed R-50–R-56, R-58 and R-59; 0.99.42 fixed R-57 and R-60–R-66. Status per finding: [docs/CODEX_REVIEW_09933_09940_REPAIR_STATUS.md](docs/CODEX_REVIEW_09933_09940_REPAIR_STATUS.md). Codex's closure review of 0.99.41–0.99.42 was interrupted by its usage limit; its notes are in `docs/evidence/codex-review-09941-09942-partial-20261024/` and 0.99.43 repairs every issue they name. 0.99.44 repairs the ten findings of a multi-agent code review of 0.99.43 the owner ran before deploying ([docs/REVIEW_REPAIR_09944_INCREMENT.md](docs/REVIEW_REPAIR_09944_INCREMENT.md)). Closure review requested for 0.99.41–0.99.44: [docs/CODEX_REVIEW_REQUEST_09941_09944.md](docs/CODEX_REVIEW_REQUEST_09941_09944.md); commit Codex's answer unchanged and on its own. The 0.99.30 and 0.99.32 reviews are also still outstanding.
 2. **Correction to the earlier handoff:** the two owner plans of 24 October are **not** fully delivered. The partial-completion plan left P3 (saved-assessment a/c > 1 and long crack) and P4 (other semi-elliptical routes) open; the four KCSCLE/RCSCLE rows are partial again ([docs/CRACK_FRONT_ROUTE_MATRIX.md](docs/CRACK_FRONT_ROUTE_MATRIX.md)). The UI plan had nine findings partial after independent review (repaired in 0.99.41/0.99.42, awaiting review) ([docs/UI_REMEDIATION_STATUS.md](docs/UI_REMEDIATION_STATUS.md)). Codex's review of 0.99.33–0.99.36 was committed unread inside 0.99.37; read and commit every Codex file on its own before implementation commits.
-3. Owner/PE items: PE confirmation of EDR-H72–H82 (the two owner decisions, the corner-crack reading of 9.2.2(e)(1)(iv) and the crack-front endpoint tie rule in particular; latest EDR-H84); Bedrock model access and cost; the tabled beta stand-up.
+3. Owner/PE items: PE confirmation of EDR-H72–H82 (the two owner decisions, the corner-crack reading of 9.2.2(e)(1)(iv) and the crack-front endpoint tie rule in particular; latest EDR-H85; PE view on refusing an ambiguous derived template declaration); Bedrock model access and cost; the tabled beta stand-up.
 4. Known remaining scope: P3 and P4 above; finder search of private templates is deferred.
 
 ## Gotchas

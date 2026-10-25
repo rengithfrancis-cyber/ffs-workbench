@@ -248,7 +248,7 @@ async function selectExample(id) {
   if(!mayLeave())return;
   state.generation++;state.toolSession=null;
   state.example=exampleById(id);
-  state.inputs=clone(state.example.inputs);state.result=null;state.draft=null;state.snapshot=null;state.pending=null;state.routeTitle=null;state.solutionRouteKey=null;state.sample=null;state.journeyStep=null;
+  state.inputs=clone(state.example.inputs);state.result=null;state.draft=null;state.snapshot=null;state.pending=null;state.routeTitle=null;state.solutionRouteKey=null;detachSample();state.journeyStep=null;
   state.basis={};state.title=state.example.name;state.dirty=false;state.revisions=[];
   clearRouteState();
   state.tab='assessment';state.mode='workspace';clearError();renderNav();renderWorkspaceNav();render();
@@ -1243,7 +1243,7 @@ function bindForm() {
     if(resultsCard) resultsCard.outerHTML=metrics();
   };
   $('#units').onchange=e=>{
-    if(state.sample&&e.target.value!==sampleById(state.sample)?.request.inputs.unit_system){state.sample=null;status('Sample guidance detached: its values are in the sample’s units (the entered values were converted)');}   // 0.99.37 (UI-002)
+    if(state.sample&&e.target.value!==sampleById(state.sample)?.request.inputs.unit_system){detachSample();status('Sample guidance detached: its values are in the sample’s units (the entered values were converted)');}   // 0.99.37 (UI-002)
     const from=state.inputs.unit_system,converted=convertAssessmentUnits(state.inputs,state.material,state.profiles,e.target.value);
     state.inputs=converted.inputs;state.material=converted.material;state.profiles=converted.profiles;
     // 0.99.37 (UI-001, EDR-H76): the FAD tensile strength, the library material record, load cases, Method D, LBB and the primary profile basis.
@@ -1623,7 +1623,7 @@ async function refreshWorkspace() {
 }
 function applyDraft(draft,revisions) {
   state.generation++;state.toolSession=null;state.draft=draft;state.pending=null;state.solutionRouteKey=null;state.routeTitle=null;state.title=draft.title;state.basis=clone(draft.basis);
-  state.sample=null;state.sampleRouteKey=null;state.journeyStep=null;   // 0.99.43 (Codex C1): a sample's guidance never follows into another draft
+  detachSample();state.journeyStep=null;   // 0.99.43 (Codex C1): a sample's guidance never follows into another draft
   state.inputs=clone(draft.calculation.inputs);state.example=exampleById(draft.calculation.example_id);
   state.result=null;state.snapshot=null;state.dirty=false;state.revisions=revisions;state.tab='assessment';state.studyCase=null;state.mode='workspace';
   loadOptions(draft.calculation);
@@ -1877,7 +1877,7 @@ async function openSnapshot(id) {
   await perform(async()=>{
     const record=await api(`/api/assessments/${id}`);
     state.generation++;state.toolSession=null;state.example=exampleById(record.request.example_id);
-    state.inputs=clone(record.request.inputs);state.result=record.result;state.snapshot=record;state.draft=null;state.dirty=false;state.sample=null;state.sampleRouteKey=null;state.journeyStep=null;   // 0.99.43 (C1)
+    state.inputs=clone(record.request.inputs);state.result=record.result;state.snapshot=record;state.draft=null;state.dirty=false;detachSample();state.journeyStep=null;   // 0.99.43 (C1)
     state.title=record.name;state.basis=clone(record.context?.basis||{});state.revisions=[];state.tab='assessment';state.studyCase=null;
     loadOptions(record.request);captureLookup();state.mode='workspace';
     renderNav();renderWorkspaceNav();render();status(`Saved run · ${record.name} · ${new Date(record.created_at).toLocaleString()}`);
@@ -2058,7 +2058,7 @@ async function openTool(tab){
   if(!mayLeave())return;
   state.generation++;state.example=exampleById('new-pressure');
   state.inputs={unit_system:'US',inside_radius:null,thickness:null,depth:null,half_length:null,pressure:null,primary_stress:[0,0,0,0,0],residual_stress:null,yield_strength:null,toughness:null,temperature:null};
-  state.result=null;state.draft=null;state.snapshot=null;state.pending=null;state.routeTitle=null;state.solutionRouteKey=null;state.sample=null;state.journeyStep=null;
+  state.result=null;state.draft=null;state.snapshot=null;state.pending=null;state.routeTitle=null;state.solutionRouteKey=null;detachSample();state.journeyStep=null;
   state.basis={};state.title='Calculator tools';state.dirty=false;state.revisions=[];
   clearRouteState();state.coefficients={mode:'table_9b'};state.hole=null;state.arbitrary=null;state.teeJunction=null;state.fadCurve=null;
   for(const k of TOOL_STATE)state[k]=null;state.multipleFlaws=null;state.multipleFlawResult=null;state.toolPreviews={};state.toolSession='blank';
@@ -2163,6 +2163,8 @@ function routeKeyFromState(){
   const g=['fillet','ring','bar','nozzle','embedded','plate','hole','arbitrary','sphere','circumferential'].find(k=>state[k]);
   return JSON.stringify([state.example?.id,g||'cylinder',b?['shape','loading','component','orientation','shell','surface','cracks','family'].map(k=>b[k]??null):null,g?null:[state.crackType,state.crackLength],!!state.teeJunction]);
 }
+// 0.99.44 (EDR-H85): one way to detach a sample's guidance — the sample and the route key it was started on go together
+function detachSample(){state.sample=null;state.sampleRouteKey=null;}
 function routeUnchanged(){return !state.solutionRouteKey||state.solutionRouteKey===routeKeyFromState();}
 function familyFor(c,d){
   const outside=c.geometry==='cylinder'&&c.route?.orientation==='longitudinal'&&c.route?.surface==='outside'?'-outside':'';
@@ -2406,7 +2408,7 @@ function samplePanel(){
   // 0.99.42 (R-66, EDR-H83): a defining route change in the editor (component, crack shape, orientation, loading, the chosen route) detaches
   // the sample: its guide can no longer fill values or compare results. Non-defining edits keep it.
   if(state.sample&&state.sampleRouteKey&&routeKeyFromState()!==state.sampleRouteKey){
-    state.sample=null;state.sampleRouteKey=null;state.journeyStep=null;status('Sample guidance detached: the route was changed');
+    detachSample();state.journeyStep=null;status('Sample guidance detached: the route was changed');
     return `<p class="field-help warn" id="sample-detached">Sample guidance detached: the route was changed, so the sample’s values and expected result no longer apply.</p>`;
   }
   const s=sampleById(state.sample);if(!s||state.mode!=='workspace')return '';
@@ -2430,9 +2432,9 @@ function setPath(obj,path,value){let o=obj;for(const k of path.slice(0,-1)){if(o
 function getPath(obj,path){return path.reduce((o,k)=>o==null?o:o[k],obj);}
 function fillSampleStep(step){
   const s=sampleById(state.sample);if(!s)return;
-  if(state.sampleRouteKey&&routeKeyFromState()!==state.sampleRouteKey){state.sample=null;render();status('Sample guidance detached: the route was changed');return;}
+  if(state.sampleRouteKey&&routeKeyFromState()!==state.sampleRouteKey){detachSample();render();status('Sample guidance detached: the route was changed');return;}
   // 0.99.37 (UI-002): sample values are stored in the sample's units; never copy them into another unit system.
-  if(state.inputs.unit_system!==s.request.inputs.unit_system){state.sample=null;render();status('Sample guidance detached: the assessment is no longer in the sample’s units');return;}
+  if(state.inputs.unit_system!==s.request.inputs.unit_system){detachSample();render();status('Sample guidance detached: the assessment is no longer in the sample’s units');return;}
   const req=s.request,vals=sampleValues(step);
   for(const v of vals){
     const [head]=v.path,raw=getPath(req,v.path);
@@ -2455,7 +2457,7 @@ function fillSampleStep(step){
 function bindSamplePanel(){
   if($('#sample-fill'))$('#sample-fill').onclick=e=>fillSampleStep(e.target.dataset.fillStep);
   if($('#sample-fill-basis'))$('#sample-fill-basis').onclick=()=>{const s=sampleById(state.sample);Object.assign(state.basis,clone(s.basis||{}));invalidate();savePending();render();};
-  if($('#sample-leave'))$('#sample-leave').onclick=()=>{state.sample=null;render();};
+  if($('#sample-leave'))$('#sample-leave').onclick=()=>{detachSample();render();};
 }
 // ---- 0.95.0: the user's own workflow (EDR-H32). Own assessment templates (save the route and set-up of an assessment; start a new
 // one from it) and the company checklist from the workspace policy (confirmations and required basis fields, shown as a step).
@@ -2484,7 +2486,9 @@ function openTemplateDialog(){
     const calculation=state.snapshot&&!state.draft&&!state.pending?state.snapshot.request:requestPayload();
     // 0.99.42 (R-60): after a route edit the recorded selection describes the old route; the declaration is then the current route's own
     // 0.99.43 (Codex T42-2): after a route edit no declaration is sent; the server derives the one the calculation's route answers
-    const body={name:$('#tpl-name').value.trim(),description:$('#tpl-description').value.trim(),declaration:routeUnchanged()?(state.solutionSelection?.declaration||state.solutionGuideDecl||null):null,
+    // 0.99.44 (EDR-H85): the earlier declaration goes with it, so the server keeps the engineer's loading and orientation where the route offers them
+    const declared=state.solutionSelection?.declaration||state.solutionGuideDecl||null,same=routeUnchanged();
+    const body={name:$('#tpl-name').value.trim(),description:$('#tpl-description').value.trim(),declaration:same?declared:null,prior_declaration:same?null:declared,
       route:routeUnchanged()&&state.solutionSelection?.chosen||'',route_title:routeUnchanged()&&state.solutionSelection?.chosen?state.routeTitle||'':'',calculation,keep_steps,basis:clone(state.basis||{})};
     try{const t=await api('/api/templates',{method:'POST',body:JSON.stringify(body)});host.close();await loadTemplates();status(`Template saved: ${t.name}`);}
     catch(err){$('#tpl-error').textContent=err.message;}
@@ -2758,7 +2762,13 @@ async function fetchSolutionGuide(){
   state.solutionGuide=g;
   // 0.99.43 (Codex T42-4): a late response replaces only the guide card, so a field being typed elsewhere keeps its focus and text
   const card=$('#solution-guide-card');
-  if(card&&state.mode==='workspace'&&state.tab==='method'){card.outerHTML=solutionGuideCard();bindSolutionGuide();syncControls();}
+  if(card&&state.mode==='workspace'&&state.tab==='method'){
+    // 0.99.44 (EDR-H85): a field being typed inside the card itself (the reason) keeps its focus and caret across the replacement
+    const a=document.activeElement,inside=a&&a!==card&&card.contains(a),id=inside&&a.id,sg=inside&&a.dataset?.sg,caret=inside&&typeof a.selectionStart==='number'?[a.selectionStart,a.selectionEnd]:null;
+    card.outerHTML=solutionGuideCard();bindSolutionGuide();syncControls();
+    const again=id?document.getElementById(id):sg?$(`#solution-guide-card [data-sg="${sg}"]`):null;
+    if(again){again.focus();if(caret&&typeof again.setSelectionRange==='function')try{again.setSelectionRange(...caret);}catch{}}
+  }
   else if(state.mode==='workspace'&&state.tab==='method')render();
 }
 function solutionGuideCard(){

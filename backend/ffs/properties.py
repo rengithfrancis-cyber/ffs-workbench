@@ -29,12 +29,10 @@ def whole_wall_consumer(request):
     """0.99.43 (EDR-H84, Codex H1): routes whose solution takes the residual profile as its statically equivalent membrane (and bending)
     stress over the whole wall (Eqs. 9B.4/9B.5) — every crack at a hole and every through-wall crack. A profile fitted over the crack face
     only (0 ≤ x ≤ a) is not valid beyond x = a, so these routes need a whole-thickness profile."""
-    g = lambda k: getattr(request, k, None)
-    if g('hole') is not None:
+    from .relevance import geometry, through_wall     # 0.99.44 (EDR-H85): the one through-wall rule, shared with the input relevance
+    if geometry(request) == 'hole':
         return 'a crack at a hole (the residual enters as its whole-wall membrane equivalent)'
-    if any(getattr(g(k), 'shape', None) == 'through_wall' for k in ('plate', 'sphere', 'circumferential')) or (
-            g('crack_type') == 'through_wall' and not any(g(k) is not None for k in ('plate', 'sphere', 'circumferential', 'arbitrary', 'embedded',
-                                                                                    'nozzle', 'bar', 'ring', 'fillet'))):
+    if through_wall(request):
         return 'a through-wall crack (the residual enters as its whole-wall membrane and bending equivalent)'
     return None
 
@@ -50,7 +48,9 @@ def check_annex_9d_target(request, option, detail):
         raise ValueError('Annex 9D gives residual stresses at welded joints; the bar and bolt solutions have no weld joint here. Enter the '
                          'residual stress as a uniform value with its basis.')
     consumer = whole_wall_consumer(request)
-    if partial and consumer:
+    # 0.99.44 (EDR-H85): a 9D.12 repair profile is always fitted over the crack face (residual_9d.fit_crack_face), whatever its recorded
+    # range, so it is refused here by the weld, not by fit_range_x_over_t (which is a/t and does not by itself prove a partial range).
+    if consumer and (partial or weld == 'repair'):
         raise ValueError(f'The selected profile is fitted over the crack face only (0 ≤ x ≤ a) and is not valid beyond x = a, but the route assesses '
                          f'{consumer}. Select the full-thickness fit (a repair-weld profile, fitted over the crack face, cannot be used here).')
     if request.fillet is not None:

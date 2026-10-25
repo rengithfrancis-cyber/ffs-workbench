@@ -24,7 +24,7 @@ from .plate import g_infinite, plate_reference, width_factor
 from .sphere import mt_sphere, table_9b_18, table_9b_19_20
 from .through_wall import folias_mt
 
-CALCULATOR_VERSION = '1.7.0'   # 1.7.0 (0.99.43): 1 − sin φ without cancellation and the second-piece variable pinned to [0, 1] near φ = π/2 (EDR-H84); 1.6.0 (0.99.41): the second piece of Eq. 9B.300 integrated in the stable product form (R-55, EDR-H82); 1.5.0 (0.99.35): the adopted 9B.14.4 kernel (EDR-H74); 1.4.0 (0.99.33): errata 23-879 items 7/8 in the 9B.3.6 closed form; 1.3.0 (0.98.12): K at any crack-front angle φ by 9B.14.4/9B.14.5(c) (Eqs. 9B.281–9B.300, EDR-C123); 1.2.0 (0.98.9): outside longitudinal families
+CALCULATOR_VERSION = '1.7.1'   # 1.7.1 (0.99.44): the second piece mapped from a − a(1 − s) so it meets the tip exactly (EDR-H85); 1.7.0 (0.99.43): 1 − sin φ without cancellation and the second-piece variable pinned to [0, 1] near φ = π/2 (EDR-H84); 1.6.0 (0.99.41): the second piece of Eq. 9B.300 integrated in the stable product form (R-55, EDR-H82); 1.5.0 (0.99.35): the adopted 9B.14.4 kernel (EDR-H74); 1.4.0 (0.99.33): errata 23-879 items 7/8 in the 9B.3.6 closed form; 1.3.0 (0.98.12): K at any crack-front angle φ by 9B.14.4/9B.14.5(c) (Eqs. 9B.281–9B.300, EDR-C123); 1.2.0 (0.98.9): outside longitudinal families
 FAMILIES = {
     'plate_infinite': ('KPSCL2', 'RPSCL2', '9B.3.3 / 9C.3.3'),
     'plate_semi': ('KPSCE3', 'RPSCE3', '9B.3.6 / 9C.3.6'),
@@ -154,7 +154,10 @@ def wf_integrate_at_phi(points_xt, a, t, m, phi):
     second = ((s1m, -0.5), (-n, 0.0), (n - s1m, 0.5))
     # 0.99.43 (EDR-H84): w is pinned to [0, 1] — at the crack tip x = a it is exactly 1. (a − a·s)/(a(1 − s)) lost all precision near φ = π/2
     # (Codex: 89.999999° on a 0.6 in plate crack gave w = 1.667 and K 2 % high).
-    w_of = lambda x: 1.0 if x >= a else min(max((x - xs)/width2, 0.0), 1.0)
+    # 0.99.44 (EDR-H85): the second part is mapped from x0 = a − a(1 − s), so x = x0 + width·w meets the tip x = a exactly at w = 1 for both
+    # the bounds and σ(w); a·s and a − a(1 − s) differ only by rounding, and the first part keeps its own junction a·s.
+    x0 = a - width2
+    w_of = lambda x: 1.0 if x >= a else 0.0 if x <= xs else min(max((x - x0)/width2, 0.0), 1.0)
     for (x1t, s1), (x2t, s2) in zip(points_xt, points_xt[1:]):
         x1, x2 = x1t*t, x2t*t
         if x1 >= a:
@@ -166,11 +169,11 @@ def wf_integrate_at_phi(points_xt, a, t, m, phi):
             u_hi, u_lo = 1 - lo/xs, 1 - hi/xs                                       # u decreases with x
             cu, su = aa + bb*xs, -bb*xs                                               # σ(u) = aa + bb·xs(1 − u)
             total += scale1*sum(c*_power_integral(pw, u_lo, u_hi, cu, su) for c, pw in ((1.0, -0.5), (m['m1'], 0.5), (m['m2'], 1.5)))
-        # second part: x in [max(x1, xs), min(x2, a)] → w = (x − xs)/(a(1 − s))
+        # second part: x in [max(x1, xs), min(x2, a)] → w = (x − x0)/(a(1 − s))
         lo, hi = max(x1, xs), min(x2, a)
         if hi > lo and width2 > 0:
             w_lo, w_hi = w_of(lo), w_of(hi)
-            cw, sw = aa + bb*xs, bb*width2                                            # σ(w) = aa + bb·(xs + a(1 − s)w)
+            cw, sw = aa + bb*x0, bb*width2                                            # σ(w) = aa + bb·(x0 + a(1 − s)w)
             total += scale2*sum(c*_power_integral(pw, w_lo, w_hi, cw, sw) for c, pw in second)
     return total
 
