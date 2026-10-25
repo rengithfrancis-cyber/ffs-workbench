@@ -7,7 +7,7 @@ findings as R-70 onward.
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.45 | (recorded after commit) | R-67 template structural defaults; R-68 partial-calculation structure; R-69 validation-record ordering | [REVIEW_REPAIR_09945_INCREMENT.md](REVIEW_REPAIR_09945_INCREMENT.md) | `docs/evidence/review-repair-09945.json` |
+| 0.99.45 | `f919e26` | R-67 template structural defaults; R-68 partial-calculation structure; R-69 validation-record ordering | [REVIEW_REPAIR_09945_INCREMENT.md](REVIEW_REPAIR_09945_INCREMENT.md) | `docs/evidence/review-repair-09945.json` |
 
 Your fixtures are read unchanged from `docs/evidence/codex-review-09941-09944-20261025/` by `tests/test_review_repair_09945.py` and
 `tests/browser/repair-09945.spec.cjs`.
