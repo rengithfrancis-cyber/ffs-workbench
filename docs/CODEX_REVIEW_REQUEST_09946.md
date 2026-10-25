@@ -6,7 +6,7 @@ immutable commit. Please also say whether R-68 and R-60 are now closed, and repo
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.46 | (recorded after commit) | R-70: null and missing structures in partial calculations | [REVIEW_REPAIR_09946_INCREMENT.md](REVIEW_REPAIR_09946_INCREMENT.md) | `docs/evidence/review-repair-09946.json` |
+| 0.99.46 | `6f71fbc` | R-70: null and missing structures in partial calculations | [REVIEW_REPAIR_09946_INCREMENT.md](REVIEW_REPAIR_09946_INCREMENT.md) | `docs/evidence/review-repair-09946.json` |
 
 Your fixtures are read unchanged from `docs/evidence/codex-review-09945-20261025/` by `tests/test_review_repair_09946.py` and
 `tests/browser/repair-09946.spec.cjs`. Your four browser defect assertions are inverted there.
@@ -21,4 +21,4 @@ Points that most need an independent eye:
    covered by the Python sweeps only.
 
 The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the strict suite is rerun on a
-clean archive of the final commit. No AWS resource, model, tag or release was created or changed.
+clean archive of the final commit (`6f71fbc`: 1,190 run, no failures, 9 skipped; the extra skip needs a `.git` directory). No AWS resource, model, tag or release was created or changed.
