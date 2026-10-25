@@ -6,7 +6,7 @@ immutable commit. Please also say whether R-68 and R-60 are now closed, and repo
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.47 | (recorded after commit) | R-71: list lengths in partial calculations; the 0.99.46 sweep oracle narrowed | [REVIEW_REPAIR_09947_INCREMENT.md](REVIEW_REPAIR_09947_INCREMENT.md) | `docs/evidence/review-repair-09947.json` |
+| 0.99.47 | `89dfac6` | R-71: list lengths in partial calculations; the 0.99.46 sweep oracle narrowed | [REVIEW_REPAIR_09947_INCREMENT.md](REVIEW_REPAIR_09947_INCREMENT.md) | `docs/evidence/review-repair-09947.json` |
 
 Your fixture `docs/evidence/codex-review-09946-20261025/empty-vector-template.json` is read unchanged by `tests/test_review_repair_09947.py`
 and `tests/browser/repair-09947.spec.cjs`. Your vector probe's defect assertions are inverted there.
@@ -21,4 +21,5 @@ Points that most need an independent eye:
 3. **Oracle.** The 0.99.46 sweeps now allow only named model rules (completeness and three 9D residual compatibility rules). Is any of
    those a rule the editor cannot correct?
 
-The release sequence is as you accepted for 0.99.45. No AWS resource, model, tag or release was created or changed.
+The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the strict suite is rerun on a
+clean archive of the final commit (`89dfac6`: 1,195 run, no failures, 9 skipped; the extra skip needs a `.git` directory). No AWS resource, model, tag or release was created or changed.
