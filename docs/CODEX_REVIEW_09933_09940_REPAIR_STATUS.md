@@ -78,3 +78,16 @@ R-60 stayed partial, and item 3 was partial (now R-68). All three findings were 
 | R-68 | P2 | Malformed partial calculations give 500 or are stored (rest of item 3) | **Fixed** | 0.99.45: `partial.structure_error` before any read; Codex's matrix answers 422 with nothing stored; malformed stored templates listed as unusable |
 | R-69 | P2 | Committed validation record omits the final manifest | **Fixed** | 0.99.45: `--pending` generation and a freeze guard; freshness test passes on a clean archive |
 | R-60 | P1 | Templates (partial after R-67/R-68) | **Fixed (pending review)** | 0.99.45 with R-67 and R-68 |
+
+## Codex's closure review of 0.99.45 (25 October 2026)
+
+[Codex's review](CODEX_REVIEW_09945.md) of `f919e26` closed R-67 and R-69 and accepted the pending-manifest release check; R-68 and R-60
+remained partial through R-70. Repaired in [0.99.46](REVIEW_REPAIR_09946_INCREMENT.md); independent review pending.
+
+| ID | Pri | Issue (short) | Status | Increment / evidence |
+|---|---|---|---|---|
+| R-67 | P2 | Defaulted route block crashes Method | **Closed (Codex)** | 0.99.45 |
+| R-69 | P2 | Stale validation record | **Closed (Codex)** | 0.99.45 |
+| R-70 | P2 | Null or omitted required structures saved as consistent, fail at Start | **Fixed** | 0.99.46: null only for numbers and optional blocks; missing members by kind; multi-method blocks name their mode; null and omission sweeps judged by the model; browser starts every accepted variant |
+| R-68 | P2 | Malformed partial calculations | **Fixed (pending review)** | 0.99.45 and 0.99.46 (R-70) |
+| R-60 | P1 | Templates | **Fixed (pending review)** | 0.99.45 and 0.99.46 (R-70) |

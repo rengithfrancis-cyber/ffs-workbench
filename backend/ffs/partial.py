@@ -3,7 +3,14 @@ some inputs. `structure_error` checks it against CalculationRequest without aski
 of options (a dict), every list a list, every choice one of its options and every text a text; any number may be blank. `with_defaults`
 fills the non-numeric defaults (choices, texts, switches) of the route blocks that are present, as the model would, and never a number. The
 route match, the template saved and the template applied in the editor all read the calculation through these two, so they see the same
-route. Other blocks are kept exactly as entered (a kept step round-trips unchanged)."""
+route. Other blocks are kept exactly as entered (a kept step round-trips unchanged).
+
+0.99.46 (Codex R-70, EDR-H87): blank is a number's state, not every field's. Null is accepted only where the model allows null (an optional
+block or value) or for a number; a null list, block, text, switch or choice — including a null member of a list of blocks — is malformed.
+A member missing from a present block is: blank for a number; an empty text for a required text (visibly incomplete, editable); its model
+default for a collection or block with one (an empty review set, the 'unknown' declarations, the uniform residual), filled by
+`with_defaults` everywhere the calculation is read; and otherwise malformed (a required list, block or choice has no stated value and no
+default, so nothing is invented for it)."""
 import copy
 import types
 import typing
@@ -44,20 +51,33 @@ def _parts(a):
 
 def _error(value, a, path):
     """The first structural defect of `value` against annotation `a` ('' when none)."""
-    if value is None:
-        return ''                                       # blank: a number to be entered, or a block not used
-    kind, args, _ = _parts(a)
+    kind, args, optional = _parts(a)
     where = '.'.join(map(str, path)) or 'calculation'
+    if value is None:                                   # blank: a number to be entered, or an optional block or value not used
+        return '' if optional or kind in ('number', 'any') else f'{where} is empty (null) but must be {_NOUN.get(kind, "given")}'
     if kind == 'model':
         if not isinstance(value, dict):
             return f'{where} is not a set of options'
-        for k, v in value.items():
-            if k in args.model_fields:
-                e = _error(v, args.model_fields[k].annotation, path + [k])
+        for k, info in args.model_fields.items():
+            if k in value:
+                e = _error(value[k], info.annotation, path + [k])
                 if e:
                     return e
+            elif info.is_required():
+                kk = _parts(info.annotation)
+                if not kk[2] and kk[0] not in ('number', 'text', 'any'):
+                    return f'{where}.{k} is missing'
         return ''
     if kind == 'union':
+        tag, branches = _tagged(args)
+        if tag and isinstance(value, dict):
+            # 0.99.46 (R-70): a block that is one of several methods names its method (mode); every branch defaults its own, so a
+            # missing tag would otherwise pass as any of them
+            if value.get(tag) in (None, ''):
+                return f'{where}.{tag} is missing'
+            if not isinstance(value[tag], (str, int, float, bool)) or value[tag] not in branches:
+                return f'{where}.{tag} is not one of its options ({", ".join(map(str, branches))})'
+            return _error(value, branches[value[tag]], path)
         errors = [_error(value, x, path) for x in args]
         return '' if '' in errors else errors[0]
     if kind == 'list':
@@ -91,6 +111,32 @@ def _error(value, a, path):
     return ''
 
 
+def _tagged(args):
+    """(tag, {tag value: branch model}) for a union of blocks told apart by one choice field, else (None, {})."""
+    models = [_parts(x)[1] for x in args if _parts(x)[0] == 'model']
+    if len(models) < 2 or len(models) != len(args):
+        return None, {}
+    for tag in models[0].model_fields:
+        kinds = [_parts(m.model_fields[tag].annotation) if tag in m.model_fields else None for m in models]
+        if all(k and k[0] == 'choice' for k in kinds):
+            branches = {v: m for m, k in zip(models, kinds) for v in k[1]}
+            if len(branches) == sum(len(k[1]) for k in kinds):
+                return tag, branches
+    return None, {}
+
+
+_NOUN = {'model': 'a set of options', 'union': 'a set of options', 'list': 'a list', 'dict': 'a set of options', 'choice': 'one of its options',
+         'text': 'a text', 'switch': 'yes or no'}
+
+
+def _has_number(node):
+    if isinstance(node, dict):
+        return any(_has_number(v) for v in node.values())
+    if isinstance(node, (list, tuple)):
+        return any(_has_number(v) for v in node)
+    return isinstance(node, NUMBER) and not isinstance(node, bool)
+
+
 def structure_error(calc):
     """The first structural defect of a partial calculation, as a sentence ('' when it is well formed)."""
     from .models import CalculationRequest
@@ -104,33 +150,45 @@ def structure_error(calc):
     return f'The calculation is not well formed: {e}.' if e else ''
 
 
-def _fill(value, a):
+def _fill(value, a, route):
+    """Missing members of the present blocks: required texts as empty texts and collections or blocks with a model default as that default
+    (when it carries no number), everywhere; in a route block (`route`) also the choice, text and switch defaults. Never a number."""
     kind, args, _ = _parts(a)
     if kind == 'union' and isinstance(value, dict):
-        fits = [x for x in args if _parts(x)[0] == 'model' and not _error(value, x, [])]
-        kind, args = ('model', _parts(fits[0])[1]) if len(fits) == 1 else ('any', None)
+        tag, branches = _tagged(args)
+        fits = [branches[value[tag]]] if tag and isinstance(value.get(tag), str) and value[tag] in branches else \
+            [_parts(x)[1] for x in args if _parts(x)[0] == 'model' and not _error(value, x, [])]
+        kind, args = ('model', fits[0]) if len(fits) == 1 else ('any', None)
     if kind == 'model' and isinstance(value, dict):
         for k, info in args.model_fields.items():
             if k in value:
-                value[k] = _fill(value[k], info.annotation)
-            elif not info.is_required():
+                value[k] = _fill(value[k], info.annotation, route)
+            elif info.is_required():
+                if _parts(info.annotation)[0] == 'text' and not _parts(info.annotation)[2]:
+                    value[k] = ''
+            else:
                 default = info.get_default(call_default_factory=True)
-                if isinstance(default, (str, bool)):    # choices, texts and switches; never a number, list or block
+                if isinstance(default, BaseModel):
+                    default = default.model_dump(mode='json')
+                if isinstance(default, (dict, list, tuple)) and not _has_number(default):
+                    value[k] = copy.deepcopy(list(default) if isinstance(default, tuple) else default)
+                elif route and isinstance(default, (str, bool)):     # choices, texts and switches; never a number
                     value[k] = default
     elif kind == 'list' and isinstance(value, list) and args and (len(args) == 1 or args[-1] is Ellipsis):
-        value = [_fill(v, args[0]) for v in value]
+        value = [_fill(v, args[0], route) for v in value]
     elif kind == 'dict' and isinstance(value, dict) and args:
-        value = {k: _fill(v, args[1]) for k, v in value.items()}
+        value = {k: _fill(v, args[1], route) for k, v in value.items()}
     return value
 
 
 def with_defaults(calc):
-    """A copy of a well-formed partial calculation with the non-numeric defaults of its present route blocks (and tee junction) filled; no
-    block is added, no number is supplied and no other block is changed."""
+    """A copy of a well-formed partial calculation with the missing members of its present blocks filled (see _fill): the non-numeric
+    defaults of the route block and tee junction, and in every block the required texts and defaulted collections. No top-level block is
+    added and no number is supplied."""
     from .models import CalculationRequest
     from .solution_guide import ROUTE_BLOCKS
     calc = copy.deepcopy(calc)
-    for g in ROUTE_BLOCKS + ('tee_junction',):
-        if isinstance(calc.get(g), dict):
-            calc[g] = _fill(calc[g], CalculationRequest.model_fields[g].annotation)
+    for g, v in calc.items():
+        if g in CalculationRequest.model_fields and isinstance(v, (dict, list)):
+            calc[g] = _fill(v, CalculationRequest.model_fields[g].annotation, g in ROUTE_BLOCKS + ('tee_junction',))
     return calc

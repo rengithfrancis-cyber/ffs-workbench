@@ -71,6 +71,10 @@ class R67DefaultedTemplateTests(unittest.TestCase):
         for g in ROUTE_BLOCKS:
             calc = {**copy.deepcopy(base), 'circumferential': None, g: {}}
             with self.subTest(block=g):
+                if g == 'arbitrary':        # 0.99.46 (R-70): its family is a required choice with no default; an empty block states none
+                    with self.assertRaisesRegex(ValueError, 'arbitrary.family is missing'):
+                        entered_route_of(calc)
+                    continue
                 self.assertEqual(entered_route_of(calc), entered_route_of(with_defaults(calc)))
 
 
