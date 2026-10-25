@@ -1,0 +1,26 @@
+[
+  {
+    "calc": {
+      "example_id": []
+    },
+    "error_type": "TypeError",
+    "error": "unhashable type: 'list'"
+  },
+  {
+    "calc": {
+      "example_id": "new-pressure",
+      "inputs": 5,
+      "plate": {}
+    },
+    "error_type": "AttributeError",
+    "error": "'int' object has no attribute 'get'"
+  },
+  {
+    "calc": {
+      "example_id": "sample-9-5",
+      "coefficients": 5
+    },
+    "error_type": "AttributeError",
+    "error": "'int' object has no attribute 'get'"
+  }
+]

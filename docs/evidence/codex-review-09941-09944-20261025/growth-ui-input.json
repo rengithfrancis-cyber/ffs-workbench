@@ -1,0 +1,497 @@
+{
+  "baseline": "b3ae7d5",
+  "converted_laws": {
+    "paris": {
+      "us": {
+        "law": "paris",
+        "c": 3.7e-11,
+        "n": 2.73
+      },
+      "si": {
+        "law": "paris",
+        "c": 7.26575240263857e-10,
+        "n": 2.73
+      },
+      "back": {
+        "c": 3.7e-11,
+        "n": 2.73
+      }
+    },
+    "paris_threshold": {
+      "us": {
+        "law": "paris_threshold",
+        "c": 3.7e-11,
+        "n": 2.73,
+        "threshold": 1.25
+      },
+      "si": {
+        "law": "paris_threshold",
+        "c": 7.26575240263857e-10,
+        "n": 2.73,
+        "threshold": 1.3735543676359434
+      },
+      "back": {
+        "c": 3.7e-11,
+        "n": 2.73,
+        "threshold": 1.25
+      }
+    },
+    "modified_paris": {
+      "us": {
+        "law": "modified_paris",
+        "c": 3.7e-11,
+        "n": 2.73,
+        "threshold": 1.25
+      },
+      "si": {
+        "law": "modified_paris",
+        "c": 7.26575240263857e-10,
+        "n": 2.73,
+        "threshold": 1.3735543676359434
+      },
+      "back": {
+        "c": 3.7e-11,
+        "n": 2.73,
+        "threshold": 1.25
+      }
+    },
+    "walker": {
+      "us": {
+        "law": "walker",
+        "c": 3.7e-11,
+        "n": 2.73,
+        "threshold": 1.25,
+        "walker_m": 0.64
+      },
+      "si": {
+        "law": "walker",
+        "c": 7.26575240263857e-10,
+        "n": 2.73,
+        "threshold": 1.3735543676359434,
+        "walker_m": 0.64
+      },
+      "back": {
+        "c": 3.7e-11,
+        "n": 2.73,
+        "threshold": 1.25,
+        "walker_m": 0.64
+      }
+    },
+    "paris_temperature": {
+      "us": {
+        "law": "paris_temperature",
+        "c": 3.7e-11,
+        "n": 2.73,
+        "threshold": 1.25,
+        "modulus_ratio": 1.37
+      },
+      "si": {
+        "law": "paris_temperature",
+        "c": 7.26575240263857e-10,
+        "n": 2.73,
+        "threshold": 1.3735543676359434,
+        "modulus_ratio": 1.37
+      },
+      "back": {
+        "c": 3.7e-11,
+        "n": 2.73,
+        "threshold": 1.25,
+        "modulus_ratio": 1.37
+      }
+    },
+    "modified_paris_temperature": {
+      "us": {
+        "law": "modified_paris_temperature",
+        "c": 3.7e-11,
+        "n": 2.73,
+        "threshold": 1.25,
+        "modulus_ratio": 1.18
+      },
+      "si": {
+        "law": "modified_paris_temperature",
+        "c": 7.26575240263857e-10,
+        "n": 2.73,
+        "threshold": 1.3735543676359434,
+        "modulus_ratio": 1.18
+      },
+      "back": {
+        "c": 3.7e-11,
+        "n": 2.73,
+        "threshold": 1.25,
+        "modulus_ratio": 1.18
+      }
+    },
+    "bilinear": {
+      "us": {
+        "law": "bilinear",
+        "c1": 5.1e-12,
+        "n1": 3.17,
+        "c2": 1.2e-9,
+        "n2": 2.11,
+        "threshold": 1.25,
+        "transition_1": 7.5
+      },
+      "si": {
+        "law": "bilinear",
+        "c1": 9.608094725347394e-11,
+        "n1": 3.17,
+        "c2": 2.4982755503360536e-8,
+        "n2": 2.11,
+        "threshold": 1.3735543676359434,
+        "transition_1": 8.24132620581566
+      },
+      "back": {
+        "c1": 5.099999999999999e-12,
+        "n1": 3.17,
+        "c2": 1.2e-9,
+        "n2": 2.11,
+        "threshold": 1.25,
+        "transition_1": 7.499999999999999
+      }
+    },
+    "trilinear": {
+      "us": {
+        "law": "trilinear",
+        "c1": 5.1e-12,
+        "n1": 3.17,
+        "c2": 1.2e-9,
+        "n2": 2.11,
+        "c3": 9.1e-14,
+        "n3": 4.8,
+        "threshold": 1.25,
+        "transition_1": 7.5,
+        "transition_2": 23.3
+      },
+      "si": {
+        "law": "trilinear",
+        "c1": 9.608094725347394e-11,
+        "n1": 3.17,
+        "c2": 2.4982755503360536e-8,
+        "n2": 2.11,
+        "c3": 1.4702225213834602e-12,
+        "n3": 4.8,
+        "threshold": 1.3735543676359434,
+        "transition_1": 8.24132620581566,
+        "transition_2": 25.60305341273399
+      },
+      "back": {
+        "c1": 5.099999999999999e-12,
+        "n1": 3.17,
+        "c2": 1.2e-9,
+        "n2": 2.11,
+        "c3": 9.1e-14,
+        "n3": 4.8,
+        "threshold": 1.25,
+        "transition_1": 7.499999999999999,
+        "transition_2": 23.3
+      }
+    },
+    "modified_forman": {
+      "us": {
+        "law": "modified_forman",
+        "c": 3.7e-11,
+        "n": 2.73,
+        "threshold": 1.25,
+        "k_ic": 90,
+        "forman_m": -0.4,
+        "p": 0.27,
+        "q": 0.91
+      },
+      "si": {
+        "law": "modified_forman",
+        "c": 7.26575240263857e-10,
+        "n": 2.73,
+        "threshold": 1.3735543676359434,
+        "k_ic": 98.89591446978794,
+        "forman_m": -0.4,
+        "p": 0.27,
+        "q": 0.91
+      },
+      "back": {
+        "c": 3.7e-11,
+        "n": 2.73,
+        "threshold": 1.25,
+        "k_ic": 90,
+        "forman_m": -0.4,
+        "p": 0.27,
+        "q": 0.91
+      }
+    },
+    "nasgro": {
+      "us": {
+        "law": "nasgro",
+        "c": 3.7e-11,
+        "n": 2.73,
+        "threshold": 1.25,
+        "k_ic": 90,
+        "closure_f": 0.36,
+        "p": 0.71,
+        "q": 0.83
+      },
+      "si": {
+        "law": "nasgro",
+        "c": 7.26575240263857e-10,
+        "n": 2.73,
+        "threshold": 1.3735543676359434,
+        "k_ic": 98.89591446978794,
+        "closure_f": 0.36,
+        "p": 0.71,
+        "q": 0.83
+      },
+      "back": {
+        "c": 3.7e-11,
+        "n": 2.73,
+        "threshold": 1.25,
+        "k_ic": 90,
+        "closure_f": 0.36,
+        "p": 0.71,
+        "q": 0.83
+      }
+    },
+    "collipriest": {
+      "us": {
+        "law": "collipriest",
+        "c": 3.7e-11,
+        "n": 2.73,
+        "threshold": 1.25,
+        "k_ic": 90,
+        "collipriest_a": 1.13
+      },
+      "si": {
+        "law": "collipriest",
+        "c": 7.26575240263857e-10,
+        "n": 2.73,
+        "threshold": 1.3735543676359434,
+        "k_ic": 98.89591446978794,
+        "collipriest_a": 1.13
+      },
+      "back": {
+        "c": 3.7e-11,
+        "n": 2.73,
+        "threshold": 1.25,
+        "k_ic": 90,
+        "collipriest_a": 1.13
+      }
+    },
+    "pipeline_crude": {
+      "us": {
+        "law": "pipeline_crude",
+        "crude": "sour",
+        "h2s_ppm": 23.7
+      },
+      "si": {
+        "law": "pipeline_crude",
+        "crude": "sour",
+        "h2s_ppm": 23.7
+      },
+      "back": {
+        "crude": "sour",
+        "h2s_ppm": 23.7
+      }
+    },
+    "b31_12_hydrogen": {
+      "us": {
+        "law": "b31_12_hydrogen"
+      },
+      "si": {
+        "law": "b31_12_hydrogen"
+      },
+      "back": {}
+    }
+  },
+  "old_life_request": {
+    "example_id": "sample-9-5",
+    "inputs": {
+      "unit_system": "US",
+      "inside_radius": 60,
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 1.6,
+      "pressure": 275,
+      "primary_stress": [
+        16500,
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual_stress": 29520,
+      "yield_strength": 38000,
+      "toughness": 53523.1,
+      "temperature": 50
+    },
+    "coefficients": {
+      "mode": "table_9b"
+    },
+    "fad": {
+      "interaction_mode": "table_9_3"
+    },
+    "remaining_life": {
+      "mechanism": "fatigue",
+      "growth": {
+        "preset": "custom",
+        "target_cycles": 100000000,
+        "annex_law": {
+          "law": "paris_temperature",
+          "c": 1e-10,
+          "n": 3,
+          "threshold": 5,
+          "modulus_ratio": 1
+        }
+      },
+      "data_basis": "probe",
+      "environment": "air"
+    }
+  },
+  "actual_handler_after": {
+    "inputs": {
+      "unit_system": "SI",
+      "inside_radius": 1524,
+      "thickness": 25.4,
+      "depth": 5.08,
+      "half_length": 40.64,
+      "pressure": 1.8960582556212993,
+      "primary_stress": [
+        113.76349533727796,
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual_stress": 203.53323529433,
+      "yield_strength": 262.0007771403977,
+      "toughness": 58.81351021953229,
+      "temperature": 10
+    },
+    "material": {
+      "mode": "supplied"
+    },
+    "profiles": {
+      "residual": {
+        "mode": "uniform"
+      },
+      "secondary": {
+        "mode": "none"
+      }
+    },
+    "applicability": {
+      "declarations": {}
+    },
+    "remainingLife": {
+      "preset": "custom",
+      "target_cycles": 100000000,
+      "annex_law": {
+        "law": "paris_temperature",
+        "c": 1e-10,
+        "n": 3,
+        "threshold": 5,
+        "modulus_ratio": 1
+      },
+      "annex": {
+        "law": "paris_temperature",
+        "c": 1.914371380335531e-9,
+        "n": 3,
+        "threshold": 5.494217470543774,
+        "modulus_ratio": 1
+      }
+    },
+    "growthForm": {
+      "annex": {
+        "law": "paris_temperature",
+        "c": 1.914371380335531e-9,
+        "n": 3,
+        "threshold": 5.494217470543774,
+        "modulus_ratio": 1
+      }
+    },
+    "sphere": {
+      "shape": "through_wall",
+      "loading": "membrane_bending",
+      "membrane_stress": 131.00038857019885,
+      "bending_stress": 6.894757293168361,
+      "linear_stress": [
+        137.89514586336722,
+        -13.789514586336722
+      ],
+      "stress_source": "probe",
+      "stress": []
+    },
+    "characterizationPreview": null,
+    "multipleFlawResult": null
+  },
+  "parse_cases": {
+    "": {
+      "value": null,
+      "error": null
+    },
+    " ": {
+      "value": null,
+      "error": null
+    },
+    "100000,0,0,0,0": {
+      "value": [
+        100000,
+        0,
+        0,
+        0,
+        0
+      ],
+      "error": null
+    },
+    "100000,0,0,0,typo": {
+      "value": null,
+      "error": "\"typo\" is not a finite number."
+    },
+    "100000,0,0,0": {
+      "value": null,
+      "error": "Enter five comma-separated coefficients σ0, σ1, σ2, σ3, σ4 (4 entered), or leave it blank to use the base case."
+    },
+    "1,2,,4,5": {
+      "value": null,
+      "error": "σ2 is empty: enter all five coefficients (0 for a term that is absent)."
+    },
+    "1,2,3,4,5,6": {
+      "value": null,
+      "error": "Enter five comma-separated coefficients σ0, σ1, σ2, σ3, σ4 (6 entered), or leave it blank to use the base case."
+    },
+    "1,2,3,4,Infinity": {
+      "value": null,
+      "error": "\"Infinity\" is not a finite number."
+    },
+    "1,2,3,4,NaN": {
+      "value": null,
+      "error": "\"NaN\" is not a finite number."
+    },
+    "1,2,3,4,1e309": {
+      "value": null,
+      "error": "\"1e309\" is not a finite number."
+    },
+    "-1.2e-3,2.3e2,0,0,0": {
+      "value": [
+        -0.0012,
+        230,
+        0,
+        0,
+        0
+      ],
+      "error": null
+    }
+  },
+  "invalid_case": {
+    "payload": {
+      "basis": "closure review",
+      "cases": [
+        {
+          "label": "5x intended",
+          "pressure": null,
+          "temperature": null,
+          "residual_stress": null,
+          "primary_stress": "100000,0,0,0,typo",
+          "secondary_coefficients": null,
+          "note": ""
+        }
+      ]
+    },
+    "error": "Load case “5x intended” primary stress: \"typo\" is not a finite number. Correct it before running or saving."
+  }
+}

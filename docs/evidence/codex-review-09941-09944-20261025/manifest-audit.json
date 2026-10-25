@@ -1,0 +1,136 @@
+[
+  {
+    "version": "09943",
+    "commit": "22b4419",
+    "sources": 961,
+    "mismatches": [],
+    "logs": {
+      "python": {
+        "sha256": "770abb27d058d8fcf8902c8d22163a13c6ed8814e7dbd9c9c58f9911eb9f1a85",
+        "tail": [
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "exit 0"
+        ]
+      },
+      "javascript": {
+        "sha256": "ea5a9814e6146db25ed99f94931dc542444800c4c91a6a910c4df5f86cde868e",
+        "tail": [
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 678.981833",
+          "exit 0"
+        ]
+      },
+      "frontend_api_contracts": {
+        "sha256": "98b7075e85442a7a38ed0e7516c609d08966ac579642d8a301153a5da7fe41a0",
+        "tail": [
+          "    \"full pressure manual A1 and paired Pb survive helper/API\",",
+          "    \"full pressure study archive/report retain mode and calculation evidence\"",
+          "  ],",
+          "  \"engine_version\": \"0.68.0\"",
+          "}"
+        ]
+      },
+      "browser": {
+        "sha256": "261fb59ab7c752996c7823f7654e6128ea2f93ba8c1538bd654f4c62a27bc3be",
+        "tail": [
+          "To open last HTML report run:",
+          "\u001b[36m\u001b[39m",
+          "\u001b[36m  npx playwright show-report\u001b[39m",
+          "\u001b[36m\u001b[39m",
+          "exit 0"
+        ]
+      },
+      "python_postgres_local": {
+        "sha256": "cebde3c6bfe53a081a49ef908a9c38830831f3ce7b02a616318a13125bdb12d4",
+        "tail": [
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "exit 0"
+        ],
+        "matches": true
+      }
+    },
+    "browser_stats": {
+      "startTime": "2026-10-25T01:05:49.737Z",
+      "duration": 481106.582,
+      "expected": 224,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  {
+    "version": "09944",
+    "commit": "cce96d5",
+    "sources": 966,
+    "mismatches": [],
+    "logs": {
+      "python": {
+        "sha256": "7fa0e74d363855e7fcd02202ace8e84238c55d24b0ddf7a212ac0af2aed62537",
+        "tail": [
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "exit 0"
+        ]
+      },
+      "javascript": {
+        "sha256": "25ef29cba4f9f8822d5f74cefbac993e8a715480fd1a2212ea8c7a1a687b1cbb",
+        "tail": [
+          "# fail 0",
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 668.314583"
+        ]
+      },
+      "frontend_api_contracts": {
+        "sha256": "84e90d772708483fd6c17e320e054324da8d2d1be0903c811c54c26d90f56e3a",
+        "tail": [
+          "    \"full pressure manual A1 and paired Pb survive helper/API\",",
+          "    \"full pressure study archive/report retain mode and calculation evidence\"",
+          "  ],",
+          "  \"engine_version\": \"0.68.1\"",
+          "}"
+        ]
+      },
+      "browser": {
+        "sha256": "41d5986595361fc4e632cf3061c974d99b025ecd4150e3f19bd5e53e0e460f5e",
+        "tail": [
+          "",
+          "To open last HTML report run:",
+          "\u001b[36m\u001b[39m",
+          "\u001b[36m  npx playwright show-report\u001b[39m",
+          "\u001b[36m\u001b[39m"
+        ]
+      },
+      "python_postgres_local": {
+        "sha256": "8285c5bad4ff3c50bac5fbae17ec9ed6bd4043fe1a17b394373128b595561285",
+        "tail": [
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "exit 0"
+        ],
+        "matches": true
+      }
+    },
+    "browser_stats": {
+      "startTime": "2026-10-25T06:13:34.761Z",
+      "duration": 484341.556,
+      "expected": 226,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  }
+]

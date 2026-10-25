@@ -1,0 +1,14 @@
+{
+  "manual": {
+    "endpoint_kr": [
+      1.1566028993134727,
+      0.9083252364939506
+    ],
+    "status": "outside_envelope",
+    "front_complete": false
+  },
+  "table": {
+    "status": "outside_envelope",
+    "front_complete": true
+  }
+}

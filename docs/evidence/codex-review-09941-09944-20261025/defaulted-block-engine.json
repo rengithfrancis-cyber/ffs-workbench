@@ -1,0 +1,16 @@
+{
+  "defaults": {
+    "shape": "semi_elliptical",
+    "surface": "inside",
+    "loading": "pressure",
+    "axial_force": 0.0,
+    "moment": 0.0,
+    "moment_x": 0.0,
+    "moment_y": 0.0,
+    "axial_stress": null,
+    "polynomial_includes_axial": true,
+    "stress_source": ""
+  },
+  "method": "KCSCCE1",
+  "status": "within_envelope"
+}

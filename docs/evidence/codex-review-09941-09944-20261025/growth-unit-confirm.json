@@ -1,0 +1,6958 @@
+{
+  "baseline": "cce96d5",
+  "rate_matrix": [
+    {
+      "law": "paris",
+      "r": 0,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 5.5768612030697674e-12,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 1.416522745579721e-10,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "paris",
+      "r": 0,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 6.80402748960597e-11,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 1.7282229823599162e-09,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999999
+    },
+    {
+      "law": "paris",
+      "r": 0,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 6.805513592042875e-11,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 1.7286004523788901e-09,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris",
+      "r": 0,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 1.9841322117549017e-09,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 5.039695817857451e-08,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "paris",
+      "r": 0,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 9.059807564813194e-09,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 2.301191121462551e-07,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999999
+    },
+    {
+      "law": "paris",
+      "r": 0,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 9.060137345611993e-09,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 2.3012748857854463e-07,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris",
+      "r": 0,
+      "dk_US": 17,
+      "us": {
+        "rate": 8.459160778523408e-08,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 2.1486268377449463e-06,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "paris",
+      "r": 0,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 2.0002458980645627e-07,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 5.08062458108399e-06,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "paris",
+      "r": 0,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 2.0002693345090872e-07,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 5.080684109653081e-06,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris",
+      "r": 0.23,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 5.5768612030697674e-12,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 1.416522745579721e-10,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "paris",
+      "r": 0.23,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 6.80402748960597e-11,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 1.7282229823599162e-09,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999999
+    },
+    {
+      "law": "paris",
+      "r": 0.23,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 6.805513592042875e-11,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 1.7286004523788901e-09,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris",
+      "r": 0.23,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 1.9841322117549017e-09,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 5.039695817857451e-08,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "paris",
+      "r": 0.23,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 9.059807564813194e-09,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 2.301191121462551e-07,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999999
+    },
+    {
+      "law": "paris",
+      "r": 0.23,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 9.060137345611993e-09,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 2.3012748857854463e-07,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris",
+      "r": 0.23,
+      "dk_US": 17,
+      "us": {
+        "rate": 8.459160778523408e-08,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 2.1486268377449463e-06,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "paris",
+      "r": 0.23,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 2.0002458980645627e-07,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 5.08062458108399e-06,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "paris",
+      "r": 0.23,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 2.0002693345090872e-07,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 5.080684109653081e-06,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris",
+      "r": 0.72,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 5.5768612030697674e-12,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 1.416522745579721e-10,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "paris",
+      "r": 0.72,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 6.80402748960597e-11,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 1.7282229823599162e-09,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999999
+    },
+    {
+      "law": "paris",
+      "r": 0.72,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 6.805513592042875e-11,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 1.7286004523788901e-09,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris",
+      "r": 0.72,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 1.9841322117549017e-09,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 5.039695817857451e-08,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "paris",
+      "r": 0.72,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 9.059807564813194e-09,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 2.301191121462551e-07,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999999
+    },
+    {
+      "law": "paris",
+      "r": 0.72,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 9.060137345611993e-09,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 2.3012748857854463e-07,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris",
+      "r": 0.72,
+      "dk_US": 17,
+      "us": {
+        "rate": 8.459160778523408e-08,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 2.1486268377449463e-06,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "paris",
+      "r": 0.72,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 2.0002458980645627e-07,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 5.08062458108399e-06,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "paris",
+      "r": 0.72,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 2.0002693345090872e-07,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "si": {
+        "rate": 5.080684109653081e-06,
+        "stage": null,
+        "equations": [
+          "9F.134"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.136"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.136"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.136"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.136"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 6.805513592042875e-11,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 1.7286004523788901e-09,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 1.9841322117549017e-09,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 5.039695817857451e-08,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 9.059807564813194e-09,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 2.301191121462551e-07,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999999
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 9.060137345611993e-09,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 2.3012748857854463e-07,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0,
+      "dk_US": 17,
+      "us": {
+        "rate": 8.459160778523408e-08,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 2.1486268377449463e-06,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 2.0002458980645627e-07,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 5.08062458108399e-06,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 2.0002693345090872e-07,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 5.080684109653081e-06,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0.23,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.136"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.136"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0.23,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.136"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.136"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0.23,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 6.805513592042875e-11,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 1.7286004523788901e-09,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0.23,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 1.9841322117549017e-09,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 5.039695817857451e-08,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0.23,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 9.059807564813194e-09,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 2.301191121462551e-07,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999999
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0.23,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 9.060137345611993e-09,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 2.3012748857854463e-07,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0.23,
+      "dk_US": 17,
+      "us": {
+        "rate": 8.459160778523408e-08,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 2.1486268377449463e-06,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0.23,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 2.0002458980645627e-07,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 5.08062458108399e-06,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0.23,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 2.0002693345090872e-07,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 5.080684109653081e-06,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0.72,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.136"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.136"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0.72,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.136"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.136"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0.72,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 6.805513592042875e-11,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 1.7286004523788901e-09,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0.72,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 1.9841322117549017e-09,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 5.039695817857451e-08,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0.72,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 9.059807564813194e-09,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 2.301191121462551e-07,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999999
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0.72,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 9.060137345611993e-09,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 2.3012748857854463e-07,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0.72,
+      "dk_US": 17,
+      "us": {
+        "rate": 8.459160778523408e-08,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 2.1486268377449463e-06,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0.72,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 2.0002458980645627e-07,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 5.08062458108399e-06,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "paris_threshold",
+      "r": 0.72,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 2.0002693345090872e-07,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "si": {
+        "rate": 5.080684109653081e-06,
+        "stage": null,
+        "equations": [
+          "9F.135"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "modified_paris",
+      "r": 0,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.141"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.141"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "modified_paris",
+      "r": 0,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.141"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.141"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "modified_paris",
+      "r": 0,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 1.4861024369041022e-14,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 3.774700189739165e-13,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000007274
+    },
+    {
+      "law": "modified_paris",
+      "r": 0,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 1.916091936858842e-09,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 4.866873519621459e-08,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "modified_paris",
+      "r": 0,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 8.991767289917134e-09,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 2.2839088916389518e-07,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "modified_paris",
+      "r": 0,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 8.992097070715933e-09,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 2.283992655961847e-07,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "modified_paris",
+      "r": 0,
+      "dk_US": 17,
+      "us": {
+        "rate": 8.452356751033801e-08,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 2.1468986147625863e-06,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "modified_paris",
+      "r": 0,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 1.999565495315602e-07,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 5.07889635810163e-06,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "modified_paris",
+      "r": 0,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 1.9995889317601263e-07,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 5.078955886670722e-06,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "modified_paris",
+      "r": 0.23,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.141"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.141"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "modified_paris",
+      "r": 0.23,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.141"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.141"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "modified_paris",
+      "r": 0.23,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 1.4861024369041022e-14,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 3.774700189739165e-13,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000007274
+    },
+    {
+      "law": "modified_paris",
+      "r": 0.23,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 1.916091936858842e-09,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 4.866873519621459e-08,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "modified_paris",
+      "r": 0.23,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 8.991767289917134e-09,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 2.2839088916389518e-07,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "modified_paris",
+      "r": 0.23,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 8.992097070715933e-09,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 2.283992655961847e-07,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "modified_paris",
+      "r": 0.23,
+      "dk_US": 17,
+      "us": {
+        "rate": 8.452356751033801e-08,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 2.1468986147625863e-06,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "modified_paris",
+      "r": 0.23,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 1.999565495315602e-07,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 5.07889635810163e-06,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "modified_paris",
+      "r": 0.23,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 1.9995889317601263e-07,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 5.078955886670722e-06,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "modified_paris",
+      "r": 0.72,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.141"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.141"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "modified_paris",
+      "r": 0.72,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.141"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.141"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "modified_paris",
+      "r": 0.72,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 1.4861024369041022e-14,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 3.774700189739165e-13,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000007274
+    },
+    {
+      "law": "modified_paris",
+      "r": 0.72,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 1.916091936858842e-09,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 4.866873519621459e-08,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "modified_paris",
+      "r": 0.72,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 8.991767289917134e-09,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 2.2839088916389518e-07,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "modified_paris",
+      "r": 0.72,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 8.992097070715933e-09,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 2.283992655961847e-07,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "modified_paris",
+      "r": 0.72,
+      "dk_US": 17,
+      "us": {
+        "rate": 8.452356751033801e-08,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 2.1468986147625863e-06,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "modified_paris",
+      "r": 0.72,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 1.999565495315602e-07,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 5.07889635810163e-06,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "modified_paris",
+      "r": 0.72,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 1.9995889317601263e-07,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "si": {
+        "rate": 5.078955886670722e-06,
+        "stage": null,
+        "equations": [
+          "9F.140"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "walker",
+      "r": 0,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.144"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.144"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "walker",
+      "r": 0,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.144"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.144"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "walker",
+      "r": 0,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 6.805513592042875e-11,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 1.7286004523788901e-09,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "walker",
+      "r": 0,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 1.9841322117549017e-09,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 5.039695817857451e-08,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "walker",
+      "r": 0,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 9.059807564813194e-09,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 2.301191121462551e-07,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999999
+    },
+    {
+      "law": "walker",
+      "r": 0,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 9.060137345611993e-09,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 2.3012748857854463e-07,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "walker",
+      "r": 0,
+      "dk_US": 17,
+      "us": {
+        "rate": 8.459160778523408e-08,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 2.1486268377449463e-06,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "walker",
+      "r": 0,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 2.0002458980645627e-07,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 5.08062458108399e-06,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "walker",
+      "r": 0,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 2.0002693345090872e-07,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 5.080684109653081e-06,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "walker",
+      "r": 0.23,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.144"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.144"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "walker",
+      "r": 0.23,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.144"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.144"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "walker",
+      "r": 0.23,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 1.0744453005353056e-10,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 2.7290910633596763e-09,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "walker",
+      "r": 0.23,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 3.1325211561598562e-09,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 7.956603736646036e-08,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "walker",
+      "r": 0.23,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 1.4303501903440799e-08,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 3.6330894834739625e-07,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "walker",
+      "r": 0.23,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 1.4304022556914902e-08,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 3.633221729456385e-07,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "walker",
+      "r": 0.23,
+      "dk_US": 17,
+      "us": {
+        "rate": 1.3355208864153858e-07,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 3.392223051495079e-06,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999999
+    },
+    {
+      "law": "walker",
+      "r": 0.23,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 3.1579612266197226e-07,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 8.021221515614098e-06,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "walker",
+      "r": 0.23,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 3.1579982277620183e-07,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 8.021315498515524e-06,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999998
+    },
+    {
+      "law": "walker",
+      "r": 0.72,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.144"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.144"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "walker",
+      "r": 0.72,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.144"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.144"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "walker",
+      "r": 0.72,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 6.291966379370695e-10,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 1.5981594603601564e-08,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "walker",
+      "r": 0.72,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 1.8344086746347662e-08,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 4.659398033572308e-07,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "walker",
+      "r": 0.72,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 8.376150283209044e-08,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 2.127542171935096e-06,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999996
+    },
+    {
+      "law": "walker",
+      "r": 0.72,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 8.376455178595779e-08,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 2.1276196153633287e-06,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "walker",
+      "r": 0.72,
+      "dk_US": 17,
+      "us": {
+        "rate": 7.820828582047331e-07,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 1.986490459840023e-05,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "walker",
+      "r": 0.72,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 1.8493064147005062e-06,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 4.6972382933392864e-05,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "walker",
+      "r": 0.72,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 1.8493280826200546e-06,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "si": {
+        "rate": 4.6972933298549396e-05,
+        "stage": null,
+        "equations": [
+          "9F.144",
+          "9F.145",
+          "9F.146",
+          "9F.147",
+          "9F.148"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.138",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.138",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.138",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.138",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 1.6073411155471342e-10,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 4.0826464334897205e-09,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 4.686166943173794e-09,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 1.1902864035661436e-07,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 2.1397652066841192e-08,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 5.435003624977661e-07,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999998
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 2.1398430950359474e-08,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 5.435201461391307e-07,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0,
+      "dk_US": 17,
+      "us": {
+        "rate": 1.997903132284086e-07,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 5.0746739560015796e-06,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 4.724224600657323e-07,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 1.1999530485669601e-05,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 4.7242799533656476e-07,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 1.1999671081548748e-05,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0.23,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.138",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.138",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0.23,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.138",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.138",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0.23,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 1.6073411155471342e-10,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 4.0826464334897205e-09,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0.23,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 4.686166943173794e-09,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 1.1902864035661436e-07,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0.23,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 2.1397652066841192e-08,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 5.435003624977661e-07,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999998
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0.23,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 2.1398430950359474e-08,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 5.435201461391307e-07,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0.23,
+      "dk_US": 17,
+      "us": {
+        "rate": 1.997903132284086e-07,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 5.0746739560015796e-06,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0.23,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 4.724224600657323e-07,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 1.1999530485669601e-05,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0.23,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 4.7242799533656476e-07,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 1.1999671081548748e-05,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0.72,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.138",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.138",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0.72,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.138",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.138",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0.72,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 1.6073411155471342e-10,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 4.0826464334897205e-09,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0.72,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 4.686166943173794e-09,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 1.1902864035661436e-07,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0.72,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 2.1397652066841192e-08,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 5.435003624977661e-07,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999998
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0.72,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 2.1398430950359474e-08,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 5.435201461391307e-07,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0.72,
+      "dk_US": 17,
+      "us": {
+        "rate": 1.997903132284086e-07,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 5.0746739560015796e-06,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0.72,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 4.724224600657323e-07,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 1.1999530485669601e-05,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "paris_temperature",
+      "r": 0.72,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 4.7242799533656476e-07,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 1.1999671081548748e-05,
+        "stage": null,
+        "equations": [
+          "9F.137",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.143",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.143",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.143",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.143",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 3.8889532766095414e-11,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 9.877941322588238e-10,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 3.049474265480476e-09,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 7.745664634320408e-08,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 1.4166939455279014e-08,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 3.5984026216408677e-07,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999996
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 1.416745761451724e-08,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 3.59853423408738e-07,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0,
+      "dk_US": 17,
+      "us": {
+        "rate": 1.3284425543903125e-07,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 3.3742440881513954e-06,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 3.1421523352112954e-07,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 7.98106693143669e-06,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 3.1421891590963906e-07,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 7.981160464104832e-06,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0.23,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.143",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.143",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0.23,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.143",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.143",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0.23,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 3.8889532766095414e-11,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 9.877941322588238e-10,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0.23,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 3.049474265480476e-09,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 7.745664634320408e-08,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0.23,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 1.4166939455279014e-08,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 3.5984026216408677e-07,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999996
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0.23,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 1.416745761451724e-08,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 3.59853423408738e-07,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0.23,
+      "dk_US": 17,
+      "us": {
+        "rate": 1.3284425543903125e-07,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 3.3742440881513954e-06,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0.23,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 3.1421523352112954e-07,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 7.98106693143669e-06,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0.23,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 3.1421891590963906e-07,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 7.981160464104832e-06,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0.72,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.143",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.143",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0.72,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.143",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.143",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0.72,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 3.8889532766095414e-11,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 9.877941322588238e-10,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0.72,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 3.049474265480476e-09,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 7.745664634320408e-08,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0.72,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 1.4166939455279014e-08,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 3.5984026216408677e-07,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999996
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0.72,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 1.416745761451724e-08,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 3.59853423408738e-07,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0.72,
+      "dk_US": 17,
+      "us": {
+        "rate": 1.3284425543903125e-07,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 3.3742440881513954e-06,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0.72,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 3.1421523352112954e-07,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 7.98106693143669e-06,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "modified_paris_temperature",
+      "r": 0.72,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 3.1421891590963906e-07,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "si": {
+        "rate": 7.981160464104832e-06,
+        "stage": null,
+        "equations": [
+          "9F.142",
+          "9F.139"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "bilinear",
+      "r": 0,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "bilinear",
+      "r": 0,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "bilinear",
+      "r": 0,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 1.0348682192955986e-11,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 2.6285652770108197e-10,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999998
+    },
+    {
+      "law": "bilinear",
+      "r": 0,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 5.195952596543446e-10,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 1.3197719595220352e-08,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "bilinear",
+      "r": 0,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 8.424817692602691e-08,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 2.1399036939210833e-06,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "bilinear",
+      "r": 0,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 8.425054712561045e-08,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 2.1399638969905057e-06,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "bilinear",
+      "r": 0,
+      "dk_US": 17,
+      "us": {
+        "rate": 4.736182951343227e-07,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 1.2029904696411796e-05,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "bilinear",
+      "r": 0,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 9.210903649814393e-07,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 2.339569527052856e-05,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "bilinear",
+      "r": 0,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 9.210987062059007e-07,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 2.3395907137629874e-05,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999999
+    },
+    {
+      "law": "bilinear",
+      "r": 0.23,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "bilinear",
+      "r": 0.23,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "bilinear",
+      "r": 0.23,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 1.0348682192955986e-11,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 2.6285652770108197e-10,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999998
+    },
+    {
+      "law": "bilinear",
+      "r": 0.23,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 5.195952596543446e-10,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 1.3197719595220352e-08,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "bilinear",
+      "r": 0.23,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 8.424817692602691e-08,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 2.1399036939210833e-06,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "bilinear",
+      "r": 0.23,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 8.425054712561045e-08,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 2.1399638969905057e-06,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "bilinear",
+      "r": 0.23,
+      "dk_US": 17,
+      "us": {
+        "rate": 4.736182951343227e-07,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 1.2029904696411796e-05,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "bilinear",
+      "r": 0.23,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 9.210903649814393e-07,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 2.339569527052856e-05,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "bilinear",
+      "r": 0.23,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 9.210987062059007e-07,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 2.3395907137629874e-05,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999999
+    },
+    {
+      "law": "bilinear",
+      "r": 0.72,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "bilinear",
+      "r": 0.72,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "bilinear",
+      "r": 0.72,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 1.0348682192955986e-11,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 2.6285652770108197e-10,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999998
+    },
+    {
+      "law": "bilinear",
+      "r": 0.72,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 5.195952596543446e-10,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 1.3197719595220352e-08,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "bilinear",
+      "r": 0.72,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 8.424817692602691e-08,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 2.1399036939210833e-06,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "bilinear",
+      "r": 0.72,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 8.425054712561045e-08,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 2.1399638969905057e-06,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "bilinear",
+      "r": 0.72,
+      "dk_US": 17,
+      "us": {
+        "rate": 4.736182951343227e-07,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 1.2029904696411796e-05,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "bilinear",
+      "r": 0.72,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 9.210903649814393e-07,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 2.339569527052856e-05,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "bilinear",
+      "r": 0.72,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 9.210987062059007e-07,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 2.3395907137629874e-05,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150",
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999999
+    },
+    {
+      "law": "trilinear",
+      "r": 0,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "trilinear",
+      "r": 0,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "trilinear",
+      "r": 0,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 1.0348682192955986e-11,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 2.6285652770108197e-10,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999998
+    },
+    {
+      "law": "trilinear",
+      "r": 0,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 5.195952596543446e-10,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 1.3197719595220352e-08,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "trilinear",
+      "r": 0,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 8.424817692602691e-08,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150"
+        ]
+      },
+      "si": {
+        "rate": 2.1399036939210833e-06,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "trilinear",
+      "r": 0,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 8.425054712561045e-08,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150"
+        ]
+      },
+      "si": {
+        "rate": 2.1399638969905057e-06,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "trilinear",
+      "r": 0,
+      "dk_US": 17,
+      "us": {
+        "rate": 4.736182951343227e-07,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150"
+        ]
+      },
+      "si": {
+        "rate": 1.2029904696411796e-05,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "trilinear",
+      "r": 0,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 3.329276101117057e-07,
+        "stage": "9F.151",
+        "equations": [
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 8.456361296837325e-06,
+        "stage": "9F.151",
+        "equations": [
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "trilinear",
+      "r": 0,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 3.3293446876217746e-07,
+        "stage": "9F.151",
+        "equations": [
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 8.456535506559306e-06,
+        "stage": "9F.151",
+        "equations": [
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999998
+    },
+    {
+      "law": "trilinear",
+      "r": 0.23,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "trilinear",
+      "r": 0.23,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "trilinear",
+      "r": 0.23,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 1.0348682192955986e-11,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 2.6285652770108197e-10,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999998
+    },
+    {
+      "law": "trilinear",
+      "r": 0.23,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 5.195952596543446e-10,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 1.3197719595220352e-08,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "trilinear",
+      "r": 0.23,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 8.424817692602691e-08,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150"
+        ]
+      },
+      "si": {
+        "rate": 2.1399036939210833e-06,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "trilinear",
+      "r": 0.23,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 8.425054712561045e-08,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150"
+        ]
+      },
+      "si": {
+        "rate": 2.1399638969905057e-06,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "trilinear",
+      "r": 0.23,
+      "dk_US": 17,
+      "us": {
+        "rate": 4.736182951343227e-07,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150"
+        ]
+      },
+      "si": {
+        "rate": 1.2029904696411796e-05,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "trilinear",
+      "r": 0.23,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 3.329276101117057e-07,
+        "stage": "9F.151",
+        "equations": [
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 8.456361296837325e-06,
+        "stage": "9F.151",
+        "equations": [
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "trilinear",
+      "r": 0.23,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 3.3293446876217746e-07,
+        "stage": "9F.151",
+        "equations": [
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 8.456535506559306e-06,
+        "stage": "9F.151",
+        "equations": [
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999998
+    },
+    {
+      "law": "trilinear",
+      "r": 0.72,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "trilinear",
+      "r": 0.72,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "trilinear",
+      "r": 0.72,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 1.0348682192955986e-11,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 2.6285652770108197e-10,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999998
+    },
+    {
+      "law": "trilinear",
+      "r": 0.72,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 5.195952596543446e-10,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "si": {
+        "rate": 1.3197719595220352e-08,
+        "stage": "9F.149",
+        "equations": [
+          "9F.149"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "trilinear",
+      "r": 0.72,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 8.424817692602691e-08,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150"
+        ]
+      },
+      "si": {
+        "rate": 2.1399036939210833e-06,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "trilinear",
+      "r": 0.72,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 8.425054712561045e-08,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150"
+        ]
+      },
+      "si": {
+        "rate": 2.1399638969905057e-06,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "trilinear",
+      "r": 0.72,
+      "dk_US": 17,
+      "us": {
+        "rate": 4.736182951343227e-07,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150"
+        ]
+      },
+      "si": {
+        "rate": 1.2029904696411796e-05,
+        "stage": "9F.150",
+        "equations": [
+          "9F.150"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "trilinear",
+      "r": 0.72,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 3.329276101117057e-07,
+        "stage": "9F.151",
+        "equations": [
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 8.456361296837325e-06,
+        "stage": "9F.151",
+        "equations": [
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "trilinear",
+      "r": 0.72,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 3.3293446876217746e-07,
+        "stage": "9F.151",
+        "equations": [
+          "9F.151"
+        ]
+      },
+      "si": {
+        "rate": 8.456535506559306e-06,
+        "stage": "9F.151",
+        "equations": [
+          "9F.151"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999998
+    },
+    {
+      "law": "modified_forman",
+      "r": 0,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "modified_forman",
+      "r": 0,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "modified_forman",
+      "r": 0,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 5.397762123617646e-12,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "si": {
+        "rate": 1.371031579399396e-10,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "physical_rate_ratio": 1.000000000000375
+    },
+    {
+      "law": "modified_forman",
+      "r": 0,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 1.8907896530683513e-09,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "si": {
+        "rate": 4.802605718793613e-08,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "modified_forman",
+      "r": 0,
+      "dk_US": 89.99991,
+      "us": {
+        "rate": 2.299548467769986,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "si": {
+        "rate": 58.408531081357644,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "modified_forman",
+      "r": 0,
+      "dk_US": 90.00008999999999,
+      "us": {
+        "error": "The Modified Forman equation needs K_max below K_IC."
+      },
+      "si": {
+        "error": "The Modified Forman equation needs K_max below K_IC."
+      }
+    },
+    {
+      "law": "modified_forman",
+      "r": 0.23,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "modified_forman",
+      "r": 0.23,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "modified_forman",
+      "r": 0.23,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 6.015666590430943e-12,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "si": {
+        "rate": 1.5279793139700325e-10,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "physical_rate_ratio": 1.000000000000375
+    },
+    {
+      "law": "modified_forman",
+      "r": 0.23,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 2.1282119639899666e-09,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "si": {
+        "rate": 5.4056583885345156e-08,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "modified_forman",
+      "r": 0.23,
+      "dk_US": 69.29993069999999,
+      "us": {
+        "rate": 1.2493139755865672,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "si": {
+        "rate": 31.73257497669286,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999998989699
+    },
+    {
+      "law": "modified_forman",
+      "r": 0.23,
+      "dk_US": 69.30006929999999,
+      "us": {
+        "error": "The Modified Forman equation needs K_max below K_IC."
+      },
+      "si": {
+        "error": "The Modified Forman equation needs K_max below K_IC."
+      }
+    },
+    {
+      "law": "modified_forman",
+      "r": 0.72,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "modified_forman",
+      "r": 0.72,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "modified_forman",
+      "r": 0.72,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 9.288182291725801e-12,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "si": {
+        "rate": 2.3591983020992377e-10,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000003748
+    },
+    {
+      "law": "modified_forman",
+      "r": 0.72,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 3.5675760573201383e-09,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "si": {
+        "rate": 9.061643185593153e-08,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "modified_forman",
+      "r": 0.72,
+      "dk_US": 25.199974800000003,
+      "us": {
+        "rate": 0.1172722181985316,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "si": {
+        "rate": 2.978714342242704,
+        "stage": null,
+        "equations": [
+          "9F.152",
+          "9F.153"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "modified_forman",
+      "r": 0.72,
+      "dk_US": 25.200025200000002,
+      "us": {
+        "error": "The Modified Forman equation needs K_max below K_IC."
+      },
+      "si": {
+        "error": "The Modified Forman equation needs K_max below K_IC."
+      }
+    },
+    {
+      "law": "nasgro",
+      "r": 0,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "nasgro",
+      "r": 0,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "nasgro",
+      "r": 0,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 2.511559129912997e-14,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "si": {
+        "rate": 6.379360189985297e-13,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000009852
+    },
+    {
+      "law": "nasgro",
+      "r": 0,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 4.788278694132222e-10,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "si": {
+        "rate": 1.2162227883095848e-08,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "nasgro",
+      "r": 0,
+      "dk_US": 89.99991,
+      "us": {
+        "rate": 0.22379030540190703,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "si": {
+        "rate": 5.684273757208438,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "nasgro",
+      "r": 0,
+      "dk_US": 90.00008999999999,
+      "us": {
+        "error": "The NASGRO equation needs \u0394K/((1 \u2212 R)\u00b7K_IC) < 1 and R < 1."
+      },
+      "si": {
+        "error": "The NASGRO equation needs \u0394K/((1 \u2212 R)\u00b7K_IC) < 1 and R < 1."
+      }
+    },
+    {
+      "law": "nasgro",
+      "r": 0.23,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "nasgro",
+      "r": 0.23,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "nasgro",
+      "r": 0.23,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 5.144504431893437e-14,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "si": {
+        "rate": 1.3067041257022204e-12,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000009854
+    },
+    {
+      "law": "nasgro",
+      "r": 0.23,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 9.89698787593352e-10,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "si": {
+        "rate": 2.513834920487115e-08,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "nasgro",
+      "r": 0.23,
+      "dk_US": 69.29993069999999,
+      "us": {
+        "rate": 0.2231214316352948,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "si": {
+        "rate": 5.6672843635364885,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "nasgro",
+      "r": 0.23,
+      "dk_US": 69.30006929999999,
+      "us": {
+        "error": "The NASGRO equation needs \u0394K/((1 \u2212 R)\u00b7K_IC) < 1 and R < 1."
+      },
+      "si": {
+        "error": "The NASGRO equation needs \u0394K/((1 \u2212 R)\u00b7K_IC) < 1 and R < 1."
+      }
+    },
+    {
+      "law": "nasgro",
+      "r": 0.72,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "nasgro",
+      "r": 0.72,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "si": {
+        "rate": 0.0,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "physical_rate_ratio": 1
+    },
+    {
+      "law": "nasgro",
+      "r": 0.72,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 8.365663799871548e-13,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "si": {
+        "rate": 2.1248786051694667e-11,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000009854
+    },
+    {
+      "law": "nasgro",
+      "r": 0.72,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 1.7347297440679696e-08,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "si": {
+        "rate": 4.4062135499326437e-07,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "nasgro",
+      "r": 0.72,
+      "dk_US": 25.199974800000003,
+      "us": {
+        "rate": 0.21800499064273607,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "si": {
+        "rate": 5.537326762325497,
+        "stage": null,
+        "equations": [
+          "9F.154"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "nasgro",
+      "r": 0.72,
+      "dk_US": 25.200025200000002,
+      "us": {
+        "error": "The NASGRO equation needs \u0394K/((1 \u2212 R)\u00b7K_IC) < 1 and R < 1."
+      },
+      "si": {
+        "error": "The NASGRO equation needs \u0394K/((1 \u2212 R)\u00b7K_IC) < 1 and R < 1."
+      }
+    },
+    {
+      "law": "collipriest",
+      "r": 0,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 6.522562158782268e-11,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "si": {
+        "rate": 1.656730788330696e-09,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "collipriest",
+      "r": 0,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 1.535244692048031e-10,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "si": {
+        "rate": 3.899521517801999e-09,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "collipriest",
+      "r": 0,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 1.5354038209071333e-10,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "si": {
+        "rate": 3.8999257051041185e-09,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "collipriest",
+      "r": 0,
+      "dk_US": 10.606601717798213,
+      "us": {
+        "rate": 2.3335919459234128e-08,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "si": {
+        "rate": 5.927323542645468e-07,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "collipriest",
+      "r": 0,
+      "dk_US": 89.91,
+      "us": {
+        "rate": 3.542493687167563e-06,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "si": {
+        "rate": 8.99793396540561e-05,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "collipriest",
+      "r": 0.23,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 6.286391775051587e-11,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "si": {
+        "rate": 1.5967435108631031e-09,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "collipriest",
+      "r": 0.23,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 1.535244692048031e-10,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "si": {
+        "rate": 3.899521517801999e-09,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "collipriest",
+      "r": 0.23,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 1.535414179839359e-10,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "si": {
+        "rate": 3.899952016791972e-09,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "collipriest",
+      "r": 0.23,
+      "dk_US": 9.307255234493143,
+      "us": {
+        "rate": 2.3335919459234118e-08,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "si": {
+        "rate": 5.927323542645468e-07,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000004
+    },
+    {
+      "law": "collipriest",
+      "r": 0.23,
+      "dk_US": 69.2307,
+      "us": {
+        "rate": 3.5421945845090045e-06,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "si": {
+        "rate": 8.997174244652865e-05,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "physical_rate_ratio": 0.9999999999999994
+    },
+    {
+      "law": "collipriest",
+      "r": 0.72,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 5.2877526898479545e-11,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "si": {
+        "rate": 1.3430891832213805e-09,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "collipriest",
+      "r": 0.72,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 1.535244692048031e-10,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "si": {
+        "rate": 3.899521517801999e-09,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "collipriest",
+      "r": 0.72,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 1.5354712672935057e-10,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "si": {
+        "rate": 3.900097018925504e-09,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "collipriest",
+      "r": 0.72,
+      "dk_US": 5.612486080160912,
+      "us": {
+        "rate": 2.333591945923411e-08,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "si": {
+        "rate": 5.927323542645464e-07,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "physical_rate_ratio": 1.0
+    },
+    {
+      "law": "collipriest",
+      "r": 0.72,
+      "dk_US": 25.1748,
+      "us": {
+        "rate": 3.540546508052786e-06,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "si": {
+        "rate": 8.992988130454078e-05,
+        "stage": null,
+        "equations": [
+          "9F.155"
+        ]
+      },
+      "physical_rate_ratio": 1.0000000000000002
+    },
+    {
+      "law": "pipeline_crude",
+      "si": {
+        "rate": 1.4669909361300285e-06,
+        "stage": null,
+        "equations": [
+          "9F.156",
+          "9F.158",
+          "9F.159",
+          "9F.160",
+          "9F.161",
+          "9F.162",
+          "9F.163",
+          "9F.164"
+        ]
+      },
+      "us_refusal": {
+        "error": "The 9F.5.3.9 pipeline correlations are printed in mm/cycle and MPa\u221am: use SI units for that law."
+      }
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 2.3523657920905224e-11,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 5.975055794057762e-10,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 1.0000078128998569
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 4.5772642733668264e-10,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 1.1626343869556653e-08,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 1.0000079660419243
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 4.5784728731266323e-10,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 1.1629413737873707e-08,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 1.000007966082567
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 5.882138905336279e-08,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 1.4940784361812476e-06,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 1.0000101429611556
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 1.1692653423951157e-06,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 2.969951762306236e-05,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 1.0000059909152272
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 1.1693499929864544e-06,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 2.9701667754836664e-05,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 1.000005990708944
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0,
+      "dk_US": 17,
+      "us": {
+        "rate": 6.157821810383252e-05,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 0.001564071448989712,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 0.9999902237853922
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 0.00021871929498610459,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 0.005555396142719625,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 0.9999866888082919
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 0.00021872293781208734,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 0.005555488669078039,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 0.9999866887741115
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0.23,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 2.3523657920905224e-11,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 5.975055794057762e-10,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 1.0000078128998569
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0.23,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 4.5772642733668264e-10,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 1.1626343869556653e-08,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 1.0000079660419243
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0.23,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 4.5784728731266323e-10,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 1.1629413737873707e-08,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 1.000007966082567
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0.23,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 5.882138905336279e-08,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 1.4940784361812476e-06,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 1.0000101429611556
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0.23,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 1.1692653423951157e-06,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 2.969951762306236e-05,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 1.0000059909152272
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0.23,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 1.1693499929864544e-06,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 2.9701667754836664e-05,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 1.000005990708944
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0.23,
+      "dk_US": 17,
+      "us": {
+        "rate": 6.157821810383252e-05,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 0.001564071448989712,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 0.9999902237853922
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0.23,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 0.00021871929498610459,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 0.005555396142719625,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 0.9999866888082919
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0.23,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 0.00021872293781208734,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 0.005555488669078039,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 0.9999866887741115
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0.72,
+      "dk_US": 0.5,
+      "us": {
+        "rate": 2.3523657920905224e-11,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 5.975055794057762e-10,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 1.0000078128998569
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0.72,
+      "dk_US": 1.25,
+      "us": {
+        "rate": 4.5772642733668264e-10,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 1.1626343869556653e-08,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 1.0000079660419243
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0.72,
+      "dk_US": 1.2501,
+      "us": {
+        "rate": 4.5784728731266323e-10,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 1.1629413737873707e-08,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 1.000007966082567
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0.72,
+      "dk_US": 4.3,
+      "us": {
+        "rate": 5.882138905336279e-08,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 1.4940784361812476e-06,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 1.0000101429611556
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0.72,
+      "dk_US": 7.5,
+      "us": {
+        "rate": 1.1692653423951157e-06,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 2.969951762306236e-05,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 1.0000059909152272
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0.72,
+      "dk_US": 7.5001,
+      "us": {
+        "rate": 1.1693499929864544e-06,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 2.9701667754836664e-05,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 1.000005990708944
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0.72,
+      "dk_US": 17,
+      "us": {
+        "rate": 6.157821810383252e-05,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 0.001564071448989712,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 0.9999902237853922
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0.72,
+      "dk_US": 23.3,
+      "us": {
+        "rate": 0.00021871929498610459,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 0.005555396142719625,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 0.9999866888082919
+    },
+    {
+      "law": "b31_12_hydrogen",
+      "r": 0.72,
+      "dk_US": 23.3001,
+      "us": {
+        "rate": 0.00021872293781208734,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "si": {
+        "rate": 0.005555488669078039,
+        "stage": null,
+        "equations": [
+          "9F.170",
+          "9F.146"
+        ]
+      },
+      "physical_rate_ratio": 0.9999866887741115
+    }
+  ],
+  "old_life_reproduction": {
+    "request_US": {
+      "example_id": "sample-9-5",
+      "inputs": {
+        "unit_system": "US",
+        "inside_radius": 60,
+        "thickness": 1,
+        "depth": 0.2,
+        "half_length": 1.6,
+        "pressure": 275,
+        "primary_stress": [
+          16500,
+          0,
+          0,
+          0,
+          0
+        ],
+        "residual_stress": 29520,
+        "yield_strength": 38000,
+        "toughness": 53523.1,
+        "temperature": 50
+      },
+      "coefficients": {
+        "mode": "table_9b"
+      },
+      "fad": {
+        "interaction_mode": "table_9_3"
+      },
+      "remaining_life": {
+        "mechanism": "fatigue",
+        "growth": {
+          "preset": "custom",
+          "target_cycles": 100000000,
+          "annex_law": {
+            "law": "paris_temperature",
+            "c": 1e-10,
+            "n": 3,
+            "threshold": 5,
+            "modulus_ratio": 1
+          }
+        },
+        "data_basis": "probe",
+        "environment": "air"
+      }
+    },
+    "request_SI": {
+      "example_id": "sample-9-5",
+      "inputs": {
+        "unit_system": "SI",
+        "inside_radius": 1524,
+        "thickness": 25.4,
+        "depth": 5.08,
+        "half_length": 40.64,
+        "pressure": 1.8960582556212993,
+        "primary_stress": [
+          113.76349533727796,
+          0,
+          0,
+          0,
+          0
+        ],
+        "residual_stress": 203.53323529433,
+        "yield_strength": 262.0007771403977,
+        "toughness": 58.81351021953229,
+        "temperature": 10
+      },
+      "coefficients": {
+        "mode": "table_9b"
+      },
+      "fad": {
+        "interaction_mode": "table_9_3"
+      },
+      "remaining_life": {
+        "mechanism": "fatigue",
+        "growth": {
+          "preset": "custom",
+          "target_cycles": 100000000,
+          "annex_law": {
+            "law": "paris_temperature",
+            "c": 1.914371380335531e-09,
+            "n": 3,
+            "threshold": 5.494217470543774,
+            "modulus_ratio": 1
+          }
+        },
+        "data_basis": "probe",
+        "environment": "air"
+      }
+    },
+    "results": {
+      "US": {
+        "life": 59646.67665599809,
+        "stop": "fad_outside_envelope",
+        "final": {
+          "a": 0.22563534648627404,
+          "c": 1.6011825525105838
+        }
+      },
+      "SI": {
+        "life": 59646.676655998104,
+        "stop": "fad_outside_envelope",
+        "final": {
+          "a": 5.731137800751359,
+          "c": 40.67003683376884
+        }
+      }
+    },
+    "life_ratio": 1.0000000000000002
+  },
+  "capped_temperature": {
+    "fields": {
+      "pressure": {
+        "used": false,
+        "applied_to": "inputs.pressure"
+      },
+      "temperature": {
+        "used": true,
+        "applied_to": "inputs.temperature"
+      },
+      "primary_stress": {
+        "used": true,
+        "applied_to": "plate.stress"
+      },
+      "residual_stress": {
+        "used": true,
+        "applied_to": "inputs.residual_stress"
+      },
+      "secondary_coefficients": {
+        "used": true,
+        "applied_to": "stress_profiles.secondary"
+      }
+    },
+    "result": {
+      "basis": "probe",
+      "rule": "Governing case: highest FAD utilisation among the complete cases (ties keep the earlier case); each case is assessed on its own and acceptability is per case (9.4.3.2 STEP 12), not by the governing case alone.",
+      "cases": [
+        {
+          "label": "Base case (entered inputs)",
+          "overrides": {},
+          "note": "",
+          "pressure": null,
+          "lr": 0.7261269286287222,
+          "kr": 0.22523110957361853,
+          "kr_position": "base",
+          "status": "within_envelope",
+          "within_envelope": true,
+          "utilisation": 0.7261269286287221,
+          "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+          "lbb_status": null,
+          "input_hash": "5014412d647f39e759207e8913bd3cd1d00903eedb393fd857a8a76e8d50858a",
+          "blocked": null
+        },
+        {
+          "label": "hot 350F",
+          "overrides": {
+            "temperature": 350.0
+          },
+          "note": "",
+          "pressure": null,
+          "lr": 0.7261269286287222,
+          "kr": 0.22523110957361853,
+          "kr_position": "base",
+          "status": "within_envelope",
+          "within_envelope": true,
+          "utilisation": 0.7261269286287221,
+          "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+          "lbb_status": null,
+          "input_hash": "9b5e6e6d262af82932e68522210622a758cbe7d6e60f76b931831c229c5d7d0f",
+          "blocked": null,
+          "applied_to": {
+            "temperature": "inputs.temperature"
+          }
+        },
+        {
+          "label": "cold -100F",
+          "overrides": {
+            "temperature": -100.0
+          },
+          "note": "",
+          "pressure": null,
+          "lr": 0.7261269286287222,
+          "kr": 0.6255377147520372,
+          "kr_position": "base",
+          "status": "within_envelope",
+          "within_envelope": true,
+          "utilisation": 0.8391056498220075,
+          "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+          "lbb_status": null,
+          "input_hash": "16c6aa3d5d93db84944d46ce35b344300d50a5d11f230c3f012c60078dd3e114",
+          "blocked": null,
+          "applied_to": {
+            "temperature": "inputs.temperature"
+          }
+        }
+      ],
+      "governing": {
+        "index": 2,
+        "label": "cold -100F",
+        "utilisation": 0.8391056498220075
+      },
+      "blocked": [],
+      "lbb_note": null,
+      "note": "Each load case re-runs the full solution with the same flaw, coefficients and material; temperature-indexed toughness follows the case temperature. The STEP tables of this record print the base case; the governing case is named here and in the summary."
+    }
+  },
+  "invalid_case": {
+    "error": "1 validation error for CalculationRequest\nload_cases.cases.0.primary_stress\n  Input should be a valid list [type=list_type, input_value='100000,0,0,0,typo', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.11/v/list_type"
+  },
+  "load_case_matrix": [
+    {
+      "case": "supplied",
+      "fields": {
+        "pressure": {
+          "used": false,
+          "applied_to": "inputs.pressure"
+        },
+        "temperature": {
+          "used": false,
+          "applied_to": "inputs.temperature"
+        },
+        "primary_stress": {
+          "used": true,
+          "applied_to": "plate.stress"
+        },
+        "residual_stress": {
+          "used": true,
+          "applied_to": "inputs.residual_stress"
+        },
+        "secondary_coefficients": {
+          "used": true,
+          "applied_to": "stress_profiles.secondary"
+        }
+      },
+      "result": {
+        "basis": "review",
+        "rule": "Governing case: highest FAD utilisation among the complete cases (ties keep the earlier case); each case is assessed on its own and acceptability is per case (9.4.3.2 STEP 12), not by the governing case alone.",
+        "cases": [
+          {
+            "label": "Base case (entered inputs)",
+            "overrides": {},
+            "note": "",
+            "pressure": null,
+            "lr": 0.7261269286287222,
+            "kr": 0.28153888696702317,
+            "kr_position": "base",
+            "status": "within_envelope",
+            "within_envelope": true,
+            "utilisation": 0.7261269286287221,
+            "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+            "lbb_status": null,
+            "input_hash": "3ed3f3721dc7043364b86f344fc59ab1273ca9589eaeb394b4f7619c8370d3d1",
+            "blocked": null
+          },
+          {
+            "label": "P",
+            "overrides": {
+              "pressure": 500.0
+            },
+            "note": "",
+            "pressure": null,
+            "lr": null,
+            "kr": null,
+            "kr_position": null,
+            "status": "blocked",
+            "within_envelope": null,
+            "utilisation": null,
+            "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+            "lbb_status": null,
+            "input_hash": null,
+            "blocked": "The selected route does not use the load-case pressure: changing it leaves every reported result unchanged. Enter the case on the route's own loads."
+          },
+          {
+            "label": "T",
+            "overrides": {
+              "temperature": 500.0
+            },
+            "note": "",
+            "pressure": null,
+            "lr": null,
+            "kr": null,
+            "kr_position": null,
+            "status": "blocked",
+            "within_envelope": null,
+            "utilisation": null,
+            "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+            "lbb_status": null,
+            "input_hash": null,
+            "blocked": "The selected route does not use the load-case temperature: changing it leaves every reported result unchanged. Enter the case on the route's own loads."
+          },
+          {
+            "label": "S",
+            "overrides": {
+              "primary_stress": [
+                100000.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "note": "",
+            "pressure": null,
+            "lr": 3.6306346431436105,
+            "kr": 1.4076944348351155,
+            "kr_position": "base",
+            "status": "outside_envelope",
+            "within_envelope": false,
+            "utilisation": 3.6306346431436096,
+            "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+            "lbb_status": null,
+            "input_hash": "6f9bcbc38965f355215c327f3463d5db870e08cc078910553b52bfcd8f36ba08",
+            "blocked": null,
+            "applied_to": {
+              "primary_stress": "plate.stress"
+            }
+          },
+          {
+            "label": "R",
+            "overrides": {
+              "residual_stress": 5000.0
+            },
+            "note": "",
+            "pressure": null,
+            "lr": 0.7261269286287222,
+            "kr": 0.36476001545958336,
+            "kr_position": "base",
+            "status": "within_envelope",
+            "within_envelope": true,
+            "utilisation": 0.7261269286287221,
+            "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+            "lbb_status": null,
+            "input_hash": "13aa0d6e5148ffb81aa2917e029b0ac59189ad095b8c63ba21b255e8531d8fcd",
+            "blocked": null,
+            "applied_to": {
+              "residual_stress": "inputs.residual_stress"
+            }
+          },
+          {
+            "label": "secondary",
+            "overrides": {
+              "secondary_coefficients": [
+                3000.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "note": "",
+            "pressure": null,
+            "lr": 0.7261269286287222,
+            "kr": 0.3315322376910822,
+            "kr_position": "base",
+            "status": "within_envelope",
+            "within_envelope": true,
+            "utilisation": 0.7261269286287221,
+            "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+            "lbb_status": null,
+            "input_hash": "e31f6d6c7a36406ff891c5ec86827325d5d7544c69b5908bc5fcf729dd2a9efd",
+            "blocked": null,
+            "applied_to": {
+              "secondary_coefficients": "stress_profiles.secondary"
+            }
+          }
+        ],
+        "governing": {
+          "index": 3,
+          "label": "S",
+          "utilisation": 3.6306346431436096
+        },
+        "blocked": [
+          "P",
+          "T"
+        ],
+        "lbb_note": null,
+        "note": "Each load case re-runs the full solution with the same flaw, coefficients and material; temperature-indexed toughness follows the case temperature. The STEP tables of this record print the base case; the governing case is named here and in the summary."
+      }
+    },
+    {
+      "case": "polynomial_residual",
+      "fields": {
+        "pressure": {
+          "used": false,
+          "applied_to": "inputs.pressure"
+        },
+        "temperature": {
+          "used": false,
+          "applied_to": "inputs.temperature"
+        },
+        "primary_stress": {
+          "used": true,
+          "applied_to": "plate.stress"
+        },
+        "residual_stress": {
+          "used": false,
+          "applied_to": "inputs.residual_stress"
+        },
+        "secondary_coefficients": {
+          "used": true,
+          "applied_to": "stress_profiles.secondary"
+        }
+      },
+      "result": {
+        "basis": "review",
+        "rule": "Governing case: highest FAD utilisation among the complete cases (ties keep the earlier case); each case is assessed on its own and acceptability is per case (9.4.3.2 STEP 12), not by the governing case alone.",
+        "cases": [
+          {
+            "label": "Base case (entered inputs)",
+            "overrides": {},
+            "note": "",
+            "pressure": null,
+            "lr": 0.7261269286287222,
+            "kr": 0.4482784863543278,
+            "kr_position": "base",
+            "status": "within_envelope",
+            "within_envelope": true,
+            "utilisation": 0.742714930565237,
+            "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+            "lbb_status": null,
+            "input_hash": "67602958a488309662c1c00011bca4bf3d80f2c7101730162ba9cf2cd1ce0e3b",
+            "blocked": null
+          },
+          {
+            "label": "P",
+            "overrides": {
+              "pressure": 500.0
+            },
+            "note": "",
+            "pressure": null,
+            "lr": null,
+            "kr": null,
+            "kr_position": null,
+            "status": "blocked",
+            "within_envelope": null,
+            "utilisation": null,
+            "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+            "lbb_status": null,
+            "input_hash": null,
+            "blocked": "The selected route does not use the load-case pressure: changing it leaves every reported result unchanged. Enter the case on the route's own loads."
+          },
+          {
+            "label": "T",
+            "overrides": {
+              "temperature": 500.0
+            },
+            "note": "",
+            "pressure": null,
+            "lr": null,
+            "kr": null,
+            "kr_position": null,
+            "status": "blocked",
+            "within_envelope": null,
+            "utilisation": null,
+            "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+            "lbb_status": null,
+            "input_hash": null,
+            "blocked": "The selected route does not use the load-case temperature: changing it leaves every reported result unchanged. Enter the case on the route's own loads."
+          },
+          {
+            "label": "S",
+            "overrides": {
+              "primary_stress": [
+                100000.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "note": "",
+            "pressure": null,
+            "lr": 3.6306346431436105,
+            "kr": 1.445542376738576,
+            "kr_position": "base",
+            "status": "outside_envelope",
+            "within_envelope": false,
+            "utilisation": 3.6306346431436096,
+            "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+            "lbb_status": null,
+            "input_hash": "b778e77240ebb4316d01e6b365049608383f1bb6cefa92d26ce088a13b1f266e",
+            "blocked": null,
+            "applied_to": {
+              "primary_stress": "plate.stress"
+            }
+          },
+          {
+            "label": "R",
+            "overrides": {
+              "residual_stress": 5000.0
+            },
+            "note": "",
+            "pressure": null,
+            "lr": null,
+            "kr": null,
+            "kr_position": null,
+            "status": "blocked",
+            "within_envelope": null,
+            "utilisation": null,
+            "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+            "lbb_status": null,
+            "input_hash": null,
+            "blocked": "The selected route does not use the load-case residual stress: changing it leaves every reported result unchanged. Enter the case on the route's own loads."
+          },
+          {
+            "label": "secondary",
+            "overrides": {
+              "secondary_coefficients": [
+                3000.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "note": "",
+            "pressure": null,
+            "lr": 0.7261269286287222,
+            "kr": 0.499282352749291,
+            "kr_position": "base",
+            "status": "within_envelope",
+            "within_envelope": true,
+            "utilisation": 0.7690995336020052,
+            "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+            "lbb_status": null,
+            "input_hash": "0a1f5334ed7461be8622030508638d630b89d358b22e99e8f185c495db3ae047",
+            "blocked": null,
+            "applied_to": {
+              "secondary_coefficients": "stress_profiles.secondary"
+            }
+          }
+        ],
+        "governing": {
+          "index": 3,
+          "label": "S",
+          "utilisation": 3.6306346431436096
+        },
+        "blocked": [
+          "P",
+          "T",
+          "R"
+        ],
+        "lbb_note": null,
+        "note": "Each load case re-runs the full solution with the same flaw, coefficients and material; temperature-indexed toughness follows the case temperature. The STEP tables of this record print the base case; the governing case is named here and in the summary."
+      }
+    },
+    {
+      "case": "indexed_capped",
+      "fields": {
+        "pressure": {
+          "used": false,
+          "applied_to": "inputs.pressure"
+        },
+        "temperature": {
+          "used": true,
+          "applied_to": "inputs.temperature"
+        },
+        "primary_stress": {
+          "used": true,
+          "applied_to": "plate.stress"
+        },
+        "residual_stress": {
+          "used": true,
+          "applied_to": "inputs.residual_stress"
+        },
+        "secondary_coefficients": {
+          "used": true,
+          "applied_to": "stress_profiles.secondary"
+        }
+      },
+      "result": {
+        "basis": "review",
+        "rule": "Governing case: highest FAD utilisation among the complete cases (ties keep the earlier case); each case is assessed on its own and acceptability is per case (9.4.3.2 STEP 12), not by the governing case alone.",
+        "cases": [
+          {
+            "label": "Base case (entered inputs)",
+            "overrides": {},
+            "note": "",
+            "pressure": null,
+            "lr": 0.7261269286287222,
+            "kr": 0.22523110957361853,
+            "kr_position": "base",
+            "status": "within_envelope",
+            "within_envelope": true,
+            "utilisation": 0.7261269286287221,
+            "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+            "lbb_status": null,
+            "input_hash": "549b4bf857b564f5bf13733bd615702adb72087e7c21bdb0d2e772c5bca8e5bb",
+            "blocked": null
+          },
+          {
+            "label": "P",
+            "overrides": {
+              "pressure": 500.0
+            },
+            "note": "",
+            "pressure": null,
+            "lr": null,
+            "kr": null,
+            "kr_position": null,
+            "status": "blocked",
+            "within_envelope": null,
+            "utilisation": null,
+            "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+            "lbb_status": null,
+            "input_hash": null,
+            "blocked": "The selected route does not use the load-case pressure: changing it leaves every reported result unchanged. Enter the case on the route's own loads."
+          },
+          {
+            "label": "T",
+            "overrides": {
+              "temperature": 500.0
+            },
+            "note": "",
+            "pressure": null,
+            "lr": 0.7261269286287222,
+            "kr": 0.22523110957361853,
+            "kr_position": "base",
+            "status": "within_envelope",
+            "within_envelope": true,
+            "utilisation": 0.7261269286287221,
+            "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+            "lbb_status": null,
+            "input_hash": "e23762220a428251694f4fafb602b1bebbd44d020de4d45bf6f277bcacc49871",
+            "blocked": null,
+            "applied_to": {
+              "temperature": "inputs.temperature"
+            }
+          },
+          {
+            "label": "S",
+            "overrides": {
+              "primary_stress": [
+                100000.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "note": "",
+            "pressure": null,
+            "lr": 3.6306346431436105,
+            "kr": 1.1261555478680925,
+            "kr_position": "base",
+            "status": "outside_envelope",
+            "within_envelope": false,
+            "utilisation": 3.6306346431436096,
+            "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+            "lbb_status": null,
+            "input_hash": "8e97081c9709f87809a156fc1cb323abab416f220b2c02715a81799a537d4d40",
+            "blocked": null,
+            "applied_to": {
+              "primary_stress": "plate.stress"
+            }
+          },
+          {
+            "label": "R",
+            "overrides": {
+              "residual_stress": 5000.0
+            },
+            "note": "",
+            "pressure": null,
+            "lr": 0.7261269286287222,
+            "kr": 0.2918080123676667,
+            "kr_position": "base",
+            "status": "within_envelope",
+            "within_envelope": true,
+            "utilisation": 0.7261269286287221,
+            "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+            "lbb_status": null,
+            "input_hash": "fd84988f07d5116b209ebba148e40514b7223af230d8bf8a9f475455f06542f7",
+            "blocked": null,
+            "applied_to": {
+              "residual_stress": "inputs.residual_stress"
+            }
+          },
+          {
+            "label": "secondary",
+            "overrides": {
+              "secondary_coefficients": [
+                3000.0,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "note": "",
+            "pressure": null,
+            "lr": 0.7261269286287222,
+            "kr": 0.26522579015286574,
+            "kr_position": "base",
+            "status": "within_envelope",
+            "within_envelope": true,
+            "utilisation": 0.7261269286287221,
+            "utilisation_basis": "scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off",
+            "lbb_status": null,
+            "input_hash": "1dd69a6ea7097ede9a7743992dac9a6fd0b2110afd9c7c11f3a613329a9c36b2",
+            "blocked": null,
+            "applied_to": {
+              "secondary_coefficients": "stress_profiles.secondary"
+            }
+          }
+        ],
+        "governing": {
+          "index": 3,
+          "label": "S",
+          "utilisation": 3.6306346431436096
+        },
+        "blocked": [
+          "P"
+        ],
+        "lbb_note": null,
+        "note": "Each load case re-runs the full solution with the same flaw, coefficients and material; temperature-indexed toughness follows the case temperature. The STEP tables of this record print the base case; the governing case is named here and in the summary."
+      }
+    }
+  ]
+}

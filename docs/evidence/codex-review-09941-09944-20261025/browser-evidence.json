@@ -1,0 +1,480 @@
+[
+  {
+    "name": "reference-template-response",
+    "data": {
+      "status": 201,
+      "request": {
+        "name": "Reference template review",
+        "description": "",
+        "declaration": null,
+        "prior_declaration": null,
+        "route": "",
+        "route_title": "",
+        "calculation": {
+          "example_id": "demethanizer-cd1-1",
+          "inputs": {
+            "unit_system": "US",
+            "inside_radius": 120.0625,
+            "thickness": 2.6175,
+            "depth": 0.075,
+            "half_length": 0.3981,
+            "pressure": 500,
+            "primary_stress": [
+              32712,
+              -14551,
+              31285,
+              -65013,
+              42991
+            ],
+            "residual_stress": 10000,
+            "yield_strength": 40000,
+            "toughness": 27632.62,
+            "temperature": -200
+          },
+          "coefficients": {
+            "mode": "example"
+          },
+          "fad": {
+            "base_constraint": "plane_stress",
+            "edge_constraint": "plane_stress",
+            "lr_max": 1,
+            "interaction_mode": "published_example",
+            "base": null,
+            "edge": null
+          },
+          "pressure_reference": "automatic",
+          "pressure_sif": "example_g0",
+          "characterization": null,
+          "material": {
+            "mode": "supplied"
+          },
+          "stress_profiles": {
+            "residual": {
+              "mode": "uniform"
+            },
+            "secondary": {
+              "mode": "none"
+            }
+          },
+          "applicability": {
+            "declarations": {
+              "assessment_level": "unknown",
+              "component": "unknown",
+              "crack_surface": "unknown",
+              "orientation": "unknown",
+              "crack_shape": "unknown",
+              "stress_coordinate": "unknown",
+              "material_family": "unknown",
+              "weld_condition": "unknown",
+              "design_basis": "unknown",
+              "creep_range": "unknown",
+              "dynamic_loading": "unknown",
+              "crack_growth": "unknown",
+              "discontinuity_distance": null
+            },
+            "reviews": {}
+          }
+        },
+        "keep_steps": [
+          "material",
+          "residual",
+          "basis"
+        ],
+        "basis": {
+          "equipment_tag": "",
+          "component": "",
+          "material": "",
+          "author": "",
+          "purpose": "",
+          "load_source": "",
+          "material_source": "",
+          "inspection_source": "",
+          "applicability_notes": ""
+        }
+      },
+      "response": {
+        "name": "Reference template review",
+        "description": "",
+        "declaration": {
+          "component": "cylinder",
+          "crack": "surface",
+          "extent": "finite",
+          "surface": "inside",
+          "joint": "none",
+          "attachment": null,
+          "shell": null,
+          "orientation": "longitudinal",
+          "loading": "polynomial"
+        },
+        "declaration_derived": true,
+        "route": "cyl_long_surface",
+        "route_title": "Cylinder, longitudinal surface crack, semi-elliptical",
+        "keep_steps": [
+          "material",
+          "residual",
+          "basis"
+        ],
+        "calculation": {
+          "example_id": "new-stress",
+          "inputs": {
+            "unit_system": "US",
+            "inside_radius": null,
+            "thickness": null,
+            "depth": null,
+            "half_length": null,
+            "pressure": null,
+            "primary_stress": [
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "residual_stress": 10000,
+            "yield_strength": 40000,
+            "toughness": 27632.62,
+            "temperature": -200
+          },
+          "coefficients": {
+            "mode": "table_9b"
+          },
+          "fad": {
+            "base_constraint": "plane_stress",
+            "edge_constraint": "plane_stress",
+            "lr_max": 1,
+            "interaction_mode": "table_9_3",
+            "base": null,
+            "edge": null
+          },
+          "pressure_reference": "automatic",
+          "pressure_sif": "example_g0",
+          "characterization": null,
+          "material": {
+            "mode": "supplied"
+          },
+          "stress_profiles": {
+            "residual": {
+              "mode": "uniform"
+            },
+            "secondary": {
+              "mode": "none"
+            }
+          },
+          "applicability": {
+            "declarations": {
+              "assessment_level": "unknown",
+              "component": "unknown",
+              "crack_surface": "unknown",
+              "orientation": "unknown",
+              "crack_shape": "unknown",
+              "stress_coordinate": "unknown",
+              "material_family": "unknown",
+              "weld_condition": "unknown",
+              "design_basis": "unknown",
+              "creep_range": "unknown",
+              "dynamic_loading": "unknown",
+              "crack_growth": "unknown",
+              "discontinuity_distance": null
+            },
+            "reviews": {}
+          }
+        },
+        "basis": {
+          "component": "",
+          "material": "",
+          "author": "",
+          "purpose": "",
+          "load_source": "",
+          "material_source": "",
+          "inspection_source": "",
+          "applicability_notes": ""
+        },
+        "template_version": "1.0.7",
+        "id": "7c07a500-d28d-4098-9a7f-fd7bb4fa584d",
+        "kind": "assessment_template",
+        "revision": 1,
+        "created_at": "2026-10-25T11:39:52.463251+00:00",
+        "created_by": "open workspace",
+        "retired": false
+      }
+    }
+  },
+  {
+    "name": "independent-page-errors",
+    "data": []
+  },
+  {
+    "name": "accepted-template",
+    "data": {
+      "name": "Empty circumferential block, declared correctly",
+      "description": "",
+      "declaration": {
+        "component": "cylinder",
+        "crack": "surface",
+        "orientation": "circumferential",
+        "extent": "finite",
+        "surface": "inside",
+        "loading": "pressure",
+        "joint": "none",
+        "attachment": null,
+        "shell": null,
+        "nozzle_position": "G"
+      },
+      "declaration_derived": false,
+      "route": "cyl_circ_surface",
+      "route_title": "Cylinder, circumferential surface crack, semi-elliptical",
+      "keep_steps": [
+        "geometry",
+        "loads",
+        "material",
+        "residual"
+      ],
+      "calculation": {
+        "example_id": "new-pressure",
+        "inputs": {
+          "unit_system": "US",
+          "inside_radius": 60,
+          "thickness": 1,
+          "depth": 0.2,
+          "half_length": 1.6,
+          "pressure": 275,
+          "primary_stress": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "residual_stress": 29520,
+          "yield_strength": 38000,
+          "toughness": 53523.1,
+          "temperature": null
+        },
+        "coefficients": {
+          "mode": "table_9b"
+        },
+        "fad": {
+          "base_constraint": "plane_strain",
+          "edge_constraint": "plane_strain",
+          "lr_max": 1,
+          "interaction_mode": "table_9_3",
+          "base": null,
+          "edge": null,
+          "lr_max_basis": "unknown",
+          "tensile_strength": null,
+          "cutoff_source": null
+        },
+        "fad_curve": null,
+        "pressure_reference": "automatic",
+        "pressure_sif": "example_g0",
+        "crack_length": "finite",
+        "crack_type": "surface",
+        "lbb": null,
+        "circumferential": {},
+        "remaining_life": null,
+        "sphere": null,
+        "plate": null,
+        "hole": null,
+        "arbitrary": null,
+        "embedded": null,
+        "nozzle": null,
+        "bar": null,
+        "ring": null,
+        "fillet": null,
+        "tee_junction": null,
+        "material_reference": null,
+        "load_cases": null,
+        "ductile_tearing": null,
+        "level3": null,
+        "limiting_flaw": null,
+        "annex_9i": null,
+        "method_c": null,
+        "component": null,
+        "primary_profile": null,
+        "characterization": null,
+        "material": {
+          "mode": "supplied"
+        },
+        "stress_profiles": {
+          "residual": {
+            "mode": "uniform",
+            "source": "PTB-14:2023 Example 9.5 printed residual stress (benchmark reproduction)."
+          },
+          "secondary": {
+            "mode": "none"
+          }
+        },
+        "applicability": {
+          "declarations": {
+            "assessment_level": "unknown",
+            "component": "unknown",
+            "crack_surface": "unknown",
+            "orientation": "unknown",
+            "crack_shape": "unknown",
+            "stress_coordinate": "unknown",
+            "material_family": "unknown",
+            "weld_condition": "unknown",
+            "design_basis": "unknown",
+            "creep_range": "unknown",
+            "dynamic_loading": "unknown",
+            "crack_growth": "unknown",
+            "discontinuity_distance": null
+          },
+          "reviews": {}
+        }
+      },
+      "basis": {},
+      "template_version": "1.0.7",
+      "id": "757c710a-57b1-4752-8ce8-947a40fe1669",
+      "kind": "assessment_template",
+      "revision": 1,
+      "created_at": "2026-10-25T11:39:53.439411+00:00",
+      "created_by": "open workspace",
+      "retired": false,
+      "route_check": {
+        "route": "cyl_circ_surface",
+        "route_title": "Cylinder, circumferential surface crack, semi-elliptical",
+        "consistent": true,
+        "reason": ""
+      },
+      "revisions": [
+        {
+          "name": "Empty circumferential block, declared correctly",
+          "description": "",
+          "declaration": {
+            "component": "cylinder",
+            "crack": "surface",
+            "orientation": "circumferential",
+            "extent": "finite",
+            "surface": "inside",
+            "loading": "pressure",
+            "joint": "none",
+            "attachment": null,
+            "shell": null,
+            "nozzle_position": "G"
+          },
+          "declaration_derived": false,
+          "route": "cyl_circ_surface",
+          "route_title": "Cylinder, circumferential surface crack, semi-elliptical",
+          "keep_steps": [
+            "geometry",
+            "loads",
+            "material",
+            "residual"
+          ],
+          "calculation": {
+            "example_id": "new-pressure",
+            "inputs": {
+              "unit_system": "US",
+              "inside_radius": 60,
+              "thickness": 1,
+              "depth": 0.2,
+              "half_length": 1.6,
+              "pressure": 275,
+              "primary_stress": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "residual_stress": 29520,
+              "yield_strength": 38000,
+              "toughness": 53523.1,
+              "temperature": null
+            },
+            "coefficients": {
+              "mode": "table_9b"
+            },
+            "fad": {
+              "base_constraint": "plane_strain",
+              "edge_constraint": "plane_strain",
+              "lr_max": 1,
+              "interaction_mode": "table_9_3",
+              "base": null,
+              "edge": null,
+              "lr_max_basis": "unknown",
+              "tensile_strength": null,
+              "cutoff_source": null
+            },
+            "fad_curve": null,
+            "pressure_reference": "automatic",
+            "pressure_sif": "example_g0",
+            "crack_length": "finite",
+            "crack_type": "surface",
+            "lbb": null,
+            "circumferential": {},
+            "remaining_life": null,
+            "sphere": null,
+            "plate": null,
+            "hole": null,
+            "arbitrary": null,
+            "embedded": null,
+            "nozzle": null,
+            "bar": null,
+            "ring": null,
+            "fillet": null,
+            "tee_junction": null,
+            "material_reference": null,
+            "load_cases": null,
+            "ductile_tearing": null,
+            "level3": null,
+            "limiting_flaw": null,
+            "annex_9i": null,
+            "method_c": null,
+            "component": null,
+            "primary_profile": null,
+            "characterization": null,
+            "material": {
+              "mode": "supplied"
+            },
+            "stress_profiles": {
+              "residual": {
+                "mode": "uniform",
+                "source": "PTB-14:2023 Example 9.5 printed residual stress (benchmark reproduction)."
+              },
+              "secondary": {
+                "mode": "none"
+              }
+            },
+            "applicability": {
+              "declarations": {
+                "assessment_level": "unknown",
+                "component": "unknown",
+                "crack_surface": "unknown",
+                "orientation": "unknown",
+                "crack_shape": "unknown",
+                "stress_coordinate": "unknown",
+                "material_family": "unknown",
+                "weld_condition": "unknown",
+                "design_basis": "unknown",
+                "creep_range": "unknown",
+                "dynamic_loading": "unknown",
+                "crack_growth": "unknown",
+                "discontinuity_distance": null
+              },
+              "reviews": {}
+            }
+          },
+          "basis": {},
+          "template_version": "1.0.7",
+          "id": "757c710a-57b1-4752-8ce8-947a40fe1669",
+          "kind": "assessment_template",
+          "revision": 1,
+          "created_at": "2026-10-25T11:39:53.439411+00:00",
+          "created_by": "open workspace",
+          "retired": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "independent-page-errors",
+    "data": [
+      {
+        "message": "Cannot read properties of undefined (reading 'toUpperCase')",
+        "stack": "TypeError: Cannot read properties of undefined (reading 'toUpperCase')\n    at Object.methodView [as method] (http://127.0.0.1:49468/app.js:3600:983)\n    at render (http://127.0.0.1:49468/app.js:1179:692)\n    at b.onclick (http://127.0.0.1:49468/app.js:4322:171)"
+      }
+    ]
+  }
+]

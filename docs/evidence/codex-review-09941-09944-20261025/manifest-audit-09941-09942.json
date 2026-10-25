@@ -1,0 +1,156 @@
+[
+  {
+    "version": "09941",
+    "commit": "daf7d3e",
+    "source_count": 938,
+    "mismatches": [],
+    "logs": {
+      "python": {
+        "exists": true,
+        "sha256": "bbff2964e2de287f1df74280cf4f29b51e4a47c00e199eb47a5554fad527c155",
+        "tail": [
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "exit 0"
+        ]
+      },
+      "javascript": {
+        "exists": true,
+        "sha256": "b98467841118f8c735967f31e7f1394b016c14a32fca91ecb8ebe1063f22f31f",
+        "tail": [
+          "# fail 0",
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 679.354417",
+          "exit 0"
+        ]
+      },
+      "frontend_api_contracts": {
+        "exists": true,
+        "sha256": "6c49357520977b267573760eef0d59b0fb4ab5d0d4c8ef0e76b591c528fe53a4",
+        "tail": [
+          "    \"outside changed geometry remains blocked\",",
+          "    \"full pressure manual A1 and paired Pb survive helper/API\",",
+          "    \"full pressure study archive/report retain mode and calculation evidence\"",
+          "  ],",
+          "  \"engine_version\": \"0.66.0\"",
+          "}"
+        ]
+      },
+      "browser": {
+        "exists": true,
+        "sha256": "b737ededa772a7513763ce5c4e4d61ab4009fc47f6a058f9048cd7230c6610c5",
+        "tail": [
+          "",
+          "To open last HTML report run:",
+          "\u001b[36m\u001b[39m",
+          "\u001b[36m  npx playwright show-report\u001b[39m",
+          "\u001b[36m\u001b[39m",
+          "exit 0"
+        ]
+      },
+      "python_postgres_local": {
+        "exists": true,
+        "sha256": "3cd400600e17aa8645e5141f73ef0b6065ead917d477948325a518cc761fdbec",
+        "tail": [
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "exit 0"
+        ],
+        "matches_manifest": true
+      }
+    },
+    "browser_stats": {
+      "startTime": "2026-10-24T23:56:33.650Z",
+      "duration": 461389.70300000004,
+      "expected": 211,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  {
+    "version": "09942",
+    "commit": "b3ae7d5",
+    "source_count": 942,
+    "mismatches": [],
+    "logs": {
+      "python": {
+        "exists": true,
+        "sha256": "928b0f02e57c9def1d0d246197ca574274c4e1d17fa279972fa9f1d487415bbd",
+        "tail": [
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "exit 0"
+        ]
+      },
+      "javascript": {
+        "exists": true,
+        "sha256": "e74e864a74448b170d5bb71d164e065bb101787133c4fcaf6a970b71f6d3fa71",
+        "tail": [
+          "# fail 0",
+          "# cancelled 0",
+          "# skipped 0",
+          "# todo 0",
+          "# duration_ms 676.827666",
+          "exit 0"
+        ]
+      },
+      "frontend_api_contracts": {
+        "exists": true,
+        "sha256": "caa3662772a18382a4762983ddf84419d8f17b500bdabebbfb8c0b8594b46f47",
+        "tail": [
+          "    \"outside changed geometry remains blocked\",",
+          "    \"full pressure manual A1 and paired Pb survive helper/API\",",
+          "    \"full pressure study archive/report retain mode and calculation evidence\"",
+          "  ],",
+          "  \"engine_version\": \"0.67.0\"",
+          "}"
+        ]
+      },
+      "browser": {
+        "exists": true,
+        "sha256": "938b856fac82efcb016da37fc763d4a8b42d0486d3cdd6698d44c92e3c962ae8",
+        "tail": [
+          "",
+          "To open last HTML report run:",
+          "\u001b[36m\u001b[39m",
+          "\u001b[36m  npx playwright show-report\u001b[39m",
+          "\u001b[36m\u001b[39m",
+          "exit 0"
+        ]
+      },
+      "python_postgres_local": {
+        "exists": true,
+        "sha256": "be924c6fde088aea24893db2b36b7dc0ed1a37e97810be8d991b14fcd13d5285",
+        "tail": [
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.",
+          "exit 0"
+        ],
+        "matches_manifest": true
+      }
+    },
+    "browser_stats": {
+      "startTime": "2026-10-25T00:34:40.144Z",
+      "duration": 479373.04000000004,
+      "expected": 219,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  }
+]
