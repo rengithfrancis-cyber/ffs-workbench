@@ -1,0 +1,1221 @@
+{
+  "config": {
+    "configFile": "/Users/Jackie/Documents/ASME software/.work/review-09945-znctdqwt/review-browser.config.cjs",
+    "rootDir": "/Users/Jackie/Documents/ASME software/.work/review-09945-znctdqwt",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/Jackie/Documents/ASME software/.work/review-09945-znctdqwt/browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/Users/Jackie/Documents/ASME software/.work/review-09945-znctdqwt/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/Jackie/Documents/ASME software/.work/review-09945-znctdqwt",
+        "testIgnore": [
+          "**/docs/evidence/**"
+        ],
+        "testMatch": [
+          "**/snapshot/tests/browser/repair-0994[1-5].spec.cjs",
+          "**/independent-partial.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "independent-partial.spec.cjs",
+      "file": "independent-partial.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "accepted null_load_case template cannot start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1985,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:32:33.462Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "accepted-but-unusable",
+                      "contentType": "application/json",
+                      "body": "ewogICJuYW1lIjogIm51bGxfbG9hZF9jYXNlIiwKICAicmVxdWVzdCI6IHsKICAgICJuYW1lIjogIm51bGxfbG9hZF9jYXNlIiwKICAgICJjYWxjdWxhdGlvbiI6IHsKICAgICAgImV4YW1wbGVfaWQiOiAibmV3LXByZXNzdXJlIiwKICAgICAgImlucHV0cyI6IHsKICAgICAgICAidW5pdF9zeXN0ZW0iOiAiVVMiLAogICAgICAgICJpbnNpZGVfcmFkaXVzIjogNjAsCiAgICAgICAgInRoaWNrbmVzcyI6IDEsCiAgICAgICAgImRlcHRoIjogMC4yLAogICAgICAgICJoYWxmX2xlbmd0aCI6IDEuNiwKICAgICAgICAicHJlc3N1cmUiOiAyNzUsCiAgICAgICAgInByaW1hcnlfc3RyZXNzIjogWwogICAgICAgICAgMCwKICAgICAgICAgIDAsCiAgICAgICAgICAwLAogICAgICAgICAgMCwKICAgICAgICAgIDAKICAgICAgICBdLAogICAgICAgICJyZXNpZHVhbF9zdHJlc3MiOiAyOTUyMCwKICAgICAgICAieWllbGRfc3RyZW5ndGgiOiAzODAwMCwKICAgICAgICAidG91Z2huZXNzIjogNTM1MjMuMSwKICAgICAgICAidGVtcGVyYXR1cmUiOiBudWxsCiAgICAgIH0sCiAgICAgICJjb2VmZmljaWVudHMiOiB7CiAgICAgICAgIm1vZGUiOiAidGFibGVfOWIiCiAgICAgIH0sCiAgICAgICJmYWQiOiB7CiAgICAgICAgImJhc2VfY29uc3RyYWludCI6ICJwbGFuZV9zdHJhaW4iLAogICAgICAgICJlZGdlX2NvbnN0cmFpbnQiOiAicGxhbmVfc3RyYWluIiwKICAgICAgICAibHJfbWF4IjogMSwKICAgICAgICAiaW50ZXJhY3Rpb25fbW9kZSI6ICJ0YWJsZV85XzMiLAogICAgICAgICJiYXNlIjogbnVsbCwKICAgICAgICAiZWRnZSI6IG51bGwsCiAgICAgICAgImxyX21heF9iYXNpcyI6ICJ1bmtub3duIiwKICAgICAgICAidGVuc2lsZV9zdHJlbmd0aCI6IG51bGwsCiAgICAgICAgImN1dG9mZl9zb3VyY2UiOiBudWxsCiAgICAgIH0sCiAgICAgICJmYWRfY3VydmUiOiBudWxsLAogICAgICAicHJlc3N1cmVfcmVmZXJlbmNlIjogImF1dG9tYXRpYyIsCiAgICAgICJwcmVzc3VyZV9zaWYiOiAiZXhhbXBsZV9nMCIsCiAgICAgICJjcmFja19sZW5ndGgiOiAiZmluaXRlIiwKICAgICAgImNyYWNrX3R5cGUiOiAic3VyZmFjZSIsCiAgICAgICJsYmIiOiBudWxsLAogICAgICAiY2lyY3VtZmVyZW50aWFsIjoge30sCiAgICAgICJyZW1haW5pbmdfbGlmZSI6IG51bGwsCiAgICAgICJzcGhlcmUiOiBudWxsLAogICAgICAicGxhdGUiOiBudWxsLAogICAgICAiaG9sZSI6IG51bGwsCiAgICAgICJhcmJpdHJhcnkiOiBudWxsLAogICAgICAiZW1iZWRkZWQiOiBudWxsLAogICAgICAibm96emxlIjogbnVsbCwKICAgICAgImJhciI6IG51bGwsCiAgICAgICJyaW5nIjogbnVsbCwKICAgICAgImZpbGxldCI6IG51bGwsCiAgICAgICJ0ZWVfanVuY3Rpb24iOiBudWxsLAogICAgICAibWF0ZXJpYWxfcmVmZXJlbmNlIjogbnVsbCwKICAgICAgImxvYWRfY2FzZXMiOiB7CiAgICAgICAgImJhc2lzIjogIkluZGVwZW5kZW50IHJldmlldyIsCiAgICAgICAgImNhc2VzIjogWwogICAgICAgICAgbnVsbAogICAgICAgIF0KICAgICAgfSwKICAgICAgImR1Y3RpbGVfdGVhcmluZyI6IG51bGwsCiAgICAgICJsZXZlbDMiOiBudWxsLAogICAgICAibGltaXRpbmdfZmxhdyI6IG51bGwsCiAgICAgICJhbm5leF85aSI6IG51bGwsCiAgICAgICJtZXRob2RfYyI6IG51bGwsCiAgICAgICJjb21wb25lbnQiOiBudWxsLAogICAgICAicHJpbWFyeV9wcm9maWxlIjogbnVsbCwKICAgICAgImNoYXJhY3Rlcml6YXRpb24iOiBudWxsLAogICAgICAibWF0ZXJpYWwiOiB7CiAgICAgICAgIm1vZGUiOiAic3VwcGxpZWQiCiAgICAgIH0sCiAgICAgICJzdHJlc3NfcHJvZmlsZXMiOiB7CiAgICAgICAgInJlc2lkdWFsIjogewogICAgICAgICAgIm1vZGUiOiAidW5pZm9ybSIsCiAgICAgICAgICAic291cmNlIjogIlBUQi0xNDoyMDIzIEV4YW1wbGUgOS41IHByaW50ZWQgcmVzaWR1YWwgc3RyZXNzIChiZW5jaG1hcmsgcmVwcm9kdWN0aW9uKS4iCiAgICAgICAgfSwKICAgICAgICAic2Vjb25kYXJ5IjogewogICAgICAgICAgIm1vZGUiOiAibm9uZSIKICAgICAgICB9CiAgICAgIH0sCiAgICAgICJhcHBsaWNhYmlsaXR5IjogewogICAgICAgICJkZWNsYXJhdGlvbnMiOiB7CiAgICAgICAgICAiYXNzZXNzbWVudF9sZXZlbCI6ICJ1bmtub3duIiwKICAgICAgICAgICJjb21wb25lbnQiOiAidW5rbm93biIsCiAgICAgICAgICAiY3JhY2tfc3VyZmFjZSI6ICJ1bmtub3duIiwKICAgICAgICAgICJvcmllbnRhdGlvbiI6ICJ1bmtub3duIiwKICAgICAgICAgICJjcmFja19zaGFwZSI6ICJ1bmtub3duIiwKICAgICAgICAgICJzdHJlc3NfY29vcmRpbmF0ZSI6ICJ1bmtub3duIiwKICAgICAgICAgICJtYXRlcmlhbF9mYW1pbHkiOiAidW5rbm93biIsCiAgICAgICAgICAid2VsZF9jb25kaXRpb24iOiAidW5rbm93biIsCiAgICAgICAgICAiZGVzaWduX2Jhc2lzIjogInVua25vd24iLAogICAgICAgICAgImNyZWVwX3JhbmdlIjogInVua25vd24iLAogICAgICAgICAgImR5bmFtaWNfbG9hZGluZyI6ICJ1bmtub3duIiwKICAgICAgICAgICJjcmFja19ncm93dGgiOiAidW5rbm93biIsCiAgICAgICAgICAiZGlzY29udGludWl0eV9kaXN0YW5jZSI6IG51bGwKICAgICAgICB9LAogICAgICAgICJyZXZpZXdzIjoge30KICAgICAgfQogICAgfSwKICAgICJkZWNsYXJhdGlvbiI6IHsKICAgICAgImNvbXBvbmVudCI6ICJjeWxpbmRlciIsCiAgICAgICJjcmFjayI6ICJzdXJmYWNlIiwKICAgICAgIm9yaWVudGF0aW9uIjogImNpcmN1bWZlcmVudGlhbCIsCiAgICAgICJleHRlbnQiOiAiZmluaXRlIiwKICAgICAgInN1cmZhY2UiOiAiaW5zaWRlIiwKICAgICAgImxvYWRpbmciOiAicHJlc3N1cmUiLAogICAgICAiam9pbnQiOiAibm9uZSIsCiAgICAgICJhdHRhY2htZW50IjogbnVsbCwKICAgICAgInNoZWxsIjogbnVsbAogICAgfSwKICAgICJrZWVwX3N0ZXBzIjogWwogICAgICAiZ2VvbWV0cnkiLAogICAgICAibG9hZHMiLAogICAgICAibWF0ZXJpYWwiLAogICAgICAicmVzaWR1YWwiCiAgICBdLAogICAgInJvdXRlIjogIiIKICB9LAogICJyb3V0ZV9jaGVjayI6IHsKICAgICJyb3V0ZSI6ICJjeWxfY2lyY19zdXJmYWNlIiwKICAgICJyb3V0ZV90aXRsZSI6ICJDeWxpbmRlciwgY2lyY3VtZmVyZW50aWFsIHN1cmZhY2UgY3JhY2ssIHNlbWktZWxsaXB0aWNhbCIsCiAgICAiY29uc2lzdGVudCI6IHRydWUsCiAgICAicmVhc29uIjogIiIsCiAgICAiY2FsY3VsYXRpb24iOiB7CiAgICAgICJleGFtcGxlX2lkIjogIm5ldy1wcmVzc3VyZSIsCiAgICAgICJpbnB1dHMiOiB7CiAgICAgICAgInVuaXRfc3lzdGVtIjogIlVTIiwKICAgICAgICAiaW5zaWRlX3JhZGl1cyI6IDYwLAogICAgICAgICJ0aGlja25lc3MiOiAxLAogICAgICAgICJkZXB0aCI6IDAuMiwKICAgICAgICAiaGFsZl9sZW5ndGgiOiAxLjYsCiAgICAgICAgInByZXNzdXJlIjogMjc1LAogICAgICAgICJwcmltYXJ5X3N0cmVzcyI6IFsKICAgICAgICAgIDAsCiAgICAgICAgICAwLAogICAgICAgICAgMCwKICAgICAgICAgIDAsCiAgICAgICAgICAwCiAgICAgICAgXSwKICAgICAgICAicmVzaWR1YWxfc3RyZXNzIjogMjk1MjAsCiAgICAgICAgInlpZWxkX3N0cmVuZ3RoIjogMzgwMDAsCiAgICAgICAgInRvdWdobmVzcyI6IDUzNTIzLjEsCiAgICAgICAgInRlbXBlcmF0dXJlIjogbnVsbAogICAgICB9LAogICAgICAiY29lZmZpY2llbnRzIjogewogICAgICAgICJtb2RlIjogInRhYmxlXzliIgogICAgICB9LAogICAgICAiZmFkIjogewogICAgICAgICJiYXNlX2NvbnN0cmFpbnQiOiAicGxhbmVfc3RyYWluIiwKICAgICAgICAiZWRnZV9jb25zdHJhaW50IjogInBsYW5lX3N0cmFpbiIsCiAgICAgICAgImxyX21heCI6IDEsCiAgICAgICAgImludGVyYWN0aW9uX21vZGUiOiAidGFibGVfOV8zIiwKICAgICAgICAiYmFzZSI6IG51bGwsCiAgICAgICAgImVkZ2UiOiBudWxsLAogICAgICAgICJscl9tYXhfYmFzaXMiOiAidW5rbm93biIsCiAgICAgICAgInRlbnNpbGVfc3RyZW5ndGgiOiBudWxsLAogICAgICAgICJjdXRvZmZfc291cmNlIjogbnVsbAogICAgICB9LAogICAgICAiZmFkX2N1cnZlIjogbnVsbCwKICAgICAgInByZXNzdXJlX3JlZmVyZW5jZSI6ICJhdXRvbWF0aWMiLAogICAgICAicHJlc3N1cmVfc2lmIjogImV4YW1wbGVfZzAiLAogICAgICAiY3JhY2tfbGVuZ3RoIjogImZpbml0ZSIsCiAgICAgICJjcmFja190eXBlIjogInN1cmZhY2UiLAogICAgICAibGJiIjogbnVsbCwKICAgICAgImNpcmN1bWZlcmVudGlhbCI6IHsKICAgICAgICAic2hhcGUiOiAic2VtaV9lbGxpcHRpY2FsIiwKICAgICAgICAic3VyZmFjZSI6ICJpbnNpZGUiLAogICAgICAgICJsb2FkaW5nIjogInByZXNzdXJlIiwKICAgICAgICAicG9seW5vbWlhbF9pbmNsdWRlc19heGlhbCI6IHRydWUsCiAgICAgICAgInN0cmVzc19zb3VyY2UiOiAiIgogICAgICB9LAogICAgICAicmVtYWluaW5nX2xpZmUiOiBudWxsLAogICAgICAic3BoZXJlIjogbnVsbCwKICAgICAgInBsYXRlIjogbnVsbCwKICAgICAgImhvbGUiOiBudWxsLAogICAgICAiYXJiaXRyYXJ5IjogbnVsbCwKICAgICAgImVtYmVkZGVkIjogbnVsbCwKICAgICAgIm5venpsZSI6IG51bGwsCiAgICAgICJiYXIiOiBudWxsLAogICAgICAicmluZyI6IG51bGwsCiAgICAgICJmaWxsZXQiOiBudWxsLAogICAgICAidGVlX2p1bmN0aW9uIjogbnVsbCwKICAgICAgIm1hdGVyaWFsX3JlZmVyZW5jZSI6IG51bGwsCiAgICAgICJsb2FkX2Nhc2VzIjogewogICAgICAgICJiYXNpcyI6ICJJbmRlcGVuZGVudCByZXZpZXciLAogICAgICAgICJjYXNlcyI6IFsKICAgICAgICAgIG51bGwKICAgICAgICBdCiAgICAgIH0sCiAgICAgICJkdWN0aWxlX3RlYXJpbmciOiBudWxsLAogICAgICAibGV2ZWwzIjogbnVsbCwKICAgICAgImxpbWl0aW5nX2ZsYXciOiBudWxsLAogICAgICAiYW5uZXhfOWkiOiBudWxsLAogICAgICAibWV0aG9kX2MiOiBudWxsLAogICAgICAiY29tcG9uZW50IjogbnVsbCwKICAgICAgInByaW1hcnlfcHJvZmlsZSI6IG51bGwsCiAgICAgICJjaGFyYWN0ZXJpemF0aW9uIjogbnVsbCwKICAgICAgIm1hdGVyaWFsIjogewogICAgICAgICJtb2RlIjogInN1cHBsaWVkIgogICAgICB9LAogICAgICAic3RyZXNzX3Byb2ZpbGVzIjogewogICAgICAgICJyZXNpZHVhbCI6IHsKICAgICAgICAgICJtb2RlIjogInVuaWZvcm0iLAogICAgICAgICAgInNvdXJjZSI6ICJQVEItMTQ6MjAyMyBFeGFtcGxlIDkuNSBwcmludGVkIHJlc2lkdWFsIHN0cmVzcyAoYmVuY2htYXJrIHJlcHJvZHVjdGlvbikuIgogICAgICAgIH0sCiAgICAgICAgInNlY29uZGFyeSI6IHsKICAgICAgICAgICJtb2RlIjogIm5vbmUiCiAgICAgICAgfQogICAgICB9LAogICAgICAiYXBwbGljYWJpbGl0eSI6IHsKICAgICAgICAiZGVjbGFyYXRpb25zIjogewogICAgICAgICAgImFzc2Vzc21lbnRfbGV2ZWwiOiAidW5rbm93biIsCiAgICAgICAgICAiY29tcG9uZW50IjogInVua25vd24iLAogICAgICAgICAgImNyYWNrX3N1cmZhY2UiOiAidW5rbm93biIsCiAgICAgICAgICAib3JpZW50YXRpb24iOiAidW5rbm93biIsCiAgICAgICAgICAiY3JhY2tfc2hhcGUiOiAidW5rbm93biIsCiAgICAgICAgICAic3RyZXNzX2Nvb3JkaW5hdGUiOiAidW5rbm93biIsCiAgICAgICAgICAibWF0ZXJpYWxfZmFtaWx5IjogInVua25vd24iLAogICAgICAgICAgIndlbGRfY29uZGl0aW9uIjogInVua25vd24iLAogICAgICAgICAgImRlc2lnbl9iYXNpcyI6ICJ1bmtub3duIiwKICAgICAgICAgICJjcmVlcF9yYW5nZSI6ICJ1bmtub3duIiwKICAgICAgICAgICJkeW5hbWljX2xvYWRpbmciOiAidW5rbm93biIsCiAgICAgICAgICAiY3JhY2tfZ3Jvd3RoIjogInVua25vd24iLAogICAgICAgICAgImRpc2NvbnRpbnVpdHlfZGlzdGFuY2UiOiBudWxsCiAgICAgICAgfSwKICAgICAgICAicmV2aWV3cyI6IHt9CiAgICAgIH0KICAgIH0KICB9LAogICJlcnJvciI6ICJDYW5ub3QgcmVhZCBwcm9wZXJ0aWVzIG9mIG51bGwgKHJlYWRpbmcgJ2xhYmVsJykiCn0="
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c9e7b8708403431d9801-ee6ae1fbda574c10a26a",
+          "file": "independent-partial.spec.cjs",
+          "line": 5,
+          "column": 2
+        },
+        {
+          "title": "accepted missing_cases template cannot start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1844,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:32:35.627Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "accepted-but-unusable",
+                      "contentType": "application/json",
+                      "body": "ewogICJuYW1lIjogIm1pc3NpbmdfY2FzZXMiLAogICJyZXF1ZXN0IjogewogICAgIm5hbWUiOiAibWlzc2luZ19jYXNlcyIsCiAgICAiY2FsY3VsYXRpb24iOiB7CiAgICAgICJleGFtcGxlX2lkIjogIm5ldy1wcmVzc3VyZSIsCiAgICAgICJpbnB1dHMiOiB7CiAgICAgICAgInVuaXRfc3lzdGVtIjogIlVTIiwKICAgICAgICAiaW5zaWRlX3JhZGl1cyI6IDYwLAogICAgICAgICJ0aGlja25lc3MiOiAxLAogICAgICAgICJkZXB0aCI6IDAuMiwKICAgICAgICAiaGFsZl9sZW5ndGgiOiAxLjYsCiAgICAgICAgInByZXNzdXJlIjogMjc1LAogICAgICAgICJwcmltYXJ5X3N0cmVzcyI6IFsKICAgICAgICAgIDAsCiAgICAgICAgICAwLAogICAgICAgICAgMCwKICAgICAgICAgIDAsCiAgICAgICAgICAwCiAgICAgICAgXSwKICAgICAgICAicmVzaWR1YWxfc3RyZXNzIjogMjk1MjAsCiAgICAgICAgInlpZWxkX3N0cmVuZ3RoIjogMzgwMDAsCiAgICAgICAgInRvdWdobmVzcyI6IDUzNTIzLjEsCiAgICAgICAgInRlbXBlcmF0dXJlIjogbnVsbAogICAgICB9LAogICAgICAiY29lZmZpY2llbnRzIjogewogICAgICAgICJtb2RlIjogInRhYmxlXzliIgogICAgICB9LAogICAgICAiZmFkIjogewogICAgICAgICJiYXNlX2NvbnN0cmFpbnQiOiAicGxhbmVfc3RyYWluIiwKICAgICAgICAiZWRnZV9jb25zdHJhaW50IjogInBsYW5lX3N0cmFpbiIsCiAgICAgICAgImxyX21heCI6IDEsCiAgICAgICAgImludGVyYWN0aW9uX21vZGUiOiAidGFibGVfOV8zIiwKICAgICAgICAiYmFzZSI6IG51bGwsCiAgICAgICAgImVkZ2UiOiBudWxsLAogICAgICAgICJscl9tYXhfYmFzaXMiOiAidW5rbm93biIsCiAgICAgICAgInRlbnNpbGVfc3RyZW5ndGgiOiBudWxsLAogICAgICAgICJjdXRvZmZfc291cmNlIjogbnVsbAogICAgICB9LAogICAgICAiZmFkX2N1cnZlIjogbnVsbCwKICAgICAgInByZXNzdXJlX3JlZmVyZW5jZSI6ICJhdXRvbWF0aWMiLAogICAgICAicHJlc3N1cmVfc2lmIjogImV4YW1wbGVfZzAiLAogICAgICAiY3JhY2tfbGVuZ3RoIjogImZpbml0ZSIsCiAgICAgICJjcmFja190eXBlIjogInN1cmZhY2UiLAogICAgICAibGJiIjogbnVsbCwKICAgICAgImNpcmN1bWZlcmVudGlhbCI6IHt9LAogICAgICAicmVtYWluaW5nX2xpZmUiOiBudWxsLAogICAgICAic3BoZXJlIjogbnVsbCwKICAgICAgInBsYXRlIjogbnVsbCwKICAgICAgImhvbGUiOiBudWxsLAogICAgICAiYXJiaXRyYXJ5IjogbnVsbCwKICAgICAgImVtYmVkZGVkIjogbnVsbCwKICAgICAgIm5venpsZSI6IG51bGwsCiAgICAgICJiYXIiOiBudWxsLAogICAgICAicmluZyI6IG51bGwsCiAgICAgICJmaWxsZXQiOiBudWxsLAogICAgICAidGVlX2p1bmN0aW9uIjogbnVsbCwKICAgICAgIm1hdGVyaWFsX3JlZmVyZW5jZSI6IG51bGwsCiAgICAgICJsb2FkX2Nhc2VzIjogewogICAgICAgICJiYXNpcyI6ICJJbmRlcGVuZGVudCByZXZpZXciCiAgICAgIH0sCiAgICAgICJkdWN0aWxlX3RlYXJpbmciOiBudWxsLAogICAgICAibGV2ZWwzIjogbnVsbCwKICAgICAgImxpbWl0aW5nX2ZsYXciOiBudWxsLAogICAgICAiYW5uZXhfOWkiOiBudWxsLAogICAgICAibWV0aG9kX2MiOiBudWxsLAogICAgICAiY29tcG9uZW50IjogbnVsbCwKICAgICAgInByaW1hcnlfcHJvZmlsZSI6IG51bGwsCiAgICAgICJjaGFyYWN0ZXJpemF0aW9uIjogbnVsbCwKICAgICAgIm1hdGVyaWFsIjogewogICAgICAgICJtb2RlIjogInN1cHBsaWVkIgogICAgICB9LAogICAgICAic3RyZXNzX3Byb2ZpbGVzIjogewogICAgICAgICJyZXNpZHVhbCI6IHsKICAgICAgICAgICJtb2RlIjogInVuaWZvcm0iLAogICAgICAgICAgInNvdXJjZSI6ICJQVEItMTQ6MjAyMyBFeGFtcGxlIDkuNSBwcmludGVkIHJlc2lkdWFsIHN0cmVzcyAoYmVuY2htYXJrIHJlcHJvZHVjdGlvbikuIgogICAgICAgIH0sCiAgICAgICAgInNlY29uZGFyeSI6IHsKICAgICAgICAgICJtb2RlIjogIm5vbmUiCiAgICAgICAgfQogICAgICB9LAogICAgICAiYXBwbGljYWJpbGl0eSI6IHsKICAgICAgICAiZGVjbGFyYXRpb25zIjogewogICAgICAgICAgImFzc2Vzc21lbnRfbGV2ZWwiOiAidW5rbm93biIsCiAgICAgICAgICAiY29tcG9uZW50IjogInVua25vd24iLAogICAgICAgICAgImNyYWNrX3N1cmZhY2UiOiAidW5rbm93biIsCiAgICAgICAgICAib3JpZW50YXRpb24iOiAidW5rbm93biIsCiAgICAgICAgICAiY3JhY2tfc2hhcGUiOiAidW5rbm93biIsCiAgICAgICAgICAic3RyZXNzX2Nvb3JkaW5hdGUiOiAidW5rbm93biIsCiAgICAgICAgICAibWF0ZXJpYWxfZmFtaWx5IjogInVua25vd24iLAogICAgICAgICAgIndlbGRfY29uZGl0aW9uIjogInVua25vd24iLAogICAgICAgICAgImRlc2lnbl9iYXNpcyI6ICJ1bmtub3duIiwKICAgICAgICAgICJjcmVlcF9yYW5nZSI6ICJ1bmtub3duIiwKICAgICAgICAgICJkeW5hbWljX2xvYWRpbmciOiAidW5rbm93biIsCiAgICAgICAgICAiY3JhY2tfZ3Jvd3RoIjogInVua25vd24iLAogICAgICAgICAgImRpc2NvbnRpbnVpdHlfZGlzdGFuY2UiOiBudWxsCiAgICAgICAgfSwKICAgICAgICAicmV2aWV3cyI6IHt9CiAgICAgIH0KICAgIH0sCiAgICAiZGVjbGFyYXRpb24iOiB7CiAgICAgICJjb21wb25lbnQiOiAiY3lsaW5kZXIiLAogICAgICAiY3JhY2siOiAic3VyZmFjZSIsCiAgICAgICJvcmllbnRhdGlvbiI6ICJjaXJjdW1mZXJlbnRpYWwiLAogICAgICAiZXh0ZW50IjogImZpbml0ZSIsCiAgICAgICJzdXJmYWNlIjogImluc2lkZSIsCiAgICAgICJsb2FkaW5nIjogInByZXNzdXJlIiwKICAgICAgImpvaW50IjogIm5vbmUiLAogICAgICAiYXR0YWNobWVudCI6IG51bGwsCiAgICAgICJzaGVsbCI6IG51bGwKICAgIH0sCiAgICAia2VlcF9zdGVwcyI6IFsKICAgICAgImdlb21ldHJ5IiwKICAgICAgImxvYWRzIiwKICAgICAgIm1hdGVyaWFsIiwKICAgICAgInJlc2lkdWFsIgogICAgXSwKICAgICJyb3V0ZSI6ICIiCiAgfSwKICAicm91dGVfY2hlY2siOiB7CiAgICAicm91dGUiOiAiY3lsX2NpcmNfc3VyZmFjZSIsCiAgICAicm91dGVfdGl0bGUiOiAiQ3lsaW5kZXIsIGNpcmN1bWZlcmVudGlhbCBzdXJmYWNlIGNyYWNrLCBzZW1pLWVsbGlwdGljYWwiLAogICAgImNvbnNpc3RlbnQiOiB0cnVlLAogICAgInJlYXNvbiI6ICIiLAogICAgImNhbGN1bGF0aW9uIjogewogICAgICAiZXhhbXBsZV9pZCI6ICJuZXctcHJlc3N1cmUiLAogICAgICAiaW5wdXRzIjogewogICAgICAgICJ1bml0X3N5c3RlbSI6ICJVUyIsCiAgICAgICAgImluc2lkZV9yYWRpdXMiOiA2MCwKICAgICAgICAidGhpY2tuZXNzIjogMSwKICAgICAgICAiZGVwdGgiOiAwLjIsCiAgICAgICAgImhhbGZfbGVuZ3RoIjogMS42LAogICAgICAgICJwcmVzc3VyZSI6IDI3NSwKICAgICAgICAicHJpbWFyeV9zdHJlc3MiOiBbCiAgICAgICAgICAwLAogICAgICAgICAgMCwKICAgICAgICAgIDAsCiAgICAgICAgICAwLAogICAgICAgICAgMAogICAgICAgIF0sCiAgICAgICAgInJlc2lkdWFsX3N0cmVzcyI6IDI5NTIwLAogICAgICAgICJ5aWVsZF9zdHJlbmd0aCI6IDM4MDAwLAogICAgICAgICJ0b3VnaG5lc3MiOiA1MzUyMy4xLAogICAgICAgICJ0ZW1wZXJhdHVyZSI6IG51bGwKICAgICAgfSwKICAgICAgImNvZWZmaWNpZW50cyI6IHsKICAgICAgICAibW9kZSI6ICJ0YWJsZV85YiIKICAgICAgfSwKICAgICAgImZhZCI6IHsKICAgICAgICAiYmFzZV9jb25zdHJhaW50IjogInBsYW5lX3N0cmFpbiIsCiAgICAgICAgImVkZ2VfY29uc3RyYWludCI6ICJwbGFuZV9zdHJhaW4iLAogICAgICAgICJscl9tYXgiOiAxLAogICAgICAgICJpbnRlcmFjdGlvbl9tb2RlIjogInRhYmxlXzlfMyIsCiAgICAgICAgImJhc2UiOiBudWxsLAogICAgICAgICJlZGdlIjogbnVsbCwKICAgICAgICAibHJfbWF4X2Jhc2lzIjogInVua25vd24iLAogICAgICAgICJ0ZW5zaWxlX3N0cmVuZ3RoIjogbnVsbCwKICAgICAgICAiY3V0b2ZmX3NvdXJjZSI6IG51bGwKICAgICAgfSwKICAgICAgImZhZF9jdXJ2ZSI6IG51bGwsCiAgICAgICJwcmVzc3VyZV9yZWZlcmVuY2UiOiAiYXV0b21hdGljIiwKICAgICAgInByZXNzdXJlX3NpZiI6ICJleGFtcGxlX2cwIiwKICAgICAgImNyYWNrX2xlbmd0aCI6ICJmaW5pdGUiLAogICAgICAiY3JhY2tfdHlwZSI6ICJzdXJmYWNlIiwKICAgICAgImxiYiI6IG51bGwsCiAgICAgICJjaXJjdW1mZXJlbnRpYWwiOiB7CiAgICAgICAgInNoYXBlIjogInNlbWlfZWxsaXB0aWNhbCIsCiAgICAgICAgInN1cmZhY2UiOiAiaW5zaWRlIiwKICAgICAgICAibG9hZGluZyI6ICJwcmVzc3VyZSIsCiAgICAgICAgInBvbHlub21pYWxfaW5jbHVkZXNfYXhpYWwiOiB0cnVlLAogICAgICAgICJzdHJlc3Nfc291cmNlIjogIiIKICAgICAgfSwKICAgICAgInJlbWFpbmluZ19saWZlIjogbnVsbCwKICAgICAgInNwaGVyZSI6IG51bGwsCiAgICAgICJwbGF0ZSI6IG51bGwsCiAgICAgICJob2xlIjogbnVsbCwKICAgICAgImFyYml0cmFyeSI6IG51bGwsCiAgICAgICJlbWJlZGRlZCI6IG51bGwsCiAgICAgICJub3p6bGUiOiBudWxsLAogICAgICAiYmFyIjogbnVsbCwKICAgICAgInJpbmciOiBudWxsLAogICAgICAiZmlsbGV0IjogbnVsbCwKICAgICAgInRlZV9qdW5jdGlvbiI6IG51bGwsCiAgICAgICJtYXRlcmlhbF9yZWZlcmVuY2UiOiBudWxsLAogICAgICAibG9hZF9jYXNlcyI6IHsKICAgICAgICAiYmFzaXMiOiAiSW5kZXBlbmRlbnQgcmV2aWV3IgogICAgICB9LAogICAgICAiZHVjdGlsZV90ZWFyaW5nIjogbnVsbCwKICAgICAgImxldmVsMyI6IG51bGwsCiAgICAgICJsaW1pdGluZ19mbGF3IjogbnVsbCwKICAgICAgImFubmV4XzlpIjogbnVsbCwKICAgICAgIm1ldGhvZF9jIjogbnVsbCwKICAgICAgImNvbXBvbmVudCI6IG51bGwsCiAgICAgICJwcmltYXJ5X3Byb2ZpbGUiOiBudWxsLAogICAgICAiY2hhcmFjdGVyaXphdGlvbiI6IG51bGwsCiAgICAgICJtYXRlcmlhbCI6IHsKICAgICAgICAibW9kZSI6ICJzdXBwbGllZCIKICAgICAgfSwKICAgICAgInN0cmVzc19wcm9maWxlcyI6IHsKICAgICAgICAicmVzaWR1YWwiOiB7CiAgICAgICAgICAibW9kZSI6ICJ1bmlmb3JtIiwKICAgICAgICAgICJzb3VyY2UiOiAiUFRCLTE0OjIwMjMgRXhhbXBsZSA5LjUgcHJpbnRlZCByZXNpZHVhbCBzdHJlc3MgKGJlbmNobWFyayByZXByb2R1Y3Rpb24pLiIKICAgICAgICB9LAogICAgICAgICJzZWNvbmRhcnkiOiB7CiAgICAgICAgICAibW9kZSI6ICJub25lIgogICAgICAgIH0KICAgICAgfSwKICAgICAgImFwcGxpY2FiaWxpdHkiOiB7CiAgICAgICAgImRlY2xhcmF0aW9ucyI6IHsKICAgICAgICAgICJhc3Nlc3NtZW50X2xldmVsIjogInVua25vd24iLAogICAgICAgICAgImNvbXBvbmVudCI6ICJ1bmtub3duIiwKICAgICAgICAgICJjcmFja19zdXJmYWNlIjogInVua25vd24iLAogICAgICAgICAgIm9yaWVudGF0aW9uIjogInVua25vd24iLAogICAgICAgICAgImNyYWNrX3NoYXBlIjogInVua25vd24iLAogICAgICAgICAgInN0cmVzc19jb29yZGluYXRlIjogInVua25vd24iLAogICAgICAgICAgIm1hdGVyaWFsX2ZhbWlseSI6ICJ1bmtub3duIiwKICAgICAgICAgICJ3ZWxkX2NvbmRpdGlvbiI6ICJ1bmtub3duIiwKICAgICAgICAgICJkZXNpZ25fYmFzaXMiOiAidW5rbm93biIsCiAgICAgICAgICAiY3JlZXBfcmFuZ2UiOiAidW5rbm93biIsCiAgICAgICAgICAiZHluYW1pY19sb2FkaW5nIjogInVua25vd24iLAogICAgICAgICAgImNyYWNrX2dyb3d0aCI6ICJ1bmtub3duIiwKICAgICAgICAgICJkaXNjb250aW51aXR5X2Rpc3RhbmNlIjogbnVsbAogICAgICAgIH0sCiAgICAgICAgInJldmlld3MiOiB7fQogICAgICB9CiAgICB9CiAgfSwKICAiZXJyb3IiOiAiQ2Fubm90IHJlYWQgcHJvcGVydGllcyBvZiB1bmRlZmluZWQgKHJlYWRpbmcgJ21hcCcpIgp9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c9e7b8708403431d9801-09b2f6fcc15108ffeebb",
+          "file": "independent-partial.spec.cjs",
+          "line": 5,
+          "column": 2
+        },
+        {
+          "title": "accepted null_cases template cannot start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1840,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:32:37.480Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "accepted-but-unusable",
+                      "contentType": "application/json",
+                      "body": "ewogICJuYW1lIjogIm51bGxfY2FzZXMiLAogICJyZXF1ZXN0IjogewogICAgIm5hbWUiOiAibnVsbF9jYXNlcyIsCiAgICAiY2FsY3VsYXRpb24iOiB7CiAgICAgICJleGFtcGxlX2lkIjogIm5ldy1wcmVzc3VyZSIsCiAgICAgICJpbnB1dHMiOiB7CiAgICAgICAgInVuaXRfc3lzdGVtIjogIlVTIiwKICAgICAgICAiaW5zaWRlX3JhZGl1cyI6IDYwLAogICAgICAgICJ0aGlja25lc3MiOiAxLAogICAgICAgICJkZXB0aCI6IDAuMiwKICAgICAgICAiaGFsZl9sZW5ndGgiOiAxLjYsCiAgICAgICAgInByZXNzdXJlIjogMjc1LAogICAgICAgICJwcmltYXJ5X3N0cmVzcyI6IFsKICAgICAgICAgIDAsCiAgICAgICAgICAwLAogICAgICAgICAgMCwKICAgICAgICAgIDAsCiAgICAgICAgICAwCiAgICAgICAgXSwKICAgICAgICAicmVzaWR1YWxfc3RyZXNzIjogMjk1MjAsCiAgICAgICAgInlpZWxkX3N0cmVuZ3RoIjogMzgwMDAsCiAgICAgICAgInRvdWdobmVzcyI6IDUzNTIzLjEsCiAgICAgICAgInRlbXBlcmF0dXJlIjogbnVsbAogICAgICB9LAogICAgICAiY29lZmZpY2llbnRzIjogewogICAgICAgICJtb2RlIjogInRhYmxlXzliIgogICAgICB9LAogICAgICAiZmFkIjogewogICAgICAgICJiYXNlX2NvbnN0cmFpbnQiOiAicGxhbmVfc3RyYWluIiwKICAgICAgICAiZWRnZV9jb25zdHJhaW50IjogInBsYW5lX3N0cmFpbiIsCiAgICAgICAgImxyX21heCI6IDEsCiAgICAgICAgImludGVyYWN0aW9uX21vZGUiOiAidGFibGVfOV8zIiwKICAgICAgICAiYmFzZSI6IG51bGwsCiAgICAgICAgImVkZ2UiOiBudWxsLAogICAgICAgICJscl9tYXhfYmFzaXMiOiAidW5rbm93biIsCiAgICAgICAgInRlbnNpbGVfc3RyZW5ndGgiOiBudWxsLAogICAgICAgICJjdXRvZmZfc291cmNlIjogbnVsbAogICAgICB9LAogICAgICAiZmFkX2N1cnZlIjogbnVsbCwKICAgICAgInByZXNzdXJlX3JlZmVyZW5jZSI6ICJhdXRvbWF0aWMiLAogICAgICAicHJlc3N1cmVfc2lmIjogImV4YW1wbGVfZzAiLAogICAgICAiY3JhY2tfbGVuZ3RoIjogImZpbml0ZSIsCiAgICAgICJjcmFja190eXBlIjogInN1cmZhY2UiLAogICAgICAibGJiIjogbnVsbCwKICAgICAgImNpcmN1bWZlcmVudGlhbCI6IHt9LAogICAgICAicmVtYWluaW5nX2xpZmUiOiBudWxsLAogICAgICAic3BoZXJlIjogbnVsbCwKICAgICAgInBsYXRlIjogbnVsbCwKICAgICAgImhvbGUiOiBudWxsLAogICAgICAiYXJiaXRyYXJ5IjogbnVsbCwKICAgICAgImVtYmVkZGVkIjogbnVsbCwKICAgICAgIm5venpsZSI6IG51bGwsCiAgICAgICJiYXIiOiBudWxsLAogICAgICAicmluZyI6IG51bGwsCiAgICAgICJmaWxsZXQiOiBudWxsLAogICAgICAidGVlX2p1bmN0aW9uIjogbnVsbCwKICAgICAgIm1hdGVyaWFsX3JlZmVyZW5jZSI6IG51bGwsCiAgICAgICJsb2FkX2Nhc2VzIjogewogICAgICAgICJiYXNpcyI6ICJJbmRlcGVuZGVudCByZXZpZXciLAogICAgICAgICJjYXNlcyI6IG51bGwKICAgICAgfSwKICAgICAgImR1Y3RpbGVfdGVhcmluZyI6IG51bGwsCiAgICAgICJsZXZlbDMiOiBudWxsLAogICAgICAibGltaXRpbmdfZmxhdyI6IG51bGwsCiAgICAgICJhbm5leF85aSI6IG51bGwsCiAgICAgICJtZXRob2RfYyI6IG51bGwsCiAgICAgICJjb21wb25lbnQiOiBudWxsLAogICAgICAicHJpbWFyeV9wcm9maWxlIjogbnVsbCwKICAgICAgImNoYXJhY3Rlcml6YXRpb24iOiBudWxsLAogICAgICAibWF0ZXJpYWwiOiB7CiAgICAgICAgIm1vZGUiOiAic3VwcGxpZWQiCiAgICAgIH0sCiAgICAgICJzdHJlc3NfcHJvZmlsZXMiOiB7CiAgICAgICAgInJlc2lkdWFsIjogewogICAgICAgICAgIm1vZGUiOiAidW5pZm9ybSIsCiAgICAgICAgICAic291cmNlIjogIlBUQi0xNDoyMDIzIEV4YW1wbGUgOS41IHByaW50ZWQgcmVzaWR1YWwgc3RyZXNzIChiZW5jaG1hcmsgcmVwcm9kdWN0aW9uKS4iCiAgICAgICAgfSwKICAgICAgICAic2Vjb25kYXJ5IjogewogICAgICAgICAgIm1vZGUiOiAibm9uZSIKICAgICAgICB9CiAgICAgIH0sCiAgICAgICJhcHBsaWNhYmlsaXR5IjogewogICAgICAgICJkZWNsYXJhdGlvbnMiOiB7CiAgICAgICAgICAiYXNzZXNzbWVudF9sZXZlbCI6ICJ1bmtub3duIiwKICAgICAgICAgICJjb21wb25lbnQiOiAidW5rbm93biIsCiAgICAgICAgICAiY3JhY2tfc3VyZmFjZSI6ICJ1bmtub3duIiwKICAgICAgICAgICJvcmllbnRhdGlvbiI6ICJ1bmtub3duIiwKICAgICAgICAgICJjcmFja19zaGFwZSI6ICJ1bmtub3duIiwKICAgICAgICAgICJzdHJlc3NfY29vcmRpbmF0ZSI6ICJ1bmtub3duIiwKICAgICAgICAgICJtYXRlcmlhbF9mYW1pbHkiOiAidW5rbm93biIsCiAgICAgICAgICAid2VsZF9jb25kaXRpb24iOiAidW5rbm93biIsCiAgICAgICAgICAiZGVzaWduX2Jhc2lzIjogInVua25vd24iLAogICAgICAgICAgImNyZWVwX3JhbmdlIjogInVua25vd24iLAogICAgICAgICAgImR5bmFtaWNfbG9hZGluZyI6ICJ1bmtub3duIiwKICAgICAgICAgICJjcmFja19ncm93dGgiOiAidW5rbm93biIsCiAgICAgICAgICAiZGlzY29udGludWl0eV9kaXN0YW5jZSI6IG51bGwKICAgICAgICB9LAogICAgICAgICJyZXZpZXdzIjoge30KICAgICAgfQogICAgfSwKICAgICJkZWNsYXJhdGlvbiI6IHsKICAgICAgImNvbXBvbmVudCI6ICJjeWxpbmRlciIsCiAgICAgICJjcmFjayI6ICJzdXJmYWNlIiwKICAgICAgIm9yaWVudGF0aW9uIjogImNpcmN1bWZlcmVudGlhbCIsCiAgICAgICJleHRlbnQiOiAiZmluaXRlIiwKICAgICAgInN1cmZhY2UiOiAiaW5zaWRlIiwKICAgICAgImxvYWRpbmciOiAicHJlc3N1cmUiLAogICAgICAiam9pbnQiOiAibm9uZSIsCiAgICAgICJhdHRhY2htZW50IjogbnVsbCwKICAgICAgInNoZWxsIjogbnVsbAogICAgfSwKICAgICJrZWVwX3N0ZXBzIjogWwogICAgICAiZ2VvbWV0cnkiLAogICAgICAibG9hZHMiLAogICAgICAibWF0ZXJpYWwiLAogICAgICAicmVzaWR1YWwiCiAgICBdLAogICAgInJvdXRlIjogIiIKICB9LAogICJyb3V0ZV9jaGVjayI6IHsKICAgICJyb3V0ZSI6ICJjeWxfY2lyY19zdXJmYWNlIiwKICAgICJyb3V0ZV90aXRsZSI6ICJDeWxpbmRlciwgY2lyY3VtZmVyZW50aWFsIHN1cmZhY2UgY3JhY2ssIHNlbWktZWxsaXB0aWNhbCIsCiAgICAiY29uc2lzdGVudCI6IHRydWUsCiAgICAicmVhc29uIjogIiIsCiAgICAiY2FsY3VsYXRpb24iOiB7CiAgICAgICJleGFtcGxlX2lkIjogIm5ldy1wcmVzc3VyZSIsCiAgICAgICJpbnB1dHMiOiB7CiAgICAgICAgInVuaXRfc3lzdGVtIjogIlVTIiwKICAgICAgICAiaW5zaWRlX3JhZGl1cyI6IDYwLAogICAgICAgICJ0aGlja25lc3MiOiAxLAogICAgICAgICJkZXB0aCI6IDAuMiwKICAgICAgICAiaGFsZl9sZW5ndGgiOiAxLjYsCiAgICAgICAgInByZXNzdXJlIjogMjc1LAogICAgICAgICJwcmltYXJ5X3N0cmVzcyI6IFsKICAgICAgICAgIDAsCiAgICAgICAgICAwLAogICAgICAgICAgMCwKICAgICAgICAgIDAsCiAgICAgICAgICAwCiAgICAgICAgXSwKICAgICAgICAicmVzaWR1YWxfc3RyZXNzIjogMjk1MjAsCiAgICAgICAgInlpZWxkX3N0cmVuZ3RoIjogMzgwMDAsCiAgICAgICAgInRvdWdobmVzcyI6IDUzNTIzLjEsCiAgICAgICAgInRlbXBlcmF0dXJlIjogbnVsbAogICAgICB9LAogICAgICAiY29lZmZpY2llbnRzIjogewogICAgICAgICJtb2RlIjogInRhYmxlXzliIgogICAgICB9LAogICAgICAiZmFkIjogewogICAgICAgICJiYXNlX2NvbnN0cmFpbnQiOiAicGxhbmVfc3RyYWluIiwKICAgICAgICAiZWRnZV9jb25zdHJhaW50IjogInBsYW5lX3N0cmFpbiIsCiAgICAgICAgImxyX21heCI6IDEsCiAgICAgICAgImludGVyYWN0aW9uX21vZGUiOiAidGFibGVfOV8zIiwKICAgICAgICAiYmFzZSI6IG51bGwsCiAgICAgICAgImVkZ2UiOiBudWxsLAogICAgICAgICJscl9tYXhfYmFzaXMiOiAidW5rbm93biIsCiAgICAgICAgInRlbnNpbGVfc3RyZW5ndGgiOiBudWxsLAogICAgICAgICJjdXRvZmZfc291cmNlIjogbnVsbAogICAgICB9LAogICAgICAiZmFkX2N1cnZlIjogbnVsbCwKICAgICAgInByZXNzdXJlX3JlZmVyZW5jZSI6ICJhdXRvbWF0aWMiLAogICAgICAicHJlc3N1cmVfc2lmIjogImV4YW1wbGVfZzAiLAogICAgICAiY3JhY2tfbGVuZ3RoIjogImZpbml0ZSIsCiAgICAgICJjcmFja190eXBlIjogInN1cmZhY2UiLAogICAgICAibGJiIjogbnVsbCwKICAgICAgImNpcmN1bWZlcmVudGlhbCI6IHsKICAgICAgICAic2hhcGUiOiAic2VtaV9lbGxpcHRpY2FsIiwKICAgICAgICAic3VyZmFjZSI6ICJpbnNpZGUiLAogICAgICAgICJsb2FkaW5nIjogInByZXNzdXJlIiwKICAgICAgICAicG9seW5vbWlhbF9pbmNsdWRlc19heGlhbCI6IHRydWUsCiAgICAgICAgInN0cmVzc19zb3VyY2UiOiAiIgogICAgICB9LAogICAgICAicmVtYWluaW5nX2xpZmUiOiBudWxsLAogICAgICAic3BoZXJlIjogbnVsbCwKICAgICAgInBsYXRlIjogbnVsbCwKICAgICAgImhvbGUiOiBudWxsLAogICAgICAiYXJiaXRyYXJ5IjogbnVsbCwKICAgICAgImVtYmVkZGVkIjogbnVsbCwKICAgICAgIm5venpsZSI6IG51bGwsCiAgICAgICJiYXIiOiBudWxsLAogICAgICAicmluZyI6IG51bGwsCiAgICAgICJmaWxsZXQiOiBudWxsLAogICAgICAidGVlX2p1bmN0aW9uIjogbnVsbCwKICAgICAgIm1hdGVyaWFsX3JlZmVyZW5jZSI6IG51bGwsCiAgICAgICJsb2FkX2Nhc2VzIjogewogICAgICAgICJiYXNpcyI6ICJJbmRlcGVuZGVudCByZXZpZXciLAogICAgICAgICJjYXNlcyI6IG51bGwKICAgICAgfSwKICAgICAgImR1Y3RpbGVfdGVhcmluZyI6IG51bGwsCiAgICAgICJsZXZlbDMiOiBudWxsLAogICAgICAibGltaXRpbmdfZmxhdyI6IG51bGwsCiAgICAgICJhbm5leF85aSI6IG51bGwsCiAgICAgICJtZXRob2RfYyI6IG51bGwsCiAgICAgICJjb21wb25lbnQiOiBudWxsLAogICAgICAicHJpbWFyeV9wcm9maWxlIjogbnVsbCwKICAgICAgImNoYXJhY3Rlcml6YXRpb24iOiBudWxsLAogICAgICAibWF0ZXJpYWwiOiB7CiAgICAgICAgIm1vZGUiOiAic3VwcGxpZWQiCiAgICAgIH0sCiAgICAgICJzdHJlc3NfcHJvZmlsZXMiOiB7CiAgICAgICAgInJlc2lkdWFsIjogewogICAgICAgICAgIm1vZGUiOiAidW5pZm9ybSIsCiAgICAgICAgICAic291cmNlIjogIlBUQi0xNDoyMDIzIEV4YW1wbGUgOS41IHByaW50ZWQgcmVzaWR1YWwgc3RyZXNzIChiZW5jaG1hcmsgcmVwcm9kdWN0aW9uKS4iCiAgICAgICAgfSwKICAgICAgICAic2Vjb25kYXJ5IjogewogICAgICAgICAgIm1vZGUiOiAibm9uZSIKICAgICAgICB9CiAgICAgIH0sCiAgICAgICJhcHBsaWNhYmlsaXR5IjogewogICAgICAgICJkZWNsYXJhdGlvbnMiOiB7CiAgICAgICAgICAiYXNzZXNzbWVudF9sZXZlbCI6ICJ1bmtub3duIiwKICAgICAgICAgICJjb21wb25lbnQiOiAidW5rbm93biIsCiAgICAgICAgICAiY3JhY2tfc3VyZmFjZSI6ICJ1bmtub3duIiwKICAgICAgICAgICJvcmllbnRhdGlvbiI6ICJ1bmtub3duIiwKICAgICAgICAgICJjcmFja19zaGFwZSI6ICJ1bmtub3duIiwKICAgICAgICAgICJzdHJlc3NfY29vcmRpbmF0ZSI6ICJ1bmtub3duIiwKICAgICAgICAgICJtYXRlcmlhbF9mYW1pbHkiOiAidW5rbm93biIsCiAgICAgICAgICAid2VsZF9jb25kaXRpb24iOiAidW5rbm93biIsCiAgICAgICAgICAiZGVzaWduX2Jhc2lzIjogInVua25vd24iLAogICAgICAgICAgImNyZWVwX3JhbmdlIjogInVua25vd24iLAogICAgICAgICAgImR5bmFtaWNfbG9hZGluZyI6ICJ1bmtub3duIiwKICAgICAgICAgICJjcmFja19ncm93dGgiOiAidW5rbm93biIsCiAgICAgICAgICAiZGlzY29udGludWl0eV9kaXN0YW5jZSI6IG51bGwKICAgICAgICB9LAogICAgICAgICJyZXZpZXdzIjoge30KICAgICAgfQogICAgfQogIH0sCiAgImVycm9yIjogIkNhbm5vdCByZWFkIHByb3BlcnRpZXMgb2YgbnVsbCAocmVhZGluZyAnbWFwJykiCn0="
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c9e7b8708403431d9801-c1402695d345d2fe121a",
+          "file": "independent-partial.spec.cjs",
+          "line": 5,
+          "column": 2
+        },
+        {
+          "title": "accepted null_declarations template cannot start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1767,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:32:39.328Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "accepted-but-unusable",
+                      "contentType": "application/json",
+                      "body": "ewogICJuYW1lIjogIm51bGxfZGVjbGFyYXRpb25zIiwKICAicmVxdWVzdCI6IHsKICAgICJuYW1lIjogIm51bGxfZGVjbGFyYXRpb25zIiwKICAgICJjYWxjdWxhdGlvbiI6IHsKICAgICAgImV4YW1wbGVfaWQiOiAibmV3LXByZXNzdXJlIiwKICAgICAgImlucHV0cyI6IHsKICAgICAgICAidW5pdF9zeXN0ZW0iOiAiVVMiLAogICAgICAgICJpbnNpZGVfcmFkaXVzIjogNjAsCiAgICAgICAgInRoaWNrbmVzcyI6IDEsCiAgICAgICAgImRlcHRoIjogMC4yLAogICAgICAgICJoYWxmX2xlbmd0aCI6IDEuNiwKICAgICAgICAicHJlc3N1cmUiOiAyNzUsCiAgICAgICAgInByaW1hcnlfc3RyZXNzIjogWwogICAgICAgICAgMCwKICAgICAgICAgIDAsCiAgICAgICAgICAwLAogICAgICAgICAgMCwKICAgICAgICAgIDAKICAgICAgICBdLAogICAgICAgICJyZXNpZHVhbF9zdHJlc3MiOiAyOTUyMCwKICAgICAgICAieWllbGRfc3RyZW5ndGgiOiAzODAwMCwKICAgICAgICAidG91Z2huZXNzIjogNTM1MjMuMSwKICAgICAgICAidGVtcGVyYXR1cmUiOiBudWxsCiAgICAgIH0sCiAgICAgICJjb2VmZmljaWVudHMiOiB7CiAgICAgICAgIm1vZGUiOiAidGFibGVfOWIiCiAgICAgIH0sCiAgICAgICJmYWQiOiB7CiAgICAgICAgImJhc2VfY29uc3RyYWludCI6ICJwbGFuZV9zdHJhaW4iLAogICAgICAgICJlZGdlX2NvbnN0cmFpbnQiOiAicGxhbmVfc3RyYWluIiwKICAgICAgICAibHJfbWF4IjogMSwKICAgICAgICAiaW50ZXJhY3Rpb25fbW9kZSI6ICJ0YWJsZV85XzMiLAogICAgICAgICJiYXNlIjogbnVsbCwKICAgICAgICAiZWRnZSI6IG51bGwsCiAgICAgICAgImxyX21heF9iYXNpcyI6ICJ1bmtub3duIiwKICAgICAgICAidGVuc2lsZV9zdHJlbmd0aCI6IG51bGwsCiAgICAgICAgImN1dG9mZl9zb3VyY2UiOiBudWxsCiAgICAgIH0sCiAgICAgICJmYWRfY3VydmUiOiBudWxsLAogICAgICAicHJlc3N1cmVfcmVmZXJlbmNlIjogImF1dG9tYXRpYyIsCiAgICAgICJwcmVzc3VyZV9zaWYiOiAiZXhhbXBsZV9nMCIsCiAgICAgICJjcmFja19sZW5ndGgiOiAiZmluaXRlIiwKICAgICAgImNyYWNrX3R5cGUiOiAic3VyZmFjZSIsCiAgICAgICJsYmIiOiBudWxsLAogICAgICAiY2lyY3VtZmVyZW50aWFsIjoge30sCiAgICAgICJyZW1haW5pbmdfbGlmZSI6IG51bGwsCiAgICAgICJzcGhlcmUiOiBudWxsLAogICAgICAicGxhdGUiOiBudWxsLAogICAgICAiaG9sZSI6IG51bGwsCiAgICAgICJhcmJpdHJhcnkiOiBudWxsLAogICAgICAiZW1iZWRkZWQiOiBudWxsLAogICAgICAibm96emxlIjogbnVsbCwKICAgICAgImJhciI6IG51bGwsCiAgICAgICJyaW5nIjogbnVsbCwKICAgICAgImZpbGxldCI6IG51bGwsCiAgICAgICJ0ZWVfanVuY3Rpb24iOiBudWxsLAogICAgICAibWF0ZXJpYWxfcmVmZXJlbmNlIjogbnVsbCwKICAgICAgImxvYWRfY2FzZXMiOiBudWxsLAogICAgICAiZHVjdGlsZV90ZWFyaW5nIjogbnVsbCwKICAgICAgImxldmVsMyI6IG51bGwsCiAgICAgICJsaW1pdGluZ19mbGF3IjogbnVsbCwKICAgICAgImFubmV4XzlpIjogbnVsbCwKICAgICAgIm1ldGhvZF9jIjogbnVsbCwKICAgICAgImNvbXBvbmVudCI6IG51bGwsCiAgICAgICJwcmltYXJ5X3Byb2ZpbGUiOiBudWxsLAogICAgICAiY2hhcmFjdGVyaXphdGlvbiI6IG51bGwsCiAgICAgICJtYXRlcmlhbCI6IHsKICAgICAgICAibW9kZSI6ICJzdXBwbGllZCIKICAgICAgfSwKICAgICAgInN0cmVzc19wcm9maWxlcyI6IHsKICAgICAgICAicmVzaWR1YWwiOiB7CiAgICAgICAgICAibW9kZSI6ICJ1bmlmb3JtIiwKICAgICAgICAgICJzb3VyY2UiOiAiUFRCLTE0OjIwMjMgRXhhbXBsZSA5LjUgcHJpbnRlZCByZXNpZHVhbCBzdHJlc3MgKGJlbmNobWFyayByZXByb2R1Y3Rpb24pLiIKICAgICAgICB9LAogICAgICAgICJzZWNvbmRhcnkiOiB7CiAgICAgICAgICAibW9kZSI6ICJub25lIgogICAgICAgIH0KICAgICAgfSwKICAgICAgImFwcGxpY2FiaWxpdHkiOiB7CiAgICAgICAgImRlY2xhcmF0aW9ucyI6IG51bGwsCiAgICAgICAgInJldmlld3MiOiB7fQogICAgICB9CiAgICB9LAogICAgImRlY2xhcmF0aW9uIjogewogICAgICAiY29tcG9uZW50IjogImN5bGluZGVyIiwKICAgICAgImNyYWNrIjogInN1cmZhY2UiLAogICAgICAib3JpZW50YXRpb24iOiAiY2lyY3VtZmVyZW50aWFsIiwKICAgICAgImV4dGVudCI6ICJmaW5pdGUiLAogICAgICAic3VyZmFjZSI6ICJpbnNpZGUiLAogICAgICAibG9hZGluZyI6ICJwcmVzc3VyZSIsCiAgICAgICJqb2ludCI6ICJub25lIiwKICAgICAgImF0dGFjaG1lbnQiOiBudWxsLAogICAgICAic2hlbGwiOiBudWxsCiAgICB9LAogICAgImtlZXBfc3RlcHMiOiBbCiAgICAgICJnZW9tZXRyeSIsCiAgICAgICJsb2FkcyIsCiAgICAgICJtYXRlcmlhbCIsCiAgICAgICJyZXNpZHVhbCIKICAgIF0sCiAgICAicm91dGUiOiAiIgogIH0sCiAgInJvdXRlX2NoZWNrIjogewogICAgInJvdXRlIjogImN5bF9jaXJjX3N1cmZhY2UiLAogICAgInJvdXRlX3RpdGxlIjogIkN5bGluZGVyLCBjaXJjdW1mZXJlbnRpYWwgc3VyZmFjZSBjcmFjaywgc2VtaS1lbGxpcHRpY2FsIiwKICAgICJjb25zaXN0ZW50IjogdHJ1ZSwKICAgICJyZWFzb24iOiAiIiwKICAgICJjYWxjdWxhdGlvbiI6IHsKICAgICAgImV4YW1wbGVfaWQiOiAibmV3LXByZXNzdXJlIiwKICAgICAgImlucHV0cyI6IHsKICAgICAgICAidW5pdF9zeXN0ZW0iOiAiVVMiLAogICAgICAgICJpbnNpZGVfcmFkaXVzIjogNjAsCiAgICAgICAgInRoaWNrbmVzcyI6IDEsCiAgICAgICAgImRlcHRoIjogMC4yLAogICAgICAgICJoYWxmX2xlbmd0aCI6IDEuNiwKICAgICAgICAicHJlc3N1cmUiOiAyNzUsCiAgICAgICAgInByaW1hcnlfc3RyZXNzIjogWwogICAgICAgICAgMCwKICAgICAgICAgIDAsCiAgICAgICAgICAwLAogICAgICAgICAgMCwKICAgICAgICAgIDAKICAgICAgICBdLAogICAgICAgICJyZXNpZHVhbF9zdHJlc3MiOiAyOTUyMCwKICAgICAgICAieWllbGRfc3RyZW5ndGgiOiAzODAwMCwKICAgICAgICAidG91Z2huZXNzIjogNTM1MjMuMSwKICAgICAgICAidGVtcGVyYXR1cmUiOiBudWxsCiAgICAgIH0sCiAgICAgICJjb2VmZmljaWVudHMiOiB7CiAgICAgICAgIm1vZGUiOiAidGFibGVfOWIiCiAgICAgIH0sCiAgICAgICJmYWQiOiB7CiAgICAgICAgImJhc2VfY29uc3RyYWludCI6ICJwbGFuZV9zdHJhaW4iLAogICAgICAgICJlZGdlX2NvbnN0cmFpbnQiOiAicGxhbmVfc3RyYWluIiwKICAgICAgICAibHJfbWF4IjogMSwKICAgICAgICAiaW50ZXJhY3Rpb25fbW9kZSI6ICJ0YWJsZV85XzMiLAogICAgICAgICJiYXNlIjogbnVsbCwKICAgICAgICAiZWRnZSI6IG51bGwsCiAgICAgICAgImxyX21heF9iYXNpcyI6ICJ1bmtub3duIiwKICAgICAgICAidGVuc2lsZV9zdHJlbmd0aCI6IG51bGwsCiAgICAgICAgImN1dG9mZl9zb3VyY2UiOiBudWxsCiAgICAgIH0sCiAgICAgICJmYWRfY3VydmUiOiBudWxsLAogICAgICAicHJlc3N1cmVfcmVmZXJlbmNlIjogImF1dG9tYXRpYyIsCiAgICAgICJwcmVzc3VyZV9zaWYiOiAiZXhhbXBsZV9nMCIsCiAgICAgICJjcmFja19sZW5ndGgiOiAiZmluaXRlIiwKICAgICAgImNyYWNrX3R5cGUiOiAic3VyZmFjZSIsCiAgICAgICJsYmIiOiBudWxsLAogICAgICAiY2lyY3VtZmVyZW50aWFsIjogewogICAgICAgICJzaGFwZSI6ICJzZW1pX2VsbGlwdGljYWwiLAogICAgICAgICJzdXJmYWNlIjogImluc2lkZSIsCiAgICAgICAgImxvYWRpbmciOiAicHJlc3N1cmUiLAogICAgICAgICJwb2x5bm9taWFsX2luY2x1ZGVzX2F4aWFsIjogdHJ1ZSwKICAgICAgICAic3RyZXNzX3NvdXJjZSI6ICIiCiAgICAgIH0sCiAgICAgICJyZW1haW5pbmdfbGlmZSI6IG51bGwsCiAgICAgICJzcGhlcmUiOiBudWxsLAogICAgICAicGxhdGUiOiBudWxsLAogICAgICAiaG9sZSI6IG51bGwsCiAgICAgICJhcmJpdHJhcnkiOiBudWxsLAogICAgICAiZW1iZWRkZWQiOiBudWxsLAogICAgICAibm96emxlIjogbnVsbCwKICAgICAgImJhciI6IG51bGwsCiAgICAgICJyaW5nIjogbnVsbCwKICAgICAgImZpbGxldCI6IG51bGwsCiAgICAgICJ0ZWVfanVuY3Rpb24iOiBudWxsLAogICAgICAibWF0ZXJpYWxfcmVmZXJlbmNlIjogbnVsbCwKICAgICAgImxvYWRfY2FzZXMiOiBudWxsLAogICAgICAiZHVjdGlsZV90ZWFyaW5nIjogbnVsbCwKICAgICAgImxldmVsMyI6IG51bGwsCiAgICAgICJsaW1pdGluZ19mbGF3IjogbnVsbCwKICAgICAgImFubmV4XzlpIjogbnVsbCwKICAgICAgIm1ldGhvZF9jIjogbnVsbCwKICAgICAgImNvbXBvbmVudCI6IG51bGwsCiAgICAgICJwcmltYXJ5X3Byb2ZpbGUiOiBudWxsLAogICAgICAiY2hhcmFjdGVyaXphdGlvbiI6IG51bGwsCiAgICAgICJtYXRlcmlhbCI6IHsKICAgICAgICAibW9kZSI6ICJzdXBwbGllZCIKICAgICAgfSwKICAgICAgInN0cmVzc19wcm9maWxlcyI6IHsKICAgICAgICAicmVzaWR1YWwiOiB7CiAgICAgICAgICAibW9kZSI6ICJ1bmlmb3JtIiwKICAgICAgICAgICJzb3VyY2UiOiAiUFRCLTE0OjIwMjMgRXhhbXBsZSA5LjUgcHJpbnRlZCByZXNpZHVhbCBzdHJlc3MgKGJlbmNobWFyayByZXByb2R1Y3Rpb24pLiIKICAgICAgICB9LAogICAgICAgICJzZWNvbmRhcnkiOiB7CiAgICAgICAgICAibW9kZSI6ICJub25lIgogICAgICAgIH0KICAgICAgfSwKICAgICAgImFwcGxpY2FiaWxpdHkiOiB7CiAgICAgICAgImRlY2xhcmF0aW9ucyI6IG51bGwsCiAgICAgICAgInJldmlld3MiOiB7fQogICAgICB9CiAgICB9CiAgfSwKICAiZXJyb3IiOiAiQ2Fubm90IGNvbnZlcnQgdW5kZWZpbmVkIG9yIG51bGwgdG8gb2JqZWN0Igp9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c9e7b8708403431d9801-0b62fbef0d7bde893b7b",
+          "file": "independent-partial.spec.cjs",
+          "line": 5,
+          "column": 2
+        }
+      ]
+    },
+    {
+      "title": "snapshot/tests/browser/repair-09941.spec.cjs",
+      "file": "snapshot/tests/browser/repair-09941.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "switching units keeps a custom 9F.5 law and its remaining life physically unchanged",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1667,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:32:41.107Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b71c7796c3e755ea4729-b2a99131fa42a305f60f",
+          "file": "snapshot/tests/browser/repair-09941.spec.cjs",
+          "line": 7,
+          "column": 1
+        },
+        {
+          "title": "a malformed load-case polynomial is an error, not the base case",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1549,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:32:42.785Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b71c7796c3e755ea4729-f7a414f442b9e6654ad9",
+          "file": "snapshot/tests/browser/repair-09941.spec.cjs",
+          "line": 26,
+          "column": 1
+        },
+        {
+          "title": "the FAD chart shows the crack-front interior maximum",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1327,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:32:44.342Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b71c7796c3e755ea4729-073cc79d02bc3592a9a3",
+          "file": "snapshot/tests/browser/repair-09941.spec.cjs",
+          "line": 50,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "snapshot/tests/browser/repair-09942.spec.cjs",
+      "file": "snapshot/tests/browser/repair-09942.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "R-64: a reference example keeps its published interaction whatever route was open before",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1247,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:32:45.682Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62cb00b03812a0eed13a-03905fefdac49ab37a62",
+          "file": "snapshot/tests/browser/repair-09942.spec.cjs",
+          "line": 9,
+          "column": 1
+        },
+        {
+          "title": "R-65: a typed cut-off updates Eq. 9.23 at once and the field keeps its focus",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1844,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:32:46.936Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62cb00b03812a0eed13a-773297028fcb35032626",
+          "file": "snapshot/tests/browser/repair-09942.spec.cjs",
+          "line": 19,
+          "column": 1
+        },
+        {
+          "title": "R-60: a template whose calculation contradicts its declaration is refused even when incomplete",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 936,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:32:48.788Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62cb00b03812a0eed13a-36e940b8e26d2cbe60b8",
+          "file": "snapshot/tests/browser/repair-09942.spec.cjs",
+          "line": 31,
+          "column": 1
+        },
+        {
+          "title": "R-66: changing the route of a started sample detaches its guidance",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1481,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:32:49.733Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62cb00b03812a0eed13a-bfd68f6793271336e097",
+          "file": "snapshot/tests/browser/repair-09942.spec.cjs",
+          "line": 38,
+          "column": 1
+        },
+        {
+          "title": "R-63: both tee-joint residual directions are offered on a plate",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1251,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:32:51.226Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62cb00b03812a0eed13a-470f53eed63e1af29139",
+          "file": "snapshot/tests/browser/repair-09942.spec.cjs",
+          "line": 49,
+          "column": 1
+        },
+        {
+          "title": "R-61: a full-extent tee declaration offers no finite semi-elliptical route",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1197,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:32:52.485Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62cb00b03812a0eed13a-37cc0569200156ebacc6",
+          "file": "snapshot/tests/browser/repair-09942.spec.cjs",
+          "line": 61,
+          "column": 1
+        },
+        {
+          "title": "R-57: a spherical shell cannot take the cylinder component check",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1454,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:32:53.690Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62cb00b03812a0eed13a-7ce367b85a180daddd91",
+          "file": "snapshot/tests/browser/repair-09942.spec.cjs",
+          "line": 72,
+          "column": 1
+        },
+        {
+          "title": "R-62: temperature stays a load-case field when the toughness is at its cap",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1548,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:32:55.153Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "62cb00b03812a0eed13a-6f962f61bf95931a7770",
+          "file": "snapshot/tests/browser/repair-09942.spec.cjs",
+          "line": 81,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "snapshot/tests/browser/repair-09943.spec.cjs",
+      "file": "snapshot/tests/browser/repair-09943.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "H1: a crack at a hole offers only the full-thickness residual fit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1246,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:32:56.714Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b642b716036fcb33b7c6-f026f63814c8acb06d13",
+          "file": "snapshot/tests/browser/repair-09943.spec.cjs",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "T42-1: a template with an empty circumferential block is checked as circumferential",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 838,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:32:57.968Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b642b716036fcb33b7c6-a476f156a6dab54c8728",
+          "file": "snapshot/tests/browser/repair-09943.spec.cjs",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "T42-2: a cylinder edited to a plate saves as a plate template with a derived declaration",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1840,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:32:58.813Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b642b716036fcb33b7c6-f8187e95520222a704b3",
+          "file": "snapshot/tests/browser/repair-09943.spec.cjs",
+          "line": 26,
+          "column": 1
+        },
+        {
+          "title": "T42-3: a consistent legacy template starts on its reconciled route with its values",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1145,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:33:00.662Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b642b716036fcb33b7c6-d5a975a476049199fcc1",
+          "file": "snapshot/tests/browser/repair-09943.spec.cjs",
+          "line": 42,
+          "column": 1
+        },
+        {
+          "title": "T42-4: a late solution-guide response leaves the typed cut-off focused",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1353,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:33:01.816Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b642b716036fcb33b7c6-bba67adf063ad41fc461",
+          "file": "snapshot/tests/browser/repair-09943.spec.cjs",
+          "line": 52,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "snapshot/tests/browser/repair-09944.spec.cjs",
+      "file": "snapshot/tests/browser/repair-09944.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "F2: a template saved after a route edit carries the earlier declaration and is marked derived",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1742,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:33:03.179Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3567cbe9a9486d47c686-233756ee791dc0c59667",
+          "file": "snapshot/tests/browser/repair-09944.spec.cjs",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "F10: a late solution-guide response keeps the focus and caret in the reason field inside the card",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1441,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:33:04.928Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3567cbe9a9486d47c686-1a50944e0ae8c2209020",
+          "file": "snapshot/tests/browser/repair-09944.spec.cjs",
+          "line": 27,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "snapshot/tests/browser/repair-09945.spec.cjs",
+      "file": "snapshot/tests/browser/repair-09945.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "R-67: a correctly declared template with an empty route block starts, opens every step and runs",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1874,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:33:06.381Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca1bf69782403ee2472f-8a6d487f773657c7e8d7",
+          "file": "snapshot/tests/browser/repair-09945.spec.cjs",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "R-68: a malformed template is refused with its reason and the library still lists",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 929,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-25T12:33:08.263Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ca1bf69782403ee2472f-9f971b71e9b4933469e5",
+          "file": "snapshot/tests/browser/repair-09945.spec.cjs",
+          "line": 24,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-25T12:32:33.120Z",
+    "duration": 36161.748999999996,
+    "expected": 24,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

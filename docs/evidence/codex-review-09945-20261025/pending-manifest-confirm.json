@@ -1,0 +1,8 @@
+{
+  "strict_final_matches": true,
+  "existing_manifest_rejected": true,
+  "existing_manifest_test_errors": [],
+  "pending_layout_passes": true,
+  "wrong_pending_name_matches": false,
+  "no_pending_layout_matches": false
+}

@@ -1,0 +1,33 @@
+[
+  {
+    "id": "R-70",
+    "severity": "P2",
+    "title": "Null or omitted required structures are saved as consistent templates but fail at Start",
+    "files": [
+      {
+        "path": "backend/ffs/partial.py",
+        "line": 47
+      },
+      {
+        "path": "backend/ffs/partial.py",
+        "line": 54
+      },
+      {
+        "path": "web/app.js",
+        "line": 3250
+      }
+    ],
+    "confirmed_cases": [
+      "null_load_case",
+      "missing_cases",
+      "null_cases",
+      "null_declarations"
+    ],
+    "closure": {
+      "R-67": "closed",
+      "R-68": "partial",
+      "R-69": "closed",
+      "R-60": "partial"
+    }
+  }
+]
