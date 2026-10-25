@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_vali
 
 from .ffs import EDITION, ENGINE_VERSION, STANDARD
 from .ffs.engine import calculate
+from .ffs.fad_points import assessed_points
 from .ffs.models import CalculationRequest
 
 STUDY_VERSION = '0.1.0'
@@ -63,7 +64,7 @@ def preview_study(request: StudyRequest):
                 max_lr = {**observation, 'value': result['lr']}
             if fad:
                 outside_envelope |= fad['status'] == 'outside_envelope'
-                for point in fad['points']:
+                for point in assessed_points(fad):            # 0.99.41 (R-52): with the interior crack-front maximum
                     kr = point['kr']
                     if kr is not None and (max_kr is None or kr > max_kr['value']):
                         max_kr = {**observation, 'position': point['position'], 'value': kr}

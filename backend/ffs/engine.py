@@ -327,8 +327,9 @@ def load_cases_block(request, result, calculate_fn):
 
     def summarise(label, res, overrides, note='', blocked=None):
         fad = res['fad'] if res else {}
-        points = fad.get('points') or []
-        kr = max((p['kr'] for p in points if p.get('kr') is not None), default=None)
+        from .fad_points import governing_point
+        point = governing_point(fad)                   # 0.99.41 (R-52): the whole crack front, not only the endpoints
+        kr = point['kr'] if point else None
         lr = res.get('lr') if res else None
         util = None
         if res and kr is not None and lr is not None and fad.get('complete'):
@@ -336,7 +337,7 @@ def load_cases_block(request, result, calculate_fn):
                     ray_utilisation(lr, kr, cap, limit=fad_ordinate_923 if fad.get('curve') == 'eq_9_23' else fad_ordinate))
         lbb = (res.get('lbb') or {}) if res else {}
         return {'label': label, 'overrides': overrides, 'note': note, 'pressure': res['resolved_inputs_us']['pressure'] if res and 'pressure' in res.get('resolved_inputs_us', {}) else None,
-                'lr': lr, 'kr': kr, 'status': fad.get('status') if res else 'blocked', 'within_envelope': fad.get('status') == 'within_envelope' if res else None,
+                'lr': lr, 'kr': kr, 'kr_position': point['position'] if point else None, 'status': fad.get('status') if res else 'blocked', 'within_envelope': fad.get('status') == 'within_envelope' if res else None,
                 'utilisation': util, 'utilisation_basis': ('max(Kr/Kr,limit, Lr/Lr,max) with the material FAD curve' if material_curve else
                                                            'scale of the assessment point along its ray from the origin to the Part 9 curve or the Lr cut-off'),
                 'lbb_status': (lbb.get('steps') or {}).get('step_2', {}).get('status') if lbb else None,
@@ -716,12 +717,17 @@ def _calculate(request: CalculationRequest):
             result['limitations'].append('Automatic ξ uses Table 9.3 from the supplied copy with unverified publication status. '
                                         'Bilinear interpolation is an explicit implementation choice pending independent review. '
                                         'Manual ξ remains available; overall FFS acceptance is not evaluated.')
-        if request.coefficients.mode == 'table_9b':
-            # 0.99.36 (EDR-H75): the whole crack front. The endpoints above keep 9B.14.3; the interior uses the adopted 9B.14.4 kernel with
+        if request.coefficients.mode in ('table_9b', 'manual'):
+            # 0.99.36 (EDR-H75): the whole crack front. 0.99.41 (EDR-H82, review R-51/R36-02): entered A0/A1 rows are the same seven-term
+            # β-polynomials as the Table 9B.12/9B.13 rows, so manual coefficients take the front too; only the published example's own
+            # endpoint values (mode 'example') keep the two-point reproduction. The endpoints above keep 9B.14.3; the interior uses the adopted 9B.14.4 kernel with
             # G0/G1 from the same Table 9B.12/9B.13 rows at β = 2φ/π, and the governing complete FAD result decides the FAD status.
             front = longitudinal_front(request, example, values, coefficients, q, lr, factor, full_pressure, outside, crack_pressure, result['fad'])
             result['crack_front'] = front
             payload['crack_front'] = {'complete': front['complete'], 'governing': front['governing']}
+            if 'annex_9i' in result:                 # 0.99.41 (R-52): the peak-value Kr beside Annex 9I is the whole front's
+                from .fad_points import governing_kr
+                result['annex_9i']['peak_kr'] = governing_kr(result['fad'])
             result['limitations'].append('Crack front: K, STEPs 8/9 and the FAD are evaluated along the whole front (endpoints by 9B.14.3, interior by '
                                         'the 9B.14.4 kernel as adopted by owner decision, EDR-H74); FAD length √(c²cos²φ + a²sin²φ) and the deepest-point '
                                         'constraint at interior points (EDR-H75).')
@@ -750,8 +756,11 @@ def longitudinal_front(request, example, values, coefficients, q, lr, factor, fu
     def k_at(phi):
         beta = 2*phi/math.pi
         g0 = beta_poly(coefficients.a0, beta)
-        g1 = beta_poly(coefficients.a1, beta) if coefficients.a1 is not None else 0.0
-        gi = [g0, g1, *g2_g4_at_phi(crack_front_coefficients(g0, g1, q, phi), q)]
+        if coefficients.a1 is None:                  # a G0-only (KCSCLE1) row: the same [G0, 0, 0, 0, 0] as the endpoints (influence_coefficients)
+            gi = [g0, 0.0, 0.0, 0.0, 0.0]
+        else:
+            g1 = beta_poly(coefficients.a1, beta)
+            gi = [g0, g1, *g2_g4_at_phi(crack_front_coefficients(g0, g1, q, phi), q)]
         # the same primary forms as the endpoint points (engine loop above)
         if full_pressure:
             kp, _ = (equation_9b_188 if outside else equation_9b_187)(pressure, r, t, a, q, gi)
@@ -786,7 +795,9 @@ def longitudinal_front(request, example, values, coefficients, q, lr, factor, fu
         if governing['location'] == 'interior':
             fad['governing_position'] = 'interior'
             fad['governing_angle'] = governing['angle']
-    fad['crack_front'] = {'complete': front['complete'], 'governing': front['governing'], 'policy': 'EDR-H75'}
+    interior = front.get('interior_maximum')
+    fad['crack_front'] = {'complete': front['complete'], 'governing': front['governing'], 'policy': 'EDR-H75',
+                          'interior_maximum': {'angle': interior['angle'], 'kr': interior['kr']} if interior else None}
     return front
 
 

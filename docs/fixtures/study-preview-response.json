@@ -1,6 +1,6 @@
 {
   "study_version": "0.1.0",
-  "engine_version": "0.65.0",
+  "engine_version": "0.66.0",
   "standard": "API 579-1 / ASME FFS-1",
   "edition": "2021",
   "name": "Example 9.5 explicit trial cases",
@@ -303,7 +303,7 @@
       "result": {
         "status": "partial",
         "disposition": "not_evaluated",
-        "engine_version": "0.65.0",
+        "engine_version": "0.66.0",
         "standard": "API 579-1 / ASME FFS-1",
         "edition": "2021",
         "points": [
@@ -560,14 +560,14 @@
         },
         "applicability": {
           "register_version": "0.22.0",
-          "scope_fingerprint": "543083e26d99ff1e92c8900e06f795850024a7aad214675824b44ce23efdc183",
+          "scope_fingerprint": "b47dee68f5b0f5c134c414ba86e3a7547f1b94016140256e6fc6e16a978685c6",
           "status": "requires_review",
           "calculation_allowed": true,
           "blocking_checks": [],
           "assessment_complete": false,
           "disposition": "not_evaluated",
           "counts": {
-            "satisfied": 9,
+            "satisfied": 11,
             "not_satisfied": 0,
             "requires_review": 25
           },
@@ -683,6 +683,22 @@
               "reason": "No 9.2.3 condition is declared; Level 1 or Level 2 may apply.",
               "reference": "Supplied 2021 Part 9, 9.2.3 (PDF 458); declaration is user supplied",
               "kind": "automatic"
+            },
+            {
+              "id": "level2_component",
+              "title": "Component type \u00b7 9.2.2(e)(1)(i)",
+              "status": "satisfied",
+              "reason": "The route assesses a cylinder; (i) limits Level 1 and, by 9.4.3.1, Level 2 to a flat plate, cylinder or sphere (an attachment, hole or nozzle is a structural discontinuity assessed under (v)). Meets the literal cross-referenced limit.",
+              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+              "kind": "level_2_eligibility"
+            },
+            {
+              "id": "level2_flaw_form",
+              "title": "Flaw type \u00b7 9.2.2(e)(1)(iv)",
+              "status": "satisfied",
+              "reason": "The route assesses a surface crack; (iv) permits the surface or through-thickness type. Meets the literal cross-referenced limit.",
+              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+              "kind": "level_2_eligibility"
             },
             {
               "id": "level2_radius_thickness",
@@ -931,7 +947,7 @@
           ],
           "scope": "Selected cylinder screening register. Full governing applicability and final FFS acceptance remain unestablished."
         },
-        "input_hash": "c41a9d8fc71bd61e099513fb57df1c71b6a272bd6c19afa4057d9cb0f910fbff",
+        "input_hash": "c6af15235d9937b64e33bc4d1a3c0836e1265a5f7b0fe6565e36a511d47b9344",
         "level_outcome": {
           "level": 2,
           "criterion": "met",
@@ -964,7 +980,7 @@
       "result": {
         "status": "partial",
         "disposition": "not_evaluated",
-        "engine_version": "0.65.0",
+        "engine_version": "0.66.0",
         "standard": "API 579-1 / ASME FFS-1",
         "edition": "2021",
         "points": [
@@ -1222,14 +1238,14 @@
         },
         "applicability": {
           "register_version": "0.22.0",
-          "scope_fingerprint": "ab0c4ffd263cd3b2328c8a017b156eb63a6f48fd95fc45f0470facb242364a5d",
+          "scope_fingerprint": "56544450fed4aa5aa6e30e66baba1dcac048460d742cb7db9defe578fc010fae",
           "status": "requires_review",
           "calculation_allowed": true,
           "blocking_checks": [],
           "assessment_complete": false,
           "disposition": "not_evaluated",
           "counts": {
-            "satisfied": 8,
+            "satisfied": 10,
             "not_satisfied": 0,
             "requires_review": 26
           },
@@ -1345,6 +1361,22 @@
               "reason": "No 9.2.3 condition is declared; Level 1 or Level 2 may apply.",
               "reference": "Supplied 2021 Part 9, 9.2.3 (PDF 458); declaration is user supplied",
               "kind": "automatic"
+            },
+            {
+              "id": "level2_component",
+              "title": "Component type \u00b7 9.2.2(e)(1)(i)",
+              "status": "satisfied",
+              "reason": "The route assesses a cylinder; (i) limits Level 1 and, by 9.4.3.1, Level 2 to a flat plate, cylinder or sphere (an attachment, hole or nozzle is a structural discontinuity assessed under (v)). Meets the literal cross-referenced limit.",
+              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+              "kind": "level_2_eligibility"
+            },
+            {
+              "id": "level2_flaw_form",
+              "title": "Flaw type \u00b7 9.2.2(e)(1)(iv)",
+              "status": "satisfied",
+              "reason": "The route assesses a surface crack; (iv) permits the surface or through-thickness type. Meets the literal cross-referenced limit.",
+              "reference": "Supplied 2021 9.4.3.1 (PDF 469) \u2192 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+              "kind": "level_2_eligibility"
             },
             {
               "id": "level2_radius_thickness",
@@ -1593,7 +1625,7 @@
           ],
           "scope": "Selected cylinder screening register. Full governing applicability and final FFS acceptance remain unestablished."
         },
-        "input_hash": "b5385da912f5f63d46c318b5169149707cd9034d13a52b2f636ac8a787802d8c",
+        "input_hash": "61e8255e66edf36b05f1f4b93699d40c96c43e33d17267ceebbdcb836cd27631",
         "level_outcome": {
           "level": 2,
           "criterion": "incomplete",
@@ -1657,5 +1689,5 @@
     "Each case retains its own coefficient, interaction and applicability evidence requirements. Full code applicability and equipment acceptance remain unevaluated.",
     "This preview is not saved to the workspace database. Export its JSON to retain the inputs and results."
   ],
-  "study_hash": "318bc89f2ac648edd1224913b8a1c87056b6095517c0f913f3d64fd14eb02503"
+  "study_hash": "6a5b2dbda29d33dac56e56bc44e44b93d036b91e47183781b6057709af182284"
 }

@@ -1,4 +1,4 @@
-# Session handoff — 24 October 2026 (updated after 0.99.32)
+# Session handoff — 24 October 2026 (updated after 0.99.41)
 
 Short handoff for continuing in a cloud session. The authoritative history is [docs/NEXT_INCREMENT.md](docs/NEXT_INCREMENT.md); read [CLAUDE.md](CLAUDE.md) and [AGENTS.md](AGENTS.md) first.
 
@@ -12,7 +12,7 @@ Short handoff for continuing in a cloud session. The authoritative history is [d
 
 - Claude is the temporary **single implementation owner** (AGENTS.md active exception). Codex does independent reviews and the AWS operations; it does not edit implementation files.
 - Validating your own changes is implementation verification, not independent review. Say which one it is in every record.
-- Every increment adds its assumptions to [docs/ENGINEERING_DECISIONS_REGISTER.md](docs/ENGINEERING_DECISIONS_REGISTER.md) (latest: EDR-H71).
+- Every increment adds its assumptions to [docs/ENGINEERING_DECISIONS_REGISTER.md](docs/ENGINEERING_DECISIONS_REGISTER.md) (latest: EDR-H82).
 
 ## Done
 
@@ -25,10 +25,10 @@ Short handoff for continuing in a cloud session. The authoritative history is [d
 
 ## Next
 
-1. **Independent review of 0.99.33–0.99.40** is requested: [docs/CODEX_REVIEW_REQUEST_09933_09940.md](docs/CODEX_REVIEW_REQUEST_09933_09940.md). Commit Codex's review unchanged when it arrives and fix confirmed findings (R-50 onward). The 0.99.30 and 0.99.32 reviews are also still outstanding.
-2. Both owner plans of 24 October are delivered: the partial-completion plan (no partial inventory entry remains, 0.99.33–0.99.36) and the UI remediation plan (all 26 findings and IA-01/IA-02, 0.99.37–0.99.40; [docs/UI_REMEDIATION_STATUS.md](docs/UI_REMEDIATION_STATUS.md)).
-3. Owner/PE items: PE confirmation of EDR-H72–H81 (the two owner decisions in particular); Bedrock model access and cost; the tabled beta stand-up.
-4. Known remaining scope: saved assessments take a/c ≤ 1 (code tables reach 2.0); other semi-elliptical routes evaluate only their endpoints; finder search of private templates is deferred.
+1. **Codex's closure review of 0.99.33–0.99.40** ([docs/CODEX_REVIEW_09933_09940.md](docs/CODEX_REVIEW_09933_09940.md)) did **not** accept closure: R-50–R-66. 0.99.41 fixes R-50–R-56, R-58 and R-59; R-57 and R-60–R-66 are next (0.99.42). Status per finding: [docs/CODEX_REVIEW_09933_09940_REPAIR_STATUS.md](docs/CODEX_REVIEW_09933_09940_REPAIR_STATUS.md). Then request a closure review. The 0.99.30 and 0.99.32 reviews are also still outstanding.
+2. **Correction to the earlier handoff:** the two owner plans of 24 October are **not** fully delivered. The partial-completion plan left P3 (saved-assessment a/c > 1 and long crack) and P4 (other semi-elliptical routes) open; the four KCSCLE/RCSCLE rows are partial again ([docs/CRACK_FRONT_ROUTE_MATRIX.md](docs/CRACK_FRONT_ROUTE_MATRIX.md)). The UI plan has nine findings partial after independent review ([docs/UI_REMEDIATION_STATUS.md](docs/UI_REMEDIATION_STATUS.md)). Codex's review of 0.99.33–0.99.36 was committed unread inside 0.99.37; read and commit every Codex file on its own before implementation commits.
+3. Owner/PE items: PE confirmation of EDR-H72–H82 (the two owner decisions, the corner-crack reading of 9.2.2(e)(1)(iv) and the crack-front endpoint tie rule in particular); Bedrock model access and cost; the tabled beta stand-up.
+4. Known remaining scope: P3 and P4 above; finder search of private templates is deferred.
 
 ## Gotchas
 

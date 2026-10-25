@@ -121,6 +121,36 @@ export function shiftDecimal(value, places) {
   return Number(text.replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, ''));
 }
 
+// 0.99.41 (R-58, EDR-H82): a load-case σ0…σ4 polynomial as typed. Blank inherits the base case; anything else must be exactly five finite
+// comma-separated numbers — otherwise the error says why and the text is kept, never turned into "inherit".
+export function parseCasePolynomial(text) {
+  const raw = String(text ?? '').trim();
+  if (raw === '') return {value: null, error: null};
+  const tokens = raw.split(',').map(t => t.trim());
+  if (tokens.length !== 5) return {value: null, error: `Enter five comma-separated coefficients σ0, σ1, σ2, σ3, σ4 (${tokens.length} entered), or leave it blank to use the base case.`};
+  const gap = tokens.findIndex(t => t === '');
+  if (gap >= 0) return {value: null, error: `σ${gap} is empty: enter all five coefficients (0 for a term that is absent).`};
+  const bad = tokens.find(t => !Number.isFinite(Number(t)));
+  if (bad !== undefined) return {value: null, error: `"${bad}" is not a finite number.`};
+  return {value: tokens.map(Number), error: null};
+}
+
+// 0.99.41 (R-56, EDR-H82): the constants of a printed 9F.5 law (AnnexGrowthLaw) in the request's units — K in ksi√in or MPa√m, rate in
+// in/cycle or mm/cycle. In every offered law the factors other than C·ΔK^n are dimensionless (9F.137–9F.155: R_E, (1 − R)^m, (1 − ΔK_th/ΔK)^p,
+// (1 − K_max/K_IC)^q, the Collipriest exponential), so each C_i carries length/cycle·K^−n_i and converts with its own exponent; thresholds,
+// transitions and K_IC are stress intensities. The pipeline (SI only) and B31.12 laws use their printed constants; nothing else is converted.
+export const GROWTH_LAW_DIMENSIONS = {rates: [['c','n'],['c1','n1'],['c2','n2'],['c3','n3']], intensities: ['threshold','transition_1','transition_2','k_ic']};
+export function convertGrowthLaw(annex, from, target) {
+  const result = structuredClone(annex || {});
+  if (from === target || !annex) return result;
+  const si = target === 'SI', kf = UNIT.toughnessKsi;
+  const ok = v => v != null && v !== '' && Number.isFinite(Number(v));
+  for (const [c, n] of GROWTH_LAW_DIMENSIONS.rates)
+    if (ok(result[c]) && ok(result[n])) result[c] = si ? Number(result[c])*UNIT.length/kf**Number(result[n]) : Number(result[c])*kf**Number(result[n])/UNIT.length;
+  for (const k of GROWTH_LAW_DIMENSIONS.intensities) if (ok(result[k])) result[k] = si ? Number(result[k])*kf : Number(result[k])/kf;
+  return result;
+}
+
 // 0.99.37 (UI-001, EDR-H76): the request blocks outside inputs/material/profiles that carry physical quantities. Each block converts once, nulls
 // and blank strings stay as they are, and text the user typed into a list field converts number by number. Leak rates keep the user's own unit.
 export function convertAssessmentExtras(blocks, from, target) {

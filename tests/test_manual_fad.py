@@ -192,7 +192,11 @@ class FadTests(unittest.TestCase):
     def test_manual_xi_completes_chain_and_survives_unit_conversion(self):
         data = bind_xi(payload(manual=True))
         us, si = run(data), run(to_si(data))
-        self.assertEqual(us['fad']['status'], 'within_envelope')
+        # 0.99.41 (EDR-H82, R-51): manual rows now take the whole crack front; the endpoint-bound manual ξ cannot serve the interior points,
+        # which need ξ for the residual K, so the FAD is incomplete while both endpoint chains complete.
+        self.assertTrue(all(p['missing'] is None for p in us['fad']['points']))
+        self.assertFalse(us['crack_front']['complete'])
+        self.assertEqual(us['fad']['status'], 'incomplete')
         for a, b in zip(us['fad']['points'], si['fad']['points']):
             self.assertAlmostEqual(a['kr'], b['kr'], places=12)
             self.assertAlmostEqual(a['x'], b['x'], places=12)
@@ -259,7 +263,7 @@ class FadTests(unittest.TestCase):
         original = run(data)
         data['inputs']['toughness'] *= 2
         updated = run(data)
-        self.assertTrue(updated['fad']['complete'])
+        self.assertTrue(all(p['missing'] is None for p in updated['fad']['points']))     # the endpoints (the front needs ξ, EDR-H82)
         self.assertAlmostEqual(updated['fad']['points'][0]['kr'], original['fad']['points'][0]['kr']/2)
 
     def test_nonfinite_xi_invalid_constraint_and_cutoff_rejected(self):
@@ -286,9 +290,10 @@ class ManualWorkflowTests(unittest.TestCase):
         saved = response.json()
         self.assertEqual(saved['request']['coefficients'], data['coefficients'])
         self.assertEqual(saved['request']['fad']['base'], data['fad']['base'])
-        self.assertTrue(saved['result']['fad']['complete'])
+        self.assertTrue(all(p['missing'] is None for p in saved['result']['fad']['points']))
+        self.assertFalse(saved['result']['crack_front']['complete'])                     # 0.99.41 (EDR-H82): manual ξ is endpoint-bound
         report = self.client.get(f"/api/assessments/{saved['id']}/report")
-        for expected in ('Coefficient input and geometry binding', 'Test analyst', 'Reviewed coefficient worksheet', 'Recorded manual ξ inputs', 'WITHIN ENVELOPE', 'acceptance NOT EVALUATED'):
+        for expected in ('Coefficient input and geometry binding', 'Test analyst', 'Reviewed coefficient worksheet', 'Recorded manual ξ inputs', 'INCOMPLETE', 'acceptance NOT EVALUATED'):
             self.assertIn(expected, report.text)
 
     def test_draft_revision_retains_manual_inputs_and_old_run(self):

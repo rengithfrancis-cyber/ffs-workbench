@@ -79,7 +79,9 @@ class StudyTests(unittest.TestCase):
         depth['inputs']['depth'] = .21
         data = study(baseline, pressure, depth)
         response = preview(data)
-        self.assertEqual([c['status'] for c in response['cases']], ['calculated', 'incomplete', 'blocked'])
+        # 0.99.41 (EDR-H82, R-51): the baseline's manual rows take the whole front, which endpoint-bound manual ξ leaves incomplete
+        self.assertEqual([c['status'] for c in response['cases']], ['incomplete', 'incomplete', 'blocked'])
+        self.assertTrue(all(p['missing'] is None for p in response['cases'][0]['result']['fad']['points']))
         self.assertIn('different Lr/X', response['cases'][1]['result']['fad']['points'][0]['missing'])
         self.assertIn('different geometry ratios', response['cases'][2]['error']['message'])
         for supplied, recorded in zip(data['cases'], response['request']['cases']):

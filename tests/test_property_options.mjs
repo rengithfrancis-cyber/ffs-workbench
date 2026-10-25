@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {convertAssessmentExtras, convertAssessmentUnits, examplePropertyOptions, pressureFactor, sifFactor, UNIT} from '../web/property-options.mjs';
+import {convertAssessmentExtras, convertAssessmentUnits, convertGrowthLaw, examplePropertyOptions, parseCasePolynomial, pressureFactor, sifFactor, UNIT} from '../web/property-options.mjs';
 
 const inputs={unit_system:'US',inside_radius:60,thickness:1,depth:.2,half_length:1.6,pressure:275,
   primary_stress:[16500,-1000,2000,-3000,1000],residual_stress:29520,yield_strength:38000,toughness:53523.1,temperature:50};
@@ -158,4 +158,37 @@ test('the review flow cut-off and load-case case: tensile 70 ksi, case 100 psi a
   close(back.fad.tensile_strength,70000);close(Number(back.loadCases.cases[0].pressure),100);close(Number(back.loadCases.cases[0].temperature),100);
   close(back.tearing.jr_c,5000);close(back.materialReference.yield_strength,40000);
   assert.deepEqual(convertAssessmentExtras(blocks,'US','US'),blocks);
+});
+
+// 0.99.41 (R-56, EDR-H82): Codex's Example 9.5 paris_temperature law — C 1e-10 in/cycle·(ksi√in)^-3, ΔK_th 5 ksi√in.
+test('a nested 9F.5 law converts with its own exponents and K quantities',()=>{
+  const si=convertGrowthLaw({c:1e-10,n:3,threshold:5,modulus_ratio:1},'US','SI');
+  close(si.c,1.914371380335531e-9);close(si.threshold,5.494217470543774);assert.equal(si.modulus_ratio,1);
+  const tri={c1:1e-11,n1:4,c2:2e-10,n2:3,c3:5e-9,n3:2.2,threshold:3,transition_1:8,transition_2:25,k_ic:120,p:.5,q:.25,forman_m:.3};
+  const back=convertGrowthLaw(convertGrowthLaw(tri,'US','SI'),'SI','US');
+  for(const k of Object.keys(tri))assert.ok(Math.abs(back[k]/tri[k]-1)<1e-12,k);
+  const t2=convertGrowthLaw(tri,'US','SI');
+  for(const k of ['p','q','forman_m'])assert.equal(t2[k],tri[k]);                    // dimensionless
+  assert.deepEqual(convertGrowthLaw({crude:'sour',h2s_ppm:50},'SI','US'),{crude:'sour',h2s_ppm:50});
+  assert.deepEqual(convertGrowthLaw({c:null,n:3,threshold:''},'US','SI'),{c:null,n:3,threshold:''});
+});
+
+test('the physical NASGRO and Forman rates are the same in both unit systems',()=>{
+  const us={c:2e-10,n:3.1,threshold:4,k_ic:90,closure_f:.2,p:.5,q:.5,forman_m:.4},si=convertGrowthLaw(us,'US','SI'),kf=UNIT.toughnessKsi,r=.1;
+  const nasgro=(g,dk)=>g.c*dk**g.n*((1-g.closure_f)**g.n*(1-g.threshold/dk)**g.p)/((1-r)**g.n*(1-dk/((1-r)*g.k_ic))**g.q);
+  const forman=(g,dk)=>{const kmax=dk/(1-r);return g.c*dk**g.n*((1-r)**g.forman_m*(1-g.threshold/dk)**g.p)/(1-kmax/g.k_ic)**g.q;};
+  for(const dk of [6,20,50]){
+    assert.ok(Math.abs(nasgro(si,dk*kf)/(nasgro(us,dk)*25.4)-1)<1e-12);
+    assert.ok(Math.abs(forman(si,dk*kf)/(forman(us,dk)*25.4)-1)<1e-12);
+  }
+});
+
+// 0.99.41 (R-58, EDR-H82): a malformed load-case polynomial is an error, never "use the base case".
+test('a load-case polynomial is blank, five finite numbers, or an error that says why',()=>{
+  assert.deepEqual(parseCasePolynomial(''),{value:null,error:null});assert.deepEqual(parseCasePolynomial('  '),{value:null,error:null});
+  assert.deepEqual(parseCasePolynomial('100000, 0,0, 0 ,0').value,[100000,0,0,0,0]);
+  for(const bad of ['100000,0,0,0,typo','100000,0,0,0','1,2,,4,5','1,2,3,4,Infinity','1,2,3,4,NaN','1,2,3,4,5,6','1;2;3;4;5']){
+    const p=parseCasePolynomial(bad);assert.equal(p.value,null,bad);assert.ok(p.error,bad);
+  }
+  assert.match(parseCasePolynomial('1,2,,4,5').error,/σ2 is empty/);assert.match(parseCasePolynomial('100000,0,0,0,typo').error,/"typo"/);
 });

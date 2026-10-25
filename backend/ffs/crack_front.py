@@ -11,15 +11,22 @@ hence Lr, is a property of the section and is the same for every point). Project
   point and at 45°);
 - interaction: Table 9.3 at each point's own Lr/X; manual or published ξ is bound to an endpoint and cannot serve an interior point, so the
   front is incomplete where a secondary/residual K needs it;
-- search: a 5° grid on 5°–85°, then a golden-section refinement of the highest grid Kr to 1e-4° (at most 60 iterations) over its two
-  neighbouring intervals; both endpoints are always candidates. The refined Kr and the change from the grid are reported.
+- search (0.99.41, EDR-H82, review R-50/R36-01): a scan of 1° steps on 1°–89° plus logarithmically spaced angles in each endpoint
+  neighbourhood (10⁻⁴°–0.5° from 0° and from 90°), because the interior kernel can rise steeply toward either endpoint and its limit there
+  differs from the 9B.14.3 endpoint value; every local maximum of the scan (including one at either end of it) is refined by golden-section
+  search to 1e-4° over its neighbouring scan intervals. Both endpoints are always candidates. The refined Kr, the change from the scan and
+  the remaining trend at each scan end are reported. (0.99.36 used a 5° grid on 5°–85° and refined only its highest point.)
 """
 import math
 
-GRID_DEGREES = [5.0*i for i in range(1, 18)]
+EDGE_DEGREES = [1e-4, 1e-3, 1e-2, 0.05, 0.1, 0.25, 0.5]
+GRID_DEGREES = sorted(EDGE_DEGREES + [1.0*i for i in range(1, 90)] + [90.0 - d for d in EDGE_DEGREES])
 TOLERANCE_DEGREES = 1e-4
 MAX_ITERATIONS = 60
-EPSILON_DEGREES = 1e-3          # the interior search stays strictly inside (0°, 90°); the endpoints are their own candidates
+EPSILON_DEGREES = EDGE_DEGREES[0]   # the interior search stays strictly inside (0°, 90°); the endpoints are their own candidates
+# An interior maximum in an endpoint neighbourhood (within 0.5°) whose Kr is within this relative amount of that endpoint's Kr is the
+# endpoint itself in the limit (the front is continuous there): the endpoint governs (EDR-H82).
+TIE_RELATIVE = 1e-6
 
 
 def fad_length(a, c, phi):
@@ -46,9 +53,10 @@ def evaluate_front(k_at, kr_at, endpoints):
                      note='The interior front needs Table 9.3 ξ at each point; manual or published ξ belongs to an endpoint. The front is not '
                           'assessed and the FAD is incomplete.')
         return block
-    best = max(range(len(grid)), key=lambda i: grid[i]['kr'])
-    lo = GRID_DEGREES[best - 1] if best > 0 else EPSILON_DEGREES
-    hi = GRID_DEGREES[best + 1] if best < len(grid) - 1 else 90.0 - EPSILON_DEGREES
+    krs = [p['kr'] for p in grid]
+    last = len(grid) - 1
+    maxima = [i for i in range(len(grid)) if (i == 0 or krs[i] >= krs[i - 1]) and (i == last or krs[i] >= krs[i + 1])
+              and not (i > 0 and krs[i] == krs[i - 1])]                                    # a plateau counts once
     cache = {}
 
     def kr_of(deg):
@@ -57,27 +65,42 @@ def evaluate_front(k_at, kr_at, endpoints):
         return cache[deg]['kr']
 
     ratio = (math.sqrt(5) - 1)/2
-    x1, x2 = hi - ratio*(hi - lo), lo + ratio*(hi - lo)
-    iterations = 0
-    while hi - lo > TOLERANCE_DEGREES and iterations < MAX_ITERATIONS:
-        iterations += 1
-        if kr_of(x1) >= kr_of(x2):
-            hi, x2 = x2, x1
-            x1 = hi - ratio*(hi - lo)
-        else:
-            lo, x1 = x1, x2
-            x2 = lo + ratio*(hi - lo)
-    refined = cache[max(cache, key=lambda d: cache[d]['kr'])] if cache else grid[best]
-    if refined['kr'] < grid[best]['kr']:
-        refined = grid[best]
-    converged = hi - lo <= TOLERANCE_DEGREES
+    refinements = []
+    for i in maxima:
+        lo = GRID_DEGREES[i - 1] if i > 0 else EPSILON_DEGREES
+        hi = GRID_DEGREES[i + 1] if i < last else 90.0 - EPSILON_DEGREES
+        x1, x2 = hi - ratio*(hi - lo), lo + ratio*(hi - lo)
+        iterations = 0
+        while hi - lo > TOLERANCE_DEGREES and iterations < MAX_ITERATIONS:
+            iterations += 1
+            if kr_of(x1) >= kr_of(x2):
+                hi, x2 = x2, x1
+                x1 = hi - ratio*(hi - lo)
+            else:
+                lo, x1 = x1, x2
+                x2 = lo + ratio*(hi - lo)
+        refinements.append({'scan_angle': GRID_DEGREES[i], 'scan_kr': krs[i], 'iterations': iterations, 'bracket_degrees': [lo, hi],
+                            'converged': hi - lo <= TOLERANCE_DEGREES})
+    best = max(range(len(grid)), key=lambda i: krs[i])
+    pool = list(cache.values()) + grid
+    refined = max(pool, key=lambda p: p['kr'])
+    converged = all(r['converged'] for r in refinements)
     candidates = [{'location': 'interior', 'angle': refined['angle'], 'kr': refined['kr']}]
     for p in endpoints:
         if p.get('kr') is not None:
             candidates.append({'location': p['position'], 'angle': 90.0 if p['position'] == 'base' else 0.0, 'kr': p['kr']})
     governing = max(candidates, key=lambda c: c['kr'])
-    block.update(complete=converged, governing=governing, interior_maximum=refined,
-                 refinement={'iterations': iterations, 'bracket_degrees': [lo, hi], 'converged': converged,
+    if governing['location'] == 'interior':
+        near = 'base' if refined['angle'] >= 89.5 else 'edge' if refined['angle'] <= 0.5 else None
+        end = next((c for c in candidates if c['location'] == near), None)
+        if end and governing['kr'] - end['kr'] <= TIE_RELATIVE*abs(governing['kr']):
+            governing = end
+    # how much the interior Kr is still changing at the ends of the scan (the kernel's limit toward each endpoint)
+    trend = {'surface': krs[0] - krs[1], 'deepest': krs[last] - krs[last - 1]}
+    block.update(complete=converged, governing=governing, interior_maximum=refined, local_maxima=refinements, edge_trend=trend,
+                 refinement={'iterations': sum(r['iterations'] for r in refinements), 'maxima_refined': len(refinements), 'converged': converged,
+                             'bracket_degrees': next(r['bracket_degrees'] for r in refinements
+                                                     if r['scan_angle'] == GRID_DEGREES[best]) if refinements else None,
                              'kr_change_from_grid': refined['kr'] - grid[best]['kr']},
-                 **({} if converged else {'note': 'The refinement did not reach its tolerance within the iteration cap; the front is incomplete.'}))
+                 **({} if converged else {'note': 'A refinement did not reach its tolerance within the iteration cap; the front is incomplete.'}))
     return block

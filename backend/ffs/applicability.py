@@ -783,12 +783,44 @@ def summary_state(statuses):
     return 'met' if statuses and all(x == 'satisfied' for x in statuses) else 'incomplete'
 
 
+def route_component_and_flaw(request):
+    """0.99.41 (EDR-H82, review R-53/R36-04): the component and the flaw form of the route the request actually takes — never a declaration.
+    Flaw form: 'surface', 'through_wall', 'embedded' or 'corner'."""
+    if request.ring is not None:
+        return 'cylinder (ring-stiffened)', 'surface'
+    if request.nozzle is not None:
+        return f'{request.nozzle.shell} with a nozzle', 'corner'
+    if request.fillet is not None:
+        return 'flat plate with a fillet-welded attachment', 'surface'
+    hole = getattr(request, 'hole', None)
+    if hole is not None:
+        return 'flat plate with a hole', {'tc1': 'through_wall', 'tc2': 'through_wall', 'sc1': 'surface', 'sc2': 'corner'}[hole.shape]
+    if request.embedded is not None:
+        return {'plate': 'flat plate'}.get(request.embedded.component, request.embedded.component), 'embedded'
+    if request.plate is not None:
+        return 'flat plate', 'through_wall' if request.plate.shape == 'through_wall' else 'surface'
+    if request.sphere is not None:
+        return 'sphere', 'through_wall' if request.sphere.shape == 'through_wall' else 'surface'
+    if request.arbitrary is not None:                                   # the eight 9B.14 families are surface cracks
+        fam = request.arbitrary.family
+        return 'flat plate' if fam.startswith('plate') else 'sphere' if fam.startswith('sphere') else 'cylinder', 'surface'
+    if request.circumferential is not None:
+        return 'cylinder', 'through_wall' if request.circumferential.shape == 'through_wall' else 'surface'
+    return 'cylinder', 'through_wall' if request.crack_type == 'through_wall' else 'surface'
+
+
+FLAW_FORM_WORDS = {'surface': 'a surface crack', 'through_wall': 'a through-thickness crack', 'embedded': 'an embedded crack', 'corner': 'a corner crack'}
+
+
 def level2_cross_reference(request):
-    """9.2.2(e)(1)(ii)-(v) limits, as cross-referenced by 9.4.3.1 (literal reading).
+    """9.2.2(e)(1)(i)-(v) limits, as cross-referenced by 9.4.3.1 (literal reading).
 
     Limits use the source value for the request's unit system: 38 mm / 1.5 in and
-    200 mm / 8 in, as printed. (e)(1)(i) and the orientation part of (v) are the
-    component and orientation declarations; Level 1 depth limits in (iv) do not apply.
+    200 mm / 8 in, as printed. 0.99.41 (EDR-H82, R-53): (e)(1)(i) and the flaw-form condition of (iv) — "the crack-like flaw geometry
+    can be of the surface or through-thickness type" (PDF 457) — are checked from the route actually taken. An embedded flaw does not meet
+    (iv); whether a corner crack is of the surface type is not stated and is left for review. The orientation part of (v) remains the
+    orientation declaration (the cylinder and sphere routes are axial or circumferential by construction); the Level 1 depth limits that
+    (iv) refers to (9.4.2) do not apply to Level 2.
     """
     v = request.inputs
     si = v.unit_system == 'SI'
@@ -804,6 +836,22 @@ def level2_cross_reference(request):
                   'Assessment; a Level 3 Assessment (9.4.4) is required. Not closable by review.')
         rows.append(('level2_'+key, title, status, reason, CROSS_REFERENCE_SOURCE))
         states.append(status)
+
+    if request.bar is None:
+        component, form = route_component_and_flaw(request)
+        check('component', 'Component type · 9.2.2(e)(1)(i)', True,
+              f'The route assesses a {component}; (i) limits Level 1 and, by 9.4.3.1, Level 2 to a flat plate, cylinder or sphere '
+              '(an attachment, hole or nozzle is a structural discontinuity assessed under (v)).')
+        if form == 'corner':
+            rows.append(('level2_flaw_form', 'Flaw type · 9.2.2(e)(1)(iv)', 'requires_review',
+                         'A corner crack breaks two surfaces; (iv) permits "the surface or through-thickness type" and does not state whether a '
+                         'corner crack is of the surface type. Engineering review required.', CROSS_REFERENCE_SOURCE))
+            states.append('requires_review')
+        else:
+            check('flaw_form', 'Flaw type · 9.2.2(e)(1)(iv)', form in ('surface', 'through_wall'),
+                  f'The route assesses {FLAW_FORM_WORDS[form]}; (iv) permits the surface or through-thickness type.'
+                  + (' An embedded flaw is assessed as embedded; no 9.3.6 recharacterization to a surface flaw is part of this assessment.'
+                     if form == 'embedded' else ''))
 
     if request.ring is not None:
         # A cylinder, so R/t and thickness apply; the 360° crack and the ring attachment fail the literal crack-length and Lmsd rows (EDR-C66).

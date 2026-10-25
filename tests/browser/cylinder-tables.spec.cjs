@@ -97,7 +97,7 @@ test('complete A F inventory lists all solution identifiers and downloads the so
   await expect(panel.locator('[data-inventory-area]')).toHaveCount(7);
   await expect(panel).toContainText('1652 SOURCE ITEMS');
   await panel.locator('summary').click();await expect(panel.locator('[data-solution]')).toHaveCount(101);
-  await expect(panel.locator('[data-solution="KCSCLE1"]')).toContainText('implemented pending review');await expect(panel.locator('[data-solution="KCSCLE1"]')).toContainText('EDR-H75');   // 0.99.36: whole crack front
+  await expect(panel.locator('[data-solution="KCSCLE1"]')).toContainText('partial');await expect(panel.locator('[data-solution="KCSCLE1"]')).toContainText('EDR-H75');   // 0.99.36: whole crack front; 0.99.41 (R-54): partial, plan P3 open
   await expect(panel.locator('[data-solution="RPHTC1"]')).toContainText('implemented pending review');   // 0.99.23 (EDR-H62): families reconciled
   await expect(panel).toContainText('Equation-level mapping');
   const downloaded=page.waitForEvent('download');await page.locator('#coverage-export').click();

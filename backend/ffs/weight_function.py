@@ -24,7 +24,7 @@ from .plate import g_infinite, plate_reference, width_factor
 from .sphere import mt_sphere, table_9b_18, table_9b_19_20
 from .through_wall import folias_mt
 
-CALCULATOR_VERSION = '1.5.0'   # 1.5.0 (0.99.35): the adopted 9B.14.4 kernel (EDR-H74); 1.4.0 (0.99.33): errata 23-879 items 7/8 in the 9B.3.6 closed form; 1.3.0 (0.98.12): K at any crack-front angle φ by 9B.14.4/9B.14.5(c) (Eqs. 9B.281–9B.300, EDR-C123); 1.2.0 (0.98.9): outside longitudinal families
+CALCULATOR_VERSION = '1.6.0'   # 1.6.0 (0.99.41): the second piece of Eq. 9B.300 integrated in the stable product form (R-55, EDR-H82); 1.5.0 (0.99.35): the adopted 9B.14.4 kernel (EDR-H74); 1.4.0 (0.99.33): errata 23-879 items 7/8 in the 9B.3.6 closed form; 1.3.0 (0.98.12): K at any crack-front angle φ by 9B.14.4/9B.14.5(c) (Eqs. 9B.281–9B.300, EDR-C123); 1.2.0 (0.98.9): outside longitudinal families
 FAMILIES = {
     'plate_infinite': ('KPSCL2', 'RPSCL2', '9B.3.3 / 9C.3.3'),
     'plate_semi': ('KPSCE3', 'RPSCE3', '9B.3.6 / 9C.3.6'),
@@ -99,7 +99,10 @@ def crack_front_coefficients(g0, g1, q, phi, form='adopted'):
     m2 = (3 - m1)/3 if form == 'adopted' else (m1 - 3)/3                                                                      # 9B.291 (EDR-H74)
     m3 = 2*(-105*math.pi*g1 + 45*math.pi*g0*z + rq*(28 + 24*z - 52*z**2 + 44*delta*z**1.5))/(rq*(-21 + 2*z + 19*z**2)*eta)    # 9B.292
     m4 = (1 + m3*eta)*z/(z - 1)                                                                                                # 9B.293
-    return {'m1': m1, 'm2': m2, 'm3': m3, 'm4': m4, 'z': z, 'delta': delta, 'omega': omega, 'eta': eta, 'g0': g0, 'g1': g1, 'form': form}
+    # n = M3·η·(z − 1) without the cancelling factors (−21 + 2z + 19z² = (19z + 21)(z − 1)); the stable second-piece integral uses it
+    n = 2*(-105*math.pi*g1 + 45*math.pi*g0*z + rq*(28 + 24*z - 52*z**2 + 44*delta*z**1.5))/(rq*(19*z + 21))
+    return {'m1': m1, 'm2': m2, 'm3': m3, 'm4': m4, 'n': n, 'z': z, 'delta': delta, 'omega': omega, 'eta': eta, 'g0': g0, 'g1': g1,
+            'form': form}
 
 
 def g2_g4_at_phi(m, q):
@@ -133,29 +136,36 @@ def g2_g4_at_phi(m, q):
 def wf_integrate_at_phi(points_xt, a, t, m, phi):
     """Eq. 9B.300: K = ∫0^(a sin φ) h1 σ dx + ∫(a sin φ)^a h2 σ dx with h1/h2 from Eqs. 9B.298/9B.299, the piecewise-linear σ integrated in
     closed form. With s = sin φ: u = 1 − x/(a s) on the first part (h1 = √(s+1)/√(π a s u)·[1 + M1 u + M2 u²]) and v = x/(a s) − 1 on the
-    second (h2 = √(1−s)/√(π a s v)·[1 + M3 v^½ + M4 v])."""
+    second (h2 = √(1−s)/√(π a s v)·[1 + M3 v^½ + M4 v]).
+
+    0.99.41 (EDR-H82, review R-55/R36-06): the second part is integrated in w = v/η² ∈ [0, 1] (x = a s + a(1 − s)w), where it becomes
+    √(a/π)·∫ w^−½ [(1 − s) − n w^½ + (n − (1 − s)) w] σ dw with n = M3·η·(z − 1) — the product forms of M3 and M4 with the vanishing width,
+    with no cancellation, so a narrow second part near φ = π/2 keeps its finite contribution. No piece is skipped by an absolute width."""
     s = m['z']
     xs = a*s
     total = 0.0
     scale1 = math.sqrt((1 + s)*a*s/math.pi)
-    scale2 = math.sqrt((1 - s)*a*s/math.pi)
+    scale2 = math.sqrt(a/math.pi)
+    width2 = a*(1 - s)
+    n = m['n'] if 'n' in m else m['m3']*m['eta']*(s - 1)
+    second = ((1 - s, -0.5), (-n, 0.0), (n - (1 - s), 0.5))
     for (x1t, s1), (x2t, s2) in zip(points_xt, points_xt[1:]):
         x1, x2 = x1t*t, x2t*t
-        if x1 >= a - 1e-15:
+        if x1 >= a:
             break
         aa, bb = _segment_stress(x1, s1, x2, s2)                                      # σ(x) = aa + bb·x on the segment
         # first part: x in [x1, min(x2, xs)] → u from 1 − x/xs
         lo, hi = x1, min(x2, xs)
-        if hi > lo + 1e-15:
+        if hi > lo:
             u_hi, u_lo = 1 - lo/xs, 1 - hi/xs                                       # u decreases with x
             cu, su = aa + bb*xs, -bb*xs                                               # σ(u) = aa + bb·xs(1 − u)
             total += scale1*sum(c*_power_integral(pw, u_lo, u_hi, cu, su) for c, pw in ((1.0, -0.5), (m['m1'], 0.5), (m['m2'], 1.5)))
-        # second part: x in [max(x1, xs), min(x2, a)] → v = x/xs − 1
+        # second part: x in [max(x1, xs), min(x2, a)] → w = (x − xs)/(a(1 − s))
         lo, hi = max(x1, xs), min(x2, a)
-        if hi > lo + 1e-15:
-            v_lo, v_hi = lo/xs - 1, hi/xs - 1
-            cv, sv = aa + bb*xs, bb*xs                                                # σ(v) = aa + bb·xs(1 + v)
-            total += scale2*sum(c*_power_integral(pw, v_lo, v_hi, cv, sv) for c, pw in ((1.0, -0.5), (m['m3'], 0.0), (m['m4'], 0.5)))
+        if hi > lo and width2 > 0:
+            w_lo, w_hi = (lo - xs)/width2, (hi - xs)/width2
+            cw, sw = aa + bb*xs, bb*width2                                            # σ(w) = aa + bb·(xs + a(1 − s)w)
+            total += scale2*sum(c*_power_integral(pw, w_lo, w_hi, cw, sw) for c, pw in second)
     return total
 
 

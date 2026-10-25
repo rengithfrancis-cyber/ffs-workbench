@@ -1,6 +1,6 @@
 import {plotAxes, studyPlotModel, studyPlotSvg, studyPlotDetail} from './study-plots.mjs';
 import {needsA1, geometryBinding, withManualCoefficients, dataSession, applyCaseData, xiContext, withManualXi} from './study-data.mjs';
-import {PROPERTY_PRESET_IDS, convertAssessmentExtras, convertAssessmentUnits, examplePropertyOptions, formatSignificant, pressureFactor, shiftDecimal, sifFactor} from './property-options.mjs';
+import {PROPERTY_PRESET_IDS, convertAssessmentExtras, convertAssessmentUnits, convertGrowthLaw, examplePropertyOptions, formatSignificant, parseCasePolynomial, pressureFactor, shiftDecimal, sifFactor} from './property-options.mjs';
 import {MAX_CASES, LABEL_LIMIT, studyVariables, unitLabels, createStudy, baselineCase, parseCaseValues, variableNote, variableCases, addCase, replaceCase, renameCase, removeCase, caseCalculation, validateStudy, studyRequest, changedInputs, caseSummary, studyExport, describeValidationError, SAVED_PAGE_SIZE, saveCommand, retryKey, editableCopy, savedStudyExport, isOriginalPreviewNote, pageText, saveErrorMessage} from './studies.mjs';
 const $ = (selector) => document.querySelector(selector);
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -301,7 +301,9 @@ function geometryDiagram() {
 function referenceChart() {
   const f=state.result?.fad;
   if(!f)return '<div id="current-fad" class="card empty-result"><h2>Current failure assessment diagram</h2><p>Enable the FAD calculation in Method & coefficients and run the current inputs. Archived runs without a FAD remain unchanged.</p></div>';
-  const points=f.points.filter(p=>p.kr!==null), xmax=Math.max(1.1,Math.min(Number.MAX_VALUE,f.lr*1.12)), ymax=Math.max(1.1,...points.map(p=>Math.min(Number.MAX_VALUE,p.kr*1.15)));
+  // 0.99.41 (R-52, EDR-H82): the crack front's interior maximum is plotted beside the endpoints — it decides the status too
+  const cf=f.crack_front,inner=cf?.complete?(cf.interior_maximum||(cf.governing?.location==='interior'?cf.governing:null)):null;
+  const points=[...f.points.filter(p=>p.kr!==null),...(inner&&inner.kr!=null?[{position:'interior',kr:inner.kr,angle:inner.angle}]:[])], xmax=Math.max(1.1,Math.min(Number.MAX_VALUE,f.lr*1.12)), ymax=Math.max(1.1,...points.map(p=>Math.min(Number.MAX_VALUE,p.kr*1.15)));
   const x=v=>50+(v/xmax)*350,y=v=>220-(v/ymax)*180;
   const label=v=>Math.abs(v)>1e5?v.toExponential(1):fmt(v,2);
   const grid=[0,.25,.5,.75,1].map(t=>`<line x1="50" x2="400" y1="${y(t*ymax)}" y2="${y(t*ymax)}" stroke="#ececf0"/><text x="40" y="${y(t*ymax)+3}" text-anchor="end">${label(t*ymax)}</text><text x="${x(t*xmax)}" y="239" text-anchor="middle">${label(t*xmax)}</text>`).join('');
@@ -325,14 +327,14 @@ function referenceChart() {
   const lo=state.result?.level_outcome,governs=lo&&lo.method&&['C','D','E'].includes(lo.method);
   const verdict=governs?{met:'CRITERION MET',not_met:'CRITERION NOT MET',incomplete:'NOT EVALUATED',not_evaluated:'NOT EVALUATED'}[lo.criterion]||'NOT EVALUATED':'';
   const heading=governs?`Part 9 FAD · comparison only (Level 3 Method ${esc(lo.method)} governs)`:'Current failure assessment diagram';
-  return `<div id="current-fad" class="card fad-card" data-fad-curve="${material?'material_9_19':f.curve==='eq_9_23'?'general_9_23':'general_9_22'}" ${governs?`data-comparison="true" aria-label="${esc(heading)}: the governing result is Level 3 Method ${esc(lo.method)}, ${esc(verdict.toLowerCase())}"`:''}><div class="card-head"><h2>${heading}</h2>${governs?`<span class="chip ${lo.criterion==='met'?'':'amber'}" id="governing-verdict">METHOD ${esc(lo.method)} · ${verdict}</span><span class="chip">COMPARISON: ${esc(f.status.replaceAll('_',' ').toUpperCase())}</span>`:`<span class="chip amber">${esc(f.status.replaceAll('_',' ').toUpperCase())}</span>`}${material?'<span class="chip">METHOD B CURVE</span>':''}</div>${governs?`<p class="field-help" id="comparison-note">${esc(lo.text)} ${esc(lo.comparison?.note||'')}</p>`:''}<div class="chart-wrap"><svg viewBox="0 0 450 275" role="img" aria-label="Current numerical FAD: ${esc(f.status)}. Lr ${f.lr}. ${points.map(p=>p.position+' Kr '+p.kr).join(', ')}"><g fill="#6e6e73" font-size="9" font-family="sans-serif">${grid}<text x="230" y="268" text-anchor="middle">Load ratio, Lr</text><text x="12" y="135" transform="rotate(-90 12 135)" text-anchor="middle">Toughness ratio, Kr</text></g><path d="${path}" stroke="#1d1d1f" fill="none" stroke-width="2"/><line x1="${x(f.lr_max)}" x2="${x(f.lr_max)}" y1="${y(boundary)}" y2="220" stroke="#8e8e93" stroke-dasharray="4 4"/>${points.map(p=>`<circle cx="${x(f.lr)}" cy="${y(p.kr)}" r="5" fill="${p.position==='base'?'#0a66ff':'#2fa84f'}" stroke="white" stroke-width="2"/>`).join('')}</svg></div><div class="chart-legend">${f.points.map(p=>`<span><i class="legend-dot${p.position==='edge'?' edge':''}"></i>${pointLabel(p,p.position==='edge'?'Edge':state.result.points.length===1?'Deepest point':'Base')} ${p.kr===null?'pending':fmt(p.kr)}</span>`).join('')}</div>${crackFrontNote()}<div class="source-note">${esc(f.curve_reference||'')}${f.curve_reference?'<br>':''}${esc(f.scope)}${!f.complete?'<br>Missing interaction inputs are listed in Method & coefficients.':''}</div></div>`;
+  return `<div id="current-fad" class="card fad-card" data-fad-curve="${material?'material_9_19':f.curve==='eq_9_23'?'general_9_23':'general_9_22'}" ${governs?`data-comparison="true" aria-label="${esc(heading)}: the governing result is Level 3 Method ${esc(lo.method)}, ${esc(verdict.toLowerCase())}"`:''}><div class="card-head"><h2>${heading}</h2>${governs?`<span class="chip ${lo.criterion==='met'?'':'amber'}" id="governing-verdict">METHOD ${esc(lo.method)} · ${verdict}</span><span class="chip">COMPARISON: ${esc(f.status.replaceAll('_',' ').toUpperCase())}</span>`:`<span class="chip amber">${esc(f.status.replaceAll('_',' ').toUpperCase())}</span>`}${material?'<span class="chip">METHOD B CURVE</span>':''}</div>${governs?`<p class="field-help" id="comparison-note">${esc(lo.text)} ${esc(lo.comparison?.note||'')}</p>`:''}<div class="chart-wrap"><svg viewBox="0 0 450 275" role="img" aria-label="Current numerical FAD: ${esc(f.status)}. Lr ${f.lr}. ${points.map(p=>p.position+' Kr '+p.kr).join(', ')}"><g fill="#6e6e73" font-size="9" font-family="sans-serif">${grid}<text x="230" y="268" text-anchor="middle">Load ratio, Lr</text><text x="12" y="135" transform="rotate(-90 12 135)" text-anchor="middle">Toughness ratio, Kr</text></g><path d="${path}" stroke="#1d1d1f" fill="none" stroke-width="2"/><line x1="${x(f.lr_max)}" x2="${x(f.lr_max)}" y1="${y(boundary)}" y2="220" stroke="#8e8e93" stroke-dasharray="4 4"/>${points.map(p=>`<circle cx="${x(f.lr)}" cy="${y(p.kr)}" r="5" fill="${p.position==='base'?'#0a66ff':p.position==='interior'?'#e5484d':'#2fa84f'}" stroke="white" stroke-width="2"${p.position==='interior'?' data-point="interior"':''}/>`).join('')}</svg></div><div class="chart-legend">${f.points.map(p=>`<span><i class="legend-dot${p.position==='edge'?' edge':''}"></i>${pointLabel(p,p.position==='edge'?'Edge':state.result.points.length===1?'Deepest point':'Base')} ${p.kr===null?'pending':fmt(p.kr)}</span>`).join('')}${inner?`<span id="fad-interior-legend"><i class="legend-dot" style="background:#e5484d"></i>Crack front φ = ${fmt(inner.angle,4)}° ${fmt(inner.kr)}</span>`:''}</div>${crackFrontNote()}<div class="source-note">${esc(f.curve_reference||'')}${f.curve_reference?'<br>':''}${esc(f.scope)}${!f.complete?'<br>Missing interaction inputs are listed in Method & coefficients.':''}</div></div>`;
 }
 // 0.99.36 (EDR-H75): the whole crack front of the longitudinal cylinder table routes — where it governs and whether it is complete.
 function crackFrontNote(){
   const cf=state.result?.crack_front;if(!cf)return '';
   if(!cf.complete)return `<p class="field-help warn" id="crack-front-note"><b>Crack front not assessed:</b> ${esc(cf.note||'')}</p>`;
   const g=cf.governing,where=g.location==='interior'?`φ = ${fmt(g.angle,4)}° on the crack front`:g.location==='base'?'the deepest point (φ = 90°)':'the surface point (φ = 0°)';
-  return `<p class="field-help${g.location==='interior'?' warn':''}" id="crack-front-note"><b>Whole crack front evaluated:</b> the governing point is ${where}, Kr = ${fmt(g.kr)}${g.location==='interior'?' — higher than at either endpoint':''}. Interior points use the 9B.14.4 kernel as adopted by owner decision (EDR-H74); ${cf.points.length} grid points and a refinement to ${cf.tolerance_degrees}° (EDR-H75).</p>`;
+  return `<p class="field-help${g.location==='interior'?' warn':''}" id="crack-front-note"><b>Whole crack front evaluated:</b> the governing point is ${where}, Kr = ${fmt(g.kr)}${g.location==='interior'?' — higher than at either endpoint':''}. Interior points use the 9B.14.4 kernel as adopted by owner decision (EDR-H74); ${cf.points.length} scan points (1° steps and both endpoint neighbourhoods) with every local maximum refined to ${cf.tolerance_degrees}° (EDR-H75, EDR-H82).</p>`;
 }
 function metrics() {
   return `<div class="card"><div class="card-head"><h2>Primary stress intensity</h2><span class="chip">${state.result?'CALCULATED · PARTIAL':'RUN REQUIRED'}</span></div>${state.result?`<div class="results-row${state.result.points.length===1?' single':''}">${state.result.points.map(p=>`<div class="metric"><small>${p.location==='deepest_point'?'Deepest point':p.location?p.location.replace('_',' '):pointLabel(p,'Crack '+p.position)}${p.angle!=null?` <span class="muted">· φ = ${p.angle}°</span>`:''}</small><strong class="exact" title="${p.kp} ${state.result.sif_unit}">${sig(p.kp)}</strong><span class="unit">${state.result.sif_unit}</span></div>`).join('')}</div><div class="result-note">Load ratio Lr = <b class="mono">${fmt(state.result.lr)}</b> &nbsp; · &nbsp; Full FFS disposition: <b>not evaluated</b></div>`:'<div class="empty-result">Inputs changed. Run the calculation to update these results.</div>'}</div>`;
@@ -1268,7 +1270,7 @@ function bindForm() {
     if(state.arbitrary){const c=state.arbitrary,toSI=e.target.value==='SI',k=v=>v==null?v:toSI?v*0.006894757293168361:v/0.006894757293168361;c.stress_points=c.stress_points.map(([x,v])=>[x,k(v)]);if(c.half_width!=null)c.half_width=toSI?c.half_width*25.4:c.half_width/25.4;}
     if(state.hole){const c=state.hole,toSI=e.target.value==='SI',k=v=>v==null?v:toSI?v*0.006894757293168361:v/0.006894757293168361,l=v=>v==null?v:toSI?v*25.4:v/25.4;c.membrane_stress=k(c.membrane_stress);c.bending_stress=k(c.bending_stress);c.crack_face_pressure=k(c.crack_face_pressure);c.hole_radius=l(c.hole_radius);c.half_width=l(c.half_width);}
     if(state.plate){const c=state.plate,toSI=e.target.value==='SI',k=v=>v==null?v:toSI?v*0.006894757293168361:v/0.006894757293168361;c.stress=(c.stress||[]).map(k);c.membrane_stress=k(c.membrane_stress);c.bending_stress=k(c.bending_stress);c.crack_face_pressure=k(c.crack_face_pressure);if(c.half_width!=null)c.half_width=toSI?c.half_width*25.4:c.half_width/25.4;}
-    if(state.sphere){const c=state.sphere,toSI=e.target.value==='SI',k=v=>v==null?v:toSI?v*0.006894757293168361:v/0.006894757293168361;c.stress=(c.stress||[]).map(k);c.membrane_stress=k(c.membrane_stress);c.bending_stress=k(c.bending_stress);}
+    if(state.sphere){const c=state.sphere,toSI=e.target.value==='SI',k=v=>v==null?v:toSI?v*0.006894757293168361:v/0.006894757293168361;c.stress=(c.stress||[]).map(k);c.membrane_stress=k(c.membrane_stress);c.bending_stress=k(c.bending_stress);if(Array.isArray(c.linear_stress))c.linear_stress=c.linear_stress.map(k);}   // 0.99.41 (R-56): the σ0/σ1 alias too
     if(state.circumferential){
       const c=state.circumferential,toSI=e.target.value==='SI',k=(v,f)=>v==null?v:toSI?v*f:v/f;
       c.axial_force=k(c.axial_force,4.4482216152605);for(const m of ['moment','moment_x','moment_y'])c[m]=k(c[m],112.9848290276167);
@@ -1279,6 +1281,7 @@ function bindForm() {
       const g=state.growthForm,toSI=e.target.value==='SI',kf=sifFactor*1000;
       if(g.c!=null&&g.n!=null)g.c=toSI?g.c*25.4/kf**g.n:g.c*kf**g.n/25.4;
       if(g.threshold!=null)g.threshold=toSI?g.threshold*kf:g.threshold/kf;
+      if(g.annex)g.annex=convertGrowthLaw(g.annex,from,e.target.value);      // 0.99.41 (R-56): the nested 9F.5 law constants
     }
     if(state.component){const toSI=e.target.value==='SI',L=v=>v==null?v:toSI?v*25.4:v/25.4,S=v=>v==null?v:toSI?v*0.006894757293168361:v/0.006894757293168361,T=v=>v==null?v:toSI?(v-32)*5/9:v*9/5+32,c=state.component,b=c.brittle_fracture;
       for(const k of ['thickness_nominal','loss','fca','supplemental_thickness'])c[k]=L(c[k]);c.allowable_stress=S(c.allowable_stress);
@@ -1301,6 +1304,7 @@ function bindForm() {
 async function run() {
   if(!state.example)return;
   await perform(async()=>{
+    assertLoadCases();
     if(state.pending)await createPendingDraft();
     status('Checking applicability and calculating both crack-front positions…');
     state.result=null;state.snapshot=null;
@@ -1629,7 +1633,7 @@ async function openDraft(id) {
     applyDraft(draft,revisions);status(`Draft revision ${draft.revision} loaded · run to calculate`);
   });
 }
-function draftContent() {return {title:state.title,basis:clone(state.basis),calculation:requestPayload()};}
+function draftContent() {assertLoadCases();return {title:state.title,basis:clone(state.basis),calculation:requestPayload()};}
 async function saveDraft() {
   const draft=await api(`/api/drafts/${state.draft.id}`,{method:'PUT',body:JSON.stringify({...draftContent(),expected_revision:state.draft.revision})});
   state.draft=draft;state.title=draft.title;state.basis=clone(draft.basis);state.dirty=false;
@@ -2945,8 +2949,17 @@ function applyRelevanceDom(){
   if(n&&!banner){banner=document.createElement('p');banner.className='plain-note';banner.id='relevance-note';form.prepend(banner);}
   if(banner){if(n)banner.textContent=relevanceNote(n);else banner.remove();}
 }
+// 0.99.41 (R-58, EDR-H82): a malformed polynomial is sent as the text typed, which the server refuses, never as null ("use the base case");
+// loadCaseErrors() names it so the form, Run and Save stop first.
+function loadCaseErrors(){
+  return (state.loadCases?.cases||[]).flatMap((c,i)=>['primary_stress','secondary_coefficients'].map(k=>({index:i,field:k,label:c.label,error:parseCasePolynomial(c[k]).error})).filter(x=>x.error));
+}
+function assertLoadCases(){
+  const bad=loadCaseErrors();
+  if(bad.length)throw new Error('Load case '+bad.map(b=>`“${b.label}” ${b.field==='primary_stress'?'primary stress':'secondary stress'}: ${b.error}`).join('; ')+' Correct it before running or saving.');
+}
 function loadCasesPayload(){
-  const nums=s=>{const v=String(s||'').split(',').map(x=>x.trim()).filter(x=>x!=='').map(Number);return v.length===5&&v.every(Number.isFinite)?v:null;};
+  const nums=s=>{const p=parseCasePolynomial(s);return p.error?String(s):p.value;};
   const num=v=>v===''||v===null||v===undefined?null:Number(v);
   return {basis:state.loadCases.basis,cases:state.loadCases.cases.map(c=>({label:c.label,pressure:num(c.pressure),temperature:num(c.temperature),residual_stress:num(c.residual_stress),primary_stress:nums(c.primary_stress),secondary_coefficients:nums(c.secondary_coefficients),note:c.note||''}))};
 }
@@ -2979,7 +2992,7 @@ function bindLimitingFlaw(){
 function loadCasesCard(){
   const lc=state.loadCases,u=units(),res=state.result&&state.result.load_cases,gov=res&&res.governing?res.governing.index:null;
   const readonly=false;   // a reopened run is a new working state, like every other input
-  const rows=lc?lc.cases.map((c,i)=>`<tr data-case="${i}"><td><input data-case-field="label" data-case-index="${i}" value="${esc(c.label)}" maxlength="80" ${readonly?'disabled':''}></td><td><input type="number" step="any" data-case-field="pressure" data-case-index="${i}" value="${esc(c.pressure)}" placeholder="base" ${readonly?'disabled':''}></td><td><input type="number" step="any" data-case-field="temperature" data-case-index="${i}" value="${esc(c.temperature)}" placeholder="base" ${readonly?'disabled':''}></td><td><input type="number" step="any" data-case-field="residual_stress" data-case-index="${i}" value="${esc(c.residual_stress)}" placeholder="base" ${readonly?'disabled':''}></td><td><input data-case-field="primary_stress" data-case-index="${i}" value="${esc(c.primary_stress)}" placeholder="σ0, σ1, σ2, σ3, σ4" ${readonly?'disabled':''}></td><td>${readonly?'':`<button type="button" class="link-button" data-case-remove="${i}">Remove</button>`}</td></tr>`).join(''):'';
+  const rows=lc?lc.cases.map((c,i)=>`<tr data-case="${i}"><td><input data-case-field="label" data-case-index="${i}" value="${esc(c.label)}" maxlength="80" ${readonly?'disabled':''}></td><td><input type="number" step="any" data-case-field="pressure" data-case-index="${i}" value="${esc(c.pressure)}" placeholder="base" ${readonly?'disabled':''}></td><td><input type="number" step="any" data-case-field="temperature" data-case-index="${i}" value="${esc(c.temperature)}" placeholder="base" ${readonly?'disabled':''}></td><td><input type="number" step="any" data-case-field="residual_stress" data-case-index="${i}" value="${esc(c.residual_stress)}" placeholder="base" ${readonly?'disabled':''}></td><td><input data-case-field="primary_stress" data-case-index="${i}" value="${esc(c.primary_stress)}" placeholder="σ0, σ1, σ2, σ3, σ4" ${readonly?'disabled':''} ${parseCasePolynomial(c.primary_stress).error?'aria-invalid="true"':''} aria-describedby="case-error-${i}"><small class="field-help warn" id="case-error-${i}" role="alert">${esc(parseCasePolynomial(c.primary_stress).error||parseCasePolynomial(c.secondary_coefficients).error||'')}</small></td><td>${readonly?'':`<button type="button" class="link-button" data-case-remove="${i}">Remove</button>`}</td></tr>`).join(''):'';
   const results=res?`<h3 class="section-title">Results · governing: ${esc(res.governing?res.governing.label:'none complete')}</h3><div class="scroll-table"><table class="trace-table load-case-results"><thead><tr><th>Case</th><th>Lr</th><th>Kr</th><th>Utilisation</th><th>Envelope</th></tr></thead><tbody>${res.cases.map((c,i)=>`<tr class="${i===gov?'governing':''}" data-case-result="${i}"><td>${esc(c.label)}${i===gov?' <span class="chip amber">GOVERNING</span>':''}</td><td>${c.lr==null?'—':fmt(c.lr,4)}</td><td>${c.kr==null?'—':fmt(c.kr,4)}</td><td>${c.utilisation==null?'—':fmt(c.utilisation,3)}</td><td>${c.blocked?`<span class="warn">blocked: ${esc(c.blocked.slice(0,120))}</span>`:esc((c.status||'').replaceAll('_',' '))}</td></tr>`).join('')}</tbody></table></div><p class="field-help">${esc(res.rule)}</p>`:'';
   return `<div class="card" id="load-cases-card"><div class="card-head"><h2>Load cases · 9.4.3.2 STEP 1</h2><span class="chip ${lc&&lc.cases.length?'':'amber'}">${lc&&lc.cases.length?lc.cases.length+' + BASE':'BASE ONLY'}</span></div><div class="card-body basis-form">
     <p class="field-help" id="load-case-destinations"></p><p class="plain-note">The entered inputs are the base case. Add the other applicable load cases (operating, upset, start-up, hydrotest…); each runs with the same flaw, solution and material, and the governing case is reported with a table of all cases. Blank fields keep the base-case value; pressure and residual in ${esc(u.stress)}, temperature in ${esc(u.temperature)}.</p>
@@ -2992,7 +3005,9 @@ function bindLoadCases(){
   if($('#load-case-add'))$('#load-case-add').onclick=()=>{if(!state.loadCases)state.loadCases={basis:'',cases:[]};state.loadCases.cases.push({label:`Case ${state.loadCases.cases.length+2}`,pressure:'',temperature:'',residual_stress:'',primary_stress:'',secondary_coefficients:'',note:''});invalidate();render();};
   if($('#load-cases-clear'))$('#load-cases-clear').onclick=()=>{state.loadCases=null;invalidate();render();};   // 0.99.24 (Codex R-36): other blocks untouched
   if($('#load-cases-basis'))$('#load-cases-basis').oninput=e=>{state.loadCases.basis=e.target.value;invalidate();};
-  card.querySelectorAll('[data-case-field]').forEach(el=>el.oninput=()=>{state.loadCases.cases[Number(el.dataset.caseIndex)][el.dataset.caseField]=el.value;invalidate();});
+  card.querySelectorAll('[data-case-field]').forEach(el=>el.oninput=()=>{const i=Number(el.dataset.caseIndex),c=state.loadCases.cases[i];c[el.dataset.caseField]=el.value;invalidate();
+    if(el.dataset.caseField==='primary_stress'){const err=parseCasePolynomial(c.primary_stress).error||parseCasePolynomial(c.secondary_coefficients).error||'';   // 0.99.41 (R-58)
+      if(parseCasePolynomial(c.primary_stress).error)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');const box=$('#case-error-'+i);if(box)box.textContent=err;}});
   card.querySelectorAll('[data-case-remove]').forEach(b=>b.onclick=()=>{state.loadCases.cases.splice(Number(b.dataset.caseRemove),1);if(!state.loadCases.cases.length)state.loadCases=null;invalidate();render();});
   applyCaseFieldSupport(card);
 }
@@ -4347,6 +4362,7 @@ $('#cancel-save').onclick=()=>$('#save-dialog').close();
 $('#save-form').onsubmit=async event=>{
   event.preventDefault();
   await perform(async()=>{
+    assertLoadCases();
     const record=await api('/api/assessments',{method:'POST',body:JSON.stringify({...requestPayload(),name:$('#snapshot-name').value.trim()})});
     state.snapshot=record;state.result=record.result;state.title=record.name;captureLookup();
     $('#save-dialog').close();await refreshWorkspace();render();status(`Snapshot saved locally · ${record.name}`);
@@ -4419,6 +4435,7 @@ function convertRemainingLife(toSI) {
   if(f.c!=null&&f.n!=null)f.c=toSI?f.c*25.4/kf**f.n:f.c*kf**f.n/25.4;
   if(f.d!=null)f.d=['9F.171','9F.174'].includes(f.mechanism==='hac'?'9F.174':f.equation)?(toSI?f.d*25.4/kf**(f.tn||0):f.d*kf**(f.tn||0)/25.4):(toSI?f.d*25.4:f.d/25.4);
   f.threshold=K(f.threshold);f.k_threshold=K(f.k_threshold);f.k_upper=K(f.k_upper);
+  if(f.annex)f.annex=convertGrowthLaw(f.annex,toSI?'US':'SI',toSI?'SI':'US');    // 0.99.41 (R-56, EDR-H82): the nested 9F.5 law constants
 }
 function remainingLifeView() {
   const f=rlForm(),si=state.inputs.unit_system==='SI',L=si?'mm':'in',k=si?'MPa√m':'ksi√in',cyclic=['fatigue','corrosion_fatigue'].includes(f.mechanism),cf=f.mechanism==='corrosion_fatigue',time=!cyclic||f.scc_term,hac=f.mechanism==='hac';

@@ -70,7 +70,9 @@ test('manual study data completes a depth case and archives exact rows and ξ bi
   await openData(page,'depth-1');await xi(page);
   await testInfo.attach('study-data-desktop-xi',{body:await page.screenshot(),contentType:'image/png'});
   await page.locator('#study-data-xi').click();const complete=await preview(page);
-  await expect(row(page,'depth-1')).toHaveAttribute('data-status','calculated');
+  // 0.99.41 (EDR-H82, R-51): manual rows take the whole crack front; the endpoint-bound manual ξ binds both endpoints but not the interior
+  await expect(row(page,'depth-1')).toHaveAttribute('data-status','incomplete');
+  expect(caseResult(complete,'depth-1').result.fad.points.every(p=>p.missing===null)).toBe(true);
   expect(caseRequest(complete,'baseline')).toEqual(caseRequest(before,'baseline'));
   const changed=caseRequest(complete,'depth-1'),fad=caseResult(intermediate,'depth-1').result.fad;
   expect(changed.label).toBe(caseRequest(before,'depth-1').label);

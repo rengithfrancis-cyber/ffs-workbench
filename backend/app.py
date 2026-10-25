@@ -53,7 +53,7 @@ from .membership import MEMBERSHIP_VERSION, NEED_TITLES, ROLE_TITLES as PROJECT_
 from .workspace_models import ProjectMemberSet, ProjectVisibilitySet, TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate, IssuanceCreate, FinderSearch, FinderInterpret
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.99.40'
+APP_VERSION = '0.99.41'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
@@ -1557,7 +1557,8 @@ def create_app(db_path=None, access=None):
         from .ffs.properties import annex_9d_choices
         # 0.99.38 (UI-014, EDR-H78): the Annex 9D choices the server guard accepts for this route, for the residual-profile form
         ns = lambda v: SimpleNamespace(**v) if isinstance(v, dict) else v
-        route = SimpleNamespace(**{g: ns(request.get(g)) for g in ('bar', 'fillet', 'ring', 'nozzle', 'plate', 'sphere', 'embedded', 'circumferential')})
+        route = SimpleNamespace(**{g: ns(request.get(g)) for g in ('bar', 'fillet', 'ring', 'nozzle', 'plate', 'sphere', 'embedded', 'circumferential',
+                                                                    'hole', 'arbitrary', 'tee_junction')})    # 0.99.41 (R-59): every route block
         try:
             choices = annex_9d_choices(route)
         except (AttributeError, KeyError, TypeError):

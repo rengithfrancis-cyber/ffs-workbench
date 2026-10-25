@@ -2,10 +2,11 @@
 read, its stored request is validated and calculated again, and the two results are compared leaf by leaf."""
 import math
 
+from .ffs.fad_points import governing_kr
 from .report_qualification import qualification_table
 from .reports import report_document, table, text
 
-RERUN_VERSION = '1.1.0'  # 1.1.0: the comparison page prints the source and method qualification block (0.96.1, E-03)
+RERUN_VERSION = '1.2.0'  # 1.2.0: Kr of the governing point over the whole crack front (0.99.41, R-52); 1.1.0: the comparison page prints the source and method qualification block (0.96.1, E-03)
 IDENTITY_KEYS = {'input_hash', 'fingerprint', 'scope_fingerprint', 'study_hash', 'engine_version', 'created_at', 'fad_svg', 'svg', 'dataset_sha256',
                  'sha256', 'generated_at'}
 REL_TOL, ABS_TOL = 1e-9, 1e-12
@@ -59,9 +60,9 @@ def assessment_key_rows(stored, current):
         return next((t['value'] for t in r.get('trace', []) if t.get('symbol') == 'Kmat'), None)
 
     def kr(r):
-        return max((p['kr'] for p in (r.get('fad') or {}).get('points', []) if p.get('kr') is not None), default=None)
+        return governing_kr(r.get('fad'))                 # 0.99.41 (R-52): the whole crack front where it was evaluated
     rows = [('Solution', stored.get('method'), current.get('method')), ('Engine version', stored.get('engine_version'), current.get('engine_version')),
-            ('Lr', stored.get('lr'), current.get('lr')), ('Kr (largest point)', kr(stored), kr(current)), ('Kmat', kmat(stored), kmat(current)),
+            ('Lr', stored.get('lr'), current.get('lr')), ('Kr (governing point)', kr(stored), kr(current)), ('Kmat', kmat(stored), kmat(current)),
             ('FAD status', (stored.get('fad') or {}).get('status'), (current.get('fad') or {}).get('status')),
             ('Lr cut-off', (stored.get('fad') or {}).get('lr_max_assessment'), (current.get('fad') or {}).get('lr_max_assessment')),
             ('Applicability', (stored.get('applicability') or {}).get('status'), (current.get('applicability') or {}).get('status')),

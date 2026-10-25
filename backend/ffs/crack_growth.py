@@ -16,7 +16,7 @@ blocks. An infinite-length crack grows in depth only.
 import copy
 import math
 
-GROWTH_VERSION = '1.2.0'
+GROWTH_VERSION = '1.3.0'  # 1.3.0: Kr of the governing point over the whole crack front in each step's record (0.99.41, R-52)
 
 PRESETS = {
     'barsom_martensitic': {'table': '9F.4/9F.4M', 'label': 'Barsom upper bound · martensitic steels (yield 80–300 ksi / 552–2068 MPa), room temperature, air',
@@ -196,6 +196,7 @@ def tip_rate(spec, unit, steps, kp, ksr):
 def crack_growth(request):
     """Engine-coupled growth for a calculation request (see module docstring)."""
     from .engine import calculate
+    from .fad_points import governing_kr
     from .models import CalculationRequest
     base = request.calculation
     unit = base.inputs.unit_system
@@ -231,7 +232,7 @@ def crack_growth(request):
         kr = {p['position']: p['kr'] for p in fad['points']} if fad else {}
         info = {'delta_k_base': rows['base'][0], 'delta_k_edge': edge[0], 'r_base': rows['base'][1], 'r_edge': edge[1],
                 'lr': result['lr'], 'fad_status': fad['status'] if fad else None,
-                'kr_base': kr.get('base'), 'kr_edge': kr.get('edge')}
+                'kr_base': kr.get('base'), 'kr_edge': kr.get('edge'), 'kr_governing': governing_kr(fad)}
         if fad and fad['status'] == 'outside_envelope':
             trace['fad'].append((a, c))
             raise StopIteration('fad_outside_envelope')

@@ -1,6 +1,7 @@
 """Compare saved runs in explicit canonical units, never formatted UI numbers."""
 import math
 
+from .ffs.fad_points import governing_kr
 from .ffs.models import Inputs
 from .ffs.units import MPA_ROOT_M_PER_PSI_ROOT_IN, to_us
 
@@ -45,6 +46,8 @@ def compare_runs(records):
         for position in positions:
             for key, label in (('kr', 'Toughness ratio Kr'), ('xi', 'Interaction ξ'), ('phi', 'Interaction Φ')):
                 rows.append(row(f'{label} · {position}', 'ratio', [next(p[key] for p in r['result']['fad']['points'] if p['position'] == position) for r in records]))
+        # 0.99.41 (R-52): the governing Kr over the whole crack front (the endpoints and the interior maximum where it was evaluated)
+        rows.append(row('Toughness ratio Kr · governing point', 'ratio', [governing_kr(r['result']['fad']) for r in records]))
         rows.append(row('FAD Lr cut-off', 'ratio', [r['result']['fad']['lr_max'] for r in records]))
     input_rows = []
     for key in ('pressure', 'residual_stress', 'yield_strength', 'toughness', 'temperature', *geometry):

@@ -1,11 +1,12 @@
 """Printable evidence from immutable studies, with no engine or schema dependency."""
 from urllib.parse import quote
 
+from .ffs.fad_points import interior_point
 from .report_qualification import qualification_table
 from .reports import issued_at as _issued_at, calculation_evidence, comments_appendix, input_rows, issuance_line, number, report_document, review_line, table, text
 
 
-STUDY_REPORT_VERSION = '1.3.1'  # 1.3.1: qualification time frozen to the issuance (0.99.2, R-16); 1.3.0: issuance line (0.99.0); 1.2.0: source and method qualification block (0.96.1, E-03)
+STUDY_REPORT_VERSION = '1.4.0'  # 1.4.0: the crack-front interior Kr column (0.99.41, R-52); 1.3.1: qualification time frozen to the issuance (0.99.2, R-16); 1.3.0: issuance line (0.99.0); 1.2.0: source and method qualification block (0.96.1, E-03)
 STUDY_STYLE = '''
 .study-overview{table-layout:fixed}.study-overview th:first-child{width:28%}
 .study-case{border-top:2px solid #9db8aa;margin-top:40px;padding-top:12px}
@@ -14,6 +15,14 @@ STUDY_STYLE = '''
 @media print{.study-case{break-before:page;border-top:0;padding-top:0;margin-top:0}.case-heading{break-after:avoid}}
 @media screen and (max-width:720px){main{margin:0;padding:16px}.overview-scroll,.study-case{overflow-x:auto}.study-overview{min-width:650px}}
 '''
+
+
+def _front_kr(fad):
+    """The interior crack-front maximum, or why there is none (0.99.41, R-52)."""
+    if not fad or 'crack_front' not in fad:
+        return 'Endpoints only'
+    interior = interior_point(fad)
+    return _optional(interior['kr']) if interior else 'Front incomplete'
 
 
 def _paired_cases(preview):
@@ -85,6 +94,7 @@ def render_study_report(record, review=None, comments=(), saved_by=None, issuanc
                          _optional(result['lr'] if result else None),
                          _optional(points.get('base', {}).get('kr')),
                          _optional(points.get('edge', {}).get('kr')),
+                         _front_kr(fad),                                              # 0.99.41 (R-52): the crack front's interior maximum
                          fad['status'].replace('_', ' ') if fad else 'Not available'))
         anchor = f'case-{index}'  # Do not put user-supplied case IDs in URL fragments.
         navigation.append(f'<li><a href="#{anchor}">{text(case["label"])} · {text(status)}</a></li>')
@@ -136,7 +146,7 @@ Only the explicitly supplied cases were evaluated. This report does not determin
 <p>Highest Lr and Kr are separate observations over available results. Blocked or incomplete cases remain part of the study. No missing result is treated as zero. Review every case’s applicability and limitations below.</p>
 <ul>{''.join(limitations)}</ul>
 <h2>Case overview</h2><p>Lr and Kr are dimensionless. Each case retains its original input and result units in the detailed evidence.</p>
-<div class="overview-scroll">{table(('Case', 'Status', 'Lr', 'Kr base', 'Kr edge', 'Envelope'), overview, numeric_columns=(2, 3, 4), class_name='study-overview')}</div>
+<div class="overview-scroll">{table(('Case', 'Status', 'Lr', 'Kr base', 'Kr edge', 'Kr front interior', 'Envelope'), overview, numeric_columns=(2, 3, 4, 5), class_name='study-overview')}</div>
 <ol class="case-navigation">{''.join(navigation)}</ol>
 {''.join(sections)}
 {comments_appendix(comments)}{qualification_table('saved study report', STUDY_REPORT_VERSION, generated=_issued_at(issuance))}<footer>Rendered from immutable saved study {text(record['id'])}. No calculation was rerun and no current engineering defaults were applied. Display values use up to nine significant digits; exact archived inputs and results remain available in the JSON record. The study fingerprint is not a review signature.</footer>'''

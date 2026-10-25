@@ -11,6 +11,20 @@ from .residual_9d import annex_9d_profile
 from .units import MPA_PER_PSI, MPA_ROOT_M_PER_PSI_ROOT_IN, MM_PER_INCH
 
 
+def annex_9d_geometry(request):
+    """0.99.41 (R-59, EDR-H82): the physical geometry and crack orientation the Annex 9D clause is chosen for — 'plate', 'sphere',
+    'circumferential' or 'longitudinal' (cylinder) — whichever route carries it: a component block, a hole in a plate, or an arbitrary-stress
+    (9B.14 weight-function) family. Before 0.99.41 the arbitrary families and the hole fell through to the longitudinal-cylinder rules."""
+    family = getattr(getattr(request, 'arbitrary', None), 'family', None) or ''
+    if getattr(request, 'plate', None) is not None or getattr(request, 'hole', None) is not None or family.startswith('plate'):
+        return 'plate'
+    if getattr(request, 'sphere', None) is not None or family.startswith('sphere'):
+        return 'sphere'
+    if getattr(request, 'circumferential', None) is not None or family.startswith('cyl_circ'):
+        return 'circumferential'
+    return 'longitudinal'
+
+
 def check_annex_9d_target(request, option, detail):
     """The Annex 9D clause must be the one for the crack geometry being assessed (9.3.4.3(c); EDR-C87 to C90)."""
     weld = option.weld
@@ -38,12 +52,13 @@ def check_annex_9d_target(request, option, detail):
         if weld not in ('corner_joint', 'branch_connection'):
             raise ValueError('A nozzle corner crack takes the 9D.10 corner-joint or piping branch-connection distribution; select one of those.')
         return
-    if request.plate is not None:
+    geometry = annex_9d_geometry(request)
+    if geometry == 'plate' and getattr(request, 'embedded', None) is None:
         if weld in ('corner_joint', 'branch_connection'):
             raise ValueError('The 9D.10 distributions are for nozzle corner joints and branch connections; for a plate select a tee joint '
                              '(9D.11), a butt weld (9D.9 → 9D.6 for tank courses, 9D.5/9D.6 otherwise) or a repair weld (9D.12).')
         return
-    if request.sphere is not None:
+    if geometry == 'sphere' and getattr(request, 'embedded', None) is None:
         if not butt and weld != 'repair':
             raise ValueError('A sphere or head crack takes the 9D.7 (circumferential weld) or 9D.8 (meridional weld) distributions, or a repair '
                              'weld (9D.12); select a butt weld with shell = sphere.')
@@ -67,7 +82,7 @@ def check_annex_9d_target(request, option, detail):
         if component != 'plate' and weld == 'tee_joint':
             raise ValueError('The 9D.11 tee-joint distribution applies to plate attachments; select a butt weld for the embedded crack in a shell.')
         return
-    if request.circumferential is not None:
+    if geometry == 'circumferential':
         if not butt:
             raise ValueError('A circumferential flaw takes the girth-weld distribution perpendicular to the weld (9D.5.1) or the seam distribution '
                              'parallel to the weld (9D.6.2); repair, corner-joint and tee-joint profiles are not available for it.')

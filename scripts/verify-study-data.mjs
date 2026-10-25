@@ -46,7 +46,10 @@ try {
   study=replaceCase(study,'depth-1',withManualCoefficients(study.cases[1].calculation,example,fields));
   const incomplete=preview(study);assert.equal(entry(incomplete,'depth-1').status,'incomplete');
   study=replaceCase(study,'depth-1',withManualXi(study.cases[1].calculation,xiContext(incomplete,'depth-1'),lookups));
-  const complete=preview(study);assert.equal(entry(complete,'depth-1').status,'calculated');
+  // 0.99.41 (EDR-H82, R-51): manual rows now take the whole crack front; the endpoint-bound manual ξ completes both endpoint chains but
+  // cannot serve the interior points (the residual K needs ξ there), so the case stays incomplete with its endpoints bound.
+  const complete=preview(study);assert.equal(entry(complete,'depth-1').status,'incomplete');
+  assert.ok(entry(complete,'depth-1').result.fad.points.every(p=>p.missing===null));assert.equal(entry(complete,'depth-1').result.crack_front.complete,false);
   const exact=api('POST','/api/calculate',study.cases[1].calculation).body;
   assert.deepEqual(entry(complete,'depth-1').result,exact);
   assert.equal(exact.disposition,'not_evaluated');assert.equal(exact.coefficient_provenance.verification,'user_supplied_not_independently_verified');
@@ -64,7 +67,7 @@ try {
   siStudy=replaceCase(siStudy,'depth-1',withManualCoefficients(siStudy.cases[1].calculation,example,fields));
   const siPreview=preview(siStudy);
   siStudy=replaceCase(siStudy,'depth-1',withManualXi(siStudy.cases[1].calculation,xiContext(siPreview,'depth-1'),lookups));
-  const siResult=entry(preview(siStudy),'depth-1');assert.equal(siResult.status,'calculated');
+  const siResult=entry(preview(siStudy),'depth-1');assert.equal(siResult.status,'incomplete');   // the same interior front as US (EDR-H82)
   for(let i=0;i<2;i++)assert.ok(Math.abs(siResult.result.fad.points[i].kr-exact.fad.points[i].kr)<1e-12);
 
   // Outside rows are explicitly surface-bound, but cannot unlock new geometry.
@@ -93,7 +96,7 @@ try {
   const fullSaved=api('POST','/api/studies',{study:fullPreview.request,expected_study_hash:fullPreview.study_hash,idempotency_key:randomUUID()},201).body;
   assert.deepEqual(fullSaved.preview,fullPreview);
   assert.ok(api('GET',`/api/studies/${fullSaved.id}/report`).body.includes('Recorded full pressure solution'));
-  console.log(JSON.stringify({status:'passed',checks:['inside blocked → manual coefficients → incomplete → manual ξ → calculated',
+  console.log(JSON.stringify({status:'passed',checks:['inside blocked → manual coefficients → incomplete → manual ξ → endpoints bound, interior front incomplete (EDR-H82)',
     'standalone calculation identical','archive / reopen / report retain manual evidence','US / SI Kr parity',
     'applicability bindings preserved; disposition not evaluated','KCSCLE2 A1 / outside table binding / zero crack-face pressure',
     'outside changed geometry remains blocked','full pressure manual A1 and paired Pb survive helper/API',

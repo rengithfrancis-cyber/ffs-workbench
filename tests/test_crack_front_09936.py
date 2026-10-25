@@ -8,7 +8,7 @@ import unittest
 
 from backend.ffs import weight_function as wf
 from backend.ffs.cylinder_tables import lookup_coefficients
-from backend.ffs.crack_front import fad_length
+from backend.ffs.crack_front import GRID_DEGREES, fad_length
 from backend.ffs.engine import calculate
 from backend.ffs.models import CalculationRequest
 from test_pressure_solution import full_pressure
@@ -84,7 +84,7 @@ class FullFrontTests(unittest.TestCase):
         data['fad']['interaction_mode'] = 'manual'
         r = calculate(CalculationRequest.model_validate(data))
         self.assertFalse(r['crack_front']['complete'])
-        self.assertEqual(r['crack_front']['incomplete_angles'], [5.0*i for i in range(1, 18)])
+        self.assertEqual(r['crack_front']['incomplete_angles'], GRID_DEGREES)          # 0.99.41 (EDR-H82): the whole scan
         self.assertFalse(r['fad']['complete']); self.assertNotEqual(r['fad']['status'], 'within_envelope')
 
     def test_published_example_reproduction_keeps_its_endpoints(self):

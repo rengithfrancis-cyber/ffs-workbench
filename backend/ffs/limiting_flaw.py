@@ -8,6 +8,7 @@ the search there and is reported as such. An inspected flaw already outside the 
 import math
 
 from .engine import through_wall_selected
+from .fad_points import governing_kr
 
 TOLERANCE = 1e-4          # relative width of the final bracket on s
 MAX_EVALUATIONS = 80
@@ -51,7 +52,7 @@ def limiting_flaw_block(request, result, calculate_fn):
             evaluations.append(row)
             return None
         fad = res['fad']
-        kr = max((p['kr'] for p in fad['points'] if p.get('kr') is not None), default=None)
+        kr = governing_kr(fad)                         # 0.99.41 (R-52): the whole crack front where it was evaluated
         row.update(lr=res['lr'], kr=kr, status=fad['status'])
         evaluations.append(row)
         if not fad['complete']:

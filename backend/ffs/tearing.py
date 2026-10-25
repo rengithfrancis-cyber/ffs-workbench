@@ -2,6 +2,7 @@
 record (9.4.4.1 methods, 9.4.4.2 uncertainty treatment, 9.4.4.3 documentation; EDR-C101, EDR-F05)."""
 import math
 
+from .fad_points import governing_kr
 from .properties import k_from_j
 
 # Table 9F.3 (US: °F, in, in·lb/in², (in·lb/in²)/in^nR) and 9F.3M (SI: °C, mm, kJ/m², (kJ/m²)/mm^nR); PDF 918, checked on the rendered page.
@@ -94,7 +95,7 @@ def tearing_block(request, result, calculate_fn):
             points.append(row)
             break
         fad = res['fad']
-        kr = max((p['kr'] for p in fad['points'] if p.get('kr') is not None), default=None)
+        kr = governing_kr(fad)                         # 0.99.41 (R-52): the whole crack front where it was evaluated
         row.update(lr=res['lr'], kr=kr, status=fad['status'], inside=fad['status'] == 'within_envelope',
                    governing_position=fad.get('governing_position'))
         points.append(row)

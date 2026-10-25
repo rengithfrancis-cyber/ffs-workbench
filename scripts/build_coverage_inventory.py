@@ -432,7 +432,8 @@ def main():
             row['assessment_levels']='Selected through Part 9 eligibility; presence in the solution catalogue does not establish assessment-level applicability.'
             row['paired_solution']=('R'+identifier[1:]) if area=='9B' and identifier!='KNCC' else ('K'+identifier[1:]) if area=='9C' else None
             if identifier in ['KCSCLE1','KCSCLE2','RCSCLE1','RCSCLE2']:
-                row.update(implementation_status='implemented_pending_review',implementation_files=['backend/ffs/engine.py','backend/ffs/crack_front.py','backend/ffs/weight_function.py','backend/ffs/pressure.py','backend/ffs/longitudinal.py'],remaining='Inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, heavy-wall 9C.124, the STEPs 8/9 rule. Since 0.99.36 (EDR-H75) the whole crack front is evaluated: the endpoints by 9B.14.3, the interior by the 9B.14.4 kernel as adopted by owner decision (EDR-H74), the governing complete FAD result over both (grid and refinement, FAD length sqrt(c^2 cos^2 phi + a^2 sin^2 phi), deepest-point constraint). The reference stress is a section property and unchanged. Remaining: the saved assessment takes 0.03125 <= a/c <= 1.0 (the code tables reach 2.0 and the long-crack blend below 0.03125, both offered by the longitudinal calculator only); the published-example reproductions stay endpoint-only; independent review and engineering qualification.')
+                # 0.99.41 (EDR-H82, Codex R-54/R36-05): back to partial — plan package P3 (the saved-assessment a/c > 1 and long-crack domain) is open.
+                row.update(implementation_status='partial',implementation_files=['backend/ffs/engine.py','backend/ffs/crack_front.py','backend/ffs/weight_function.py','backend/ffs/fad_points.py','backend/ffs/pressure.py','backend/ffs/longitudinal.py'],remaining='Implemented: inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, heavy-wall 9C.124, the STEPs 8/9 rule, and the whole crack front (0.99.36, EDR-H75; search repaired 0.99.41, EDR-H82): endpoints by 9B.14.3, interior by the 9B.14.4 kernel as adopted by owner decision (EDR-H74), a 1-degree scan with both endpoint neighbourhoods to 1e-4 degrees and every local maximum refined, for automatic Table 9B.12/9B.13 and manual A0/A1 coefficients; every consumer (load cases, studies, reruns, comparisons, limiting flaw, tearing, Annex 9I, reports, the FAD chart) takes the governing point over the whole front (docs/CRACK_FRONT_ROUTE_MATRIX.md). Open (partial, plan P3): the saved assessment takes 0.03125 <= a/c <= 1.0 only - the a/c > 1 branch up to 2.0 and the long-crack blend below 0.03125 are offered by the longitudinal calculator only and need paired K/reference-stress validation before the assessment validator is widened; the published-example reproductions stay endpoint-only by design. Independent review and engineering qualification remain.')
             elif identifier in ['KCTCC1','RCTCC1','KCTCC2','RCTCC2']:
                 row.update(implementation_status='implemented_pending_review',implementation_files=['backend/ffs/through_wall.py','backend/ffs/engine.py'],remaining='KCTCL/RCTCL: Tables 9B.6/9B.7 with pressure or membrane/bending, both surfaces; growth refused for through-wall (R-22); LBB critical length. Engine route with a guided starter sample (coverage integration 0.99.3–0.99.10, matrix 50/50) and the STEPs 8/9 negative-K rule (0.99.23); independent validation against published or numerical benchmarks and engineering qualification remain.')
             elif identifier in ['KCTCL','RCTCL']:
@@ -605,6 +606,15 @@ def main():
         row['dependencies']=['SOURCE-QUALIFICATION']
         if area=='9B':row['dependencies'].append('matching 9C reference stress and Part 9 applicability')
         if area in ('9B','9C','9D','9E','9F'):row['dependencies'].append('Part 9 input classification, method selection and assessment workflow')
+    # 0.99.41 (EDR-H82, Codex R-54/R36-05, plan package P4): every other semi-elliptical or elliptical crack route is assessed at its endpoints
+    # only. That is stated on its row, so a row does not read as covering 9.4.3.2 STEP 12.2's critical location along the front.
+    for row in items.values():
+        sid=row['source_id']
+        if (row['kind']=='solution' and re.match(r'^[KR][A-Z]*(SC|EC)[A-Z]*E\d?$',sid) and sid not in ('KCSCLE1','KCSCLE2','RCSCLE1','RCSCLE2')
+                and row['implementation_status']!='reference_only'):
+            row['remaining']=(row.get('remaining') or '').rstrip()+(' Crack front (plan P4, open): K and the FAD are evaluated at the endpoints only on this '
+                                                                  'route; the critical location along the front (9.4.3.2 STEP 12.2) is not searched '
+                                                                  '(docs/CRACK_FRONT_ROUTE_MATRIX.md).')
     # Validate continuous equation numbering against every labelled source formula.
     eq_counts={'9':23,'9A':0,'9B':300,'9C':124,'9D':65,'9E':32,'9F':178}
     for area,count in eq_counts.items():
@@ -615,7 +625,7 @@ def main():
                    'kinds':dict(Counter(r['kind'] for r in entries if r['area']==area)),
                    'statuses':dict(Counter(r['implementation_status'] for r in entries if r['area']==area)),
                    'coverage_modes':dict(Counter(r['coverage_mode'] for r in entries if r['area']==area and r['coverage_mode']))} for area,bounds in AREAS.items()}
-    document={'id':'api-579-2021-part9-af-coverage','version':'2.0.36','application_version':'0.99.40','engine_version':'0.65.0',
+    document={'id':'api-579-2021-part9-af-coverage','version':'2.0.37','application_version':'0.99.41','engine_version':'0.66.0',
               'source':{'filename':PDF.name,'sha256':SOURCE_HASH,'pdf_pages':1478,'publication_status':'unverified','owner_response':'Publication status unknown'},
               'scope':'All Part 9 and Annexes 9A–9F; mandatory dependencies are tracked, not silently excluded.',
               'inventory_status':'annexes_9a_to_9f_mapped_pending_independent_review_part_9_mapping_in_progress',

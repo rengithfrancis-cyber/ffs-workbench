@@ -20,6 +20,7 @@ from .ffs.component import cylinder, figure_3_5, temperature_reduction
 from .ffs.plate import g_from_newman_raju, g_table_9b_3, newman_raju, shell_surface_correction, width_factor_membrane
 from .ffs.hole import hole_reference, one_crack_factor, sc1_mm, sc2_factors, tc_factors
 from .ffs import weight_function as wfm
+from .ffs.fad_points import interior_point
 from .ffs.arbitrary_engine import PAIRED_FIGURE, profile_points
 from .report_qualification import qualification_rows
 from .reports import number, report_document, text
@@ -27,7 +28,7 @@ from .review_flags import review_flags
 from .comments import appendix_html as comments_appendix, threads as comment_threads
 from .reviews import label as review_label, mark as review_mark, unreviewed as review_unreviewed
 
-ENGINEERING_REPORT_VERSION = '2.42.0'  # 2.42.0: the crack-front evaluation row (0.99.36); 2.41.0: selected Level 3 method governs the level outcome; Method C not-evaluated state; monitoring dimension (0.99.24); 2.40.0: STEPs 8/9 negative K set to zero (0.99.23); 2.39.0: Level 3 Methods C and E (0.99.22); 2.38.0: remediation, monitoring and the 9.8.2 checklist (0.99.21); 2.37.0: declared STEP 6 conditions (0.99.20); 2.36.0: Annex 9I averaged-K band (0.99.19); 2.35.0: assessment level outcome and the limiting flaw size (0.99.18); 2.34.0: Table 9.1 datasheet and 9.3 data-requirements band (0.99.16); 2.33.0: Part 9 scope and basis band (0.99.15); 2.32.0: Eq. 9.23 FAD option and the Figure 9.20(a) tearing locus (0.99.14); 2.31.0: through-wall flaws in every representation never format the blank depth (KCTCC1/2, KPHTC1/2) and the Method D extension row (0.99.12, Codex R-26/R-27); 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
+ENGINEERING_REPORT_VERSION = '2.43.0'  # 2.43.0: the crack-front interior maximum plotted and listed with the endpoints (0.99.41, R-52); 2.42.0: the crack-front evaluation row (0.99.36); 2.41.0: selected Level 3 method governs the level outcome; Method C not-evaluated state; monitoring dimension (0.99.24); 2.40.0: STEPs 8/9 negative K set to zero (0.99.23); 2.39.0: Level 3 Methods C and E (0.99.22); 2.38.0: remediation, monitoring and the 9.8.2 checklist (0.99.21); 2.37.0: declared STEP 6 conditions (0.99.20); 2.36.0: Annex 9I averaged-K band (0.99.19); 2.35.0: assessment level outcome and the limiting flaw size (0.99.18); 2.34.0: Table 9.1 datasheet and 9.3 data-requirements band (0.99.16); 2.33.0: Part 9 scope and basis band (0.99.15); 2.32.0: Eq. 9.23 FAD option and the Figure 9.20(a) tearing locus (0.99.14); 2.31.0: through-wall flaws in every representation never format the blank depth (KCTCC1/2, KPHTC1/2) and the Method D extension row (0.99.12, Codex R-26/R-27); 2.30.0: the 9B.14 arbitrary-stress solutions (0.99.9); 2.29.0: cracks at a hole in a plate (KPHTC1/2, KPHSC1/2) derivation (0.99.8); 2.28.0: circumferential through-wall KCTCC1/2 derivation (0.99.7); 2.27.0: plate options in saved assessments — Table 9B.3 fits, Eq. 9B.41/9B.42 membrane width factor, 9B.3.4.2(d) shell Ms (0.99.6); 2.26.0: outside-surface families — Eq. 9B.188/9B.177 forms, Pb = -p/2 (9C.50), external Table 9C.2 column (0.99.5); 2.25.0: issuance band and ISSUED/RENDITION/SUPERSEDED marks (0.99.0); 2.24.0: source and method qualification band (0.96.1, E-03)
 TOLERANCE = 1e-6
 
 # Page geometry (CSS px at 96 dpi): letter, 0.5 in margins → 7.5 in × 10 in printable.
@@ -642,6 +643,9 @@ def fad_blocks(result, u=None):
         if len(fad['points']) == 1:
             label = 'Deepest point'
         series.append({'label': label, 'marker': marker, 'color': color, 'points': [(fad['lr'], p['kr'], None)]})
+    interior = interior_point(fad)                                    # 0.99.41 (R-52): the crack front's interior maximum is plotted too
+    if interior:
+        series.append({'label': f"Front φ = {interior['angle']:.4g}°", 'marker': 'cross', 'color': '#e5484d', 'points': [(fad['lr'], interior['kr'], None)]})
     limit = fad['kr_limit']
     rows = [(f'L<sub>r</sub><sup>P</sup> (From Step 7); L<sub>r</sub> cut-off{" (effective, see Method B basis)" if material else ""}',
              f'{fr(fad["lr"])}; {fad["lr_max"]:g}'),
@@ -658,6 +662,9 @@ def fad_blocks(result, u=None):
         lhs = (f'{fr(p["kr"])} ≤ {fr(limit)}' if (p['kr'] is not None and limit is not None) else
                'L<sub>r</sub> beyond cut-off' if limit is None else 'K<sub>r</sub> not determined')
         rows.append((f'K<sub>r</sub><sup>{s["label"]}</sup> ≤ K<sub>r</sub>(max): {lhs}', status_word(p.get('within_envelope'))))
+    if interior:
+        rows.append((f'K<sub>r</sub> at the crack-front interior maximum φ = {fr(interior["angle"])}° ≤ K<sub>r</sub>(max): '
+                     + (f'{fr(interior["kr"])} ≤ {fr(limit)}' if limit is not None else 'L<sub>r</sub> beyond cut-off'), status_word(interior['within_envelope'])))
     if material:
         # Level 3 Method B record (EDR-C85/C86): the envelope is the archived Eq. 9.19/9.20 ordinates, never a
         # fresh general curve, clipped to the recorded effective cut-off.
@@ -3033,6 +3040,9 @@ def summary(record, u, studies_link=None):
     for p in fad.get('points', []):
         name = 'deepest point' if len(fad['points']) == 1 else f'crack {p["position"]}'
         rows.append((f'Toughness ratio at {name}', ('—' if p['kr'] is None else fr(p['kr'])) + ' · ' + status_word(p.get('within_envelope'))))
+    interior = interior_point(fad)
+    if interior:                                                      # 0.99.41 (R-52)
+        rows.append((f'Toughness ratio at the crack-front interior maximum (φ = {fr(interior["angle"])}°)', fr(interior['kr']) + ' · ' + status_word(interior['within_envelope'])))
     rl = result.get('remaining_life')
     if rl:
         s6 = rl['steps']['step_6']
@@ -3211,7 +3221,7 @@ def level_outcome_blocks(record):
         cf = result.get('crack_front')
         if cf:                                                     # 0.99.36 (EDR-H75): the whole-front evaluation
             g = cf.get('governing')
-            rows.append(('Crack-front evaluation', (f'{len(cf["points"])} interior grid points (5°–85°) and a refinement to {cf["tolerance_degrees"]}°; governing: '
+            rows.append(('Crack-front evaluation', (f'{len(cf["points"])} interior scan points (1° steps on 1°–89° and both endpoint neighbourhoods to 10<sup>−4</sup>°), every local maximum refined to {cf["tolerance_degrees"]}° (EDR-H82); governing: '
                                                     + ('interior point at φ = ' + fr(g['angle']) + '°' if g['location'] == 'interior' else
                                                        'deepest point (φ = 90°)' if g['location'] == 'base' else 'surface point (φ = 0°)')
                                                     + f', K<sub>r</sub> = {fr(g["kr"])}. Interior kernel 9B.14.4 as adopted by owner decision (EDR-H74); '
@@ -3359,7 +3369,7 @@ def study_blocks(study, *, flaw_anchor=None, flaw_name=None):
     cases = _paired_cases(preview)
     keys = varied_inputs(cases)
     u = units(cases[0][0]['calculation'])
-    base, edge, rows, lr_max = [], [], [], 1.0
+    base, edge, front, rows, lr_max = [], [], [], [], 1.0
     for n, (case, entry) in enumerate(cases, 1):
         result = entry['result']
         fad = (result or {}).get('fad') or {}
@@ -3368,13 +3378,18 @@ def study_blocks(study, *, flaw_anchor=None, flaw_name=None):
         lr = result['lr'] if result else None
         base.append((lr, kr.get('base'), str(n)))
         edge.append((lr, kr.get('edge'), str(n)))
+        interior = interior_point(fad)                                # 0.99.41 (R-52): the crack front's interior maximum
+        front.append((lr, interior['kr'] if interior else None, str(n)))
         values = [', '.join(fv(v) for v in case['calculation']['inputs'][k]) if isinstance(case['calculation']['inputs'][k], list)
                   else fv(case['calculation']['inputs'][k]) for k in keys]
         rows.append((str(n), *values, '—' if lr is None else fr(lr),
-                     '—' if kr.get('base') is None else fr(kr['base']), '—' if kr.get('edge') is None else fr(kr['edge']), text(entry['status'])))
+                     '—' if kr.get('base') is None else fr(kr['base']), '—' if kr.get('edge') is None else fr(kr['edge']),
+                     '—' if interior is None else f"{fr(interior['kr'])} (φ = {fr(interior['angle'])}°)", text(entry['status'])))
     series = [{'label': 'Base', 'marker': 'plus', 'color': BASE_COLOR, 'points': base}]
     if any(p[1] is not None for p in edge):
         series.append({'label': 'Edge', 'marker': 'cross', 'color': '#e5484d', 'points': edge})
+    if any(p[1] is not None for p in front):
+        series.append({'label': 'Front', 'marker': 'square', 'color': '#e5484d', 'points': front})
     # Envelope: the general Eq. 9.22 curve unless the plotted cases all carry one and the same archived
     # Method B curve; mixed curves draw no envelope rather than a misleading one.
     curves = {}
@@ -3395,7 +3410,7 @@ def study_blocks(study, *, flaw_anchor=None, flaw_name=None):
     link = f'<a href="#{flaw_anchor}">{text(flaw_name)}</a>' if flaw_anchor else '<span class="na">No linked flaw run</span>'
     unit_note = {k: (u['length'] if k in ('depth', 'half_length', 'thickness', 'inside_radius') else u['temperature'] if k == 'temperature'
                      else u['k'] if k == 'toughness' else u['stress']) for k in keys}
-    head = ['Pt'] + [f'{text(LABELS.get(k, k))} ({unit_note[k]})' for k in keys] + ['L<sub>r</sub>', 'K<sub>r</sub><sup>Base</sup>', 'K<sub>r</sub><sup>Edge</sup>', 'Status']
+    head = ['Pt'] + [f'{text(LABELS.get(k, k))} ({unit_note[k]})' for k in keys] + ['L<sub>r</sub>', 'K<sub>r</sub><sup>Base</sup>', 'K<sub>r</sub><sup>Edge</sup>', 'K<sub>r</sub><sup>Front</sup>', 'Status']
     span = ''
     if len(keys) == 1 and not isinstance(cases[0][0]['calculation']['inputs'][keys[0]], list):
         values = [case['calculation']['inputs'][keys[0]] for case, _ in cases]

@@ -1,9 +1,10 @@
 """Reports render saved evidence only; opening a report never reruns the engine."""
 from html import escape
 
+from .ffs.fad_points import interior_point
 from .report_qualification import qualification_table
 
-RUN_REPORT_VERSION = '1.4.0'  # 1.4.0: LBB limitations, leak rate and STEP 6 declarations (0.99.20); 1.3.0: Eq. 9B.188 pressure terms (a/Ro) and no-crack-face-pressure note for the outside families (0.99.5); 1.2.1: the rendition line names the issued package (0.99.2, R-17); 1.2.0: issuance line (0.99.0); 1.1.0: source and method qualification block (0.96.1, E-03)
+RUN_REPORT_VERSION = '1.5.0'  # 1.5.0: the crack-front interior maximum table (0.99.41, R-52); 1.4.0: LBB limitations, leak rate and STEP 6 declarations (0.99.20); 1.3.0: Eq. 9B.188 pressure terms (a/Ro) and no-crack-face-pressure note for the outside families (0.99.5); 1.2.1: the rendition line names the issued package (0.99.2, R-17); 1.2.0: issuance line (0.99.0); 1.1.0: source and method qualification block (0.96.1, E-03)
 
 
 # Display labels for recorded paired reference-stress evidence; keys stay as archived.
@@ -742,6 +743,10 @@ def calculation_evidence(request, result):
         fad_html += table(('Lr', 'Lr cut-off', 'Kr boundary', 'Governing point'), [(number(fad['lr']), number(fad['lr_max']), optional(fad['kr_limit']), fad['governing_position'] or 'Not determined')], numeric_columns=(0, 1, 2))
         fad_html += table(('Point', 'Constraint', 'Effective length', 'Φ0', f"KJ ({result['sif_unit']})"), effective_rows, numeric_columns=(2, 3, 4))
         fad_html += table(('Point', 'X', 'ξ', 'Φ', 'Kr'), interaction_rows, numeric_columns=(1, 2, 3, 4))
+        interior = interior_point(fad)
+        if interior:                                         # 0.99.41 (R-52): the crack front's interior maximum decides the status too
+            fad_html += table(('Crack-front interior maximum', 'Kr', 'Within the envelope'),
+                              [(f"φ = {number(interior['angle'])}°", number(interior['kr']), 'Yes' if interior['within_envelope'] else 'No')], numeric_columns=(1,))
         fad_html += table(('Point', 'Lookup source or missing input'), [(p['position'], p['missing'] or p['xi_source']) for p in fad['points']])
         for point in fad['points']:
             lookup = point.get('xi_lookup')
