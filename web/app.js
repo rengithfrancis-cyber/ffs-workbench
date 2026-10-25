@@ -256,11 +256,13 @@ async function selectExample(id) {
 }
 // The route, method, material, load and screening state an assessment carries; cleared when another assessment or the calculator opens.
 function clearRouteState(){
-  state.coefficients={mode:'example'};state.fad=defaultFad();state.lookup=null;state.materialReference=null;state.loadCases=null;state.limitingFlaw=null;state.annex9i=null;state.methodC=null;state.solutionSelection=null;state.level3=null;state.tearing=null;state.solutionGuide=null;state.solutionGuideDecl=null;state.pressureReference='automatic';state.pressureSif='example_g0';state.crackLength='finite';state.crackType='surface';state.circumferential=null;state.sphere=null;state.plate=null;state.embedded=null;state.nozzle=null;state.bar=null;state.ring=null;state.fillet=null;state.remainingLife=null;state.lbbOptions=null;state.component=null;state.primaryProfile=null;state.profileBuilder=null;state.characterization=null;state.characterizationDraft=null;state.characterizationPreview=null;state.multipleFlaws=null;state.multipleFlawResult=null;state.material={mode:'supplied'};state.profiles={residual:{mode:'uniform'},secondary:{mode:'none'}};state.applicability={declarations:{},reviews:{}};state.screening=null;state.studyCase=null;
+  state.coefficients={mode:'example'};state.lookup=null;state.materialReference=null;state.loadCases=null;state.limitingFlaw=null;state.annex9i=null;state.methodC=null;state.solutionSelection=null;state.level3=null;state.tearing=null;state.solutionGuide=null;state.solutionGuideDecl=null;state.pressureReference='automatic';state.pressureSif='example_g0';state.crackLength='finite';state.crackType='surface';state.circumferential=null;state.sphere=null;state.plate=null;state.embedded=null;state.nozzle=null;state.bar=null;state.ring=null;state.fillet=null;state.remainingLife=null;state.lbbOptions=null;state.component=null;state.primaryProfile=null;state.profileBuilder=null;state.characterization=null;state.characterizationDraft=null;state.characterizationPreview=null;state.multipleFlaws=null;state.multipleFlawResult=null;state.material={mode:'supplied'};state.profiles={residual:{mode:'uniform'},secondary:{mode:'none'}};state.applicability={declarations:{},reviews:{}};state.screening=null;state.studyCase=null;
   // 0.99.39 (UI-008, EDR-H79): the blocks the reset used to miss — a hole, arbitrary-stress or tee route, Method B, the growth tool and the
   // cached relevance/input checks — so an example never opens with another route's state.
   state.hole=null;state.arbitrary=null;state.teeJunction=null;state.fadCurve=null;state.growthForm=null;state.growthResult=null;
   state.relevance=null;state.relevanceKey=null;state.inputCheck=null;state.inputCheckKey=null;state.caseFields=null;
+  // 0.99.42 (R-64, EDR-H83): the FAD default is derived after every route discriminator is cleared, from the destination example alone
+  state.fad=defaultFad();
 }
 function units() { return state.inputs.unit_system==='US'?{length:'in',stress:'psi',temperature:'°F',toughness:'psi√in'}:{length:'mm',stress:'MPa',temperature:'°C',toughness:'MPa√m'}; }
 // 0.99.31 (PE comment C-3): a semi-elliptical cylinder surface crack is evaluated at the deepest point (φ = 90°, depth a) and at the
@@ -1897,6 +1899,7 @@ function normalizeDeclaration(d){
   if(d.component==='fillet_tee_joint'&&d.attachment==='longitudinal_cylinder')d.orientation='longitudinal';
   if(d.component==='fillet_tee_joint'&&d.attachment==='circumferential_cylinder')d.orientation='circumferential';
   if(d.component==='ring_stiffened_cylinder'){d.orientation='circumferential';d.extent='full';}
+  if(d.crack==='corner')d.extent='finite';             // 0.99.42 (R-61): a corner crack (hole or nozzle) is finite by its geometry
   return d;
 }
 function declarationFields(d,prefix){
@@ -2128,7 +2131,7 @@ function renderStart(){
       <div><label for="start-units">Units</label><select id="start-units"><option value="US" ${s.units==='US'?'selected':''}>US customary (in, psi, °F)</option><option value="SI" ${s.units==='SI'?'selected':''}>SI (mm, MPa, °C)</option></select></div>
       <div class="wide"><label for="start-title-input">Assessment title</label><input id="start-title-input" maxlength="120" value="${esc(s.title)}" placeholder="e.g. FW-1 toe crack at the support clip" autocomplete="off"></div></div>
     ${state.templatesError&&!(state.templates||[]).length?`<p class="field-help warn" id="start-templates-error">Your templates could not be loaded, so starting from one is unavailable for now (${esc(state.templatesError)}); they are not lost.</p>`:''}
-    ${(state.templates||[]).length?`<h3 class="section-title"><span class="section-number">2</span>Start from</h3><div class="field-grid"><div class="wide"><select id="start-from"><option value="" ${s.template?'':'selected'}>A description of the flaw (blank start)</option>${state.templates.map(t=>`<option value="${t.id}" ${s.template===t.id?'selected':''}>Your template: ${esc(t.name)}</option>`).join('')}</select>${s.template?`<p class="field-help">${esc(templateById(s.template)?.description||'')} The template sets the flaw description, the route, the methods and the kept values; the units are the template's.</p>`:''}</div></div>`:''}
+    ${(state.templates||[]).length?`<h3 class="section-title"><span class="section-number">2</span>Start from</h3><div class="field-grid"><div class="wide"><select id="start-from"><option value="" ${s.template?'':'selected'}>A description of the flaw (blank start)</option>${state.templates.map(t=>`<option value="${t.id}" ${s.template===t.id?'selected':''} ${templateConflict(t)?`disabled title="${esc(templateConflict(t))}"`:''}>Your template: ${esc(t.name)}${templateConflict(t)?' (cannot be used: save it again)':''}</option>`).join('')}</select>${s.template?`<p class="field-help">${esc(templateById(s.template)?.description||'')} The template sets the flaw description, the route, the methods and the kept values; the units are the template's.</p>`:''}</div></div>`:''}
     <h3 class="section-title"><span class="section-number">${(state.templates||[]).length?3:2}</span>Describe the flaw</h3>${declarationFields(s.decl,'ns')}
     ${s.loadingNote?`<p class="field-help warn" id="start-loading-note">${esc(s.loadingNote)}</p>`:''}${s.detached?`<p class="field-help warn" id="start-detached">${esc(s.detached)}</p>`:''}
     <h3 class="section-title"><span class="section-number">${(state.templates||[]).length?4:3}</span>Choose the solution</h3><div class="start-candidates" role="radiogroup" aria-label="Solution">${list}</div>
@@ -2184,8 +2187,17 @@ function blankRouteDefaults(){
   blank(state.sphere,['membrane_stress','bending_stress']);
   for(const o of [state.fillet,state.ring,state.nozzle,state.embedded,state.plate,state.hole,state.arbitrary,state.bar,state.sphere,state.circumferential])if(o&&'stress_source' in o)o.stress_source='';
 }
+// 0.99.42 (R-60, EDR-H83): a template whose calculation does not follow the route chosen (the server's route_check, from its structural
+// route facts) is never applied after the route — the start stops and says why.
+function templateConflict(t,c){
+  const rc=t?.route_check;if(!rc)return '';
+  if(!rc.consistent)return `The template “${t.name}” cannot be used: ${rc.reason} Save it again from an assessment.`;
+  return c&&rc.route!==c.id?`The template “${t.name}” follows “${rc.route_title}”, not the chosen route “${c.title}”.`:'';
+}
 async function startNewAssessment(){
   const s=state.start,c=s.guide.candidates.find(x=>x.id===s.chosen);normalizeDeclaration(s.decl);
+  const conflict=s.template?templateConflict(templateById(s.template),c):'';
+  if(conflict)throw new Error(conflict);
   let projectId=s.project_id;
   if(projectId==='__new'){const p=await api('/api/projects',{method:'POST',body:JSON.stringify({name:s.new_project.trim(),description:''})});projectId=p.id;await refreshWorkspace();}
   $('#start-dialog').close();
@@ -2199,12 +2211,12 @@ async function startNewAssessment(){
   state.crackLength='finite';state.crackType='surface';state.circumferential=null;state.sphere=null;state.plate=null;state.hole=null;state.arbitrary=null;state.embedded=null;state.nozzle=null;state.bar=null;state.ring=null;state.fillet=null;state.teeJunction=null;
   state.material={mode:'supplied'};state.profiles={residual:{mode:'uniform'},secondary:{mode:'none'}};state.fadCurve=null;state.component=null;state.remainingLife=null;state.lbbOptions=null;state.primaryProfile=null;state.characterization=null;state.characterizationDraft=null;state.characterizationPreview=null;state.multipleFlaws=null;state.multipleFlawResult=null;state.growthForm=null;state.growthResult=null;
   state.applicability={declarations:{},reviews:{}};state.screening=null;state.relevance=null;state.relevanceKey=null;state.inputCheck=null;state.inputCheckKey=null;
-  state.pending={project_id:projectId};state.routeTitle=c.title;state.sample=s.sample||null;state.journeyStep=s.sample?'solution':null;   // a sample opens on step 1: its FAD settings
+  state.pending={project_id:projectId};state.routeTitle=c.title;state.sample=s.sample||null;state.sampleRouteKey=null;state.journeyStep=s.sample?'solution':null;   // a sample opens on step 1: its FAD settings
   state.solutionGuideDecl=clone(s.decl);state.solutionGuide=null;state.solutionSelection=null;
   state.mode='workspace';state.tab='method';renderNav();renderWorkspaceNav();render();
   applyCandidate(c);blankRouteDefaults();
   const first=s.guide.candidates.find(startable);
-  state.solutionRouteKey=routeKeyFromState();
+  state.solutionRouteKey=routeKeyFromState();state.sampleRouteKey=state.sample?state.solutionRouteKey:null;
   state.solutionSelection={declaration:clone(s.decl),chosen:c.id,reason:c.id===first?.id
     ?'Recommended by the solution guide for the declared component, crack, orientation, surface and loading.'
     :'Chosen from the routes the solution guide offers for the declared component, crack, orientation, surface and loading.'};
@@ -2386,6 +2398,12 @@ function sampleValues(step){
 }
 function fmtSample(v){return typeof v==='number'?String(Math.round(v*1e10)/1e10):String(v);}
 function samplePanel(){
+  // 0.99.42 (R-66, EDR-H83): a defining route change in the editor (component, crack shape, orientation, loading, the chosen route) detaches
+  // the sample: its guide can no longer fill values or compare results. Non-defining edits keep it.
+  if(state.sample&&state.sampleRouteKey&&routeKeyFromState()!==state.sampleRouteKey){
+    state.sample=null;state.sampleRouteKey=null;state.journeyStep=null;status('Sample guidance detached: the route was changed');
+    return `<p class="field-help warn" id="sample-detached">Sample guidance detached: the route was changed, so the sample’s values and expected result no longer apply.</p>`;
+  }
   const s=sampleById(state.sample);if(!s||state.mode!=='workspace')return '';
   const step=currentStep(),meta=journeySteps().find(x=>x.id===step),vals=sampleValues(step);
   const basis=state.tab==='basis'?Object.entries(s.basis||{}).filter(([,v])=>v):[];
@@ -2407,6 +2425,7 @@ function setPath(obj,path,value){let o=obj;for(const k of path.slice(0,-1)){if(o
 function getPath(obj,path){return path.reduce((o,k)=>o==null?o:o[k],obj);}
 function fillSampleStep(step){
   const s=sampleById(state.sample);if(!s)return;
+  if(state.sampleRouteKey&&routeKeyFromState()!==state.sampleRouteKey){state.sample=null;render();status('Sample guidance detached: the route was changed');return;}
   // 0.99.37 (UI-002): sample values are stored in the sample's units; never copy them into another unit system.
   if(state.inputs.unit_system!==s.request.inputs.unit_system){state.sample=null;render();status('Sample guidance detached: the assessment is no longer in the sample’s units');return;}
   const req=s.request,vals=sampleValues(step);
@@ -2425,6 +2444,7 @@ function fillSampleStep(step){
   if(vals.some(v=>v.path[0]==='remaining_life'))state.remainingLife=rlFromPayload(req.remaining_life);
   if(vals.some(v=>v.path[0]==='load_cases'))state.loadCases={basis:req.load_cases.basis||'',cases:req.load_cases.cases.map(c=>({label:c.label,pressure:c.pressure??'',temperature:c.temperature??'',residual_stress:c.residual_stress??'',
     primary_stress:(c.primary_stress||[]).join(', '),secondary_coefficients:(c.secondary_coefficients||[]).join(', '),note:c.note||''}))};
+  if(state.sampleRouteKey)state.sampleRouteKey=routeKeyFromState();      // the sample's own values define its route (R-66)
   invalidate();render();status(`Sample values entered for ${journeySteps().find(x=>x.id===step)?.title||step}`);
 }
 function bindSamplePanel(){
@@ -2457,7 +2477,8 @@ function openTemplateDialog(){
     e.preventDefault();
     const keep_steps=[...document.querySelectorAll('[data-keep]')].filter(x=>x.checked).map(x=>x.dataset.keep);
     const calculation=state.snapshot&&!state.draft&&!state.pending?state.snapshot.request:requestPayload();
-    const body={name:$('#tpl-name').value.trim(),description:$('#tpl-description').value.trim(),declaration:state.solutionSelection?.declaration||state.solutionGuideDecl||defaultDeclaration(),
+    // 0.99.42 (R-60): after a route edit the recorded selection describes the old route; the declaration is then the current route's own
+    const body={name:$('#tpl-name').value.trim(),description:$('#tpl-description').value.trim(),declaration:routeUnchanged()?(state.solutionSelection?.declaration||state.solutionGuideDecl||defaultDeclaration()):defaultDeclaration(),
       route:routeUnchanged()&&state.solutionSelection?.chosen||'',route_title:routeUnchanged()&&state.solutionSelection?.chosen?state.routeTitle||'':'',calculation,keep_steps,basis:clone(state.basis||{})};
     try{const t=await api('/api/templates',{method:'POST',body:JSON.stringify(body)});host.close();await loadTemplates();status(`Template saved: ${t.name}`);}
     catch(err){$('#tpl-error').textContent=err.message;}
@@ -2480,7 +2501,7 @@ function templatesCard(){
   const count=err?(known?`${list.length} known · not refreshed`:'not loaded'):known?`${list.length} saved`:'loading…';
   const failure=err?`<p class="field-help warn" id="templates-error">${esc(known?'The template list could not be refreshed; showing the templates loaded earlier.':'The templates could not be loaded, so none are shown — this is not an empty library.')} ${esc(err)} <button type="button" class="link-button" id="templates-retry">Retry</button></p>`:'';
   if(!known&&!err)return `<div class="card" id="templates-card"><div class="card-head"><h2>Your templates</h2><small>${count}</small></div><div class="card-body plain-note">Loading your templates…</div></div>`;
-  return `<div class="card" id="templates-card"><div class="card-head"><h2>Your templates</h2><small id="templates-count">${count}</small></div>${failure}${list.length?`<div class="recent-list">${list.map(t=>`<div class="template-row"><button type="button" class="recent-run" data-template-start="${t.id}"><span>${esc(t.name)}<small>${esc(t.route_title||'')}${t.description?' · '+esc(t.description):''}</small><small class="template-meta">${esc(t.calculation?.inputs?.unit_system==='SI'?'SI units':'US units')} · revision ${esc(String(t.revision||1))}${t.created_by?' · by '+esc(t.created_by):''}</small></span><span aria-hidden="true">Start ›</span></button><button type="button" class="link-button" data-template-retire="${t.id}" title="Retire this template (kept in its history)">Retire</button></div>`).join('')}</div>`:err?'':'<div class="card-body plain-note">Save any assessment as a template from its Basis &amp; revisions tab; it then starts new assessments with your route, methods and wording.</div>'}</div>`;
+  return `<div class="card" id="templates-card"><div class="card-head"><h2>Your templates</h2><small id="templates-count">${count}</small></div>${failure}${list.length?`<div class="recent-list">${list.map(t=>`<div class="template-row"><button type="button" class="recent-run" data-template-start="${t.id}" ${templateConflict(t)?`disabled title="${esc(templateConflict(t))}"`:''}><span>${esc(t.name)}<small>${esc(t.route_title||'')}${t.description?' · '+esc(t.description):''}</small><small class="template-meta">${esc(t.calculation?.inputs?.unit_system==='SI'?'SI units':'US units')} · revision ${esc(String(t.revision||1))}${t.created_by?' · by '+esc(t.created_by):''}</small>${templateConflict(t)?`<small class="field-help warn" data-template-conflict="${t.id}">${esc(templateConflict(t))}</small>`:''}</span><span aria-hidden="true">Start ›</span></button><button type="button" class="link-button" data-template-retire="${t.id}" title="Retire this template (kept in its history)">Retire</button></div>`).join('')}</div>`:err?'':'<div class="card-body plain-note">Save any assessment as a template from its Basis &amp; revisions tab; it then starts new assessments with your route, methods and wording.</div>'}</div>`;
 }
 function bindTemplatesCard(root){
   if(root&&root.querySelector('#templates-retry'))root.querySelector('#templates-retry').onclick=()=>loadTemplates();
@@ -3174,6 +3195,18 @@ function bindProperties() {
 function tourDismissed(){try{return typeof localStorage!=='undefined'&&localStorage.getItem('ffs-tour-dismissed')==='1';}catch(e){return true;}}
 function typicalModulus(unitSystem) { return unitSystem==='SI'?200000:29000000; }   // carbon steel, typical; edit for the material
 // 0.99.39 (UI-018, EDR-H80): Eq. 9.23 needs Lr,max = 1.0 and no Method B curve (Figure 9.19 note 4); why it is unavailable, or ''.
+// 0.99.42 (R-65, EDR-H83): Eq. 9.23's availability and conflict follow a typed cut-off at once, without a render (the field keeps its focus).
+function syncEq923(){
+  const sel=$('#fad-curve-choice');if(!sel)return;
+  const f=state.fad,why=eq923Block(f),opt=sel.querySelector('option[value="eq_9_23"]');
+  if(opt){opt.disabled=!!why;if(why)opt.title=why;else opt.removeAttribute('title');}
+  let box=$('#eq923-conflict');
+  if(f?.curve==='eq_9_23'&&why){
+    if(!box){box=document.createElement('p');box.className='field-help warn';box.id='eq923-conflict';sel.after(box);}
+    box.innerHTML=`${esc(why)} <button type="button" class="link-button" id="eq923-to-922">Use Eq. 9.22</button>`;
+    $('#eq923-to-922').onclick=()=>{delete state.fad.curve;invalidate();render();status('FAD curve set to Eq. 9.22');};
+  }else if(box)box.remove();
+}
 function eq923Block(f){
   if(!f)return '';
   if(state.fadCurve)return 'Eq. 9.23 is not combined with the Level 3 Method B material curve.';
@@ -3373,8 +3406,9 @@ function componentView(){
   const c=state.component,u=units();
   // 0.99.37 (UI-004, EDR-H77): the Annex 2C check is a cylinder calculation; a route without a cylindrical shell (inside radius and pressure
   // unused) cannot take it. An existing block on such a route is shown as a conflict with its removal, never left hidden in the request.
-  const rf=state.relevance?.fields,shell=!rf||(rf.inside_radius?.used!==false&&rf.pressure?.used!==false);
-  if(!shell)return `<div class="card" id="component-options"><div class="card-head"><h2>Component and brittle fracture · Annex 2C / Part 3</h2><label class="inline-check"><input id="component-enabled" type="checkbox" disabled data-not-used="1" ${c?'checked':''}> Include</label></div><div class="empty-result" id="component-unavailable">Not available for this route: the Annex 2C check uses the cylinder equations (2C.3.3.1) and needs a cylindrical shell with its inside radius and pressure, which this route does not use.${c?' <button type="button" class="link-button" id="component-remove">Remove the component check from this assessment</button>':''}</div></div>`;
+  // 0.99.42 (R-57, EDR-H83): the server's capability (the route's physical shell, not the inputs in use) decides; a sphere is not a cylinder.
+  const rf=state.relevance?.fields,cap=state.relevance?.component_check,shell=cap?cap.available:!rf||(rf.inside_radius?.used!==false&&rf.pressure?.used!==false);
+  if(!shell)return `<div class="card" id="component-options"><div class="card-head"><h2>Component and brittle fracture · Annex 2C / Part 3</h2><label class="inline-check"><input id="component-enabled" type="checkbox" disabled data-not-used="1" ${c?'checked':''}> Include</label></div><div class="empty-result" id="component-unavailable">Not available for this route: ${esc(cap?.reason||'the Annex 2C check uses the cylinder equations (2C.3.3.1) and needs a cylindrical shell with its inside radius and pressure, which this route does not use.')}${c?' <button type="button" class="link-button" id="component-remove">Remove the component check from this assessment</button>':''}</div></div>`;
   if(!c)return `<div class="card" id="component-options"><div class="card-head"><h2>Component and brittle fracture · Annex 2C / Part 3</h2><label class="inline-check"><input id="component-enabled" type="checkbox"> Include</label></div><div class="empty-result">Not included. Adds the Annex 2C shell thickness, MAWP and membrane stress at the assessment pressure, and the Part 3 brittle fracture screening, Level 1 MAT and Level 2 Method A steps, to this assessment and its engineering report.</div></div>`;
   const b=c.brittle_fracture,num=(k,label,unit,v,group)=>`<div><label for="cmp-${group}-${k}">${esc(label)}${unit?` (${esc(unit)})`:''}</label><input id="cmp-${group}-${k}" data-cmp="${group}" data-key="${k}" type="number" step="any" value="${v??''}"></div>`;
   const sel=(k,label,options,v,group)=>`<div><label for="cmp-${group}-${k}">${esc(label)}</label><select id="cmp-${group}-${k}" data-cmp-select="${group}" data-key="${k}">${options.map(([x,l])=>`<option value="${x}" ${String(v)===x?'selected':''}>${esc(l)}</option>`).join('')}</select></div>`;
@@ -3836,8 +3870,8 @@ function bindMethod() {
   $('#fad-enabled').onchange=e=>{state.fad=e.target.checked?defaultFad():null;invalidate();render();};
   if(!state.fad)return;
   for(const pos of fadPositions())$('#'+pos+'-constraint').onchange=e=>{state.fad[pos+'_constraint']=e.target.value;invalidate();render();};
-  $('#lr-max').oninput=e=>{state.fad.lr_max=e.target.value===''?null:Number(e.target.value);invalidate();};
-  if($('#fad-curve-choice'))$('#fad-curve-choice').onchange=e=>{if(e.target.value==='eq_9_23')state.fad.curve='eq_9_23';else delete state.fad.curve;invalidate();};
+  $('#lr-max').oninput=e=>{state.fad.lr_max=e.target.value===''?null:Number(e.target.value);invalidate();syncEq923();};   // 0.99.42 (R-65)
+  if($('#fad-curve-choice'))$('#fad-curve-choice').onchange=e=>{if(e.target.value==='eq_9_23')state.fad.curve='eq_9_23';else delete state.fad.curve;invalidate();syncEq923();};
   if($('#eq923-to-922'))$('#eq923-to-922').onclick=()=>{delete state.fad.curve;invalidate();render();status('FAD curve set to Eq. 9.22');};   // 0.99.39 (UI-018)
   if($('#lr-max-basis'))$('#lr-max-basis').onchange=e=>{state.fad.lr_max_basis=e.target.value;if(e.target.value!=='flow_stress')delete state.fad.tensile_strength;if(['entered','unknown'].includes(e.target.value))delete state.fad.cutoff_source;else state.fad.cutoff_source=state.fad.cutoff_source||'';invalidate();render();};
   if($('#tensile-strength'))$('#tensile-strength').oninput=e=>{state.fad.tensile_strength=e.target.value===''?null:Number(e.target.value);invalidate();};

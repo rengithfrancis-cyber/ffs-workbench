@@ -136,8 +136,10 @@ def _route_entries():
                     for k in DIMENSIONS:
                         e['facts'][k].add(d[k])
                         e.setdefault('routes', {}).setdefault(k, {}).setdefault(d[k], set()).add(repr(sorted((c.get('route') or {}).items())))
-                    if e['declaration'] is None:
-                        e['declaration'], e['candidate'] = d, c     # the text of a declaration the guide offers it for
+                    # the text of a declaration the guide offers it for; an available one is preferred (0.99.42: a route can be not
+                    # implemented for some declarations, e.g. a full-extent tee, and available for others)
+                    if e['declaration'] is None or (c['status'] == 'available' and e['candidate']['status'] != 'available'):
+                        e['declaration'], e['candidate'] = d, c
     out = []
     for (cid, title), e in seen.items():
         if e['declaration'] is None:

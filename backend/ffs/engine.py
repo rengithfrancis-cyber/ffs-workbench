@@ -293,8 +293,25 @@ def _perturbed(case, key, inputs):
     return case.model_copy(update={key: moved})
 
 
+def case_field_dependency(request, key):
+    """0.99.42 (R-62, EDR-H83): whether the route and its providers take this load-case field by their semantics — the temperature through a
+    temperature-dependent toughness method (TEMPERATURE_MODES) or the component check, the pressure and the uniform residual stress where the
+    Assessment input is used (input_relevance). A cap, a constant table segment or a symmetry point leaves such a field in use even where
+    a small change does not move the result. None for the stress polynomials, which the perturbation decides."""
+    from .relevance import TEMPERATURE_MODES, input_relevance
+    if key == 'temperature':
+        return request.material.mode in TEMPERATURE_MODES or request.component is not None
+    if key in ('pressure', 'residual_stress'):
+        return input_relevance(request.model_dump())['fields'][key]['used']
+    return None
+
+
 def case_field_consumed(request, case, key, calculate_fn):
-    """Whether the route consumes this override: the case with the field perturbed must change a reported quantity (Lr, a K, a Kr)."""
+    """Whether the route consumes this override. 0.99.42 (R-62): a field the route takes by its semantics (case_field_dependency) is consumed;
+    otherwise the case with the field perturbed must change a reported quantity (Lr, a K, a Kr) — the perturbation is the check for the
+    remaining fields and a diagnostic, not a veto on a supported one."""
+    if case_field_dependency(request, key):
+        return True
     try:
         base = _signature(calculate_fn(_case_request(request, case)))
         moved = _signature(calculate_fn(_case_request(request, _perturbed(case, key, request.inputs))))
@@ -439,11 +456,12 @@ def calculate(request: CalculationRequest):
         if request.component is not None:
             # 0.99.37 (UI-004, EDR-H77): the Annex 2C check is a cylinder calculation; it needs a route whose geometry is a cylindrical shell
             # with its inside radius and pressure in use. A plate, bar or tee never lends it a neutral stand-in radius.
+            # 0.99.42 (R-57, EDR-H83): the shell is decided by the route block (component_geometry), not by the inputs in use.
+            from .component_engine import component_check_capability
             from .relevance import input_relevance
-            used = input_relevance(ENTERED.get().model_dump())['fields']
-            if not (used['inside_radius']['used'] and used['pressure']['used']):
-                raise ValueError('The Annex 2C / Part 3 component check uses the cylinder equations (2C.3.3.1) and needs a cylindrical shell with its '
-                                 'inside radius and pressure; the selected route has no such shell. Remove the component check.')
+            capability = component_check_capability(request, input_relevance(ENTERED.get().model_dump())['fields'])
+            if not capability['available']:
+                raise ValueError(f"Annex 2C / Part 3 component check: {capability['reason']} Remove the component check.")
             # Inputs are covered by input_hash through the request record; the block is derived from them.
             result['component'] = component_block(request, to_us(request.inputs))
             result['limitations'].append('Annex 2C shell values and Part 3 brittle fracture steps are numerical checks for the entered '

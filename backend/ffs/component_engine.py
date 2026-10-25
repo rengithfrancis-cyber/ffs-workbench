@@ -9,6 +9,44 @@ from .component import COMPONENT_VERSION, brittle_fracture, cylinder
 from .units import MM_PER_INCH, MPA_PER_PSI
 
 
+def component_geometry(request):
+    """0.99.42 (R-57, EDR-H83): the physical shell of the route — 'cylinder', 'sphere', 'plate' or 'bar' — from the route block itself, never from
+    which inputs are in use (a pressure-loaded sphere uses the inside radius and the pressure too). Works on a request or on a namespace of the
+    request's blocks (/api/input-relevance)."""
+    g = lambda k: getattr(request, k, None)
+    if g('bar') is not None:
+        return 'bar'
+    if g('fillet') is not None or g('plate') is not None or g('hole') is not None:
+        return 'plate'
+    if g('sphere') is not None:
+        return 'sphere'
+    if g('nozzle') is not None:
+        return getattr(g('nozzle'), 'shell', None) or 'cylinder'
+    if g('embedded') is not None:
+        return getattr(g('embedded'), 'component', None) or 'plate'
+    family = getattr(g('arbitrary'), 'family', None) or ''
+    if family:
+        return 'plate' if family.startswith('plate') else 'sphere' if family.startswith('sphere') else 'cylinder'
+    return 'cylinder'                                  # the cylinder templates, the circumferential crack and the ring-stiffened cylinder
+
+
+GEOMETRY_WORDS = {'sphere': 'a spherical shell', 'plate': 'a flat plate', 'bar': 'a round bar or bolt'}
+
+
+def component_check_capability(request, used):
+    """Whether the Annex 2C cylinder check (2C.3.3.1) applies to the route, and why not: the shell must be a cylinder, and its inside radius
+    and pressure must be inputs of the route. The spherical-shell equations (2C.3.3.2) are not implemented."""
+    geometry = component_geometry(request)
+    if geometry != 'cylinder':
+        return {'available': False, 'geometry': geometry,
+                'reason': f'The route assesses {GEOMETRY_WORDS[geometry]}, not a cylindrical shell; the Annex 2C check here uses the cylinder equations (2C.3.3.1), and the '
+                          'spherical-shell (2C.3.3.2) and other component equations are not implemented.'}
+    if not (used['inside_radius']['used'] and used['pressure']['used']):
+        return {'available': False, 'geometry': geometry,
+                'reason': 'The Annex 2C cylinder check needs the inside radius and the pressure, which the selected route does not use.'}
+    return {'available': True, 'geometry': geometry, 'reason': ''}
+
+
 def component_block(request, values):
     """values: the engine's US-unit inputs (corroded assessment Ri and t, pressure, temperature in °F)."""
     options = request.component

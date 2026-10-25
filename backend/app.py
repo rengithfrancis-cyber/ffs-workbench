@@ -53,7 +53,7 @@ from .membership import MEMBERSHIP_VERSION, NEED_TITLES, ROLE_TITLES as PROJECT_
 from .workspace_models import ProjectMemberSet, ProjectVisibilitySet, TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate, IssuanceCreate, FinderSearch, FinderInterpret
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.99.41'
+APP_VERSION = '0.99.42'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
@@ -525,7 +525,8 @@ def create_app(db_path=None, access=None):
     # ---- own assessment templates (0.95.0, EDR-H32)
     @app.get('/api/templates')
     def assessment_templates(include_retired: bool = False):
-        return store.library_items(TEMPLATE_KIND, include_retired)
+        from .templates import route_check       # 0.99.42 (R-60, EDR-H83): reconciled on reading, stored revisions unchanged
+        return [{**t, 'route_check': route_check(t)} for t in store.library_items(TEMPLATE_KIND, include_retired)]
 
     @app.post('/api/templates', status_code=201)
     def create_assessment_template(body: TemplateCreate, http: Request):
@@ -539,7 +540,9 @@ def create_app(db_path=None, access=None):
 
     @app.get('/api/templates/{item_id}')
     def assessment_template(item_id: str):
-        return {**store.library_item(TEMPLATE_KIND, item_id), 'revisions': store.library_revisions(TEMPLATE_KIND, item_id)}
+        from .templates import route_check
+        item = store.library_item(TEMPLATE_KIND, item_id)
+        return {**item, 'route_check': route_check(item), 'revisions': store.library_revisions(TEMPLATE_KIND, item_id)}
 
     @app.post('/api/templates/{item_id}/retire')
     def retire_assessment_template(item_id: str, http: Request):
@@ -1563,7 +1566,10 @@ def create_app(db_path=None, access=None):
             choices = annex_9d_choices(route)
         except (AttributeError, KeyError, TypeError):
             choices = None
-        return {**input_relevance(request), 'annex_9d_choices': choices}
+        relevance = input_relevance(request)
+        # 0.99.42 (R-57, EDR-H83): the component-check capability the engine applies, for the form
+        from .ffs.component_engine import component_check_capability
+        return {**relevance, 'annex_9d_choices': choices, 'component_check': component_check_capability(route, relevance['fields'])}
 
     @app.get('/api/journey')
     def journey():

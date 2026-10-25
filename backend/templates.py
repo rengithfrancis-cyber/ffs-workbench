@@ -6,7 +6,7 @@ import copy
 from .ffs.examples import ROUTES
 from .ffs.journey import step_of
 
-TEMPLATE_VERSION = '1.0.4'  # 1.0.4: Method C K_SR follows the residual step (0.99.25, R-37); 1.0.3: Annex 9I and Method C follow their steps; Method C kept only with geometry, loads and material (0.99.24, R-33); 1.0.2: the Method B curve and the Method D J-R material data belong to the material step (0.99.13, Codex R-28); 1.0.1: nested rows cleared when their step is not kept (0.99.12, Codex R-24)
+TEMPLATE_VERSION = '1.0.5'  # 1.0.5: the route is matched on the calculation's structural route facts, so an incomplete contradiction is refused; stored templates are reconciled on reading (0.99.42, R-60); 1.0.4: Method C K_SR follows the residual step (0.99.25, R-37); 1.0.3: Annex 9I and Method C follow their steps; Method C kept only with geometry, loads and material (0.99.24, R-33); 1.0.2: the Method B curve and the Method D J-R material data belong to the material step (0.99.13, Codex R-28); 1.0.1: nested rows cleared when their step is not kept (0.99.12, Codex R-24)
 KIND = 'assessment_template'
 CLEARABLE = ('geometry', 'loads', 'material', 'residual')
 
@@ -59,11 +59,12 @@ def build(body, created_by=None):
     calc = to_family(calc)
     # 0.99.38 (UI-007, EDR-H79): the declaration must describe the calculation's route. The route is derived from the two, never taken on trust;
     # a stated route that differs, or a complete calculation no declared route matches, is refused.
+    # 0.99.42 (R-60, EDR-H83): the route is matched on the calculation's structural route facts, so an incomplete calculation is checked too.
     route, route_title = matching_route(body['declaration'], calc)
     if body.get('route') and route and body['route'] != route:
         raise ValueError(f'The template\'s route "{body["route"]}" is not the route its calculation follows for the declared flaw ("{route}"); '
                          'save the template again from the assessment.')
-    if not route and calculation_routable(calc):
+    if not route:
         raise ValueError('The declared flaw does not describe the route this calculation follows; update the flaw description (start dialog) '
                          'so it matches the method before saving the template.')
     keep = list(dict.fromkeys(body.get('keep_steps') or []))
@@ -89,6 +90,20 @@ def to_family(calc):
     return calc
 
 
+def route_check(item):
+    """0.99.42 (R-60): reconcile a stored template (any revision, never rewritten) with its declaration before it is applied — the route its
+    calculation follows now, and whether that agrees with the stored route. An old template saved incomplete with no route is checked too."""
+    try:
+        route, title = matching_route(item.get('declaration') or {}, to_family(item.get('calculation') or {}))
+    except (KeyError, TypeError, ValueError):
+        route, title = '', ''
+    stored = item.get('route') or ''
+    ok = bool(route) and (not stored or stored == route)
+    return {'route': route, 'route_title': title, 'consistent': ok,
+            'reason': '' if ok else ('Its calculation does not follow a route the declared flaw allows.' if not route else
+                                     f'Its calculation follows "{title}", not the stored route.')}
+
+
 def calculation_routable(calc):
     from .ffs.models import CalculationRequest
     try:
@@ -99,12 +114,12 @@ def calculation_routable(calc):
 
 
 def matching_route(declaration, calc):
-    """The guide route for the declaration that the calculation follows ('' when none matches)."""
-    from .ffs.models import CalculationRequest
-    from .ffs.solution_guide import guide, route_of
+    """The guide route for the declaration that the calculation follows ('' when none matches). 0.99.42 (R-60): from the structural route
+    facts (entered_route_of), which an incomplete calculation has as well; before 0.99.42 an incomplete one was never matched."""
+    from .ffs.solution_guide import entered_route_of, guide
     try:
-        actual = route_of(CalculationRequest.model_validate(calc))
-    except Exception:  # noqa: BLE001 — an incomplete calculation cannot be matched; the start dialog then offers the guide's routes
+        actual = entered_route_of(calc)
+    except (KeyError, TypeError, AttributeError, StopIteration):
         return '', ''
     for c in guide(declaration)['candidates']:
         if c['status'] == 'available' and c['geometry'] == actual['geometry'] and all(actual.get(k) == v for k, v in c['route'].items()):

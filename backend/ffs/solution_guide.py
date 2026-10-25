@@ -5,7 +5,7 @@ Solution titles and clauses come from the coverage inventory, not from this modu
 from .coverage import _inventory
 from .examples import ROUTES
 
-GUIDE_VERSION = '1.4.0'   # 1.4.0: UI review U3 (0.99.38, EDR-H78): ring, hole, nozzle/tee and circumferential force/moment corrected; 1.3.0: the 9B.7–9B.13 / 9C.7–9C.13 general-solution clauses (0.98.11); 1.2.0: 9B.1/9C.1 general guidance (0.98.4)
+GUIDE_VERSION = '1.5.0'   # 1.5.0: a full-extent tee, hole surface/corner or nozzle corner declaration has no finite-crack route (0.99.42, R-61); 1.4.0: UI review U3 (0.99.38, EDR-H78): ring, hole, nozzle/tee and circumferential force/moment corrected; 1.3.0: the 9B.7–9B.13 / 9C.7–9C.13 general-solution clauses (0.98.11); 1.2.0: 9B.1/9C.1 general guidance (0.98.4)
 LOADINGS = ('pressure', 'membrane_bending', 'polynomial', 'force_moment')
 
 
@@ -215,9 +215,10 @@ def candidates_for(d):
         # 0.99.8 (EDR-H47): assessment routes through the hole block; the declared crack picks the through-wall or surface/corner solutions.
         # 0.99.38 (UI-010, EDR-H78): 9B.4.3 surface crack in the bore (KPHSC1) and 9B.4.4 corner crack at the hole (KPHSC2) are distinct
         # crack forms (PDF 542): a corner declaration opens KPHSC2, a surface declaration KPHSC1 only.
+        # 0.99.42 (R-61): the bore surface and corner cracks are finite; a full-extent declaration has no 9B.4 route
         kinds = ((('KPHTC1', 'tc1', 'one', 'single edge through-wall crack'), ('KPHTC2', 'tc2', 'two', 'double edge through-wall cracks')) if crack == 'through_wall' else
-                 (('KPHSC1', 'sc1', None, 'surface crack in the bore (membrane stress)'),) if crack == 'surface' else
-                 (('KPHSC2', 'sc2', None, 'corner crack at the hole (membrane and bending)'),) if crack == 'corner' else ())
+                 (('KPHSC1', 'sc1', None, 'surface crack in the bore (membrane stress)'),) if crack == 'surface' and extent != 'full' else
+                 (('KPHSC2', 'sc2', None, 'corner crack at the hole (membrane and bending)'),) if crack == 'corner' and extent != 'full' else ())
         for code, shape, cracks, t in kinds:
             route = {'shape': shape, 'tee_junction': None, **({'cracks': cracks} if cracks else {})}
             out.append(_c(f'hole_{code.lower()}', f'Plate with a hole · {t}', 'hole', route, {'membrane_bending': ([code], {})},
@@ -225,11 +226,14 @@ def candidates_for(d):
                                '(through-wall) biaxiality ratio are entered with the hole options.'))
         if not kinds:
             out.append(_c('hole_other', 'Plate with a hole', 'hole', {}, {}, status='not_implemented', listed=['KPHTC1', 'KPHTC2', 'KPHSC1', 'KPHSC2'],
-                          note='9B.4 covers through-wall edge cracks, a surface crack in the bore and a corner crack at the hole; declare the crack as '
-                               'through-wall, surface (in the bore) or corner (at the hole).'))
+                          note='9B.4 covers through-wall edge cracks, a finite surface crack in the bore and a finite corner crack at the hole; declare the crack as '
+                               'through-wall, surface (in the bore) or corner (at the hole), with a finite extent for a surface or corner crack.'))
     elif comp == 'nozzle' and d.get('nozzle_position', 'G') != 'G':
         title, codes = NOZZLE_POSITIONS[d['nozzle_position']]
         out += listed_candidates('nozzle_' + d['nozzle_position'].lower(), title, codes, d)
+    elif comp == 'nozzle' and crack == 'corner' and extent == 'full':
+        out.append(_c('nozzle_corner', f"Nozzle corner crack in a {d.get('shell') or 'cylinder'}", 'nozzle', {}, {}, status='not_implemented', listed=['KNCC1', 'KNCC2'],
+                      note='9B.8.1/9B.8.2 are for a finite corner crack at the nozzle; declare the extent as finite (0.99.42, R-61).'))
     elif comp == 'nozzle' and crack == 'corner':
         shell = d.get('shell') or 'cylinder'
         out.append(_c('nozzle_corner', f'Nozzle corner crack in a {shell}', 'nozzle', {'shell': shell, 'tee_junction': None},
@@ -266,6 +270,16 @@ def candidates_for(d):
         att = d.get('attachment') or 'flat_plate'
         clause, codes = TEE_JUNCTION_SOLUTIONS[att]
         out += listed_candidates('tee', f'Tee junction ({att.replace("_", " ")}), {clause} general solution', codes, d, tee=att)
+    elif comp == 'fillet_tee_joint' and crack == 'surface' and extent == 'full':
+        # 0.99.42 (R-61, EDR-H83): KFWSCE1 and the 9B.12.2 surface solutions (KPSCE2, KCSCLE2, KCSCCE2, KSSCCE2) are semi-elliptical,
+        # finite cracks (e.g. 9B.3.5, PDF 532); none is a 360° or infinite-length crack, so a full-extent declaration has no route here.
+        att = d.get('attachment') or 'flat_plate'
+        for cid, title, listed in (('fillet_kfwsce1', 'Fillet-weld tee joint, toe crack, Table 9B.22 Mk factors (9B.12.1)', ['KFWSCE1']),
+                                   ('fillet_general', f'Fillet-weld tee joint, 9B.12.2 general solution ({att.replace("_", " ")})',
+                                    [{'flat_plate': 'KPSCE2', 'longitudinal_cylinder': 'KCSCLE2', 'circumferential_cylinder': 'KCSCCE2', 'sphere': 'KSSCCE2'}[att]])):
+            out.append(_c(cid, title, 'tool', {}, {}, status='not_implemented', listed=listed,
+                          note='These solutions are for a finite semi-elliptical surface crack; a 360° or infinite-length crack at a tee joint has no '
+                               'listed route. Declare the extent as finite if the crack is finite; no approximation of a full-extent crack is made.'))
     elif comp == 'fillet_tee_joint' and crack == 'surface':
         out.append(_c('fillet_kfwsce1', 'Fillet-weld tee joint, toe crack, Table 9B.22 Mk factors (9B.12.1)', 'fillet', {'tee_junction': None},
                       {'membrane_bending': (['KFWSCE1'], {}), 'pressure': (['KFWSCE1'], {})},
@@ -396,6 +410,47 @@ def route_of(request):
     else:
         ex = ROUTES[request.example_id]
         r.update(orientation='longitudinal', crack_type=request.crack_type, crack_length=request.crack_length, surface=ex['surface'], template_method=ex['method'])
+    return r
+
+
+ROUTE_FIELDS = ('shape', 'loading', 'component', 'orientation', 'shell', 'surface', 'cracks', 'family')
+
+
+def entered_route_of(calc):
+    """0.99.42 (R-60, EDR-H83): route_of for a calculation as entered — a dict that may lack numbers (a template keeps only some inputs). Only
+    the structural route facts are read: which block is present and its discriminating fields, with the model defaults where omitted. A
+    declaration/route contradiction is therefore found whether or not the numbers are complete."""
+    import typing
+    from .models import CalculationRequest
+
+    def block_model(geom):
+        return next(a for a in typing.get_args(CalculationRequest.model_fields[geom].annotation) if isinstance(a, type) and a is not type(None))
+
+    def field(model, block, k):
+        if k in block:
+            return block[k]
+        info = model.model_fields[k]
+        return None if info.is_required() else info.get_default(call_default_factory=True)
+
+    r = {'tee_junction': (calc.get('tee_junction') or {}).get('junction')}
+    for geom in ('fillet', 'ring', 'bar', 'nozzle', 'embedded', 'plate', 'sphere', 'hole', 'arbitrary'):
+        block = calc.get(geom)
+        if block:
+            model = block_model(geom)
+            r['geometry'] = geom
+            r.update({k: field(model, block, k) for k in ROUTE_FIELDS if k in model.model_fields})
+            return r
+    r['geometry'] = 'cylinder'
+    circ = calc.get('circumferential')
+    if circ:
+        model = block_model('circumferential')
+        shape = field(model, circ, 'shape')
+        r.update(orientation='circumferential', crack_type='through_wall' if shape == 'through_wall' else 'surface', shape=shape,
+                 surface=field(model, circ, 'surface'), loading=field(model, circ, 'loading'))
+    else:
+        ex = ROUTES[calc['example_id']]
+        r.update(orientation='longitudinal', crack_type=calc.get('crack_type') or 'surface', crack_length=calc.get('crack_length') or 'finite',
+                 surface=ex['surface'], template_method=ex['method'])
     return r
 
 

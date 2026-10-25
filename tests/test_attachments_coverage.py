@@ -102,7 +102,7 @@ class GeneralClausesTests(unittest.TestCase):
         g = guide({'component': 'elbow', 'crack': 'surface', 'loading': 'pressure'})
         self.assertEqual([c['clause'] for c in g['general_solutions']], ['9B.7', '9B.8.3', '9B.10', '9B.12.2', '9B.13'])
         self.assertIn('bend geometry', g['general_solutions'][0]['statement'])
-        self.assertEqual(g['guide_version'], '1.4.0')   # 1.4.0: UI review U3 (0.99.38)
+        self.assertEqual(g['guide_version'], '1.5.0')   # 1.5.0: extent on every branch (0.99.42, R-61)
         with tempfile.TemporaryDirectory() as d, TestClient(create_app(Path(d)/'t.sqlite')) as client:
             r = client.post('/api/nozzle-crack', json={**NOZZLE, 'depth': 0.2, 'nominal_stress': 15000, 'scf': 2.5})
             self.assertEqual(r.status_code, 200, r.text); self.assertEqual(len(r.json()['limits']), 5)

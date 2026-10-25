@@ -123,7 +123,9 @@ def annex_9d_choices(request):
     for weld in ANNEX_9D_WELDS:
         butt = weld in BUTT
         shells = ['cylinder', 'sphere', 'storage_tank'] if butt else [None]
-        directions = ['perpendicular', 'parallel'] if butt else [None]
+        # 0.99.42 (R-63, EDR-H83): the tee joint reads 9D.11.1.1 (perpendicular) or 9D.11.1.2 (parallel) from its direction, so both are
+        # real choices the guard accepts; the other non-butt joints take no direction.
+        directions = ['perpendicular', 'parallel'] if butt or weld == 'tee_joint' else [None]
         allowed = {}
         for shell in shells:
             for direction in directions:

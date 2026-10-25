@@ -28,7 +28,7 @@ class TemplateRouteTests(unittest.TestCase):
     def test_an_incomplete_calculation_keeps_its_declaration(self):
         calc = full_pressure(); calc['inputs']['thickness'] = None
         t = templates.build(body(calculation=calc))
-        self.assertEqual(t['route'], '')
+        self.assertEqual(t['route'], 'cyl_long_surface')            # 0.99.42 (R-60): matched on its structural route facts
 
 
 if __name__ == '__main__':
