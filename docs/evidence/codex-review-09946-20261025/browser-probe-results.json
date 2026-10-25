@@ -1,0 +1,1574 @@
+[
+  {
+    "name": "sample-01 null inputs.inside_radius",
+    "route": "cyl_long_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the inside radius: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-01 null inputs.depth",
+    "route": "cyl_long_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-01 null inputs.half_length",
+    "route": "cyl_long_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack half-length: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-01 null inputs.pressure",
+    "route": "cyl_long_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the pressure: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-01 null inputs.residual_stress",
+    "route": "cyl_long_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-01 null inputs.toughness",
+    "route": "cyl_long_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-01 baseline",
+    "route": "cyl_long_surface",
+    "opened": true
+  },
+  {
+    "name": "sample-04 null inputs.inside_radius",
+    "route": "cyl_circ_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the inside radius: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-04 null inputs.depth",
+    "route": "cyl_circ_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-04 null inputs.pressure",
+    "route": "cyl_circ_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the pressure: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-04 null inputs.toughness",
+    "route": "cyl_circ_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-04 omit stress_profiles",
+    "route": "cyl_circ_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-04 baseline",
+    "route": "cyl_circ_surface",
+    "opened": true
+  },
+  {
+    "name": "sample-06 null inputs.depth",
+    "route": "plt_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-06 null inputs.half_length",
+    "route": "plt_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack half-length: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-06 null inputs.toughness",
+    "route": "plt_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-06 omit stress_profiles",
+    "route": "plt_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-06 baseline",
+    "route": "plt_surface",
+    "opened": true
+  },
+  {
+    "name": "sample-07 null inputs.half_length",
+    "route": "plt_through",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack half-length: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-07 null inputs.toughness",
+    "route": "plt_through",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-07 omit stress_profiles",
+    "route": "plt_through",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-07 baseline",
+    "route": "plt_through",
+    "opened": true
+  },
+  {
+    "name": "sample-08 null inputs.depth",
+    "route": "plt_embedded",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-08 null inputs.half_length",
+    "route": "plt_embedded",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack half-length: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-08 null inputs.toughness",
+    "route": "plt_embedded",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-08 omit stress_profiles",
+    "route": "plt_embedded",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-08 baseline",
+    "route": "plt_embedded",
+    "opened": true
+  },
+  {
+    "name": "sample-09 null inputs.inside_radius",
+    "route": "sph_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the inside radius: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-09 null inputs.depth",
+    "route": "sph_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-09 null inputs.half_length",
+    "route": "sph_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack half-length: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-09 null inputs.pressure",
+    "route": "sph_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the pressure: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-09 null inputs.toughness",
+    "route": "sph_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-09 omit stress_profiles",
+    "route": "sph_surface",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-09 null stress_profiles.residual.direction",
+    "route": "sph_surface",
+    "error": {
+      "loc": [
+        "stress_profiles",
+        "residual",
+        "annex_9d"
+      ],
+      "type": "value_error",
+      "msg": "Value error, The heat input and mean radius apply to the girth-weld distribution perpendicular to the weld (9D.5.1) only."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-09 null stress_profiles.residual.heat_input",
+    "route": "sph_surface",
+    "error": {
+      "loc": [
+        "stress_profiles",
+        "residual",
+        "annex_9d"
+      ],
+      "type": "value_error",
+      "msg": "Value error, The 9D.5.1 girth-weld distribution perpendicular to the weld needs the linear heat input class (high, medium or low; Eqs. 9D.5–9D.9, Table 9D.1 when unknown; low is the conservative bound)."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-09 baseline",
+    "route": "sph_surface",
+    "opened": true
+  },
+  {
+    "name": "sample-10 null inputs.inside_radius",
+    "route": "sph_through",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the inside radius: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-10 null inputs.half_length",
+    "route": "sph_through",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack half-length: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-10 null inputs.pressure",
+    "route": "sph_through",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the pressure: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-10 null inputs.toughness",
+    "route": "sph_through",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-10 omit stress_profiles",
+    "route": "sph_through",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-10 null stress_profiles.residual.direction",
+    "route": "sph_through",
+    "error": {
+      "loc": [
+        "stress_profiles",
+        "residual",
+        "annex_9d"
+      ],
+      "type": "value_error",
+      "msg": "Value error, The heat input and mean radius apply to the girth-weld distribution perpendicular to the weld (9D.5.1) only."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-10 null stress_profiles.residual.heat_input",
+    "route": "sph_through",
+    "error": {
+      "loc": [
+        "stress_profiles",
+        "residual",
+        "annex_9d"
+      ],
+      "type": "value_error",
+      "msg": "Value error, The 9D.5.1 girth-weld distribution perpendicular to the weld needs the linear heat input class (high, medium or low; Eqs. 9D.5–9D.9, Table 9D.1 when unknown; low is the conservative bound)."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-10 baseline",
+    "route": "sph_through",
+    "opened": true
+  },
+  {
+    "name": "sample-11 null inputs.inside_radius",
+    "route": "cyl_embedded",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the inside radius: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-11 null inputs.depth",
+    "route": "cyl_embedded",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-11 null inputs.toughness",
+    "route": "cyl_embedded",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-11 null embedded.stress",
+    "route": "cyl_embedded",
+    "error": {
+      "loc": [
+        "embedded"
+      ],
+      "type": "value_error",
+      "msg": "Value error, The polynomial form needs the stress coefficients σ0–σ4."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-11 omit stress_profiles",
+    "route": "cyl_embedded",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-11 null stress_profiles.residual.direction",
+    "route": "cyl_embedded",
+    "error": {
+      "loc": [
+        "stress_profiles",
+        "residual",
+        "annex_9d"
+      ],
+      "type": "value_error",
+      "msg": "Value error, The heat input and mean radius apply to the girth-weld distribution perpendicular to the weld (9D.5.1) only."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-11 null stress_profiles.residual.heat_input",
+    "route": "cyl_embedded",
+    "error": {
+      "loc": [
+        "stress_profiles",
+        "residual",
+        "annex_9d"
+      ],
+      "type": "value_error",
+      "msg": "Value error, The 9D.5.1 girth-weld distribution perpendicular to the weld needs the linear heat input class (high, medium or low; Eqs. 9D.5–9D.9, Table 9D.1 when unknown; low is the conservative bound)."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-11 baseline",
+    "route": "cyl_embedded",
+    "opened": true
+  },
+  {
+    "name": "sample-12 null inputs.inside_radius",
+    "route": "nozzle_corner",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the inside radius: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-12 null inputs.depth",
+    "route": "nozzle_corner",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-12 null inputs.toughness",
+    "route": "nozzle_corner",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-12 omit stress_profiles",
+    "route": "nozzle_corner",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-12 null stress_profiles.residual.corner_direction",
+    "route": "nozzle_corner",
+    "error": {
+      "loc": [
+        "stress_profiles",
+        "residual",
+        "annex_9d"
+      ],
+      "type": "value_error",
+      "msg": "Value error, The 9D.10 profiles need the stress direction (perpendicular or parallel to the weld seam) and the member the flaw is in (shell or nozzle neck)."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-12 null stress_profiles.residual.corner_joint",
+    "route": "nozzle_corner",
+    "error": {
+      "loc": [
+        "stress_profiles",
+        "residual",
+        "annex_9d"
+      ],
+      "type": "value_error",
+      "msg": "Value error, Select the corner-joint configuration: set-in (9D.10.1), set-on (9D.10.2) or reinforcing-pad fillet (9D.10.3)."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-12 baseline",
+    "route": "nozzle_corner",
+    "opened": true
+  },
+  {
+    "name": "sample-14 null inputs.depth",
+    "route": "bar_straight",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-14 null inputs.residual_stress",
+    "route": "bar_straight",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-14 null inputs.toughness",
+    "route": "bar_straight",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-14 baseline",
+    "route": "bar_straight",
+    "opened": true
+  },
+  {
+    "name": "sample-15 null inputs.depth",
+    "route": "bolt",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-15 null inputs.residual_stress",
+    "route": "bolt",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-15 null inputs.toughness",
+    "route": "bolt",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-15 baseline",
+    "route": "bolt",
+    "opened": true
+  },
+  {
+    "name": "sample-16 null inputs.inside_radius",
+    "route": "ring_one",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the inside radius: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-16 null inputs.depth",
+    "route": "ring_one",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-16 null inputs.pressure",
+    "route": "ring_one",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the pressure: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-16 null inputs.toughness",
+    "route": "ring_one",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-16 omit stress_profiles",
+    "route": "ring_one",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-16 baseline",
+    "route": "ring_one",
+    "opened": true
+  },
+  {
+    "name": "sample-17 null inputs.inside_radius",
+    "route": "ring_both",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the inside radius: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-17 null inputs.depth",
+    "route": "ring_both",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-17 null inputs.pressure",
+    "route": "ring_both",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the pressure: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-17 null inputs.toughness",
+    "route": "ring_both",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-17 omit stress_profiles",
+    "route": "ring_both",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-17 baseline",
+    "route": "ring_both",
+    "opened": true
+  },
+  {
+    "name": "sample-18 null inputs.depth",
+    "route": "fillet_kfwsce1",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-18 null inputs.half_length",
+    "route": "fillet_kfwsce1",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack half-length: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-18 null inputs.temperature",
+    "route": "fillet_kfwsce1",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the assessment temperature: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-18 omit material",
+    "route": "fillet_kfwsce1",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-18 null material.reference_temperature",
+    "route": "fillet_kfwsce1",
+    "error": {
+      "loc": [
+        "material",
+        "indexed_curve"
+      ],
+      "type": "value_error",
+      "msg": "Value error, A supplied reference temperature T_ref is needed (or derive it from the exemption curve, 9F.29)."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-18 omit stress_profiles",
+    "route": "fillet_kfwsce1",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-18 baseline",
+    "route": "fillet_kfwsce1",
+    "opened": true
+  },
+  {
+    "name": "sample-22 null inputs.inside_radius",
+    "route": "cyl_long_through",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the inside radius: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-22 null inputs.half_length",
+    "route": "cyl_long_through",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack half-length: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-22 null inputs.pressure",
+    "route": "cyl_long_through",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the pressure: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-22 null inputs.residual_stress",
+    "route": "cyl_long_through",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-22 null inputs.temperature",
+    "route": "cyl_long_through",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the assessment temperature: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-22 null component.brittle_fracture.impact_test_temperature",
+    "route": "cyl_long_through",
+    "error": {
+      "loc": [
+        "component",
+        "brittle_fracture"
+      ],
+      "type": "value_error",
+      "msg": "Value error, Option B needs the impact test temperature."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-22 omit material",
+    "route": "cyl_long_through",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-22 null material.reference_temperature",
+    "route": "cyl_long_through",
+    "error": {
+      "loc": [
+        "material",
+        "indexed_curve"
+      ],
+      "type": "value_error",
+      "msg": "Value error, A supplied reference temperature T_ref is needed (or derive it from the exemption curve, 9F.29)."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-22 baseline",
+    "route": "cyl_long_through",
+    "opened": true
+  },
+  {
+    "name": "sample-28 null inputs.inside_radius",
+    "route": "cyl_circ_through",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the inside radius: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-28 null inputs.half_length",
+    "route": "cyl_circ_through",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack half-length: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-28 null inputs.pressure",
+    "route": "cyl_circ_through",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the pressure: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-28 null inputs.residual_stress",
+    "route": "cyl_circ_through",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-28 null inputs.toughness",
+    "route": "cyl_circ_through",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-28 baseline",
+    "route": "cyl_circ_through",
+    "opened": true
+  },
+  {
+    "name": "sample-30 null inputs.half_length",
+    "route": "hole_kphtc1",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack half-length: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-30 null inputs.residual_stress",
+    "route": "hole_kphtc1",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-30 null inputs.toughness",
+    "route": "hole_kphtc1",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-30 baseline",
+    "route": "hole_kphtc1",
+    "opened": true
+  },
+  {
+    "name": "sample-31 null inputs.half_length",
+    "route": "hole_kphtc2",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack half-length: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-31 null inputs.residual_stress",
+    "route": "hole_kphtc2",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-31 null inputs.toughness",
+    "route": "hole_kphtc2",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-31 baseline",
+    "route": "hole_kphtc2",
+    "opened": true
+  },
+  {
+    "name": "sample-32 null inputs.depth",
+    "route": "hole_kphsc1",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-32 null inputs.half_length",
+    "route": "hole_kphsc1",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack half-length: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-32 null inputs.residual_stress",
+    "route": "hole_kphsc1",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-32 null inputs.toughness",
+    "route": "hole_kphsc1",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-32 baseline",
+    "route": "hole_kphsc1",
+    "opened": true
+  },
+  {
+    "name": "sample-33 null inputs.depth",
+    "route": "hole_kphsc2",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-33 null inputs.half_length",
+    "route": "hole_kphsc2",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack half-length: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-33 null inputs.residual_stress",
+    "route": "hole_kphsc2",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-33 null inputs.toughness",
+    "route": "hole_kphsc2",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-33 baseline",
+    "route": "hole_kphsc2",
+    "opened": true
+  },
+  {
+    "name": "sample-35 null inputs.depth",
+    "route": "plt_surface_infinite",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-35 null inputs.residual_stress",
+    "route": "plt_surface_infinite",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-35 null inputs.toughness",
+    "route": "plt_surface_infinite",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-35 null plate.stress",
+    "route": "plt_surface_infinite",
+    "error": {
+      "loc": [
+        "plate"
+      ],
+      "type": "value_error",
+      "msg": "Value error, The polynomial form needs the stress coefficients σ0–σ4."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-35 baseline",
+    "route": "plt_surface_infinite",
+    "opened": true
+  },
+  {
+    "name": "sample-41 null inputs.inside_radius",
+    "route": "sph_embedded",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the inside radius: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-41 null inputs.depth",
+    "route": "sph_embedded",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-41 null inputs.half_length",
+    "route": "sph_embedded",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack half-length: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-41 null inputs.residual_stress",
+    "route": "sph_embedded",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-41 null inputs.toughness",
+    "route": "sph_embedded",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-41 null embedded.stress",
+    "route": "sph_embedded",
+    "error": {
+      "loc": [
+        "embedded"
+      ],
+      "type": "value_error",
+      "msg": "Value error, The polynomial form needs the stress coefficients σ0–σ4."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-41 baseline",
+    "route": "sph_embedded",
+    "opened": true
+  },
+  {
+    "name": "sample-46 null inputs.depth",
+    "route": "bar_semi_circular",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-46 null inputs.residual_stress",
+    "route": "bar_semi_circular",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-46 null inputs.toughness",
+    "route": "bar_semi_circular",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-46 baseline",
+    "route": "bar_semi_circular",
+    "opened": true
+  },
+  {
+    "name": "sample-47 null inputs.depth",
+    "route": "bar_360",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-47 null inputs.residual_stress",
+    "route": "bar_360",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-47 null inputs.toughness",
+    "route": "bar_360",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-47 baseline",
+    "route": "bar_360",
+    "opened": true
+  },
+  {
+    "name": "sample-48 null inputs.depth",
+    "route": "plt_surface_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-48 null inputs.half_length",
+    "route": "plt_surface_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack half-length: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-48 null inputs.residual_stress",
+    "route": "plt_surface_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-48 null inputs.toughness",
+    "route": "plt_surface_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-48 baseline",
+    "route": "plt_surface_arbitrary",
+    "opened": true
+  },
+  {
+    "name": "sample-49 null inputs.depth",
+    "route": "plt_surface_infinite_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-49 null inputs.residual_stress",
+    "route": "plt_surface_infinite_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-49 null inputs.toughness",
+    "route": "plt_surface_infinite_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-49 baseline",
+    "route": "plt_surface_infinite_arbitrary",
+    "opened": true
+  },
+  {
+    "name": "sample-50 null inputs.inside_radius",
+    "route": "cyl_long_surface_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the inside radius: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-50 null inputs.depth",
+    "route": "cyl_long_surface_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-50 null inputs.half_length",
+    "route": "cyl_long_surface_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack half-length: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-50 null inputs.residual_stress",
+    "route": "cyl_long_surface_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-50 null inputs.toughness",
+    "route": "cyl_long_surface_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-50 baseline",
+    "route": "cyl_long_surface_arbitrary",
+    "opened": true
+  },
+  {
+    "name": "sample-52 null inputs.inside_radius",
+    "route": "cyl_circ_surface_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the inside radius: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-52 null inputs.depth",
+    "route": "cyl_circ_surface_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-52 null inputs.half_length",
+    "route": "cyl_circ_surface_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack half-length: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-52 null inputs.pressure",
+    "route": "cyl_circ_surface_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the pressure: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-52 null inputs.residual_stress",
+    "route": "cyl_circ_surface_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-52 null inputs.toughness",
+    "route": "cyl_circ_surface_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-52 baseline",
+    "route": "cyl_circ_surface_arbitrary",
+    "opened": true
+  },
+  {
+    "name": "sample-54 null inputs.inside_radius",
+    "route": "sph_surface_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the inside radius: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-54 null inputs.depth",
+    "route": "sph_surface_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack depth: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-54 null inputs.half_length",
+    "route": "sph_surface_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the crack half-length: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-54 null inputs.residual_stress",
+    "route": "sph_surface_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the uniform residual stress: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-54 null inputs.toughness",
+    "route": "sph_surface_arbitrary",
+    "error": {
+      "loc": [],
+      "type": "value_error",
+      "msg": "Value error, Enter the fracture toughness: the selected route uses it."
+    },
+    "opened": true
+  },
+  {
+    "name": "sample-54 baseline",
+    "route": "sph_surface_arbitrary",
+    "opened": true
+  }
+]

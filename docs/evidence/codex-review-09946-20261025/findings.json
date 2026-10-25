@@ -1,0 +1,18 @@
+{
+  "review_commit": "6f71fbc1ec569a52512d8854ab27bc02d9208fd8",
+  "closures": {
+    "R-70": "closed",
+    "R-68": "partial",
+    "R-60": "partial"
+  },
+  "findings": [
+    {
+      "id": "R-71",
+      "priority": "P2",
+      "title": "Fixed-length coefficient vectors accepted as usable templates without the required editor fields",
+      "file": "backend/ffs/partial.py",
+      "line": 83,
+      "reproduction": "empty-vector-template.json"
+    }
+  ]
+}

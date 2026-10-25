@@ -1,0 +1,11 @@
+test_every_report_has_a_pdf_matching_the_print_pagination (test_pdf_rerun.ApiTests.test_every_report_has_a_pdf_matching_the_print_pagination) ... /Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/PyPDF2/__init__.py:21: DeprecationWarning: PyPDF2 is deprecated. Please move to the pypdf library instead.
+  warnings.warn(
+ok
+test_pdf_unavailable_is_a_clear_503 (test_pdf_rerun.ApiTests.test_pdf_unavailable_is_a_clear_503) ... ok
+test_rerun_identical_changed_and_refused_without_overwriting (test_pdf_rerun.ApiTests.test_rerun_identical_changed_and_refused_without_overwriting) ... ok
+test_leaf_comparison (test_pdf_rerun.CompareTests.test_leaf_comparison) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 4.120s
+
+OK

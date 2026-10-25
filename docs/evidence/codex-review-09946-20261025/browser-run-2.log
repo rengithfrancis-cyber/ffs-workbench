@@ -1,0 +1,10 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 tests/browser/codex-09946.spec.cjs:5:1 › Independent: accepted model value errors and every route open all editor steps (5.8m)
+  ✓  2 tests/browser/repair-09946.spec.cjs:17:1 › R-70: Codex's four unusable templates are refused and never listed (1.7s)
+  ✓  3 tests/browser/repair-09946.spec.cjs:29:1 › R-70: every null or omitted member the server accepts gives a template that starts and opens (2.0m)
+
+  Slow test file: tests/browser/codex-09946.spec.cjs (5.8m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  3 passed (7.9m)

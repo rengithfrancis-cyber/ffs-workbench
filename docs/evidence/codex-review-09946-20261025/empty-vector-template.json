@@ -1,0 +1,139 @@
+{
+  "name": "R71 empty stress vector",
+  "calculation": {
+    "example_id": "new-stress",
+    "inputs": {
+      "unit_system": "US",
+      "inside_radius": 120.0625,
+      "thickness": 2.6175,
+      "depth": 0.11249999999999999,
+      "half_length": 0.3981,
+      "pressure": 500.0,
+      "primary_stress": [],
+      "residual_stress": 10000.0,
+      "yield_strength": 40000.0,
+      "toughness": null,
+      "temperature": -200.0
+    },
+    "coefficients": {
+      "mode": "table_9b"
+    },
+    "fad": {
+      "base_constraint": "plane_stress",
+      "edge_constraint": "plane_stress",
+      "lr_max": 1.0,
+      "interaction_mode": "table_9_3",
+      "base": null,
+      "edge": null,
+      "lr_max_basis": "unknown",
+      "tensile_strength": null,
+      "cutoff_source": null
+    },
+    "fad_curve": null,
+    "pressure_reference": "automatic",
+    "pressure_sif": "example_g0",
+    "crack_length": "finite",
+    "crack_type": "surface",
+    "lbb": null,
+    "circumferential": null,
+    "remaining_life": null,
+    "sphere": null,
+    "plate": null,
+    "hole": null,
+    "arbitrary": null,
+    "embedded": null,
+    "nozzle": null,
+    "bar": null,
+    "ring": null,
+    "fillet": null,
+    "tee_junction": null,
+    "material_reference": null,
+    "load_cases": null,
+    "ductile_tearing": null,
+    "level3": null,
+    "limiting_flaw": null,
+    "annex_9i": null,
+    "method_c": null,
+    "component": {
+      "allowable_stress": 26700.0,
+      "e_longitudinal": 1.0,
+      "e_circumferential": 1.0,
+      "thickness_nominal": 2.68,
+      "loss": 0.0,
+      "fca": 0.0625,
+      "supplemental_thickness": 0.0,
+      "formula": "exponential",
+      "name": "Cylinder #1",
+      "brittle_fracture": {
+        "construction_code": "div2_2007_or_later",
+        "cet": null,
+        "start": "impact_test",
+        "curve": null,
+        "governing_thickness": null,
+        "impact_test_temperature": -200.0,
+        "specified_yield": null,
+        "pwht": true,
+        "p1_group": false,
+        "weld_thickness": null,
+        "allowable_room": 26700.0,
+        "rts_basis": "thickness",
+        "rating_pressure": null,
+        "source": "Demethanizer report: impact tested at \u2212200 \u00b0F; design 500 psi at \u2212150 \u00b0F, MDMT \u2212150 \u00b0F (demo reproduction)."
+      }
+    },
+    "primary_profile": null,
+    "characterization": null,
+    "material": {
+      "mode": "indexed_curve",
+      "curve": "KIR",
+      "reference_temperature": -13.3,
+      "reference_source": "Demethanizer report: Tref = -13.3 \u00b0F from Table 9.2 (MYS 40 ksi)",
+      "applicability_note": "Lower-bound KIR (9F.4.2) as used by the source report; demo reproduction.",
+      "upper_shelf_toughness": null
+    },
+    "stress_profiles": {
+      "residual": {
+        "mode": "uniform",
+        "source": "Residual stress value printed in the Demethanizer source report (demo reproduction)."
+      },
+      "secondary": {
+        "mode": "none"
+      }
+    },
+    "applicability": {
+      "declarations": {
+        "assessment_level": "unknown",
+        "component": "unknown",
+        "crack_surface": "unknown",
+        "orientation": "unknown",
+        "crack_shape": "unknown",
+        "stress_coordinate": "unknown",
+        "material_family": "unknown",
+        "weld_condition": "unknown",
+        "design_basis": "unknown",
+        "creep_range": "unknown",
+        "dynamic_loading": "unknown",
+        "crack_growth": "unknown",
+        "discontinuity_distance": null
+      },
+      "reviews": {}
+    }
+  },
+  "declaration": {
+    "component": "cylinder",
+    "crack": "surface",
+    "orientation": "longitudinal",
+    "extent": "finite",
+    "surface": "inside",
+    "loading": "polynomial",
+    "joint": "none",
+    "attachment": null,
+    "shell": null
+  },
+  "keep_steps": [
+    "geometry",
+    "loads",
+    "material",
+    "residual"
+  ]
+}

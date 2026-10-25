@@ -1,0 +1,19 @@
+test_issue_bind_rendition_supersede_and_refusals (test_issuance.ApiTests.test_issue_bind_rendition_supersede_and_refusals) ... ok
+test_open_comment_threads_block_when_the_policy_blocks_acceptance_with_them (test_issuance.ApiTests.test_open_comment_threads_block_when_the_policy_blocks_acceptance_with_them) ... ok
+test_tool_runs_and_studies_are_issued_with_their_reports (test_issuance.ApiTests.test_tool_runs_and_studies_are_issued_with_their_reports) ... ok
+test_a_typed_issuer_is_recorded_as_not_verifiable (test_issuance.OpenWorkspaceTests.test_a_typed_issuer_is_recorded_as_not_verifiable) ... ok
+test_check_issuable_and_marks (test_issuance.RuleTests.test_check_issuable_and_marks) ... ok
+test_every_report_states_the_source_and_method_qualification (test_report_integrity.ReportIntegrityTests.test_every_report_states_the_source_and_method_qualification) ... ok
+test_no_presentation_rewriting_remains (test_report_integrity.ReportIntegrityTests.test_no_presentation_rewriting_remains) ... ok
+test_pdf_carries_the_note_and_the_qualification (test_report_integrity.ReportIntegrityTests.test_pdf_carries_the_note_and_the_qualification) ... /Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/PyPDF2/__init__.py:21: DeprecationWarning: PyPDF2 is deprecated. Please move to the pypdf library instead.
+  warnings.warn(
+ok
+test_recorded_text_prints_verbatim (test_report_integrity.ReportIntegrityTests.test_recorded_text_prints_verbatim) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 6.306s
+
+OK
+Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.
+Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.
+Created the first administrator admin.one (approver,administrator). Sign in to name the firm's approvers and further accounts.

@@ -1,0 +1,26 @@
+{
+  "review_commit": "6f71fbc1ec569a52512d8854ab27bc02d9208fd8",
+  "request_commit": "29e42253ba89d4ea85f9a2625f75209a1bf2f57e",
+  "author_browser_stats": {
+    "startTime": "2026-10-25T13:12:06.442Z",
+    "duration": 609308.333,
+    "expected": 230,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "author_postgres_hash_matches": true,
+  "author_postgres_summary": [
+    "Ran 1190 tests in 111.692s",
+    "OK (skipped=10)"
+  ],
+  "pending_manifest_unset": true,
+  "independent_full_suite": {
+    "run": 1190,
+    "skipped": 8,
+    "sandbox_failures": 2,
+    "sandbox_errors": 1,
+    "pdf_modules_rerun_outside_sandbox": 13,
+    "pdf_rerun_failures": 0
+  }
+}
