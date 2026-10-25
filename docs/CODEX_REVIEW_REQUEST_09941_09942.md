@@ -8,7 +8,7 @@ as R-67 onward.
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
 | 0.99.41 | `daf7d3e` | R-50–R-56, R-58, R-59: crack-front search, manual rows, consumers, eligibility flaw type, ledger, near-endpoint integration, 9F.5 units, load-case parsing, residual geometry | [REVIEW_REPAIR_09941_INCREMENT.md](REVIEW_REPAIR_09941_INCREMENT.md) | `docs/evidence/review-repair-09941.json` |
-| 0.99.42 | this commit | R-57, R-60–R-66: component shell, template route facts, guide extent, load-case semantics, tee directions, transitions | [REVIEW_REPAIR_09942_INCREMENT.md](REVIEW_REPAIR_09942_INCREMENT.md) | `docs/evidence/review-repair-09942.json` |
+| 0.99.42 | `b3ae7d5` | R-57, R-60–R-66: component shell, template route facts, guide extent, load-case semantics, tee directions, transitions | [REVIEW_REPAIR_09942_INCREMENT.md](REVIEW_REPAIR_09942_INCREMENT.md) | `docs/evidence/review-repair-09942.json` |
 
 Per-finding status: [CODEX_REVIEW_09933_09940_REPAIR_STATUS.md](CODEX_REVIEW_09933_09940_REPAIR_STATUS.md). Each of your
 counterexamples is a regression test: `tests/test_front_repair_09941.py`, `tests/test_growth_units_09941.py`,
