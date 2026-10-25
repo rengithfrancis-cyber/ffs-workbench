@@ -1,0 +1,62 @@
+// Root-owned execution only. Each case asserts the defect explicitly; a pass corroborates it.
+const fs=require('node:fs'),path=require('node:path');
+const {test,expect,openExample,runCurrent,tab,fillInputs}=require('../snapshot/tests/browser/fixtures.cjs');
+const busy=page=>expect(page.locator('body')).toHaveAttribute('aria-busy','false');
+const read=name=>JSON.parse(fs.readFileSync(path.join(__dirname,name),'utf8'));
+
+test('independent: empty circumferential block is accepted as a longitudinal template',async({page},testInfo)=>{
+ await page.goto('/');await busy(page);
+ const made=await page.request.post('/api/templates',{data:read('empty-circ-template.json')});expect(made.status(),await made.text()).toBe(201);
+ const saved=await made.json(),list=await (await page.request.get('/api/templates')).json(),t=list.find(x=>x.id===saved.id);
+ expect(t.route).toBe('cyl_long_surface');expect(t.route_check.consistent).toBe(true);expect(t.calculation.circumferential).toEqual({});
+ await page.reload();await busy(page);await page.locator(`[data-template-start="${t.id}"]`).click();
+ await expect(page.locator('#ns-orientation')).toHaveValue('longitudinal');
+ await page.locator('#start-new-project').fill('Empty block');await page.locator('#start-title-input').fill('Expected longitudinal');
+ await page.locator('#start-submit').click();await busy(page);await tab(page,'Method & coefficients');
+ await expect(page.locator('#crack-orientation')).toHaveValue('circumferential');
+ await testInfo.attach('accepted-reconciled-template',{body:JSON.stringify(t,null,2),contentType:'application/json'});
+});
+
+test('independent: saving a cylinder changed to plate derives unsupported pressure loading',async({page},testInfo)=>{
+ await page.goto('/');await busy(page);await page.locator('#home-new-assessment').click();
+ await page.locator('#start-project').selectOption('__new');await page.locator('#start-new-project').fill('Edited route');
+ await page.locator('#start-title-input').fill('Cylinder then plate');await page.locator('#ns-component').selectOption('cylinder');
+ await page.locator('#start-submit').click();await busy(page);
+ await fillInputs(page,[['inside_radius','60'],['thickness','1'],['depth','0.2'],['half_length','1.6'],['pressure','275'],['yield_strength','38000'],['residual_stress','0'],['toughness','53.5231']]);
+ await runCurrent(page);await busy(page);
+ await tab(page,'Method & coefficients');await page.locator('#component-geometry').selectOption('plate');
+ await tab(page,'Basis & revisions');await page.locator('#save-template').click();await page.locator('#tpl-name').fill('Plate template');
+ const response=page.waitForResponse(r=>r.request().method()==='POST'&&/\/api\/templates$/.test(r.url()));
+ await page.locator('#tpl-submit').click();const r=await response,sent=r.request().postDataJSON();
+ expect(sent.calculation.plate.loading).toBe('membrane_bending');expect(sent.declaration.component).toBe('plate');expect(sent.declaration.loading).toBe('pressure');
+ expect(r.status()).toBe(422);await expect(page.locator('#tpl-error')).toContainText('does not describe the route');
+ await testInfo.attach('edited-route-template-refusal',{body:JSON.stringify({sent,error:await r.json()},null,2),contentType:'application/json'});
+});
+
+test('independent: reconciled legacy both-toes template opens one-toe and cannot retain template when corrected',async({page},testInfo)=>{
+ const legacy={...read('legacy-alternative-template.json'),id:'legacy-ring-both',revision:1,created_by:'review fixture'};
+ await page.route('**/api/templates',async route=>route.request().method()==='GET'?route.fulfill({status:200,contentType:'application/json',body:JSON.stringify([legacy])}):route.continue());
+ await page.goto('/');await busy(page);await page.locator('[data-template-start="legacy-ring-both"]').click();
+ await page.locator('#start-new-project').fill('Legacy route');await page.locator('#start-title-input').fill('Two toes');
+ await expect(page.locator('[name="start-route"]:checked')).toHaveValue('ring_one');
+ await page.locator('#start-submit').click();await busy(page);
+ await expect(page.locator('#error')).toContainText('not the chosen route');await expect(page.locator('#start-dialog')).toBeVisible();
+ await page.locator('[name="start-route"][value="ring_both"]').check();
+ await expect(page.locator('#start-from')).toHaveValue('');await expect(page.locator('#start-detached')).toContainText('detached');
+ await testInfo.attach('legacy-template-response-fixture',{body:JSON.stringify(legacy,null,2),contentType:'application/json'});
+});
+
+test('independent: a delayed solution-guide response replaces the focused cutoff input',async({page},testInfo)=>{
+ await openExample(page);
+ let release,held=false;const gate=new Promise(resolve=>{release=resolve;});
+ await page.route('**/api/solution-guide',async route=>{const response=await route.fetch();held=true;await gate;await route.fulfill({response});});
+ try{
+  await tab(page,'Method & coefficients');await expect.poll(()=>held).toBe(true);
+  await page.locator('#lr-max').fill('0.9');await expect(page.locator('#lr-max')).toBeFocused();
+  await expect(page.locator('#fad-curve-choice option[value="eq_9_23"]')).toBeDisabled();
+  const response=page.waitForResponse(r=>/\/api\/solution-guide$/.test(r.url()));release();await response;
+  await expect(page.locator('#lr-max')).not.toBeFocused();
+  await expect(page.locator('#lr-max')).toHaveValue('0.9');
+  await testInfo.attach('post-guide-focus',{body:JSON.stringify(await page.evaluate(()=>({active:document.activeElement?.id,cutoff:document.querySelector('#lr-max')?.value}))),contentType:'application/json'});
+ }finally{release();}
+});

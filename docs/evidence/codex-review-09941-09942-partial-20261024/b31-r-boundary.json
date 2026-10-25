@@ -1,0 +1,52 @@
+[
+  {
+    "Kp": 10,
+    "Ksr": -2,
+    "Kmax": 8,
+    "Kmin": -2,
+    "R": -0.25,
+    "deltaK": 10,
+    "integration_rate": 5.3272751037815435e-06,
+    "rate_block_warning": null
+  },
+  {
+    "Kp": 10,
+    "Ksr": 0,
+    "Kmax": 10,
+    "Kmin": 0,
+    "R": 0.0,
+    "deltaK": 10,
+    "integration_rate": 5.3272751037815435e-06,
+    "rate_block_warning": null
+  },
+  {
+    "Kp": 10,
+    "Ksr": 9.9999,
+    "Kmax": 19.9999,
+    "Kmin": 9.9999,
+    "R": 0.4999974999874999,
+    "deltaK": 10,
+    "integration_rate": 5.3272751037815435e-06,
+    "rate_block_warning": null
+  },
+  {
+    "Kp": 10,
+    "Ksr": 10,
+    "Kmax": 20,
+    "Kmin": 10,
+    "R": 0.5,
+    "deltaK": 10,
+    "integration_rate": 5.3272751037815435e-06,
+    "rate_block_warning": "Eq. 9F.170 is applicable for R < 0.5 (9F.5.4.1)."
+  },
+  {
+    "Kp": 10,
+    "Ksr": 90,
+    "Kmax": 100,
+    "Kmin": 90,
+    "R": 0.9,
+    "deltaK": 10,
+    "integration_rate": 5.3272751037815435e-06,
+    "rate_block_warning": "Eq. 9F.170 is applicable for R < 0.5 (9F.5.4.1)."
+  }
+]

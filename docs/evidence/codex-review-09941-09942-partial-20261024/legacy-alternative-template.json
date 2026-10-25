@@ -1,0 +1,158 @@
+{
+  "name": "sample-17",
+  "description": "",
+  "declaration": {
+    "component": "ring_stiffened_cylinder",
+    "crack": "surface",
+    "orientation": "circumferential",
+    "extent": "full",
+    "surface": "inside",
+    "loading": "pressure",
+    "joint": "none",
+    "attachment": null,
+    "shell": null
+  },
+  "route": "",
+  "route_title": "",
+  "keep_steps": [],
+  "calculation": {
+    "example_id": "new-pressure",
+    "inputs": {
+      "unit_system": "US",
+      "inside_radius": null,
+      "thickness": null,
+      "depth": null,
+      "half_length": null,
+      "pressure": null,
+      "primary_stress": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "residual_stress": null,
+      "yield_strength": null,
+      "toughness": null,
+      "temperature": null
+    },
+    "coefficients": {
+      "mode": "table_9b"
+    },
+    "fad": {
+      "base_constraint": "plane_strain",
+      "edge_constraint": "plane_stress",
+      "lr_max": 1.0,
+      "interaction_mode": "table_9_3",
+      "base": null,
+      "edge": null,
+      "lr_max_basis": "unknown",
+      "tensile_strength": null,
+      "cutoff_source": null
+    },
+    "fad_curve": null,
+    "pressure_reference": "automatic",
+    "pressure_sif": "example_g0",
+    "crack_length": "finite",
+    "crack_type": "surface",
+    "lbb": null,
+    "circumferential": null,
+    "remaining_life": null,
+    "sphere": null,
+    "plate": null,
+    "hole": null,
+    "arbitrary": null,
+    "embedded": null,
+    "nozzle": null,
+    "bar": null,
+    "ring": {
+      "cracks": "both",
+      "ring_area": null,
+      "stress_id": null,
+      "stress_od": null,
+      "stress_source": ""
+    },
+    "fillet": null,
+    "tee_junction": null,
+    "material_reference": null,
+    "load_cases": null,
+    "ductile_tearing": null,
+    "level3": null,
+    "limiting_flaw": null,
+    "annex_9i": null,
+    "method_c": null,
+    "component": null,
+    "primary_profile": null,
+    "characterization": null,
+    "material": {
+      "mode": "supplied"
+    },
+    "stress_profiles": {
+      "residual": {
+        "mode": "annex_9d",
+        "weld": "tee_joint",
+        "condition": "as_welded",
+        "yield_basis": "specified_minimum",
+        "yield_strength": null,
+        "reference_surface": "inside",
+        "weld_width": null,
+        "distance": null,
+        "shell": null,
+        "direction": "perpendicular",
+        "heat_input": null,
+        "mean_radius": null,
+        "arc_current": null,
+        "arc_voltage": null,
+        "travel_speed": null,
+        "heat_input_rate": null,
+        "weld_material": null,
+        "welding_process": null,
+        "heat_input_bound": null,
+        "tee_member": "main_plate",
+        "profile_fit": null,
+        "repair_depth": null,
+        "original_weld": null,
+        "repair_fit": null,
+        "repair_basis": null,
+        "original_reference_surface": null,
+        "corner_direction": null,
+        "corner_joint": null,
+        "corner_member": null,
+        "corner_shell_thickness": null,
+        "corner_shell_radius": null,
+        "branch_material": null,
+        "source": "",
+        "applicability_note": ""
+      },
+      "secondary": {
+        "mode": "none"
+      }
+    },
+    "applicability": {
+      "declarations": {
+        "assessment_level": "level_2",
+        "component": "ring_stiffened",
+        "crack_surface": "inside",
+        "orientation": "circumferential",
+        "crack_shape": "full_circumference",
+        "stress_coordinate": "unknown",
+        "material_family": "unknown",
+        "weld_condition": "unknown",
+        "design_basis": "unknown",
+        "creep_range": "unknown",
+        "dynamic_loading": "unknown",
+        "crack_growth": "unknown",
+        "discontinuity_distance": null
+      },
+      "reviews": {}
+    }
+  },
+  "basis": {},
+  "template_version": "1.0.5",
+  "route_check": {
+    "route": "ring_both",
+    "route_title": "Ring-stiffened cylinder, 360\u00b0 surface crack at the toes of both fillet welds",
+    "consistent": true,
+    "reason": ""
+  }
+}

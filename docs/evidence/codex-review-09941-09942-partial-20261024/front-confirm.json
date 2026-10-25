@@ -1,0 +1,144 @@
+{
+  "tie": {
+    "request": {
+      "example_id": "new-pressure",
+      "inputs": {
+        "unit_system": "US",
+        "inside_radius": 60,
+        "thickness": 1,
+        "depth": 0.6,
+        "half_length": 1.5,
+        "pressure": 100,
+        "primary_stress": [
+          16500,
+          0,
+          0,
+          0,
+          0
+        ],
+        "residual_stress": 0,
+        "yield_strength": 38000,
+        "toughness": 7369.498969632738,
+        "temperature": 50
+      },
+      "coefficients": {
+        "mode": "manual",
+        "method": "KCSCLE1",
+        "surface": "inside",
+        "a0": [
+          1,
+          0.00035999999999999997,
+          -0.0648,
+          0,
+          0,
+          0,
+          0
+        ],
+        "a1": null,
+        "geometry": {
+          "t_over_ri": 0.016666666666666666,
+          "a_over_c": 0.39999999999999997,
+          "a_over_t": 0.6
+        },
+        "source": "Independent review synthetic positive quadratic beta polynomial; maximum at0.25degrees",
+        "entered_by": "Independent reviewer"
+      },
+      "pressure_sif": "example_g0",
+      "fad": {
+        "interaction_mode": "table_9_3",
+        "base_constraint": "plane_strain",
+        "edge_constraint": "plane_stress",
+        "lr_max": 1
+      }
+    },
+    "http": 200,
+    "status": "within_envelope",
+    "limit": 0.9962517845921908,
+    "front_governing": {
+      "location": "edge",
+      "angle": 0.0,
+      "kr": 0.9962515355293069
+    },
+    "interior": {
+      "angle": 0.25,
+      "kp": 7.341878335515592,
+      "k_residual": 0.0,
+      "k_secondary": 0.0,
+      "k_sr": 0.0,
+      "gi": [
+        1.0000004999999998,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "fad_length": 1.4999880057172597,
+      "kr": 0.9962520336550744,
+      "phi": 1.0,
+      "x": 0.0,
+      "xi": 1.0,
+      "missing": null
+    },
+    "consumer_governing": {
+      "position": "interior",
+      "angle": 0.25,
+      "kr": 0.9962520336550744,
+      "within_envelope": false
+    },
+    "level_outcome": {
+      "level": 2,
+      "criterion": "met",
+      "points": [
+        {
+          "position": "base",
+          "lr": 0.16343579742861974,
+          "kr": 0.9320530865797982,
+          "within": true
+        },
+        {
+          "position": "edge",
+          "lr": 0.16343579742861974,
+          "kr": 0.9962515355293069,
+          "within": true
+        }
+      ],
+      "text": "Every assessment point evaluated is on or inside the FAD: the Level 2 numerical criterion is met (STEP 12.2). Level 2 eligibility is not established: a 9.2.2(e)(1) limit is not yet recorded (9.4.3.1).",
+      "crack_front": "K and Kr are evaluated along the whole crack front; the governing location is listed (9.4.3.2 STEP 12.2, EDR-H75).",
+      "disposition": "not_evaluated",
+      "level_2_eligibility": "indeterminate"
+    }
+  },
+  "integration": {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 19.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999
+    },
+    "http": 200,
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0205757433528435,
+      "linear_ratio": 1.0456347389212013
+    },
+    "k": 43280.129187255014,
+    "reference_k": 42407.56207380462,
+    "ratio": 1.0205757433528437,
+    "w_upper_bound": 1.6666666666666667,
+    "correct_upper_bound": 1.0
+  }
+}

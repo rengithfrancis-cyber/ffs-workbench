@@ -1,0 +1,7618 @@
+[
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 19.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0205757433528435,
+      "linear_ratio": 1.0456347389212013
+    },
+    "k": 43280.129187255014,
+    "error": 0.04563473892120129
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 19.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0176847030772778,
+      "linear_ratio": 1.0382465191853272
+    },
+    "k": 39260.63085241034,
+    "error": 0.03824651918532718
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 5.999999999999999,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0166912639071426,
+      "linear_ratio": 1.0345664981735234
+    },
+    "k": 30707.471242342704,
+    "error": 0.03456649817352342
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 5.999999999999999,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0146955718980404,
+      "linear_ratio": 1.029941122393614
+    },
+    "k": 29222.055492580967,
+    "error": 0.029941122393613906
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 19.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9871296095253319,
+      "linear_ratio": 0.9791510618263187
+    },
+    "k": 15541.506643430394,
+    "error": 0.020848938173681275
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 5.999999999999999,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.988037095067873,
+      "linear_ratio": 0.9805983993146188
+    },
+    "k": 15463.014003915461,
+    "error": 0.019401600685381215
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 25.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0047231752307881,
+      "linear_ratio": 1.011682635482722
+    },
+    "k": 84441.79265869796,
+    "error": 0.01168263548272197
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 1.4999999999999998,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9927546118000921,
+      "linear_ratio": 0.9885964374722293
+    },
+    "k": 13312.134249544013,
+    "error": 0.01140356252777075
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 1.4999999999999998,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0057413395061459,
+      "linear_ratio": 1.0099962350129668
+    },
+    "k": 16633.632510629985,
+    "error": 0.009996235012966759
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 25.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0037422967253058,
+      "linear_ratio": 1.0088265912614944
+    },
+    "k": 70068.11796102274,
+    "error": 0.008826591261494432
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 8.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.003177219984723,
+      "linear_ratio": 1.0069900288672324
+    },
+    "k": 45294.31591587958,
+    "error": 0.006990028867232434
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 1.4999999999999998,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0039514332605681,
+      "linear_ratio": 1.0067787513601918
+    },
+    "k": 16071.147008433985,
+    "error": 0.006778751360191793
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 8.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0027896118837274,
+      "linear_ratio": 1.0060803729189076
+    },
+    "k": 45731.93665907552,
+    "error": 0.006080372918907617
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 0.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0037624182502178,
+      "linear_ratio": 1.0054358783528448
+    },
+    "k": 9604.66967642841,
+    "error": 0.0054358783528447585
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 25.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9970285433673739,
+      "linear_ratio": 0.9950206384419357
+    },
+    "k": 22844.104767580982,
+    "error": 0.0049793615580643324
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 8.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9971286642313079,
+      "linear_ratio": 0.9951856399740373
+    },
+    "k": 22685.605417248127,
+    "error": 0.004814360025962694
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 0.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0032472900767926,
+      "linear_ratio": 1.0045961608208704
+    },
+    "k": 9146.687857079756,
+    "error": 0.004596160820870443
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 0.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0028783378243606,
+      "linear_ratio": 1.0041281680001302
+    },
+    "k": 9476.039383705234,
+    "error": 0.004128168000130161
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9979407933244842,
+      "linear_ratio": 0.9966123568377515
+    },
+    "k": 19481.84882658003,
+    "error": 0.003387643162248488
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 6.4,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9983648458494998,
+      "linear_ratio": 0.9974461208959043
+    },
+    "k": 7817.175800841995,
+    "error": 0.0025538791040956577
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 0.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.001769645571073,
+      "linear_ratio": 1.0024760146580158
+    },
+    "k": 8962.551846936776,
+    "error": 0.002476014658015835
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9985894299177989,
+      "linear_ratio": 0.9978020909283405
+    },
+    "k": 7644.335996239398,
+    "error": 0.0021979090716595096
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 1.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9987783443616365,
+      "linear_ratio": 0.9980169727608316
+    },
+    "k": 4341.3773106903445,
+    "error": 0.0019830272391684334
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 5.999999999999999,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0010722742561184,
+      "linear_ratio": 1.0019417762204283
+    },
+    "k": 20631.99940187891,
+    "error": 0.0019417762204283484
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9987870003728022,
+      "linear_ratio": 0.9981991728480787
+    },
+    "k": 6503.631299140402,
+    "error": 0.0018008271519213137
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0012279411736038,
+      "linear_ratio": 1.001772592290598
+    },
+    "k": 5351.961421097924,
+    "error": 0.0017725922905980074
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0012115084427595,
+      "linear_ratio": 1.0017385344879464
+    },
+    "k": 5278.090824343675,
+    "error": 0.0017385344879463638
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 1.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9989590891586234,
+      "linear_ratio": 0.9982863596822938
+    },
+    "k": 4508.2978962465295,
+    "error": 0.0017136403177061554
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9989584929755833,
+      "linear_ratio": 0.9983166637553287
+    },
+    "k": 4220.851559953954,
+    "error": 0.0016833362446713185
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 19.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9991431208779875,
+      "linear_ratio": 0.9984482938552185
+    },
+    "k": 21204.804838639535,
+    "error": 0.0015517061447815061
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 25.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9991806054318496,
+      "linear_ratio": 0.9984735810977234
+    },
+    "k": 30536.86101135899,
+    "error": 0.0015264189022765606
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.125,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9990550768634139,
+      "linear_ratio": 0.9985396154170548
+    },
+    "k": 3617.2640400161,
+    "error": 0.0014603845829451734
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 6.4,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9991372701067542,
+      "linear_ratio": 0.998568645768472
+    },
+    "k": 9152.540485291423,
+    "error": 0.0014313542315279593
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9991264795768995,
+      "linear_ratio": 0.998571657347763
+    },
+    "k": 4344.94269739377,
+    "error": 0.0014283426522370135
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 1.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9991636104500151,
+      "linear_ratio": 0.9986040623247695
+    },
+    "k": 4669.164521858369,
+    "error": 0.0013959376752304964
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 1.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9991654857052014,
+      "linear_ratio": 0.9986095748779474
+    },
+    "k": 4638.713790830725,
+    "error": 0.0013904251220525632
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.125,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9991757987982902,
+      "linear_ratio": 0.9987158253566224
+    },
+    "k": 3683.583615957382,
+    "error": 0.0012841746433776002
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9992964591036562,
+      "linear_ratio": 0.9988369120983894
+    },
+    "k": 4462.9480932976385,
+    "error": 0.001163087901610571
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9993089952605497,
+      "linear_ratio": 0.9988590631468739
+    },
+    "k": 4438.739469708041,
+    "error": 0.0011409368531261066
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9993077928016583,
+      "linear_ratio": 0.9988658791590067
+    },
+    "k": 8637.065095757958,
+    "error": 0.0011341208409932912
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 8.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9994012389760735,
+      "linear_ratio": 0.9988826861050253
+    },
+    "k": 29967.46112336052,
+    "error": 0.0011173138949747141
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 0.8,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9992353268738661,
+      "linear_ratio": 0.998883928980924
+    },
+    "k": 12103.837208875822,
+    "error": 0.0011160710190759593
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9993621264052168,
+      "linear_ratio": 0.9988901296446843
+    },
+    "k": 21645.42347338321,
+    "error": 0.001109870355315734
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9993129053786403,
+      "linear_ratio": 0.9989424516510592
+    },
+    "k": 7034.1879066706315,
+    "error": 0.0010575483489407844
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.125,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9993853282370105,
+      "linear_ratio": 0.9990317885238172
+    },
+    "k": 3764.2737344681636,
+    "error": 0.0009682114761827565
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 0.8,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9993197681920593,
+      "linear_ratio": 0.9990341805575175
+    },
+    "k": 11188.167284648756,
+    "error": 0.0009658194424825295
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 0.8,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9993853338654027,
+      "linear_ratio": 0.9991066461988192
+    },
+    "k": 11874.911663384682,
+    "error": 0.0008933538011808295
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.125,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9994686934522874,
+      "linear_ratio": 0.9991629313707789
+    },
+    "k": 3747.095086829236,
+    "error": 0.0008370686292210605
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0004690908591993,
+      "linear_ratio": 1.0007554161354995
+    },
+    "k": 7542.2796736454075,
+    "error": 0.0007554161354994537
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0005401361495976,
+      "linear_ratio": 1.0007490202188398
+    },
+    "k": 4996.937319647123,
+    "error": 0.0007490202188398243
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 0.8,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9994799092009815,
+      "linear_ratio": 0.9992612386695388
+    },
+    "k": 11118.028632145002,
+    "error": 0.0007387613304612461
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.05,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.00050697844433,
+      "linear_ratio": 1.000719310426549
+    },
+    "k": 2646.274958807353,
+    "error": 0.0007193104265490469
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.05,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0005003503398433,
+      "linear_ratio": 1.0007088283324954
+    },
+    "k": 2637.0411342130697,
+    "error": 0.0007088283324954148
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 1.4999999999999998,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.000304925155221,
+      "linear_ratio": 1.0005068581309502
+    },
+    "k": 14923.05012882867,
+    "error": 0.000506858130950194
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.05,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0003297303104124,
+      "linear_ratio": 1.0004632159370122
+    },
+    "k": 2601.8969461260012,
+    "error": 0.00046321593701215136
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0002894939846227,
+      "linear_ratio": 1.0003929337017192
+    },
+    "k": 4796.243638696508,
+    "error": 0.0003929337017192225
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.05,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0002693805221736,
+      "linear_ratio": 1.0003765588701174
+    },
+    "k": 2576.8102360071757,
+    "error": 0.0003765588701174494
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 6.4,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9998477112718024,
+      "linear_ratio": 0.9997345553150602
+    },
+    "k": 10439.473490186178,
+    "error": 0.00026544468493983064
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 6.4,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9998709026201864,
+      "linear_ratio": 0.9997762000871423
+    },
+    "k": 10195.867641965004,
+    "error": 0.00022379991285770284
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0001237106674188,
+      "linear_ratio": 1.0001989777974196
+    },
+    "k": 7679.708854756889,
+    "error": 0.0001989777974196194
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0001103148383401,
+      "linear_ratio": 1.0001917314940851
+    },
+    "k": 20182.91097980556,
+    "error": 0.00019173149408513446
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999238474801748,
+      "linear_ratio": 0.9998699556240742
+    },
+    "k": 9581.1082629888,
+    "error": 0.00013004437592578633
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999253712892903,
+      "linear_ratio": 0.9998701799329361
+    },
+    "k": 20573.815299666076,
+    "error": 0.00012982006706385718
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.999984282243464,
+      "linear_ratio": 0.9999732714773278
+    },
+    "k": 9387.4392742721,
+    "error": 2.6728522672159194e-05
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 25.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000010459200086,
+      "linear_ratio": 1.0000025870524443
+    },
+    "k": 84044.9187709893,
+    "error": 2.5870524442694887e-06
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 25.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000008287100557,
+      "linear_ratio": 1.0000019545977636
+    },
+    "k": 69806.93616817793,
+    "error": 1.954597763642596e-06
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 8.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000007035771372,
+      "linear_ratio": 1.0000015479017828
+    },
+    "k": 45150.89290727995,
+    "error": 1.5479017827502162e-06
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 8.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000006177435492,
+      "linear_ratio": 1.000001346463701
+    },
+    "k": 45604.74536535248,
+    "error": 1.3464637009796832e-06
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 25.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999993419879589,
+      "linear_ratio": 0.9999988973489187
+    },
+    "k": 22912.172449169473,
+    "error": 1.1026510813305634e-06
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 8.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999993641591342,
+      "linear_ratio": 0.999998933887538
+    },
+    "k": 22750.916617670526,
+    "error": 1.0661124619781859e-06
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999995440004579,
+      "linear_ratio": 0.999999249825797
+    },
+    "k": 19522.03985597663,
+    "error": 7.501742029791814e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 19.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000003013114909,
+      "linear_ratio": 1.0000006682757858
+    },
+    "k": 42407.57458399909,
+    "error": 6.682757858200716e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 6.4,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999996379045389,
+      "linear_ratio": 0.9999994344581903
+    },
+    "k": 7829.9762249927335,
+    "error": 5.655418097161302e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 19.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000002589750427,
+      "linear_ratio": 1.0000005600825626
+    },
+    "k": 38578.39337006492,
+    "error": 5.6008256255069e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 5.999999999999999,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000002444271494,
+      "linear_ratio": 1.0000005061923811
+    },
+    "k": 30203.34674141561,
+    "error": 5.061923811222613e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999996876373327,
+      "linear_ratio": 0.999999513285622
+    },
+    "k": 7655.131692991084,
+    "error": 4.867143780229455e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 1.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999997294713873,
+      "linear_ratio": 0.9999995608700248
+    },
+    "k": 4346.686293327794,
+    "error": 4.3912997516049046e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 5.999999999999999,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000002152022047,
+      "linear_ratio": 1.0000004384583059
+    },
+    "k": 28798.84636146736,
+    "error": 4.384583058847369e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.999999731388175,
+      "linear_ratio": 0.9999996012171345
+    },
+    "k": 6511.528024432233,
+    "error": 3.9878286550720787e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000002719206964,
+      "linear_ratio": 1.0000003925306344
+    },
+    "k": 5345.398819607,
+    "error": 3.925306344410018e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000002682817701,
+      "linear_ratio": 1.0000003849887393
+    },
+    "k": 5271.705298793962,
+    "error": 3.8498873933257016e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 1.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999997694962813,
+      "linear_ratio": 0.9999996205242071
+    },
+    "k": 4512.994482271315,
+    "error": 3.794757928998749e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999997693642267,
+      "linear_ratio": 0.9999996272348176
+    },
+    "k": 4225.2512067164125,
+    "error": 3.7276518238815726e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 25.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999998185497995,
+      "linear_ratio": 0.999999661983337
+    },
+    "k": 30561.898066095688,
+    "error": 3.3801666299293487e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.125,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999997907521538,
+      "linear_ratio": 0.9999996766061537
+    },
+    "k": 3620.6845349235905,
+    "error": 3.233938462576802e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 6.4,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999998089534382,
+      "linear_ratio": 0.9999996830348554
+    },
+    "k": 9160.44173654082,
+    "error": 3.169651445755761e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999998065638964,
+      "linear_ratio": 0.9999996837016862
+    },
+    "k": 4348.740561503588,
+    "error": 3.1629831376278617e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 1.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.999999814786345,
+      "linear_ratio": 0.9999996908776305
+    },
+    "k": 4673.07216372174,
+    "error": 3.0912236947955307e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 1.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999998152016039,
+      "linear_ratio": 0.9999996920983445
+    },
+    "k": 4642.587233697466,
+    "error": 3.07901655505205e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 19.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999998115258062,
+      "linear_ratio": 0.9999996946878308
+    },
+    "k": 15744.136991505042,
+    "error": 3.053121692131455e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.125,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999998174853356,
+      "linear_ratio": 0.9999997156268359
+    },
+    "k": 3686.621444619667,
+    "error": 2.8437316412777136e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 5.999999999999999,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999998248150235,
+      "linear_ratio": 0.9999997158826404
+    },
+    "k": 15650.23355086955,
+    "error": 2.841173596390689e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999998442048873,
+      "linear_ratio": 0.9999997424408281
+    },
+    "k": 4466.089464441928,
+    "error": 2.575591718789738e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999998469809643,
+      "linear_ratio": 0.9999997473460789
+    },
+    "k": 4441.808094056927,
+    "error": 2.5265392111784024e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.999999846714673,
+      "linear_ratio": 0.9999997488554231
+    },
+    "k": 8643.04653128848,
+    "error": 2.5114457691266523e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 8.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999998674077889,
+      "linear_ratio": 0.9999997525772161
+    },
+    "k": 29985.41131073272,
+    "error": 2.474227839277532e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 0.8,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.999999830667512,
+      "linear_ratio": 0.9999997528524595
+    },
+    "k": 12113.097711743892,
+    "error": 2.471475405441126e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999998587465254,
+      "linear_ratio": 0.9999997542255314
+    },
+    "k": 21659.236260514295,
+    "error": 2.4577446855467144e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999998478468255,
+      "linear_ratio": 0.9999997658119659
+    },
+    "k": 7039.023302000795,
+    "error": 2.3418803407615485e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.125,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999998638844318,
+      "linear_ratio": 0.9999997855950727
+    },
+    "k": 3766.5884123788355,
+    "error": 2.1440492725677274e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 0.8,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999998493665531,
+      "linear_ratio": 0.9999997861248032
+    },
+    "k": 11195.781350659,
+    "error": 2.1387519677507072e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 0.8,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999998638856967,
+      "linear_ratio": 0.9999998021719052
+    },
+    "k": 11882.21363715722,
+    "error": 1.9782809479451657e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.125,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999998823451812,
+      "linear_ratio": 0.9999998146359047
+    },
+    "k": 3749.0865341699605,
+    "error": 1.8536409529534836e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000001038774875,
+      "linear_ratio": 1.0000001672825816
+    },
+    "k": 7538.74401840311,
+    "error": 1.6728258156462061e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 1.4999999999999998,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999998938984095,
+      "linear_ratio": 0.9999998330060328
+    },
+    "k": 13409.288315143853,
+    "error": 1.6699396720998294e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000001196100543,
+      "linear_ratio": 1.0000001658662339
+    },
+    "k": 4994.2403433276795,
+    "error": 1.658662338588357e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 0.8,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999998848288735,
+      "linear_ratio": 0.9999998364055375
+    },
+    "k": 11123.812779377748,
+    "error": 1.6359446253222387e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.05,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000001122675126,
+      "linear_ratio": 1.0000001592872303
+    },
+    "k": 2644.9343075343677,
+    "error": 1.5928723029468017e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.05,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.000000110799758,
+      "linear_ratio": 1.0000001569660328
+    },
+    "k": 2635.7226174327393,
+    "error": 1.5696603283821275e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 1.4999999999999998,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000840762875,
+      "linear_ratio": 1.000000146385061
+    },
+    "k": 16538.67991003697,
+    "error": 1.463850609617623e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.05,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.00000007301689,
+      "linear_ratio": 1.0000001025765182
+    },
+    "k": 2601.0394979994535,
+    "error": 1.0257651816836244e-07
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 1.4999999999999998,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000578648718,
+      "linear_ratio": 1.000000099268178
+    },
+    "k": 16007.893995467644,
+    "error": 9.926817789995823e-08
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.000000064106784,
+      "linear_ratio": 1.000000087012916
+    },
+    "k": 4794.855860051191,
+    "error": 8.70129159835642e-08
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.05,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000596527756,
+      "linear_ratio": 1.000000083386807
+    },
+    "k": 2576.1164375898925,
+    "error": 8.338680701491796e-08
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 0.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000550969128,
+      "linear_ratio": 1.0000000796030897
+    },
+    "k": 9568.668944565074,
+    "error": 7.960308967547292e-08
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 0.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000475533697,
+      "linear_ratio": 1.0000000673062548
+    },
+    "k": 9117.082472191581,
+    "error": 6.730625479178798e-08
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 0.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000421504287,
+      "linear_ratio": 1.0000000604529635
+    },
+    "k": 9448.842899079493,
+    "error": 6.045296352397145e-08
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 6.4,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999662765474,
+      "linear_ratio": 0.999999941218819
+    },
+    "k": 10441.063188144242,
+    "error": 5.8781181033751295e-08
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 6.4,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999714121187,
+      "linear_ratio": 0.9999999504407804
+    },
+    "k": 10197.183747950063,
+    "error": 4.9559219617023587e-08
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000273950216,
+      "linear_ratio": 1.0000000440624979
+    },
+    "k": 7678.759044074057,
+    "error": 4.406249787258787e-08
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000244285836,
+      "linear_ratio": 1.0000000424578313
+    },
+    "k": 20180.685336127553,
+    "error": 4.245783125078617e-08
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 0.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000259147193,
+      "linear_ratio": 1.0000000362588002
+    },
+    "k": 8946.719548271763,
+    "error": 3.6258800184540974e-08
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.999999983136447,
+      "linear_ratio": 0.9999999712023941
+    },
+    "k": 9581.837754795224,
+    "error": 2.879760585550173e-08
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999834738853,
+      "linear_ratio": 0.9999999712520651
+    },
+    "k": 20575.35047478166,
+    "error": 2.874793492146921e-08
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 5.999999999999999,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000157024007,
+      "linear_ratio": 1.0000000284354005
+    },
+    "k": 20609.90022003165,
+    "error": 2.843540047869908e-08
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 19.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999874518739,
+      "linear_ratio": 0.9999999772768363
+    },
+    "k": 21222.990263690604,
+    "error": 2.272316368401306e-08
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 1.4999999999999998,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000044653246,
+      "linear_ratio": 1.0000000074224313
+    },
+    "k": 14918.501145509843,
+    "error": 7.422431336223667e-09
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.99999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.999999996519443,
+      "linear_ratio": 0.9999999940812071
+    },
+    "k": 9387.586791715159,
+    "error": 5.9187929002391115e-09
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 19.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000001201437,
+      "linear_ratio": 1.000000000266465
+    },
+    "k": 42407.559134251984,
+    "error": 2.6646507222949367e-10
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 19.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000001032625,
+      "linear_ratio": 1.0000000002233245
+    },
+    "k": 38578.38124182207,
+    "error": 2.233244700278192e-10
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 5.999999999999999,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000974616,
+      "linear_ratio": 1.0000000002018368
+    },
+    "k": 30203.339604493143,
+    "error": 2.0183676952001406e-10
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 5.999999999999999,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000858091,
+      "linear_ratio": 1.0000000001748288
+    },
+    "k": 28798.841127407177,
+    "error": 1.7482881808916773e-10
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 19.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999248491,
+      "linear_ratio": 0.999999999878262
+    },
+    "k": 15744.140833731148,
+    "error": 1.2173795305159274e-10
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 5.999999999999999,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.999999999930148,
+      "linear_ratio": 0.9999999998867127
+    },
+    "k": 15650.23628847855,
+    "error": 1.1328726845505344e-10
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 1.4999999999999998,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999576938,
+      "linear_ratio": 0.9999999999334142
+    },
+    "k": 13409.289522867224,
+    "error": 6.658584794649869e-11
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 25.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000260922,
+      "linear_ratio": 1.000000000064538
+    },
+    "k": 84044.79774134525,
+    "error": 6.453793055527512e-11
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 1.4999999999999998,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000335245,
+      "linear_ratio": 1.0000000000583689
+    },
+    "k": 16538.680282535275,
+    "error": 5.836886529664298e-11
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 25.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000206732,
+      "linear_ratio": 1.0000000000487606
+    },
+    "k": 69806.86247562717,
+    "error": 4.8760551152327025e-11
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 1.4999999999999998,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000230729,
+      "linear_ratio": 1.0000000000395821
+    },
+    "k": 16007.89488079911,
+    "error": 3.958211536314593e-11
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 8.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000175515,
+      "linear_ratio": 1.0000000000386142
+    },
+    "k": 45150.85558498019,
+    "error": 3.861422293027772e-11
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 8.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000154106,
+      "linear_ratio": 1.0000000000335894
+    },
+    "k": 45604.71714705544,
+    "error": 3.358935352082426e-11
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 0.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.000000000021969,
+      "linear_ratio": 1.0000000000317404
+    },
+    "k": 9568.669150969406,
+    "error": 3.1740388095613525e-11
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 25.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999835858,
+      "linear_ratio": 0.9999999999724936
+    },
+    "k": 22912.18939568312,
+    "error": 2.7506441568903028e-11
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 0.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000189613,
+      "linear_ratio": 1.0000000000268372
+    },
+    "k": 9117.081955062507,
+    "error": 2.6837199129658984e-11
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 8.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999841386,
+      "linear_ratio": 0.9999999999734048
+    },
+    "k": 22750.93212823113,
+    "error": 2.65951705102907e-11
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 0.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000168072,
+      "linear_ratio": 1.0000000000241045
+    },
+    "k": 9448.843277403952,
+    "error": 2.4104496176846624e-11
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999886248,
+      "linear_ratio": 0.9999999999812862
+    },
+    "k": 19522.048740923205,
+    "error": 1.8713808280779176e-11
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 0.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000103333,
+      "linear_ratio": 1.0000000000144578
+    },
+    "k": 8946.71923363213,
+    "error": 1.4457768315878639e-11
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 6.4,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999909678,
+      "linear_ratio": 0.9999999999858927
+    },
+    "k": 7829.97942662992,
+    "error": 1.4107270907004477e-11
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999922081,
+      "linear_ratio": 0.9999999999878586
+    },
+    "k": 7655.133932046193,
+    "error": 1.2141398997300712e-11
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 5.999999999999999,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000062617,
+      "linear_ratio": 1.0000000000113387
+    },
+    "k": 20609.89949302429,
+    "error": 1.1338707750496724e-11
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 1.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.999999999993252,
+      "linear_ratio": 0.9999999999890457
+    },
+    "k": 4346.6875020961725,
+    "error": 1.0954348539371495e-11
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999932998,
+      "linear_ratio": 0.9999999999900521
+    },
+    "k": 6511.529685133298,
+    "error": 9.94793136754879e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000067837,
+      "linear_ratio": 1.000000000009792
+    },
+    "k": 5345.395153852248,
+    "error": 9.791945032588956e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000066926,
+      "linear_ratio": 1.000000000009604
+    },
+    "k": 5271.701626400693,
+    "error": 9.604095296822379e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 1.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999942505,
+      "linear_ratio": 0.9999999999905338
+    },
+    "k": 4512.995525712801,
+    "error": 9.466205597163935e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999942469,
+      "linear_ratio": 0.9999999999907011
+    },
+    "k": 4225.252095396613,
+    "error": 9.298894987352924e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 19.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999949971,
+      "linear_ratio": 0.9999999999909399
+    },
+    "k": 21222.99206983964,
+    "error": 9.060086014756052e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 25.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.999999999995474,
+      "linear_ratio": 0.9999999999915681
+    },
+    "k": 30561.907037987923,
+    "error": 8.431921827423139e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.125,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999947806,
+      "linear_ratio": 0.9999999999919327
+    },
+    "k": 3620.6851246151855,
+    "error": 8.067324586136237e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 6.4,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999952345,
+      "linear_ratio": 0.9999999999920931
+    },
+    "k": 9160.4436155629,
+    "error": 7.906897359077902e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999951749,
+      "linear_ratio": 0.9999999999921099
+    },
+    "k": 4348.741311438602,
+    "error": 7.890132991406063e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 1.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.99999999999538,
+      "linear_ratio": 0.999999999992289
+    },
+    "k": 4673.073008519545,
+    "error": 7.711054017534025e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 1.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999953904,
+      "linear_ratio": 0.9999999999923195
+    },
+    "k": 4642.5880383939975,
+    "error": 7.680522884356833e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.125,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999954474,
+      "linear_ratio": 0.999999999992906
+    },
+    "k": 3686.621948780369,
+    "error": 7.093992060447363e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999961138,
+      "linear_ratio": 0.9999999999935751
+    },
+    "k": 4466.090058795131,
+    "error": 6.424860643505781e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999961834,
+      "linear_ratio": 0.9999999999936976
+    },
+    "k": 4441.8087048296475,
+    "error": 6.302403043889626e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999961764,
+      "linear_ratio": 0.9999999999937349
+    },
+    "k": 8643.047660382153,
+    "error": 6.265099550262221e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 8.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999966928,
+      "linear_ratio": 0.999999999993828
+    },
+    "k": 29985.41593922015,
+    "error": 6.17195183849617e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 0.8,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999957762,
+      "linear_ratio": 0.999999999993835
+    },
+    "k": 12113.099684235225,
+    "error": 6.164957433441032e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999964765,
+      "linear_ratio": 0.9999999999938692
+    },
+    "k": 21659.239217068018,
+    "error": 6.130762564282577e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999962048,
+      "linear_ratio": 0.9999999999941579
+    },
+    "k": 7039.024278454772,
+    "error": 5.842104577880036e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.125,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999966048,
+      "linear_ratio": 0.9999999999946518
+    },
+    "k": 3766.5886723728445,
+    "error": 5.348166354224304e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 0.8,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999962425,
+      "linear_ratio": 0.9999999999946647
+    },
+    "k": 11195.783284574502,
+    "error": 5.335287767138652e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 0.8,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999966049,
+      "linear_ratio": 0.9999999999950648
+    },
+    "k": 11882.215212339841,
+    "error": 4.935163389063746e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.125,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999970653,
+      "linear_ratio": 0.9999999999953759
+    },
+    "k": 3749.086714929229,
+    "error": 4.624078897563777e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000025917,
+      "linear_ratio": 1.0000000000041733
+    },
+    "k": 7538.742407645607,
+    "error": 4.1733283495659634e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.000000000002984,
+      "linear_ratio": 1.0000000000041376
+    },
+    "k": 4994.239703463405,
+    "error": 4.137579168173033e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 0.8,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999971274,
+      "linear_ratio": 0.9999999999959188
+    },
+    "k": 11123.814410991052,
+    "error": 4.0811798385220754e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.05,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000028009,
+      "linear_ratio": 1.0000000000039733
+    },
+    "k": 2644.9337738921604,
+    "error": 3.97326616052851e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.05,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000027645,
+      "linear_ratio": 1.0000000000039155
+    },
+    "k": 2635.722082960719,
+    "error": 3.915534563248002e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 1.4999999999999998,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.000000000001781,
+      "linear_ratio": 1.0000000000029599
+    },
+    "k": 14918.500842208052,
+    "error": 2.9598545836506673e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.05,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000018217,
+      "linear_ratio": 1.0000000000025588
+    },
+    "k": 2601.0393425935563,
+    "error": 2.5588420271560608e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000015996,
+      "linear_ratio": 1.000000000002171
+    },
+    "k": 4794.855510804347,
+    "error": 2.170930102352031e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.05,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000014886,
+      "linear_ratio": 1.00000000000208
+    },
+    "k": 2576.116318511176,
+    "error": 2.0798918143327683e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 6.4,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999991593,
+      "linear_ratio": 0.9999999999985342
+    },
+    "k": 10441.063478016893,
+    "error": 1.4658274594125942e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 6.4,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999992876,
+      "linear_ratio": 0.9999999999987643
+    },
+    "k": 10197.18371701253,
+    "error": 1.2356782264077992e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000006837,
+      "linear_ratio": 1.0000000000010996
+    },
+    "k": 7678.7580671945325,
+    "error": 1.099564883588755e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000006102,
+      "linear_ratio": 1.0000000000010596
+    },
+    "k": 20180.685766270733,
+    "error": 1.0595968547022494e-12
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999995796,
+      "linear_ratio": 0.9999999999992819
+    },
+    "k": 9581.837639234247,
+    "error": 7.180922523275513e-13
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999995882,
+      "linear_ratio": 0.999999999999283
+    },
+    "k": 20575.350847227797,
+    "error": 7.169820293029261e-13
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.9999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999999135,
+      "linear_ratio": 0.9999999999998527
+    },
+    "k": 9387.58680751044,
+    "error": 1.4732659536775827e-13
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 25.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000004,
+      "linear_ratio": 1.0000000000000009
+    },
+    "k": 22912.208090987544,
+    "error": 8.881784197001252e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 25.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0000000000000007
+    },
+    "k": 69806.70403949197,
+    "error": 6.661338147750939e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 8.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0000000000000007
+    },
+    "k": 45604.71667179254,
+    "error": 6.661338147750939e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 6.4,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000007,
+      "linear_ratio": 1.0000000000000004
+    },
+    "k": 9160.444904551647,
+    "error": 6.661338147750939e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000007,
+      "linear_ratio": 1.0000000000000004
+    },
+    "k": 7039.023333009297,
+    "error": 6.661338147750939e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999999998,
+      "linear_ratio": 0.9999999999999994
+    },
+    "k": 5271.679046826249,
+    "error": 5.551115123125783e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000004,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 4441.808015730864,
+    "error": 4.440892098500626e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 8.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000004,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 22750.94257038807,
+    "error": 4.440892098500626e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 19.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000004,
+      "linear_ratio": 1.0000000000000004
+    },
+    "k": 38578.35981912543,
+    "error": 4.440892098500626e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000004,
+      "linear_ratio": 1.0000000000000004
+    },
+    "k": 19522.048568439208,
+    "error": 4.440892098500626e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 19.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0000000000000004
+    },
+    "k": 15744.149592114292,
+    "error": 4.440892098500626e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 6.4,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000004,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 7829.983090684974,
+    "error": 4.440892098500626e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 25.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000004,
+      "linear_ratio": 1.0000000000000004
+    },
+    "k": 30561.941291195046,
+    "error": 4.440892098500626e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000004,
+      "linear_ratio": 1.0000000000000004
+    },
+    "k": 21659.238185659244,
+    "error": 4.440892098500626e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 8.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0000000000000004
+    },
+    "k": 29985.422458345798,
+    "error": 4.440892098500626e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 6.4,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0000000000000004
+    },
+    "k": 10197.180492123685,
+    "error": 4.440892098500626e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000004,
+      "linear_ratio": 1.0000000000000004
+    },
+    "k": 7678.750402261315,
+    "error": 4.440892098500626e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000004,
+      "linear_ratio": 1.0
+    },
+    "k": 20180.694996724513,
+    "error": 4.440892098500626e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0000000000000004
+    },
+    "k": 20575.351171117192,
+    "error": 4.440892098500626e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.05,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0,
+      "linear_ratio": 0.9999999999999997
+    },
+    "k": 2601.0396876366576,
+    "error": 3.3306690738754696e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 5.999999999999999,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999999997,
+      "linear_ratio": 1.0
+    },
+    "k": 15650.236257684688,
+    "error": 3.3306690738754696e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 0.9999999999999997
+    },
+    "k": 7655.132411165115,
+    "error": 3.3306690738754696e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 0.9999999999999997
+    },
+    "k": 5345.373032816208,
+    "error": 3.3306690738754696e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 0.9999999999999997
+    },
+    "k": 4994.239278356787,
+    "error": 3.3306690738754696e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 1.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 4346.687830702361,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 4225.251237372388,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 1.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 4512.995557435699,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.125,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0
+    },
+    "k": 3620.6834455082003,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 1.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 4673.07280121714,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 1.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 4642.587505882207,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.125,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0
+    },
+    "k": 3686.620261921205,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 0.9999999999999999
+    },
+    "k": 4466.089044413233,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.125,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 3766.5861455777076,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.125,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 3749.084111716574,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.05,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0,
+      "linear_ratio": 0.9999999999999998
+    },
+    "k": 2644.9314069440825,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.05,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 2635.7196586953414,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.05,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 0.9999999999999998
+    },
+    "k": 2576.116664360444,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 25.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999999998,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 84044.46650126245,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 8.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 45150.80003250913,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 5.999999999999999,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999999999,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 30203.34202499374,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 0.9999999999999999
+    },
+    "k": 6511.528801705326,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 1.4999999999999998,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 13409.287377829427,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 1.4999999999999998,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 16538.697903961405,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 0.8,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999999998,
+      "linear_ratio": 0.9999999999999998
+    },
+    "k": 12113.098897886477,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 8643.04570282683,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 0.8,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 0.9999999999999998
+    },
+    "k": 11195.785759598471,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 1.4999999999999998,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 16007.912990269917,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 0.8,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 0.9999999999999998
+    },
+    "k": 11123.817916067617,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 0.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 9117.08111750443,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 7538.734131372259,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 0.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 9448.851040971022,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 0.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 0.9999999999999998
+    },
+    "k": 4794.85509214708,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 5.999999999999999,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999999998,
+      "linear_ratio": 0.9999999999999999
+    },
+    "k": 20609.89545541855,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 6.4,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0
+    },
+    "k": 10441.06285480311,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 19.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 21223.007464210503,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0
+    },
+    "k": 9581.834867491887,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 2.0,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0000000000000002,
+      "linear_ratio": 1.0000000000000002
+    },
+    "k": 9387.586638032943,
+    "error": 2.220446049250313e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.05,
+      "half_length": 0.5,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0,
+      "linear_ratio": 0.9999999999999999
+    },
+    "k": 4348.740398830097,
+    "error": 1.1102230246251565e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 0.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 0.3333333333333333
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999999999,
+      "linear_ratio": 1.0
+    },
+    "k": 8946.718404796724,
+    "error": 1.1102230246251565e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 1.4999999999999998,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 0.9999999999999999,
+      "linear_ratio": 1.0
+    },
+    "k": 14918.498474198042,
+    "error": 1.1102230246251565e-16
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 19.2,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0,
+      "linear_ratio": 1.0
+    },
+    "k": 42407.532355208976,
+    "error": 0.0
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 5.999999999999999,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 10.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0,
+      "linear_ratio": 1.0
+    },
+    "k": 28798.850730852308,
+    "error": 0.0
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "cyl_long_semi",
+      "thickness": 1,
+      "depth": 0.8,
+      "half_length": 0.8,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999,
+      "inside_radius": 1.0
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0,
+      "linear_ratio": 1.0
+    },
+    "k": 11882.214791070614,
+    "error": 0.0
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "family": "plate_semi",
+      "thickness": 1,
+      "depth": 0.6,
+      "half_length": 0.6,
+      "yield_strength": 40000,
+      "toughness": 80000,
+      "stress_points": [
+        [
+          0,
+          10000
+        ],
+        [
+          1,
+          10000
+        ]
+      ],
+      "crack_front_angle": 89.999
+    },
+    "status": "evaluated",
+    "identity": {
+      "uniform_ratio": 1.0,
+      "linear_ratio": 1.0
+    },
+    "k": 9568.676484165524,
+    "error": 0.0
+  }
+]

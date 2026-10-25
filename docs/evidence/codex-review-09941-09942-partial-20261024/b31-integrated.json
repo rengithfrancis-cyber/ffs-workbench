@@ -1,0 +1,397 @@
+{
+  "request": {
+    "example_id": "sample-9-5",
+    "inputs": {
+      "unit_system": "US",
+      "inside_radius": 60,
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 1.6,
+      "pressure": 275,
+      "primary_stress": [
+        16500,
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual_stress": 29520,
+      "yield_strength": 38000,
+      "toughness": 53523.1,
+      "temperature": 50
+    },
+    "coefficients": {
+      "mode": "table_9b"
+    },
+    "fad": {
+      "interaction_mode": "table_9_3"
+    },
+    "remaining_life": {
+      "mechanism": "fatigue",
+      "growth": {
+        "preset": "custom",
+        "target_cycles": 100000000,
+        "required_cycles": 100,
+        "min_load_factor": 0.6,
+        "annex_law": {
+          "law": "b31_12_hydrogen"
+        }
+      },
+      "data_basis": "probe",
+      "environment": "Hydrogen gas at 1000psi"
+    }
+  },
+  "remaining_life": {
+    "workflow_version": "1.1.0",
+    "mechanism": "fatigue",
+    "mechanism_name": "Fatigue",
+    "clauses": "9F.5.1.1, 9F.5.2",
+    "guidance_9511": [
+      "(a)\u2013(d) Growth depends on the mechanism, the environment and the loading; threshold values may be exceeded elsewhere in the structure.",
+      "(e) Growth is integrated numerically over a repeated block of representative service loading (rainflow counting for complex histories).",
+      "(f) Errors come from initial-flaw sizing, material variability and simplification of the load spectrum; estimates still guide inspection intervals.",
+      "(g) Subcritical growth is analysed by an engineer knowledgeable in cracks, environment, design and loading, with Level 3 procedures.",
+      "(h) Where growth data are minimal, periodic NDE monitoring of the growth is recommended and its data used in the assessment."
+    ],
+    "alternative_9513": "9.5.1.3 permits the ASME VIII-3 Article KD-4 / Appendix D methodology with the KD-412 design margin and the mean-stress correction f(R_K) as an alternative for growing fatigue cracks; those documents are not part of the supplied standard and the alternative is not implemented here.",
+    "cyclic": true,
+    "law": {
+      "kind": "cyclic",
+      "law": "b31_12_hydrogen",
+      "c": null,
+      "n": null,
+      "walker_m": 0.0,
+      "annex_law": {
+        "law": "b31_12_hydrogen",
+        "c": null,
+        "n": null,
+        "threshold": null,
+        "modulus_ratio": 1.0,
+        "walker_m": 0.0,
+        "c1": null,
+        "n1": null,
+        "c2": null,
+        "n2": null,
+        "c3": null,
+        "n3": null,
+        "transition_1": null,
+        "transition_2": null,
+        "forman_m": 0.0,
+        "p": 0.0,
+        "q": 0.0,
+        "k_ic": null,
+        "closure_f": 0.0,
+        "collipriest_a": 1.0,
+        "crude": "sweet",
+        "h2s_ppm": null
+      },
+      "threshold_mode": "barsom",
+      "threshold": 0.0,
+      "preset": "custom",
+      "rate_unit": "in/cycle",
+      "k_unit": "ksi\u221ain"
+    },
+    "time_law": null,
+    "cycle_period_hours": null,
+    "loading": {
+      "steps": [
+        {
+          "cycles": 1.0,
+          "min_factor": 0.6,
+          "max_factor": 1.0
+        }
+      ],
+      "source": ""
+    },
+    "target": 100000000.0,
+    "life_unit": "cycles",
+    "length_unit": "in",
+    "k_unit": "ksi\u221ain",
+    "initial": {
+      "a": 0.2,
+      "c": 1.6
+    },
+    "final": {
+      "a": 0.22586299608971364,
+      "c": 1.6001931349115657
+    },
+    "stop": "fad_outside_envelope",
+    "history": [
+      {
+        "cycles": 0.0,
+        "a": 0.2,
+        "c": 1.6,
+        "lr": 0.44545227615913224,
+        "fad_status": "within_envelope",
+        "kr_base": 0.8893886035488391,
+        "kr_edge": 0.2963180946545591,
+        "delta_k_base": 6.245256469172248,
+        "r_base": 0.8542984122011864,
+        "delta_k_edge": 2.1704332369176558,
+        "r_edge": 0.8542984122011864
+      },
+      {
+        "cycles": 4656.030836619846,
+        "a": 0.20203757978449455,
+        "c": 1.6000145750586787,
+        "lr": 0.44704861258684336,
+        "fad_status": "within_envelope",
+        "kr_base": 0.8959628694334287,
+        "kr_edge": 0.29996639277800724,
+        "delta_k_base": 6.288210930683343,
+        "r_base": 0.8542984122011864,
+        "delta_k_edge": 2.1962895188258917,
+        "r_edge": 0.8542984122011865
+      },
+      {
+        "cycles": 9186.020485303703,
+        "a": 0.2040958574812352,
+        "c": 1.6000293911760963,
+        "lr": 0.44708109327064066,
+        "fad_status": "within_envelope",
+        "kr_base": 0.902256369282284,
+        "kr_edge": 0.30356627783290496,
+        "delta_k_base": 6.331383613797514,
+        "r_base": 0.8542984122011865,
+        "delta_k_edge": 2.222516525100501,
+        "r_edge": 0.8542984122011865
+      },
+      {
+        "cycles": 13593.644886851685,
+        "a": 0.20617503780684893,
+        "c": 1.6000444576745194,
+        "lr": 0.44711361023261365,
+        "fad_status": "within_envelope",
+        "kr_base": 0.9085819554426022,
+        "kr_edge": 0.3072184235112251,
+        "delta_k_base": 6.374771357711719,
+        "r_base": 0.8542984122011865,
+        "delta_k_edge": 2.249119953105946,
+        "r_edge": 0.8542984122011864
+      },
+      {
+        "cycles": 17882.486781497788,
+        "a": 0.20827532735139637,
+        "c": 1.6000597843768578,
+        "lr": 0.4471461652794391,
+        "fad_status": "within_envelope",
+        "kr_base": 0.9149391039145697,
+        "kr_edge": 0.3109236561734751,
+        "delta_k_base": 6.418370822881035,
+        "r_base": 0.8542984122011864,
+        "delta_k_edge": 2.2761055865296096,
+        "r_edge": 0.8542984122011864
+      },
+      {
+        "cycles": 22056.0373728579,
+        "a": 0.21039693459280476,
+        "c": 1.6000753816364865,
+        "lr": 0.44717876024467085,
+        "fad_status": "within_envelope",
+        "kr_base": 0.921327261139638,
+        "kr_edge": 0.31468281568000794,
+        "delta_k_base": 6.462178485734481,
+        "r_base": 0.8542984122011865,
+        "delta_k_edge": 2.303479296528483,
+        "r_edge": 0.8542984122011864
+      },
+      {
+        "cycles": 26117.69800290908,
+        "a": 0.21254006991133648,
+        "c": 1.6000912603690904,
+        "lr": 0.4472113969886532,
+        "fad_status": "within_envelope",
+        "kr_base": 0.9277458431188272,
+        "kr_edge": 0.3184967556152837,
+        "delta_k_base": 6.506190633274523,
+        "r_base": 0.8542984122011865,
+        "delta_k_edge": 2.3312470428827257,
+        "r_edge": 0.8542984122011865
+      },
+      {
+        "cycles": 30070.78183570651,
+        "a": 0.21470494560408895,
+        "c": 1.600107432086681,
+        "lr": 0.44724407739843,
+        "fad_status": "within_envelope",
+        "kr_base": 0.9341942345127842,
+        "kr_edge": 0.32236634351586924,
+        "delta_k_base": 6.550403357559418,
+        "r_base": 0.8542984122011864,
+        "delta_k_edge": 2.3594148751556157,
+        "r_edge": 0.8542984122011865
+      },
+      {
+        "cycles": 33918.51554762434,
+        "a": 0.2168917758995202,
+        "c": 1.6001239089339514,
+        "lr": 0.44727680338764797,
+        "fad_status": "within_envelope",
+        "kr_base": 0.9406717877234768,
+        "kr_edge": 0.32629246110222554,
+        "delta_k_base": 6.594812550066838,
+        "r_base": 0.8542984122011864,
+        "delta_k_edge": 2.3879889338593325,
+        "r_edge": 0.8542984122011865
+      },
+      {
+        "cycles": 37664.041021991245,
+        "a": 0.21910077697199445,
+        "c": 1.6001407037271442,
+        "lr": 0.4473095768964568,
+        "fad_status": "within_envelope",
+        "kr_base": 0.947177821957454,
+        "kr_edge": 0.33027600451432426,
+        "delta_k_base": 6.639413895937482,
+        "r_base": 0.8542984122011865,
+        "delta_k_edge": 2.416975451625996,
+        "r_edge": 0.8542984122011865
+      },
+      {
+        "cycles": 41310.4170460768,
+        "a": 0.22133216695634206,
+        "c": 1.6001578299956245,
+        "lr": 0.44734239989140523,
+        "fad_status": "within_envelope",
+        "kr_base": 0.953711622270687,
+        "kr_edge": 0.33431788455114014,
+        "delta_k_base": 6.6842028680978505,
+        "r_base": 0.8542984122011863,
+        "delta_k_edge": 2.4463807543833043,
+        "r_edge": 0.8542984122011865
+      },
+      {
+        "cycles": 44860.62100846993,
+        "a": 0.22358616596242673,
+        "c": 1.600175302026365,
+        "lr": 0.4473752743653335,
+        "fad_status": "within_envelope",
+        "kr_base": 0.9602724385949012,
+        "kr_edge": 0.33841902691405334,
+        "delta_k_base": 6.729174721260617,
+        "r_base": 0.8542984122011864,
+        "delta_k_edge": 2.4762112625340595,
+        "r_edge": 0.8542984122011864
+      },
+      {
+        "cycles": 48317.550594979635,
+        "a": 0.22586299608971364,
+        "c": 1.6001931349115657,
+        "lr": 0.4474082023372632,
+        "fad_status": "within_envelope",
+        "kr_base": 0.9668594847454739,
+        "kr_edge": 0.3425803724542028,
+        "delta_k_base": 6.774324485802004,
+        "r_base": 0.8542984122011864,
+        "delta_k_edge": 2.50647349213883,
+        "r_edge": 0.8542984122011864
+      }
+    ],
+    "steps": {
+      "step_1": {
+        "status": "within_envelope",
+        "note": "This assessment's FAD at the initial size; record the Level 3 method (9.4.4), which 9.5.1.2 STEP 1 requires. Remedial measures to prevent further growth (9.6): not recorded."
+      },
+      "step_2": {
+        "mechanism": "Fatigue",
+        "clauses": "9F.5.1.1, 9F.5.2",
+        "data_basis": "probe",
+        "environment": "Hydrogen gas at 1000psi",
+        "note": "Selection of the model, data and test conditions is the engineer's responsibility (9.5.1.1(b), 9.5.1.2 STEP 2)."
+      },
+      "step_3": {
+        "future_conditions": "not recorded",
+        "loading": "Primary loading cycles by the factors of the load block; residual and secondary stresses are constant."
+      },
+      "step_4": {
+        "note": "Depth grows with the deepest-point rate and length with the surface-point rate (Heun integration, adaptive blocks)."
+      },
+      "step_5": {
+        "stop": "fad_outside_envelope",
+        "basis": "Assessment point at full load leaves the FAD (9.5.1.2 STEP 5).",
+        "final_fad": "within_envelope"
+      },
+      "step_6": {
+        "status": "limiting_size_reached",
+        "life": 48317.550594979635,
+        "life_unit": "cycles",
+        "life_years": null,
+        "comparison": {
+          "required": 100.0,
+          "margin": 1.0,
+          "required_with_margin": 100.0,
+          "criterion": "numerically_met"
+        },
+        "monitoring": "not recorded",
+        "conditions": [
+          {
+            "id": "monitored",
+            "statement": "Crack growth is monitored on-stream or during shutdowns by a validated technique (STEP 6(2)).",
+            "status": "not_declared"
+          },
+          {
+            "id": "observed_rate_below",
+            "statement": "The observed growth rate is below the rate used in this prediction (STEP 6(3)).",
+            "status": "not_declared"
+          },
+          {
+            "id": "upsets_avoidable",
+            "statement": "Upset conditions in loading or environmental severity are avoidable (STEP 6(4)).",
+            "status": "not_declared"
+          },
+          {
+            "id": "lbb_if_through_wall",
+            "statement": "If the limiting flaw is through-wall, an acceptable leak-before-break case is satisfied (STEP 6(5), 9.5.2).",
+            "status": "not_declared"
+          }
+        ]
+      },
+      "step_7": {
+        "note": "At the next inspection, establish the actual growth rate and re-evaluate the flaw (9.5.1.2(g)), or repair, replace or mitigate. No plan recorded."
+      }
+    },
+    "level": "Level 3 procedure (9.5.1.1(g), 9.5.1.2); numerical steps only",
+    "disposition": "not_evaluated",
+    "notes": [
+      "The alternative procedure of 9.5.1.3 (ASME VIII-3, KD-4) is not implemented.",
+      "Initiation of new cracks elsewhere (9.5.1.1(d)), retardation and load-sequence effects are not modelled.",
+      "Thresholds may not apply in the presence of residual stress (9F.5.2.1); review the threshold choice."
+    ]
+  },
+  "tool_at_initial_same_R": {
+    "law": "b31_12_hydrogen",
+    "delta_k": 6.245256469172248,
+    "r": 0.8542984122011864,
+    "k_max": 42.863338440729756,
+    "threshold": 0.0,
+    "equations": [
+      "9F.170",
+      "9F.146"
+    ],
+    "rate_unit": "in/cycle",
+    "k_unit": "ksi\u221ain",
+    "warning": "Eq. 9F.170 is applicable for R < 0.5 (9F.5.4.1).",
+    "constants": {
+      "a1": 2.1746e-10,
+      "b1": 3.2106,
+      "a2": 2.9637e-12,
+      "b2": 6.4822,
+      "a3": 2.7018e-09,
+      "b3": 3.6147
+    },
+    "table": "9F.10",
+    "rate": 4.2955041969866905e-07
+  },
+  "outer_limitations": [
+    "Automatic cylinder coefficients use the supplied tables with unverified publication status. Trilinear interpolation, exact-fraction axes and source transcription require independent review; general code applicability remains open.",
+    "Selected longitudinal inside-surface cylinder branch only; code applicability and final FFS acceptance are not established.",
+    "Reference stress uses the selected positive-bending, net-section branch; confirm this branch's applicability for the component.",
+    "Inside surface x = 0; \u03c3(x) = \u03a3 \u03c3i (x/t)^i. Pressure acts on the primary crack face. The pressure-only branch derives its primary load from pressure; its stored polynomial is unused.",
+    "Secondary and residual profiles add no crack-face pressure. Negative secondary/residual SIF branches are not implemented.",
+    "Yield strength remains supplied at assessment temperature. General weld families, material databases and reference-temperature derivation are not implemented.",
+    "Pressure SIF retains the worked-example G0-only approximation. Full 2021 Eq. 9B.187 also includes G1\u2013G4 terms; this is not a general pressure-solution implementation.",
+    "Automatic \u03be uses Table 9.3 from the supplied copy with unverified publication status. Bilinear interpolation is an explicit implementation choice pending independent review. Manual \u03be remains available; overall FFS acceptance is not evaluated.",
+    "Crack front: K, STEPs 8/9 and the FAD are evaluated along the whole front (endpoints by 9B.14.3, interior by the 9B.14.4 kernel as adopted by owner decision, EDR-H74); FAD length \u221a(c\u00b2cos\u00b2\u03c6 + a\u00b2sin\u00b2\u03c6) and the deepest-point constraint at interior points (EDR-H75).",
+    "Remaining life (9.5.1): numerical growth steps for the recorded mechanism and data; the Level 3 assessment, the STEP 6 conditions and the remaining-life disposition are not established."
+  ]
+}
