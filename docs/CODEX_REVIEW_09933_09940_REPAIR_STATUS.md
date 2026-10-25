@@ -66,3 +66,15 @@ An automated `/code-review ultra` run by the owner on `a9bbaec`, before deployme
 | 9 | Sample reset copied, route key left behind | **Fixed** | `detachSample()` |
 | 10 | Late guide response loses focus inside the card | **Fixed** | Focus and caret restored; browser test |
 
+
+## Codex's closure review of 0.99.41–0.99.44 (25 October 2026)
+
+[Codex's review](CODEX_REVIEW_09941_09944.md) of `cce96d5` closed R-50–R-59 and R-61–R-66, and closed items 1, 2 and 4–10 of the multi-agent review above.
+R-60 stayed partial, and item 3 was partial (now R-68). All three findings were repaired in [0.99.45](REVIEW_REPAIR_09945_INCREMENT.md); independent review is pending.
+
+| ID | Pri | Issue (short) | Status | Increment / evidence |
+|---|---|---|---|---|
+| R-67 | P2 | A correctly declared template with an empty route block crashes the Method screen | **Fixed** | 0.99.45: one set of non-numeric defaults (`partial.with_defaults`) for the match, the stored template and the applied calculation (`route_check.calculation`); browser test saves, starts, opens every step and runs KCSCCE1 |
+| R-68 | P2 | Malformed partial calculations give 500 or are stored (rest of item 3) | **Fixed** | 0.99.45: `partial.structure_error` before any read; Codex's matrix answers 422 with nothing stored; malformed stored templates listed as unusable |
+| R-69 | P2 | Committed validation record omits the final manifest | **Fixed** | 0.99.45: `--pending` generation and a freeze guard; freshness test passes on a clean archive |
+| R-60 | P1 | Templates (partial after R-67/R-68) | **Fixed (pending review)** | 0.99.45 with R-67 and R-68 |

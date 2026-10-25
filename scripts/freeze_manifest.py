@@ -69,6 +69,13 @@ def main(config_path):
     output = ROOT/cfg['output']
     if output.exists():
         sys.exit(f'{output} exists; frozen manifests are never overwritten.')
+    # 0.99.45 (Codex R-69, EDR-H86): the validation record lists every frozen manifest and is hashed into this one, so it must already list
+    # the manifest being frozen; otherwise the committed record is stale the moment the manifest is written.
+    sys.path.insert(0, str(ROOT/'scripts'))
+    import build_validation_records
+    if build_validation_records.build([output.name]) != (ROOT/'docs/ANNEX9A_VALIDATION_RECORDS.md').read_text():
+        sys.exit(f'docs/ANNEX9A_VALIDATION_RECORDS.md does not list {output.name}: run '
+                 f'python3 scripts/build_validation_records.py --pending {output.name} first.')
     work, logs = ROOT/cfg['work'], Path(cfg['logs'])
     base = json.loads((ROOT/cfg['base_manifest']).read_text())
     work.mkdir(parents=True, exist_ok=True)

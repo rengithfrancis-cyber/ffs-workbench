@@ -2070,7 +2070,7 @@ const startable=c=>c.status==='available';
 function openStartDialog(projectId,templateId){
   if((state.pending||state.dirty)&&!mayLeave())return;      // 0.99.39 (UI-009): a dirty saved draft is guarded too
   const t=templateId&&templateById(templateId);
-  state.start={project_id:projectId||state.draft?.project_id||state.projects[0]?.id||'__new',new_project:'',title:'',units:t?t.calculation.inputs.unit_system:state.inputs?.unit_system||'US',
+  state.start={project_id:projectId||state.draft?.project_id||state.projects[0]?.id||'__new',new_project:'',title:'',units:t?t.calculation?.inputs?.unit_system||'US':state.inputs?.unit_system||'US',
                decl:t?clone(t.declaration):clone(NEW_DECLARATION),guide:null,chosen:t?templateRoute(t):null,template:t?t.id:null};
   renderStart();$('#start-dialog').showModal();fetchStartGuide();
 }
@@ -2150,7 +2150,7 @@ function renderStart(){
   $('#start-title-input').oninput=e=>{s.title=e.target.value;ready();};
   $('#start-units').onchange=e=>{s.units=e.target.value;};
   if(s.template||s.sample){$('#start-units').disabled=true;$('#start-units').title=s.sample?'A worked sample keeps the units its values are stored in (UI-002); change units after starting and the sample guidance is detached.':'';}
-  if($('#start-from'))$('#start-from').onchange=e=>{const t=templateById(e.target.value);s.template=t?t.id:null;s.detached=null;s.sample=null;if(t){s.decl=clone(t.declaration);s.chosen=templateRoute(t);s.units=t.calculation.inputs.unit_system;}else{s.decl=clone(NEW_DECLARATION);s.chosen=null;}s.guide=null;renderStart();fetchStartGuide();};
+  if($('#start-from'))$('#start-from').onchange=e=>{const t=templateById(e.target.value);s.template=t?t.id:null;s.detached=null;s.sample=null;if(t){s.decl=clone(t.declaration);s.chosen=templateRoute(t);s.units=t.calculation?.inputs?.unit_system||'US';}else{s.decl=clone(NEW_DECLARATION);s.chosen=null;}s.guide=null;renderStart();fetchStartGuide();};
   f.querySelectorAll('[name="start-route"]').forEach(r=>r.onchange=()=>{s.chosen=r.value;if(detachStartSource(s,'the solution'))renderStart();else ready();});
   $('#start-cancel').onclick=()=>$('#start-dialog').close();
   f.onsubmit=e=>{e.preventDefault();if(startReady())perform(startNewAssessment);};
@@ -2497,7 +2497,9 @@ function openTemplateDialog(){
 }
 // Starting from a template: the start dialog takes its flaw description and route; the form opens with the kept values.
 function applyTemplate(t){
-  const calc=clone(t.calculation);
+  // 0.99.45 (Codex R-67, EDR-H86): the calculation the server reconciled — the stored one with the non-numeric defaults its route was matched
+  // on (an empty route block opens with its surface, shape and loading); the stored revision is unchanged.
+  const calc=clone(t.route_check?.calculation||t.calculation);
   state.example=exampleById(calc.example_id);state.inputs=clone(calc.inputs);
   loadOptions(calc);
   state.coefficients=clone(calc.coefficients||{mode:'table_9b'});

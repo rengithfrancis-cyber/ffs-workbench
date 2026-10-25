@@ -1,5 +1,8 @@
 # Independent closure review request — 0.99.41 to 0.99.44
 
+> **Answered** by [CODEX_REVIEW_09941_09944.md](CODEX_REVIEW_09941_09944.md) (R-67–R-69), repaired in 0.99.45; follow-up request
+> [CODEX_REVIEW_REQUEST_09945.md](CODEX_REVIEW_REQUEST_09945.md).
+
 Requested 24 October 2026. Claude implemented the four increments as the single implementation owner. Every verification listed is the
 author's own implementation verification. Please review the repairs of
 [your closure review of 0.99.33–0.99.40](CODEX_REVIEW_09933_09940.md) (R-50–R-66) against the immutable commits, and report new findings

@@ -3,7 +3,10 @@
 Annex 9A.1 states the technical basis of Part 9 (the FAD approach validated by burst and wide-plate tests) and 9A.2 lists its references.
 The product's own validation is recorded per implemented method family: the inventory items reproduced, the files and tests that
 reproduce them, the source benchmarks they cite, the register decisions that interpret the source, and the review items still open.
-Regenerate after every increment:  python3 scripts/build_validation_records.py
+Regenerate after every increment:  python3 scripts/build_validation_records.py --pending <manifest about to be frozen>.json
+0.99.45 (Codex R-69, EDR-H86): the record lists the frozen manifests and each manifest hashes the record, so the record is generated with
+the name of the manifest about to be frozen (--pending), and scripts/freeze_manifest.py refuses to freeze against a record that does not
+list it. Without --pending the record lists the manifests on disk, which is what tests/test_validation_records.py checks after the freeze.
 The inventory (backend/ffs/data/coverage_2021.json) and the register are the records; this page is derived from them.
 """
 import json
@@ -19,7 +22,7 @@ EVIDENCE_FORMS = {'calculation': 'numerical re-evaluation of the printed form', 
                   'data': 'transcribed data checked US ↔ SI', 'verification': 'verification against the source result', 'figure': 'figure drawn from the implemented equations', 'reference': 'reference linkage'}
 
 
-def load():
+def load(pending=()):
     inventory = json.loads((ROOT/'backend/ffs/data/coverage_2021.json').read_text())
     register = (ROOT/'docs/ENGINEERING_DECISIONS_REGISTER.md').read_text()
     titles = {}
@@ -28,12 +31,12 @@ def load():
             cells = [c.strip() for c in line.strip('|').split('|')]
             if len(cells) >= 2:
                 titles[cells[0]] = cells[1]
-    manifests = sorted(p.name for p in (ROOT/'docs/evidence').glob('*.json'))
+    manifests = sorted({p.name for p in (ROOT/'docs/evidence').glob('*.json')} | {Path(p).name for p in pending})
     return inventory, titles, manifests
 
 
-def build():
-    inventory, edr_titles, manifests = load()
+def build(pending=()):
+    inventory, edr_titles, manifests = load(pending)
     packages = inventory['work_packages']
     rows = inventory['entries']
     by_package = defaultdict(list)
@@ -98,12 +101,14 @@ def build():
     return '\n'.join(lines) + '\n'
 
 
-def main(out=None):
-    text = build()
-    path = Path(out) if out else ROOT/'docs/ANNEX9A_VALIDATION_RECORDS.md'
+def main(argv):
+    pending = [argv[i + 1] for i, a in enumerate(argv) if a == '--pending']
+    rest = [a for i, a in enumerate(argv) if a != '--pending' and (i == 0 or argv[i - 1] != '--pending')]
+    text = build(pending)
+    path = Path(rest[0]) if rest else ROOT/'docs/ANNEX9A_VALIDATION_RECORDS.md'
     path.write_text(text)
-    print(path, text.count('\n'), 'lines')
+    print(path, text.count('\n'), 'lines', f'(pending {", ".join(pending)})' if pending else '')
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else None)
+    main(sys.argv[1:])

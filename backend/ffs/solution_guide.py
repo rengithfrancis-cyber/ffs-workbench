@@ -435,14 +435,18 @@ def entered_route_of(calc):
 
     # 0.99.44 (EDR-H85): a malformed calculation is refused as such (ValueError → 422), never left to fail on a missing key or a wrong type,
     # and a calculation carrying more than one route block describes no single route (an empty placeholder block would otherwise decide it).
-    if not isinstance(calc, dict) or calc.get('example_id') not in ROUTES:
+    # 0.99.45 (Codex R-67/R-68, EDR-H86): the whole structure is checked (partial.structure_error), and the route is read from the calculation
+    # with its non-numeric defaults filled (partial.with_defaults), the same calculation the template stores and the editor applies.
+    from .partial import structure_error, with_defaults
+    error = structure_error(calc)
+    if error:
+        raise ValueError(error)
+    if calc['example_id'] not in ROUTES:
         raise ValueError('The calculation names no method family or template.')
     present = [g for g in ROUTE_BLOCKS if calc.get(g) is not None]
-    for g in present + ['tee_junction']:
-        if calc.get(g) is not None and not isinstance(calc[g], dict):
-            raise ValueError(f'The calculation\'s {g} block is not a set of route options.')
     if len(present) > 1:
         raise ValueError(f'The calculation carries more than one route block ({", ".join(present)}); a calculation follows one route.')
+    calc = with_defaults(calc)
     r = {'tee_junction': (calc.get('tee_junction') or {}).get('junction')}
     for geom in ('fillet', 'ring', 'bar', 'nozzle', 'embedded', 'plate', 'sphere', 'hole', 'arbitrary'):
         block = calc.get(geom)

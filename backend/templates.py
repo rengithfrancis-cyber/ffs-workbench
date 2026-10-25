@@ -5,8 +5,9 @@ import copy
 
 from .ffs.examples import ROUTES
 from .ffs.journey import step_of
+from .ffs.partial import structure_error, with_defaults
 
-TEMPLATE_VERSION = '1.0.7'  # 1.0.7: a derived declaration keeps the engineer's prior loading and orientation or refuses, never guesses; it is marked declaration_derived; a malformed or multi-block calculation is refused (0.99.44, EDR-H85); 1.0.6: an empty route block is a block; a missing declaration is derived from the route (0.99.43, Codex T42-1/2); 1.0.5: the route is matched on the calculation's structural route facts, so an incomplete contradiction is refused; stored templates are reconciled on reading (0.99.42, R-60); 1.0.4: Method C K_SR follows the residual step (0.99.25, R-37); 1.0.3: Annex 9I and Method C follow their steps; Method C kept only with geometry, loads and material (0.99.24, R-33); 1.0.2: the Method B curve and the Method D J-R material data belong to the material step (0.99.13, Codex R-28); 1.0.1: nested rows cleared when their step is not kept (0.99.12, Codex R-24)
+TEMPLATE_VERSION = '1.0.8'  # 1.0.8: the calculation's structure is checked before anything reads it, and it is stored with its non-numeric defaults filled; a stored template is reconciled to the calculation the editor applies, or reported unusable (0.99.45, Codex R-67/R-68, EDR-H86); 1.0.7: a derived declaration keeps the engineer's prior loading and orientation or refuses, never guesses; it is marked declaration_derived; a malformed or multi-block calculation is refused (0.99.44, EDR-H85); 1.0.6: an empty route block is a block; a missing declaration is derived from the route (0.99.43, Codex T42-1/2); 1.0.5: the route is matched on the calculation's structural route facts, so an incomplete contradiction is refused; stored templates are reconciled on reading (0.99.42, R-60); 1.0.4: Method C K_SR follows the residual step (0.99.25, R-37); 1.0.3: Annex 9I and Method C follow their steps; Method C kept only with geometry, loads and material (0.99.24, R-33); 1.0.2: the Method B curve and the Method D J-R material data belong to the material step (0.99.13, Codex R-28); 1.0.1: nested rows cleared when their step is not kept (0.99.12, Codex R-24)
 KIND = 'assessment_template'
 CLEARABLE = ('geometry', 'loads', 'material', 'residual')
 
@@ -52,11 +53,16 @@ def clear_unkept(calculation, keep_steps):
 def build(body, created_by=None):
     """A template document from TemplateCreate (dict): validated route family, cleared values, the basis text if kept."""
     calc = body['calculation']
-    if not isinstance(calc, dict) or calc.get('example_id') not in ROUTES:
+    # 0.99.45 (Codex R-68, EDR-H86): the structure is checked before the family conversion, the derivation and the clearing read it; numbers
+    # may be blank. Then (R-67) the template keeps the calculation with its non-numeric defaults filled, as the route was matched on them.
+    error = structure_error(calc)
+    if error:
+        raise ValueError(error)
+    if calc['example_id'] not in ROUTES:
         raise ValueError('The template needs the calculation of an assessment (with its method family or template).')
     if ROUTES[calc['example_id']].get('surface') == 'outside' and not ROUTES[calc['example_id']].get('generic'):
         raise ValueError('An outside-surface report reproduction cannot be a template; start from its published example instead.')
-    calc = to_family(calc)
+    calc = with_defaults(to_family(calc))
     # 0.99.38 (UI-007, EDR-H79): the declaration must describe the calculation's route. The route is derived from the two, never taken on trust;
     # a stated route that differs, or a complete calculation no declared route matches, is refused.
     # 0.99.43 (Codex T42-2): a template saved after a route edit has no valid declaration of its own; the server derives the one the
@@ -154,16 +160,24 @@ def derive_declaration(calc, prior=None):
 
 def route_check(item):
     """0.99.42 (R-60): reconcile a stored template (any revision, never rewritten) with its declaration before it is applied — the route its
-    calculation follows now, and whether that agrees with the stored route. An old template saved incomplete with no route is checked too."""
+    calculation follows now, and whether that agrees with the stored route. An old template saved incomplete with no route is checked too.
+    0.99.45 (Codex R-67/R-68, EDR-H86): `calculation` is the calculation the editor applies, with the non-numeric defaults the route was
+    matched on (an old template saved with an empty block opens with them); a malformed stored template is reported unusable with the reason,
+    never left to fail the library."""
+    calc, declaration = item.get('calculation'), item.get('declaration')
+    error = structure_error(calc) or ('' if isinstance(declaration, dict) else 'It has no flaw declaration.')
+    if error:
+        return {'route': '', 'route_title': '', 'consistent': False, 'reason': error, 'calculation': None}
     try:
-        route, title = matching_route(item.get('declaration') or {}, to_family(item.get('calculation') or {}))
-    except (KeyError, TypeError, ValueError):
+        route, title = matching_route(declaration, to_family(calc))
+    except (KeyError, TypeError, ValueError, AttributeError):
         route, title = '', ''
     stored = item.get('route') or ''
     ok = bool(route) and (not stored or stored == route)
     return {'route': route, 'route_title': title, 'consistent': ok,
             'reason': '' if ok else ('Its calculation does not follow a route the declared flaw allows.' if not route else
-                                     f'Its calculation follows "{title}", not the stored route.')}
+                                     f'Its calculation follows "{title}", not the stored route.'),
+            'calculation': with_defaults(calc) if ok else None}
 
 
 def calculation_routable(calc):

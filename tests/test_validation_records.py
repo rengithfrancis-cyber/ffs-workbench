@@ -1,6 +1,7 @@
 """Annex 9A validation records (0.98.18, EDR-C129): the generated per-package record is current, names every work package, and the
 annex index headings are reference entries; no annex item is left open in the inventory."""
 import json
+import os
 import re
 import subprocess
 import sys
@@ -16,7 +17,12 @@ from backend.ffs.coverage import coverage_export                  # noqa: E402
 
 class ValidationRecordsTests(unittest.TestCase):
     def test_records_are_current_and_cover_every_package(self):
-        generated = records.build()
+        # 0.99.45 (Codex R-69, EDR-H86): the record lists the manifest about to be frozen, which hashes it. A release run before the freeze
+        # names that manifest in FFS_PENDING_MANIFEST and it must not exist yet; after the freeze (and on a clean archive) the variable is unset.
+        pending = os.environ.get('FFS_PENDING_MANIFEST')
+        if pending:
+            self.assertFalse((ROOT/'docs/evidence'/pending).exists(), f'{pending} is frozen: run without FFS_PENDING_MANIFEST')
+        generated = records.build([pending] if pending else [])
         on_disk = (ROOT/'docs/ANNEX9A_VALIDATION_RECORDS.md').read_text()
         self.assertEqual(generated, on_disk, 'docs/ANNEX9A_VALIDATION_RECORDS.md is stale: run python3 scripts/build_validation_records.py')
         inventory = json.loads((ROOT/'backend/ffs/data/coverage_2021.json').read_text())
