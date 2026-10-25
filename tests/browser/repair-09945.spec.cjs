@@ -23,7 +23,7 @@ test('R-67: a correctly declared template with an empty route block starts, open
 
 test('R-68: a malformed template is refused with its reason and the library still lists',async({page})=>{
   await page.goto('/');await busy(page);
-  const r=await page.request.post('/api/templates',{data:{name:'Bad',declaration:null,calculation:{example_id:'sample-9-5',inputs:{unit_system:'US',primary_stress:[]},coefficients:5}}});   // 0.99.46 (R-70): inputs states its unit system
+  const r=await page.request.post('/api/templates',{data:{name:'Bad',declaration:null,calculation:{example_id:'sample-9-5',inputs:{unit_system:'US',primary_stress:[null,null,null,null,null]},coefficients:5}}});   // 0.99.46 (R-70): inputs states its unit system; 0.99.47 (R-71): its row has its five positions
   expect(r.status()).toBe(422);expect((await r.json()).detail).toContain('coefficients is not a set of options');
   const list=await page.request.get('/api/templates');expect(list.status()).toBe(200);expect(await list.json()).toEqual([]);
 });

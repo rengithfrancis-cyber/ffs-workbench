@@ -43,6 +43,7 @@ test('T42-3: a consistent legacy template starts on its reconciled route with it
   const legacy={...read('legacy-alternative-template.json'),id:'legacy-ring-both',revision:1,created_by:'review fixture'};
   await page.route('**/api/templates',async route=>route.request().method()==='GET'?route.fulfill({status:200,contentType:'application/json',body:JSON.stringify([legacy])}):route.continue());
   await page.goto('/');await busy(page);await page.locator('[data-template-start="legacy-ring-both"]').click();
+  await page.waitForLoadState('networkidle');await page.locator('#start-project').selectOption('__new');   // 0.99.47: the dialog has loaded before it is filled
   await page.locator('#start-new-project').fill('Legacy route');await page.locator('#start-title-input').fill('Two toes');
   await expect(page.locator('[name="start-route"]:checked')).toHaveValue('ring_both');                      // 0.99.42: ring_one, then refused
   await page.locator('#start-submit').click();await busy(page);

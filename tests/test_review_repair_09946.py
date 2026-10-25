@@ -55,14 +55,23 @@ def numeric_lists(v):
     return isinstance(v, list) and all(number(x) or numeric_lists(x) for x in v)
 
 
+# 0.99.47 (Codex's review of 0.99.46, oracle note): the model rules an accepted template may still break, each named, each stated at Run
+# and corrected in the step its field is on. A completeness rule ('Enter the ...', 'Select the ...') or a residual-stress compatibility rule
+# of 9D, whose fields are in Material & stress. Any other model rule is a failure, so a new validator is not exempted silently.
+EDITABLE = ('Value error, Enter the ', 'Value error, Select the ',
+            'Value error, The heat input and mean radius apply to the girth-weld distribution perpendicular to the weld',
+            'Value error, The 9D.5.1 girth-weld distribution perpendicular to the weld needs ',
+            'Value error, The 9D.10 profiles need the stress direction')
+
+
 def incomplete(error, path, original):
     """A model error that marks an incomplete template rather than a malformed one: a blank member omitted (its value was blank), an
-    empty text (as a cleared template has), or a completeness rule of the model ('Enter the ...', 'Select ...'), each stated at Run."""
+    empty text (as a cleared template has), or one of the named rules above (EDITABLE)."""
     if error['type'] == 'missing' and tuple(error['loc']) == tuple(path) and original is None:
         return True
     if error['type'] == 'string_too_short' and error.get('input') == '':
         return True
-    return error['type'] == 'value_error'
+    return error['type'] == 'value_error' and error['msg'].startswith(EDITABLE)
 
 
 def one_per_route():

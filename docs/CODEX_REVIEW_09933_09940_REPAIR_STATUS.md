@@ -91,3 +91,16 @@ remained partial through R-70. Repaired in [0.99.46](REVIEW_REPAIR_09946_INCREME
 | R-70 | P2 | Null or omitted required structures saved as consistent, fail at Start | **Fixed** | 0.99.46: null only for numbers and optional blocks; missing members by kind; multi-method blocks name their mode; null and omission sweeps judged by the model; browser starts every accepted variant |
 | R-68 | P2 | Malformed partial calculations | **Fixed (pending review)** | 0.99.45 and 0.99.46 (R-70) |
 | R-60 | P1 | Templates | **Fixed (pending review)** | 0.99.45 and 0.99.46 (R-70) |
+
+
+## Codex's closure review of 0.99.46 (25 October 2026)
+
+[Codex's review](CODEX_REVIEW_09946.md) of `6f71fbc` closed R-70; R-68 and R-60 remained partial through R-71. Repaired in
+[0.99.47](REVIEW_REPAIR_09947_INCREMENT.md); independent review pending.
+
+| ID | Pri | Issue (short) | Status | Increment / evidence |
+|---|---|---|---|---|
+| R-70 | P2 | Null or omitted required structures saved as consistent, fail at Start | **Closed (Codex)** | 0.99.46 |
+| R-71 | P2 | Lists with the wrong number of members saved as consistent; the form shows no field for a missing position | **Fixed** | 0.99.47: every model length bound applied when a template is saved, reconciled and applied; each bound tested one short and one over; length sweep over one sample per route; completeness oracle narrowed to named rules |
+| R-68 | P2 | Malformed partial calculations | **Fixed (pending review)** | 0.99.45, 0.99.46 (R-70) and 0.99.47 (R-71) |
+| R-60 | P1 | Templates | **Fixed (pending review)** | 0.99.45, 0.99.46 (R-70) and 0.99.47 (R-71) |

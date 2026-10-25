@@ -10,12 +10,18 @@ block or value) or for a number; a null list, block, text, switch or choice — 
 A member missing from a present block is: blank for a number; an empty text for a required text (visibly incomplete, editable); its model
 default for a collection or block with one (an empty review set, the 'unknown' declarations, the uniform residual), filled by
 `with_defaults` everywhere the calculation is read; and otherwise malformed (a required list, block or choice has no stated value and no
-default, so nothing is invented for it)."""
+default, so nothing is invented for it).
+
+0.99.47 (Codex R-71, EDR-H88): a list's length is its structure, not its completeness. A list with fewer or more members than the model
+allows (a five-coefficient row with four or six, an [x, σ] point with three, an empty load-case set) is malformed: the editor renders the
+members it is given, so a missing position has no field, and the model refuses an extra one, which is not discarded. A blank member (null)
+keeps its position and is an incomplete number."""
 import copy
 import types
 import typing
 
 from pydantic import BaseModel
+from pydantic.fields import FieldInfo
 
 NUMBER = (int, float)
 
@@ -49,8 +55,33 @@ def _parts(a):
     return 'any', None, False
 
 
-def _error(value, a, path):
-    """The first structural defect of `value` against annotation `a` ('' when none)."""
+def _bounds(a, meta=()):
+    """(least, most) members a list annotation allows, from its Field metadata (`meta`, a model field's) and any Annotated layers."""
+    items = list(meta)
+    while True:
+        if typing.get_origin(a) is typing.Annotated:
+            items += typing.get_args(a)[1:]
+            a = typing.get_args(a)[0]
+        elif typing.get_origin(a) in (typing.Union, types.UnionType) and len([x for x in typing.get_args(a) if x is not type(None)]) == 1:
+            a = next(x for x in typing.get_args(a) if x is not type(None))
+        else:
+            break
+    if typing.get_origin(a) is tuple and typing.get_args(a) and typing.get_args(a)[-1] is not Ellipsis:
+        return len(typing.get_args(a)), len(typing.get_args(a))         # a fixed tuple: one member per position
+    least, most = 0, None
+    for m in items:
+        for x in (m.metadata if isinstance(m, FieldInfo) else [m]):
+            least = max(least, getattr(x, 'min_length', None) or 0)
+            most = getattr(x, 'max_length', None) if getattr(x, 'max_length', None) is not None else most
+    return least, most
+
+
+def _count(least, most):
+    return f'exactly {least}' if least == most else f'{least} to {most}' if most is not None else f'at least {least}'
+
+
+def _error(value, a, path, meta=()):
+    """The first structural defect of `value` against annotation `a` ('' when none); `meta` is the model field's metadata."""
     kind, args, optional = _parts(a)
     where = '.'.join(map(str, path)) or 'calculation'
     if value is None:                                   # blank: a number to be entered, or an optional block or value not used
@@ -60,7 +91,7 @@ def _error(value, a, path):
             return f'{where} is not a set of options'
         for k, info in args.model_fields.items():
             if k in value:
-                e = _error(value[k], info.annotation, path + [k])
+                e = _error(value[k], info.annotation, path + [k], info.metadata)
                 if e:
                     return e
             elif info.is_required():
@@ -83,6 +114,10 @@ def _error(value, a, path):
     if kind == 'list':
         if not isinstance(value, (list, tuple)):
             return f'{where} is not a list'
+        least, most = _bounds(a, meta)
+        if len(value) < least or (most is not None and len(value) > most):
+            # 0.99.47 (R-71): the editor renders the members given, so a missing position has no field; an extra one is not dropped
+            return f'{where} has {len(value)} members but must have {_count(least, most)}'
         inner = args[0] if args and (len(args) == 1 or args[-1] is Ellipsis) else None
         for i, v in enumerate(value):
             e = _error(v, inner if inner is not None else (args[i] if i < len(args) else typing.Any), path + [i])
