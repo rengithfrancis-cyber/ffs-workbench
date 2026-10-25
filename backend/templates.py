@@ -6,7 +6,7 @@ import copy
 from .ffs.examples import ROUTES
 from .ffs.journey import step_of
 
-TEMPLATE_VERSION = '1.0.5'  # 1.0.5: the route is matched on the calculation's structural route facts, so an incomplete contradiction is refused; stored templates are reconciled on reading (0.99.42, R-60); 1.0.4: Method C K_SR follows the residual step (0.99.25, R-37); 1.0.3: Annex 9I and Method C follow their steps; Method C kept only with geometry, loads and material (0.99.24, R-33); 1.0.2: the Method B curve and the Method D J-R material data belong to the material step (0.99.13, Codex R-28); 1.0.1: nested rows cleared when their step is not kept (0.99.12, Codex R-24)
+TEMPLATE_VERSION = '1.0.6'  # 1.0.6: an empty route block is a block; a missing declaration is derived from the route (0.99.43, Codex T42-1/2); 1.0.5: the route is matched on the calculation's structural route facts, so an incomplete contradiction is refused; stored templates are reconciled on reading (0.99.42, R-60); 1.0.4: Method C K_SR follows the residual step (0.99.25, R-37); 1.0.3: Annex 9I and Method C follow their steps; Method C kept only with geometry, loads and material (0.99.24, R-33); 1.0.2: the Method B curve and the Method D J-R material data belong to the material step (0.99.13, Codex R-28); 1.0.1: nested rows cleared when their step is not kept (0.99.12, Codex R-24)
 KIND = 'assessment_template'
 CLEARABLE = ('geometry', 'loads', 'material', 'residual')
 
@@ -59,6 +59,10 @@ def build(body, created_by=None):
     calc = to_family(calc)
     # 0.99.38 (UI-007, EDR-H79): the declaration must describe the calculation's route. The route is derived from the two, never taken on trust;
     # a stated route that differs, or a complete calculation no declared route matches, is refused.
+    # 0.99.43 (Codex T42-2): a template saved after a route edit has no valid declaration of its own; the server derives the one the
+    # calculation's route answers (never a guessed loading), or refuses.
+    if not body.get('declaration'):
+        body = {**body, 'declaration': declaration_for(calc)}
     # 0.99.42 (R-60, EDR-H83): the route is matched on the calculation's structural route facts, so an incomplete calculation is checked too.
     route, route_title = matching_route(body['declaration'], calc)
     if body.get('route') and route and body['route'] != route:
@@ -88,6 +92,37 @@ def to_family(calc):
     if (calc.get('fad') or {}).get('interaction_mode') == 'published_example':
         calc['fad']['interaction_mode'] = 'table_9_3'
     return calc
+
+
+def declaration_for(calc):
+    """0.99.43 (Codex T42-2): the flaw declaration the calculation's structural route answers — component, crack form, extent and surface
+    from the route block, then the loading (and orientation, which a sphere route does not fix) for which the guide offers that route."""
+    from .ffs.solution_guide import LOADINGS, entered_route_of
+    r = entered_route_of(calc)
+    g = r['geometry']
+    shape, fam = r.get('shape'), r.get('family') or ''
+    component = {'cylinder': 'cylinder', 'sphere': 'sphere', 'plate': 'plate', 'hole': 'plate_with_hole', 'nozzle': 'nozzle', 'ring': 'ring_stiffened_cylinder',
+                 'fillet': 'fillet_tee_joint', 'bar': 'bolt' if shape == 'bolt' else 'bar',
+                 'embedded': r.get('component'), 'arbitrary': 'plate' if fam.startswith('plate') else 'sphere' if fam.startswith('sphere') else 'cylinder'}[g]
+    crack = ('embedded' if g == 'embedded' else 'corner' if g == 'nozzle' or (g == 'hole' and shape == 'sc2')
+             else 'through_wall' if shape == 'through_wall' or r.get('crack_type') == 'through_wall' or (g == 'hole' and str(shape).startswith('tc'))
+             else 'surface')
+    full = (r.get('crack_length') == 'infinite' or shape in ('360', 'infinite') or g == 'ring' or (g == 'arbitrary' and not fam.endswith('semi')))
+    tee = r.get('tee_junction')
+    base = {'component': 'fillet_tee_joint' if tee else component, 'crack': crack, 'extent': 'full' if full else 'finite',
+            'surface': 'outside' if r.get('surface') == 'outside' else 'inside', 'joint': 'none', 'attachment': tee,
+            'shell': r.get('shell') if g == 'nozzle' else None}
+    if g == 'nozzle':
+        base['nozzle_position'] = 'G'
+    orientations = ['circumferential' if r.get('orientation') == 'circumferential' or fam.startswith('cyl_circ') or g == 'ring' else 'longitudinal']
+    orientations += [o for o in ('longitudinal', 'circumferential') if o not in orientations]
+    for orientation in orientations:
+        for loading in LOADINGS:
+            d = {**base, 'orientation': orientation, 'loading': loading}
+            if matching_route(d, calc)[0]:
+                return d
+    raise ValueError('No flaw description the solution guide offers matches the route this calculation follows; describe the flaw in the '
+                     'start dialog before saving the template.')
 
 
 def route_check(item):

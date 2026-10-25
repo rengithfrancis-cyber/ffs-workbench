@@ -15,7 +15,7 @@ hence Lr, is a property of the section and is the same for every point). Project
   neighbourhood (10⁻⁴°–0.5° from 0° and from 90°), because the interior kernel can rise steeply toward either endpoint and its limit there
   differs from the 9B.14.3 endpoint value; every local maximum of the scan (including one at either end of it) is refined by golden-section
   search to 1e-4° over its neighbouring scan intervals. Both endpoints are always candidates. The refined Kr, the change from the scan and
-  the remaining trend at each scan end are reported. (0.99.36 used a 5° grid on 5°–85° and refined only its highest point.)
+  the remaining trend at each scan end are reported. The governing point is the highest Kr found (0.99.43: no endpoint tie rule). (0.99.36 used a 5° grid on 5°–85° and refined only its highest point.)
 """
 import math
 
@@ -24,9 +24,9 @@ GRID_DEGREES = sorted(EDGE_DEGREES + [1.0*i for i in range(1, 90)] + [90.0 - d f
 TOLERANCE_DEGREES = 1e-4
 MAX_ITERATIONS = 60
 EPSILON_DEGREES = EDGE_DEGREES[0]   # the interior search stays strictly inside (0°, 90°); the endpoints are their own candidates
-# An interior maximum in an endpoint neighbourhood (within 0.5°) whose Kr is within this relative amount of that endpoint's Kr is the
-# endpoint itself in the limit (the front is continuous there): the endpoint governs (EDR-H82).
-TIE_RELATIVE = 1e-6
+# 0.99.43 (EDR-H84): the 0.99.41 endpoint tie rule is withdrawn. Relabelling a slightly higher interior maximum as its endpoint reported the
+# endpoint's lower Kr, which can fall on the other side of the FAD limit (Codex's 0.25° fixture: interior 0.99625203 > limit 0.99625178
+# > edge 0.99625154 reported as a pass). The governing point is always the highest Kr found.
 
 
 def fad_length(a, c, phi):
@@ -90,11 +90,6 @@ def evaluate_front(k_at, kr_at, endpoints):
         if p.get('kr') is not None:
             candidates.append({'location': p['position'], 'angle': 90.0 if p['position'] == 'base' else 0.0, 'kr': p['kr']})
     governing = max(candidates, key=lambda c: c['kr'])
-    if governing['location'] == 'interior':
-        near = 'base' if refined['angle'] >= 89.5 else 'edge' if refined['angle'] <= 0.5 else None
-        end = next((c for c in candidates if c['location'] == near), None)
-        if end and governing['kr'] - end['kr'] <= TIE_RELATIVE*abs(governing['kr']):
-            governing = end
     # how much the interior Kr is still changing at the ends of the scan (the kernel's limit toward each endpoint)
     trend = {'surface': krs[0] - krs[1], 'deepest': krs[last] - krs[last - 1]}
     block.update(complete=converged, governing=governing, interior_maximum=refined, local_maxima=refinements, edge_trend=trend,

@@ -24,7 +24,7 @@ from .plate import g_infinite, plate_reference, width_factor
 from .sphere import mt_sphere, table_9b_18, table_9b_19_20
 from .through_wall import folias_mt
 
-CALCULATOR_VERSION = '1.6.0'   # 1.6.0 (0.99.41): the second piece of Eq. 9B.300 integrated in the stable product form (R-55, EDR-H82); 1.5.0 (0.99.35): the adopted 9B.14.4 kernel (EDR-H74); 1.4.0 (0.99.33): errata 23-879 items 7/8 in the 9B.3.6 closed form; 1.3.0 (0.98.12): K at any crack-front angle φ by 9B.14.4/9B.14.5(c) (Eqs. 9B.281–9B.300, EDR-C123); 1.2.0 (0.98.9): outside longitudinal families
+CALCULATOR_VERSION = '1.7.0'   # 1.7.0 (0.99.43): 1 − sin φ without cancellation and the second-piece variable pinned to [0, 1] near φ = π/2 (EDR-H84); 1.6.0 (0.99.41): the second piece of Eq. 9B.300 integrated in the stable product form (R-55, EDR-H82); 1.5.0 (0.99.35): the adopted 9B.14.4 kernel (EDR-H74); 1.4.0 (0.99.33): errata 23-879 items 7/8 in the 9B.3.6 closed form; 1.3.0 (0.98.12): K at any crack-front angle φ by 9B.14.4/9B.14.5(c) (Eqs. 9B.281–9B.300, EDR-C123); 1.2.0 (0.98.9): outside longitudinal families
 FAMILIES = {
     'plate_infinite': ('KPSCL2', 'RPSCL2', '9B.3.3 / 9C.3.3'),
     'plate_semi': ('KPSCE3', 'RPSCE3', '9B.3.6 / 9C.3.6'),
@@ -93,16 +93,18 @@ def crack_front_coefficients(g0, g1, q, phi, form='adopted'):
     if not 0 < z < 1:
         raise ValueError('The 9B.14.4 crack-front coefficients are given for 0 < φ < π/2; use the 9B.14.3 forms at φ = 0 and φ = π/2.')
     rq = math.sqrt(q)
-    delta, omega, eta = math.sqrt(1 + z), math.sqrt(1 - z), math.sqrt(1/z - 1)
+    # 0.99.43 (EDR-H84): 1 − sin φ = 2 sin²((π/2 − φ)/2) without cancellation, so ω, η and the (z − 1) factors keep their precision near φ = π/2
+    one_minus_z = 2*math.sin((math.pi/2 - phi)/2)**2
+    delta, omega, eta = math.sqrt(1 + z), math.sqrt(one_minus_z), math.sqrt(one_minus_z/z)
     m1 = ((-1050*math.pi*g1 + 105*math.pi*g0*(3 + 7*z) - 4*rq*(35 - 70*z + 35*z**2 + 189*delta*z**0.5 + 61*delta*z**1.5))
           / (rq*(168 + 152*z)*z**0.5*delta))                                                                                 # 9B.290
     m2 = (3 - m1)/3 if form == 'adopted' else (m1 - 3)/3                                                                      # 9B.291 (EDR-H74)
-    m3 = 2*(-105*math.pi*g1 + 45*math.pi*g0*z + rq*(28 + 24*z - 52*z**2 + 44*delta*z**1.5))/(rq*(-21 + 2*z + 19*z**2)*eta)    # 9B.292
-    m4 = (1 + m3*eta)*z/(z - 1)                                                                                                # 9B.293
+    m3 = -2*(-105*math.pi*g1 + 45*math.pi*g0*z + rq*(28 + 24*z - 52*z**2 + 44*delta*z**1.5))/(rq*(19*z + 21)*one_minus_z*eta)  # 9B.292
+    m4 = -(1 + m3*eta)*z/one_minus_z                                                                                           # 9B.293
     # n = M3·η·(z − 1) without the cancelling factors (−21 + 2z + 19z² = (19z + 21)(z − 1)); the stable second-piece integral uses it
     n = 2*(-105*math.pi*g1 + 45*math.pi*g0*z + rq*(28 + 24*z - 52*z**2 + 44*delta*z**1.5))/(rq*(19*z + 21))
-    return {'m1': m1, 'm2': m2, 'm3': m3, 'm4': m4, 'n': n, 'z': z, 'delta': delta, 'omega': omega, 'eta': eta, 'g0': g0, 'g1': g1,
-            'form': form}
+    return {'m1': m1, 'm2': m2, 'm3': m3, 'm4': m4, 'n': n, 'z': z, 'one_minus_z': one_minus_z, 'delta': delta, 'omega': omega, 'eta': eta,
+            'g0': g0, 'g1': g1, 'form': form}
 
 
 def g2_g4_at_phi(m, q):
@@ -146,9 +148,13 @@ def wf_integrate_at_phi(points_xt, a, t, m, phi):
     total = 0.0
     scale1 = math.sqrt((1 + s)*a*s/math.pi)
     scale2 = math.sqrt(a/math.pi)
-    width2 = a*(1 - s)
-    n = m['n'] if 'n' in m else m['m3']*m['eta']*(s - 1)
-    second = ((1 - s, -0.5), (-n, 0.0), (n - (1 - s), 0.5))
+    s1m = m.get('one_minus_z', 1 - s)
+    width2 = a*s1m
+    n = m['n'] if 'n' in m else -m['m3']*m['eta']*s1m
+    second = ((s1m, -0.5), (-n, 0.0), (n - s1m, 0.5))
+    # 0.99.43 (EDR-H84): w is pinned to [0, 1] — at the crack tip x = a it is exactly 1. (a − a·s)/(a(1 − s)) lost all precision near φ = π/2
+    # (Codex: 89.999999° on a 0.6 in plate crack gave w = 1.667 and K 2 % high).
+    w_of = lambda x: 1.0 if x >= a else min(max((x - xs)/width2, 0.0), 1.0)
     for (x1t, s1), (x2t, s2) in zip(points_xt, points_xt[1:]):
         x1, x2 = x1t*t, x2t*t
         if x1 >= a:
@@ -163,7 +169,7 @@ def wf_integrate_at_phi(points_xt, a, t, m, phi):
         # second part: x in [max(x1, xs), min(x2, a)] → w = (x − xs)/(a(1 − s))
         lo, hi = max(x1, xs), min(x2, a)
         if hi > lo and width2 > 0:
-            w_lo, w_hi = (lo - xs)/width2, (hi - xs)/width2
+            w_lo, w_hi = w_of(lo), w_of(hi)
             cw, sw = aa + bb*xs, bb*width2                                            # σ(w) = aa + bb·(xs + a(1 − s)w)
             total += scale2*sum(c*_power_integral(pw, w_lo, w_hi, cw, sw) for c, pw in second)
     return total

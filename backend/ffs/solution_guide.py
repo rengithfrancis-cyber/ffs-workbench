@@ -435,14 +435,14 @@ def entered_route_of(calc):
     r = {'tee_junction': (calc.get('tee_junction') or {}).get('junction')}
     for geom in ('fillet', 'ring', 'bar', 'nozzle', 'embedded', 'plate', 'sphere', 'hole', 'arbitrary'):
         block = calc.get(geom)
-        if block:
+        if block is not None:                  # 0.99.43 (Codex T42-1): an empty dict is a supplied block with its model defaults
             model = block_model(geom)
             r['geometry'] = geom
             r.update({k: field(model, block, k) for k in ROUTE_FIELDS if k in model.model_fields})
             return r
     r['geometry'] = 'cylinder'
     circ = calc.get('circumferential')
-    if circ:
+    if circ is not None:
         model = block_model('circumferential')
         shape = field(model, circ, 'shape')
         r.update(orientation='circumferential', crack_type='through_wall' if shape == 'through_wall' else 'surface', shape=shape,

@@ -25,6 +25,20 @@ def annex_9d_geometry(request):
     return 'longitudinal'
 
 
+def whole_wall_consumer(request):
+    """0.99.43 (EDR-H84, Codex H1): routes whose solution takes the residual profile as its statically equivalent membrane (and bending)
+    stress over the whole wall (Eqs. 9B.4/9B.5) — every crack at a hole and every through-wall crack. A profile fitted over the crack face
+    only (0 ≤ x ≤ a) is not valid beyond x = a, so these routes need a whole-thickness profile."""
+    g = lambda k: getattr(request, k, None)
+    if g('hole') is not None:
+        return 'a crack at a hole (the residual enters as its whole-wall membrane equivalent)'
+    if any(getattr(g(k), 'shape', None) == 'through_wall' for k in ('plate', 'sphere', 'circumferential')) or (
+            g('crack_type') == 'through_wall' and not any(g(k) is not None for k in ('plate', 'sphere', 'circumferential', 'arbitrary', 'embedded',
+                                                                                    'nozzle', 'bar', 'ring', 'fillet'))):
+        return 'a through-wall crack (the residual enters as its whole-wall membrane and bending equivalent)'
+    return None
+
+
 def check_annex_9d_target(request, option, detail):
     """The Annex 9D clause must be the one for the crack geometry being assessed (9.3.4.3(c); EDR-C87 to C90)."""
     weld = option.weld
@@ -35,6 +49,10 @@ def check_annex_9d_target(request, option, detail):
     if request.bar is not None:
         raise ValueError('Annex 9D gives residual stresses at welded joints; the bar and bolt solutions have no weld joint here. Enter the '
                          'residual stress as a uniform value with its basis.')
+    consumer = whole_wall_consumer(request)
+    if partial and consumer:
+        raise ValueError(f'The selected profile is fitted over the crack face only (0 ≤ x ≤ a) and is not valid beyond x = a, but the route assesses '
+                         f'{consumer}. Select the full-thickness fit (a repair-weld profile, fitted over the crack face, cannot be used here).')
     if request.fillet is not None:
         if weld != 'tee_joint':
             raise ValueError('A crack at a fillet-weld toe takes the 9D.11 tee-joint distribution (main plate 9D.11.1 or stay plate 9D.11.2); '
@@ -129,7 +147,8 @@ def annex_9d_choices(request):
         allowed = {}
         for shell in shells:
             for direction in directions:
-                for fit in ('full_thickness', 'crack_face'):
+                # 0.99.43 (Codex H1): a 9D.12 repair profile is always fitted over the crack face (crack_depth_fit or uniform_upper_bound)
+                for fit in (('crack_face',) if weld == 'repair' else ('full_thickness', 'crack_face')):
                     option = type('O', (), {'weld': weld, 'shell': shell})
                     detail = {'flaw_orientation': butt_flaw(weld, direction) if butt else None, 'fit_range_x_over_t': 0.5 if fit == 'crack_face' else 1.0}
                     try:

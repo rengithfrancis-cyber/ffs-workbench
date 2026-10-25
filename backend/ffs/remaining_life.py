@@ -15,7 +15,7 @@ import copy
 
 from .crack_growth import LIMITING_STOPS, integrate, load_steps, resolve_law, tip_rate
 
-WORKFLOW_VERSION = '1.1.0'   # 1.1.0: STEP 6 declarations, 9.5.1.1 guidance, 9.5.1.3 statement (0.99.20)
+WORKFLOW_VERSION = '1.2.0'   # 1.2.0: rate-law range warnings recorded with the growth (0.99.43); 1.1.0: STEP 6 declarations, 9.5.1.1 guidance, 9.5.1.3 statement (0.99.20)
 HOURS_PER_YEAR = 8760.0
 LIMITS = {**LIMITING_STOPS, 'k_upper_reached': 'K reached the upper limit of the time-dependent law (KIC or KIC-H, 9F.5.5).'}
 MECHANISMS = {'fatigue': ('Fatigue', '9F.5.1.1, 9F.5.2'), 'corrosion_fatigue': ('Corrosion fatigue', '9F.5.1.4'),
@@ -93,6 +93,7 @@ def remaining_life_block(request, result, calculate):
     option = request.remaining_life
     unit = request.inputs.unit_system
     cyclic = option.mechanism in ('fatigue', 'corrosion_fatigue')
+    law_warnings = set()          # 0.99.43: applicability warnings of the rate law met during the integration (e.g. 9F.170 at R ≥ 0.5)
     payload = request.model_dump()
     # Each grown size is a plain assessment: blocks that are not re-evaluated per size are removed.
     for key in ('remaining_life', 'lbb', 'component', 'primary_profile', 'characterization'):
@@ -130,7 +131,7 @@ def remaining_life_block(request, result, calculate):
         out = {}
         for position, point in points.items():
             if cyclic:
-                delta_k, r, rate = tip_rate(spec, unit, steps, point['kp'], point['k_sr'])
+                delta_k, r, rate = tip_rate(spec, unit, steps, point['kp'], point['k_sr'], law_warnings)
                 info.update({f'delta_k_{position}': delta_k, f'r_{position}': r})
                 if law is not None:   # superimposed stress-corrosion term at the peak K of the block (EDR-C33)
                     k_max = max(f_max for _, _, f_max in steps)*point['kp'] + point['k_sr']
@@ -214,4 +215,6 @@ def remaining_life_block(request, result, calculate):
             'level': 'Level 3 procedure (9.5.1.1(g), 9.5.1.2); numerical steps only', 'disposition': 'not_evaluated',
             'notes': ['The alternative procedure of 9.5.1.3 (ASME VIII-3, KD-4) is not implemented.',
                       'Initiation of new cracks elsewhere (9.5.1.1(d)), retardation and load-sequence effects are not modelled.',
-                      'Thresholds may not apply in the presence of residual stress (9F.5.2.1); review the threshold choice.']}
+                      'Thresholds may not apply in the presence of residual stress (9F.5.2.1); review the threshold choice.']
+                     + [f'Rate law outside its stated range during the growth: {w}' for w in sorted(law_warnings)],
+            'law_warnings': sorted(law_warnings)}

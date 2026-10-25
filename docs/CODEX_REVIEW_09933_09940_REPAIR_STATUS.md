@@ -28,3 +28,22 @@ and committed on its own before implementation commits.
 | R-64 | UI-008 | P2 | Route-clear computes the FAD default before clearing discriminators | **Fixed** | 0.99.42: the FAD default is derived after the route discriminators are cleared; Example 9.5 from a hole route sends published_example |
 | R-65 | UI-018 | P2 | Typing a non-unit Lr,max does not update Eq. 9.23 availability live | **Fixed** | 0.99.42: `syncEq923` updates the Eq. 9.23 option and conflict while the cut-off is typed, focus kept |
 | R-66 | UI-024 | P2 | Active-editor route change keeps sample guidance | **Fixed** | 0.99.42: a started sample records its route key; a defining route change detaches it (status message); the sample's own fill re-baselines the key |
+
+## Codex's interrupted review of 0.99.41–0.99.42 (24 October 2026)
+
+Codex's closure review stopped at its usage limit before a review was written; its notes and fixtures are in
+`docs/evidence/codex-review-09941-09942-partial-20261024/`. Labels are Codex's where it gave them. All repaired in
+[0.99.43](REVIEW_REPAIR_09943_INCREMENT.md); independent review pending.
+
+| Label | Pri | Issue (short) | Status | Increment / evidence |
+|---|---|---|---|---|
+| (front) | — | Endpoint tie rule reports a pass while a higher interior point fails (R-50 repair) | **Fixed** | 0.99.43: tie rule withdrawn; the governing Kr is the highest found. Codex's 0.25° fixture is outside the envelope |
+| (front) | — | Near-π/2 integration departs from the identities again (R-55 repair) | **Fixed** | 0.99.43: 1 − sin φ without cancellation, w pinned to [0, 1]; Codex's 256-case sweep to 1e-15 |
+| H1 | P1 | Hole route takes a crack-face residual fit over the whole wall (R-59 regression) | **Fixed** | 0.99.43: `whole_wall_consumer` refuses crack-face and repair fits on hole and through-wall routes; menu agrees; sample 32 full-thickness Kr 1.1764 |
+| L1 | P2 | Front-scope ledger misses the hole routes (R-54 repair) | **Fixed** | 0.99.43: rule by curved-front source title (44 rows + 4 partial); route matrix extended; tested |
+| T42-1 | P2 | Empty circumferential block bypasses the route check (R-60 repair) | **Fixed** | 0.99.43: an empty block is a block; route facts equal `route_of` for every sample |
+| T42-2 | P2 | Saving an edited plate derives an unsupported pressure declaration | **Fixed** | 0.99.43: no declaration sent after a route edit; the server derives it (`declaration_for`), checked on all 55 samples |
+| T42-3 | P2 | A consistent legacy template's reconciled route is ignored by Start | **Fixed** | 0.99.43: the reconciled route is the effective route; stored revision unchanged |
+| T42-4 | P2 | A late solution-guide response replaces the focused input (R-65 path) | **Fixed** | 0.99.43: the response replaces only the guide card |
+| C1 | — | Sample guidance follows into another draft on the same route (R-66 path) | **Fixed** | 0.99.43: opening a draft or saved run clears the sample guidance |
+| (controls) | — | B31.12 Eq. 9F.170 range (R < 0.5) not recorded in an integration | **Fixed** | 0.99.43: rate-law warnings met during the growth are recorded and stated |

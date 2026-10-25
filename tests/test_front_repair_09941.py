@@ -15,6 +15,7 @@ from backend.ffs.models import CalculationRequest, WeightFunctionRequest
 from backend.ffs.weight_function import weight_function
 
 EVIDENCE = Path(__file__).resolve().parents[1]/'docs/evidence/codex-review-09933-09936-20261024'
+PARTIAL = Path(__file__).resolve().parents[1]/'docs/evidence/codex-review-09941-09942-partial-20261024'   # 0.99.43
 
 
 def evidence(name):
@@ -75,10 +76,18 @@ class SearchTests(unittest.TestCase):
         self.assertTrue(all(m['converged'] for m in front['local_maxima']))
         self.assertIn('surface', front['edge_trend'])
 
-    def test_a_continuous_endpoint_still_governs(self):
+    def test_the_governing_kr_is_never_below_a_found_point(self):
+        # 0.99.43 (EDR-H84): the endpoint tie rule is withdrawn. Codex's 0.25° fixture (interior 0.99625203 > limit > edge 0.99625154)
+        r = run(json.loads((PARTIAL/'endpoint-tie-confirm.json').read_text())['request'])
+        front = r['crack_front']
+        self.assertEqual(front['governing']['location'], 'interior')
+        self.assertGreater(front['governing']['kr'], r['fad']['kr_limit'])
+        self.assertEqual(r['fad']['status'], 'outside_envelope')                      # 0.99.42: within_envelope
         from test_pressure_solution import full_pressure
-        r = run(full_pressure())                                                     # a/t = 0.2: the front rises to the deepest point
-        self.assertEqual(r['crack_front']['governing']['location'], 'base')
+        shallow = run(full_pressure())                                               # a/t = 0.2: continuous at the deepest point
+        base = next(p['kr'] for p in shallow['fad']['points'] if p['position'] == 'base')
+        self.assertGreaterEqual(shallow['crack_front']['governing']['kr'], base)
+        self.assertAlmostEqual(shallow['crack_front']['governing']['kr'], base, delta=1e-6*base)
 
 
 class ManualCoefficientTests(unittest.TestCase):

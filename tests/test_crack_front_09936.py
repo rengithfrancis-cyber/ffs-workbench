@@ -62,7 +62,10 @@ class FullFrontTests(unittest.TestCase):
     def test_deepest_point_governs_a_shallow_crack_and_the_front_is_continuous(self):
         r = calculate(CalculationRequest.model_validate(full_pressure()))                 # a/t = 0.2, a/c = 0.125
         front = r['crack_front']
-        self.assertEqual(front['governing']['location'], 'base')
+        # 0.99.43 (EDR-H84): no endpoint tie rule — the governing Kr is the highest found, here at 89.9999° and equal to the deepest point's
+        base = next(p['kr'] for p in r['fad']['points'] if p['position'] == 'base')
+        self.assertAlmostEqual(front['governing']['kr'], base, delta=1e-6*base)
+        self.assertGreaterEqual(front['governing']['kr'], base)
         krs = [p['kr'] for p in front['points']]
         self.assertEqual(krs, sorted(krs))                                               # rising from the surface to the deepest point
         self.assertEqual(r['fad']['status'], 'within_envelope')

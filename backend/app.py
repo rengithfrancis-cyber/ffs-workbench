@@ -53,7 +53,7 @@ from .membership import MEMBERSHIP_VERSION, NEED_TITLES, ROLE_TITLES as PROJECT_
 from .workspace_models import ProjectMemberSet, ProjectVisibilitySet, TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate, IssuanceCreate, FinderSearch, FinderInterpret
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.99.42'
+APP_VERSION = '0.99.43'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
@@ -1561,7 +1561,8 @@ def create_app(db_path=None, access=None):
         # 0.99.38 (UI-014, EDR-H78): the Annex 9D choices the server guard accepts for this route, for the residual-profile form
         ns = lambda v: SimpleNamespace(**v) if isinstance(v, dict) else v
         route = SimpleNamespace(**{g: ns(request.get(g)) for g in ('bar', 'fillet', 'ring', 'nozzle', 'plate', 'sphere', 'embedded', 'circumferential',
-                                                                    'hole', 'arbitrary', 'tee_junction')})    # 0.99.41 (R-59): every route block
+                                                                    'hole', 'arbitrary', 'tee_junction')},    # 0.99.41 (R-59): every route block
+                                crack_type=request.get('crack_type'))                                          # 0.99.43: through-wall routes
         try:
             choices = annex_9d_choices(route)
         except (AttributeError, KeyError, TypeError):

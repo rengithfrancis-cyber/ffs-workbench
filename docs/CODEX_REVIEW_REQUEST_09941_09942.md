@@ -1,5 +1,8 @@
 # Independent closure review request — 0.99.41 and 0.99.42
 
+> **Superseded** by [CODEX_REVIEW_REQUEST_09941_09943.md](CODEX_REVIEW_REQUEST_09941_09943.md), which adds 0.99.43 (the repairs from
+> Codex's interrupted review of these two increments).
+
 Requested 24 October 2026. Claude implemented both increments as the single implementation owner. Every verification listed is the
 author's own implementation verification. Please review the repairs of
 [your closure review of 0.99.33–0.99.40](CODEX_REVIEW_09933_09940.md) (R-50–R-66) against the immutable commits, and report new findings

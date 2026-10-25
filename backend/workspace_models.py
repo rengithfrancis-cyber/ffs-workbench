@@ -310,7 +310,7 @@ class TemplateCreate(BaseModel):
     model_config = ConfigDict(extra='forbid')
     name: Name
     description: Text = ''
-    declaration: SolutionDeclaration
+    declaration: SolutionDeclaration | None = None     # 0.99.43 (T42-2): omitted → derived from the calculation's route (templates.declaration_for)
     route: Annotated[str, StringConstraints(max_length=80)] = ''
     route_title: Annotated[str, StringConstraints(max_length=300)] = ''
     calculation: dict

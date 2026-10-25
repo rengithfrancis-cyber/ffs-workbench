@@ -1623,6 +1623,7 @@ async function refreshWorkspace() {
 }
 function applyDraft(draft,revisions) {
   state.generation++;state.toolSession=null;state.draft=draft;state.pending=null;state.solutionRouteKey=null;state.routeTitle=null;state.title=draft.title;state.basis=clone(draft.basis);
+  state.sample=null;state.sampleRouteKey=null;state.journeyStep=null;   // 0.99.43 (Codex C1): a sample's guidance never follows into another draft
   state.inputs=clone(draft.calculation.inputs);state.example=exampleById(draft.calculation.example_id);
   state.result=null;state.snapshot=null;state.dirty=false;state.revisions=revisions;state.tab='assessment';state.studyCase=null;state.mode='workspace';
   loadOptions(draft.calculation);
@@ -1876,7 +1877,7 @@ async function openSnapshot(id) {
   await perform(async()=>{
     const record=await api(`/api/assessments/${id}`);
     state.generation++;state.toolSession=null;state.example=exampleById(record.request.example_id);
-    state.inputs=clone(record.request.inputs);state.result=record.result;state.snapshot=record;state.draft=null;state.dirty=false;
+    state.inputs=clone(record.request.inputs);state.result=record.result;state.snapshot=record;state.draft=null;state.dirty=false;state.sample=null;state.sampleRouteKey=null;state.journeyStep=null;   // 0.99.43 (C1)
     state.title=record.name;state.basis=clone(record.context?.basis||{});state.revisions=[];state.tab='assessment';state.studyCase=null;
     loadOptions(record.request);captureLookup();state.mode='workspace';
     renderNav();renderWorkspaceNav();render();status(`Saved run · ${record.name} · ${new Date(record.created_at).toLocaleString()}`);
@@ -2070,7 +2071,7 @@ function openStartDialog(projectId,templateId){
   if((state.pending||state.dirty)&&!mayLeave())return;      // 0.99.39 (UI-009): a dirty saved draft is guarded too
   const t=templateId&&templateById(templateId);
   state.start={project_id:projectId||state.draft?.project_id||state.projects[0]?.id||'__new',new_project:'',title:'',units:t?t.calculation.inputs.unit_system:state.inputs?.unit_system||'US',
-               decl:t?clone(t.declaration):clone(NEW_DECLARATION),guide:null,chosen:t?.route||null,template:t?t.id:null};
+               decl:t?clone(t.declaration):clone(NEW_DECLARATION),guide:null,chosen:t?templateRoute(t):null,template:t?t.id:null};
   renderStart();$('#start-dialog').showModal();fetchStartGuide();
 }
 async function fetchStartGuide(){
@@ -2149,7 +2150,7 @@ function renderStart(){
   $('#start-title-input').oninput=e=>{s.title=e.target.value;ready();};
   $('#start-units').onchange=e=>{s.units=e.target.value;};
   if(s.template||s.sample){$('#start-units').disabled=true;$('#start-units').title=s.sample?'A worked sample keeps the units its values are stored in (UI-002); change units after starting and the sample guidance is detached.':'';}
-  if($('#start-from'))$('#start-from').onchange=e=>{const t=templateById(e.target.value);s.template=t?t.id:null;s.detached=null;s.sample=null;if(t){s.decl=clone(t.declaration);s.chosen=t.route||null;s.units=t.calculation.inputs.unit_system;}else{s.decl=clone(NEW_DECLARATION);s.chosen=null;}s.guide=null;renderStart();fetchStartGuide();};
+  if($('#start-from'))$('#start-from').onchange=e=>{const t=templateById(e.target.value);s.template=t?t.id:null;s.detached=null;s.sample=null;if(t){s.decl=clone(t.declaration);s.chosen=templateRoute(t);s.units=t.calculation.inputs.unit_system;}else{s.decl=clone(NEW_DECLARATION);s.chosen=null;}s.guide=null;renderStart();fetchStartGuide();};
   f.querySelectorAll('[name="start-route"]').forEach(r=>r.onchange=()=>{s.chosen=r.value;if(detachStartSource(s,'the solution'))renderStart();else ready();});
   $('#start-cancel').onclick=()=>$('#start-dialog').close();
   f.onsubmit=e=>{e.preventDefault();if(startReady())perform(startNewAssessment);};
@@ -2187,6 +2188,10 @@ function blankRouteDefaults(){
   blank(state.sphere,['membrane_stress','bending_stress']);
   for(const o of [state.fillet,state.ring,state.nozzle,state.embedded,state.plate,state.hole,state.arbitrary,state.bar,state.sphere,state.circumferential])if(o&&'stress_source' in o)o.stress_source='';
 }
+// 0.99.43 (Codex T42-3): the effective route of a template is its reconciled route when it is consistent — a legacy template stored without a
+// route (saved incomplete before 0.99.42) starts on the route its calculation follows; the stored revision is never rewritten.
+function templateRoute(t){return t?.route_check?.consistent?t.route_check.route:(t?.route||null);}
+function templateRouteTitle(t){return t?.route_check?.consistent?t.route_check.route_title:(t?.route_title||'');}
 // 0.99.42 (R-60, EDR-H83): a template whose calculation does not follow the route chosen (the server's route_check, from its structural
 // route facts) is never applied after the route — the start stops and says why.
 function templateConflict(t,c){
@@ -2222,7 +2227,7 @@ async function startNewAssessment(){
     :'Chosen from the routes the solution guide offers for the declared component, crack, orientation, surface and loading.'};
   if(s.finder)state.solutionSelection.reason+=` Found with the assessment finder (catalog ${s.finder.version}, ${s.finder.entry}); the facts it did not establish were checked in the start dialog.`;
   if(s.finder?.model)state.solutionSelection.reason+=` Some facts were proposed from the description by ${s.finder.model.model} (prompt ${s.finder.model.prompt_version}) and confirmed by the user.`;
-  if(s.template&&templateById(s.template)){const t=templateById(s.template);applyTemplate(t);state.routeTitle=t.route_title||c.title;}
+  if(s.template&&templateById(s.template)){const t=templateById(s.template);applyTemplate(t);state.routeTitle=templateRouteTitle(t)||c.title;}
   Object.assign(state.applicability.declarations,{assessment_level:'level_2',...routeDeclarations()});
   state.tab='assessment';render();savePending();
   status(`New assessment · ${c.title} · enter the inputs listed at the top, then Run & save result`);
@@ -2478,7 +2483,8 @@ function openTemplateDialog(){
     const keep_steps=[...document.querySelectorAll('[data-keep]')].filter(x=>x.checked).map(x=>x.dataset.keep);
     const calculation=state.snapshot&&!state.draft&&!state.pending?state.snapshot.request:requestPayload();
     // 0.99.42 (R-60): after a route edit the recorded selection describes the old route; the declaration is then the current route's own
-    const body={name:$('#tpl-name').value.trim(),description:$('#tpl-description').value.trim(),declaration:routeUnchanged()?(state.solutionSelection?.declaration||state.solutionGuideDecl||defaultDeclaration()):defaultDeclaration(),
+    // 0.99.43 (Codex T42-2): after a route edit no declaration is sent; the server derives the one the calculation's route answers
+    const body={name:$('#tpl-name').value.trim(),description:$('#tpl-description').value.trim(),declaration:routeUnchanged()?(state.solutionSelection?.declaration||state.solutionGuideDecl||null):null,
       route:routeUnchanged()&&state.solutionSelection?.chosen||'',route_title:routeUnchanged()&&state.solutionSelection?.chosen?state.routeTitle||'':'',calculation,keep_steps,basis:clone(state.basis||{})};
     try{const t=await api('/api/templates',{method:'POST',body:JSON.stringify(body)});host.close();await loadTemplates();status(`Template saved: ${t.name}`);}
     catch(err){$('#tpl-error').textContent=err.message;}
@@ -2493,7 +2499,7 @@ function applyTemplate(t){
   state.coefficients=clone(calc.coefficients||{mode:'table_9b'});
   state.basis={...clone(t.basis||{}),author:state.session?.user?.display_name||t.basis?.author||''};
   state.solutionRouteKey=routeKeyFromState();
-  if(t.route)state.solutionSelection={declaration:clone(t.declaration),chosen:t.route,reason:`From the template "${t.name}" (route chosen when the template was made).`};
+  if(templateRoute(t))state.solutionSelection={declaration:clone(t.declaration),chosen:templateRoute(t),reason:t.route?`From the template "${t.name}" (route chosen when the template was made).`:`From the template "${t.name}" (route reconciled from its calculation; the stored revision is unchanged).`};
   state.relevance=null;state.relevanceKey=null;state.inputCheck=null;state.inputCheckKey=null;
 }
 function templatesCard(){
@@ -2750,7 +2756,10 @@ async function fetchSolutionGuide(){
   // The declaration may have changed while this request was in flight: never show candidates for an earlier declaration.
   if(JSON.stringify(state.solutionGuideDecl)!==key){await fetchSolutionGuide();return;}
   state.solutionGuide=g;
-  if(state.mode==='workspace'&&state.tab==='method')render();
+  // 0.99.43 (Codex T42-4): a late response replaces only the guide card, so a field being typed elsewhere keeps its focus and text
+  const card=$('#solution-guide-card');
+  if(card&&state.mode==='workspace'&&state.tab==='method'){card.outerHTML=solutionGuideCard();bindSolutionGuide();syncControls();}
+  else if(state.mode==='workspace'&&state.tab==='method')render();
 }
 function solutionGuideCard(){
   const d=state.solutionGuideDecl||(state.solutionGuideDecl=state.solutionSelection?clone(state.solutionSelection.declaration):defaultDeclaration());

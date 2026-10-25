@@ -16,7 +16,7 @@ blocks. An infinite-length crack grows in depth only.
 import copy
 import math
 
-GROWTH_VERSION = '1.3.0'  # 1.3.0: Kr of the governing point over the whole crack front in each step's record (0.99.41, R-52)
+GROWTH_VERSION = '1.4.0'  # 1.4.0: rate-law range warnings met during the growth are recorded (0.99.43); 1.3.0: Kr of the governing point over the whole crack front in each step's record (0.99.41, R-52)
 
 PRESETS = {
     'barsom_martensitic': {'table': '9F.4/9F.4M', 'label': 'Barsom upper bound · martensitic steels (yield 80–300 ksi / 552–2068 MPa), room temperature, air',
@@ -42,14 +42,19 @@ def threshold_value(spec, unit_system, r):
     return (7.0 if unit_system == 'SI' else 6.37)*(1 - 0.85*r)
 
 
-def growth_rate(spec, unit_system, delta_k, r):
+def growth_rate(spec, unit_system, delta_k, r, warnings=None):
+    """0.99.43: a rate block's applicability warning (e.g. Eq. 9F.170 at R ≥ 0.5, 9F.5.4.1) is added to `warnings` so the integrated
+    record carries it — before 0.99.43 only the single-rate laws tool showed it."""
     annex = getattr(spec, 'annex_law', None)
     if annex is not None:                        # 0.99.11 (EDR-H50): any printed 9F.5 law, evaluated by the laws tool's rate block
         if delta_k <= 0:
             return 0.0
         from types import SimpleNamespace
         from .growth_laws_9f5 import rate_block
-        return rate_block(SimpleNamespace(**annex.model_dump(), delta_k=delta_k, r=r, k_max=None), unit_system == 'SI')['rate']
+        block = rate_block(SimpleNamespace(**annex.model_dump(), delta_k=delta_k, r=r, k_max=None), unit_system == 'SI')
+        if warnings is not None and block.get('warning'):
+            warnings.add(block['warning'])
+        return block['rate']
     th = threshold_value(spec, unit_system, r)
     if spec.law in ('paris_threshold', 'modified_paris', 'walker') and delta_k <= th:
         return 0.0
@@ -179,7 +184,7 @@ def load_steps(growth):
     return [(step.cycles, step.min_factor, step.max_factor) for step in growth.blocks]
 
 
-def tip_rate(spec, unit, steps, kp, ksr):
+def tip_rate(spec, unit, steps, kp, ksr, warnings=None):
     """Cycle-weighted mean growth rate over one block and the governing (largest ΔK) step."""
     total = sum(n for n, _, _ in steps)
     rate, governing = 0.0, None
@@ -187,7 +192,7 @@ def tip_rate(spec, unit, steps, kp, ksr):
         delta_k = (f_max - f_min)*kp
         k_max = f_max*kp + ksr
         r = (f_min*kp + ksr)/k_max if k_max > 0 else 0.0
-        rate += n*growth_rate(spec, unit, delta_k, r)
+        rate += n*growth_rate(spec, unit, delta_k, r, warnings)
         if governing is None or delta_k > governing[0]:
             governing = (delta_k, r)
     return governing[0], governing[1], rate/total
@@ -218,6 +223,7 @@ def crack_growth(request):
     steps = load_steps(request.growth)
     cycles_per_block = sum(n for n, _, _ in steps)
     trace = {'fad': []}
+    law_warnings = set()
 
     def evaluate(a, c):
         data = copy.deepcopy(payload)
@@ -226,7 +232,7 @@ def crack_growth(request):
             result = calculate(CalculationRequest.model_validate(data))
         except Exception as exc:  # geometry or numerical domain reached
             raise StopIteration('solution_domain: '+str(exc).splitlines()[0][:200])
-        rows = {point['position']: tip_rate(spec, unit, steps, point['kp'], point['k_sr']) for point in result['points']}
+        rows = {point['position']: tip_rate(spec, unit, steps, point['kp'], point['k_sr'], law_warnings) for point in result['points']}
         edge = rows.get('edge', (None, None, 0.0))   # an infinite-length crack has no surface tip
         fad = result.get('fad')
         kr = {p['position']: p['kr'] for p in fad['points']} if fad else {}
@@ -249,7 +255,7 @@ def crack_growth(request):
                        thickness=t, limits=limits, step_fraction=request.growth.step_fraction)
     length = 'mm' if unit == 'SI' else 'in'
     life = remaining_life(result, request.growth)
-    return {'growth_version': GROWTH_VERSION, **result, 'remaining_life': life, 'unit': length, 'k_unit': 'MPa√m' if unit == 'SI' else 'ksi√in',
+    return {'growth_version': GROWTH_VERSION, **result, 'remaining_life': life, 'law_warnings': sorted(law_warnings), 'unit': length, 'k_unit': 'MPa√m' if unit == 'SI' else 'ksi√in',
             'law': spec.annex_law.law if getattr(spec, 'annex_law', None) else spec.law, 'law_c': spec.c, 'law_n': spec.n, 'walker_m': getattr(spec, 'walker_m', None),
             **({'annex_law': spec.annex_law.model_dump()} if getattr(spec, 'annex_law', None) else {}),
             'threshold_mode': spec.threshold_mode, 'threshold': getattr(spec, 'threshold', None),

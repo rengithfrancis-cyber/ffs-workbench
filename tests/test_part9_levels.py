@@ -27,7 +27,9 @@ class LevelOutcomeTests(unittest.TestCase):
         hot = full_pressure(); hot['inputs']['pressure'] *= 3
         out = run(hot)['level_outcome']
         self.assertEqual(out['criterion'], 'not_met'); self.assertEqual(out['actions_clause'], '9.4.3.6'); self.assertIn('Perform a Level 3 Assessment', out['actions'])
-        self.assertEqual(len(out['points']), 2)
+        # 0.99.43 (EDR-H84): no endpoint tie rule — the front's highest Kr (here at φ ≈ 90°, equal to the deepest point to 1e-6) is listed too
+        self.assertEqual([p['position'] for p in out['points']][:2], ['base', 'edge'])
+        self.assertLessEqual(len(out['points']), 3)
 
     def test_level_1_by_the_level_2_calculation(self):
         d = full_pressure(); d['applicability'] = {'declarations': {'assessment_level': 'level_1'}, 'reviews': {}}

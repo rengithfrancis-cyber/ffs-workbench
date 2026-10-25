@@ -320,6 +320,9 @@ def clause_heading(area, line, next_line=''):
         line += ' '+next_line.strip()
     return re.match(r'('+area+r'(?:\.\d+)+)\s+([A-Z].*)',line)
 
+CURVED_FRONT = re.compile(r'semi-elliptical|elliptical|quarter-circular|semi-circular', re.I)   # crack shapes with a curved front
+
+
 def main():
     assert hashlib.sha256(PDF.read_bytes()).hexdigest()==SOURCE_HASH
     raw=TEXT.read_text();parts=re.split(r'=== PDF PAGE (\d+) ===\n',raw)
@@ -610,10 +613,12 @@ def main():
     # only. That is stated on its row, so a row does not read as covering 9.4.3.2 STEP 12.2's critical location along the front.
     for row in items.values():
         sid=row['source_id']
-        if (row['kind']=='solution' and re.match(r'^[KR][A-Z]*(SC|EC)[A-Z]*E\d?$',sid) and sid not in ('KCSCLE1','KCSCLE2','RCSCLE1','RCSCLE2')
+        # 0.99.43 (EDR-H84, Codex L1): matched by the crack shape in the source title, not by a code pattern (which missed KPHSC1/2,
+        # RPHSC1/2, the nozzle corner and the bar/bolt rows); tests/test_front_repair_09941.py checks every such row.
+        if (row['kind']=='solution' and CURVED_FRONT.search(row['title']) and sid not in ('KCSCLE1','KCSCLE2','RCSCLE1','RCSCLE2')
                 and row['implementation_status']!='reference_only'):
-            row['remaining']=(row.get('remaining') or '').rstrip()+(' Crack front (plan P4, open): K and the FAD are evaluated at the endpoints only on this '
-                                                                  'route; the critical location along the front (9.4.3.2 STEP 12.2) is not searched '
+            row['remaining']=(row.get('remaining') or '').rstrip()+(' Crack front (plan P4, open): K and the FAD are evaluated at the route\'s tabulated points only (its endpoints, or the points its '
+                                                                  'solution gives); the critical location along the front (9.4.3.2 STEP 12.2) is not searched '
                                                                   '(docs/CRACK_FRONT_ROUTE_MATRIX.md).')
     # Validate continuous equation numbering against every labelled source formula.
     eq_counts={'9':23,'9A':0,'9B':300,'9C':124,'9D':65,'9E':32,'9F':178}
@@ -625,7 +630,7 @@ def main():
                    'kinds':dict(Counter(r['kind'] for r in entries if r['area']==area)),
                    'statuses':dict(Counter(r['implementation_status'] for r in entries if r['area']==area)),
                    'coverage_modes':dict(Counter(r['coverage_mode'] for r in entries if r['area']==area and r['coverage_mode']))} for area,bounds in AREAS.items()}
-    document={'id':'api-579-2021-part9-af-coverage','version':'2.0.38','application_version':'0.99.42','engine_version':'0.67.0',
+    document={'id':'api-579-2021-part9-af-coverage','version':'2.0.39','application_version':'0.99.43','engine_version':'0.68.0',
               'source':{'filename':PDF.name,'sha256':SOURCE_HASH,'pdf_pages':1478,'publication_status':'unverified','owner_response':'Publication status unknown'},
               'scope':'All Part 9 and Annexes 9A–9F; mandatory dependencies are tracked, not silently excluded.',
               'inventory_status':'annexes_9a_to_9f_mapped_pending_independent_review_part_9_mapping_in_progress',

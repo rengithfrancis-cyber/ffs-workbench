@@ -17,6 +17,13 @@ The inventory rows carry the same statement.
 | Sphere surface — KSSCCE1/2/3 (RSSCCE1/2/3) | Tables 9B.19/9B.20; 9B.14 family | Endpoints only | P4 |
 | Sphere embedded — KSECCE (RSECCE) | As implemented for the route | The route's tabulated points only | P4 |
 | Fillet-weld toe — KFWSCE1 (RFWSCE1) | Table 9B.22 | Endpoints only | P4 |
+| Plate with a hole, bore surface and corner — KPHSC1, KPHSC2 (RPHSC1, RPHSC2) (0.99.43, Codex L1) | 9B.4.3/9B.4.4 | Endpoints only (φ = π/2 and 0) | P4 |
+| Nozzle corner, quarter-circular — KNCC1, KNCC2 (RNCC1, RNCC2) (0.99.43) | 9B.8.1/9B.8.2 | The solution's points only | P4 |
+| Round bar and bolt, semi-circular — KBSCC, KBSC (RBSCC, RBSC) (0.99.43) | 9B.10 | The solution's points only | P4 |
+
+**Rule (0.99.43, EDR-H84).** Every solution row whose source title names a curved front (semi-elliptical, elliptical, quarter-circular or
+semi-circular) carries a crack-front statement in the inventory. The rows are found by that title, not by a code pattern; 0.99.41's
+pattern missed the hole, nozzle and bar/bolt rows. `tests/test_front_repair_09941.py` checks every such row.
 
 **Consumers (P5, closed in 0.99.41 under R-52).** Wherever a front is evaluated, the governing point over endpoints and interior is used by
 load-case ranking, saved studies, reruns, run comparisons, the limiting-flaw search, the tearing series, crack growth, the Annex 9I
@@ -24,4 +31,5 @@ peak Kr, the run, engineering and study reports and the FAD chart (`backend/ffs/
 
 **Search (0.99.41, R-50).** A 1° scan on 1°–89° plus 10⁻⁴°, 10⁻³°, 0.01°, 0.05°, 0.1°, 0.25° and 0.5° from each endpoint. Every local maximum
 is refined by golden-section search to 10⁻⁴°. An interior maximum within 0.5° of an endpoint, and within 10⁻⁶ relative of that endpoint's
-Kr, is that endpoint (the front is continuous there). The remaining change at each end of the scan is reported (`edge_trend`).
+Kr, was treated as that endpoint in 0.99.41–0.99.42; that tie rule is withdrawn in 0.99.43 (EDR-H84) because it could report a lower
+Kr across the FAD limit. The governing point is the highest Kr found. The remaining change at each end of the scan is reported (`edge_trend`).
