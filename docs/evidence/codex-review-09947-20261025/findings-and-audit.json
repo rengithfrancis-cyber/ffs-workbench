@@ -1,0 +1,23 @@
+{
+  "author_postgres_hash_matches": true,
+  "author_postgres_summary": [
+    "Ran 1195 tests in 118.140s",
+    "OK (skipped=10)"
+  ],
+  "author_browser_stats": {
+    "startTime": "2026-10-25T18:26:58.794Z",
+    "duration": 614306.927,
+    "expected": 232,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "review_commit": "89dfac6",
+  "kit_commit": "57c0b71",
+  "closures": {
+    "R-71": "closed",
+    "R-68": "closed",
+    "R-60": "closed"
+  },
+  "new_findings": []
+}

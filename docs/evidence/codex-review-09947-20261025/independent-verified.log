@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/browser/codex-09947.spec.cjs:5:1 › Independent: normal Method B and C mid-entry saves refuse short lists and remain editable (3.8s)
+
+  1 passed (4.4s)

@@ -1,0 +1,179 @@
+{
+  "model_bounds": [
+    {
+      "field": "calculation.inputs.primary_stress",
+      "bounds": [
+        5,
+        5
+      ]
+    },
+    {
+      "field": "calculation.coefficients.a0",
+      "bounds": [
+        7,
+        7
+      ]
+    },
+    {
+      "field": "calculation.coefficients.a1",
+      "bounds": [
+        7,
+        7
+      ]
+    },
+    {
+      "field": "calculation.fad_curve.points",
+      "bounds": [
+        2,
+        200
+      ]
+    },
+    {
+      "field": "calculation.fad_curve.points[]",
+      "bounds": [
+        2,
+        2
+      ]
+    },
+    {
+      "field": "calculation.circumferential.axial_stress",
+      "bounds": [
+        5,
+        5
+      ]
+    },
+    {
+      "field": "calculation.remaining_life.growth.blocks",
+      "bounds": [
+        1,
+        500
+      ]
+    },
+    {
+      "field": "calculation.sphere.stress",
+      "bounds": [
+        5,
+        5
+      ]
+    },
+    {
+      "field": "calculation.sphere.linear_stress",
+      "bounds": [
+        2,
+        2
+      ]
+    },
+    {
+      "field": "calculation.plate.stress",
+      "bounds": [
+        5,
+        5
+      ]
+    },
+    {
+      "field": "calculation.arbitrary.stress_points",
+      "bounds": [
+        2,
+        501
+      ]
+    },
+    {
+      "field": "calculation.arbitrary.stress_points[]",
+      "bounds": [
+        2,
+        2
+      ]
+    },
+    {
+      "field": "calculation.embedded.stress",
+      "bounds": [
+        5,
+        5
+      ]
+    },
+    {
+      "field": "calculation.nozzle.stress",
+      "bounds": [
+        4,
+        4
+      ]
+    },
+    {
+      "field": "calculation.load_cases.cases",
+      "bounds": [
+        1,
+        20
+      ]
+    },
+    {
+      "field": "calculation.load_cases.cases[].primary_stress",
+      "bounds": [
+        5,
+        5
+      ]
+    },
+    {
+      "field": "calculation.load_cases.cases[].secondary_coefficients",
+      "bounds": [
+        5,
+        5
+      ]
+    },
+    {
+      "field": "calculation.ductile_tearing.increments",
+      "bounds": [
+        1,
+        40
+      ]
+    },
+    {
+      "field": "calculation.method_c.steps",
+      "bounds": [
+        4,
+        200
+      ]
+    },
+    {
+      "field": "calculation.method_c.steps[]",
+      "bounds": [
+        2,
+        2
+      ]
+    },
+    {
+      "field": "calculation.primary_profile.points",
+      "bounds": [
+        0,
+        500
+      ]
+    },
+    {
+      "field": "calculation.primary_profile.points[]",
+      "bounds": [
+        2,
+        2
+      ]
+    },
+    {
+      "field": "calculation.characterization.flaw_group.flaws",
+      "bounds": [
+        1,
+        20
+      ]
+    },
+    {
+      "field": "calculation.stress_profiles.residual.coefficients",
+      "bounds": [
+        5,
+        5
+      ]
+    }
+  ],
+  "bound_count": 24,
+  "manifest_count": 1053,
+  "mismatches": [],
+  "kit_hashes": {
+    "ffs-pe-eval-09947.tar.gz": "5948c68157db1e3a5847ce9125f569bc8a4f7ee67ee5f2a74e130e5fc6bd833d",
+    "ffs-pe-eval-operators-09947.tar.gz": "d958dcbdf70fdc23db9a70c12808cbddf9aab9381464435b593a3cc473d9fc85"
+  }
+}

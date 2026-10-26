@@ -1,0 +1,119 @@
+
+Running 10 tests using 1 worker
+
+  ✘   1 tests/browser/codex-09947.spec.cjs:5:1 › Independent: normal Method B and C mid-entry saves refuse short lists and remain editable (1.0m)
+  ✓   2 tests/browser/repair-09943.spec.cjs:10:1 › H1: a crack at a hole offers only the full-thickness residual fit (1.6s)
+  ✓   3 tests/browser/repair-09943.spec.cjs:20:1 › T42-1: a template with an empty circumferential block is checked as circumferential (1.0s)
+  ✓   4 tests/browser/repair-09943.spec.cjs:26:1 › T42-2: a cylinder edited to a plate saves as a plate template with a derived declaration (1.7s)
+  ✓   5 tests/browser/repair-09943.spec.cjs:42:1 › T42-3: a consistent legacy template starts on its reconciled route with its values (1.8s)
+  ✓   6 tests/browser/repair-09943.spec.cjs:53:1 › T42-4: a late solution-guide response leaves the typed cut-off focused (1.4s)
+  ✘   7 tests/browser/repair-09945.spec.cjs:8:1 › R-67: a correctly declared template with an empty route block starts, opens every step and runs (1.0m)
+  ✓   8 tests/browser/repair-09945.spec.cjs:24:1 › R-68: a malformed template is refused with its reason and the library still lists (1.0s)
+  ✓   9 tests/browser/repair-09947.spec.cjs:11:1 › R-71: an empty, short or long coefficient row is refused and never listed (1.1s)
+  ✓  10 tests/browser/repair-09947.spec.cjs:22:1 › R-71: a row of five blank coefficients starts with every position editable and runs once they are entered (2.2s)
+
+
+  1) tests/browser/codex-09947.spec.cjs:5:1 › Independent: normal Method B and C mid-entry saves refuse short lists and remain editable 
+
+    [31mTest timeout of 60000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('#level3-add')[22m
+    [2m    - locator resolved to <button type="button" class="button" id="level3-add">Record a Level 3 assessment</button>[22m
+    [2m  - attempting click action[22m
+    [2m    2 × waiting for element to be visible, enabled and stable[22m
+    [2m      - element is not visible[22m
+    [2m    - retrying click action[22m
+    [2m    - waiting 20ms[22m
+    [2m    2 × waiting for element to be visible, enabled and stable[22m
+    [2m      - element is not visible[22m
+    [2m    - retrying click action[22m
+    [2m      - waiting 100ms[22m
+    [2m    111 × waiting for element to be visible, enabled and stable[22m
+    [2m        - element is not visible[22m
+    [2m      - retrying click action[22m
+    [2m        - waiting 500ms[22m
+
+
+       8 |  await tab(page,'Method & coefficients');if(!await page.locator('#fad-curve-points').isVisible())await page.locator('#fad-curve-details summary').click();await expect(page.locator('#fad-curve-points')).toBeEditable();await page.locator('#fad-curve-points').fill('0.001 10000\n0.002 20000\n0.003 30000\n0.004 40000\n0.005 45000\n0.006 48000\n0.007 50000');await save(page,'B with rows',201);
+       9 |  await tab(page,'Method & coefficients');if(!await page.locator('#fad-curve-mode').isVisible())await page.locator('#fad-curve-details summary').click();await page.locator('#fad-curve-mode').selectOption('general');
+    > 10 |  await page.locator('#level3-add').click();await page.locator('#l3-method').selectOption('C');const c=await save(page,'C before rows',422);expect(c.detail).toContain('method_c.steps has 0 members');await page.locator('#tpl-cancel').click();await tab(page,'Method & coefficients');await expect(page.locator('#mc-steps_text')).toBeEditable();await page.locator('#mc-steps_text').fill('1 1\n2 2\n3 3\n4 4');await save(page,'C with rows',201);
+         |                                    ^
+      11 |  fs.writeFileSync('../evidence/mid-entry.json',JSON.stringify({method_b:b,method_c:c,repaired_in_editor:true},null,2));
+      12 | });
+      13 |
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09947/source/tests/browser/codex-09947.spec.cjs:10:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/browser-artifacts/codex-09947-Independent-no-bcb62-t-lists-and-remain-editable/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/browser-artifacts/codex-09947-Independent-no-bcb62-t-lists-and-remain-editable/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/browser-artifacts/codex-09947-Independent-no-bcb62-t-lists-and-remain-editable/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/browser-artifacts/codex-09947-Independent-no-bcb62-t-lists-and-remain-editable/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/browser/repair-09945.spec.cjs:8:1 › R-67: a correctly declared template with an empty route block starts, opens every step and runs 
+
+    [31mTest timeout of 60000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('#start-submit')[22m
+    [2m    - locator resolved to <button disabled type="submit" id="start-submit" class="button primary">Start assessment</button>[22m
+    [2m  - attempting click action[22m
+    [2m    2 × waiting for element to be visible, enabled and stable[22m
+    [2m      - element is not enabled[22m
+    [2m    - retrying click action[22m
+    [2m    - waiting 20ms[22m
+    [2m    2 × waiting for element to be visible, enabled and stable[22m
+    [2m      - element is not enabled[22m
+    [2m    - retrying click action[22m
+    [2m      - waiting 100ms[22m
+    [2m    115 × waiting for element to be visible, enabled and stable[22m
+    [2m        - element is not enabled[22m
+    [2m      - retrying click action[22m
+    [2m        - waiting 500ms[22m
+
+
+      13 |   await page.locator(`[data-template-start="${t.id}"]`).click();
+      14 |   await page.locator('#start-new-project').fill('Defaulted block');await page.locator('#start-title-input').fill('Correct circ declaration');
+    > 15 |   await page.locator('#start-submit').click();await busy(page);
+         |                                       ^
+      16 |   for(const name of ['Assessment','Method & coefficients','Material & stress','Applicability','Basis & revisions'])
+      17 |     {await tab(page,name);await busy(page);}                                                   // 0.99.44: Method threw on surface.toUpperCase()
+      18 |   await tab(page,'Method & coefficients');
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09947/source/tests/browser/repair-09945.spec.cjs:15:39
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/browser-artifacts/repair-09945-R-67-a-correc-5cd5c-s-opens-every-step-and-runs/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/browser-artifacts/repair-09945-R-67-a-correc-5cd5c-s-opens-every-step-and-runs/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/browser-artifacts/repair-09945-R-67-a-correc-5cd5c-s-opens-every-step-and-runs/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/browser-artifacts/repair-09945-R-67-a-correc-5cd5c-s-opens-every-step-and-runs/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests/browser/codex-09947.spec.cjs:5:1 › Independent: normal Method B and C mid-entry saves refuse short lists and remain editable 
+    tests/browser/repair-09945.spec.cjs:8:1 › R-67: a correctly declared template with an empty route block starts, opens every step and runs 
+  8 passed (2.3m)

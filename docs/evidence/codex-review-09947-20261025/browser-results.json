@@ -1,0 +1,614 @@
+{
+  "config": {
+    "configFile": "/Users/Jackie/Documents/ASME software/.work/codex-review-09947/source/review-playwright.config.cjs",
+    "rootDir": "/Users/Jackie/Documents/ASME software/.work/codex-review-09947/source/tests/browser",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "../evidence/browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/Users/Jackie/Documents/ASME software/.work/codex-review-09947/evidence/browser-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/Jackie/Documents/ASME software/.work/codex-review-09947/source/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "codex-09947.spec.cjs",
+      "file": "codex-09947.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "Independent: normal Method B and C mid-entry saves refuse short lists and remain editable",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 60487,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/Jackie/Documents/ASME software/.work/codex-review-09947/source/tests/browser/codex-09947.spec.cjs",
+                        "column": 36,
+                        "line": 10
+                      },
+                      "message": "Error: locator.click: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#level3-add')\u001b[22m\n\u001b[2m    - locator resolved to <button type=\"button\" class=\"button\" id=\"level3-add\">Record a Level 3 assessment</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    111 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m        - element is not visible\u001b[22m\n\u001b[2m      - retrying click action\u001b[22m\n\u001b[2m        - waiting 500ms\u001b[22m\n\n\n   8 |  await tab(page,'Method & coefficients');if(!await page.locator('#fad-curve-points').isVisible())await page.locator('#fad-curve-details summary').click();await expect(page.locator('#fad-curve-points')).toBeEditable();await page.locator('#fad-curve-points').fill('0.001 10000\\n0.002 20000\\n0.003 30000\\n0.004 40000\\n0.005 45000\\n0.006 48000\\n0.007 50000');await save(page,'B with rows',201);\n   9 |  await tab(page,'Method & coefficients');if(!await page.locator('#fad-curve-mode').isVisible())await page.locator('#fad-curve-details summary').click();await page.locator('#fad-curve-mode').selectOption('general');\n> 10 |  await page.locator('#level3-add').click();await page.locator('#l3-method').selectOption('C');const c=await save(page,'C before rows',422);expect(c.detail).toContain('method_c.steps has 0 members');await page.locator('#tpl-cancel').click();await tab(page,'Method & coefficients');await expect(page.locator('#mc-steps_text')).toBeEditable();await page.locator('#mc-steps_text').fill('1 1\\n2 2\\n3 3\\n4 4');await save(page,'C with rows',201);\n     |                                    ^\n  11 |  fs.writeFileSync('../evidence/mid-entry.json',JSON.stringify({method_b:b,method_c:c,repaired_in_editor:true},null,2));\n  12 | });\n  13 |\n    at /Users/Jackie/Documents/ASME software/.work/codex-review-09947/source/tests/browser/codex-09947.spec.cjs:10:36"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-26T02:23:39.429Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/Jackie/Documents/ASME software/.work/codex-review-09947/evidence/browser-artifacts/codex-09947-Independent-no-bcb62-t-lists-and-remain-editable/test-failed-1.png"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/Jackie/Documents/ASME software/.work/codex-review-09947/evidence/browser-artifacts/codex-09947-Independent-no-bcb62-t-lists-and-remain-editable/error-context.md"
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/Jackie/Documents/ASME software/.work/codex-review-09947/evidence/browser-artifacts/codex-09947-Independent-no-bcb62-t-lists-and-remain-editable/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "d02011cc7413686a765c-edb818cb736e4ad0d7fa",
+          "file": "codex-09947.spec.cjs",
+          "line": 5,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "repair-09943.spec.cjs",
+      "file": "repair-09943.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "H1: a crack at a hole offers only the full-thickness residual fit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1595,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-26T02:24:41.089Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "80c618d8f2663559bff4-979f291a3f1e264632a1",
+          "file": "repair-09943.spec.cjs",
+          "line": 10,
+          "column": 1
+        },
+        {
+          "title": "T42-1: a template with an empty circumferential block is checked as circumferential",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1007,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-26T02:24:43.286Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "80c618d8f2663559bff4-1bf6fa2940ac1d7ebe5a",
+          "file": "repair-09943.spec.cjs",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "T42-2: a cylinder edited to a plate saves as a plate template with a derived declaration",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1746,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-26T02:24:44.302Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "80c618d8f2663559bff4-e11aed81ffaae2167eb0",
+          "file": "repair-09943.spec.cjs",
+          "line": 26,
+          "column": 1
+        },
+        {
+          "title": "T42-3: a consistent legacy template starts on its reconciled route with its values",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1768,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-26T02:24:46.056Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "80c618d8f2663559bff4-3a10c35f28545da0ba90",
+          "file": "repair-09943.spec.cjs",
+          "line": 42,
+          "column": 1
+        },
+        {
+          "title": "T42-4: a late solution-guide response leaves the typed cut-off focused",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1357,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-26T02:24:47.834Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "80c618d8f2663559bff4-4c7af06baead57feff3c",
+          "file": "repair-09943.spec.cjs",
+          "line": 53,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "repair-09945.spec.cjs",
+      "file": "repair-09945.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "R-67: a correctly declared template with an empty route block starts, opens every step and runs",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 60547,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 60000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "/Users/Jackie/Documents/ASME software/.work/codex-review-09947/source/tests/browser/repair-09945.spec.cjs",
+                        "column": 39,
+                        "line": 15
+                      },
+                      "message": "Error: locator.click: Test timeout of 60000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#start-submit')\u001b[22m\n\u001b[2m    - locator resolved to <button disabled type=\"submit\" id=\"start-submit\" class=\"button primary\">Start assessment</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    115 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m        - element is not enabled\u001b[22m\n\u001b[2m      - retrying click action\u001b[22m\n\u001b[2m        - waiting 500ms\u001b[22m\n\n\n  13 |   await page.locator(`[data-template-start=\"${t.id}\"]`).click();\n  14 |   await page.locator('#start-new-project').fill('Defaulted block');await page.locator('#start-title-input').fill('Correct circ declaration');\n> 15 |   await page.locator('#start-submit').click();await busy(page);\n     |                                       ^\n  16 |   for(const name of ['Assessment','Method & coefficients','Material & stress','Applicability','Basis & revisions'])\n  17 |     {await tab(page,name);await busy(page);}                                                   // 0.99.44: Method threw on surface.toUpperCase()\n  18 |   await tab(page,'Method & coefficients');\n    at /Users/Jackie/Documents/ASME software/.work/codex-review-09947/source/tests/browser/repair-09945.spec.cjs:15:39"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-26T02:24:49.205Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/Jackie/Documents/ASME software/.work/codex-review-09947/evidence/browser-artifacts/repair-09945-R-67-a-correc-5cd5c-s-opens-every-step-and-runs/test-failed-1.png"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/Jackie/Documents/ASME software/.work/codex-review-09947/evidence/browser-artifacts/repair-09945-R-67-a-correc-5cd5c-s-opens-every-step-and-runs/error-context.md"
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/Jackie/Documents/ASME software/.work/codex-review-09947/evidence/browser-artifacts/repair-09945-R-67-a-correc-5cd5c-s-opens-every-step-and-runs/trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "232d302b0046206a55aa-a513a1ad38dc9ee80c78",
+          "file": "repair-09945.spec.cjs",
+          "line": 8,
+          "column": 1
+        },
+        {
+          "title": "R-68: a malformed template is refused with its reason and the library still lists",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1005,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-26T02:25:50.414Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "232d302b0046206a55aa-f09fadd9a3e729fce4b4",
+          "file": "repair-09945.spec.cjs",
+          "line": 24,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "repair-09947.spec.cjs",
+      "file": "repair-09947.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "R-71: an empty, short or long coefficient row is refused and never listed",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1065,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-26T02:25:51.551Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ffeda6b2abda9591c207-9c5cdc5b26696744873a",
+          "file": "repair-09947.spec.cjs",
+          "line": 11,
+          "column": 1
+        },
+        {
+          "title": "R-71: a row of five blank coefficients starts with every position editable and runs once they are entered",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2191,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-26T02:25:52.625Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ffeda6b2abda9591c207-13882e9967718e2132c2",
+          "file": "repair-09947.spec.cjs",
+          "line": 22,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-26T02:23:39.138Z",
+    "duration": 135721.943,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

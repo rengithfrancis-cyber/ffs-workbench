@@ -1,0 +1,16 @@
+{
+  "README.md": "8d094fa967d0c4040b72b05a8f2edc968c7737d73e055c9e2373bb067b91c27f",
+  "audit.json": "46a99200f5563675b3c22fd4af30b18d9c4e84ea0489565802abc04d03f6f3b0",
+  "audit.py": "5e5130cbc12fd923ebd1948120957c7d3edf93ce4c0dc37f31b21815163be5fb",
+  "browser-results.json": "cd0d4d1de46ddad878156e7f578e6f777070ddad40aeab34a03d8336ac3e2269",
+  "browser-run-final.log": "60c77a79c2bc1e608ea71316533b817db89d72a0ef92b0fd5282fd702480a7d0",
+  "browser-run.log": "107c9619e73b56f02126a1e95e5fa644e7ed10b560f4321092fbac2a773c28c1",
+  "codex-09947.spec.cjs": "e71589db71d8be6efe0ec36d47b6c697760ba0838ffde0105d25a72dab21a47a",
+  "contracts.log": "84e90d772708483fd6c17e320e054324da8d2d1be0903c811c54c26d90f56e3a",
+  "findings-and-audit.json": "0c92dc93d712c17865ddff864e2c70d409609881bf1d09dbaa986be3e2d49cff",
+  "independent-results.json": "b7f94d7cbc28c1791a8d2e4541bbf6f27be490253f37fdcf9341ca067a46069e",
+  "independent-verified.log": "0e28c58f0521224bff1447c532349c0cff43b700cfe7246cd214a12dcd4c07fa",
+  "javascript.log": "a6aaea359f60191441797b808f57dbe51ec5a97ac34429881a7045ffebf65feb",
+  "mid-entry.json": "3f065b2730afc6d169663085f6f9612a4251db48eabc2f2198d541ad9edf0bb3",
+  "python-full.log": "24bbde91988ec0e493cb7a95d8de5d572ba08ac02957275228db09309b24791b"
+}

@@ -1,0 +1,55 @@
+
+Running 10 tests using 1 worker
+
+  ✘   1 tests/browser/codex-09947.spec.cjs:5:1 › Independent: normal Method B and C mid-entry saves refuse short lists and remain editable (1.0m)
+  ✓   2 tests/browser/repair-09943.spec.cjs:10:1 › H1: a crack at a hole offers only the full-thickness residual fit (1.6s)
+  ✓   3 tests/browser/repair-09943.spec.cjs:20:1 › T42-1: a template with an empty circumferential block is checked as circumferential (1.0s)
+  ✓   4 tests/browser/repair-09943.spec.cjs:26:1 › T42-2: a cylinder edited to a plate saves as a plate template with a derived declaration (1.9s)
+  ✓   5 tests/browser/repair-09943.spec.cjs:42:1 › T42-3: a consistent legacy template starts on its reconciled route with its values (1.8s)
+  ✓   6 tests/browser/repair-09943.spec.cjs:53:1 › T42-4: a late solution-guide response leaves the typed cut-off focused (1.3s)
+  ✓   7 tests/browser/repair-09945.spec.cjs:8:1 › R-67: a correctly declared template with an empty route block starts, opens every step and runs (2.0s)
+  ✓   8 tests/browser/repair-09945.spec.cjs:24:1 › R-68: a malformed template is refused with its reason and the library still lists (972ms)
+  ✓   9 tests/browser/repair-09947.spec.cjs:11:1 › R-71: an empty, short or long coefficient row is refused and never listed (1.0s)
+  ✓  10 tests/browser/repair-09947.spec.cjs:22:1 › R-71: a row of five blank coefficients starts with every position editable and runs once they are entered (2.4s)
+
+
+  1) tests/browser/codex-09947.spec.cjs:5:1 › Independent: normal Method B and C mid-entry saves refuse short lists and remain editable 
+
+    [31mTest timeout of 60000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('#save-template')[22m
+
+
+      2 | const busy=page=>expect(page.locator('body')).toHaveAttribute('aria-busy','false');
+      3 | async function start(page){const b=JSON.parse(fs.readFileSync('docs/evidence/codex-review-09946-20261025/empty-vector-template.json','utf8'));b.calculation.inputs.primary_stress=[12000,-1500,300,0,0];const r=await page.request.post('/api/templates',{data:b});expect(r.status()).toBe(201);const id=(await r.json()).id;await page.goto('/');await busy(page);await page.locator(`[data-template-start="${id}"]`).click();await page.waitForLoadState('networkidle');await page.locator('#start-project').selectOption('__new');await page.locator('#start-new-project').fill('Variable row review');await page.locator('#start-title-input').fill('Mid entry');await page.locator('#start-submit').click();await busy(page);}
+    > 4 | async function save(page,name,status){await tab(page,'Basis & revisions');await page.locator('#save-template').click();await page.locator('#tpl-name').fill(name);const p=page.waitForResponse(r=>r.request().method()==='POST'&&/\/api\/templates$/.test(r.url()));await page.locator('#tpl-submit').click();const r=await p;expect(r.status()).toBe(status);return r.json();}
+        |                                                                                                                ^
+      5 | test('Independent: normal Method B and C mid-entry saves refuse short lists and remain editable',async({page})=>{
+      6 |  await start(page);await tab(page,'Method & coefficients');await page.locator('#fad-curve-details summary').click();await page.locator('#fad-curve-mode').selectOption('material');
+      7 |  const b=await save(page,'B before rows',422);expect(b.detail).toContain('fad_curve.points has 0 members');await expect(page.locator('#tpl-error')).toContainText('fad_curve.points');await page.locator('#tpl-cancel').click();
+        at save (/Users/Jackie/Documents/ASME software/.work/codex-review-09947/source/tests/browser/codex-09947.spec.cjs:4:112)
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09947/source/tests/browser/codex-09947.spec.cjs:7:10
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/browser-artifacts/codex-09947-Independent-no-bcb62-t-lists-and-remain-editable/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/browser-artifacts/codex-09947-Independent-no-bcb62-t-lists-and-remain-editable/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/browser-artifacts/codex-09947-Independent-no-bcb62-t-lists-and-remain-editable/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/browser-artifacts/codex-09947-Independent-no-bcb62-t-lists-and-remain-editable/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/codex-09947.spec.cjs:5:1 › Independent: normal Method B and C mid-entry saves refuse short lists and remain editable 
+  9 passed (1.3m)

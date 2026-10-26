@@ -1,0 +1,9 @@
+{
+  "method_b": {
+    "detail": "The calculation is not well formed: fad_curve.points has 0 members but must have 2 to 200."
+  },
+  "method_c": {
+    "detail": "The calculation is not well formed: method_c.steps has 0 members but must have 4 to 200."
+  },
+  "repaired_in_editor": true
+}
