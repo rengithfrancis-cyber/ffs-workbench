@@ -1,0 +1,49 @@
+{
+  "app": "FFS Workbench",
+  "version": "0.99.49",
+  "review_date": "2026-10-28",
+  "application_commit": "38f336be0c6848721776f36c5ca90dd34c7647dd",
+  "review_request_commit": "8b7bc3284e5e4987420184ae909ade2229b6fe44",
+  "feedback_sha256": "083773ddd76e81a41b24c41f87f2398d325a7c9837c2fc182d5c640fa4f4b08a",
+  "preserved_feedback_identical": true,
+  "verification": {
+    "manifest_files": 1092,
+    "sqlite": {
+      "run": 1207,
+      "skipped": 8,
+      "passed": true
+    },
+    "postgres": {
+      "run": 1207,
+      "skipped": 10,
+      "passed": true
+    },
+    "javascript": 69,
+    "contracts": "passed",
+    "original_browser": {
+      "passed": 237,
+      "failed": 0,
+      "retries": 0
+    },
+    "independent_browser": {
+      "failed_as_expected": 4
+    },
+    "baseline_samples": 55,
+    "material_matrix": {
+      "total": 440,
+      "resolved_matching_preview": 411,
+      "master_curve_type_errors": 23,
+      "expected_missing_toughness_refusals": 6
+    },
+    "master_neutral_changes": 19
+  },
+  "findings": [
+    "R-72",
+    "R-73",
+    "R-74",
+    "R-75",
+    "R-76"
+  ],
+  "disposition": "changes required",
+  "deployment_performed": false
+}

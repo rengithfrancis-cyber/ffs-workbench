@@ -1,0 +1,5 @@
+{
+  "note": "Weld from the solution guide: Repair weld. The weld below was set from it; change it only if the flaw is at a different weld.",
+  "weld": "longitudinal_seam",
+  "shell": "cylinder"
+}

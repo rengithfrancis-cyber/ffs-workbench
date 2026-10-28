@@ -1,0 +1,128 @@
+[
+  {
+    "blank_field": "pressure",
+    "material": null,
+    "error": "",
+    "items": [
+      {
+        "label": "Toughness: Source of Tref",
+        "message": "required",
+        "tab": "properties",
+        "tab_name": "Material & stress",
+        "loc": [
+          "material",
+          "indexed_curve",
+          "reference_source"
+        ],
+        "step": "material"
+      },
+      {
+        "label": "Toughness: Applicability note",
+        "message": "required",
+        "tab": "properties",
+        "tab_name": "Material & stress",
+        "loc": [
+          "material",
+          "indexed_curve",
+          "applicability_note"
+        ],
+        "step": "material"
+      },
+      {
+        "label": "Pressure",
+        "message": "required",
+        "tab": "assessment",
+        "tab_name": "Assessment",
+        "loc": [
+          "inputs",
+          "pressure"
+        ],
+        "step": "loads"
+      }
+    ]
+  },
+  {
+    "blank_field": "depth",
+    "material": null,
+    "error": "",
+    "items": [
+      {
+        "label": "Toughness: Source of Tref",
+        "message": "required",
+        "tab": "properties",
+        "tab_name": "Material & stress",
+        "loc": [
+          "material",
+          "indexed_curve",
+          "reference_source"
+        ],
+        "step": "material"
+      },
+      {
+        "label": "Toughness: Applicability note",
+        "message": "required",
+        "tab": "properties",
+        "tab_name": "Material & stress",
+        "loc": [
+          "material",
+          "indexed_curve",
+          "applicability_note"
+        ],
+        "step": "material"
+      },
+      {
+        "label": "Crack depth, a",
+        "message": "required",
+        "tab": "assessment",
+        "tab_name": "Assessment",
+        "loc": [
+          "inputs",
+          "depth"
+        ],
+        "step": "geometry"
+      }
+    ]
+  },
+  {
+    "blank_field": "yield_strength",
+    "material": null,
+    "error": "",
+    "items": [
+      {
+        "label": "Yield strength",
+        "message": "required",
+        "tab": "assessment",
+        "tab_name": "Assessment",
+        "loc": [
+          "inputs",
+          "yield_strength"
+        ],
+        "step": "material"
+      },
+      {
+        "label": "Toughness: Source of Tref",
+        "message": "required",
+        "tab": "properties",
+        "tab_name": "Material & stress",
+        "loc": [
+          "material",
+          "indexed_curve",
+          "reference_source"
+        ],
+        "step": "material"
+      },
+      {
+        "label": "Toughness: Applicability note",
+        "message": "required",
+        "tab": "properties",
+        "tab_name": "Material & stress",
+        "loc": [
+          "material",
+          "indexed_curve",
+          "applicability_note"
+        ],
+        "step": "material"
+      }
+    ]
+  }
+]

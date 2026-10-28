@@ -1,0 +1,182 @@
+
+Running 4 tests using 1 worker
+
+  ✘  1 tests/browser/codex-independent-09949.spec.cjs:6:1 › explicit ambient yield equal to assessment yield must remain independent (1.8s)
+  ✘  2 tests/browser/codex-independent-09949.spec.cjs:18:1 › preview agrees with actual run for Annex 9H and zero residual profile (1.6s)
+  ✘  3 tests/browser/codex-independent-09949.spec.cjs:27:1 › declared weld label agrees with default profile on embedded plate (1.8s)
+  ✘  4 tests/browser/codex-independent-09949.spec.cjs:36:1 › Master Curve on round bar must not crash the request checker (1.9s)
+
+
+  1) tests/browser/codex-independent-09949.spec.cjs:6:1 › explicit ambient yield equal to assessment yield must remain independent 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m"3[7m8[27m000"[39m
+    Received: [31m"30[7m4[27m00"[39m
+
+      14 |  fs.writeFileSync(path.join(out,'explicit-yield.json'),JSON.stringify({explicit_ambient:initial,assessment_after:Number(initial)*0.8,ambient_after:actual}));
+      15 |  await page.screenshot({path:path.join(out,'explicit-yield.png'),fullPage:true});
+    > 16 |  expect(actual).toBe(initial);
+         |                 ^
+      17 | });
+      18 | test('preview agrees with actual run for Annex 9H and zero residual profile',async({page,request})=>{
+      19 |  const b=JSON.parse(fs.readFileSync(path.join(out,'constraint-request.json')));
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09949/source/tests/browser/codex-independent-09949.spec.cjs:16:17
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/final-probe-results/codex-independent-09949-ex-924a9-eld-must-remain-independent/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/final-probe-results/codex-independent-09949-ex-924a9-eld-must-remain-independent/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/final-probe-results/codex-independent-09949-ex-924a9-eld-must-remain-independent/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/final-probe-results/codex-independent-09949-ex-924a9-eld-must-remain-independent/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/browser/codex-independent-09949.spec.cjs:18:1 › preview agrees with actual run for Annex 9H and zero residual profile 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+    Expected substring: [32m"69.22"[39m
+    Received string:    [31m"Kmat = 79.77 ksi√in from the Master Curve (T = 50 °F, Tref = 0 °F)"[39m
+
+      23 |  const text=await page.locator('#material-preview').innerText();const r=await request.post('/api/calculate',{data:b});expect(r.ok()).toBeTruthy();const run=await r.json();
+      24 |  fs.writeFileSync(path.join(out,'browser-preview.json'),JSON.stringify({text,actual:run.material},null,2));await page.screenshot({path:path.join(out,'constraint-preview.png'),fullPage:true});
+    > 25 |  expect(text).toContain((run.material.toughness/1000).toFixed(2));
+         |               ^
+      26 | });
+      27 | test('declared weld label agrees with default profile on embedded plate',async({page})=>{
+      28 |  await openExample(page);await tab(page,'Method & coefficients');
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09949/source/tests/browser/codex-independent-09949.spec.cjs:25:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/final-probe-results/codex-independent-09949-pr-dc497-H-and-zero-residual-profile/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/final-probe-results/codex-independent-09949-pr-dc497-H-and-zero-residual-profile/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/final-probe-results/codex-independent-09949-pr-dc497-H-and-zero-residual-profile/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/final-probe-results/codex-independent-09949-pr-dc497-H-and-zero-residual-profile/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests/browser/codex-independent-09949.spec.cjs:27:1 › declared weld label agrees with default profile on embedded plate 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m"repair"[39m
+    Received: [31m"longitudinal_seam"[39m
+
+      32 |  const data={note:await page.locator('#residual-weld-note').innerText(),weld:await page.locator('#property-residual-weld').inputValue(),shell:await page.locator('#property-residual-shell').count()?await page.locator('#property-residual-shell').inputValue():null};
+      33 |  fs.writeFileSync(path.join(out,'weld-default.json'),JSON.stringify(data,null,2));await page.screenshot({path:path.join(out,'weld-default.png'),fullPage:true});
+    > 34 |  expect(data.weld).toBe('repair');
+         |                    ^
+      35 | });
+      36 | test('Master Curve on round bar must not crash the request checker',async({page,request})=>{
+      37 |  const cases=JSON.parse(fs.readFileSync(path.join(out,'master-curve-500.json')));const b=cases.find(x=>x.sample==='sample-14').request;const baseline=structuredClone(b);baseline.material={mode:'supplied'};
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09949/source/tests/browser/codex-independent-09949.spec.cjs:34:20
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/final-probe-results/codex-independent-09949-de-6dc75-t-profile-on-embedded-plate/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/final-probe-results/codex-independent-09949-de-6dc75-t-profile-on-embedded-plate/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/final-probe-results/codex-independent-09949-de-6dc75-t-profile-on-embedded-plate/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/final-probe-results/codex-independent-09949-de-6dc75-t-profile-on-embedded-plate/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests/browser/codex-independent-09949.spec.cjs:36:1 › Master Curve on round bar must not crash the request checker 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m200[39m
+    Received: [31m500[39m
+
+      44 |  const resp=page.waitForResponse(r=>r.url().endsWith('/api/request-check')&&r.request().postDataJSON()?.material?.applicability_note==='Ferritic material');
+      45 |  await page.locator('#property-material-applicability_note').fill('Ferritic material');const r=await resp;
+    > 46 |  await page.screenshot({path:path.join(out,'master-curve-500.png'),fullPage:true});fs.writeFileSync(path.join(out,'master-curve-browser.json'),JSON.stringify({status:r.status(),text:await r.text(),page:await page.locator('#panel-properties').count()?await page.locator('#panel-properties').innerText():await page.locator('#material-preview').innerText()},null,2));expect(r.status()).toBe(200);
+         |                                                                                                                                                                                                                                                                                                                                                                                                ^
+      47 | });
+      48 |
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09949/source/tests/browser/codex-independent-09949.spec.cjs:46:384
+
+    Error: No browser JavaScript, unexpected console or server errors
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+
+    [32m- Expected  - 1[39m
+    [31m+ Received  + 4[39m
+
+    [32m- Array [][39m
+    [31m+ Array [[39m
+    [31m+   "500 http://127.0.0.1:55599/api/request-check",[39m
+    [31m+   "Failed to load resource: the server responded with a status of 500 (Internal Server Error)",[39m
+    [31m+ ][39m
+
+       at fixtures.cjs:89
+
+      87 |     await use();
+      88 |     await testInfo.attach('browser-errors',{body:JSON.stringify(errors,null,2),contentType:'application/json'});
+    > 89 |     expect(errors,'No browser JavaScript, unexpected console or server errors').toEqual([]);
+         |                                                                                 ^
+      90 |   },{auto:true}],
+      91 | });
+      92 |
+        at Object.base.extend.browserErrors.auto (/Users/Jackie/Documents/ASME software/.work/codex-review-09949/source/tests/browser/fixtures.cjs:89:81)
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/final-probe-results/codex-independent-09949-Ma-feb08-t-crash-the-request-checker/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/final-probe-results/codex-independent-09949-Ma-feb08-t-crash-the-request-checker/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    ERROR:    Exception in ASGI application
+      + Exception Group Traceback (most recent call last):
+      |   File "/Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/starlette/_utils.py", line 76, in collapse_excgroups
+      |     yield
+      |   File "/Library/Frameworks/Python.framewo...
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/final-probe-results/codex-independent-09949-Ma-feb08-t-crash-the-request-checker/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/final-probe-results/codex-independent-09949-Ma-feb08-t-crash-the-request-checker/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    tests/browser/codex-independent-09949.spec.cjs:6:1 › explicit ambient yield equal to assessment yield must remain independent 
+    tests/browser/codex-independent-09949.spec.cjs:18:1 › preview agrees with actual run for Annex 9H and zero residual profile 
+    tests/browser/codex-independent-09949.spec.cjs:27:1 › declared weld label agrees with default profile on embedded plate 
+    tests/browser/codex-independent-09949.spec.cjs:36:1 › Master Curve on round bar must not crash the request checker 
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

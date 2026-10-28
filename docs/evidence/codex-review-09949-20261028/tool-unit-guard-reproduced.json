@@ -1,0 +1,1245 @@
+[
+  {
+    "endpoint": "/api/toughness-estimation",
+    "request": {
+      "unit_system": "US",
+      "temperature": 0,
+      "asme_xi": {
+        "curve": "A",
+        "specified_yield": 36,
+        "steel_type": "carbon",
+        "chemistry": "unknown"
+      }
+    },
+    "status": 200,
+    "response": {
+      "estimation_version": "1.1.0",
+      "unit_system": "US",
+      "temperature": 0.0,
+      "temperature_unit": "\u00b0F",
+      "equations": [
+        "9F.23",
+        "9F.25",
+        "9F.26",
+        "9F.27",
+        "9F.28",
+        "9F.29",
+        "9F.45",
+        "9F.47"
+      ],
+      "notes": [
+        "Annex 9F.4 toughness estimation helpers; the toughness used in an assessment is chosen on the Material & stress view and nothing here evaluates acceptance.",
+        "US inputs: \u00b0F, ksi\u221ain, in, ft\u00b7lb, in\u00b7lb/in\u00b2, psi (yield); SI: \u00b0C, MPa\u221am, mm, J, kJ/m\u00b2, MPa."
+      ],
+      "guidance": [
+        {
+          "clause": "9F.4.1",
+          "statement": "Toughness for an FFS assessment should come from tests on the material of interest (9F.3.3); when heat-specific data are not available, the 9F.4 methods give conservative estimates."
+        },
+        {
+          "clause": "9F.4.2.1",
+          "statement": "Indexing: ferritic toughness-temperature curves have similar shapes and collapse on a common trend when plotted against T \u2212 T_ref (Figure 9F.2); the ASME XI RT_NDT is the greater of the drop-weight NDT and the Charpy temperature for 0.89 mm (35 mils) lateral expansion and 68 J (50 ft\u00b7lb) minus 33 \u00b0C (60 \u00b0F); K_IC is the lower envelope of quasi-static data and K_IR of static, dynamic and arrest data (Figure 9F.3); validated also for carbon-steel plates and weldments and several 2.25Cr-1Mo heats; the curves are truncated in accordance with 9F.4.4.2(b) unless data show a higher shelf (errata 23-879 item 17): 110 MPa\u221am (100 ksi\u221ain) for unknown chemistry, 220 MPa\u221am (200 ksi\u221ain) for low-sulfur carbon steel, 1.25Cr-0.5Mo with X\u0304 \u2264 15 or 2.25Cr-1Mo with J \u2264 150."
+        },
+        {
+          "clause": "9F.4.3.1",
+          "statement": "The Master Curve models the lower shelf and transition of ferritic steels: scatter follows one characteristic distribution (three-parameter Weibull, slope four) and the curve shape is the same for all ferritic steels, only its position on the temperature axis differs; standardised in ASTM E1921; service degradation is represented by shifting the curve to higher temperature (Figure 9F.4)."
+        },
+        {
+          "clause": "9F.4.3.4",
+          "statement": "Modern Cr-Mo steels to API 934-A/C/E are made to higher toughness requirements (54 J / 40 ft\u00b7lb), so Option A is conservative; T0 may be estimated with Option B from the known Charpy energies or the minimum requirement of the API 934 standard."
+        },
+        {
+          "clause": "9F.4.4.1",
+          "statement": "The Master Curve increases without bound with temperature, so an upper-shelf model caps it: Option A (Wallin J_1mm correlation, J_crit = 0.7\u00b7J_1mm) or Option B (the 9F.4.2.1(e) bounds)."
+        },
+        {
+          "clause": "9F.4.5.1",
+          "statement": "Dynamic toughness measures resistance to crack initiation under rapid loading; crack-arrest toughness the ability to stop a running crack; dynamic problems are complicated by inertia, rate dependence and reflected stress waves."
+        },
+        {
+          "clause": "9F.4.6.1",
+          "statement": "Service environments reduce toughness: hydrogen, strain aging, temper embrittlement, 885 \u00b0F embrittlement, sigma phase; a lower toughness accounting for the loss shall be used."
+        },
+        {
+          "clause": "9F.4.6.2(b)",
+          "statement": "Flaws in hydrogen-charged material need extreme caution: subcritical growth in the charging environment can take an acceptable flaw to a critical size, and long exposure can produce irreversible damage below the arrest toughness."
+        },
+        {
+          "clause": "9F.4.6.3",
+          "statement": "Embrittlement types: strain-age embrittlement of carbon and C-Mo steels (149\u2013260 \u00b0C near strained crack tips; Al > 0.015 % killed steels not susceptible, PWHT alleviates); loss of toughness of 1.25Cr-0.5Mo aged at 371\u2013593 \u00b0C (X\u0304 factor); temper embrittlement of 2.25Cr-1Mo at 343\u2013593 \u00b0C (J factor base metal, X\u0304 weld metal); 885 \u00b0F embrittlement of ferritic and duplex stainless steels at 299\u2013349 \u00b0C; sigma phase in austenitic stainless steels (649\u2013760 \u00b0C with ferrite, or 593\u2013816 \u00b0C prolonged); embrittled toughness can be extremely low and should be measured on samples where possible."
+        },
+        {
+          "clause": "9F.4.7.1",
+          "statement": "Cr-Mo temper embrittlement is characterised by T0 from chemistry: if the embrittled estimate is higher than the 9F.4.3/9F.4.4 estimate it has no effect; if lower, the lower toughness is used."
+        },
+        {
+          "clause": "9F.4.9",
+          "statement": "The toughness-temperature curve is the transition estimate capped by the upper-shelf value, K_mat = min[K_mat-TR, K_mat-US] (Eq. 9F.126)."
+        },
+        {
+          "clause": "9F.4.10.1",
+          "statement": "Warm pre-stress: a prior load below the toughness at a higher temperature raises the apparent toughness on reloading at a lower temperature by altering the crack-tip stress field (Figure 9F.6 transients); the greatest benefit comes from the LCF transient and the least from LUCF with full unloading (9F.4.10.2)."
+        },
+        {
+          "clause": "9F.4.10.4",
+          "statement": "Conditions for a WPS argument: (a) cleavage or intergranular brittle fracture at service; (b) flow properties increase between WPS and service; (c) no significant subcritical growth between them; (d) K_1-WPS exceeds K_mat at reload; (e) small-scale yielding at the pre-load; (f) pre-load and reload in the same direction."
+        },
+        {
+          "clause": "9F.4.11",
+          "statement": "Toughness estimation for Part 3 Level 3 brittle-fracture assessments of carbon and low-alloy steels may use 9F.3.5, 9F.4.2, 9F.4.3, 9F.4.4, 9F.4.5, 9F.4.6, 9F.4.7, 9F.4.8 or 9F.4.10."
+        },
+        {
+          "clause": "9F.4.12",
+          "statement": "Austenitic stainless steels usually have high toughness without a ductile-brittle transition unless degraded or high in ferrite (castings, embrittled condition); Table 9F.2 values may be used when no specific data exist and no transition is exhibited."
+        },
+        {
+          "clause": "9F.4.13",
+          "statement": "J-R data in Table 9F.3 may be used for undegraded material; alternatively the Charpy-based J-R curve of Eqs. 9F.130\u20139F.133."
+        }
+      ],
+      "disposition": "not_evaluated",
+      "asme_xi": {
+        "t_ref": -78.34922864555011,
+        "t_ref_basis": "T_ref from 9F.2.4.3 for exemption curve A (STEPs 2\u20133)",
+        "delta": 78.34922864555011,
+        "kic_untruncated": 132.5594968825842,
+        "kir_untruncated": 64.6463956902905,
+        "kic": 100.0,
+        "kir": 64.6463956902905,
+        "truncation": 100.0,
+        "chemistry": "unknown",
+        "truncated": {
+          "kic": true,
+          "kir": false
+        },
+        "k_unit": "ksi\u221ain",
+        "equations": [
+          "9F.23",
+          "9F.25",
+          "9F.26",
+          "9F.27",
+          "9F.28",
+          "9F.29",
+          "9F.45",
+          "9F.47"
+        ],
+        "figure": "9F.3",
+        "sweep": [
+          {
+            "delta": -250.0,
+            "kic": 33.33970251384023,
+            "kir": 27.13464227842201
+          },
+          {
+            "delta": -241.66666666666666,
+            "kic": 33.365039019428664,
+            "kir": 27.177308115326166
+          },
+          {
+            "delta": -233.33333333333334,
+            "kic": 33.394970564131185,
+            "kir": 27.2254137121056
+          },
+          {
+            "delta": -225.0,
+            "kic": 33.43033050613866,
+            "kir": 27.279652621017757
+          },
+          {
+            "delta": -216.66666666666666,
+            "kic": 33.47210334182753,
+            "kir": 27.340806820049316
+          },
+          {
+            "delta": -208.33333333333331,
+            "kic": 33.52145211624349,
+            "kir": 27.409757986918258
+          },
+          {
+            "delta": -200.0,
+            "kic": 33.579750804761936,
+            "kir": 27.487500210475716
+          },
+          {
+            "delta": -191.66666666666666,
+            "kic": 33.64862256749962,
+            "kir": 27.575154322771525
+          },
+          {
+            "delta": -183.33333333333331,
+            "kic": 33.7299849415622,
+            "kir": 27.67398405841304
+          },
+          {
+            "delta": -175.0,
+            "kic": 33.8261032293765,
+            "kir": 27.785414274191268
+          },
+          {
+            "delta": -166.66666666666666,
+            "kic": 33.93965356955273,
+            "kir": 27.911051491652028
+          },
+          {
+            "delta": -158.33333333333331,
+            "kic": 34.07379744630436,
+            "kir": 28.052707058780232
+          },
+          {
+            "delta": -150.0,
+            "kic": 34.23226971192707,
+            "kir": 28.21242326472597
+          },
+          {
+            "delta": -141.66666666666666,
+            "kic": 34.419482573070866,
+            "kir": 28.392502784075994
+          },
+          {
+            "delta": -133.33333333333331,
+            "kic": 34.640648436005456,
+            "kir": 28.595541875177073
+          },
+          {
+            "delta": -124.99999999999999,
+            "kic": 34.90192503115365,
+            "kir": 28.82446781114108
+          },
+          {
+            "delta": -116.66666666666666,
+            "kic": 35.210586857470055,
+            "kir": 29.082581083185357
+          },
+          {
+            "delta": -108.33333333333331,
+            "kic": 35.57522772004307,
+            "kir": 29.37360298476613
+          },
+          {
+            "delta": -100.0,
+            "kic": 36.006,
+            "kir": 29.701729262539097
+          },
+          {
+            "delta": -91.66666666666666,
+            "kic": 36.514897318501006,
+            "kir": 30.071690607648573
+          },
+          {
+            "delta": -83.33333333333331,
+            "kic": 37.116088464791574,
+            "kir": 30.488820859465584
+          },
+          {
+            "delta": -75.0,
+            "kic": 37.82631188558456,
+            "kir": 30.959133905087768
+          },
+          {
+            "delta": -66.66666666666666,
+            "kic": 38.665341719199425,
+            "kir": 31.489410383283495
+          },
+          {
+            "delta": -58.333333333333314,
+            "kic": 39.65653834984527,
+            "kir": 32.087295442915774
+          },
+          {
+            "delta": -50.0,
+            "kic": 40.82749881065608,
+            "kir": 32.761408965257516
+          },
+          {
+            "delta": -41.66666666666666,
+            "kic": 42.2108251440889,
+            "kir": 33.52146983930491
+          },
+          {
+            "delta": -33.333333333333314,
+            "kic": 43.84503211248101,
+            "kir": 34.37843608180202
+          },
+          {
+            "delta": -24.99999999999997,
+            "kic": 45.77561953136862,
+            "kir": 35.34466282212732
+          },
+          {
+            "delta": -16.666666666666657,
+            "kic": 48.05633908161891,
+            "kir": 36.434080429755895
+          },
+          {
+            "delta": -8.333333333333314,
+            "kic": 50.750690871133344,
+            "kir": 37.66239535241225
+          },
+          {
+            "delta": 2.842170943040401e-14,
+            "kic": 53.93369141359942,
+            "kir": 39.04731656045526
+          },
+          {
+            "delta": 8.333333333333371,
+            "kic": 57.69396224859871,
+            "kir": 40.60881086220925
+          },
+          {
+            "delta": 16.666666666666686,
+            "kic": 62.136197354720125,
+            "kir": 42.36939077119601
+          },
+          {
+            "delta": 25.0,
+            "kic": 67.38407805373396,
+            "kir": 44.35443907553249
+          },
+          {
+            "delta": 33.33333333333337,
+            "kic": 73.58371656299065,
+            "kir": 46.592574788904855
+          },
+          {
+            "delta": 41.666666666666686,
+            "kic": 80.90772407190384,
+            "kir": 49.116065759139545
+          },
+          {
+            "delta": 50.0,
+            "kic": 89.5600166064646,
+            "kir": 51.96129388306814
+          },
+          {
+            "delta": 58.33333333333337,
+            "kic": 99.78149248732774,
+            "kir": 55.16927963482274
+          },
+          {
+            "delta": 66.66666666666669,
+            "kic": 100.0,
+            "kir": 58.78627346983754
+          },
+          {
+            "delta": 75.0,
+            "kic": 100.0,
+            "kir": 62.86442263099872
+          },
+          {
+            "delta": 83.33333333333337,
+            "kic": 100.0,
+            "kir": 67.46252297047906
+          },
+          {
+            "delta": 91.66666666666669,
+            "kic": 100.0,
+            "kir": 72.64686662648917
+          },
+          {
+            "delta": 100.0,
+            "kic": 100.0,
+            "kir": 78.49219777614607
+          },
+          {
+            "delta": 108.33333333333337,
+            "kic": 100.0,
+            "kir": 85.08279024382314
+          },
+          {
+            "delta": 116.66666666666669,
+            "kic": 100.0,
+            "kir": 92.51366250117172
+          },
+          {
+            "delta": 125.0,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 133.33333333333337,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 141.66666666666669,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 150.0,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 158.33333333333337,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 166.66666666666669,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 175.00000000000006,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 183.33333333333337,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 191.66666666666669,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 200.00000000000006,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 208.33333333333337,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 216.66666666666669,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 225.00000000000006,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 233.33333333333337,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 241.66666666666669,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 250.00000000000006,
+            "kic": 100.0,
+            "kir": 100.0
+          }
+        ],
+        "notes": [
+          "9F.4.2.2 STEPs 1\u20134: RT_NDT when known, otherwise the exemption curve (Part 3 Table 3.2) and the 9F.2.4.3 reference temperature; the 9F.4.2.1(e) truncation applies unless data show a higher shelf."
+        ]
+      },
+      "request": {
+        "unit_system": "US",
+        "temperature": 0.0,
+        "crack_length": 1.0,
+        "yield_strength": null,
+        "asme_xi": {
+          "rt_ndt": null,
+          "curve": "A",
+          "specified_yield": 36.0,
+          "steel_type": "carbon",
+          "charpy_energy": null,
+          "chemistry": "unknown"
+        },
+        "master_curve": null,
+        "upper_shelf": null,
+        "electroslag": null,
+        "warm_prestress": null,
+        "jr_curve": null,
+        "austenitic": null,
+        "source": ""
+      },
+      "tool": "estimation",
+      "fingerprint": "161a6cbdc1458d458fcb8c24e7d646aa52f20dcc7f9c7068e0170f1777fc1f84"
+    }
+  },
+  {
+    "endpoint": "/api/charpy-toughness",
+    "request": {
+      "unit_system": "US",
+      "exemption": {
+        "curve": "A",
+        "specified_yield": 36,
+        "steel_type": "carbon"
+      }
+    },
+    "status": 200,
+    "response": {
+      "charpy_version": "1.1.0",
+      "unit_system": "US",
+      "equations": [
+        "9F.23",
+        "9F.25",
+        "9F.26",
+        "9F.27",
+        "9F.28",
+        "9F.29",
+        "9F.31",
+        "9F.35",
+        "9F.61",
+        "9F.65",
+        "9F.69"
+      ],
+      "notes": [
+        "Charpy and toughness helpers of Annex 9F.2/9F.3; the toughness used in an assessment is chosen on the Material & stress view and nothing here evaluates acceptance.",
+        "US inputs: ft\u00b7lb, in, \u00b0F, psi (yield), in\u00b7lb/in\u00b2 (J); SI: J, mm, \u00b0C, MPa, kJ/m\u00b2."
+      ],
+      "guidance": [
+        {
+          "clause": "9F.1",
+          "statement": "Annex 9F gives fracture toughness for an FFS assessment of crack-like flaws: the ASME XI lower-bound equations, the Master Curve (deterministic and probabilistic) and the toughness consistent with ASME VIII Divisions 1 and 2 for Level 3 brittle-fracture assessments; properties are to reflect in-service change or degradation."
+        },
+        {
+          "clause": "9F.2.1",
+          "statement": "The Charpy V-notch test measures the energy absorbed in fracture at high strain rate: a comparative measure of notch toughness and of the ductile-brittle transition, not a direct toughness measurement."
+        },
+        {
+          "clause": "9F.2.2(a)",
+          "statement": "A sub-size CVN specimen absorbs less energy on the shelves than a standard 10 mm specimen, while its reduced constraint moves the fracture-mode transition to lower temperatures, so the trend can reverse in the transition region."
+        },
+        {
+          "clause": "9F.2.4.1",
+          "statement": "The ASME VIII Divisions 1 and 2 toughness rules (adopted in a variant by B31.3 and implemented in Part 3) rest on exemption curves A\u2013D built from Charpy transition curves and a fracture toughness model: D the highest expected toughness, A the lowest."
+        },
+        {
+          "clause": "9F.3.1",
+          "statement": "Fracture toughness measures resistance to crack initiation and propagation; K_IC, J_crit and CTOD (\u03b4_crit) may each be used."
+        },
+        {
+          "clause": "9F.3.3.1",
+          "statement": "Heat-specific toughness samples come from the component in service, from a retired component in similar service (heat-to-heat variation cautions) or from a test plate welded at fabrication with the same heat, procedure, consumables and PWHT."
+        },
+        {
+          "clause": "9F.3.3.2",
+          "statement": "Test methods: ASTM E1820 (K, J, CTOD), ASTM E1921 (T0); a minimum of three specimens per condition and temperature or the Table 9F.1 equivalent; more than ten results may be fitted to the Master Curve; ISO 15653:2018 for weldments; laboratory specimens are highly constrained and usually underestimate component toughness."
+        },
+        {
+          "clause": "9F.3.3.3",
+          "statement": "The J-R curve measures tearing resistance against stable ductile tearing (ASTM E1820); loading rate changes it, so dynamic J-R data are used under dynamic loading."
+        },
+        {
+          "clause": "9F.3.4",
+          "statement": "Charpy data indicate rather than measure toughness; the recommended Charpy-based estimates are those of 9F.4 (9F.4.2 lower bound, 9F.4.3 transition region, 9F.4.4 upper shelf), not the older correlations."
+        }
+      ],
+      "disposition": "not_evaluated",
+      "exemption": {
+        "tref": -78.34922864555011,
+        "tref_detail": {
+          "exemption_curve": "A",
+          "D": 114.0,
+          "C": 66.0,
+          "cv": 15.0,
+          "cv_basis": "9F.2.4.3 default for carbon steel",
+          "cv_upper": 4012.675902556512,
+          "cv_lower": 3.24,
+          "k_id_lower_shelf": 27.0,
+          "tref": -78.34922864555011,
+          "equations": [
+            "9F.23",
+            "9F.25",
+            "9F.26",
+            "9F.27",
+            "9F.28",
+            "9F.29"
+          ]
+        },
+        "shelves_as_printed": {
+          "cv_lower": 1.8400002149857606,
+          "cv_upper": 147.6,
+          "C": 35.82500753747634,
+          "sulfur": "low",
+          "equations": [
+            "9F.61",
+            "9F.65",
+            "9F.69"
+          ]
+        },
+        "level1_reference_temperature": 93.30966842170531,
+        "level1_energy": 15.0,
+        "level1_equation": "9F.31",
+        "part12_reference_temperature": 101.1980543601178,
+        "part12_energy": 30.0,
+        "part12_equation": "9F.35",
+        "temperature_unit": "\u00b0F",
+        "energy_unit": "ft\u00b7lb",
+        "equations": [
+          "9F.23",
+          "9F.25",
+          "9F.26",
+          "9F.27",
+          "9F.28",
+          "9F.29",
+          "9F.31",
+          "9F.35",
+          "9F.61",
+          "9F.65",
+          "9F.69"
+        ],
+        "table_9_2": {
+          "unavailable": "SMYS 0.036 ksi is outside Table 9.2 for carbon steel (30\u201350 ksi)."
+        }
+      },
+      "request": {
+        "unit_system": "US",
+        "subsize_plate": null,
+        "subsize_pipeline": null,
+        "transition": null,
+        "exemption": {
+          "curve": "A",
+          "specified_yield": 36.0,
+          "steel_type": "carbon",
+          "sulfur": "low",
+          "charpy_energy": null
+        },
+        "parameters": null,
+        "viii": null,
+        "minimum_of_three": null,
+        "include_jr_table": false,
+        "source": ""
+      },
+      "tool": "charpy",
+      "fingerprint": "95cbbc86a8548b20141d05abbd9e7bffc87dd2e1b177ae6c90eb9d9e7dff25bd"
+    }
+  },
+  {
+    "endpoint": "/api/toughness-estimation",
+    "request": {
+      "unit_system": "US",
+      "temperature": 0,
+      "asme_xi": {
+        "curve": "A",
+        "specified_yield": 36000,
+        "steel_type": "carbon",
+        "chemistry": "unknown"
+      }
+    },
+    "status": 200,
+    "response": {
+      "estimation_version": "1.1.0",
+      "unit_system": "US",
+      "temperature": 0.0,
+      "temperature_unit": "\u00b0F",
+      "equations": [
+        "9F.23",
+        "9F.25",
+        "9F.26",
+        "9F.27",
+        "9F.28",
+        "9F.29",
+        "9F.45",
+        "9F.47"
+      ],
+      "notes": [
+        "Annex 9F.4 toughness estimation helpers; the toughness used in an assessment is chosen on the Material & stress view and nothing here evaluates acceptance.",
+        "US inputs: \u00b0F, ksi\u221ain, in, ft\u00b7lb, in\u00b7lb/in\u00b2, psi (yield); SI: \u00b0C, MPa\u221am, mm, J, kJ/m\u00b2, MPa."
+      ],
+      "guidance": [
+        {
+          "clause": "9F.4.1",
+          "statement": "Toughness for an FFS assessment should come from tests on the material of interest (9F.3.3); when heat-specific data are not available, the 9F.4 methods give conservative estimates."
+        },
+        {
+          "clause": "9F.4.2.1",
+          "statement": "Indexing: ferritic toughness-temperature curves have similar shapes and collapse on a common trend when plotted against T \u2212 T_ref (Figure 9F.2); the ASME XI RT_NDT is the greater of the drop-weight NDT and the Charpy temperature for 0.89 mm (35 mils) lateral expansion and 68 J (50 ft\u00b7lb) minus 33 \u00b0C (60 \u00b0F); K_IC is the lower envelope of quasi-static data and K_IR of static, dynamic and arrest data (Figure 9F.3); validated also for carbon-steel plates and weldments and several 2.25Cr-1Mo heats; the curves are truncated in accordance with 9F.4.4.2(b) unless data show a higher shelf (errata 23-879 item 17): 110 MPa\u221am (100 ksi\u221ain) for unknown chemistry, 220 MPa\u221am (200 ksi\u221ain) for low-sulfur carbon steel, 1.25Cr-0.5Mo with X\u0304 \u2264 15 or 2.25Cr-1Mo with J \u2264 150."
+        },
+        {
+          "clause": "9F.4.3.1",
+          "statement": "The Master Curve models the lower shelf and transition of ferritic steels: scatter follows one characteristic distribution (three-parameter Weibull, slope four) and the curve shape is the same for all ferritic steels, only its position on the temperature axis differs; standardised in ASTM E1921; service degradation is represented by shifting the curve to higher temperature (Figure 9F.4)."
+        },
+        {
+          "clause": "9F.4.3.4",
+          "statement": "Modern Cr-Mo steels to API 934-A/C/E are made to higher toughness requirements (54 J / 40 ft\u00b7lb), so Option A is conservative; T0 may be estimated with Option B from the known Charpy energies or the minimum requirement of the API 934 standard."
+        },
+        {
+          "clause": "9F.4.4.1",
+          "statement": "The Master Curve increases without bound with temperature, so an upper-shelf model caps it: Option A (Wallin J_1mm correlation, J_crit = 0.7\u00b7J_1mm) or Option B (the 9F.4.2.1(e) bounds)."
+        },
+        {
+          "clause": "9F.4.5.1",
+          "statement": "Dynamic toughness measures resistance to crack initiation under rapid loading; crack-arrest toughness the ability to stop a running crack; dynamic problems are complicated by inertia, rate dependence and reflected stress waves."
+        },
+        {
+          "clause": "9F.4.6.1",
+          "statement": "Service environments reduce toughness: hydrogen, strain aging, temper embrittlement, 885 \u00b0F embrittlement, sigma phase; a lower toughness accounting for the loss shall be used."
+        },
+        {
+          "clause": "9F.4.6.2(b)",
+          "statement": "Flaws in hydrogen-charged material need extreme caution: subcritical growth in the charging environment can take an acceptable flaw to a critical size, and long exposure can produce irreversible damage below the arrest toughness."
+        },
+        {
+          "clause": "9F.4.6.3",
+          "statement": "Embrittlement types: strain-age embrittlement of carbon and C-Mo steels (149\u2013260 \u00b0C near strained crack tips; Al > 0.015 % killed steels not susceptible, PWHT alleviates); loss of toughness of 1.25Cr-0.5Mo aged at 371\u2013593 \u00b0C (X\u0304 factor); temper embrittlement of 2.25Cr-1Mo at 343\u2013593 \u00b0C (J factor base metal, X\u0304 weld metal); 885 \u00b0F embrittlement of ferritic and duplex stainless steels at 299\u2013349 \u00b0C; sigma phase in austenitic stainless steels (649\u2013760 \u00b0C with ferrite, or 593\u2013816 \u00b0C prolonged); embrittled toughness can be extremely low and should be measured on samples where possible."
+        },
+        {
+          "clause": "9F.4.7.1",
+          "statement": "Cr-Mo temper embrittlement is characterised by T0 from chemistry: if the embrittled estimate is higher than the 9F.4.3/9F.4.4 estimate it has no effect; if lower, the lower toughness is used."
+        },
+        {
+          "clause": "9F.4.9",
+          "statement": "The toughness-temperature curve is the transition estimate capped by the upper-shelf value, K_mat = min[K_mat-TR, K_mat-US] (Eq. 9F.126)."
+        },
+        {
+          "clause": "9F.4.10.1",
+          "statement": "Warm pre-stress: a prior load below the toughness at a higher temperature raises the apparent toughness on reloading at a lower temperature by altering the crack-tip stress field (Figure 9F.6 transients); the greatest benefit comes from the LCF transient and the least from LUCF with full unloading (9F.4.10.2)."
+        },
+        {
+          "clause": "9F.4.10.4",
+          "statement": "Conditions for a WPS argument: (a) cleavage or intergranular brittle fracture at service; (b) flow properties increase between WPS and service; (c) no significant subcritical growth between them; (d) K_1-WPS exceeds K_mat at reload; (e) small-scale yielding at the pre-load; (f) pre-load and reload in the same direction."
+        },
+        {
+          "clause": "9F.4.11",
+          "statement": "Toughness estimation for Part 3 Level 3 brittle-fracture assessments of carbon and low-alloy steels may use 9F.3.5, 9F.4.2, 9F.4.3, 9F.4.4, 9F.4.5, 9F.4.6, 9F.4.7, 9F.4.8 or 9F.4.10."
+        },
+        {
+          "clause": "9F.4.12",
+          "statement": "Austenitic stainless steels usually have high toughness without a ductile-brittle transition unless degraded or high in ferrite (castings, embrittled condition); Table 9F.2 values may be used when no specific data exist and no transition is exhibited."
+        },
+        {
+          "clause": "9F.4.13",
+          "statement": "J-R data in Table 9F.3 may be used for undegraded material; alternatively the Charpy-based J-R curve of Eqs. 9F.130\u20139F.133."
+        }
+      ],
+      "disposition": "not_evaluated",
+      "asme_xi": {
+        "t_ref": 73.73637587964583,
+        "t_ref_basis": "T_ref from 9F.2.4.3 for exemption curve A (STEPs 2\u20133)",
+        "delta": -73.73637587964583,
+        "kic_untruncated": 37.944720205210366,
+        "kir_untruncated": 31.03550702733001,
+        "kic": 37.944720205210366,
+        "kir": 31.03550702733001,
+        "truncation": 100.0,
+        "chemistry": "unknown",
+        "truncated": {
+          "kic": false,
+          "kir": false
+        },
+        "k_unit": "ksi\u221ain",
+        "equations": [
+          "9F.23",
+          "9F.25",
+          "9F.26",
+          "9F.27",
+          "9F.28",
+          "9F.29",
+          "9F.45",
+          "9F.47"
+        ],
+        "figure": "9F.3",
+        "sweep": [
+          {
+            "delta": -250.0,
+            "kic": 33.33970251384023,
+            "kir": 27.13464227842201
+          },
+          {
+            "delta": -241.66666666666666,
+            "kic": 33.365039019428664,
+            "kir": 27.177308115326166
+          },
+          {
+            "delta": -233.33333333333334,
+            "kic": 33.394970564131185,
+            "kir": 27.2254137121056
+          },
+          {
+            "delta": -225.0,
+            "kic": 33.43033050613866,
+            "kir": 27.279652621017757
+          },
+          {
+            "delta": -216.66666666666666,
+            "kic": 33.47210334182753,
+            "kir": 27.340806820049316
+          },
+          {
+            "delta": -208.33333333333331,
+            "kic": 33.52145211624349,
+            "kir": 27.409757986918258
+          },
+          {
+            "delta": -200.0,
+            "kic": 33.579750804761936,
+            "kir": 27.487500210475716
+          },
+          {
+            "delta": -191.66666666666666,
+            "kic": 33.64862256749962,
+            "kir": 27.575154322771525
+          },
+          {
+            "delta": -183.33333333333331,
+            "kic": 33.7299849415622,
+            "kir": 27.67398405841304
+          },
+          {
+            "delta": -175.0,
+            "kic": 33.8261032293765,
+            "kir": 27.785414274191268
+          },
+          {
+            "delta": -166.66666666666666,
+            "kic": 33.93965356955273,
+            "kir": 27.911051491652028
+          },
+          {
+            "delta": -158.33333333333331,
+            "kic": 34.07379744630436,
+            "kir": 28.052707058780232
+          },
+          {
+            "delta": -150.0,
+            "kic": 34.23226971192707,
+            "kir": 28.21242326472597
+          },
+          {
+            "delta": -141.66666666666666,
+            "kic": 34.419482573070866,
+            "kir": 28.392502784075994
+          },
+          {
+            "delta": -133.33333333333331,
+            "kic": 34.640648436005456,
+            "kir": 28.595541875177073
+          },
+          {
+            "delta": -124.99999999999999,
+            "kic": 34.90192503115365,
+            "kir": 28.82446781114108
+          },
+          {
+            "delta": -116.66666666666666,
+            "kic": 35.210586857470055,
+            "kir": 29.082581083185357
+          },
+          {
+            "delta": -108.33333333333331,
+            "kic": 35.57522772004307,
+            "kir": 29.37360298476613
+          },
+          {
+            "delta": -100.0,
+            "kic": 36.006,
+            "kir": 29.701729262539097
+          },
+          {
+            "delta": -91.66666666666666,
+            "kic": 36.514897318501006,
+            "kir": 30.071690607648573
+          },
+          {
+            "delta": -83.33333333333331,
+            "kic": 37.116088464791574,
+            "kir": 30.488820859465584
+          },
+          {
+            "delta": -75.0,
+            "kic": 37.82631188558456,
+            "kir": 30.959133905087768
+          },
+          {
+            "delta": -66.66666666666666,
+            "kic": 38.665341719199425,
+            "kir": 31.489410383283495
+          },
+          {
+            "delta": -58.333333333333314,
+            "kic": 39.65653834984527,
+            "kir": 32.087295442915774
+          },
+          {
+            "delta": -50.0,
+            "kic": 40.82749881065608,
+            "kir": 32.761408965257516
+          },
+          {
+            "delta": -41.66666666666666,
+            "kic": 42.2108251440889,
+            "kir": 33.52146983930491
+          },
+          {
+            "delta": -33.333333333333314,
+            "kic": 43.84503211248101,
+            "kir": 34.37843608180202
+          },
+          {
+            "delta": -24.99999999999997,
+            "kic": 45.77561953136862,
+            "kir": 35.34466282212732
+          },
+          {
+            "delta": -16.666666666666657,
+            "kic": 48.05633908161891,
+            "kir": 36.434080429755895
+          },
+          {
+            "delta": -8.333333333333314,
+            "kic": 50.750690871133344,
+            "kir": 37.66239535241225
+          },
+          {
+            "delta": 2.842170943040401e-14,
+            "kic": 53.93369141359942,
+            "kir": 39.04731656045526
+          },
+          {
+            "delta": 8.333333333333371,
+            "kic": 57.69396224859871,
+            "kir": 40.60881086220925
+          },
+          {
+            "delta": 16.666666666666686,
+            "kic": 62.136197354720125,
+            "kir": 42.36939077119601
+          },
+          {
+            "delta": 25.0,
+            "kic": 67.38407805373396,
+            "kir": 44.35443907553249
+          },
+          {
+            "delta": 33.33333333333337,
+            "kic": 73.58371656299065,
+            "kir": 46.592574788904855
+          },
+          {
+            "delta": 41.666666666666686,
+            "kic": 80.90772407190384,
+            "kir": 49.116065759139545
+          },
+          {
+            "delta": 50.0,
+            "kic": 89.5600166064646,
+            "kir": 51.96129388306814
+          },
+          {
+            "delta": 58.33333333333337,
+            "kic": 99.78149248732774,
+            "kir": 55.16927963482274
+          },
+          {
+            "delta": 66.66666666666669,
+            "kic": 100.0,
+            "kir": 58.78627346983754
+          },
+          {
+            "delta": 75.0,
+            "kic": 100.0,
+            "kir": 62.86442263099872
+          },
+          {
+            "delta": 83.33333333333337,
+            "kic": 100.0,
+            "kir": 67.46252297047906
+          },
+          {
+            "delta": 91.66666666666669,
+            "kic": 100.0,
+            "kir": 72.64686662648917
+          },
+          {
+            "delta": 100.0,
+            "kic": 100.0,
+            "kir": 78.49219777614607
+          },
+          {
+            "delta": 108.33333333333337,
+            "kic": 100.0,
+            "kir": 85.08279024382314
+          },
+          {
+            "delta": 116.66666666666669,
+            "kic": 100.0,
+            "kir": 92.51366250117172
+          },
+          {
+            "delta": 125.0,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 133.33333333333337,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 141.66666666666669,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 150.0,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 158.33333333333337,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 166.66666666666669,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 175.00000000000006,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 183.33333333333337,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 191.66666666666669,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 200.00000000000006,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 208.33333333333337,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 216.66666666666669,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 225.00000000000006,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 233.33333333333337,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 241.66666666666669,
+            "kic": 100.0,
+            "kir": 100.0
+          },
+          {
+            "delta": 250.00000000000006,
+            "kic": 100.0,
+            "kir": 100.0
+          }
+        ],
+        "notes": [
+          "9F.4.2.2 STEPs 1\u20134: RT_NDT when known, otherwise the exemption curve (Part 3 Table 3.2) and the 9F.2.4.3 reference temperature; the 9F.4.2.1(e) truncation applies unless data show a higher shelf."
+        ]
+      },
+      "request": {
+        "unit_system": "US",
+        "temperature": 0.0,
+        "crack_length": 1.0,
+        "yield_strength": null,
+        "asme_xi": {
+          "rt_ndt": null,
+          "curve": "A",
+          "specified_yield": 36000.0,
+          "steel_type": "carbon",
+          "charpy_energy": null,
+          "chemistry": "unknown"
+        },
+        "master_curve": null,
+        "upper_shelf": null,
+        "electroslag": null,
+        "warm_prestress": null,
+        "jr_curve": null,
+        "austenitic": null,
+        "source": ""
+      },
+      "tool": "estimation",
+      "fingerprint": "cc1525b78ef04a1632aac4a0bdf5346ea1302ea675208185c21b2b25b35245e5"
+    }
+  },
+  {
+    "endpoint": "/api/charpy-toughness",
+    "request": {
+      "unit_system": "US",
+      "exemption": {
+        "curve": "A",
+        "specified_yield": 36000,
+        "steel_type": "carbon"
+      }
+    },
+    "status": 200,
+    "response": {
+      "charpy_version": "1.1.0",
+      "unit_system": "US",
+      "equations": [
+        "9F.23",
+        "9F.25",
+        "9F.26",
+        "9F.27",
+        "9F.28",
+        "9F.29",
+        "9F.31",
+        "9F.35",
+        "9F.61",
+        "9F.65",
+        "9F.69"
+      ],
+      "notes": [
+        "Charpy and toughness helpers of Annex 9F.2/9F.3; the toughness used in an assessment is chosen on the Material & stress view and nothing here evaluates acceptance.",
+        "US inputs: ft\u00b7lb, in, \u00b0F, psi (yield), in\u00b7lb/in\u00b2 (J); SI: J, mm, \u00b0C, MPa, kJ/m\u00b2."
+      ],
+      "guidance": [
+        {
+          "clause": "9F.1",
+          "statement": "Annex 9F gives fracture toughness for an FFS assessment of crack-like flaws: the ASME XI lower-bound equations, the Master Curve (deterministic and probabilistic) and the toughness consistent with ASME VIII Divisions 1 and 2 for Level 3 brittle-fracture assessments; properties are to reflect in-service change or degradation."
+        },
+        {
+          "clause": "9F.2.1",
+          "statement": "The Charpy V-notch test measures the energy absorbed in fracture at high strain rate: a comparative measure of notch toughness and of the ductile-brittle transition, not a direct toughness measurement."
+        },
+        {
+          "clause": "9F.2.2(a)",
+          "statement": "A sub-size CVN specimen absorbs less energy on the shelves than a standard 10 mm specimen, while its reduced constraint moves the fracture-mode transition to lower temperatures, so the trend can reverse in the transition region."
+        },
+        {
+          "clause": "9F.2.4.1",
+          "statement": "The ASME VIII Divisions 1 and 2 toughness rules (adopted in a variant by B31.3 and implemented in Part 3) rest on exemption curves A\u2013D built from Charpy transition curves and a fracture toughness model: D the highest expected toughness, A the lowest."
+        },
+        {
+          "clause": "9F.3.1",
+          "statement": "Fracture toughness measures resistance to crack initiation and propagation; K_IC, J_crit and CTOD (\u03b4_crit) may each be used."
+        },
+        {
+          "clause": "9F.3.3.1",
+          "statement": "Heat-specific toughness samples come from the component in service, from a retired component in similar service (heat-to-heat variation cautions) or from a test plate welded at fabrication with the same heat, procedure, consumables and PWHT."
+        },
+        {
+          "clause": "9F.3.3.2",
+          "statement": "Test methods: ASTM E1820 (K, J, CTOD), ASTM E1921 (T0); a minimum of three specimens per condition and temperature or the Table 9F.1 equivalent; more than ten results may be fitted to the Master Curve; ISO 15653:2018 for weldments; laboratory specimens are highly constrained and usually underestimate component toughness."
+        },
+        {
+          "clause": "9F.3.3.3",
+          "statement": "The J-R curve measures tearing resistance against stable ductile tearing (ASTM E1820); loading rate changes it, so dynamic J-R data are used under dynamic loading."
+        },
+        {
+          "clause": "9F.3.4",
+          "statement": "Charpy data indicate rather than measure toughness; the recommended Charpy-based estimates are those of 9F.4 (9F.4.2 lower bound, 9F.4.3 transition region, 9F.4.4 upper shelf), not the older correlations."
+        }
+      ],
+      "disposition": "not_evaluated",
+      "exemption": {
+        "tref": 73.73637587964583,
+        "tref_detail": {
+          "exemption_curve": "A",
+          "D": 114.0,
+          "C": 66.0,
+          "cv": 15.0,
+          "cv_basis": "9F.2.4.3 default for carbon steel",
+          "cv_upper": 54.837702556512234,
+          "cv_lower": 3.24,
+          "k_id_lower_shelf": 27.0,
+          "tref": 73.73637587964583,
+          "equations": [
+            "9F.23",
+            "9F.25",
+            "9F.26",
+            "9F.27",
+            "9F.28",
+            "9F.29"
+          ]
+        },
+        "shelves_as_printed": {
+          "cv_lower": 2.054985760493067,
+          "cv_upper": 147.6,
+          "C": 48.5331347459569,
+          "sulfur": "low",
+          "equations": [
+            "9F.61",
+            "9F.65",
+            "9F.69"
+          ]
+        },
+        "level1_reference_temperature": 85.77038228647001,
+        "level1_energy": 15.0,
+        "level1_equation": "9F.31",
+        "part12_reference_temperature": 96.5638618489913,
+        "part12_energy": 30.0,
+        "part12_equation": "9F.35",
+        "temperature_unit": "\u00b0F",
+        "energy_unit": "ft\u00b7lb",
+        "equations": [
+          "9F.23",
+          "9F.25",
+          "9F.26",
+          "9F.27",
+          "9F.28",
+          "9F.29",
+          "9F.31",
+          "9F.35",
+          "9F.61",
+          "9F.65",
+          "9F.69"
+        ],
+        "table_9_2": {
+          "value": 89.4,
+          "lookup": {
+            "table": "9.2",
+            "material_class": "carbon",
+            "curve": "A",
+            "smys": 36.0,
+            "rows": [
+              [
+                34.0,
+                89.7
+              ],
+              [
+                36.0,
+                89.4
+              ]
+            ],
+            "weight": 1.0,
+            "pdf_page": 485
+          },
+          "difference_as_printed": -3.6296177135299956,
+          "reproduction": 89.40497564144995,
+          "reproduction_difference": 0.004975641449945556,
+          "reproduction_basis": "C_V-LS from Eq. 9F.24/9F.25, C_V-US from Eq. 9F.66/9F.67 (high sulfur), C from Eq. 9F.68/9F.69 with that shelf",
+          "note": "The clause text cites Eqs. 9F.61 and 9F.64\u20139F.67 for the shelves; with those the Table 9.2 values are not reproduced, with the exemption-curve lower shelf and the 73.8 ft\u00b7lb (100 J) upper shelf they are (within about 1 \u00b0F to 80 ksi). Recorded for independent review (EDR-C126)."
+        }
+      },
+      "request": {
+        "unit_system": "US",
+        "subsize_plate": null,
+        "subsize_pipeline": null,
+        "transition": null,
+        "exemption": {
+          "curve": "A",
+          "specified_yield": 36000.0,
+          "steel_type": "carbon",
+          "sulfur": "low",
+          "charpy_energy": null
+        },
+        "parameters": null,
+        "viii": null,
+        "minimum_of_three": null,
+        "include_jr_table": false,
+        "source": ""
+      },
+      "tool": "charpy",
+      "fingerprint": "5b0aecd14d36e068656fc8cfe7b70df7356aba8a61f21d3aa73f588ad457cacf"
+    }
+  }
+]

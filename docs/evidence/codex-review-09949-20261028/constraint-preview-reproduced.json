@@ -1,0 +1,347 @@
+[
+  {
+    "coefficients": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "preview": {
+      "mode": "master_curve",
+      "toughness": 79773.8063476796,
+      "unit": "psi\u221ain",
+      "reference_temperature": 0.0,
+      "assessment_temperature": 50.0,
+      "temperature_unit": "\u00b0F",
+      "cap_applied": false,
+      "uncapped_toughness": 64098.77046804821,
+      "upper_shelf_toughness": 100000.0
+    },
+    "run": {
+      "mode": "master_curve",
+      "t0_method": "supplied",
+      "reference_temperature": 0.0,
+      "t0_equations": [],
+      "t0_detail": {},
+      "t0_notes": [],
+      "assessment_temperature": 50.0,
+      "temperature_unit": "\u00b0F",
+      "probability": 0.05,
+      "crack_front_length": 3.2,
+      "length_unit": "in",
+      "equation": "9F.85 with L from 9F.83 (supplied 2021 PDF 887\u2013888)",
+      "uncapped_toughness": 64098.77046804821,
+      "upper_shelf_toughness": 100000.0,
+      "cap_basis": "9F.4.4.2 Option B: upper bound of 9F.4.2.1(e), unknown-chemistry default 100 ksi\u221ain (PDF 882).",
+      "cap_applied": false,
+      "source": "ASTM E1921 report 7",
+      "applicability_note": "Ferritic plate, no service degradation",
+      "toughness": 69217.04157830362,
+      "unit": "psi\u221ain",
+      "constraint_9h": {
+        "table": "Table 9H.3 \u2013 axial internal, cylinder",
+        "c_over_a": 8.0,
+        "a_over_t": 0.2,
+        "t_over_ri": 0.016666666666666666,
+        "tau_m": -0.5433774053108784,
+        "tau_b": -0.20392349026646728,
+        "corners": [
+          [
+            8.0,
+            0.2,
+            0.01
+          ],
+          [
+            8.0,
+            0.2,
+            0.05
+          ]
+        ],
+        "interpolation": "linear in a/t, linear in ln(c/a) and ln(t/Ri); \u03c4 floored at \u22121 (project choice, EDR-B21)",
+        "stresses": {
+          "primary": {
+            "membrane": 16500.0,
+            "bending": 0.0,
+            "deviation": 0.0,
+            "basis": "linearised from the primary stress profile over 0 \u2264 x \u2264 a"
+          },
+          "secondary": {
+            "membrane": 0.0,
+            "bending": 0.0,
+            "deviation": 0.0
+          },
+          "residual": {
+            "membrane": 0.0,
+            "bending": 0.0,
+            "deviation": 0.0
+          }
+        },
+        "t_primary": -8965.727187629494,
+        "t_secondary": -0.0,
+        "t_residual": -0.0,
+        "t_secondary_residual": -0.0,
+        "t_sigma": -8965.727187629494,
+        "delta_t0": -11.123731002021705,
+        "t0": 0.0,
+        "t0_cm": -11.123731002021705,
+        "k_median": 149338.84733834214,
+        "crack_front_length": 3.2,
+        "probability": 0.05,
+        "k_mat": 69217.04157830362,
+        "k_mat_used": 69217.04157830362,
+        "cap_applied": false,
+        "max_linearisation_deviation": 0.0,
+        "equations": [
+          "9H.1",
+          "9H.2",
+          "9H.3",
+          "9H.4",
+          "9H.5",
+          "9H.6",
+          "9H.7",
+          "9H.10",
+          "9H.12",
+          "9H.14",
+          "9H.15",
+          "9H.17"
+        ],
+        "statements": {
+          "material": "SA-516-70 in the transition region, no cladding (test)",
+          "linearity": "Hoop membrane stress, linear over the crack depth (test)"
+        },
+        "limits": "9H.1.2: carbon and low-alloy steels in the ductile-brittle transition region, no weld overlay or cladding, surface-breaking flaws, stresses representable by membrane and bending over 0 \u2264 x \u2264 a, brittle fracture only (not local crack growth)."
+      }
+    }
+  },
+  {
+    "coefficients": [
+      20000,
+      10000,
+      0,
+      0,
+      0
+    ],
+    "preview": {
+      "mode": "master_curve",
+      "toughness": 79773.8063476796,
+      "unit": "psi\u221ain",
+      "reference_temperature": 0.0,
+      "assessment_temperature": 50.0,
+      "temperature_unit": "\u00b0F",
+      "cap_applied": false,
+      "uncapped_toughness": 64098.77046804821,
+      "upper_shelf_toughness": 100000.0
+    },
+    "run": {
+      "mode": "master_curve",
+      "t0_method": "supplied",
+      "reference_temperature": 0.0,
+      "t0_equations": [],
+      "t0_detail": {},
+      "t0_notes": [],
+      "assessment_temperature": 50.0,
+      "temperature_unit": "\u00b0F",
+      "probability": 0.05,
+      "crack_front_length": 3.2,
+      "length_unit": "in",
+      "equation": "9F.85 with L from 9F.83 (supplied 2021 PDF 887\u2013888)",
+      "uncapped_toughness": 64098.77046804821,
+      "upper_shelf_toughness": 100000.0,
+      "cap_basis": "9F.4.4.2 Option B: upper bound of 9F.4.2.1(e), unknown-chemistry default 100 ksi\u221ain (PDF 882).",
+      "cap_applied": false,
+      "source": "ASTM E1921 report 7",
+      "applicability_note": "Ferritic plate, no service degradation",
+      "toughness": 77789.17804674308,
+      "unit": "psi\u221ain",
+      "constraint_9h": {
+        "table": "Table 9H.3 \u2013 axial internal, cylinder",
+        "c_over_a": 8.0,
+        "a_over_t": 0.2,
+        "t_over_ri": 0.016666666666666666,
+        "tau_m": -0.5433774053108784,
+        "tau_b": -0.20392349026646728,
+        "corners": [
+          [
+            8.0,
+            0.2,
+            0.01
+          ],
+          [
+            8.0,
+            0.2,
+            0.05
+          ]
+        ],
+        "interpolation": "linear in a/t, linear in ln(c/a) and ln(t/Ri); \u03c4 floored at \u22121 (project choice, EDR-B21)",
+        "stresses": {
+          "primary": {
+            "membrane": 16500.0,
+            "bending": 0.0,
+            "deviation": 0.0,
+            "basis": "linearised from the primary stress profile over 0 \u2264 x \u2264 a"
+          },
+          "secondary": {
+            "membrane": 0.0,
+            "bending": 0.0,
+            "deviation": 0.0
+          },
+          "residual": {
+            "membrane": 25000.0,
+            "bending": -5000.0,
+            "deviation": 0.0
+          }
+        },
+        "t_primary": -8965.727187629494,
+        "t_secondary": -0.0,
+        "t_residual": -12564.817681439623,
+        "t_secondary_residual": -12564.817681439623,
+        "t_sigma": -21530.54486906912,
+        "delta_t0": -26.712834825147787,
+        "t0": 0.0,
+        "t0_cm": -26.712834825147787,
+        "k_median": 171320.87691868277,
+        "crack_front_length": 3.2,
+        "probability": 0.05,
+        "k_mat": 77789.17804674308,
+        "k_mat_used": 77789.17804674308,
+        "cap_applied": false,
+        "max_linearisation_deviation": 0.0,
+        "equations": [
+          "9H.1",
+          "9H.2",
+          "9H.3",
+          "9H.4",
+          "9H.5",
+          "9H.6",
+          "9H.7",
+          "9H.10",
+          "9H.12",
+          "9H.14",
+          "9H.15",
+          "9H.17"
+        ],
+        "statements": {
+          "material": "SA-516-70 in the transition region, no cladding (test)",
+          "linearity": "Hoop membrane stress, linear over the crack depth (test)"
+        },
+        "limits": "9H.1.2: carbon and low-alloy steels in the ductile-brittle transition region, no weld overlay or cladding, surface-breaking flaws, stresses representable by membrane and bending over 0 \u2264 x \u2264 a, brittle fracture only (not local crack growth)."
+      }
+    }
+  },
+  {
+    "coefficients": [
+      -20000,
+      0,
+      0,
+      0,
+      0
+    ],
+    "preview": {
+      "mode": "master_curve",
+      "toughness": 79773.8063476796,
+      "unit": "psi\u221ain",
+      "reference_temperature": 0.0,
+      "assessment_temperature": 50.0,
+      "temperature_unit": "\u00b0F",
+      "cap_applied": false,
+      "uncapped_toughness": 64098.77046804821,
+      "upper_shelf_toughness": 100000.0
+    },
+    "run": {
+      "mode": "master_curve",
+      "t0_method": "supplied",
+      "reference_temperature": 0.0,
+      "t0_equations": [],
+      "t0_detail": {},
+      "t0_notes": [],
+      "assessment_temperature": 50.0,
+      "temperature_unit": "\u00b0F",
+      "probability": 0.05,
+      "crack_front_length": 3.2,
+      "length_unit": "in",
+      "equation": "9F.85 with L from 9F.83 (supplied 2021 PDF 887\u2013888)",
+      "uncapped_toughness": 64098.77046804821,
+      "upper_shelf_toughness": 100000.0,
+      "cap_basis": "9F.4.4.2 Option B: upper bound of 9F.4.2.1(e), unknown-chemistry default 100 ksi\u221ain (PDF 882).",
+      "cap_applied": false,
+      "source": "ASTM E1921 report 7",
+      "applicability_note": "Ferritic plate, no service degradation",
+      "toughness": 63910.7708382922,
+      "unit": "psi\u221ain",
+      "constraint_9h": {
+        "table": "Table 9H.3 \u2013 axial internal, cylinder",
+        "c_over_a": 8.0,
+        "a_over_t": 0.2,
+        "t_over_ri": 0.016666666666666666,
+        "tau_m": -0.5433774053108784,
+        "tau_b": -0.20392349026646728,
+        "corners": [
+          [
+            8.0,
+            0.2,
+            0.01
+          ],
+          [
+            8.0,
+            0.2,
+            0.05
+          ]
+        ],
+        "interpolation": "linear in a/t, linear in ln(c/a) and ln(t/Ri); \u03c4 floored at \u22121 (project choice, EDR-B21)",
+        "stresses": {
+          "primary": {
+            "membrane": 16500.0,
+            "bending": 0.0,
+            "deviation": 0.0,
+            "basis": "linearised from the primary stress profile over 0 \u2264 x \u2264 a"
+          },
+          "secondary": {
+            "membrane": 0.0,
+            "bending": 0.0,
+            "deviation": 0.0
+          },
+          "residual": {
+            "membrane": -20000.0,
+            "bending": 0.0,
+            "deviation": 0.0
+          }
+        },
+        "t_primary": -8965.727187629494,
+        "t_secondary": -0.0,
+        "t_residual": 10867.548106217568,
+        "t_secondary_residual": 10867.548106217568,
+        "t_sigma": 1901.8209185880733,
+        "delta_t0": 0.0,
+        "t0": 0.0,
+        "t0_cm": 0.0,
+        "k_median": 135731.66775158723,
+        "crack_front_length": 3.2,
+        "probability": 0.05,
+        "k_mat": 63910.7708382922,
+        "k_mat_used": 63910.7708382922,
+        "cap_applied": false,
+        "max_linearisation_deviation": 0.0,
+        "equations": [
+          "9H.1",
+          "9H.2",
+          "9H.3",
+          "9H.4",
+          "9H.5",
+          "9H.6",
+          "9H.7",
+          "9H.10",
+          "9H.12",
+          "9H.14",
+          "9H.15",
+          "9H.17"
+        ],
+        "statements": {
+          "material": "SA-516-70 in the transition region, no cladding (test)",
+          "linearity": "Hoop membrane stress, linear over the crack depth (test)"
+        },
+        "limits": "9H.1.2: carbon and low-alloy steels in the ductile-brittle transition region, no weld overlay or cladding, surface-breaking flaws, stresses representable by membrane and bending over 0 \u2264 x \u2264 a, brittle fracture only (not local crack growth)."
+      }
+    }
+  }
+]

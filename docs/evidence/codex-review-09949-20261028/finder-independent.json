@@ -1,0 +1,111 @@
+[
+  {
+    "facts": {},
+    "total": 85,
+    "ids": [
+      "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical",
+      "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function",
+      "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length",
+      "route:cyl_circ_surface:cylinder-circumferential-surface-crack-semi-elliptical",
+      "route:cyl_circ_surface_arbitrary:cylinder-circumferential-surface-crack-arbitrary-stress-weight-function",
+      "route:cyl_circ_surface:cylinder-circumferential-surface-crack-360",
+      "route:cyl_long_through:cylinder-longitudinal-through-wall-crack",
+      "route:cyl_circ_through:cylinder-circumferential-through-wall-crack",
+      "route:cyl_embedded:cylinder-embedded-longitudinal-crack-elliptical",
+      "route:cyl_embedded:cylinder-embedded-longitudinal-crack-infinite-length-360",
+      "route:cyl_embedded:cylinder-embedded-circumferential-crack-elliptical",
+      "route:cyl_embedded:cylinder-embedded-circumferential-crack-infinite-length-360"
+    ],
+    "matches_empty_query_with_facts": null,
+    "broad": "\u201ccrack\u201d describes every Part 9 assessment, so it does not narrow the list. Answer the question or add the component, crack form or orientation to narrow it."
+  },
+  {
+    "facts": {
+      "component": "cylinder"
+    },
+    "total": 60,
+    "ids": [
+      "route:cyl_long_surface:cylinder-longitudinal-surface-crack-semi-elliptical",
+      "route:cyl_long_surface_arbitrary:cylinder-longitudinal-surface-crack-arbitrary-stress-weight-function",
+      "route:cyl_long_surface:cylinder-longitudinal-surface-crack-infinite-length",
+      "route:cyl_circ_surface:cylinder-circumferential-surface-crack-semi-elliptical",
+      "route:cyl_circ_surface_arbitrary:cylinder-circumferential-surface-crack-arbitrary-stress-weight-function",
+      "route:cyl_circ_surface:cylinder-circumferential-surface-crack-360",
+      "route:cyl_long_through:cylinder-longitudinal-through-wall-crack",
+      "route:cyl_circ_through:cylinder-circumferential-through-wall-crack",
+      "route:cyl_embedded:cylinder-embedded-longitudinal-crack-elliptical",
+      "route:cyl_embedded:cylinder-embedded-longitudinal-crack-infinite-length-360",
+      "route:cyl_embedded:cylinder-embedded-circumferential-crack-elliptical",
+      "route:cyl_embedded:cylinder-embedded-circumferential-crack-infinite-length-360"
+    ],
+    "matches_empty_query_with_facts": true,
+    "broad": "\u201ccrack\u201d describes every Part 9 assessment, so it does not narrow the list. The results follow your confirmed facts."
+  },
+  {
+    "facts": {
+      "component": "sphere"
+    },
+    "total": 26,
+    "ids": [
+      "route:sph_surface:sphere-surface-crack-semi-elliptical",
+      "route:sph_surface_arbitrary:sphere-surface-crack-arbitrary-stress-weight-function",
+      "route:sph_surface:sphere-surface-crack-360",
+      "route:sph_through:sphere-through-wall-crack",
+      "route:sph_embedded:sphere-embedded-crack-elliptical",
+      "route:sph_embedded:sphere-embedded-crack-360",
+      "tool:level1",
+      "tool:lbb",
+      "tool:coa",
+      "tool:embedded",
+      "tool:sphere",
+      "residual:9D.11:tee_fillet"
+    ],
+    "matches_empty_query_with_facts": true,
+    "broad": "\u201ccrack\u201d describes every Part 9 assessment, so it does not narrow the list. The results follow your confirmed facts."
+  },
+  {
+    "facts": {
+      "crack": "embedded"
+    },
+    "total": 43,
+    "ids": [
+      "route:cyl_embedded:cylinder-embedded-longitudinal-crack-elliptical",
+      "route:cyl_embedded:cylinder-embedded-longitudinal-crack-infinite-length-360",
+      "route:cyl_embedded:cylinder-embedded-circumferential-crack-elliptical",
+      "route:cyl_embedded:cylinder-embedded-circumferential-crack-infinite-length-360",
+      "route:sph_embedded:sphere-embedded-crack-elliptical",
+      "route:sph_embedded:sphere-embedded-crack-360",
+      "route:plt_embedded:flat-plate-embedded-elliptical-crack",
+      "route:plt_embedded:flat-plate-embedded-crack-infinite-length",
+      "route:nozzle_b_kcecle:crack-b-in-the-nozzle-neck-or-branch-longitudinal-kcecle",
+      "route:nozzle_c_e_kpece2:cracks-e-and-c-in-the-shell-or-run-pipe-kpece2",
+      "route:nozzle_d_f_kpece2:cracks-d-and-f-in-the-shell-or-run-pipe-kpece2",
+      "route:nozzle_b_kcecll:crack-b-in-the-nozzle-neck-or-branch-longitudinal-kcecll"
+    ],
+    "matches_empty_query_with_facts": true,
+    "broad": "\u201ccrack\u201d describes every Part 9 assessment, so it does not narrow the list. The results follow your confirmed facts."
+  },
+  {
+    "facts": {
+      "component": "plate",
+      "crack": "surface"
+    },
+    "total": 18,
+    "ids": [
+      "route:plt_surface:flat-plate-semi-elliptical-surface-crack",
+      "route:plt_surface_arbitrary:flat-plate-surface-crack-arbitrary-stress-weight-function",
+      "route:plt_surface_infinite:flat-plate-surface-crack-infinite-length",
+      "route:plt_surface_infinite_arbitrary:flat-plate-infinite-length-surface-crack-arbitrary-stress-weight-function",
+      "tool:level1",
+      "tool:remaining",
+      "tool:growth",
+      "tool:plate",
+      "residual:9D.11:tee_fillet",
+      "residual:9D.10:nozzle_corner",
+      "residual:9D.10:branch_connection",
+      "residual:9D.12:repair"
+    ],
+    "matches_empty_query_with_facts": true,
+    "broad": "\u201ccrack\u201d describes every Part 9 assessment, so it does not narrow the list. The results follow your confirmed facts."
+  }
+]
