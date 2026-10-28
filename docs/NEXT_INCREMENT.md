@@ -18,7 +18,9 @@
 
 **Review repair (owner request, 24 October 2026):** fix Codex's closure review of 0.99.33–0.99.40 (R-50–R-66) in bounded increments; status per finding in [CODEX_REVIEW_09933_09940_REPAIR_STATUS.md](CODEX_REVIEW_09933_09940_REPAIR_STATUS.md). The 0.99.33–0.99.36 review (R36-01–06) was committed unread inside 0.99.37; those findings are R-50–R-55.
 
-**Latest frozen implementation — 0.99.49:** the owner's feedback document: one place for each input, the σmsys unit guard, the toughness preview, the offered loadings, Annex 9D from the declared weld and the pressure method it needs ([OWNER_FEEDBACK_09949_INCREMENT.md](OWNER_FEEDBACK_09949_INCREMENT.md), EDR-H90–H92). Engine 0.68.1, inventory 2.0.45. Review requested ([CODEX_REVIEW_REQUEST_09949.md](CODEX_REVIEW_REQUEST_09949.md)).
+**Latest frozen implementation — 0.99.50:** repair of Codex's review of 0.99.49: R-72 Master Curve crack-front length by geometry, R-73 yield provenance, R-74 Annex 9H preview, R-75 tool unit guard, R-76 weld note ([REVIEW_REPAIR_09950_INCREMENT.md](REVIEW_REPAIR_09950_INCREMENT.md), EDR-H93). Engine 0.68.1, inventory 2.0.46. Closure review requested ([CODEX_REVIEW_REQUEST_09950.md](CODEX_REVIEW_REQUEST_09950.md)).
+
+**0.99.49:** the owner's feedback document: one place for each input, the σmsys unit guard, the toughness preview, the offered loadings, Annex 9D from the declared weld and the pressure method it needs ([OWNER_FEEDBACK_09949_INCREMENT.md](OWNER_FEEDBACK_09949_INCREMENT.md), EDR-H90–H92). Engine 0.68.1, inventory 2.0.45. Review answered ([CODEX_REVIEW_09949.md](CODEX_REVIEW_09949.md): R-72–R-76).
 
 **0.99.48:** finder: generic words alone ("crack") use the confirmed facts or list the routes, from Codex's finder finding ([FINDER_GENERIC_09948_INCREMENT.md](FINDER_GENERIC_09948_INCREMENT.md), EDR-H89). Engine 0.68.1, inventory 2.0.44. Review requested ([CODEX_REVIEW_REQUEST_09948.md](CODEX_REVIEW_REQUEST_09948.md)).
 

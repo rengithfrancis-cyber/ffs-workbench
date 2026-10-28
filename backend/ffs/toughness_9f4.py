@@ -13,7 +13,7 @@ import math
 from .master_curve import DELTA_T0, charpy_t28, master_curve_kjc, option_a_t0, t0_from_charpy_reference, t0_from_toughness_test
 from .properties import TABLE_9F_2, k_from_j
 from .t0_shifts import adjust_t0
-from .toughness_9f import charpy_tref
+from .toughness_9f import charpy_tref, check_specified_yield
 
 ESTIMATION_VERSION = '1.1.0'   # 1.1.0 (0.99.33): errata 23-879 items 17-19 (truncation reference, beta note, post-1990 J = 100)
 XI_TRUNCATION = {'unknown': (110.0, 100.0), 'qualified': (220.0, 200.0)}      # 9F.4.2.1(e): MPa√m, ksi√in
@@ -85,7 +85,7 @@ def asme_xi_block(spec, temperature, si):
     if spec.rt_ndt is not None:
         tref, basis, eqs = spec.rt_ndt, 'RT_NDT supplied (STEP 1)', []
     else:
-        sigma = spec.specified_yield if si else spec.specified_yield/1000.0
+        sigma = check_specified_yield(spec.specified_yield, si)/(1.0 if si else 1000.0)   # 0.99.50 (R-75)
         tref, detail = charpy_tref(spec.curve, sigma, spec.steel_type, spec.charpy_energy, si)
         basis, eqs = f'T_ref from 9F.2.4.3 for exemption curve {spec.curve} (STEPs 2–3)', detail['equations']
     delta = temperature - tref
@@ -138,7 +138,7 @@ def resolve_t0(mc, yield_input, si):
     if mc.t0_method == 'supplied':
         t0, eqs = mc.reference_temperature, []
     elif mc.t0_method == 'exemption_curve':
-        t0, eqs = option_a_t0(mc.exemption_curve, mc.sulfur, mc.specified_yield, si)
+        t0, eqs = option_a_t0(mc.exemption_curve, mc.sulfur, check_specified_yield(mc.specified_yield, si), si)
         notes.append('Option A includes an upward shift of 1.5 standard deviations (27 °C / 48.6 °F) above the mean T0 estimate (WRC 562).')
     elif mc.t0_method in ('cvn_single', 'cvn_t28'):
         if mc.t0_method == 'cvn_single':
@@ -147,7 +147,7 @@ def resolve_t0(mc, yield_input, si):
         else:
             t_ref, upper, eqs = mc.t_reference, mc.cv_upper_shelf, []
             detail = {'t_reference': t_ref, 'cv_upper_shelf': upper}
-        t0, eq = t0_from_charpy_reference(t_ref, mc.specified_yield, upper, si)
+        t0, eq = t0_from_charpy_reference(t_ref, check_specified_yield(mc.specified_yield, si), upper, si)
         eqs = eqs + [eq]
         detail['delta_t0'] = DELTA_T0[0 if si else 1]
         notes.append('Level 2 shift ΔT0 = +18 °C (+32.4 °F), one standard deviation on T0 from the Charpy reference temperature (9F.4.3.2(c)).')
@@ -234,7 +234,7 @@ def upper_shelf_block(spec, si):
 # 9F.4.8 electroslag welds, 9F.4.10 warm pre-stress, 9F.4.13 J-R curve, 9F.4.12 Table 9F.2
 # ---------------------------------------------------------------------------------------------------------------------
 def electroslag_block(spec, si):
-    sigma = spec.specified_yield if si else spec.specified_yield/1000.0
+    sigma = check_specified_yield(spec.specified_yield, si)/(1.0 if si else 1000.0)   # 0.99.50 (R-75)
     t54 = spec.fatt - (7.0 if si else 12.6)
     limit = 170.0 if si else 340.0
     t28 = (spec.fatt - 7.0) - 0.26*(26.3 + sigma/35.1) if si else (spec.fatt - 12.6) - 0.26*(47.34 + sigma/2.828)        # 9F.124 / 9F.125

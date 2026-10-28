@@ -1240,7 +1240,9 @@ function bindForm() {
       state.inputs[e.target.name]=value;
       const r=state.profiles?.residual;
       if(e.target.name==='yield_strength'&&r&&r.mode==='annex_9d'&&(r.yield_strength==null||r.yield_strength===previous))r.yield_strength=value;
-      const m=state.material;if(e.target.name==='yield_strength'&&m&&'specified_yield' in m&&(m.specified_yield==null||m.specified_yield===previous))m.specified_yield=value;   // 0.99.49: one yield entry
+      // 0.99.50 (Codex R-73): σmsys follows the Assessment yield only while it is the prefilled value (state.yieldLinked); an explicit entry, even of
+      // the same number, is the engineer's own value and is never overwritten
+      const m=state.material;if(e.target.name==='yield_strength'&&m&&'specified_yield' in m&&(m.specified_yield==null||state.yieldLinked))m.specified_yield=value;
     }
     invalidate();loadFlawFigure(250);
     if($('#cyl-limits'))$('#cyl-limits').outerHTML=cylinderLimitsNote();
@@ -2238,7 +2240,7 @@ async function startNewAssessment(){
   state.coefficients={mode:'table_9b'};state.fad={...defaultFad(),base_constraint:'plane_strain',interaction_mode:'table_9_3'};state.lookup=null;
   state.materialReference=null;state.loadCases=null;state.limitingFlaw=null;state.annex9i=null;state.methodC=null;state.level3=null;state.tearing=null;state.pressureReference='automatic';state.pressureSif=state.example?.surface==='outside'?'equation_9b_187':'example_g0';   // the outside family takes the full Eq. 9B.188
   state.crackLength='finite';state.crackType='surface';state.circumferential=null;state.sphere=null;state.plate=null;state.hole=null;state.arbitrary=null;state.embedded=null;state.nozzle=null;state.bar=null;state.ring=null;state.fillet=null;state.teeJunction=null;
-  state.material={mode:'supplied'};state.profiles={residual:{mode:'uniform'},secondary:{mode:'none'}};state.fadCurve=null;state.component=null;state.remainingLife=null;state.lbbOptions=null;state.primaryProfile=null;state.characterization=null;state.characterizationDraft=null;state.characterizationPreview=null;state.multipleFlaws=null;state.multipleFlawResult=null;state.growthForm=null;state.growthResult=null;
+  state.material={mode:'supplied'};state.yieldLinked=false;state.profiles={residual:{mode:'uniform'},secondary:{mode:'none'}};state.fadCurve=null;state.component=null;state.remainingLife=null;state.lbbOptions=null;state.primaryProfile=null;state.characterization=null;state.characterizationDraft=null;state.characterizationPreview=null;state.multipleFlaws=null;state.multipleFlawResult=null;state.growthForm=null;state.growthResult=null;
   state.applicability={declarations:{},reviews:{}};state.screening=null;state.relevance=null;state.relevanceKey=null;state.inputCheck=null;state.inputCheckKey=null;
   state.pending={project_id:projectId};state.routeTitle=c.title;state.sample=s.sample||null;state.sampleRouteKey=null;state.journeyStep=s.sample?'solution':null;   // a sample opens on step 1: its FAD settings
   state.solutionGuideDecl=clone(s.decl);state.solutionGuide=null;state.solutionSelection=null;
@@ -2304,7 +2306,8 @@ function toughnessText(where){
   const name=m.mode==='indexed_curve'?`indexed ${esc(m.curve||'KIC')} curve`:esc(TOUGHNESS_NAMES[m.mode]||m.mode||'');
   const tail=where==='assessment'?' · Material & stress':'';
   if(err)return `Toughness cannot be calculated yet (${name}): ${esc(err)}${tail}`;
-  if(p&&p.toughness!=null)return `Kmat = ${kShow(p.toughness,p.unit)} ${esc(kLabel(p.unit))} from the ${name}${p.reference_temperature!=null?` (T = ${fmt(p.assessment_temperature,2)} ${esc(p.temperature_unit||'')}, Tref = ${fmt(p.reference_temperature,2)} ${esc(p.temperature_unit||'')})`:''}${p.cap_applied?' · at the upper-shelf cap':''}${tail}`;
+  if(c?.material_note)return `${esc(c.material_note)}${tail}`;
+  if(p&&p.toughness!=null)return `Kmat = ${kShow(p.toughness,p.unit)} ${esc(kLabel(p.unit))} from the ${name}${p.reference_temperature!=null?` (T = ${fmt(p.assessment_temperature,2)} ${esc(p.temperature_unit||'')}, Tref = ${fmt(p.reference_temperature,2)} ${esc(p.temperature_unit||'')})`:''}${p.crack_front_length!=null?` · L = ${fmt(p.crack_front_length,4)} ${esc(p.length_unit||'')}${p.crack_front_basis?` (${esc(p.crack_front_basis)})`:''}`:''}${p.cap_applied?' · at the upper-shelf cap':''}${tail}`;
   if(m.mode==='supplied')return where==='assessment'?'Supplied Kmat: entered above. The Annex 9F methods are offered in Material & stress.':'Supplied Kmat: entered on the Assessment tab.';
   return `Toughness from the ${name}: Kmat appears here once its inputs are entered${tail}.`;
 }
@@ -2667,8 +2670,13 @@ function propertyNumber(key,label,value,unit,group) {
   let kfield='',note='';
   if(key==='upper_shelf_toughness'&&unit==='psi√in'){unit='ksi√in';kfield=' data-kfield="1"';if(value!=null)value=shiftDecimal(value,-3);}
   // 0.99.49 (owner feedback, EDR-H90): the specified minimum yield is prefilled from the Assessment yield strength and says so
-  if(key==='specified_yield'&&group==='material')note=`<small class="field-help" id="property-specified_yield-note">${value!=null&&value===state.inputs.yield_strength?'Prefilled from the Assessment yield strength; change it if the specified minimum differs.':`Specified minimum at ambient, in ${esc(unit)}; the Assessment yield strength is ${state.inputs.yield_strength??'blank'}.`}</small>`;
+  if(key==='specified_yield'&&group==='material')note=`<small class="field-help" id="property-specified_yield-note">${esc(specifiedYieldNote(value))}</small>`;
   return `<div><label for="property-${key}">${esc(label)} (${esc(unit)})</label><input id="property-${key}" data-property="${group}" data-key="${key}"${kfield} type="number" step="any" value="${esc(value??'')}">${note}</div>`;
+}
+function specifiedYieldNote(value){
+  const u=units().stress;
+  if(state.yieldLinked&&value!=null&&value===state.inputs.yield_strength)return 'Prefilled from the Assessment yield strength and following it; an entry here makes it independent.';
+  return `Entered: the specified minimum at ambient, in ${u} (the Assessment yield strength is ${state.inputs.yield_strength??'blank'}).`;
 }
 function propertyText(key,label,value,group) {
   const required=group==='material'&&['reference_source','applicability_note'].includes(key)&&!(value||'').trim();   // 0.99.49: the run needs both texts
@@ -2691,6 +2699,7 @@ function defaultAnnex9d() {
     branch_connection:{weld:'branch_connection',corner_direction:'perpendicular',corner_member:'shell',branch_material:'ferritic',weld_width:null},
     repair:{weld:'repair',repair_depth:null,repair_fit:'crack_depth_fit',repair_basis:'repair_dominant',weld_width:null}}[joint];
   if(byJoint&&(!ch||ch[byJoint.weld]))return {...base,...byJoint};
+  if(byJoint)state.residualWeldFallback=joint;else state.residualWeldFallback=null;
   if(isFwj()||isRng()||((isPlt()||isHole())&&!isEmb()))return {...base,weld:'tee_joint',tee_member:'main_plate',direction:'perpendicular'};
   if(isNoz())return {...base,weld:'corner_joint',corner_direction:'perpendicular',corner_member:'shell',corner_joint:'set_in',weld_width:null};
   if(isSph()||(isEmb()&&state.embedded?.component==='sphere'))return {...base,weld:'circumferential_girth',shell:'sphere',direction:'perpendicular',heat_input:'low',weld_width:null};
@@ -2698,10 +2707,15 @@ function defaultAnnex9d() {
   return {...base,weld:'longitudinal_seam',shell:'cylinder',direction:'perpendicular',weld_width:null};
 }
 function declaredJoint(){const d=state.solutionSelection?.declaration||state.solutionGuideDecl;return d?(d.joint||'none'):null;}
+const JOINT_WELD={longitudinal_seam:'longitudinal_seam',circumferential_girth:'circumferential_girth',tee_fillet:'tee_joint',nozzle_corner:'corner_joint',branch_connection:'branch_connection',repair:'repair'};
 function residualWeldNote(){
   const j=declaredJoint();if(j==null)return '';
   if(j==='none')return `<p class="field-help warn" id="residual-weld-note">The solution guide records no weld at the flaw. An Annex 9D distribution is the residual stress at a weld: declare the weld joint in Method & coefficients · Solution guide, or record a sourced uniform value (9.3.4.3).</p>`;
-  return `<p class="field-help" id="residual-weld-note">Weld from the solution guide: ${esc(JOINTS[j]||j)}. The weld below was set from it; change it only if the flaw is at a different weld.</p>`;
+  const p=state.profiles?.residual,w=JOINT_WELD[j],ch=state.relevance?.annex_9d_choices;
+  // 0.99.50 (Codex R-76): the note states the weld actually selected; a declared weld the route does not take is said to be unavailable, never claimed as followed
+  if(w&&p&&p.weld===w)return `<p class="field-help" id="residual-weld-note">Weld from the solution guide: ${esc(JOINTS[j]||j)}. The weld below was set from it; change it only if the flaw is at a different weld.</p>`;
+  if(w&&ch&&!ch[w])return `<p class="field-help warn" id="residual-weld-note">The solution guide declares ${esc(JOINTS[j]||j)}, but this route takes no Annex 9D distribution for it (${esc(Object.keys(ch).join(', ')||'none')} only). The form shows ${esc(p?.weld||'')} instead: choose a supported weld deliberately, record a sourced uniform value, or change the declaration.</p>`;
+  return `<p class="field-help warn" id="residual-weld-note">The solution guide declares ${esc(JOINTS[j]||j)}; the weld below is ${esc(p?.weld||'')}. Choose the weld deliberately or change the declaration.</p>`;
 }
 // 0.99.49 (owner feedback, EDR-H92): a through-wall residual or secondary profile on the KCSCLE1 pressure route needs full Eq. 9B.187 (G0–G4);
 // choosing such a profile sets that method when the coefficients carry both rows, and says so; otherwise the fix is stated with the profile.
@@ -3234,12 +3248,12 @@ function masterCurveEditor(m,u) {
 function bindProperties() {
   $('#material-mode').onchange=e=>{
     const mode=e.target.value;
-    state.material=mode==='supplied'?{mode:'supplied'}:mode==='upper_shelf_charpy'?{mode,cv_upper_shelf:null,correlation:'lower_bound',modulus:typicalModulus(state.inputs.unit_system),poisson:0.3,reference_source:'',applicability_note:''}:mode==='austenitic_table'?{mode,condition:'wrought',bound:'lower_bound',modulus:state.inputs.unit_system==='SI'?193000:28000000,poisson:0.3,reference_source:'',applicability_note:''}:mode==='asme_viii'?{mode,exemption_curve:'A',specified_yield:state.inputs.yield_strength??null,rate:'static',reference_source:'',applicability_note:''}:mode==='test_data'?{mode,test_input:'j',test_j:null,test_ctod:null,test_m:1.4,modulus:typicalModulus(state.inputs.unit_system),poisson:0.3,test_yield:null,test_tensile:null,reference_source:'',applicability_note:''}:mode==='master_curve'?{mode,t0_method:'supplied',reference_temperature:null,exemption_curve:'A',sulfur:'low',specified_yield:state.inputs.yield_strength??null,microstructure:'ferritic',test_input:'k',test_poisson:0.3,probability:0.05,upper_shelf_toughness:null,reference_source:'',applicability_note:''}:{mode:'indexed_curve',curve:'KIC',reference_temperature:null,upper_shelf_toughness:null,reference_source:'',applicability_note:''};invalidate();render();
+    state.material=mode==='supplied'?{mode:'supplied'}:mode==='upper_shelf_charpy'?{mode,cv_upper_shelf:null,correlation:'lower_bound',modulus:typicalModulus(state.inputs.unit_system),poisson:0.3,reference_source:'',applicability_note:''}:mode==='austenitic_table'?{mode,condition:'wrought',bound:'lower_bound',modulus:state.inputs.unit_system==='SI'?193000:28000000,poisson:0.3,reference_source:'',applicability_note:''}:mode==='asme_viii'?(state.yieldLinked=true,{mode,exemption_curve:'A',specified_yield:state.inputs.yield_strength??null,rate:'static',reference_source:'',applicability_note:''}):mode==='test_data'?{mode,test_input:'j',test_j:null,test_ctod:null,test_m:1.4,modulus:typicalModulus(state.inputs.unit_system),poisson:0.3,test_yield:null,test_tensile:null,reference_source:'',applicability_note:''}:mode==='master_curve'?(state.yieldLinked=true,{mode,t0_method:'supplied',reference_temperature:null,exemption_curve:'A',sulfur:'low',specified_yield:state.inputs.yield_strength??null,microstructure:'ferritic',test_input:'k',test_poisson:0.3,probability:0.05,upper_shelf_toughness:null,reference_source:'',applicability_note:''}):{mode:'indexed_curve',curve:'KIC',reference_temperature:null,upper_shelf_toughness:null,reference_source:'',applicability_note:''};invalidate();render();
   };
   document.querySelectorAll('[data-material-select]').forEach(el=>el.onchange=()=>{const k=el.dataset.materialSelect,m=state.material;m[k]=el.value===''?null:el.value;
     if(k==='hydrogen'&&(el.value==='yes'||el.value==='unknown'))m.curve='KIR';if(k==='hydrogen'&&el.value==='no')m.curve='KIC';
-    if(k==='tref_method'&&el.value==='charpy_exemption'){m.exemption_curve=m.exemption_curve||'A';m.steel_type=m.steel_type||'carbon';m.specified_yield??=state.inputs.yield_strength??null;}
-    if(k==='t0_method'&&['exemption_curve','cvn_single','cvn_t28'].includes(el.value))m.specified_yield??=state.inputs.yield_strength??null;
+    if(k==='tref_method'&&el.value==='charpy_exemption'){m.exemption_curve=m.exemption_curve||'A';m.steel_type=m.steel_type||'carbon';if(m.specified_yield==null){m.specified_yield=state.inputs.yield_strength??null;state.yieldLinked=true;}}
+    if(k==='t0_method'&&['exemption_curve','cvn_single','cvn_t28'].includes(el.value)&&m.specified_yield==null){m.specified_yield=state.inputs.yield_strength??null;state.yieldLinked=true;}
     if(k==='option'&&el.value==='B'){m.chemistry=m.chemistry||'unknown';}invalidate();render();});
   if($('#material-curve'))$('#material-curve').onchange=e=>{state.material.curve=e.target.value;invalidate();};
   if($('#residual-use-full'))$('#residual-use-full').onclick=()=>{adoptFullPressure();invalidate();render();};
@@ -3258,6 +3272,7 @@ function bindProperties() {
     const target=el.dataset.property==='material'?state.material:state.profiles[el.dataset.property];
     let value=el.type==='number'?(el.value===''?null:Number(el.value)):el.value;
     if(el.dataset.kfield!=null&&value!=null)value=Number(shiftDecimal(value,3));
+    if(el.dataset.property==='material'&&el.dataset.key==='specified_yield'){state.yieldLinked=false;const n=$('#property-specified_yield-note');if(n)n.textContent=specifiedYieldNote(value);}   // 0.99.50 (R-73): an explicit entry
     target[el.dataset.key]=value;invalidate();
   });
   document.querySelectorAll('[data-property-select]').forEach(el=>el.onchange=()=>{
@@ -3328,7 +3343,7 @@ function loadOptions(calculation) {
   state.fad=clone(calculation.fad||null);state.lookup=null;state.pressureReference=calculation.pressure_reference||'automatic';state.pressureSif=calculation.pressure_sif||'example_g0';state.crackLength=calculation.crack_length||'finite';state.crackType=calculation.crack_type||'surface';state.circumferential=calculation.circumferential?{axial_force:0,moment:0,moment_x:0,moment_y:0,axial_stress:[0,0,0,0,0],polynomial_includes_axial:true,stress_source:'',...clone(calculation.circumferential)}:null;state.remainingLife=calculation.remaining_life?rlFromPayload(calculation.remaining_life):null;state.plate=calculation.plate?{stress:[0,0,0,0,0],membrane_stress:0,bending_stress:0,crack_face_pressure:0,half_width:null,restraint:'pin_jointed',loading:'membrane_bending',...clone(calculation.plate)}:null;state.arbitrary=calculation.arbitrary?{surface:'inside',plate_coefficients:'table_9b_12',half_width:null,restraint:'pin_jointed',stress_source:'',...clone(calculation.arbitrary)}:null;state.hole=calculation.hole?{cracks:'two',half_width:null,biaxiality:0,membrane_stress:0,bending_stress:0,crack_face_pressure:0,stress_source:'',...clone(calculation.hole)}:null;state.fillet=calculation.fillet?{half_width:null,membrane_stress:0,bending_stress:0,crack_face_pressure:0,restraint:'pin_jointed',weld_angle_degrees:45,stress_source:'',...clone(calculation.fillet)}:null;state.ring=calculation.ring?{cracks:'one',stress_id:0,stress_od:0,stress_source:'',...clone(calculation.ring)}:null;state.bar=calculation.bar?{shape:'straight',loading:'stress',membrane_stress:0,bending_stress:0,axial_force:0,bending_moment:0,stress_source:'',...clone(calculation.bar)}:null;state.nozzle=calculation.nozzle?{shell:'cylinder',loading:'membrane',stress:[0,0,0,0],nominal_stress:0,scf:1,crack_face_pressure:0,reference_membrane_stress:null,stress_source:'',...clone(calculation.nozzle)}:null;state.embedded=calculation.embedded?{orientation:'longitudinal',loading:'membrane_bending',stress:[0,0,0,0,0],membrane_stress:0,bending_stress:0,crack_face_pressure:0,half_width:null,stress_source:'',...clone(calculation.embedded)}:null;state.sphere=calculation.sphere?{stress:[0,0,0,0,0],membrane_stress:0,bending_stress:0,stress_source:'',surface:'inside',...clone(calculation.sphere)}:null;state.lbbOptions=clone(calculation.lbb||null);state.component=clone(calculation.component||null);state.primaryProfile=clone(calculation.primary_profile||null);state.profileBuilder=null;state.characterization=clone(calculation.characterization||null);state.characterizationDraft=null;state.characterizationPreview=null;state.multipleFlaws=null;state.multipleFlawResult=null;
   state.fadCurve=calculation.fad_curve?fromFadCurvePayload(calculation.fad_curve):null;
   state.applicability=clone(calculation.applicability||{declarations:{},reviews:{}});state.screening=null;
-  state.material=clone(calculation.material||{mode:'supplied'});state.teeJunction=clone(calculation.tee_junction||null);state.materialReference=clone(calculation.material_reference||null);state.solutionSelection=clone(calculation.solution_selection||null);state.level3=clone(calculation.level3||null);state.tearing=clone(calculation.ductile_tearing||null);state.limitingFlaw=clone(calculation.limiting_flaw||null);state.annex9i=clone(calculation.annex_9i||null);state.methodC=calculation.method_c?{...clone(calculation.method_c),steps_text:(calculation.method_c.steps||[]).map(p=>p.join('  ')).join('\n')}:null;state.solutionGuide=null;state.solutionGuideDecl=null;state.loadCases=calculation.load_cases?{basis:calculation.load_cases.basis,cases:calculation.load_cases.cases.map(c=>({label:c.label,pressure:c.pressure??'',temperature:c.temperature??'',residual_stress:c.residual_stress??'',primary_stress:c.primary_stress?c.primary_stress.join(', '):'',secondary_coefficients:c.secondary_coefficients?c.secondary_coefficients.join(', '):'',note:c.note||''}))}:null;state.profiles=clone(calculation.stress_profiles||{residual:{mode:'uniform'},secondary:{mode:'none'}});
+  state.material=clone(calculation.material||{mode:'supplied'});state.yieldLinked=false;state.teeJunction=clone(calculation.tee_junction||null);state.materialReference=clone(calculation.material_reference||null);state.solutionSelection=clone(calculation.solution_selection||null);state.level3=clone(calculation.level3||null);state.tearing=clone(calculation.ductile_tearing||null);state.limitingFlaw=clone(calculation.limiting_flaw||null);state.annex9i=clone(calculation.annex_9i||null);state.methodC=calculation.method_c?{...clone(calculation.method_c),steps_text:(calculation.method_c.steps||[]).map(p=>p.join('  ')).join('\n')}:null;state.solutionGuide=null;state.solutionGuideDecl=null;state.loadCases=calculation.load_cases?{basis:calculation.load_cases.basis,cases:calculation.load_cases.cases.map(c=>({label:c.label,pressure:c.pressure??'',temperature:c.temperature??'',residual_stress:c.residual_stress??'',primary_stress:c.primary_stress?c.primary_stress.join(', '):'',secondary_coefficients:c.secondary_coefficients?c.secondary_coefficients.join(', '):'',note:c.note||''}))}:null;state.profiles=clone(calculation.stress_profiles||{residual:{mode:'uniform'},secondary:{mode:'none'}});
 }
 function ratios() {
   return {t_over_ri:state.inputs.thickness/state.inputs.inside_radius,a_over_c:state.inputs.depth/state.inputs.half_length,a_over_t:state.inputs.depth/state.inputs.thickness};

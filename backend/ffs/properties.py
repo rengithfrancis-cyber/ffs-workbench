@@ -242,11 +242,8 @@ def _specified_yield(material, si):
     below 10 ksi / 69 MPa is below any structural steel, so it is a unit mistake (the owner typed 36 for a 36 ksi steel into the psi field,
     which gave Tref −78 °F instead of +74 °F and a toughness at the cap); it is refused where it is typed instead of being carried into
     Eqs. 9F.22/9F.23, 9F.40–9F.43 or 9F.54–9F.75."""
-    v = material.specified_yield
-    floor, unit, example = (69.0, 'MPa', 'a 250 MPa steel is 250 MPa') if si else (10000.0, 'psi', 'a 36 ksi steel is 36000 psi')
-    if v is not None and v < floor:
-        raise ValueError(f'Specified minimum yield strength {v:g} {unit} is below any structural steel; the field takes {unit} ({example}).')
-    return v
+    from .toughness_9f import check_specified_yield
+    return check_specified_yield(material.specified_yield, si)
 
 
 def resolve_properties(request, values, method):
@@ -298,7 +295,8 @@ def resolve_properties(request, values, method):
             t0_static = t0
             t0, t0_adjustment = adjust_t0(t0, material.t0_adjustments, request.inputs.yield_strength, si)
             t0_adjustment['t0_static'] = t0_static
-        crack_length = 2*request.inputs.half_length
+        from .master_curve import crack_front_length
+        crack_length, length_basis = crack_front_length(request)      # 0.99.50 (R-72): from the route's geometry, never a stand-in c
         kjc, length, equation = master_curve_kjc(request.inputs.temperature, t0, material.probability, crack_length, si)
         raw = kjc/kf if si else kjc*1000  # psi√in
         if not math.isfinite(raw) or raw <= 0:
@@ -310,7 +308,7 @@ def resolve_properties(request, values, method):
                            't0_equations': t0_equations, 't0_detail': t0_detail, 't0_notes': t0_notes,
                            'assessment_temperature': request.inputs.temperature,
                            'temperature_unit': '°C' if si else '°F', 'probability': material.probability,
-                           'crack_front_length': length, 'length_unit': 'mm' if si else 'in',
+                           'crack_front_length': length, 'crack_front_basis': length_basis, 'length_unit': 'mm' if si else 'in',
                            'equation': equation+' with L from 9F.83 (supplied 2021 PDF 887–888)',
                            'uncapped_toughness': raw*kf, 'upper_shelf_toughness': cap*kf,
                            'cap_basis': ('User-supplied upper-shelf value (9F.4.4); its basis requires engineering review.' if supplied_cap else

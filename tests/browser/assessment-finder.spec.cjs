@@ -82,7 +82,7 @@ test('a calculator tool opens blank from Home, with nothing saved',async({page})
 test('a blank tool session keeps nothing from an earlier assessment or tool use (R-46)',async({page})=>{
   await openExample(page);
   await tab(page,'Charpy & toughness · 9F.2/9F.3');
-  await page.locator('#ch-specified_yield').fill('777');await page.locator('#ch-source').fill('prior assessment');
+  await page.locator('#ch-specified_yield').fill('37700');await page.locator('#ch-source').fill('prior assessment');   // 0.99.50 (R-75): a yield below 10 ksi is refused as a unit mistake
   const response=page.waitForResponse(r=>r.url().endsWith('/api/charpy-toughness'));
   await page.locator('#ch-run').click();expect((await response).status()).toBe(200);
   await expect(page.locator('#ch-result .chip')).toHaveText('CALCULATED');

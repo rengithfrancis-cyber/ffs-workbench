@@ -104,6 +104,7 @@ register, full verification and a frozen manifest. Versions are targets; an incr
 | 0.99.47 | Repair from Codex's closure review of 0.99.46: template list lengths (R-71) | **Delivered** ([REVIEW_REPAIR_09947_INCREMENT.md](REVIEW_REPAIR_09947_INCREMENT.md)) (EDR-H88). |
 | 0.99.48 | Finder: generic words alone ("crack") from Codex's finder finding | **Delivered** ([FINDER_GENERIC_09948_INCREMENT.md](FINDER_GENERIC_09948_INCREMENT.md)) (EDR-H89). |
 | 0.99.49 | Owner feedback of 28 October: one place for each input, σmsys unit guard, toughness preview, offered loadings, Annex 9D from the declared weld | **Delivered** ([OWNER_FEEDBACK_09949_INCREMENT.md](OWNER_FEEDBACK_09949_INCREMENT.md)) (EDR-H90–H92). |
+| 0.99.50 | Repair from Codex's review of 0.99.49: R-72–R-76 | **Delivered** ([REVIEW_REPAIR_09950_INCREMENT.md](REVIEW_REPAIR_09950_INCREMENT.md)) (EDR-H93). |
 | 0.98.13 | Annex 9D I: applicability, data, heat input, modifying factors, girth and seam welds | **Delivered** ([ANNEX9D1_09813_INCREMENT.md](ANNEX9D1_09813_INCREMENT.md)): eleventh increment of the annex coverage plan. |
 | 0.98.12 | Weight functions (9B.14) | **Delivered** ([WEIGHTFN_09812_INCREMENT.md](WEIGHTFN_09812_INCREMENT.md)): tenth increment of the annex coverage plan; 9B.14.4 partial pending source review (EDR-C123). |
 | 0.98.11 | Nozzles, rings, bars and bolts, fillet welds, elbows, sleeves, clad (9B.7–9B.13, 9C.7–9C.13) | **Delivered** ([ATTACHMENTS_09811_INCREMENT.md](ATTACHMENTS_09811_INCREMENT.md)): ninth increment of the annex coverage plan. |

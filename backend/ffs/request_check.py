@@ -32,20 +32,35 @@ def _name(loc):
 
 
 PREVIEW_KEYS = ('mode', 'toughness', 'unit', 'curve', 'reference_temperature', 'assessment_temperature', 'temperature_unit', 'cap_applied',
-                'uncapped_toughness', 'upper_shelf_toughness')
+                'uncapped_toughness', 'upper_shelf_toughness', 'crack_front_length', 'crack_front_basis', 'length_unit')
 
 
-def toughness_preview(body):
-    """0.99.49 (owner feedback, EDR-H90): the toughness the entered inputs give, before a run, so the form shows Kmat as soon as the numbers
-    are in: (record, '') or (None, reason). The evidence texts still to be written are stood in for, and the stress profiles are set aside
-    (a uniform residual of 0), so only the toughness route can fail. The run resolves everything again from the request as entered."""
-    if not isinstance(body, dict) or not isinstance(body.get('material'), dict) or not isinstance(body.get('inputs'), dict):
-        return None, ''
+GEOMETRY_FREE = ('inside_radius', 'thickness', 'depth', 'half_length')
+
+
+def _trial(body, material, stand_in_geometry):
+    """The request as entered with the evidence texts stood in and, for the preview only, the inputs the toughness method cannot read
+    stood in: a blank pressure, uniform residual and primary coefficients, and (when the method reads no geometry) a blank dimension."""
     trial = copy.deepcopy(body)
-    trial['material'] = {k: ('(pending)' if isinstance(v, str) and v == '' else v) for k, v in trial['material'].items()}
-    trial['stress_profiles'] = {'residual': {'mode': 'uniform'}, 'secondary': {'mode': 'none'}}
-    if trial['inputs'].get('residual_stress') is None:
-        trial['inputs']['residual_stress'] = 0.0
+    trial['material'] = {k: ('(pending)' if isinstance(v, str) and v == '' else v) for k, v in material.items()}
+    inputs = trial['inputs']
+    if inputs.get('pressure') is None:
+        inputs['pressure'] = 0.0
+    if inputs.get('residual_stress') is None:
+        inputs['residual_stress'] = 0.0
+    if isinstance(inputs.get('primary_stress'), list):
+        inputs['primary_stress'] = [0.0 if v is None else v for v in inputs['primary_stress']]
+    if stand_in_geometry:                                                  # proportions the geometry rules accept; never read by the method
+        from .relevance import through_wall
+        t = inputs.get('thickness') if isinstance(inputs.get('thickness'), (int, float)) and inputs.get('thickness') > 0 else 1.0
+        for k, v in (('thickness', t), ('depth', 0.25*t), ('half_length', t), ('inside_radius', 10*t)):
+            if inputs.get(k) is None and not (k == 'depth' and through_wall(trial)):   # a through-wall crack has no depth
+                inputs[k] = v
+    return trial
+
+
+def _resolve(trial):
+    """(record, '') or (None, reason) for one trial request; a request the model refuses gives (None, '')."""
     try:
         request = CalculationRequest.model_validate(trial)
     except ValidationError:
@@ -60,14 +75,45 @@ def toughness_preview(body):
     return {k: record[k] for k in PREVIEW_KEYS if k in record}, ''
 
 
+def toughness_preview(body):
+    """0.99.49 (owner feedback, EDR-H90), 0.99.50 (Codex R-74 and the unrelated-input gap): the toughness the entered inputs give, before a
+    run, so the form shows Kmat as soon as the method's own inputs are in: (record, error, note). Only what the toughness method cannot
+    read is stood in (the evidence texts, a blank pressure or residual, a blank dimension for a method that reads none; the stress profiles
+    are set aside for a method that does not read them). The Annex 9H constraint correction reads the stresses and the geometry, so its
+    Kmat is previewed from the request as entered and withheld, with the reason, until those are ready. The run resolves everything again."""
+    if not isinstance(body, dict) or not isinstance(body.get('material'), dict) or not isinstance(body.get('inputs'), dict):
+        return None, '', ''
+    material = body['material']
+    mode = material.get('mode', 'supplied')
+    if mode == 'master_curve' and material.get('constraint_9h') is not None:
+        plain = _trial(body, {k: v for k, v in material.items() if k != 'constraint_9h'}, False)
+        plain['stress_profiles'] = {'residual': {'mode': 'uniform'}, 'secondary': {'mode': 'none'}}
+        record, error = _resolve(plain)
+        if error or record is None:
+            return None, error, ''                                           # the Master Curve itself is incomplete or wrong
+        full = _trial(body, material, False)
+        for k in ('pressure', 'residual_stress'):                            # 9H reads the stresses: nothing stood in for them
+            full['inputs'][k] = body['inputs'].get(k)
+        full['inputs']['primary_stress'] = body['inputs'].get('primary_stress')
+        record9h, error9h = _resolve(full)
+        if record9h is not None:
+            return record9h, '', ''
+        return None, '', ('Kmat with the Annex 9H constraint correction is shown once the stresses and geometry it reads are complete'
+                          + (f': {error9h}' if error9h else '') + '.')
+    trial = _trial(body, material, mode != 'master_curve')
+    trial['stress_profiles'] = {'residual': {'mode': 'uniform'}, 'secondary': {'mode': 'none'}}
+    record, error = _resolve(trial)
+    return record, error, ''
+
+
 def request_check(body):
     result = _request_check(body)
-    material, error = toughness_preview(body)
+    material, error, note = toughness_preview(body)
     if error:
         result['items'].append({'label': 'Toughness: cannot be calculated from these inputs', 'message': error, 'tab': 'properties',
                                'tab_name': TAB_NAMES['properties'], 'loc': ['material'], 'step': 'material'})
         result['complete'] = False
-    return {**result, 'material': material, 'material_error': error}
+    return {**result, 'material': material, 'material_error': error, 'material_note': note}
 
 
 def _request_check(body):

@@ -9,6 +9,17 @@ C_TANH = (36.7, 66.0)                                                           
 CV_DEFAULT = {'carbon': (20.0, 15.0), 'low_alloy': (27.0, 20.0)}                              # 9F.2.4.3 (J, ft·lb)
 
 
+def check_specified_yield(value, si):
+    """0.99.49/0.99.50 (owner Figure 2, Codex R-75; EDR-H91): the specified minimum yield strength is entered in the input stress unit
+    (psi or MPa). A value below 10 ksi / 69 MPa is below any structural steel, so it is a unit mistake (36 typed for a 36 ksi steel gave
+    Tref −78 °F instead of +74 °F); every consumer of σmsys refuses it here, the assessment resolver and the standalone tools alike.
+    Returns the value in the input unit."""
+    floor, unit, example = (69.0, 'MPa', 'a 250 MPa steel is 250 MPa') if si else (10000.0, 'psi', 'a 36 ksi steel is 36000 psi')
+    if value is not None and value < floor:
+        raise ValueError(f'Specified minimum yield strength {value:g} {unit} is below any structural steel; the field takes {unit} ({example}).')
+    return value
+
+
 def cv_upper(sigma, si):
     """9F.22 (J, MPa) / 9F.23 (ft·lb, ksi): upper-shelf Charpy energy for the exemption-curve transition."""
     if si:

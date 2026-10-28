@@ -10,7 +10,7 @@ Nothing here evaluates acceptance; the toughness used in an assessment is chosen
 """
 import math
 
-from .toughness_9f import D_EXEMPTION, C_TANH, CV_DEFAULT, asme_viii_toughness, charpy_tref, cv_lower, cv_upper, subsize_charpy
+from .toughness_9f import D_EXEMPTION, C_TANH, CV_DEFAULT, asme_viii_toughness, charpy_tref, check_specified_yield, cv_lower, cv_upper, subsize_charpy
 
 CHARPY_VERSION = '1.1.0'   # 1.1.0 (0.99.33): errata 23-879 item 16, the 9F.3/9F.4 sign
 PIPELINE_CA = {'1/4': 22.0, '1/3': 28.0, '1/2': 36.0, '2/3': 41.0, 'full': 50.0}      # 9F.2.2(c) STEP 1 table
@@ -212,7 +212,7 @@ def level1_reference(curve, lower, upper, c, cv, si):
 
 
 def exemption_block(spec, si):
-    sigma = spec.specified_yield if si else spec.specified_yield/1000.0          # MPa or ksi
+    sigma = check_specified_yield(spec.specified_yield, si)/(1.0 if si else 1000.0)   # 0.99.50 (R-75)          # MPa or ksi
     tref, detail = charpy_tref(spec.curve, sigma, spec.steel_type, spec.charpy_energy, si)   # 9F.22–9F.29
     lower, upper, c, eqs = shelf_equations(sigma, spec.sulfur, si)
     energies = {'carbon': (20.0, 15.0), 'low_alloy': (27.0, 20.0)}[spec.steel_type]
@@ -267,7 +267,7 @@ def parameters_block(spec, si):
 
 
 def viii_block(spec, si):
-    sigma = spec.specified_yield if si else spec.specified_yield/1000.0
+    sigma = check_specified_yield(spec.specified_yield, si)/(1.0 if si else 1000.0)   # 0.99.50 (R-75)
     out = {'k_unit': 'MPa√m' if si else 'ksi√in', 'equations': []}
     for rate in ('dynamic', 'static'):
         k, detail = asme_viii_toughness(spec.temperature, spec.curve, sigma, rate, si)

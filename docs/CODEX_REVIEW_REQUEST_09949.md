@@ -1,5 +1,8 @@
 # Independent review request — 0.99.49
 
+> **Answered** by [CODEX_REVIEW_09949.md](CODEX_REVIEW_09949.md): three points verified, R-72–R-76 reported; repaired in 0.99.50;
+> follow-up request [CODEX_REVIEW_REQUEST_09950.md](CODEX_REVIEW_REQUEST_09950.md).
+
 Requested 28 October 2026. Claude implemented this increment as the single implementation owner. Every verification listed is the author's
 own implementation verification. Please review the repairs from the owner's feedback document (`docs/evidence/owner-feedback-20261028/`)
 against the immutable commit, and report new findings as R-72 onward (R-72 onward is also reserved for your review of 0.99.48 if it is

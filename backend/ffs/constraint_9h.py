@@ -123,6 +123,7 @@ def apply_9h(request, profiles, material_record, si):
     adj = request.material.t0_adjustments
     if adj is not None and adj.loading_rate != 'static':
         raise ValueError('Annex 9H adjusts the quasi-static Master Curve toughness for brittle fracture; it is not combined with the dynamic or arrest shifts.')
+    from .master_curve import crack_front_length
     i = request.inputs
     a, t, c = i.depth, i.thickness, i.half_length
     table, t_over_ri = table_for(request)
@@ -156,11 +157,11 @@ def apply_9h(request, profiles, material_record, si):
     T = i.temperature
     if si:
         k_med = 30 + 70*math.exp(0.019*(T - t0_cm))                                  # 9H.13 (MPa√m)
-        L = min(2*c, 100.0)                                                          # 9H.15
+        L = min(crack_front_length(request)[0], 100.0)                               # 9H.15 (0.99.50: the route's crack front)
         k_mat = 20 + (k_med - 20)*((25/L)*math.log(1/(1 - spec.probability))/math.log(2))**0.25   # 9H.16
     else:
         k_med = 27 + 64*math.exp(0.0106*(T - t0_cm))                                 # 9H.14 (ksi√in)
-        L = min(2*c, 4.0)
+        L = min(crack_front_length(request)[0], 4.0)
         k_mat = (18 + (k_med - 18)*((1/L)*math.log(1/(1 - spec.probability))/math.log(2))**0.25)*1000   # 9H.17 → psi√in
     cap = material_record['upper_shelf_toughness']
     used = min(k_mat, cap)

@@ -132,3 +132,19 @@ independent review pending ([CODEX_REVIEW_REQUEST_09949.md](CODEX_REVIEW_REQUEST
 | OF-3 | Indexed curve: "not able to run gives error"; Kmat should be calculated and shown | **Fixed** | 0.99.49: the request check resolves the toughness; Kmat and any reason it cannot be calculated shown before a run; the required evidence texts marked and listed on their tab |
 | OF-4 | Loading in the list but "not offered" | **Fixed** | 0.99.49: the list marks the loadings no route takes; a note names the route that takes the declared one, with one-click switches |
 | OF-5 | Annex 9D "does not seem to work", many unexplained inputs, should follow the flaw declaration | **Fixed** | 0.99.49: the profile starts from the declared weld; the full pressure equation it needs is adopted with it (EDR-H92); optional inputs folded |
+
+
+## Codex's independent review of 0.99.49 (28 October 2026)
+
+[Codex's review](CODEX_REVIEW_09949.md) of `38f336b` verified the flaw-dimension layout, the loading guidance and the finder repair and reported
+R-72–R-76. Repaired in [0.99.50](REVIEW_REPAIR_09950_INCREMENT.md); independent closure review pending.
+
+| ID | Pri | Issue (short) | Status | Increment / evidence |
+|---|---|---|---|---|
+| R-72 | P1 | Master Curve reads a half-length the route does not take; the preview crashed when blank; the stand-in decided Kmat | **Fixed** | 0.99.50: crack-front length from the route's geometry (EDR-H93); invariance to c and to the stand-ins on every sample |
+| R-73 | P1 | Explicitly entered ambient yield overwritten by the Assessment yield | **Fixed** | 0.99.50: the link is a recorded choice, cleared by any entry |
+| R-74 | P2 | Annex 9H preview disagreed with the run | **Fixed** | 0.99.50: 9H previewed from the request as entered or withheld with the reason |
+| R-75 | P2 | The standalone tools accepted 36 psi | **Fixed** | 0.99.50: one guard for every consumer of σmsys |
+| R-76 | P2 | Unsupported declared weld silently replaced while the note claimed it was followed | **Fixed** | 0.99.50: the note states the selected weld and why |
+| — | — | Blank pressure or depth withheld the indexed-curve Kmat | **Fixed** | 0.99.50: only what the method cannot read is stood in |
+| OF-1–OF-5 | — | Owner feedback of 28 October | **Fixed (pending review)** | 0.99.49 and 0.99.50 |
