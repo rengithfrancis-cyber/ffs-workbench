@@ -6,7 +6,7 @@ the immutable commit, say whether the owner's five feedback points can now close
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.50 | `1d9b1d5` | R-72 crack-front length by geometry; R-73 yield provenance; R-74 9H preview; R-75 tool guard; R-76 weld note; the preview's unrelated inputs | [REVIEW_REPAIR_09950_INCREMENT.md](REVIEW_REPAIR_09950_INCREMENT.md) | `docs/evidence/review-repair-09950.json` |
+| 0.99.50 | `4171e24` | R-72 crack-front length by geometry; R-73 yield provenance; R-74 9H preview; R-75 tool guard; R-76 weld note; the preview's unrelated inputs | [REVIEW_REPAIR_09950_INCREMENT.md](REVIEW_REPAIR_09950_INCREMENT.md) | `docs/evidence/review-repair-09950.json` |
 
 Your fixtures (`constraint-request.json`, `master-curve-500.json`, `master-curve-500-reproduced.json`, `tool-unit-guard-reproduced.json`)
 are read unchanged from `docs/evidence/codex-review-09949-20261028/`; your four browser probes are repeated in
@@ -23,5 +23,6 @@ Points that most need an independent eye:
    Does any such method read geometry after all (the austenitic table, test data)?
 
 The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the strict suite is rerun on a
-clean archive of the final commit (`1d9b1d5`: 1,216 run, no failures, 9 skipped; the extra skip needs a `.git` directory).
+clean archive of the final commit (`4171e24`: 1,216 run, no failures, 9 skipped; the extra skip needs a `.git` directory). An earlier
+commit of this file (`c3fa385`) recorded `1d9b1d5` by a scripting slip before the increment was committed; this commit corrects it.
 No AWS resource, model, tag or release was created or changed.
