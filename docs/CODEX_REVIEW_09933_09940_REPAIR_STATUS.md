@@ -104,3 +104,17 @@ remained partial through R-70. Repaired in [0.99.46](REVIEW_REPAIR_09946_INCREME
 | R-71 | P2 | Lists with the wrong number of members saved as consistent; the form shows no field for a missing position | **Fixed** | 0.99.47: every model length bound applied when a template is saved, reconciled and applied; each bound tested one short and one over; length sweep over one sample per route; completeness oracle narrowed to named rules |
 | R-68 | P2 | Malformed partial calculations | **Fixed (pending review)** | 0.99.45, 0.99.46 (R-70) and 0.99.47 (R-71) |
 | R-60 | P1 | Templates | **Fixed (pending review)** | 0.99.45, 0.99.46 (R-70) and 0.99.47 (R-71) |
+
+
+## Codex's closure review of 0.99.47 and finder finding (25 October 2026)
+
+[Codex's review](CODEX_REVIEW_09947.md) of `89dfac6` closed R-71, R-68 and R-60. Codex's separate finder finding is repaired in
+[0.99.48](FINDER_GENERIC_09948_INCREMENT.md); independent review pending.
+
+| ID | Pri | Issue (short) | Status | Increment / evidence |
+|---|---|---|---|---|
+| R-71 | P2 | Lists with the wrong number of members saved as consistent | **Closed (Codex)** | 0.99.47 |
+| R-68 | P2 | Malformed partial calculations | **Closed (Codex)** | 0.99.45–0.99.47 |
+| R-60 | P1 | Templates | **Closed (Codex)** | 0.99.42–0.99.47 |
+| Finder | — | "crack" returns zero results, also with a confirmed component | **Fixed** | 0.99.48: generic-only queries use the confirmed facts or list the routes with the narrowing question |
+| Timing | — | 0.99.45 R-67 browser test fills the start dialog before it loads | **Fixed (test)** | 0.99.48 |

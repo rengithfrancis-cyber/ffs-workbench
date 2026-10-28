@@ -1,0 +1,54 @@
+ASSESSMENT FINDER
+Find the right assessment
+
+Describe the flaw and what you need, or enter a solution code (KCSCLE1) or a clause (9.5.2). Words only suggest facts; a fact counts once you confirm it. A match is not an applicability check or an acceptance.
+
+Description, solution or clause
+Component
+Not known
+Cylinder or pipe
+Sphere
+Flat plate
+Nozzle
+Round bar
+Bolt
+Ring-stiffened cylinder
+Fillet-welded tee joint or attachment
+Elbow or pipe bend
+Plate with a hole
+Crack form
+Not known
+Surface crack
+Through-wall crack
+Embedded (subsurface) crack
+Corner crack
+Orientation
+Not known
+Longitudinal (axial)
+Circumferential
+Stress input
+Not known
+Internal pressure
+Membrane and bending stress
+Through-wall stress distribution
+Force and moment
+Objective
+Not known
+Fracture assessment (FAD)
+Level 1 screening
+Remaining life
+Fatigue crack growth
+Leak-before-break
+Fracture toughness
+Weld residual stress
+Stress at the crack location
+More facts (extent, cracked surface, weld)
+
+0 found
+
+Nothing in the catalog matches. Change the words or the facts, or start an assessment from the description fields.
+
+A match is not an applicability check, a calculation or an engineering acceptance; the start dialog, inputs, applicability, calculation and review steps still apply.
+
+Catalog 1.0.0 · solution guide 1.5.0 · private templates not searched (deferred)
+Close

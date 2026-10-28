@@ -2024,7 +2024,7 @@ function renderFinderResults(){
       ${x.required?.length?`<small>Needs: ${x.required.map(esc).join(' ')}</small>`:''}
       ${x.alternatives?.length?`<div class="finder-alternatives">Supported alternatives: ${x.alternatives.map(a=>a.destination.action==='tool'?`<button type="button" class="link-button" data-finder-tool="${esc(a.destination.tab)}">${esc(a.title)}</button>`:esc(a.title)).join(' · ')}</div>`:''}
       ${finderSources(x)}<div class="method-actions">${finderAction(x)}</div></article>`).join('');
-  box.innerHTML=`${reading}${conflicts}${sugg}${question}<p class="muted finder-count" id="finder-count">${r.total} found${r.exact?' · exact identifier':''}${r.total>r.results.length?` · showing ${r.results.length}`:''}</p>
+  box.innerHTML=`${reading}${conflicts}${sugg}${question}${r.broad?`<p class="plain-note" id="finder-broad">${esc(r.broad)}</p>`:''}<p class="muted finder-count" id="finder-count">${r.total} found${r.exact?' · exact identifier':''}${r.total>r.results.length?` · showing ${r.results.length}`:''}</p>
     <div class="finder-results-list">${cards||'<p class="plain-note">Nothing in the catalog matches. Change the words or the facts, or start an assessment from the description fields.</p>'}</div><p class="field-help">${esc(r.note)}</p>`;
   box.querySelectorAll('[data-finder-confirm],[data-finder-answer]').forEach(b=>b.onclick=live(()=>{const [k,v]=(b.dataset.finderConfirm||b.dataset.finderAnswer).split(':');setFinderFact(k,v);}));
   box.querySelectorAll('[data-finder-model-confirm]').forEach(b=>b.onclick=()=>{const [k,v]=b.dataset.finderModelConfirm.split(':');setFinderFact(k,v,true);});

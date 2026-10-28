@@ -1,0 +1,4 @@
+Confirmed finder search defect (local browser, http://127.0.0.1:8787/).
+Query crack with no facts returns 0 found and Nothing in the catalog matches. Adding Component = Cylinder or pipe still returns 0. Controls: cylinder returns 74 results; KCSCLE1 returns 3 exact matches.
+Cause: backend/finder.py:90 includes crack in GENERIC; search at lines 487-492 excludes generic tokens from hit then skips every entry. Confirmed facts do not rescue this branch.
+Recommended: generic-only queries should use confirmed-fact filtering or prompt for more detail, not claim nothing matches. Test crack, cracks, flaw, and crack plus confirmed cylinder. No implementation changed.

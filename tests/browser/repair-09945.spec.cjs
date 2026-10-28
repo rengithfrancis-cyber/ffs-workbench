@@ -11,6 +11,7 @@ test('R-67: a correctly declared template with an empty route block starts, open
   const r=await page.request.post('/api/templates',{data:body});expect(r.status()).toBe(201);const t=await r.json();
   await page.reload();await busy(page);
   await page.locator(`[data-template-start="${t.id}"]`).click();
+  await page.waitForLoadState('networkidle');await page.locator('#start-project').selectOption('__new');   // 0.99.48 (Codex review of 0.99.47): the dialog has loaded before it is filled
   await page.locator('#start-new-project').fill('Defaulted block');await page.locator('#start-title-input').fill('Correct circ declaration');
   await page.locator('#start-submit').click();await busy(page);
   for(const name of ['Assessment','Method & coefficients','Material & stress','Applicability','Basis & revisions'])

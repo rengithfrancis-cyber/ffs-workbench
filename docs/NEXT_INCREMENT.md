@@ -18,7 +18,9 @@
 
 **Review repair (owner request, 24 October 2026):** fix Codex's closure review of 0.99.33–0.99.40 (R-50–R-66) in bounded increments; status per finding in [CODEX_REVIEW_09933_09940_REPAIR_STATUS.md](CODEX_REVIEW_09933_09940_REPAIR_STATUS.md). The 0.99.33–0.99.36 review (R36-01–06) was committed unread inside 0.99.37; those findings are R-50–R-55.
 
-**Latest frozen implementation — 0.99.47:** repair of Codex's closure review of 0.99.46: R-71 list lengths in partial calculations ([REVIEW_REPAIR_09947_INCREMENT.md](REVIEW_REPAIR_09947_INCREMENT.md), EDR-H88). Engine 0.68.1, inventory 2.0.43. Closure review of 0.99.47 requested ([CODEX_REVIEW_REQUEST_09947.md](CODEX_REVIEW_REQUEST_09947.md)).
+**Latest frozen implementation — 0.99.48:** finder: generic words alone ("crack") use the confirmed facts or list the routes, from Codex's finder finding ([FINDER_GENERIC_09948_INCREMENT.md](FINDER_GENERIC_09948_INCREMENT.md), EDR-H89). Engine 0.68.1, inventory 2.0.44. Review requested ([CODEX_REVIEW_REQUEST_09948.md](CODEX_REVIEW_REQUEST_09948.md)).
+
+**0.99.47:** repair of Codex's closure review of 0.99.46: R-71 list lengths in partial calculations ([REVIEW_REPAIR_09947_INCREMENT.md](REVIEW_REPAIR_09947_INCREMENT.md), EDR-H88). Engine 0.68.1, inventory 2.0.43. Closure review of 0.99.47 answered ([CODEX_REVIEW_09947.md](CODEX_REVIEW_09947.md): R-71, R-68 and R-60 closed).
 
 **0.99.46:** repair of Codex's closure review of 0.99.45: R-70 null and missing structures in partial calculations ([REVIEW_REPAIR_09946_INCREMENT.md](REVIEW_REPAIR_09946_INCREMENT.md), EDR-H87). Engine 0.68.1, inventory 2.0.42. Closure review of 0.99.46 answered ([CODEX_REVIEW_09946.md](CODEX_REVIEW_09946.md)).
 

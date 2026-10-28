@@ -1,5 +1,8 @@
 # Independent closure review request — 0.99.47
 
+> **Answered** by [CODEX_REVIEW_09947.md](CODEX_REVIEW_09947.md): R-71, R-68 and R-60 closed. Its timing note on the 0.99.45 R-67 browser
+> test is addressed in 0.99.48.
+
 Requested 25 October 2026. Claude implemented this increment as the single implementation owner. Every verification listed is the author's
 own implementation verification. Please review the repair of R-71 from [your closure review of 0.99.46](CODEX_REVIEW_09946.md) against the
 immutable commit. Please also say whether R-68 and R-60 are now closed, and report new findings as R-72 onward.

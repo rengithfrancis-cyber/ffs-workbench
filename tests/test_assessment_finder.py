@@ -92,7 +92,8 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(self.ids('Table 9B.22'), ['route:fillet_kfwsce1:fillet-weld-tee-joint-toe-crack-table-9b-22-mk-factors-9b-12-1'])
         self.assertIn('tool:lbb', self.ids('9.5.2'))
         self.assertIn('tool:charpy', self.ids('charpy'))
-        self.assertEqual(search('crack')['total'], 0)                   # generic words alone find nothing to rank
+        crack = search('crack')                                         # 0.99.48 (Codex finder review): generic words alone list the
+        self.assertTrue(crack['broad'] and crack['total'] and all(r['kind'] == 'route' for r in crack['results']))   # routes, not nothing
 
     def test_words_suggest_facts_but_never_confirm_them(self):
         """AF-02: 'crack next to a nozzle' suggests the component; position, crack form and loading stay unknown; nothing matches."""

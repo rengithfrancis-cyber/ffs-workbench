@@ -60,7 +60,7 @@ test('a route opens the start dialog; facts the finder did not establish are che
   await page.locator('#start-submit').click();await busy(page);
   await expect(page.locator('#workspace-view')).toBeVisible();
   const pending=await page.evaluate(()=>JSON.parse(localStorage.getItem('ffs-new-assessment')));
-  expect(JSON.stringify(pending)).toContain('Found with the assessment finder (catalog 1.0.0, route:cyl_long_surface:');
+  expect(JSON.stringify(pending)).toContain('Found with the assessment finder (catalog 1.0.1, route:cyl_long_surface:');
   // no example values carried: the geometry starts blank
   await expect(page.locator('#inside_radius')).toHaveValue('');
 });

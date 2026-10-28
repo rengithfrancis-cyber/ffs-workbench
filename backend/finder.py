@@ -18,7 +18,7 @@ from .ffs.examples import EXAMPLES
 from .ffs.solution_guide import GUIDE_VERSION, guide, residual_clause
 from .ffs.journey import samples
 
-FINDER_VERSION = '1.0.0'
+FINDER_VERSION = '1.0.1'  # 1.0.1: generic words alone ('crack') use the confirmed facts or list the routes (0.99.48)
 
 # The facts a description can establish. Values are SolutionDeclaration's (objective and joint are the finder's own additions).
 FACETS = {
@@ -474,6 +474,10 @@ def search(query='', facts=None, limit=12):
         expanded.extend(WORDS.get(t, '').split())
     exact = _exact(query)
     suggested, word_conflicts = suggestions(query)
+    # 0.99.48 (Codex finder review): words that are all generic ('crack', 'flaw') name no facet and find no entry by themselves, so they
+    # are read as no words: the confirmed facts filter the catalog, and with none the assessment routes are listed with the question that
+    # narrows them, never 'nothing matches'.
+    broad = exact is None and bool(tokens) and all(t in GENERIC for t in expanded)
     rows = []
     for e in catalog()['entries']:
         conflicts, missing = _fact_check(e, facts)
@@ -484,7 +488,11 @@ def search(query='', facts=None, limit=12):
             if e['id'] not in exact:
                 continue
             score = 100.0
-        elif tokens:
+        elif broad and not facts:
+            if e['kind'] != 'route':
+                continue
+            score = 1.0
+        elif tokens and not broad:
             words = e['text'].split()
             title = _norm(e['title']).split()
             hit = [t for t in expanded if t not in GENERIC and (t in words or any(w.startswith(t) for w in words if len(t) >= 3))]
@@ -517,6 +525,9 @@ def search(query='', facts=None, limit=12):
             + [{'facet': s['facet'], 'values': [facts[s['facet']], s['value']], 'question': FACETS[s['facet']]['question']}
                for s in suggested if s['facet'] in facts and facts[s['facet']] != s['value']],
             'questions': _questions(rows, facts) or _questions(_consistent_routes(facts), facts), 'total': len(rows), 'results': results,
+            'broad': (f"“{query.strip()}” describes every Part 9 assessment, so it does not narrow the list. "
+                      + ('The results follow your confirmed facts.' if facts else 'Answer the question or add the component, crack form or '
+                         'orientation to narrow it.')) if broad else '',
             'note': 'A match is not an applicability check, a calculation or an engineering acceptance; the start dialog, inputs, applicability, '
                     'calculation and review steps still apply.'}
 
