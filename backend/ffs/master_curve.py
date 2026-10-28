@@ -25,11 +25,13 @@ def option_a_t0(curve, sulfur, specified_yield, si):
 
 
 def crack_front_length(request):
-    """0.99.50 (Codex R-72, EDR-H93): the crack-front length L of Eq. 9F.83 (and 9H.15) from the geometry of the route, never from a
-    half-length the route does not take. A finite (semi-elliptical) crack: 2c. A 360° crack: the circumference at the crack front. An
-    infinite-length crack: beyond the 9F.83 cap. A quarter-circular nozzle corner crack of radius a: its arc πa/2. A bar of diameter D:
-    the chord 2√(a(D − a)) of a straight front, the arc πa of a semi-circular front, or the circumference of a 360° or thread-root crack.
-    Returns (length in the input length unit, basis); the caller applies the 100 mm / 4 in cap."""
+    """0.99.50/0.99.51 (Codex R-72, R-77; EDR-H93/H94): the length parameter L of Eq. 9F.83, L = min[2c, 100 mm (4 in)], read literally:
+    2c is the flaw's length at the surface it breaks, never a half-length the route does not take. Finite (semi-elliptical) crack: 2c.
+    360° crack in a shell: the circumference of the cracked surface. Infinite-length crack: beyond the cap. Round bar of diameter D:
+    the surface chord 2√(a(D − a)) of a straight front, 2a of a semi-circular front (Figure 9B.31), πD of a 360° crack (Figure 9B.30).
+    Refused, with the reason, where the figure leaves 2c undefined: a bolt (KBSC, Figure 9B.32: a semi-circular or straight-front crack
+    at the thread root without stating which) and a quarter-circular nozzle corner crack (two surfaces). Returns (L before the cap, in
+    the input length unit, basis, literal), literal False where the reading is pending PE confirmation (EDR-H94)."""
     from .relevance import geometry
     i, g = request.inputs, geometry(request)
     opt = None if g == 'cylinder' else getattr(request, g)
@@ -38,24 +40,30 @@ def crack_front_length(request):
     infinite = (g == 'cylinder' and getattr(request, 'crack_length', 'finite') == 'infinite') or (g in ('plate', 'embedded') and shape == 'infinite') \
         or (g == 'arbitrary' and family.endswith('infinite'))
     if infinite:
-        return cap, 'infinite-length crack: L at the 9F.83 cap'
-    def circle(r, what):
-        return 2*math.pi*r, f'{what}: circumference 2π·r at the crack front, r = {r:g}'
+        return cap, 'infinite-length crack: 2c beyond the 9F.83 cap', True
     if (g in ('circumferential', 'sphere') and shape == '360') or (g == 'arbitrary' and family in ('cyl_circ_360', 'sphere_360')):
-        return circle(ri + a if surface == 'inside' else ri + t - a, '360° crack')
+        r = ri if surface == 'inside' else ri + t
+        return 2*math.pi*r, f'360° crack: 2c = the circumference of the {surface} surface, 2π·{r:g}', False
     if g == 'ring':
-        return circle(ri + t/2, '360° crack at the ring (mean radius)')
+        external = bool(getattr(opt, 'external', False))
+        r = ri + t if external else ri
+        return 2*math.pi*r, f'360° crack at the ring: 2c = the circumference of the {"outside" if external else "inside"} surface, 2π·{r:g}', False
     if g == 'nozzle':
-        return math.pi*a/2, 'quarter-circular corner crack of radius a: arc πa/2'
+        raise ValueError('Master Curve needs the flaw length 2c of Eq. 9F.83; a quarter-circular nozzle corner crack meets two surfaces and the '
+                         'standard does not define 2c for it. Use a supplied toughness or the indexed curve for this route.')
     if g == 'bar':
+        if shape == 'bolt':
+            raise ValueError('Master Curve needs the flaw length 2c of Eq. 9F.83; the bolt solution (KBSC, 9B.11.4, Figure 9B.32) covers a '
+                             'semi-circular or straight-front crack at the thread root without stating which. Use the round-bar route with '
+                             'the crack front stated, or a supplied toughness.')
         if shape == 'straight':
-            return 2*math.sqrt(max(a*(t - a), 0.0)), 'straight-fronted crack in a bar of diameter D: chord 2√(a(D − a))'
+            return 2*math.sqrt(max(a*(t - a), 0.0)), 'straight-fronted crack in a bar of diameter D (Figure 9B.31): 2c = the surface chord 2√(a(D − a))', False
         if shape == 'semi_circular':
-            return math.pi*a, 'semi-circular crack in a bar: arc πa'
-        return circle(t/2 - a, '360° or thread-root crack in a bar or bolt')
+            return 2*a, 'semi-circular crack of radius a in a bar (Figure 9B.31): 2c = 2a at the surface', False
+        return math.pi*t, '360° crack in a bar of diameter D (Figure 9B.30): 2c = the circumference πD', False
     if i.half_length is None:
         raise ValueError('Master Curve needs the crack-front length L (Eq. 9F.83): enter the crack half-length c.')
-    return 2*i.half_length, 'semi-elliptical crack: 2c'
+    return 2*i.half_length, 'semi-elliptical crack: 2c', True
 
 
 def master_curve_kjc(temperature, t0, probability, crack_length, si):

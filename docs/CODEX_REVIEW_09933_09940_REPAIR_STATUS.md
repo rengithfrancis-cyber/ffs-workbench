@@ -148,3 +148,19 @@ R-72–R-76. Repaired in [0.99.50](REVIEW_REPAIR_09950_INCREMENT.md); independen
 | R-76 | P2 | Unsupported declared weld silently replaced while the note claimed it was followed | **Fixed** | 0.99.50: the note states the selected weld and why |
 | — | — | Blank pressure or depth withheld the indexed-curve Kmat | **Fixed** | 0.99.50: only what the method cannot read is stood in |
 | OF-1–OF-5 | — | Owner feedback of 28 October | **Fixed (pending review)** | 0.99.49 and 0.99.50 |
+
+
+## Codex's closure review of 0.99.50 (28 October 2026)
+
+[Codex's review](CODEX_REVIEW_09950.md) of `4171e24` closed R-74, R-75 and R-76 and reported R-77 and R-78 (R-72 and R-73 partial). Repaired
+in [0.99.51](REVIEW_REPAIR_09951_INCREMENT.md); independent closure review pending.
+
+| ID | Pri | Issue (short) | Status | Increment / evidence |
+|---|---|---|---|---|
+| R-74 | P2 | Annex 9H preview disagreed with the run | **Closed (Codex)** | 0.99.50 |
+| R-75 | P2 | Tools accepted 36 psi | **Closed (Codex)** | 0.99.50 |
+| R-76 | P2 | False weld provenance | **Closed (Codex)** | 0.99.50 |
+| R-77 | P1 | Bolt crack treated as 360°; length vanished at a/D = 0.5; arc readings unsupported | **Fixed** | 0.99.51: Eq. 9F.83 read literally; bolts and nozzle corners refused; readings warned (EDR-H94) |
+| R-78 | P2 | Cleared ambient yield refilled by an Assessment edit | **Fixed** | 0.99.51: the value follows only while the link is recorded |
+| R-72 | P1 | Master Curve half-length | **Fixed (pending review)** | 0.99.50 and 0.99.51 |
+| R-73 | P1 | Yield provenance | **Fixed (pending review)** | 0.99.50 and 0.99.51 |

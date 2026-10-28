@@ -45,6 +45,11 @@ class R72CrackFrontLengthTests(unittest.TestCase):
         for row in rows:
             with self.subTest(sample=row['sample']):
                 c = request_check(row['request'])                                 # 0.99.49: TypeError (HTTP 500)
+                refused = row['request'].get('nozzle') or (row['request'].get('bar') or {}).get('shape') == 'bolt'
+                if refused:                                                       # 0.99.51 (R-77): 2c undefined, refused with the reason
+                    self.assertIsNone(c['material'])
+                    self.assertIn('Eq. 9F.83', c['material_error'])
+                    continue
                 self.assertEqual(c['material_error'], '')
                 self.assertIsNotNone(c['material'])
                 self.assertGreater(c['material']['toughness'], 0)
@@ -58,6 +63,8 @@ class R72CrackFrontLengthTests(unittest.TestCase):
             r = with_master(s['request'])
             if input_relevance(r)['fields']['half_length']['used']:
                 continue
+            if s['request'].get('nozzle') or (s['request'].get('bar') or {}).get('shape') == 'bolt':
+                continue                                                          # 0.99.51: refused, see R-77
             with self.subTest(sample=s['id'], route=s['route']):
                 results, a = [], r['inputs']['depth']
                 for c in (None, 2*a, 3.4*a):                                      # the geometry rules keep a/c ≤ 1
@@ -72,6 +79,8 @@ class R72CrackFrontLengthTests(unittest.TestCase):
             r = with_master(s['request'])
             for f in input_relevance(r)['unused']:
                 r['inputs'][f] = None
+            if s['request'].get('nozzle') or (s['request'].get('bar') or {}).get('shape') == 'bolt':
+                continue                                                          # 0.99.51: refused, see R-77
             with self.subTest(sample=s['id'], route=s['route']):
                 out = []
                 for variant in (0, 1):
@@ -86,20 +95,26 @@ class R72CrackFrontLengthTests(unittest.TestCase):
         for s in samples():
             r = with_master(s['request'])
             request = CalculationRequest.model_validate(r)
-            length, basis = crack_front_length(request)
+            try:
+                length, basis, _ = crack_front_length(request)
+            except ValueError as exc:
+                self.assertIn('Eq. 9F.83', str(exc))
+                kinds[s['route']] = 'refused'
+                continue
             self.assertGreater(length, 0, s['id'])
             kinds[s['route']] = basis.split(':')[0]
             if input_relevance(r)['fields']['half_length']['used']:
                 self.assertEqual((length, kinds[s['route']]), (2*request.inputs.half_length, 'semi-elliptical crack'), s['id'])
         self.assertEqual(kinds['plt_surface_infinite'], 'infinite-length crack')
-        self.assertEqual(kinds['nozzle_corner'], 'quarter-circular corner crack of radius a')
-        self.assertEqual(kinds['bar_straight'], 'straight-fronted crack in a bar of diameter D')
-        self.assertEqual(kinds['bar_semi_circular'], 'semi-circular crack in a bar')
-        self.assertEqual(kinds['bar_360'], kinds['bolt'])
-        self.assertTrue(kinds['bolt'].startswith('360° or thread-root crack'))
+        self.assertEqual(kinds['bar_straight'], 'straight-fronted crack in a bar of diameter D (Figure 9B.31)')
+        self.assertEqual(kinds['bar_semi_circular'], 'semi-circular crack of radius a in a bar (Figure 9B.31)')
+        self.assertEqual(kinds['bar_360'], '360° crack in a bar of diameter D (Figure 9B.30)')
+        self.assertEqual(kinds['nozzle_corner'], kinds['bolt'])                     # 0.99.51 (R-77): both refused, 2c undefined
+        self.assertEqual(kinds['bolt'], 'refused')
         self.assertTrue(kinds['ring_one'].startswith('360° crack at the ring'))
         circ360 = next(s for s in samples() if (s['request'].get('circumferential') or {}).get('shape') == '360')
         self.assertEqual(crack_front_length(CalculationRequest.model_validate(with_master(circ360['request'])))[1].split(':')[0], '360° crack')
+        self.assertFalse(crack_front_length(CalculationRequest.model_validate(with_master(circ360['request'])))[2])   # pending PE confirmation
 
     def test_a_finite_crack_without_its_half_length_is_refused_with_the_input_named(self):
         s = next(x for x in samples() if x['route'] == 'cyl_long_surface')

@@ -1242,7 +1242,7 @@ function bindForm() {
       if(e.target.name==='yield_strength'&&r&&r.mode==='annex_9d'&&(r.yield_strength==null||r.yield_strength===previous))r.yield_strength=value;
       // 0.99.50 (Codex R-73): σmsys follows the Assessment yield only while it is the prefilled value (state.yieldLinked); an explicit entry, even of
       // the same number, is the engineer's own value and is never overwritten
-      const m=state.material;if(e.target.name==='yield_strength'&&m&&'specified_yield' in m&&(m.specified_yield==null||state.yieldLinked))m.specified_yield=value;
+      const m=state.material;if(e.target.name==='yield_strength'&&m&&'specified_yield' in m&&state.yieldLinked)m.specified_yield=value;   // 0.99.51 (Codex R-78): a cleared field is an entry too
     }
     invalidate();loadFlawFigure(250);
     if($('#cyl-limits'))$('#cyl-limits').outerHTML=cylinderLimitsNote();

@@ -157,7 +157,7 @@ def apply_9h(request, profiles, material_record, si):
     T = i.temperature
     if si:
         k_med = 30 + 70*math.exp(0.019*(T - t0_cm))                                  # 9H.13 (MPa√m)
-        L = min(crack_front_length(request)[0], 100.0)                               # 9H.15 (0.99.50: the route's crack front)
+        L = min(crack_front_length(request)[0], 100.0)                               # 9H.15 (0.99.50: the route's flaw length)
         k_mat = 20 + (k_med - 20)*((25/L)*math.log(1/(1 - spec.probability))/math.log(2))**0.25   # 9H.16
     else:
         k_med = 27 + 64*math.exp(0.0106*(T - t0_cm))                                 # 9H.14 (ksi√in)

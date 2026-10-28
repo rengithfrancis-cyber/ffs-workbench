@@ -296,7 +296,7 @@ def resolve_properties(request, values, method):
             t0, t0_adjustment = adjust_t0(t0, material.t0_adjustments, request.inputs.yield_strength, si)
             t0_adjustment['t0_static'] = t0_static
         from .master_curve import crack_front_length
-        crack_length, length_basis = crack_front_length(request)      # 0.99.50 (R-72): from the route's geometry, never a stand-in c
+        crack_length, length_basis, literal = crack_front_length(request)   # 0.99.50/51 (R-72, R-77): the flaw's own length, never a stand-in c
         kjc, length, equation = master_curve_kjc(request.inputs.temperature, t0, material.probability, crack_length, si)
         raw = kjc/kf if si else kjc*1000  # psi√in
         if not math.isfinite(raw) or raw <= 0:
@@ -323,6 +323,9 @@ def resolve_properties(request, values, method):
             label = {'static': 'quasi-static', 'dynamic': 'dynamic initiation K1d', 'arrest': 'crack arrest KIR'}[t0_adjustment['loading_rate']]
             warnings.append(f'Master Curve T0 adjusted from {t0_adjustment["t0_static"]:.4g} to {t0:.4g} ({label}; 9F.4.5–9F.4.7). '
                             'The adjustments are correlations with the stated chemistry and loading basis; they require engineering review.')
+        if not literal:
+            warnings.append(f'Master Curve length L (Eq. 9F.83): 2c read as the flaw\'s surface length for this crack ({length_basis}); this reading '
+                            'is an interpretation pending PE confirmation (EDR-H94).')
         warnings.append('Master Curve toughness (9F.4.3) for ferritic steels in the transition region at the stated cumulative probability. '
                         'T0 basis, material eligibility, service degradation shifts and the upper-shelf limit require review.')
     elif material.mode == 'asme_viii':
