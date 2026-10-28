@@ -31,13 +31,33 @@ def crack_front_length(request):
     the surface chord 2√(a(D − a)) of a straight front, 2a of a semi-circular front (Figure 9B.31), πD of a 360° crack (Figure 9B.30).
     Refused, with the reason, where the figure leaves 2c undefined: a bolt (KBSC, Figure 9B.32: a semi-circular or straight-front crack
     at the thread root without stating which) and a quarter-circular nozzle corner crack (two surfaces). Returns (L before the cap, in
-    the input length unit, basis, literal), literal False where the reading is pending PE confirmation (EDR-H94)."""
+    the input length unit, basis, literal), literal False where the reading is pending PE confirmation (EDR-H94).
+
+    0.99.52 (Codex R-80; EDR-H95): an embedded crack's `shape == 'infinite'` is one label for two geometries. In a plate or a longitudinal
+    cylinder crack (KPECL, KCECLL) it is an infinite-length crack; in a circumferential cylinder crack or a sphere (KCECCL, KSECCL,
+    9B.5.17 / 9B.6.8) it is a 360° ring inside the wall. An embedded flaw breaks no surface, so its 2c is its length in its own plane
+    (Figure 9B.5 for the elliptical crack, 2c as entered): for the ring, the circumference of the crack plane. The request does not record
+    which surface x = 0 is (EDR-C48), so the ring's radius is one of Ri + d1 and Ri + t − d1; the larger, 2π(Ri + max(d1, t − d1)), is
+    read (the longer L and so the lower KJc), warned and recorded. Both lie inside the wall; nothing reaches the cap by assumption."""
     from .relevance import geometry
     i, g = request.inputs, geometry(request)
     opt = None if g == 'cylinder' else getattr(request, g)
     cap, a, t, ri = (100.0 if i.unit_system == 'SI' else 4.0), i.depth, i.thickness, i.inside_radius
     shape, family, surface = getattr(opt, 'shape', None), getattr(opt, 'family', ''), getattr(opt, 'surface', 'inside')
-    infinite = (g == 'cylinder' and getattr(request, 'crack_length', 'finite') == 'infinite') or (g in ('plate', 'embedded') and shape == 'infinite') \
+    if g == 'embedded':
+        ring = opt.component == 'sphere' or (opt.component == 'cylinder' and opt.orientation == 'circumferential')
+        if shape == 'infinite' and ring:
+            d_far = max(opt.d1, t - opt.d1)
+            solution = 'KSECCL, 9B.6.8, Figure 9B.24' if opt.component == 'sphere' else 'KCECCL, 9B.5.17, Figure 9B.18'
+            return 2*math.pi*(ri + d_far), (f'embedded 360° crack ({solution}): 2c = the circumference of the crack plane, read at the farther of its '
+                                            f'two possible radii Ri + d1 and Ri + t − d1 because the request does not record which surface x = 0 is '
+                                            f'(EDR-C48), 2π·{ri + d_far:g}'), False
+        if shape == 'infinite':
+            return cap, 'infinite-length embedded crack: 2c beyond the 9F.83 cap', True
+        if i.half_length is None:
+            raise ValueError('Master Curve needs the crack-front length L (Eq. 9F.83): enter the crack half-length c.')
+        return 2*i.half_length, 'elliptical embedded crack (Figure 9B.5): 2c', True
+    infinite = (g == 'cylinder' and getattr(request, 'crack_length', 'finite') == 'infinite') or (g == 'plate' and shape == 'infinite') \
         or (g == 'arbitrary' and family.endswith('infinite'))
     if infinite:
         return cap, 'infinite-length crack: 2c beyond the 9F.83 cap', True

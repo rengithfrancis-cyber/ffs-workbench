@@ -18,7 +18,9 @@
 
 **Review repair (owner request, 24 October 2026):** fix Codex's closure review of 0.99.33–0.99.40 (R-50–R-66) in bounded increments; status per finding in [CODEX_REVIEW_09933_09940_REPAIR_STATUS.md](CODEX_REVIEW_09933_09940_REPAIR_STATUS.md). The 0.99.33–0.99.36 review (R36-01–06) was committed unread inside 0.99.37; those findings are R-50–R-55.
 
-**Latest frozen implementation — 0.99.51:** repair of Codex's closure review of 0.99.50: R-77 Eq. 9F.83 read literally with bolts and nozzle corners refused, R-78 the yield link only while recorded ([REVIEW_REPAIR_09951_INCREMENT.md](REVIEW_REPAIR_09951_INCREMENT.md), EDR-H94). Engine 0.68.1, inventory 2.0.47. Closure review requested ([CODEX_REVIEW_REQUEST_09951.md](CODEX_REVIEW_REQUEST_09951.md)).
+**Latest frozen implementation — 0.99.52:** repair of Codex's closure review of 0.99.51: R-79 card refreshes bound to the latest turn and the record, R-80 embedded 360° cracks read as rings in the crack plane for the Master Curve length ([REVIEW_REPAIR_09952_INCREMENT.md](REVIEW_REPAIR_09952_INCREMENT.md), EDR-H95). Engine 0.68.1, inventory 2.0.48. Closure review requested ([CODEX_REVIEW_REQUEST_09952.md](CODEX_REVIEW_REQUEST_09952.md)).
+
+**0.99.51:** repair of Codex's closure review of 0.99.50: R-77 Eq. 9F.83 read literally with bolts and nozzle corners refused, R-78 the yield link only while recorded ([REVIEW_REPAIR_09951_INCREMENT.md](REVIEW_REPAIR_09951_INCREMENT.md), EDR-H94). Engine 0.68.1, inventory 2.0.47. Closure review answered ([CODEX_REVIEW_09951.md](CODEX_REVIEW_09951.md): R-77, R-78 and R-73 closed; R-79, R-80).
 
 **0.99.50:** repair of Codex's review of 0.99.49: R-72 Master Curve crack-front length by geometry, R-73 yield provenance, R-74 Annex 9H preview, R-75 tool unit guard, R-76 weld note ([REVIEW_REPAIR_09950_INCREMENT.md](REVIEW_REPAIR_09950_INCREMENT.md), EDR-H93). Engine 0.68.1, inventory 2.0.46. Closure review answered ([CODEX_REVIEW_09950.md](CODEX_REVIEW_09950.md): R-74–R-76 closed; R-77, R-78).
 

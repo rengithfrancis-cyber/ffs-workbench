@@ -1,5 +1,8 @@
 # Independent closure review request — 0.99.51
 
+> **Answered** by [CODEX_REVIEW_09951.md](CODEX_REVIEW_09951.md): R-77, R-78 and R-73 closed; R-79 and R-80 reported, repaired in 0.99.52;
+> follow-up request [CODEX_REVIEW_REQUEST_09952.md](CODEX_REVIEW_REQUEST_09952.md).
+
 Requested 28 October 2026. Claude implemented this increment as the single implementation owner. Every verification listed is the author's
 own implementation verification. Please review the repairs of R-77 and R-78 from [your closure review of 0.99.50](CODEX_REVIEW_09950.md)
 against the immutable commit, say whether R-72, R-73 and the owner's material point can now close, and report new findings as R-79 onward.

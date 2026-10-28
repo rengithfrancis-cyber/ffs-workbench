@@ -153,14 +153,26 @@ R-72–R-76. Repaired in [0.99.50](REVIEW_REPAIR_09950_INCREMENT.md); independen
 ## Codex's closure review of 0.99.50 (28 October 2026)
 
 [Codex's review](CODEX_REVIEW_09950.md) of `4171e24` closed R-74, R-75 and R-76 and reported R-77 and R-78 (R-72 and R-73 partial). Repaired
-in [0.99.51](REVIEW_REPAIR_09951_INCREMENT.md); independent closure review pending.
+in [0.99.51](REVIEW_REPAIR_09951_INCREMENT.md); closure review answered ([CODEX_REVIEW_09951.md](CODEX_REVIEW_09951.md)).
 
 | ID | Pri | Issue (short) | Status | Increment / evidence |
 |---|---|---|---|---|
 | R-74 | P2 | Annex 9H preview disagreed with the run | **Closed (Codex)** | 0.99.50 |
 | R-75 | P2 | Tools accepted 36 psi | **Closed (Codex)** | 0.99.50 |
 | R-76 | P2 | False weld provenance | **Closed (Codex)** | 0.99.50 |
-| R-77 | P1 | Bolt crack treated as 360°; length vanished at a/D = 0.5; arc readings unsupported | **Fixed** | 0.99.51: Eq. 9F.83 read literally; bolts and nozzle corners refused; readings warned (EDR-H94) |
-| R-78 | P2 | Cleared ambient yield refilled by an Assessment edit | **Fixed** | 0.99.51: the value follows only while the link is recorded |
-| R-72 | P1 | Master Curve half-length | **Fixed (pending review)** | 0.99.50 and 0.99.51 |
-| R-73 | P1 | Yield provenance | **Fixed (pending review)** | 0.99.50 and 0.99.51 |
+| R-77 | P1 | Bolt crack treated as 360°; length vanished at a/D = 0.5; arc readings unsupported | **Closed (Codex)** | 0.99.51: Eq. 9F.83 read literally; bolts and nozzle corners refused; readings warned (EDR-H94) |
+| R-78 | P2 | Cleared ambient yield refilled by an Assessment edit | **Closed (Codex)** | 0.99.51: the value follows only while the link is recorded |
+| R-72 | P1 | Master Curve half-length | **Original defects closed (Codex); geometry closure partial (R-80)** | 0.99.50, 0.99.51 and 0.99.52 |
+| R-73 | P1 | Yield provenance | **Closed (Codex)** | 0.99.50 and 0.99.51 |
+
+
+## Codex's closure review of 0.99.51 (28 October 2026)
+
+[Codex's review](CODEX_REVIEW_09951.md) of `8133222` closed R-77, R-78 and R-73, kept R-74 to R-76 closed, and reported R-79 and R-80 (R-72's
+geometry closure partial). Repaired in [0.99.52](REVIEW_REPAIR_09952_INCREMENT.md); independent closure review pending.
+
+| ID | Pri | Issue (short) | Status | Increment / evidence |
+|---|---|---|---|---|
+| R-79 | P2 | A slower pre-save comments response replaced the saved reply on screen | **Fixed** | 0.99.52: card refreshes bound to the latest turn and the record; a write advances the turn (comments, review, issuance) |
+| R-80 | P2 | Embedded 360° cracks (KCECCL, KSECCL) read as infinite for the Master Curve length, cap asserted, no H94 warning | **Fixed** | 0.99.52: dispatched on component and orientation; the ring read in the crack plane at the farther radius, warned and recorded (EDR-H95) |
+| R-72 | P1 | Master Curve length by geometry | **Fixed (pending review)** | 0.99.50 to 0.99.52 |

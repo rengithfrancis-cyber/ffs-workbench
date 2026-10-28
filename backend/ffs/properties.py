@@ -324,8 +324,10 @@ def resolve_properties(request, values, method):
             warnings.append(f'Master Curve T0 adjusted from {t0_adjustment["t0_static"]:.4g} to {t0:.4g} ({label}; 9F.4.5–9F.4.7). '
                             'The adjustments are correlations with the stated chemistry and loading basis; they require engineering review.')
         if not literal:
-            warnings.append(f'Master Curve length L (Eq. 9F.83): 2c read as the flaw\'s surface length for this crack ({length_basis}); this reading '
-                            'is an interpretation pending PE confirmation (EDR-H94).')
+            embedded_ring = length_basis.startswith('embedded 360°')   # 0.99.52 (R-80, EDR-H95): a ring inside the wall, read in the crack plane
+            warnings.append(f'Master Curve length L (Eq. 9F.83): 2c read as the flaw\'s {"length in the crack plane" if embedded_ring else "surface length"} '
+                            f'for this crack ({length_basis}); this reading is an interpretation pending PE confirmation '
+                            f'({"EDR-H94, EDR-H95" if embedded_ring else "EDR-H94"}).')
         warnings.append('Master Curve toughness (9F.4.3) for ferritic steels in the transition region at the stated cumulative probability. '
                         'T0 basis, material eligibility, service degradation shifts and the upper-shelf limit require review.')
     elif material.mode == 'asme_viii':

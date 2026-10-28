@@ -104,7 +104,8 @@ class R72CrackFrontLengthTests(unittest.TestCase):
             self.assertGreater(length, 0, s['id'])
             kinds[s['route']] = basis.split(':')[0]
             if input_relevance(r)['fields']['half_length']['used']:
-                self.assertEqual((length, kinds[s['route']]), (2*request.inputs.half_length, 'semi-elliptical crack'), s['id'])
+                label = 'elliptical embedded crack (Figure 9B.5)' if s['request'].get('embedded') else 'semi-elliptical crack'   # 0.99.52 (R-80)
+                self.assertEqual((length, kinds[s['route']]), (2*request.inputs.half_length, label), s['id'])
         self.assertEqual(kinds['plt_surface_infinite'], 'infinite-length crack')
         self.assertEqual(kinds['bar_straight'], 'straight-fronted crack in a bar of diameter D (Figure 9B.31)')
         self.assertEqual(kinds['bar_semi_circular'], 'semi-circular crack of radius a in a bar (Figure 9B.31)')

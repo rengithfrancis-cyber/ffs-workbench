@@ -1720,9 +1720,10 @@ function actorFields(kind){
 }
 async function refreshReviewCard() {
   const host=$('#review-card');if(!host||!host.dataset)return;
-  const type=host.dataset.type,id=host.dataset.id;
+  const type=host.dataset.type,id=host.dataset.id,turn=cardTurn('reviewTurn');
   try{
     const r=await api(`/api/reviews/${type}/${id}`);
+    if(!cardCurrent('reviewTurn',turn,host,type,id))return;                                     // 0.99.52 (R-79): superseded or for another record
     const cur=r.current,flags=r.open_flags||[],draft=state.reviewDraft&&state.reviewDraft.id===id?state.reviewDraft:{id,state:'reviewed',reviewer_name:'',reviewer_role:'reviewer',notes:'',dispositions:{}};
     state.reviewDraft=draft;
     const history=(r.history||[]).slice().reverse().map(h=>`<li><b>${esc(REVIEW_STATE_LABEL[h.state]||h.state)}</b> · ${esc(h.reviewer_name)} (${esc(h.reviewer_role)}) · ${esc(String(h.created_at).slice(0,19).replace('T',' '))} UTC${h.notes?`<br>${esc(h.notes)}`:''}${(h.dispositions||[]).length?`<br><small>${h.dispositions.map(d=>`${esc(d.code)}: ${esc(d.disposition.replaceAll('_',' '))}${d.note?` — ${esc(d.note)}`:''}`).join('; ')}</small>`:''}</li>`).join('');
@@ -1748,16 +1749,18 @@ async function refreshReviewCard() {
     refreshIssuanceBlock();
     $('#review-submit').onclick=async()=>{
       const dispositions=Object.entries(draft.dispositions).filter(([,d])=>d.disposition).map(([code,d])=>({code,disposition:d.disposition,note:d.note||''}));
+      cardTurn('reviewTurn');                                                                      // a write invalidates every pending read
       try{await api(`/api/reviews/${type}/${id}`,{method:'POST',body:JSON.stringify({state:draft.state,reviewer_name:draft.reviewer_name,reviewer_role:draft.reviewer_role,notes:draft.notes,dispositions})});state.reviewDraft=null;status('Review recorded');if(type==='assessment')await refreshWorkspace();refreshReviewCard();}
-      catch(e){$('#review-error').textContent=e.message||String(e);}
+      catch(e){if($('#review-error'))$('#review-error').textContent=e.message||String(e);}
     };
-  }catch(e){host.innerHTML='';}
+  }catch(e){if(cardCurrent('reviewTurn',turn,host,type,id))host.innerHTML='';}
 }
 async function refreshIssuanceBlock(){
   const host=$('#issuance-block');if(!host||!host.dataset)return;
-  const type=host.dataset.type,id=host.dataset.id,accepted=!!host.dataset.accepted;
+  const type=host.dataset.type,id=host.dataset.id,accepted=!!host.dataset.accepted,turn=cardTurn('issuanceTurn');
   try{
     const r=await api(`/api/issuances/${type}/${id}`);
+    if(!cardCurrent('issuanceTurn',turn,host,type,id))return;                                   // 0.99.52 (R-79): superseded or for another record
     const rows=(r.issuances||[]).slice().reverse();
     const list=rows.length?`<ul class="review-history" id="issuance-list">${rows.map(i=>`<li><b>${i.superseded_by?'SUPERSEDED':'ISSUED'} ${esc(i.id.slice(0,8).toUpperCase())}</b> · ${esc(i.conclusion_title)} · ${esc(i.issuer_name)} (${esc(i.issuer_role)}) · ${esc(String(i.created_at).slice(0,19).replace('T',' '))} UTC${i.firm_reference?` · ref ${esc(i.firm_reference)}`:''}${i.supersedes?`<br><small>supersedes ${esc(i.supersedes.slice(0,8).toUpperCase())}: ${esc(i.supersede_reason||'')}</small>`:''}<br><small>HTML SHA-256 ${esc(i.html_sha256.slice(0,16))}… ${i.pdf_sha256?`· PDF ${esc(i.pdf_sha256.slice(0,16))}…`:'· no PDF at issuance'}</small><br><a href="/api/issued/${encodeURIComponent(i.id)}/package.html" target="_blank" rel="noopener">Issued package ↗</a>${i.pdf_sha256?` · <a href="/api/issued/${encodeURIComponent(i.id)}/package.pdf" target="_blank" rel="noopener">PDF ↓</a>`:''}</li>`).join('')}</ul>`:'';
     const rend=r.rendition?`<p class="plain-note" id="issuance-rendition">${r.rendition.identical?'A re-render of the issued package today is byte-identical to the issued bytes (prints of the record are RENDITIONS of it).':'A re-render of the issued package today differs from the issued bytes (template, policy revision or data changed); the issued bytes are unchanged.'}</p>`:'';
@@ -1780,16 +1783,22 @@ async function refreshIssuanceBlock(){
     if($('#issuance-reason'))$('#issuance-reason').oninput=e=>{draft.supersede_reason=e.target.value;};
     if($('#issuance-submit'))$('#issuance-submit').onclick=async()=>{
       const body={conclusion:draft.conclusion,conclusion_text:draft.conclusion_text,firm_reference:draft.firm_reference,...(actor?{}:{issuer_name:draft.issuer_name}),...(current?{supersedes:current.id,supersede_reason:draft.supersede_reason}:{})};
+      cardTurn('issuanceTurn');                                                                    // a write invalidates every pending read
       try{await api(`/api/issuances/${type}/${id}`,{method:'POST',body:JSON.stringify(body)});state.issuanceDraft=null;status('Package issued');refreshIssuanceBlock();}
-      catch(e){$('#issuance-error').textContent=e.message||String(e);}
+      catch(e){if($('#issuance-error'))$('#issuance-error').textContent=e.message||String(e);}
     };
-  }catch(e){host.innerHTML='';}
+  }catch(e){if(cardCurrent('issuanceTurn',turn,host,type,id))host.innerHTML='';}
 }
+// 0.99.52 (Codex R-79): a card refresh may write its host only if it is still the latest refresh of that card and the host still shows the
+// same record. Reply/Resolve start one read and a saved comment another; without this a slower pre-save response replaced the saved reply.
+function cardTurn(key){return state[key]=(state[key]||0)+1;}
+function cardCurrent(key,turn,host,type,id){return turn===state[key]&&host.isConnected&&host.dataset.type===type&&host.dataset.id===id;}
 async function refreshCommentsCard() {
   const host=$('#comments-card');if(!host||!host.dataset)return;
-  const type=host.dataset.type,id=host.dataset.id;
+  const type=host.dataset.type,id=host.dataset.id,turn=cardTurn('commentsTurn');
   try{
     const r=await api(`/api/comments/${type}/${id}`);
+    if(!cardCurrent('commentsTurn',turn,host,type,id))return;                                   // superseded or for another record
     const draft=state.commentDraft&&state.commentDraft.id===id?state.commentDraft:{id,body:'',author_name:state.reviewDraft?.reviewer_name||'',author_role:'reviewer',anchor_step:'',anchor_label:'',parent_id:null,resolves:null};
     state.commentDraft=draft;
     const anchor=c=>c.anchor_step?`STEP ${c.anchor_step}${c.anchor_label?' · '+esc(c.anchor_label):''}`:(c.anchor_label?esc(c.anchor_label):'General');
@@ -1812,10 +1821,11 @@ async function refreshCommentsCard() {
     if($('#comment-cancel'))$('#comment-cancel').onclick=()=>{draft.parent_id=null;draft.resolves=null;refreshCommentsCard();};
     $('#comment-submit').onclick=async()=>{
       const body={body:draft.body,author_name:draft.author_name,author_role:draft.author_role,anchor_step:draft.anchor_step?Number(draft.anchor_step):null,anchor_label:draft.anchor_label||null,parent_id:draft.parent_id,resolves:draft.resolves};
+      cardTurn('commentsTurn');                                                                    // a write invalidates every pending read
       try{await api(`/api/comments/${type}/${id}`,{method:'POST',body:JSON.stringify(body)});state.commentDraft={...draft,body:'',parent_id:null,resolves:null};status('Comment added');refreshCommentsCard();}
-      catch(e){$('#comment-error').textContent=e.message||String(e);}
+      catch(e){if($('#comment-error'))$('#comment-error').textContent=e.message||String(e);}
     };
-  }catch(e){host.innerHTML='';}
+  }catch(e){if(cardCurrent('commentsTurn',turn,host,type,id))host.innerHTML='';}
 }
 async function refreshReviewFlags() {
   const host=$('#review-flags');if(!host)return;
