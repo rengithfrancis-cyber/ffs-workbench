@@ -7,7 +7,7 @@ still open).
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.49 | (recorded after commit) | Owner feedback: one place for each input; σmsys unit guard; toughness preview; offered loadings; Annex 9D from the declared weld and the pressure method | [OWNER_FEEDBACK_09949_INCREMENT.md](OWNER_FEEDBACK_09949_INCREMENT.md) | `docs/evidence/review-repair-09949.json` |
+| 0.99.49 | `38f336b` | Owner feedback: one place for each input; σmsys unit guard; toughness preview; offered loadings; Annex 9D from the declared weld and the pressure method | [OWNER_FEEDBACK_09949_INCREMENT.md](OWNER_FEEDBACK_09949_INCREMENT.md) | `docs/evidence/review-repair-09949.json` |
 
 Points that most need an independent eye:
 
@@ -20,4 +20,7 @@ Points that most need an independent eye:
 4. **The 9D weld from the declaration** when the route does not accept that weld (the choice falls back to the route's typical weld, as
    before). Is the no-weld note the right answer when the declaration says *No weld*?
 
+The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the strict suite is rerun on a
+clean archive of the final commit (`38f336b`: 1,207 run, no failures, 9 skipped; the extra skip needs a `.git` directory). The first full
+browser run found a fifth test that needed the folded derivation opened (`browser-run-first.log`); the frozen run is the clean rerun.
 No AWS resource, model, tag or release was created or changed.
