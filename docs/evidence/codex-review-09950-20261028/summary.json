@@ -1,0 +1,71 @@
+{
+  "application": "FFS Workbench",
+  "version": "0.99.50",
+  "review_date": "2026-10-28",
+  "application_commit": "4171e24190a87544cbae5280fc2d826653b4ddd5",
+  "review_request_commit": "f40195ebbe4a695ee8b41ce861e0846032737f0c",
+  "disposition": "changes required",
+  "closed": [
+    "R-74",
+    "R-75",
+    "R-76"
+  ],
+  "partial": [
+    "R-72",
+    "R-73"
+  ],
+  "new_findings": {
+    "R-77": "P1: bolt surface-crack geometry incorrectly treated as 360-degree front",
+    "R-78": "P2: explicit cleared ambient yield overwritten and labelled Entered"
+  },
+  "verification": {
+    "manifest": {
+      "files": 1131,
+      "mismatches": 0
+    },
+    "sqlite": {
+      "run": 1216,
+      "skipped": 8,
+      "passed": true
+    },
+    "postgres": {
+      "run": 1216,
+      "skipped": 10,
+      "passed": true
+    },
+    "javascript": {
+      "passed": 69
+    },
+    "contracts": "passed",
+    "original_browser": {
+      "passed": 241,
+      "failed": 0,
+      "retries": 0,
+      "minutes": 10.7
+    },
+    "baseline_samples": {
+      "passed": 55
+    },
+    "material_route_matrix": {
+      "cases": 440,
+      "resolved_matching_preview": 434,
+      "expected_missing_supplied_toughness": 6
+    },
+    "original_master_curve_cases": {
+      "cases": 23,
+      "http500": 0,
+      "neutral_value_changes": 0
+    },
+    "guard_matrix": {
+      "cases": 28,
+      "mismatches": 0,
+      "invalid_yields_rejected_by_guard": 14
+    },
+    "extra_browser": {
+      "passed": 1,
+      "failed_as_expected": 1
+    }
+  },
+  "deployment_performed": false,
+  "implementation_changed": false
+}

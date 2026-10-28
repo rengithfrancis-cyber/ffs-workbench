@@ -1,0 +1,576 @@
+PDF page 887
+API 579-1/ASME FFS-1 2021 Fitness-For-Service 
+9F-17 
+d) 
+OPTION D – If direct fracture toughness measurements in the ductile-brittle transition range are available, 
+these data are used to compute the Master Curve reference transition temperature (𝑇𝑇0).  If a valid (𝑇𝑇0) value 
+is obtained from testing in accordance with ASTM Standard E1921, then this value should be used directly.  
+Alternatively, if three (3) fracture toughness tests have been performed at a fixed test temperature (𝑇𝑇) in the 
+transition region, then the following procedure can be followed. 
+1) 
+STEP 1 – Using the lowest of the three measured fracture toughness values, convert the critical 𝐽𝐽 or 
+𝐶𝐶𝐶𝐶𝐶𝐶𝐶𝐶 value to 𝐾𝐾𝐽𝐽𝐽𝐽 using the following equations. 
+2
+1
+crit
+yT
+Jc
+J
+E
+K
+v
+⋅
+=
+−
+ 
+(9F.76) 
+2
+1
+CTOD
+fT
+yT
+crit
+c
+m
+E
+Kδ
+σ
+δ
+ν
+⋅
+⋅
+⋅
+=
+−
+ 
+(9F.77) 
+where, 
+                                                               
+2
+ysT
+utsT
+fT
+σ
+σ
+σ
++
+=
+ 
+(9F.78) 
+And the subscript 𝑇𝑇 in the material properties refers the test temperature in this case. 
+2) 
+STEP 2 – If the specimen thickness (𝐵𝐵) is greater than or less than 25 mm (1-inch), adjust the 𝐾𝐾𝑚𝑚𝑚𝑚𝑚𝑚 
+value from STEP 1 using the following equations. 
+( )
+(
+)
+(
+)
+0.25
+(25
+)
+20
+20
+,
+25
+mat
+mm
+mat B
+B
+K
+K
+MPa m mm
+
+
+=
++
+−
+
+
+
+
+ 
+(9F.79) 
+( )
+(
+)
+(
+)
+0.25
+(1
+)
+18.2
+18.2
+,
+1.0
+mat
+in
+mat B
+B
+K
+K
+ksi in in
+
+
+=
++
+−
+
+
+
+
+ 
+(9F.80) 
+3) 
+STEP 3 – Determine 𝑇𝑇0 from the following equations. 
+(
+)
+(
+)
+25
+0
+30
+1
+ln
+,
+0.0190
+70
+mat
+mm
+K
+T
+T
+C MPa m
+−
+
+
+
+
+=
+−
+⋅
+
+
+
+
+
+
+
+
+
+ 
+(9F.81) 
+(
+)
+(
+)
+1
+0
+27
+1
+ln
+,
+0.0106
+64
+mat
+in
+K
+T
+T
+F ksi in
+−
+
+
+
+
+=
+−
+⋅
+
+
+
+
+
+
+
+
+
+ 
+(9F.82) 
+9F.4.3.3 
+ Fracture Toughness Prediction Using the Master Curve 
+A fracture toughness prediction at an assessment temperature corresponding to a cumulative probability of failure, 
+𝑃𝑃𝑓𝑓, can be established using following procedure. 
+a) 
+STEP 1 – Determine Master Curve index temperature (𝑇𝑇0) using paragraph 9F.4.3.2. 
+b) 
+STEP 2 – Determine a cumulative probability (𝑃𝑃𝑓𝑓) to use in the assessment.  Note that the recommended 
+cumulative probability to represent a lower bound estimate is 𝑃𝑃𝑓𝑓= 0.05, corresponding to a 5% lower bound. 
+c) 
+STEP 3 – Determine the parameter 𝐿𝐿, for a surface or embedded flaw: 
+(
+)
+min 2 , 100
+4
+L
+c
+mm
+in
+=
+
+
+
+ 
+(9F.83) 
+PDF page 888
+API 579-1/ASME FFS-1 2021 Fitness-For-Service 
+9F-18 
+d) 
+STEP 4 – Determine the fracture toughness in the transition region ൫𝐾𝐾𝑚𝑚𝑚𝑚𝑚𝑚−𝑇𝑇𝑇𝑇= 𝐾𝐾𝐽𝐽𝐽𝐽൯ at the assessment 
+temperature 𝑇𝑇 using Equations (9F.84) or (9F.85). 
+(
+)
+(
+)
+(
+)
+0.25
+0
+1
+25
+20
+11 77exp 0.0190
+ln
+,
+,
+1
+Jc
+f
+K
+T
+T
+MPa m C mm
+P
+L
+
+
+
+
+
+=
++
++
+−
+⋅
+
+
+
+
+
+
+
+
+
+−
+
+
+
+
+
+
+
+
+
+ 
+(9F.84) 
+(
+)
+(
+)
+(
+)
+0.25
+0
+1
+1
+18.2
+9.9
+70.1exp 0.0106
+ln
+,
+,
+1
+Jc
+f
+K
+T
+T
+ksi in F in
+P
+L
+
+
+
+
+
+=
++
++
+−
+⋅
+
+
+
+
+
+
+
+
+
+−
+
+
+
+
+
+
+
+
+
+ 
+(9F.85) 
+9F.4.3.4 
+Determining the Master Curve Reference Transition Temperature T0 for Modern Cr-Mo Steels  
+Modern Cr-Mo steels that are constructed to the API 934-A, API 934-C, or API 934-E standards are made to 
+higher toughness requirements (e.g., 54 Joules (40 ft-lbs)) compared to typical carbon and low alloy steels.  
+Therefore, establishing the Master Curve index temperature (𝑇𝑇0) using ASME exemption curve designation A, B, 
+C and D (see paragraph 9F.4.3.2, Option A) will be conservative.  In such cases, 𝑇𝑇0 may be estimated using 
+paragraph 9F.4.3.2, Option B with the known values of Charpy impact energies or the minimum toughness 
+requirements of the specific API 934 standard. 
+9F.4.4 
+Upper Shelf Fracture Toughness 
+9F.4.4.1 
+Overview 
+The Master Curve is used to model the lower shelf and the ductile-brittle transition region as described in 
+paragraph 9F.4.3.  However, the Master Curve is unsuitable as a model for the upper shelf because Equations 
+(9F.84) and (9F.85) increase without bound with increasing temperature.  Therefore, a model for the upper shelf 
+is required to limit the Master Curve toughness prediction.  Two options are provided for the upper shelf fracture 
+toughness model. 
+a) 
+Option A is based on another empirical relationship developed by Wallin that relates the upper shelf Charpy 
+impact energy to the 𝐽𝐽-integral at 1 mm of ductile tearing, 𝐽𝐽1𝑚𝑚𝑚𝑚.  The upper shelf fracture toughness is 
+determined using 𝐽𝐽𝑐𝑐𝑐𝑐𝑐𝑐𝑐𝑐= 0.7𝐽𝐽1𝑚𝑚𝑚𝑚, (see reference [1]). 
+b) 
+Option B is based on the upper bound provided in paragraph 9F.4.2.1(e). 
+9F.4.4.2 
+Fracture Toughness Prediction 
+The following two options, applicable to carbon and low-allow steels, are provided to estimate the fracture 
+toughness for the upper shelf (𝐾𝐾𝑚𝑚𝑚𝑚𝑚𝑚−𝑈𝑈𝑈𝑈).  Note in these procedures subsize 𝐶𝐶𝐶𝐶𝐶𝐶 data should be corrected to full-
+size values (see paragraph 9F.2.2(c)). 
+a) 
+OPTION A – In the Wallin 𝐽𝐽-integral Correlation the upper shelf Charpy impact energy is correlated with the 
+𝐽𝐽-integral at 1 mm (0.039-inch) of ductile tearing (𝐽𝐽1𝑚𝑚𝑚𝑚).  This correlation has a 17% Coefficient of Variation 
+(COV) on the 𝐽𝐽1𝑚𝑚𝑚𝑚 estimate.  Note that if this model is used for the upper shelf, 𝐾𝐾𝑚𝑚𝑚𝑚𝑚𝑚−𝑈𝑈𝑈𝑈 will be a function 
+of temperature because 𝐸𝐸𝑦𝑦 is a function of temperature. 
+1) 
+Median correlation: 
+(
+)
+(
+)
+1.28
+2
+1 mm
+0.74
+,
+V US
+J
+C
+kJ m
+J
+−
+=
+ 
+(9F.86) 
+(
+)
+(
+)
+1.28
+2
+1 mm
+6.248
+,
+V US
+J
+C
+in
+lbs in
+ft
+lb
+−
+=
+−
+−
+ 
+(9F.87) 
+PDF page 889
+API 579-1/ASME FFS-1 2021 Fitness-For-Service 
+9F-19 
+2) 
+5% Lower-Bound correlation: 
+(
+)
+(
+)
+1.28
+2
+1 mm
+0.53
+,
+V US
+J
+C
+kJ m
+J
+−
+=
+ 
+(9F.88) 
+(
+)
+(
+)
+1.28
+2
+1 mm
+4.482
+,
+V US
+J
+C
+in
+lbs in
+ft
+lbs
+−
+=
+−
+−
+ 
+(9F.89) 
+The upper shelf fracture toughness (𝐾𝐾𝑚𝑚𝑚𝑚𝑚𝑚−𝑈𝑈𝑈𝑈) can be determined using Equation (9F.76) with          
+𝐽𝐽𝑐𝑐𝑐𝑐𝑐𝑐𝑐𝑐= 0.7𝐽𝐽1𝑚𝑚𝑚𝑚: 
+2
+1
+crit
+yT
+mat US
+Jc
+J
+E
+K
+K
+v
+−
+⋅
+=
+=
+−
+ 
+(9F.90) 
+b) 
+OPTION B – The following estimates from paragraph 9F.4.2.1(e) may be used for the upper shelf fracture 
+toughness (𝐾𝐾𝑚𝑚𝑚𝑚𝑚𝑚−𝑈𝑈𝑈𝑈). 
+1) 
+Equation (9F.91) should be used for materials with an unknown chemistry. 
+(
+)
+110
+100
+mat US
+K
+MPa m
+ksi in
+−
+=
+ 
+(9F.91) 
+2) 
+Equation (9F.92) may be used for low sulfur carbon steels (0.01 percent or less), for 1.25Cr-0.5Mo with  
+𝑋𝑋ത≤15 (see paragraph 9F.4.7.2) and for 2.25Cr-1Mo steels with 𝐽𝐽≤150 (see paragraph 9F.4.7.3). 
+(
+)
+220
+200
+mat US
+K
+MPa m
+ksi in
+−
+=
+ 
+(9F.92) 
+9F.4.5 
+Dynamic and Crack Arrest Fracture Toughness 
+9F.4.5.1 
+Overview 
+When a material is subject to a rapidly applied load or a rapidly propagating crack, the response of that material 
+may be drastically different from the quasi-static case.  When rapid loading or unstable crack propagation are 
+likely to occur in practice, it is important to properly estimate the material properties in an assessment.  The 
+dynamic fracture toughness and the crack-arrest toughness are two important material properties for many 
+applications.  The dynamic fracture toughness is a measure of the resistance of a material to the onset of crack 
+propagation under rapid loading, while the crack-arrest toughness quantifies the ability of a material to stop a 
+rapidly propagating crack.  In the latter case, the crack may initiate under either dynamic or quasi-static conditions, 
+but unstable propagation is generally a dynamic phenomenon.  Dynamic fracture problems are often complicated 
+by inertia effects, material rate dependence, and reflected stress waves. 
+9F.4.5.2 
+Dynamic Fracture Toughness Prediction 
+A procedure to estimate the dynamic fracture toughness (𝐾𝐾1𝑑𝑑) in terms of the Fracture Toughness Master Curve 
+is shown below.  The dynamic fracture toughness can be determined using the Master Curve by shifting the 
+reference transition temperature (𝑇𝑇0) for static loading (see Figure 9F.5 and reference [1]). 
+a) 
+STEP 1 – Determine Master Curve index temperature (𝑇𝑇0) using paragraph 9F.4.3.2. 
+b) 
+STEP 2 – Estimate the Zener-Hollomon type parameter using the equations shown below. 
+(
+)
+0.37
+1.9
+0
+273.15
+1.78 exp
+,
+194
+44.2
+ysA
+T
+C MPa
+σ
+
+
+
+
++
+
+
+Γ =
+⋅
++
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+(9F.93) 

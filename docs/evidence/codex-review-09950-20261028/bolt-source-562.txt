@@ -1,0 +1,136 @@
+API 579-1/ASME FFS-1 2021 Fitness-For-Service 
+9B-38 
+[ ]
+[ ]
+0.5
+tan
+1.84
+cos
+g
+ψ
+π
+ψ
+ψ
+
+
+
+
+
+
+=
+ 
+(9B.243) 
+2
+o
+a
+R
+ζ =
+ 
+(9B.244) 
+4
+o
+a
+R
+π
+ψ =
+ 
+(9B.245) 
+9B.11.3.2 Notes: 
+a) 
+For the component and crack geometry see Figure 9B.31. 
+b) 
+Crack geometry dimensional limits: 𝜁𝜁≤0.6. 
+c) 
+The membrane and bending stress, 𝜎𝜎𝑚𝑚 and 𝜎𝜎𝑏𝑏, can be determined using stress Equations (9B.238) and 
+(9B.239), respectively. 
+9B.11.4 Bolt, Surface Crack, Semi-Circular or Straight Front Shape, Membrane and Bending Stress 
+(KBSC) 
+9B.11.4.1 The Mode I Stress Intensity Factor (Reference [17]) 
+(
+)
+I
+m
+m
+b
+b
+K
+M
+M
+a
+σ
+σ
+π
+=
++
+ 
+(9B.246) 
+where, 
+31.332
+2
+3
+4
+2.043
+0.6507
+0.5367
+3.0469
+19.504
+45.647
+m
+M
+e
+ζ
+ζ
+ζ
+ζ
+ζ
+−
+=
++
++
++
+−
++
+ 
+(9B.247) 
+2
+3
+4
+0.6301
+0.03488
+3.3365
+13.406
+6.0021
+b
+M
+ζ
+ζ
+ζ
+ζ
+=
++
+−
++
+−
+ 
+(9B.248) 
+2
+th
+a
+R
+ζ =
+ 
+(9B.249) 
+9B.11.4.2 Notes: 
+a) 
+For the component and crack geometry see Figure 9B.32; the solution applies to a semi-circular or straight 
+front surface crack. 
+b) 
+Crack geometry dimensional limits: 0.004 ≤𝜁𝜁≤0.5. 
+c) 
+The solution provided is for UNF bolts.  The solution for the bending stress does not include the effects of 
+the thread. 
+d) 
+The solution for the membrane stress can be used for round bars if the exponential term is set to zero. 
+e) 
+The membrane and bending stress, 𝜎𝜎𝑚𝑚 and 𝜎𝜎𝑏𝑏, can be determined using stress Equations (9B.237) and 
+(9B.238), respectively. 

@@ -1,0 +1,155 @@
+[
+  {
+    "half_length": null,
+    "relevance": {
+      "used": false,
+      "reason": "Not used: the crack is 360\u00b0 or of infinite length, so it has no half-length."
+    },
+    "material": {
+      "mode": "master_curve",
+      "t0_method": "supplied",
+      "reference_temperature": 0.0,
+      "t0_equations": [],
+      "t0_detail": {},
+      "t0_notes": [],
+      "assessment_temperature": 68.0,
+      "temperature_unit": "\u00b0F",
+      "probability": 0.05,
+      "crack_front_length": 4.0,
+      "crack_front_basis": "infinite-length crack: L at the 9F.83 cap",
+      "length_unit": "in",
+      "equation": "9F.85 with L from 9F.83 (supplied 2021 PDF 887\u2013888)",
+      "uncapped_toughness": 70033.24051095707,
+      "upper_shelf_toughness": 100000.0,
+      "cap_basis": "9F.4.4.2 Option B: upper bound of 9F.4.2.1(e), unknown-chemistry default 100 ksi\u221ain (PDF 882).",
+      "cap_applied": false,
+      "source": "independent probe",
+      "applicability_note": "software verification only",
+      "toughness": 70033.24051095707,
+      "unit": "psi\u221ain"
+    },
+    "outcome": {
+      "level": 2,
+      "criterion": "met",
+      "points": [
+        {
+          "position": "base",
+          "lr": 0.5425675603001296,
+          "kr": 0.3240526911890632,
+          "within": true
+        }
+      ],
+      "text": "Level 2 does not apply: a 9.2.2(e)(1) limit is not met (9.4.3.1, applied literally by owner policy EDR-H73), so a Level 3 Assessment (9.4.4) is required. The Level 2 FAD result is shown for information only: Every assessment point evaluated is on or inside the FAD: the Level 2 numerical criterion is met (STEP 12.2).",
+      "crack_front": "K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.",
+      "disposition": "not_evaluated",
+      "level_2_eligibility": "not_eligible",
+      "required_level": 3,
+      "actions_clause": "9.4.4",
+      "actions": [
+        "Perform a Level 3 Assessment"
+      ]
+    }
+  },
+  {
+    "half_length": 1,
+    "relevance": {
+      "used": false,
+      "reason": "Not used: the crack is 360\u00b0 or of infinite length, so it has no half-length."
+    },
+    "material": {
+      "mode": "master_curve",
+      "t0_method": "supplied",
+      "reference_temperature": 0.0,
+      "t0_equations": [],
+      "t0_detail": {},
+      "t0_notes": [],
+      "assessment_temperature": 68.0,
+      "temperature_unit": "\u00b0F",
+      "probability": 0.05,
+      "crack_front_length": 4.0,
+      "crack_front_basis": "infinite-length crack: L at the 9F.83 cap",
+      "length_unit": "in",
+      "equation": "9F.85 with L from 9F.83 (supplied 2021 PDF 887\u2013888)",
+      "uncapped_toughness": 70033.24051095707,
+      "upper_shelf_toughness": 100000.0,
+      "cap_basis": "9F.4.4.2 Option B: upper bound of 9F.4.2.1(e), unknown-chemistry default 100 ksi\u221ain (PDF 882).",
+      "cap_applied": false,
+      "source": "independent probe",
+      "applicability_note": "software verification only",
+      "toughness": 70033.24051095707,
+      "unit": "psi\u221ain"
+    },
+    "outcome": {
+      "level": 2,
+      "criterion": "met",
+      "points": [
+        {
+          "position": "base",
+          "lr": 0.5425675603001296,
+          "kr": 0.3240526911890632,
+          "within": true
+        }
+      ],
+      "text": "Level 2 does not apply: a 9.2.2(e)(1) limit is not met (9.4.3.1, applied literally by owner policy EDR-H73), so a Level 3 Assessment (9.4.4) is required. The Level 2 FAD result is shown for information only: Every assessment point evaluated is on or inside the FAD: the Level 2 numerical criterion is met (STEP 12.2).",
+      "crack_front": "K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.",
+      "disposition": "not_evaluated",
+      "level_2_eligibility": "not_eligible",
+      "required_level": 3,
+      "actions_clause": "9.4.4",
+      "actions": [
+        "Perform a Level 3 Assessment"
+      ]
+    }
+  },
+  {
+    "half_length": 1.7,
+    "relevance": {
+      "used": false,
+      "reason": "Not used: the crack is 360\u00b0 or of infinite length, so it has no half-length."
+    },
+    "material": {
+      "mode": "master_curve",
+      "t0_method": "supplied",
+      "reference_temperature": 0.0,
+      "t0_equations": [],
+      "t0_detail": {},
+      "t0_notes": [],
+      "assessment_temperature": 68.0,
+      "temperature_unit": "\u00b0F",
+      "probability": 0.05,
+      "crack_front_length": 4.0,
+      "crack_front_basis": "infinite-length crack: L at the 9F.83 cap",
+      "length_unit": "in",
+      "equation": "9F.85 with L from 9F.83 (supplied 2021 PDF 887\u2013888)",
+      "uncapped_toughness": 70033.24051095707,
+      "upper_shelf_toughness": 100000.0,
+      "cap_basis": "9F.4.4.2 Option B: upper bound of 9F.4.2.1(e), unknown-chemistry default 100 ksi\u221ain (PDF 882).",
+      "cap_applied": false,
+      "source": "independent probe",
+      "applicability_note": "software verification only",
+      "toughness": 70033.24051095707,
+      "unit": "psi\u221ain"
+    },
+    "outcome": {
+      "level": 2,
+      "criterion": "met",
+      "points": [
+        {
+          "position": "base",
+          "lr": 0.5425675603001296,
+          "kr": 0.3240526911890632,
+          "within": true
+        }
+      ],
+      "text": "Level 2 does not apply: a 9.2.2(e)(1) limit is not met (9.4.3.1, applied literally by owner policy EDR-H73), so a Level 3 Assessment (9.4.4) is required. The Level 2 FAD result is shown for information only: Every assessment point evaluated is on or inside the FAD: the Level 2 numerical criterion is met (STEP 12.2).",
+      "crack_front": "K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.",
+      "disposition": "not_evaluated",
+      "level_2_eligibility": "not_eligible",
+      "required_level": 3,
+      "actions_clause": "9.4.4",
+      "actions": [
+        "Perform a Level 3 Assessment"
+      ]
+    }
+  }
+]

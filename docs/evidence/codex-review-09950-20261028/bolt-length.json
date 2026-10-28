@@ -1,0 +1,768 @@
+[
+  {
+    "ratio": 0.1,
+    "request": {
+      "example_id": "new-pressure",
+      "inputs": {
+        "unit_system": "US",
+        "inside_radius": null,
+        "thickness": 1.5,
+        "depth": 0.15000000000000002,
+        "half_length": null,
+        "pressure": null,
+        "primary_stress": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "residual_stress": 0.0,
+        "yield_strength": 105000.0,
+        "toughness": 90000.0,
+        "temperature": 68
+      },
+      "coefficients": {
+        "mode": "table_9b"
+      },
+      "fad": {
+        "base_constraint": "plane_strain",
+        "edge_constraint": "plane_stress",
+        "lr_max": 1.0,
+        "interaction_mode": "table_9_3",
+        "base": null,
+        "edge": null,
+        "lr_max_basis": "unknown",
+        "tensile_strength": null,
+        "cutoff_source": null
+      },
+      "fad_curve": null,
+      "pressure_reference": "automatic",
+      "pressure_sif": "example_g0",
+      "crack_length": "finite",
+      "crack_type": "surface",
+      "lbb": null,
+      "circumferential": null,
+      "remaining_life": null,
+      "sphere": null,
+      "plate": null,
+      "hole": null,
+      "arbitrary": null,
+      "embedded": null,
+      "nozzle": null,
+      "bar": {
+        "shape": "bolt",
+        "loading": "force_moment",
+        "membrane_stress": 0.0,
+        "bending_stress": 0.0,
+        "axial_force": 60000.0,
+        "bending_moment": 4000.0,
+        "stress_source": "Illustrative bolt preload and bending"
+      },
+      "ring": null,
+      "fillet": null,
+      "tee_junction": null,
+      "material_reference": null,
+      "load_cases": null,
+      "ductile_tearing": null,
+      "level3": null,
+      "limiting_flaw": null,
+      "annex_9i": null,
+      "method_c": null,
+      "component": null,
+      "primary_profile": null,
+      "characterization": null,
+      "material": {
+        "mode": "master_curve",
+        "reference_temperature": 0,
+        "reference_source": "independent probe",
+        "applicability_note": "software verification"
+      },
+      "stress_profiles": {
+        "residual": {
+          "mode": "uniform",
+          "source": "Machined bar and rolled thread without welds: no welding residual stress; zero applies (illustrative)."
+        },
+        "secondary": {
+          "mode": "none"
+        }
+      },
+      "applicability": {
+        "declarations": {
+          "assessment_level": "level_2",
+          "component": "bolt",
+          "crack_surface": "outside",
+          "orientation": "unknown",
+          "crack_shape": "unknown",
+          "stress_coordinate": "unknown",
+          "material_family": "unknown",
+          "weld_condition": "unknown",
+          "design_basis": "unknown",
+          "creep_range": "unknown",
+          "dynamic_loading": "unknown",
+          "crack_growth": "unknown",
+          "discontinuity_distance": null
+        },
+        "reviews": {}
+      }
+    },
+    "length": [
+      3.7699111843077517,
+      "360\u00b0 or thread-root crack in a bar or bolt: circumference 2\u03c0\u00b7r at the crack front, r = 0.6"
+    ],
+    "check": {
+      "complete": true,
+      "items": [],
+      "material": {
+        "mode": "master_curve",
+        "toughness": 70806.6418025806,
+        "unit": "psi\u221ain",
+        "reference_temperature": 0.0,
+        "assessment_temperature": 68.0,
+        "temperature_unit": "\u00b0F",
+        "cap_applied": false,
+        "uncapped_toughness": 70806.6418025806,
+        "upper_shelf_toughness": 100000.0,
+        "crack_front_length": 3.7699111843077517,
+        "crack_front_basis": "360\u00b0 or thread-root crack in a bar or bolt: circumference 2\u03c0\u00b7r at the crack front, r = 0.6",
+        "length_unit": "in"
+      },
+      "material_error": "",
+      "material_note": ""
+    },
+    "master_curve": {
+      "material": {
+        "mode": "master_curve",
+        "t0_method": "supplied",
+        "reference_temperature": 0.0,
+        "t0_equations": [],
+        "t0_detail": {},
+        "t0_notes": [],
+        "assessment_temperature": 68.0,
+        "temperature_unit": "\u00b0F",
+        "probability": 0.05,
+        "crack_front_length": 3.7699111843077517,
+        "crack_front_basis": "360\u00b0 or thread-root crack in a bar or bolt: circumference 2\u03c0\u00b7r at the crack front, r = 0.6",
+        "length_unit": "in",
+        "equation": "9F.85 with L from 9F.83 (supplied 2021 PDF 887\u2013888)",
+        "uncapped_toughness": 70806.6418025806,
+        "upper_shelf_toughness": 100000.0,
+        "cap_basis": "9F.4.4.2 Option B: upper bound of 9F.4.2.1(e), unknown-chemistry default 100 ksi\u221ain (PDF 882).",
+        "cap_applied": false,
+        "source": "independent probe",
+        "applicability_note": "software verification",
+        "toughness": 70806.6418025806,
+        "unit": "psi\u221ain"
+      },
+      "outcome": {
+        "level": 2,
+        "criterion": "met",
+        "points": [
+          {
+            "position": "base",
+            "lr": 0.41724662262533474,
+            "kr": 0.33802724991673355,
+            "within": true
+          }
+        ],
+        "text": "Every assessment point evaluated is on or inside the FAD: the Level 2 numerical criterion is met (STEP 12.2). Level 2 eligibility is not established: a 9.2.2(e)(1) limit is not yet recorded (9.4.3.1).",
+        "crack_front": "K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.",
+        "disposition": "not_evaluated",
+        "level_2_eligibility": "indeterminate"
+      }
+    },
+    "supplied": {
+      "material": {
+        "mode": "supplied",
+        "source": "Supplied fracture toughness input.",
+        "toughness": 90000.0,
+        "unit": "psi\u221ain"
+      },
+      "outcome": {
+        "level": 2,
+        "criterion": "met",
+        "points": [
+          {
+            "position": "base",
+            "lr": 0.41724662262533474,
+            "kr": 0.26593971560406165,
+            "within": true
+          }
+        ],
+        "text": "Every assessment point evaluated is on or inside the FAD: the Level 2 numerical criterion is met (STEP 12.2). Level 2 eligibility is not established: a 9.2.2(e)(1) limit is not yet recorded (9.4.3.1).",
+        "crack_front": "K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.",
+        "disposition": "not_evaluated",
+        "level_2_eligibility": "indeterminate"
+      }
+    }
+  },
+  {
+    "ratio": 0.4,
+    "request": {
+      "example_id": "new-pressure",
+      "inputs": {
+        "unit_system": "US",
+        "inside_radius": null,
+        "thickness": 1.5,
+        "depth": 0.6000000000000001,
+        "half_length": null,
+        "pressure": null,
+        "primary_stress": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "residual_stress": 0.0,
+        "yield_strength": 105000.0,
+        "toughness": 90000.0,
+        "temperature": 68
+      },
+      "coefficients": {
+        "mode": "table_9b"
+      },
+      "fad": {
+        "base_constraint": "plane_strain",
+        "edge_constraint": "plane_stress",
+        "lr_max": 1.0,
+        "interaction_mode": "table_9_3",
+        "base": null,
+        "edge": null,
+        "lr_max_basis": "unknown",
+        "tensile_strength": null,
+        "cutoff_source": null
+      },
+      "fad_curve": null,
+      "pressure_reference": "automatic",
+      "pressure_sif": "example_g0",
+      "crack_length": "finite",
+      "crack_type": "surface",
+      "lbb": null,
+      "circumferential": null,
+      "remaining_life": null,
+      "sphere": null,
+      "plate": null,
+      "hole": null,
+      "arbitrary": null,
+      "embedded": null,
+      "nozzle": null,
+      "bar": {
+        "shape": "bolt",
+        "loading": "force_moment",
+        "membrane_stress": 0.0,
+        "bending_stress": 0.0,
+        "axial_force": 60000.0,
+        "bending_moment": 4000.0,
+        "stress_source": "Illustrative bolt preload and bending"
+      },
+      "ring": null,
+      "fillet": null,
+      "tee_junction": null,
+      "material_reference": null,
+      "load_cases": null,
+      "ductile_tearing": null,
+      "level3": null,
+      "limiting_flaw": null,
+      "annex_9i": null,
+      "method_c": null,
+      "component": null,
+      "primary_profile": null,
+      "characterization": null,
+      "material": {
+        "mode": "master_curve",
+        "reference_temperature": 0,
+        "reference_source": "independent probe",
+        "applicability_note": "software verification"
+      },
+      "stress_profiles": {
+        "residual": {
+          "mode": "uniform",
+          "source": "Machined bar and rolled thread without welds: no welding residual stress; zero applies (illustrative)."
+        },
+        "secondary": {
+          "mode": "none"
+        }
+      },
+      "applicability": {
+        "declarations": {
+          "assessment_level": "level_2",
+          "component": "bolt",
+          "crack_surface": "outside",
+          "orientation": "unknown",
+          "crack_shape": "unknown",
+          "stress_coordinate": "unknown",
+          "material_family": "unknown",
+          "weld_condition": "unknown",
+          "design_basis": "unknown",
+          "creep_range": "unknown",
+          "dynamic_loading": "unknown",
+          "crack_growth": "unknown",
+          "discontinuity_distance": null
+        },
+        "reviews": {}
+      }
+    },
+    "length": [
+      0.9424777960769374,
+      "360\u00b0 or thread-root crack in a bar or bolt: circumference 2\u03c0\u00b7r at the crack front, r = 0.15"
+    ],
+    "check": {
+      "complete": true,
+      "items": [],
+      "material": {
+        "mode": "master_curve",
+        "toughness": 92597.02630811291,
+        "unit": "psi\u221ain",
+        "reference_temperature": 0.0,
+        "assessment_temperature": 68.0,
+        "temperature_unit": "\u00b0F",
+        "cap_applied": false,
+        "uncapped_toughness": 92597.02630811291,
+        "upper_shelf_toughness": 100000.0,
+        "crack_front_length": 0.9424777960769374,
+        "crack_front_basis": "360\u00b0 or thread-root crack in a bar or bolt: circumference 2\u03c0\u00b7r at the crack front, r = 0.15",
+        "length_unit": "in"
+      },
+      "material_error": "",
+      "material_note": ""
+    },
+    "master_curve": {
+      "material": {
+        "mode": "master_curve",
+        "t0_method": "supplied",
+        "reference_temperature": 0.0,
+        "t0_equations": [],
+        "t0_detail": {},
+        "t0_notes": [],
+        "assessment_temperature": 68.0,
+        "temperature_unit": "\u00b0F",
+        "probability": 0.05,
+        "crack_front_length": 0.9424777960769374,
+        "crack_front_basis": "360\u00b0 or thread-root crack in a bar or bolt: circumference 2\u03c0\u00b7r at the crack front, r = 0.15",
+        "length_unit": "in",
+        "equation": "9F.85 with L from 9F.83 (supplied 2021 PDF 887\u2013888)",
+        "uncapped_toughness": 92597.02630811291,
+        "upper_shelf_toughness": 100000.0,
+        "cap_basis": "9F.4.4.2 Option B: upper bound of 9F.4.2.1(e), unknown-chemistry default 100 ksi\u221ain (PDF 882).",
+        "cap_applied": false,
+        "source": "independent probe",
+        "applicability_note": "software verification",
+        "toughness": 92597.02630811291,
+        "unit": "psi\u221ain"
+      },
+      "outcome": {
+        "level": 2,
+        "criterion": "met",
+        "points": [
+          {
+            "position": "base",
+            "lr": 0.6857811504884057,
+            "kr": 0.7867550709374846,
+            "within": true
+          }
+        ],
+        "text": "Every assessment point evaluated is on or inside the FAD: the Level 2 numerical criterion is met (STEP 12.2). Level 2 eligibility is not established: a 9.2.2(e)(1) limit is not yet recorded (9.4.3.1).",
+        "crack_front": "K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.",
+        "disposition": "not_evaluated",
+        "level_2_eligibility": "indeterminate"
+      }
+    },
+    "supplied": {
+      "material": {
+        "mode": "supplied",
+        "source": "Supplied fracture toughness input.",
+        "toughness": 90000.0,
+        "unit": "psi\u221ain"
+      },
+      "outcome": {
+        "level": 2,
+        "criterion": "met",
+        "points": [
+          {
+            "position": "base",
+            "lr": 0.6857811504884057,
+            "kr": 0.8094575555737722,
+            "within": true
+          }
+        ],
+        "text": "Every assessment point evaluated is on or inside the FAD: the Level 2 numerical criterion is met (STEP 12.2). Level 2 eligibility is not established: a 9.2.2(e)(1) limit is not yet recorded (9.4.3.1).",
+        "crack_front": "K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.",
+        "disposition": "not_evaluated",
+        "level_2_eligibility": "indeterminate"
+      }
+    }
+  },
+  {
+    "ratio": 0.49,
+    "request": {
+      "example_id": "new-pressure",
+      "inputs": {
+        "unit_system": "US",
+        "inside_radius": null,
+        "thickness": 1.5,
+        "depth": 0.735,
+        "half_length": null,
+        "pressure": null,
+        "primary_stress": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "residual_stress": 0.0,
+        "yield_strength": 105000.0,
+        "toughness": 90000.0,
+        "temperature": 68
+      },
+      "coefficients": {
+        "mode": "table_9b"
+      },
+      "fad": {
+        "base_constraint": "plane_strain",
+        "edge_constraint": "plane_stress",
+        "lr_max": 1.0,
+        "interaction_mode": "table_9_3",
+        "base": null,
+        "edge": null,
+        "lr_max_basis": "unknown",
+        "tensile_strength": null,
+        "cutoff_source": null
+      },
+      "fad_curve": null,
+      "pressure_reference": "automatic",
+      "pressure_sif": "example_g0",
+      "crack_length": "finite",
+      "crack_type": "surface",
+      "lbb": null,
+      "circumferential": null,
+      "remaining_life": null,
+      "sphere": null,
+      "plate": null,
+      "hole": null,
+      "arbitrary": null,
+      "embedded": null,
+      "nozzle": null,
+      "bar": {
+        "shape": "bolt",
+        "loading": "force_moment",
+        "membrane_stress": 0.0,
+        "bending_stress": 0.0,
+        "axial_force": 60000.0,
+        "bending_moment": 4000.0,
+        "stress_source": "Illustrative bolt preload and bending"
+      },
+      "ring": null,
+      "fillet": null,
+      "tee_junction": null,
+      "material_reference": null,
+      "load_cases": null,
+      "ductile_tearing": null,
+      "level3": null,
+      "limiting_flaw": null,
+      "annex_9i": null,
+      "method_c": null,
+      "component": null,
+      "primary_profile": null,
+      "characterization": null,
+      "material": {
+        "mode": "master_curve",
+        "reference_temperature": 0,
+        "reference_source": "independent probe",
+        "applicability_note": "software verification"
+      },
+      "stress_profiles": {
+        "residual": {
+          "mode": "uniform",
+          "source": "Machined bar and rolled thread without welds: no welding residual stress; zero applies (illustrative)."
+        },
+        "secondary": {
+          "mode": "none"
+        }
+      },
+      "applicability": {
+        "declarations": {
+          "assessment_level": "level_2",
+          "component": "bolt",
+          "crack_surface": "outside",
+          "orientation": "unknown",
+          "crack_shape": "unknown",
+          "stress_coordinate": "unknown",
+          "material_family": "unknown",
+          "weld_condition": "unknown",
+          "design_basis": "unknown",
+          "creep_range": "unknown",
+          "dynamic_loading": "unknown",
+          "crack_growth": "unknown",
+          "discontinuity_distance": null
+        },
+        "reviews": {}
+      }
+    },
+    "length": [
+      0.09424777960769387,
+      "360\u00b0 or thread-root crack in a bar or bolt: circumference 2\u03c0\u00b7r at the crack front, r = 0.015"
+    ],
+    "check": {
+      "complete": true,
+      "items": [],
+      "material": {
+        "mode": "master_curve",
+        "toughness": 100000.0,
+        "unit": "psi\u221ain",
+        "reference_temperature": 0.0,
+        "assessment_temperature": 68.0,
+        "temperature_unit": "\u00b0F",
+        "cap_applied": true,
+        "uncapped_toughness": 150498.70005184115,
+        "upper_shelf_toughness": 100000.0,
+        "crack_front_length": 0.09424777960769387,
+        "crack_front_basis": "360\u00b0 or thread-root crack in a bar or bolt: circumference 2\u03c0\u00b7r at the crack front, r = 0.015",
+        "length_unit": "in"
+      },
+      "material_error": "",
+      "material_note": ""
+    },
+    "master_curve": {
+      "material": {
+        "mode": "master_curve",
+        "t0_method": "supplied",
+        "reference_temperature": 0.0,
+        "t0_equations": [],
+        "t0_detail": {},
+        "t0_notes": [],
+        "assessment_temperature": 68.0,
+        "temperature_unit": "\u00b0F",
+        "probability": 0.05,
+        "crack_front_length": 0.09424777960769387,
+        "crack_front_basis": "360\u00b0 or thread-root crack in a bar or bolt: circumference 2\u03c0\u00b7r at the crack front, r = 0.015",
+        "length_unit": "in",
+        "equation": "9F.85 with L from 9F.83 (supplied 2021 PDF 887\u2013888)",
+        "uncapped_toughness": 150498.70005184115,
+        "upper_shelf_toughness": 100000.0,
+        "cap_basis": "9F.4.4.2 Option B: upper bound of 9F.4.2.1(e), unknown-chemistry default 100 ksi\u221ain (PDF 882).",
+        "cap_applied": true,
+        "source": "independent probe",
+        "applicability_note": "software verification",
+        "toughness": 100000.0,
+        "unit": "psi\u221ain"
+      },
+      "outcome": {
+        "level": 2,
+        "criterion": "not_met",
+        "points": [
+          {
+            "position": "base",
+            "lr": 0.8743910226956589,
+            "kr": 1.220251772596483,
+            "within": false
+          }
+        ],
+        "text": "An assessment point is outside the FAD: the Level 2 numerical criterion is not met; 9.4.3.6 lists the actions. Level 2 eligibility is not established: a 9.2.2(e)(1) limit is not yet recorded (9.4.3.1).",
+        "crack_front": "K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.",
+        "actions_clause": "9.4.3.6",
+        "actions": [
+          "Refine the data (additional NDE, equipment documentation to justify other than lower-bound properties, future operating conditions and stresses) and repeat Level 2",
+          "Rerate, repair, replace or retire the component",
+          "Perform a Level 3 Assessment"
+        ],
+        "disposition": "not_evaluated",
+        "level_2_eligibility": "indeterminate"
+      }
+    },
+    "supplied": {
+      "material": {
+        "mode": "supplied",
+        "source": "Supplied fracture toughness input.",
+        "toughness": 90000.0,
+        "unit": "psi\u221ain"
+      },
+      "outcome": {
+        "level": 2,
+        "criterion": "not_met",
+        "points": [
+          {
+            "position": "base",
+            "lr": 0.8743910226956589,
+            "kr": 1.3558353028849812,
+            "within": false
+          }
+        ],
+        "text": "An assessment point is outside the FAD: the Level 2 numerical criterion is not met; 9.4.3.6 lists the actions. Level 2 eligibility is not established: a 9.2.2(e)(1) limit is not yet recorded (9.4.3.1).",
+        "crack_front": "K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.",
+        "actions_clause": "9.4.3.6",
+        "actions": [
+          "Refine the data (additional NDE, equipment documentation to justify other than lower-bound properties, future operating conditions and stresses) and repeat Level 2",
+          "Rerate, repair, replace or retire the component",
+          "Perform a Level 3 Assessment"
+        ],
+        "disposition": "not_evaluated",
+        "level_2_eligibility": "indeterminate"
+      }
+    }
+  },
+  {
+    "ratio": 0.5,
+    "request": {
+      "example_id": "new-pressure",
+      "inputs": {
+        "unit_system": "US",
+        "inside_radius": null,
+        "thickness": 1.5,
+        "depth": 0.75,
+        "half_length": null,
+        "pressure": null,
+        "primary_stress": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "residual_stress": 0.0,
+        "yield_strength": 105000.0,
+        "toughness": 90000.0,
+        "temperature": 68
+      },
+      "coefficients": {
+        "mode": "table_9b"
+      },
+      "fad": {
+        "base_constraint": "plane_strain",
+        "edge_constraint": "plane_stress",
+        "lr_max": 1.0,
+        "interaction_mode": "table_9_3",
+        "base": null,
+        "edge": null,
+        "lr_max_basis": "unknown",
+        "tensile_strength": null,
+        "cutoff_source": null
+      },
+      "fad_curve": null,
+      "pressure_reference": "automatic",
+      "pressure_sif": "example_g0",
+      "crack_length": "finite",
+      "crack_type": "surface",
+      "lbb": null,
+      "circumferential": null,
+      "remaining_life": null,
+      "sphere": null,
+      "plate": null,
+      "hole": null,
+      "arbitrary": null,
+      "embedded": null,
+      "nozzle": null,
+      "bar": {
+        "shape": "bolt",
+        "loading": "force_moment",
+        "membrane_stress": 0.0,
+        "bending_stress": 0.0,
+        "axial_force": 60000.0,
+        "bending_moment": 4000.0,
+        "stress_source": "Illustrative bolt preload and bending"
+      },
+      "ring": null,
+      "fillet": null,
+      "tee_junction": null,
+      "material_reference": null,
+      "load_cases": null,
+      "ductile_tearing": null,
+      "level3": null,
+      "limiting_flaw": null,
+      "annex_9i": null,
+      "method_c": null,
+      "component": null,
+      "primary_profile": null,
+      "characterization": null,
+      "material": {
+        "mode": "master_curve",
+        "reference_temperature": 0,
+        "reference_source": "independent probe",
+        "applicability_note": "software verification"
+      },
+      "stress_profiles": {
+        "residual": {
+          "mode": "uniform",
+          "source": "Machined bar and rolled thread without welds: no welding residual stress; zero applies (illustrative)."
+        },
+        "secondary": {
+          "mode": "none"
+        }
+      },
+      "applicability": {
+        "declarations": {
+          "assessment_level": "level_2",
+          "component": "bolt",
+          "crack_surface": "outside",
+          "orientation": "unknown",
+          "crack_shape": "unknown",
+          "stress_coordinate": "unknown",
+          "material_family": "unknown",
+          "weld_condition": "unknown",
+          "design_basis": "unknown",
+          "creep_range": "unknown",
+          "dynamic_loading": "unknown",
+          "crack_growth": "unknown",
+          "discontinuity_distance": null
+        },
+        "reviews": {}
+      }
+    },
+    "length": [
+      0.0,
+      "360\u00b0 or thread-root crack in a bar or bolt: circumference 2\u03c0\u00b7r at the crack front, r = 0"
+    ],
+    "check": {
+      "complete": false,
+      "items": [
+        {
+          "label": "Toughness: cannot be calculated from these inputs",
+          "message": "float division by zero",
+          "tab": "properties",
+          "tab_name": "Material & stress",
+          "loc": [
+            "material"
+          ],
+          "step": "material"
+        }
+      ],
+      "material": null,
+      "material_error": "float division by zero",
+      "material_note": ""
+    },
+    "master_curve": {
+      "error": "ValueError: Inputs exceed the supported numerical range."
+    },
+    "supplied": {
+      "material": {
+        "mode": "supplied",
+        "source": "Supplied fracture toughness input.",
+        "toughness": 90000.0,
+        "unit": "psi\u221ain"
+      },
+      "outcome": {
+        "level": 2,
+        "criterion": "not_met",
+        "points": [
+          {
+            "position": "base",
+            "lr": 0.9016392047690318,
+            "kr": 1.44297059304785,
+            "within": false
+          }
+        ],
+        "text": "An assessment point is outside the FAD: the Level 2 numerical criterion is not met; 9.4.3.6 lists the actions. Level 2 eligibility is not established: a 9.2.2(e)(1) limit is not yet recorded (9.4.3.1).",
+        "crack_front": "K is evaluated at the points listed; 9.4.3.2 STEP 12.2 asks for the critical location along the crack front.",
+        "actions_clause": "9.4.3.6",
+        "actions": [
+          "Refine the data (additional NDE, equipment documentation to justify other than lower-bound properties, future operating conditions and stresses) and repeat Level 2",
+          "Rerate, repair, replace or retire the component",
+          "Perform a Level 3 Assessment"
+        ],
+        "disposition": "not_evaluated",
+        "level_2_eligibility": "indeterminate"
+      }
+    }
+  }
+]

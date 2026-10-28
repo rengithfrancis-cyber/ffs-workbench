@@ -1,0 +1,4 @@
+0.1 (3.7699111843077517, '360° or thread-root crack in a bar or bolt: circumference 2π·r at the crack front, r = 0.6') 70806.6418025806 None None
+0.4 (0.9424777960769374, '360° or thread-root crack in a bar or bolt: circumference 2π·r at the crack front, r = 0.15') 92597.02630811291 None None
+0.49 (0.09424777960769387, '360° or thread-root crack in a bar or bolt: circumference 2π·r at the crack front, r = 0.015') 100000.0 None None
+0.5 (0.0, '360° or thread-root crack in a bar or bolt: circumference 2π·r at the crack front, r = 0') None ValueError: Inputs exceed the supported numerical range. None

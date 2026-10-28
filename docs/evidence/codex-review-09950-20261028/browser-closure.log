@@ -1,0 +1,49 @@
+
+Running 2 tests using 1 worker
+
+  ✘  1 tests/browser/codex-closure-09950.spec.cjs:6:1 › explicitly clearing ambient yield must remain independent after assessment yield changes (2.0s)
+  ✓  2 tests/browser/codex-closure-09950.spec.cjs:20:1 › explicit ambient yield remains independent across unit roundtrip (1.7s)
+
+
+  1) tests/browser/codex-closure-09950.spec.cjs:6:1 › explicitly clearing ambient yield must remain independent after assessment yield changes 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m""[39m
+    Received: [31m"30400"[39m
+
+      15 |  fs.writeFileSync(path.join(out,'cleared-yield.json'),JSON.stringify({explicit_entry:null,assessment_after:30400,ambient_after:value,note},null,2));
+      16 |  await page.screenshot({path:path.join(out,'cleared-yield.png'),fullPage:true});
+    > 17 |  expect(value).toBe('');
+         |                ^
+      18 | });
+      19 |
+      20 | test('explicit ambient yield remains independent across unit roundtrip',async({page})=>{
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09950/source/tests/browser/codex-closure-09950.spec.cjs:17:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/closure-results/codex-closure-09950-explic-9f74b-er-assessment-yield-changes/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/closure-results/codex-closure-09950-explic-9f74b-er-assessment-yield-changes/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/closure-results/codex-closure-09950-explic-9f74b-er-assessment-yield-changes/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/closure-results/codex-closure-09950-explic-9f74b-er-assessment-yield-changes/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/codex-closure-09950.spec.cjs:6:1 › explicitly clearing ambient yield must remain independent after assessment yield changes 
+  1 passed (5.0s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m
