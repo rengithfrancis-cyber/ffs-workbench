@@ -6,7 +6,7 @@ against the immutable commit, say whether R-72's geometry closure can now comple
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.52 | (recorded below after the commit) | R-79 card refreshes bound to the latest turn and the record; R-80 embedded 360° cracks read as rings in the crack plane (EDR-H95) | [REVIEW_REPAIR_09952_INCREMENT.md](REVIEW_REPAIR_09952_INCREMENT.md) | `docs/evidence/review-repair-09952.json` |
+| 0.99.52 | `48cad58` | R-79 card refreshes bound to the latest turn and the record; R-80 embedded 360° cracks read as rings in the crack plane (EDR-H95) | [REVIEW_REPAIR_09952_INCREMENT.md](REVIEW_REPAIR_09952_INCREMENT.md) | `docs/evidence/review-repair-09952.json` |
 
 Your embedded rows (`embedded-length.json`) are read unchanged from `docs/evidence/codex-review-09951-20261028/`; your held-response probe
 is repeated in `tests/browser/repair-09952.spec.cjs` with a second one around Resolve.
@@ -24,4 +24,6 @@ Points that most need an independent eye:
    why you did not find it in the freeze.
 
 The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the strict suite is rerun on a
-clean archive of the final commit. No AWS resource, model, tag or release was created or changed.
+clean archive of the final commit (`48cad58`: 1,227 run, no failures, 9 skipped; the extra skip needs a `.git` directory). Author's
+verification for this commit: Python 1,227 OK on SQLite (8 skipped) and on a disposable PostgreSQL (10 skipped), JavaScript 69, contracts
+passed, browser 246/246 at the first run (`.work/verification/ver118/`, untracked). No AWS resource, model, tag or release was created or changed.
