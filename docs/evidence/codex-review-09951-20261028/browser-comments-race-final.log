@@ -1,0 +1,75 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 tests/browser/codex-comments-race-09951.spec.cjs:4:1 › a delayed pre-reply comments response must not erase the displayed saved reply (2.9s)
+
+
+  1) tests/browser/codex-comments-race-09951.spec.cjs:4:1 › a delayed pre-reply comments response must not erase the displayed saved reply 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoContain[2m([22m[32mexpected[39m[2m) // indexOf[22m
+
+    Expected substring: [32m"Basis checked and confirmed"[39m
+    Received string:    [31m"Comments[39m
+    [31m1 OPEN OF 1[39m
+    [31mGeneral · Reviewer (reviewer) · 2026-10-28 23:22 UTC · open·[39m
+    [31mCheck the material basis·[39m
+    [31mReply[39m
+    [31mResolve[39m
+    [31mNEW COMMENT[39m
+    [31mAnchor STEP (1–12, optional)[39m
+    [31mGeneral[39m
+    [31mSTEP 1[39m
+    [31mSTEP 2[39m
+    [31mSTEP 3[39m
+    [31mSTEP 4[39m
+    [31mSTEP 5[39m
+    [31mSTEP 6[39m
+    [31mSTEP 7[39m
+    [31mSTEP 8[39m
+    [31mSTEP 9[39m
+    [31mSTEP 10[39m
+    [31mSTEP 11[39m
+    [31mSTEP 12[39m
+    [31mSection (optional)[39m
+    [31mName[39m
+    [31mRole[39m
+    [31mauthor[39m
+    [31mreviewer[39m
+    [31mapprover[39m
+    [31mother[39m
+    [31mComment[39m
+    [31mAdd comment"[39m
+
+      32 |  await page.screenshot({path:path.join(out,'comments-race.png'),fullPage:true});
+      33 |  expect(persisted.threads[0].replies).toHaveLength(1);
+    > 34 |  expect(after).toContain('Basis checked and confirmed');
+         |                ^
+      35 | });
+      36 |
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09951/source/tests/browser/codex-comments-race-09951.spec.cjs:34:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/comments-race-final-results/codex-comments-race-09951--e68f2-e-the-displayed-saved-reply/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/comments-race-final-results/codex-comments-race-09951--e68f2-e-the-displayed-saved-reply/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/comments-race-final-results/codex-comments-race-09951--e68f2-e-the-displayed-saved-reply/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/comments-race-final-results/codex-comments-race-09951--e68f2-e-the-displayed-saved-reply/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/codex-comments-race-09951.spec.cjs:4:1 › a delayed pre-reply comments response must not erase the displayed saved reply 
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

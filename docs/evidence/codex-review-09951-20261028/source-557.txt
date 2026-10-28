@@ -1,0 +1,106 @@
+API 579-1/ASME FFS-1 2021 Fitness-For-Service 
+9B-33 
+9B.6.7 
+Sphere – Surface Crack, Circumferential Direction – Semi-Elliptical Shape, Through-Wall 
+Arbitrary Stress Distribution (KSSCCE3) 
+9B.6.7.1 
+The Mode I Stress Intensity Factor (Reference [3]) 
+The stress intensity factor can be determined using the weight function method (see paragraph 9B.14.5).  The 
+influence coefficients 𝐺𝐺0 and 𝐺𝐺1 required to compute 𝑀𝑀1, 𝑀𝑀2, and 𝑀𝑀3 can be determined using paragraph 
+9B.6.5.2(b). 
+9B.6.7.2 
+Notes: see paragraph 9B.6.5.2. 
+9B.6.8 
+Sphere – Embedded Crack, Circumferential Direction – 360 Degrees, Through-Wall Fourth Order 
+Polynomial Stress Distribution (KSECCL) 
+9B.6.8.1 
+The Mode I Stress Intensity Factor solution in paragraph 9B.3.7 can be used. 
+9B.6.8.2 
+Notes:  
+a) 
+See Figure 9B.24 for the component and crack geometry. 
+b) 
+See paragraph 9B.3.7.2. 
+9B.6.9 
+Sphere – Embedded Crack, Circumferential Direction – Elliptical Shape, Through-Wall Fourth 
+Order Polynomial Stress Distribution (KSECCE) 
+9B.6.9.1 
+The Mode I Stress Intensity Factor solution in paragraph 9B.3.9 can be used. 
+9B.6.9.2 
+Notes:  
+a) 
+See Figure 9B.25 for the component and crack geometry. 
+b) 
+See paragraph 9B.3.9.2. 
+9B.7 
+Stress Intensity Factor Solutions for Elbows and Pipe Bends 
+The stress intensity factor solutions for cylinders can be used for elbows and pipe bends if the stress at the location 
+of the crack is determined considering the bend geometry and applied loads.  The net-section forces and moments 
+applied to elbow, as well as internal pressure, should be considered when determining the stress at the crack 
+location.  Alternate stress intensity factor solutions for elbows are provided in reference [48]. 
+9B.8 
+Stress Intensity Factor Solutions for Nozzles and Piping Tees 
+9B.8.1 
+Nozzle – Corner Crack, Radial Direction, Quarter-Circular Shape, Membrane Stress at the Corner 
+(KNCC1) 
+9B.8.1.1 
+The Mode I Stress Intensity Factor (References [36] and [37]) 
+(
+) 2
+I
+f
+b
+ta
+nom
+c
+a
+K
+M M
+k
+p
+π
+σ
+π
+=
++
+ 
+(9B.216) 
+where, 
+[ ]
+[ ]
+(
+)
+1.43
+0.24 sin
+cos
+f
+M
+ϕ
+ϕ
+=
+−
++
+ 
+(9B.217) 
+2
+2
+2
+1 0.15
+b
+n
+a
+M
+t
+t
+
+
+
+
+= +
+
+
++
+
+
+ 
+(9B.218) 

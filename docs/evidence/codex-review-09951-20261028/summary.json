@@ -1,0 +1,66 @@
+{
+  "application": "FFS Workbench",
+  "version": "0.99.51",
+  "review_date": "2026-10-28",
+  "application_commit": "8133222fcf7362b637792dad46e6cb896a90495b",
+  "review_request_commit": "ca6efafd6af6b8a08b99f1388b548413494254e8",
+  "disposition": "changes recommended before deployment; not an unqualified clean closure",
+  "closed": [
+    "R-73",
+    "R-77",
+    "R-78"
+  ],
+  "remain_closed": [
+    "R-74",
+    "R-75",
+    "R-76"
+  ],
+  "partial": {
+    "R-72": "original placeholder/500 defects repaired; physical length dispatch still incomplete (R-80)"
+  },
+  "new_findings": {
+    "R-79": "P2: stale comments response hides a persisted reply",
+    "R-80": "P2: embedded 360-degree cracks classified as literal infinite, bypassing H94 warning"
+  },
+  "verification": {
+    "manifest_files": 1173,
+    "sqlite": {
+      "run": 1222,
+      "skipped": 8,
+      "passed": true
+    },
+    "postgres": {
+      "run": 1222,
+      "skipped": 10,
+      "passed": true
+    },
+    "javascript": 69,
+    "contracts": "passed",
+    "original_browser": {
+      "passed": 244,
+      "failed": 0,
+      "retries": 0,
+      "minutes": 10.8
+    },
+    "baseline_samples": 55,
+    "material_matrix": {
+      "cases": 440,
+      "resolved": 431,
+      "expected_missing_supplied_toughness": 6,
+      "expected_master_refusals": 3
+    },
+    "master_api": {
+      "cases": 55,
+      "accepted": 52,
+      "expected_refusals": 3,
+      "check_500": 0
+    },
+    "guard_matrix": {
+      "cases": 28,
+      "mismatches": 0
+    },
+    "independent_comments_probe": "failed as expected; persisted reply remains in API"
+  },
+  "deployment_performed": false,
+  "implementation_changed": false
+}

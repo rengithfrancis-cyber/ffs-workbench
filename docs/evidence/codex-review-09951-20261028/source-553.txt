@@ -1,0 +1,79 @@
+API 579-1/ASME FFS-1 2021 Fitness-For-Service 
+9B-29 
+g) 
+The net-section bending stress about the x-axis and y-axis are computed as follows: 
+(
+)
+5
+4
+4
+0.25
+x
+o
+o
+i
+M R
+R
+R
+σ
+π
+=
+−
+ 
+(9B.201) 
+(
+)
+6
+4
+4
+0.25
+y
+o
+o
+i
+M R
+R
+R
+σ
+π
+=
+−
+ 
+(9B.202) 
+h) 
+If the polynomial stress distribution has been derived from the most highly stressed location around the 
+circumference using an analysis that include the net-section bending moments, then the terms with 𝐺𝐺5 and 
+𝐺𝐺6 do not need to be included in the calculation of the stress intensity factor using Equation (9B.196).  It 
+should be noted that this method will provide a conservative solution depending on the orientation of the 
+crack with respect to the applied net-section bending moments. 
+9B.5.15 Cylinder – Surface Crack, Circumferential Direction – Semi-Elliptical Shape, Through-Wall 
+Arbitrary Stress Distribution (KCSCCE3) 
+9B.5.15.1 The Mode I Stress Intensity Factor 
+The stress intensity factor can be determined using the weight function method (see paragraph 9B.14.5).  The 
+influence coefficients 𝐺𝐺0 and 𝐺𝐺1 required to compute 𝑀𝑀1, 𝑀𝑀2, and 𝑀𝑀3 can be determined using paragraph 
+9B.5.14.2(b). 
+9B.5.15.2 Notes: see paragraph 9B.5.13.2. 
+9B.5.16 Cylinder – Embedded Crack, Longitudinal Direction – Infinite Length, Through-Wall Fourth Order 
+Polynomial Stress Distribution (KCECLL) 
+9B.5.16.1 The Mode I Stress Intensity Factor solution in paragraph 9B.3.7 can be used. 
+9B.5.16.2 Notes:  
+a) 
+See Figure 9B.17 for the component and crack geometry. 
+b) 
+See paragraph 9B.3.7. 
+9B.5.17 Cylinder – Embedded Crack, Circumferential Direction – 360 Degrees, Through-Wall Fourth 
+Order Polynomial Stress Distribution (KCECCL) 
+9B.5.17.1 The Mode I Stress Intensity Factor solution in paragraph 9B.3.7 can be used. 
+9B.5.17.2 Notes:  
+a) 
+See Figure 9B.18 for the component and crack geometry. 
+b) 
+See paragraph 9B.3.7. 
+9B.5.18 Cylinder – Embedded Crack, Longitudinal Direction – Elliptical Shape, Through-Wall Fourth 
+Order Polynomial Stress Distribution (KCECLE) 
+9B.5.18.1 The Mode I Stress Intensity Factor solution in paragraph 9B.3.9 can be used. 
+9B.5.18.2 Notes:  
+a) 
+See Figure 9B.19 for the component and crack geometry. 
+b) 
+See paragraph 9B.3.9.2. 

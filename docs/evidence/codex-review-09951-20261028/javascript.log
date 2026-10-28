@@ -1,0 +1,359 @@
+
+> ffs-workbench-browser-tests@0.97.3 test:unit
+> node --test tests/test_property_options.mjs tests/test_display_format.mjs tests/test_study_options.mjs tests/test_saved_study_state.mjs tests/test_browser_errors.mjs tests/test_study_data.mjs tests/test_study_plots.mjs
+
+TAP version 13
+# Subtest: expected browser resource failures require explicit scenario, exact path and allowed code
+ok 1 - expected browser resource failures require explicit scenario, exact path and allowed code
+  ---
+  duration_ms: 0.820084
+  ...
+# Subtest: the actual saved-study spec resolves complete error lists through Playwright test.use
+ok 2 - the actual saved-study spec resolves complete error lists through Playwright test.use
+  ---
+  duration_ms: 261.212125
+  ...
+# Subtest: formatSignificant gives four significant figures, trimming spurious precision
+ok 2 - formatSignificant gives four significant figures, trimming spurious precision
+  ---
+  duration_ms: 23.216209
+  ...
+# Subtest: near-envelope values can round to the boundary: the display never carries the verdict
+ok 3 - near-envelope values can round to the boundary: the display never carries the verdict
+  ---
+  duration_ms: 0.134459
+  ...
+# Subtest: shiftDecimal is an exact decimal-point move in both directions
+ok 4 - shiftDecimal is an exact decimal-point move in both directions
+  ---
+  duration_ms: 0.319958
+  ...
+# Subtest: round trip converts every quantity in active material and weld providers without mutation
+ok 3 - round trip converts every quantity in active material and weld providers without mutation
+  ---
+  duration_ms: 1.911208
+  ...
+# Subtest: polynomial coefficients convert in both stress categories, including negative terms
+ok 4 - polynomial coefficients convert in both stress categories, including negative terms
+  ---
+  duration_ms: 0.819708
+  ...
+# Subtest: blank required values and optional cap remain blank during unit conversion
+ok 5 - blank required values and optional cap remain blank during unit conversion
+  ---
+  duration_ms: 0.108625
+  ...
+# Subtest: example method presets preserve source curve selection and unit basis
+ok 6 - example method presets preserve source curve selection and unit basis
+  ---
+  duration_ms: 0.186875
+  ...
+# Subtest: unavailable examples cannot silently inherit nozzle property methods
+ok 7 - unavailable examples cannot silently inherit nozzle property methods
+  ---
+  duration_ms: 0.216875
+  ...
+# Subtest: conversion to the same unit system is idempotent and returns separate state
+ok 8 - conversion to the same unit system is idempotent and returns separate state
+  ---
+  duration_ms: 0.122958
+  ...
+# Subtest: Annex 9D profile converts yield, weld width and distance; ratios and text are unchanged
+ok 9 - Annex 9D profile converts yield, weld width and distance; ratios and text are unchanged
+  ---
+  duration_ms: 0.150083
+  ...
+# Subtest: Master Curve material converts T0, specified yield and cap; probability is unchanged
+ok 10 - Master Curve material converts T0, specified yield and cap; probability is unchanged
+  ---
+  duration_ms: 0.124291
+  ...
+# Subtest: Master Curve Options B–D convert temperatures, temperature differences, energies, J, CTOD and K
+ok 11 - Master Curve Options B–D convert temperatures, temperature differences, energies, J, CTOD and K
+  ---
+  duration_ms: 0.16
+  ...
+# Subtest: the review J-test case: J 1000 in·lb/in² → 175.1268 kJ/m², E 29e6 psi → 199948 MPa, so K is unchanged
+ok 12 - the review J-test case: J 1000 in·lb/in² → 175.1268 kJ/m², E 29e6 psi → 199948 MPa, so K is unchanged
+  ---
+  duration_ms: 0.100416
+  ...
+# Subtest: every material provider round-trips US → SI → US and every numeric field changes in SI unless dimensionless
+ok 13 - every material provider round-trips US → SI → US and every numeric field changes in SI unless dimensionless
+  ---
+  duration_ms: 0.462208
+  ...
+# Subtest: Annex 9D girth radius, heat input and travel speed convert; arc current and voltage keep their units
+ok 14 - Annex 9D girth radius, heat input and travel speed convert; arc current and voltage keep their units
+  ---
+  duration_ms: 0.086959
+  ...
+# Subtest: the review flow cut-off and load-case case: tensile 70 ksi, case 100 psi at 100 °F
+ok 15 - the review flow cut-off and load-case case: tensile 70 ksi, case 100 psi at 100 °F
+  ---
+  duration_ms: 1.020375
+  ...
+# Subtest: a nested 9F.5 law converts with its own exponents and K quantities
+ok 16 - a nested 9F.5 law converts with its own exponents and K quantities
+  ---
+  duration_ms: 0.280458
+  ...
+# Subtest: the physical NASGRO and Forman rates are the same in both unit systems
+ok 17 - the physical NASGRO and Forman rates are the same in both unit systems
+  ---
+  duration_ms: 0.123625
+  ...
+# Subtest: a load-case polynomial is blank, five finite numbers, or an error that says why
+ok 18 - a load-case polynomial is blank, five finite numbers, or an error that says why
+  ---
+  duration_ms: 0.472083
+  ...
+# Subtest: changing a saved destination requires a new save but preserves the preview
+ok 4 - changing a saved destination requires a new save but preserves the preview
+  ---
+  duration_ms: 10.165958
+  ...
+# Subtest: a project changed while saving is not marked saved by the old response
+ok 5 - a project changed while saving is not marked saved by the old response
+  ---
+  duration_ms: 9.501917
+  ...
+# Subtest: a lost acknowledgement is uncertain and retry resolves the same archive
+ok 6 - a lost acknowledgement is uncertain and retry resolves the same archive
+  ---
+  duration_ms: 2.049542
+  ...
+# Subtest: a malformed successful response retains the retry and cannot claim a saved record
+ok 7 - a malformed successful response retains the retry and cannot claim a saved record
+  ---
+  duration_ms: 3.455083
+  ...
+# Subtest: editing while an archive opens invalidates the late response and clears its busy state
+ok 8 - editing while an archive opens invalidates the late response and clears its busy state
+  ---
+  duration_ms: 1.129292
+  ...
+# Subtest: closing during a pending open leaves copy controls available on the next view
+ok 9 - closing during a pending open leaves copy controls available on the next view
+  ---
+  duration_ms: 1.701583
+  ...
+# Subtest: missing project filter actually reloads all projects before claiming a fallback
+ok 10 - missing project filter actually reloads all projects before claiming a fallback
+  ---
+  duration_ms: 0.803958
+  ...
+# Subtest: late filtered-list responses cannot replace the latest selection
+ok 11 - late filtered-list responses cannot replace the latest selection
+  ---
+  duration_ms: 0.917625
+  ...
+# Subtest: manual rows require exactly seven finite numeric values and provenance
+ok 5 - manual rows require exactly seven finite numeric values and provenance
+  ---
+  duration_ms: 2.125167
+  ...
+# Subtest: coefficients bind the selected case geometry, surface and method without changing other inputs
+ok 6 - coefficients bind the selected case geometry, surface and method without changing other inputs
+  ---
+  duration_ms: 0.396417
+  ...
+# Subtest: dimensionless geometry binding respects US and SI values and rejects incomplete geometry
+ok 7 - dimensionless geometry binding respects US and SI values and rejects incomplete geometry
+  ---
+  duration_ms: 0.305292
+  ...
+# Subtest: case edits preserve identity, unrelated cases, source links and original snapshots
+ok 8 - case edits preserve identity, unrelated cases, source links and original snapshots
+  ---
+  duration_ms: 1.01125
+  ...
+# Subtest: obsolete dialog sessions cannot overwrite edits or a new preview
+ok 9 - obsolete dialog sessions cannot overwrite edits or a new preview
+  ---
+  duration_ms: 0.676667
+  ...
+# Subtest: ξ coordinates join cases by ID and retain the full engine precision
+ok 10 - ξ coordinates join cases by ID and retain the full engine precision
+  ---
+  duration_ms: 1.245083
+  ...
+# Subtest: ξ requires valid entries, source and coordinates, leaving blank tips explicitly pending
+ok 11 - ξ requires valid entries, source and coordinates, leaving blank tips explicitly pending
+  ---
+  duration_ms: 0.312334
+  ...
+# Subtest: blocked, missing, duplicate, zero-driving-force and undefined-X cases cannot invent lookups
+ok 12 - blocked, missing, duplicate, zero-driving-force and undefined-X cases cannot invent lookups
+  ---
+  duration_ms: 0.913709
+  ...
+# Subtest: an unsupported tip is retained when another eligible tip receives ξ
+ok 13 - an unsupported tip is retained when another eligible tip receives ξ
+  ---
+  duration_ms: 0.806208
+  ...
+# Subtest: full pressure cases require and retain A1 without changing the selected pressure mode
+ok 14 - full pressure cases require and retain A1 without changing the selected pressure mode
+  ---
+  duration_ms: 0.181125
+  ...
+# Subtest: captured cases are independent deep copies of the source input
+ok 6 - captured cases are independent deep copies of the source input
+  ---
+  duration_ms: 1.824041
+  ...
+# Subtest: variable cases change exactly one input and preserve coefficient, ξ and review bindings
+ok 7 - variable cases change exactly one input and preserve coefficient, ξ and review bindings
+  ---
+  duration_ms: 1.093625
+  ...
+# Subtest: labels use the baseline units
+ok 8 - labels use the baseline units
+  ---
+  duration_ms: 0.123792
+  ...
+# Subtest: case values reject blanks, words and nonfinite entries instead of reading zero
+ok 9 - case values reject blanks, words and nonfinite entries instead of reading zero
+  ---
+  duration_ms: 0.533208
+  ...
+# Subtest: studies stay bounded and on one example
+ok 10 - studies stay bounded and on one example
+  ---
+  duration_ms: 0.477417
+  ...
+# Subtest: replacement keeps the case ID and label, rename and remove are explicit
+ok 11 - replacement keeps the case ID and label, rename and remove are explicit
+  ---
+  duration_ms: 1.384625
+  ...
+# Subtest: validation reports blank labels, too few cases and blank inputs without changing them
+ok 12 - validation reports blank labels, too few cases and blank inputs without changing them
+  ---
+  duration_ms: 0.516375
+  ...
+# Subtest: changed inputs list section differences and refuse cross-unit numeric comparisons
+ok 13 - changed inputs list section differences and refuse cross-unit numeric comparisons
+  ---
+  duration_ms: 0.165875
+  ...
+# Subtest: case summaries pass engine values through and expose manual ξ lookup coordinates
+ok 14 - case summaries pass engine values through and expose manual ξ lookup coordinates
+  ---
+  duration_ms: 0.183333
+  ...
+# Subtest: export wraps the exact response as an unsaved preview
+ok 15 - export wraps the exact response as an unsaved preview
+  ---
+  duration_ms: 0.155084
+  ...
+# Subtest: validation errors name the case label
+ok 16 - validation errors name the case label
+  ---
+  duration_ms: 0.146667
+  ...
+# Subtest: the backend example response is summarized without deriving values
+ok 17 - the backend example response is summarized without deriving values
+  ---
+  duration_ms: 5.144875
+  ...
+# Subtest: study help follows the selected template surface without changing captured inputs
+ok 18 - study help follows the selected template surface without changing captured inputs
+  ---
+  duration_ms: 0.246708
+  ...
+# Subtest: save command archives the displayed preview request and hash, never results
+ok 19 - save command archives the displayed preview request and hash, never results
+  ---
+  duration_ms: 0.335292
+  ...
+# Subtest: retry keys are reused only for an identical save body
+ok 20 - retry keys are reused only for an identical save body
+  ---
+  duration_ms: 1.6185
+  ...
+# Subtest: editable copy restores the archived baseline ID, links the source and leaves the record unchanged
+ok 21 - editable copy restores the archived baseline ID, links the source and leaves the record unchanged
+  ---
+  duration_ms: 1.185292
+  ...
+# Subtest: saved export wraps the exact record; the original preview note is identified, not rewritten
+ok 22 - saved export wraps the exact record; the original preview note is identified, not rewritten
+  ---
+  duration_ms: 1.243791
+  ...
+# Subtest: pagination text and save error messages
+ok 23 - pagination text and save error messages
+  ---
+  duration_ms: 0.183958
+  ...
+# Subtest: plot rows join by case ID in request order, retaining exact results and missing values
+ok 7 - plot rows join by case ID in request order, retaining exact results and missing values
+  ---
+  duration_ms: 3.009458
+  ...
+# Subtest: all plot axes use the captured case inputs and preserve exact zero results
+ok 8 - all plot axes use the captured case inputs and preserve exact zero results
+  ---
+  duration_ms: 0.896375
+  ...
+# Subtest: mixed US/SI plot coordinates convert independently without changing input records
+ok 9 - mixed US/SI plot coordinates convert independently without changing input records
+  ---
+  duration_ms: 1.2275
+  ...
+# Subtest: display conversions reject invalid or unrepresentable inputs without manufacturing zeros
+ok 10 - display conversions reject invalid or unrepresentable inputs without manufacturing zeros
+  ---
+  duration_ms: 0.265375
+  ...
+# Subtest: known exceedances and partial tips retain recorded limits instead of recomputing them
+ok 11 - known exceedances and partial tips retain recorded limits instead of recomputing them
+  ---
+  duration_ms: 0.428292
+  ...
+# Subtest: omitted FAD and all-blocked cases produce no invented points or thresholds
+ok 12 - omitted FAD and all-blocked cases produce no invented points or thresholds
+  ---
+  duration_ms: 0.551083
+  ...
+# Subtest: inconsistent identities, statuses and duplicate crack-tip results fail closed
+ok 13 - inconsistent identities, statuses and duplicate crack-tip results fail closed
+  ---
+  duration_ms: 2.179542
+  ...
+# Subtest: selection preserves coincident coordinates and puts the selected case last for inspection
+ok 14 - selection preserves coincident coordinates and puts the selected case last for inspection
+  ---
+  duration_ms: 0.615917
+  ...
+# Subtest: scale and SVG coordinates remain finite for zero spans, negative values and extreme finite values
+ok 15 - scale and SVG coordinates remain finite for zero spans, negative values and extreme finite values
+  ---
+  duration_ms: 0.705667
+  ...
+# Subtest: plot ticks use round steps while exact marker values are retained
+ok 16 - plot ticks use round steps while exact marker values are retained
+  ---
+  duration_ms: 0.435084
+  ...
+# Subtest: rendered labels and notes are escaped and markers support keyboard inspection
+ok 17 - rendered labels and notes are escaped and markers support keyboard inspection
+  ---
+  duration_ms: 0.3865
+  ...
+# Subtest: legacy archives plot their own recorded values with no current catalogue or engine dependency
+ok 18 - legacy archives plot their own recorded values with no current catalogue or engine dependency
+  ---
+  duration_ms: 10.761833
+  ...
+1..69
+# tests 69
+# suites 0
+# pass 69
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1069.625833

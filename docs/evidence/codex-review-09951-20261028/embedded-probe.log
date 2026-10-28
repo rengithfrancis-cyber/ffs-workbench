@@ -1,0 +1,35 @@
+[
+  {
+    "sample": "sample-11",
+    "scale": 1,
+    "length": [
+      4.0,
+      "infinite-length crack: 2c beyond the 9F.83 cap",
+      true
+    ],
+    "warnings": [],
+    "outer_circumference": 131.94689145077132
+  },
+  {
+    "sample": "sample-11",
+    "scale": 0.02,
+    "length": [
+      4.0,
+      "infinite-length crack: 2c beyond the 9F.83 cap",
+      true
+    ],
+    "warnings": [],
+    "outer_circumference": 2.6389378290154264
+  },
+  {
+    "sample": "sample-42",
+    "scale": 1,
+    "length": [
+      4.0,
+      "infinite-length crack: 2c beyond the 9F.83 cap",
+      true
+    ],
+    "warnings": [],
+    "outer_circumference": 760.26542216873
+  }
+]
