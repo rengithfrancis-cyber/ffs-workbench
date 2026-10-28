@@ -237,6 +237,18 @@ def estimated_toughness(material, values, si):
     return k_display/kf, record
 
 
+def _specified_yield(material, si):
+    """0.99.49 (owner feedback, EDR-H91): the specified minimum yield strength is entered in the input stress unit (psi or MPa). A value
+    below 10 ksi / 69 MPa is below any structural steel, so it is a unit mistake (the owner typed 36 for a 36 ksi steel into the psi field,
+    which gave Tref −78 °F instead of +74 °F and a toughness at the cap); it is refused where it is typed instead of being carried into
+    Eqs. 9F.22/9F.23, 9F.40–9F.43 or 9F.54–9F.75."""
+    v = material.specified_yield
+    floor, unit, example = (69.0, 'MPa', 'a 250 MPa steel is 250 MPa') if si else (10000.0, 'psi', 'a 36 ksi steel is 36000 psi')
+    if v is not None and v < floor:
+        raise ValueError(f'Specified minimum yield strength {v:g} {unit} is below any structural steel; the field takes {unit} ({example}).')
+    return v
+
+
 def resolve_properties(request, values, method):
     example = ROUTES[request.example_id]
     outside = example['surface'] == 'outside' and not example.get('generic')     # the report reproductions; the outside families (0.99.5) are general
@@ -263,8 +275,9 @@ def resolve_properties(request, values, method):
         if material.t0_method == 'supplied':
             t0, t0_equations = material.reference_temperature, []
         elif material.t0_method == 'exemption_curve':
-            t0, t0_equations = option_a_t0(material.exemption_curve, material.sulfur, material.specified_yield, si)
+            t0, t0_equations = option_a_t0(material.exemption_curve, material.sulfur, _specified_yield(material, si), si)
         elif material.t0_method in ('cvn_single', 'cvn_t28'):
+            _specified_yield(material, si)
             if material.t0_method == 'cvn_single':
                 t_ref, t0_detail, t0_equations, t0_notes = charpy_t28(material, si)
                 upper = t0_detail['cv_upper_shelf']
@@ -317,7 +330,7 @@ def resolve_properties(request, values, method):
     elif material.mode == 'asme_viii':
         from .toughness_9f import asme_viii_toughness
         T = request.inputs.temperature
-        k_unit, detail = asme_viii_toughness(T, material.exemption_curve, material.specified_yield/(1.0 if si else 1000.0), material.rate, si)
+        k_unit, detail = asme_viii_toughness(T, material.exemption_curve, _specified_yield(material, si)/(1.0 if si else 1000.0), material.rate, si)
         if not math.isfinite(k_unit) or k_unit <= 0:
             raise ValueError('9F.40–9F.43 give no positive toughness for this yield strength and temperature.')
         toughness = k_unit/kf if si else k_unit*1000
@@ -348,7 +361,7 @@ def resolve_properties(request, values, method):
         tref_detail = None
         if material.tref_method == 'charpy_exemption':
             from .toughness_9f import charpy_tref
-            tref_unit, tref_detail = charpy_tref(material.exemption_curve, material.specified_yield/(1.0 if si else 1000.0), material.steel_type,
+            tref_unit, tref_detail = charpy_tref(material.exemption_curve, _specified_yield(material, si)/(1.0 if si else 1000.0), material.steel_type,
                                                  material.charpy_energy, si)
             ref_input = tref_unit
         else:

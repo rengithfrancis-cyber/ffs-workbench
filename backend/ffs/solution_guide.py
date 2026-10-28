@@ -357,7 +357,11 @@ def guide(d):
     """Candidates with status, solutions (inventory titles and clauses) and the full route for the declared loading."""
     loading = d.get('loading') or 'pressure'
     rows = []
-    for c in candidates_for(d):
+    cands = candidates_for(d)
+    # 0.99.49 (owner feedback, EDR-H90): the loadings some offered route takes for this flaw, in the declaration's order, so the form can
+    # mark the ones no route takes and say which route takes the declared one
+    offered = [x for x in LOADINGS if any(c['status'] == 'available' and x in c['by_loading'] for c in cands)]
+    for c in cands:
         row = {'id': c['id'], 'title': c['title'], 'geometry': c['geometry'], 'note': c['note'], 'status': c['status'], 'route': c['route']}
         if c['status'] == 'available':
             if loading in c['by_loading']:
@@ -385,7 +389,7 @@ def guide(d):
     from .stress_analysis import GUIDANCE   # 0.98.4: the 9B.1 / 9C.1 general clauses, stated with the candidates
     general = [{'clause': k, 'statement': GUIDANCE[k]} for k in ('9B.1.2', '9B.1.3', '9B.1.4', '9B.1.5', '9C.1.3', '9C.1.4', '9C.1.5', '9C.1.6')]
     from .general_solutions import general_clauses   # 0.98.11: elbows, nozzle/sleeve/tee-junction general solutions and clad components
-    return {'declaration': d, 'candidates': rows, 'available': [r['id'] for r in available], 'residual': residual_clause(d), 'general': general, 'general_solutions': general_clauses(),
+    return {'declaration': d, 'candidates': rows, 'available': [r['id'] for r in available], 'offered_loadings': offered, 'residual': residual_clause(d), 'general': general, 'general_solutions': general_clauses(),
             'side_by_side': side_by_side, 'guide_version': GUIDE_VERSION,
             'comparison': ('Two routes apply to a fillet-weld toe crack: KFWSCE1 with the Table 9B.22 weld-toe magnification (membrane and bending stress '
                            'in the main plate) and the 9B.12.2 general solution with σ(x) of the uncracked junction. The user chooses; the record lists both.')

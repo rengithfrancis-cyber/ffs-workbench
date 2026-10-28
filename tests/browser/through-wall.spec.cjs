@@ -11,6 +11,7 @@ async function calculate(page){
 test('through-wall crack calculator uses a recategorized flaw, Tables 9B.6/9B.7 and Eq. 9C.47',async({page},testInfo)=>{
   await openExample(page);
   // A deep flaw (a/t = 0.9) is recategorized as through-wall with ct = c + (t − a) (Eq. 9.10).
+  await page.locator('#characterization-summary').click();                                            // 0.99.49: the derivation sits under a and c, closed until used
   await page.locator('#char-measured_length').fill('4');await page.locator('#char-measured_length').dispatchEvent('change');
   await page.locator('#char-measured_depth').fill('0.9');await page.locator('#char-measured_depth').dispatchEvent('change');
   await page.locator('#char-source').fill('UT record 7');await page.locator('#char-source').dispatchEvent('change');

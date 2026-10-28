@@ -118,3 +118,17 @@ remained partial through R-70. Repaired in [0.99.46](REVIEW_REPAIR_09946_INCREME
 | R-60 | P1 | Templates | **Closed (Codex)** | 0.99.42–0.99.47 |
 | Finder | — | "crack" returns zero results, also with a confirmed component | **Fixed** | 0.99.48: generic-only queries use the confirmed facts or list the routes with the narrowing question |
 | Timing | — | 0.99.45 R-67 browser test fills the start dialog before it loads | **Fixed (test)** | 0.99.48 |
+
+
+## Owner feedback document (28 October 2026)
+
+The owner's feedback (`docs/evidence/owner-feedback-20261028/`, copied unchanged) is answered in [0.99.49](OWNER_FEEDBACK_09949_INCREMENT.md);
+independent review pending ([CODEX_REVIEW_REQUEST_09949.md](CODEX_REVIEW_REQUEST_09949.md)).
+
+| ID | Issue (short) | Status | Increment / evidence |
+|---|---|---|---|
+| OF-1 | Material properties asked for on two tabs (yield typed twice; σmsys typed as 36 in the psi field) | **Fixed** | 0.99.49: σmsys prefilled from the Assessment yield; a wrong-unit σmsys refused where typed (EDR-H91); Kmat shown with the material inputs |
+| OF-2 | Flaw size asked for twice (a, c and the 9.3.6 characterization) | **Fixed** | 0.99.49: the 9.3.6 derivation sits under a and c, folded until used |
+| OF-3 | Indexed curve: "not able to run gives error"; Kmat should be calculated and shown | **Fixed** | 0.99.49: the request check resolves the toughness; Kmat and any reason it cannot be calculated shown before a run; the required evidence texts marked and listed on their tab |
+| OF-4 | Loading in the list but "not offered" | **Fixed** | 0.99.49: the list marks the loadings no route takes; a note names the route that takes the declared one, with one-click switches |
+| OF-5 | Annex 9D "does not seem to work", many unexplained inputs, should follow the flaw declaration | **Fixed** | 0.99.49: the profile starts from the declared weld; the full pressure equation it needs is adopted with it (EDR-H92); optional inputs folded |

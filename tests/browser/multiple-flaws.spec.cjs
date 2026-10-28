@@ -12,6 +12,7 @@ test('9.3.6.5 groups surface flaws, feeds the selected flaw to characterization 
   await tab(page,'Method & coefficients');
   await page.locator('#coefficient-mode').selectOption('table_9b');await page.locator('#interaction-mode').selectOption('table_9_3');
   await tab(page,'Assessment');
+  await page.locator('#characterization-summary').click();                                            // 0.99.49: the derivation sits under a and c, closed until used
   await page.locator('#multiple-flaws summary').click();
   await page.locator('#flaw-add').click();await page.locator('#flaw-add').click();await page.locator('#flaw-add').click();
   await setFlaw(page,0,{label:'A',start:0,length:1,depth:0.2});
@@ -40,6 +41,7 @@ test('9.3.6.5 groups surface flaws, feeds the selected flaw to characterization 
 // by the Figure 9.8(b) depth separation and the result is a surface flaw.
 test('9.3.6.5 handles embedded flaws: recategorization and the subsurface combination limits',async({page})=>{
   await openExample(page);await tab(page,'Assessment');
+  await page.locator('#characterization-summary').click();                                            // 0.99.49: the derivation sits under a and c, closed until used
   await page.locator('#multiple-flaws summary').click();
   await page.locator('#flaw-add').click();await page.locator('#flaw-add').click();
   await setFlaw(page,0,{label:'S',start:0,length:1,depth:0.2});

@@ -6,6 +6,7 @@ test('9.3.6 characterization previews, applies to a and c, is recorded and becom
   await page.locator('#coefficient-mode').selectOption('table_9b');await page.locator('#interaction-mode').selectOption('table_9_3');
   await tab(page,'Assessment');
   await expect(page.locator('#characterization-state')).toHaveText('NOT RECORDED');
+  await page.locator('#characterization-summary').click();                                            // 0.99.49: the derivation sits under a and c, closed until used
   await page.locator('#char-measured_length').fill('4');await page.locator('#char-measured_length').dispatchEvent('change');
   await page.locator('#char-length_method').selectOption('option_2');
   for(const [key,value] of [['alpha','30'],['sigma1','16500'],['sigma2','8250'],['measured_depth','0.25']]){

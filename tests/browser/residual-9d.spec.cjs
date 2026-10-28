@@ -6,13 +6,17 @@ test('Annex 9D seam and girth profiles calculate in full pressure mode, convert 
   await page.locator('#coefficient-mode').selectOption('table_9b');await page.locator('#interaction-mode').selectOption('table_9_3');
   await tab(page,'Material & stress');
   await page.locator('#residual-mode').selectOption('annex_9d');
+  await expect(page.locator('#residual-pressure-note')).toContainText('set when this profile was chosen');   // 0.99.49: full Eq. 9B.187 adopted with the profile
   await page.locator('#property-yield_strength').fill('38000');
   await page.locator('#property-residual-source').fill('WPS-12');
   await page.locator('#property-residual-applicability_note').fill('As-welded longitudinal seam; last pass outside');
+  await tab(page,'Method & coefficients');await expect(page.locator('#pressure-sif')).toHaveValue('equation_9b_187');
+  await page.locator('#pressure-sif').selectOption('example_g0');                                            // the G0 approximation still refuses the profile at Run
+  await tab(page,'Material & stress');await expect(page.locator('#residual-pressure-note')).toContainText('run is refused');
   await page.locator('#run').click();
   await expect(page.locator('#error')).toContainText('Applicability check not satisfied');
   await expect(page.locator('[data-check="property_inputs"]')).toContainText('Nonuniform secondary/residual profiles');
-  await tab(page,'Method & coefficients');await page.locator('#pressure-sif').selectOption('equation_9b_187');
+  await tab(page,'Material & stress');await page.locator('#residual-use-full').click();
   const seam=await runCurrent(page);
   const record=seam.stress_profiles.residual;
   expect(record.annex_9d.clause).toBe('9D.6.1');
@@ -104,6 +108,7 @@ test('Annex 9D.10 corner-joint profile: Eq. 9D.28 shape, attenuation with Ls, br
   expect(record.coefficients).toEqual([48000,0,-16*48000,32*48000,-16*48000]);          // Eq. 9D.28
   // With a distance past the nozzle, Ls comes from rs/ts (Eq. 9D.32).
   await page.locator('#property-corner_shell_radius').fill('50');
+  await page.locator('#residual-optional summary').click();                                       // 0.99.49: the optional distance is folded until used
   await page.locator('#property-distance').fill('2');
   const attenuated=await runCurrent(page);
   const ls=6.237-0.0474*50;

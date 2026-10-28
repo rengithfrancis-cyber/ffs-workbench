@@ -1,5 +1,7 @@
 """What an assessment still needs before it can run (0.94.0, W3). The answer comes from the request model itself, so the list the form
 shows is exactly what the calculation would refuse; each item names the input in words and the tab where it is entered."""
+import copy
+
 from pydantic import ValidationError
 
 from .models import CalculationRequest
@@ -29,7 +31,46 @@ def _name(loc):
     return f'{group}: {name}' if group and leaf != keys[0] else name
 
 
+PREVIEW_KEYS = ('mode', 'toughness', 'unit', 'curve', 'reference_temperature', 'assessment_temperature', 'temperature_unit', 'cap_applied',
+                'uncapped_toughness', 'upper_shelf_toughness')
+
+
+def toughness_preview(body):
+    """0.99.49 (owner feedback, EDR-H90): the toughness the entered inputs give, before a run, so the form shows Kmat as soon as the numbers
+    are in: (record, '') or (None, reason). The evidence texts still to be written are stood in for, and the stress profiles are set aside
+    (a uniform residual of 0), so only the toughness route can fail. The run resolves everything again from the request as entered."""
+    if not isinstance(body, dict) or not isinstance(body.get('material'), dict) or not isinstance(body.get('inputs'), dict):
+        return None, ''
+    trial = copy.deepcopy(body)
+    trial['material'] = {k: ('(pending)' if isinstance(v, str) and v == '' else v) for k, v in trial['material'].items()}
+    trial['stress_profiles'] = {'residual': {'mode': 'uniform'}, 'secondary': {'mode': 'none'}}
+    if trial['inputs'].get('residual_stress') is None:
+        trial['inputs']['residual_stress'] = 0.0
+    try:
+        request = CalculationRequest.model_validate(trial)
+    except ValidationError:
+        return None, ''
+    from .examples import ROUTES
+    from .properties import resolve_properties
+    from .units import to_us
+    try:
+        record = resolve_properties(request, to_us(request.inputs), ROUTES[request.example_id]['method'])[0]
+    except (ValueError, OverflowError, ZeroDivisionError) as exc:
+        return None, str(exc)
+    return {k: record[k] for k in PREVIEW_KEYS if k in record}, ''
+
+
 def request_check(body):
+    result = _request_check(body)
+    material, error = toughness_preview(body)
+    if error:
+        result['items'].append({'label': 'Toughness: cannot be calculated from these inputs', 'message': error, 'tab': 'properties',
+                               'tab_name': TAB_NAMES['properties'], 'loc': ['material'], 'step': 'material'})
+        result['complete'] = False
+    return {**result, 'material': material, 'material_error': error}
+
+
+def _request_check(body):
     try:
         CalculationRequest.model_validate(body)
         return {'complete': True, 'items': []}

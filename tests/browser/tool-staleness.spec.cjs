@@ -53,7 +53,7 @@ test('fatigue-growth and multiple-flaw results are withdrawn while typing, befor
   await expect(cycles).toHaveValue('10000');
 
   await tab(page,'Assessment');
-  await page.locator('#multiple-flaws summary').click();
+  await page.locator('#characterization-summary').click();await page.locator('#multiple-flaws summary').click();   // 0.99.49: the derivation sits under a and c, closed until used
   await page.locator('#flaw-add').click();await page.locator('#flaw-add').click();
   const set=async(row,values)=>{for(const [k,v] of Object.entries(values))await page.locator(`[data-flaw-row="${row}"][data-flaw-key="${k}"]`).fill(String(v));};
   await set(0,{label:'A',start:0,length:1,depth:0.2});await set(1,{label:'B',start:1.05,length:0.8,depth:0.15});
