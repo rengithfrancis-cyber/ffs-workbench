@@ -1,0 +1,40 @@
+{
+  "application_commit": "5007f0336b28bc2e6becb83364e5d56408f12d19",
+  "review_request_commit": "7bf5068524661baf4a7e1b5576cb32584b8ad328",
+  "date": "2026-10-28",
+  "closed": [
+    "R-82"
+  ],
+  "new_findings": [
+    {
+      "id": "R-83",
+      "priority": "P2",
+      "title": "A completed reply save clears the target of a later reply while retaining its text",
+      "independent_reproductions": 2
+    }
+  ],
+  "python_sqlite": {
+    "run": 1227,
+    "skipped": 8,
+    "exit_code": 0
+  },
+  "python_postgresql": {
+    "run": 1227,
+    "skipped": 10,
+    "exit_code": 0
+  },
+  "javascript_passed": 69,
+  "contracts": "passed",
+  "browser_original": {
+    "startTime": "2026-10-29T03:13:20.450Z",
+    "duration": 672352.7270000001,
+    "expected": 252,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "independent_browser_passed": 13,
+  "independent_browser_failed": 2,
+  "deployed": false,
+  "implementation_modified": false
+}

@@ -1,0 +1,306 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - complementary [ref=e3]:
+    - link "FFS Workbench home" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e5]: ƒ
+      - generic [ref=e6]:
+        - text: FFS Workbench
+        - generic [ref=e7]: ENGINEERING WORKSPACE
+    - generic [ref=e10]: Local workspace
+    - generic [ref=e11]:
+      - generic [ref=e12]: Open workspace
+      - button "Create the first account" [ref=e13] [cursor=pointer]
+    - button "Home" [ref=e14] [cursor=pointer]:
+      - generic [ref=e15]: ⌂
+      - text: Home
+    - generic [ref=e16]:
+      - paragraph [ref=e17]: MY PROJECTS
+      - button "Create project" [ref=e18] [cursor=pointer]: +
+    - navigation "Projects and assessment drafts" [ref=e19]:
+      - paragraph [ref=e20]: Create a project to organize your assessments.
+    - button "+ New assessment" [ref=e21] [cursor=pointer]
+    - paragraph [ref=e22]: LEARN, REFERENCE AND TOOLS
+    - navigation "Example projects" [ref=e23]:
+      - button "Learn 55 worked samples to practise on" [ref=e24] [cursor=pointer]:
+        - generic [ref=e25]:
+          - text: Learn
+          - generic [ref=e26]: 55 worked samples to practise on
+      - button "Reference 9 exact source reproductions" [ref=e27] [cursor=pointer]:
+        - generic [ref=e28]:
+          - text: Reference
+          - generic [ref=e29]: 9 exact source reproductions
+      - button "Tools 21 standalone calculators" [ref=e30] [cursor=pointer]:
+        - generic [ref=e31]:
+          - text: Tools
+          - generic [ref=e32]: 21 standalone calculators
+    - paragraph [ref=e33]:
+      - text: SAVED RUNS
+      - generic [ref=e34]: "1"
+    - navigation "Saved assessments" [ref=e35]:
+      - button "Reply target 4 flags 10/29/2026" [ref=e36] [cursor=pointer]:
+        - text: Reply target
+        - generic "Loading evidence not recorded; Inspection and sizing evidence not recorded; Lr cut-off entered without a material basis; Toughness raised by the Annex 9H constraint adjustment" [ref=e37]: 4 flags
+        - generic [ref=e38]: 10/29/2026
+    - button "Verification & administration" [ref=e39] [cursor=pointer]
+    - generic [ref=e40]:
+      - generic [ref=e41]: §
+      - generic [ref=e42]:
+        - text: API 579-1 / ASME FFS-1
+        - generic [ref=e43]: 2021 edition · Part 9
+    - generic [ref=e44]:
+      - generic [ref=e45]:
+        - text: Theme
+        - combobox "Colour theme" [ref=e46]:
+          - option "System" [selected]
+          - option "Light"
+          - option "Dark"
+      - button "About" [ref=e47] [cursor=pointer]
+  - generic [ref=e48]:
+    - banner [ref=e49]:
+      - generic [ref=e50]: Workspace/New assessment
+      - generic [ref=e51]:
+        - link "Calculation record ↗" [ref=e52] [cursor=pointer]:
+          - /url: /api/assessments/29b08236-8c61-448f-891a-fdfa964de25d/report
+        - link "Engineering report ↗" [ref=e53] [cursor=pointer]:
+          - /url: /api/assessments/29b08236-8c61-448f-891a-fdfa964de25d/engineering-report
+        - link "PDF ↓" [ref=e54] [cursor=pointer]:
+          - /url: /api/assessments/29b08236-8c61-448f-891a-fdfa964de25d/engineering-report.pdf
+        - link "Re-run ↗" [ref=e55] [cursor=pointer]:
+          - /url: /api/rerun/assessment/29b08236-8c61-448f-891a-fdfa964de25d/report
+        - button "↓ Export JSON" [ref=e56] [cursor=pointer]
+    - main [ref=e57]:
+      - generic [ref=e58]:
+        - generic [ref=e59]:
+          - generic [ref=e60]:
+            - generic [ref=e61]: PART 9 / CRACK-LIKE FLAWS
+            - heading "Reply target" [level=1] [ref=e62]
+            - paragraph [ref=e63]: Component not described yet / Material not named yet / KCSCLE2
+            - paragraph [ref=e64]: Saved run · 10/29/2026, 3:15:21 AM
+          - generic [ref=e65]:
+            - generic [ref=e66]: SAVED RUN
+            - button "Save run" [ref=e67] [cursor=pointer]
+            - button "▶ Run calculation" [ref=e68] [cursor=pointer]
+        - generic [ref=e69]:
+          - generic [ref=e70]: API 579-1 Part 9
+          - generic [ref=e71]: Level 2 crack-like flaw calculations to API 579-1/ASME FFS-1:2021 Part 9, with every source and assumption recorded. The fitness-for-service decision remains with the assessing engineer.
+          - button "Verification v0.99" [ref=e72] [cursor=pointer]
+        - tablist "Workspace views" [ref=e73]:
+          - generic [ref=e74]: Assessment
+          - tab "Assessment" [ref=e75] [cursor=pointer]
+          - tab "Method & coefficients" [ref=e76] [cursor=pointer]
+          - tab "Material & stress" [ref=e77] [cursor=pointer]
+          - tab "Applicability" [ref=e78] [cursor=pointer]
+          - tab "Remaining life · 9.5.1" [ref=e79] [cursor=pointer]
+          - tab "Calculation trace" [ref=e80] [cursor=pointer]
+          - generic [ref=e81]: Records
+          - tab "Basis & revisions" [selected] [ref=e82] [cursor=pointer]
+          - tab "Compare runs" [ref=e83] [cursor=pointer]
+          - tab "Studies" [ref=e84] [cursor=pointer]
+          - tab "Tool runs" [ref=e85] [cursor=pointer]
+          - button "Tools ›" [ref=e86] [cursor=pointer]
+        - generic [ref=e87]:
+          - navigation "Assessment steps" [ref=e88]:
+            - list [ref=e89]:
+              - listitem [ref=e90]:
+                - button "· 1 · Flaw and solution Annex 9B / 9C" [ref=e91] [cursor=pointer]:
+                  - generic [ref=e92]: ·
+                  - generic [ref=e93]:
+                    - generic [ref=e94]: 1 · Flaw and solution
+                    - generic [ref=e95]: Annex 9B / 9C
+              - listitem [ref=e96]:
+                - button "done 2 · Geometry and flaw size 9.3" [ref=e97] [cursor=pointer]:
+                  - generic "done" [ref=e98]: ✓
+                  - generic [ref=e99]:
+                    - generic [ref=e100]: 2 · Geometry and flaw size
+                    - generic [ref=e101]: "9.3"
+              - listitem [ref=e102]:
+                - button "done 3 · Loads 9.4.3 STEP 1–2" [ref=e103] [cursor=pointer]:
+                  - generic "done" [ref=e104]: ✓
+                  - generic [ref=e105]:
+                    - generic [ref=e106]: 3 · Loads
+                    - generic [ref=e107]: 9.4.3 STEP 1–2
+              - listitem [ref=e108]:
+                - button "done 4 · Material and toughness Annex 9F" [ref=e109] [cursor=pointer]:
+                  - generic "done" [ref=e110]: ✓
+                  - generic [ref=e111]:
+                    - generic [ref=e112]: 4 · Material and toughness
+                    - generic [ref=e113]: Annex 9F
+              - listitem [ref=e114]:
+                - button "done 5 · Weld residual stress Annex 9D" [ref=e115] [cursor=pointer]:
+                  - generic "done" [ref=e116]: ✓
+                  - generic [ref=e117]:
+                    - generic [ref=e118]: 5 · Weld residual stress
+                    - generic [ref=e119]: Annex 9D
+              - listitem [ref=e120]:
+                - button "done 6 · Run and save 9.4.3 STEP 7–12" [ref=e121] [cursor=pointer]:
+                  - generic "done" [ref=e122]: ✓
+                  - generic [ref=e123]:
+                    - generic [ref=e124]: 6 · Run and save
+                    - generic [ref=e125]: 9.4.3 STEP 7–12
+              - listitem [ref=e126]:
+                - button "· 7 · Results and next steps Annex 9E / 9F, 9.5" [ref=e127] [cursor=pointer]:
+                  - generic [ref=e128]: ·
+                  - generic [ref=e129]:
+                    - generic [ref=e130]: 7 · Results and next steps
+                    - generic [ref=e131]: Annex 9E / 9F, 9.5
+            - generic [ref=e132]:
+              - generic [ref=e133]: The component, crack and loading you described pick the stress intensity (9B) and reference stress (9C) solutions.
+              - 'button "Next: Flaw and solution →" [ref=e134] [cursor=pointer]'
+          - generic [ref=e136]:
+            - generic [ref=e137]:
+              - heading "Review flags" [level=2] [ref=e138]
+              - generic [ref=e139]: 4 OPEN
+            - generic [ref=e140]:
+              - paragraph [ref=e141]: Each flag names a STEP input without a recorded basis. A deliverable record should carry none.
+              - list [ref=e142]:
+                - listitem [ref=e143]:
+                  - text: STEP 1 · Loading evidence not recorded
+                  - text: "9.3.4: the loads and the stress analysis basis (STEP 1 and STEP 2) are not recorded in the assessment basis."
+                - listitem [ref=e144]:
+                  - text: STEP 5 · Inspection and sizing evidence not recorded
+                  - text: "9.4.3.2 STEP 5 / 9.3.6: the flaw dimensions come from inspection data; record the inspection and sizing basis."
+                - listitem [ref=e145]:
+                  - text: STEP 12 · Lr cut-off entered without a material basis
+                  - text: "STEP 12.1 / Figure 9.19 note 2: select the material class, the flow-stress basis with the tensile strength, or state that the strain-hardening characteristics are unknown (cut-off 1.0)."
+                - listitem [ref=e146]:
+                  - text: STEP 4 · Toughness raised by the Annex 9H constraint adjustment
+                  - text: "9H.1.2: carbon and low-alloy steels in the transition region, surface-breaking flaws, stresses representable by membrane and bending over the crack depth, brittle fracture only; an engineer confirms the limits and the linearisation."
+              - paragraph [ref=e147]: "Workspace policy \"Default (no requirements)\": no requirements in force."
+          - generic [ref=e149]:
+            - generic [ref=e150]:
+              - heading "Engineering review" [level=2] [ref=e151]
+              - generic [ref=e152]: UNREVIEWED
+            - generic [ref=e153]:
+              - paragraph [ref=e154]: "No accepted review: reports print UNREVIEWED in the footer until a reviewer accepts the record. Reviews are appended; the record never changes."
+              - paragraph [ref=e155]: "Independence rule in force: the accepting approver is not the account that saved the record. Saved by open workspace, 2026-10-29 03:15 UTC. The separation cannot be verified here (open workspace or a record saved without an account); the review event records that."
+              - generic [ref=e156]:
+                - heading "Issuance" [level=3] [ref=e157]
+                - paragraph [ref=e158]: No issued package yet.
+                - paragraph [ref=e159]: Issuance needs an accepted record (design §6).
+              - heading "Add a review event" [level=3] [ref=e160]
+              - generic [ref=e161]:
+                - generic [ref=e162]:
+                  - generic [ref=e163]: Outcome
+                  - combobox "Outcome" [ref=e164] [cursor=pointer]:
+                    - option "Submitted for review"
+                    - option "Reviewed, not accepted" [selected]
+                    - option "Returned for changes"
+                    - option "Accepted"
+                - generic [ref=e165]:
+                  - generic [ref=e166]: Reviewer role
+                  - combobox "Reviewer role" [ref=e167] [cursor=pointer]:
+                    - option "author"
+                    - option "reviewer" [selected]
+                    - option "approver"
+                    - option "other"
+                - generic [ref=e168]:
+                  - generic [ref=e169]: Reviewer name
+                  - textbox "Reviewer name" [ref=e170]
+                - generic [ref=e171]:
+                  - generic [ref=e172]: Notes
+                  - textbox "Notes" [ref=e173]
+                - generic [ref=e174]:
+                  - generic [ref=e175]: Open review flags — each needs a disposition before acceptance
+                  - generic [ref=e176]:
+                    - generic [ref=e177]:
+                      - generic [ref=e178]: STEP 1 · Loading evidence not recorded
+                      - text: "missing mandatory basis: state the evidence or return the record"
+                      - generic [ref=e179]:
+                        - combobox [ref=e181] [cursor=pointer]:
+                          - option "— not dispositioned —" [selected]
+                          - option "justified"
+                          - option "needs change"
+                        - 'textbox "Note (required): the evidence for this input, or what must change" [ref=e183]'
+                    - generic [ref=e184]:
+                      - generic [ref=e185]: STEP 5 · Inspection and sizing evidence not recorded
+                      - text: "missing mandatory basis: state the evidence or return the record"
+                      - generic [ref=e186]:
+                        - combobox [ref=e188] [cursor=pointer]:
+                          - option "— not dispositioned —" [selected]
+                          - option "justified"
+                          - option "needs change"
+                        - 'textbox "Note (required): the evidence for this input, or what must change" [ref=e190]'
+                    - generic [ref=e191]:
+                      - generic [ref=e192]: STEP 12 · Lr cut-off entered without a material basis
+                      - generic [ref=e193]:
+                        - combobox [ref=e195] [cursor=pointer]:
+                          - option "— not dispositioned —" [selected]
+                          - option "accepted as is"
+                          - option "justified"
+                          - option "needs change"
+                        - textbox "Note (required for justified / needs change)" [ref=e197]
+                    - generic [ref=e198]:
+                      - generic [ref=e199]: STEP 4 · Toughness raised by the Annex 9H constraint adjustment
+                      - generic [ref=e200]:
+                        - combobox [ref=e202] [cursor=pointer]:
+                          - option "— not dispositioned —" [selected]
+                          - option "accepted as is"
+                          - option "justified"
+                          - option "needs change"
+                        - textbox "Note (required for justified / needs change)" [ref=e204]
+                - button "Record review" [ref=e206] [cursor=pointer]
+          - generic [ref=e208]:
+            - generic [ref=e209]:
+              - heading "Comments" [level=2] [ref=e210]
+              - generic [ref=e211]: 2 OPEN OF 2
+            - generic [ref=e212]:
+              - list [ref=e213]:
+                - listitem [ref=e214]:
+                  - generic [ref=e215]: General · Reviewer (reviewer) · 2026-10-29 03:15 UTC · open
+                  - paragraph [ref=e216]: Root thread
+                  - paragraph [ref=e217]: "↳ Reviewer (reviewer), 2026-10-29 03:15 UTC: First reply"
+                  - generic [ref=e218]:
+                    - button "Reply" [ref=e219] [cursor=pointer]
+                    - button "Resolve" [ref=e220] [cursor=pointer]
+                - listitem [ref=e221]:
+                  - generic [ref=e222]: General · Reviewer (reviewer) · 2026-10-29 03:15 UTC · open
+                  - paragraph [ref=e223]: Second reply typed while saving
+                  - generic [ref=e224]:
+                    - button "Reply" [ref=e225] [cursor=pointer]
+                    - button "Resolve" [ref=e226] [cursor=pointer]
+              - heading "New comment" [level=3] [ref=e227]
+              - generic [ref=e228]:
+                - generic [ref=e229]:
+                  - generic [ref=e230]: Anchor STEP (1–12, optional)
+                  - combobox "Anchor STEP (1–12, optional)" [ref=e231] [cursor=pointer]:
+                    - option "General" [selected]
+                    - option "STEP 1"
+                    - option "STEP 2"
+                    - option "STEP 3"
+                    - option "STEP 4"
+                    - option "STEP 5"
+                    - option "STEP 6"
+                    - option "STEP 7"
+                    - option "STEP 8"
+                    - option "STEP 9"
+                    - option "STEP 10"
+                    - option "STEP 11"
+                    - option "STEP 12"
+                - generic [ref=e232]:
+                  - generic [ref=e233]: Section (optional)
+                  - textbox "Section (optional)" [ref=e234]
+                - generic [ref=e235]:
+                  - generic [ref=e236]: Name
+                  - textbox "Name" [ref=e237]: Reviewer
+                - generic [ref=e238]:
+                  - generic [ref=e239]: Role
+                  - combobox "Role" [ref=e240] [cursor=pointer]:
+                    - option "author"
+                    - option "reviewer" [selected]
+                    - option "approver"
+                    - option "other"
+                - generic [ref=e241]:
+                  - generic [ref=e242]: Comment
+                  - textbox "Comment" [ref=e243]
+                - button "Add comment" [ref=e245] [cursor=pointer]
+          - generic [ref=e246]:
+            - heading "Record the assessment basis" [level=3] [ref=e247]
+            - paragraph [ref=e248]: Create an assessment from the current inputs to record the equipment, evidence and assessment basis in a project. Each save preserves a revision, and every run is stored with the revision it used.
+            - button "+ Copy these inputs into an assessment" [ref=e249] [cursor=pointer]
+    - contentinfo [ref=e250]:
+      - generic [ref=e251]: Comment added
+      - generic [ref=e252]: API 579-1/ASME FFS-1:2021 · Part 9, Annexes 9A–9F
+```

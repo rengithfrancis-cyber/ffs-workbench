@@ -1,0 +1,16 @@
+{
+  "ffs-pe-eval-09954.tar.gz": {
+    "sha256": "24af73b7385ab6f5f771c449d4ae08f0396c9191cf50212eb7c778220e4a7007",
+    "regular_files": 917,
+    "runtime_files_compared": 148,
+    "runtime_mismatches": [],
+    "forbidden_name_matches": []
+  },
+  "ffs-pe-eval-operators-09954.tar.gz": {
+    "sha256": "c2179c329279f19db0844ae45d5c07c271b88b5044f7eb7acecd899a90769c90",
+    "regular_files": 6,
+    "runtime_files_compared": 0,
+    "runtime_mismatches": [],
+    "forbidden_name_matches": []
+  }
+}

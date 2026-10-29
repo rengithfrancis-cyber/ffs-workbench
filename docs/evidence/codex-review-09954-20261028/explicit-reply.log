@@ -1,0 +1,41 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 tests/browser/codex-explicit-reply-09954.spec.cjs:37:1 › R-83: explicitly choosing Reply again while its prior save is pending keeps that target (2.5s)
+
+
+  1) tests/browser/codex-explicit-reply-09954.spec.cjs:37:1 › R-83: explicitly choosing Reply again while its prior save is pending keeps that target 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m"225982d4-edcf-4786-9d08-4e8ddf461adb"[39m
+    Received: [31mnull[39m
+
+      45 |  const stored=await(await request.get(`/api/comments/assessment/${A.id}`)).json();const second=stored.comments.find(c=>c.body==='Second reply typed while saving');
+      46 |  fs.writeFileSync(path.join(__dirname,'../../../evidence/explicit-reply-target.json'),JSON.stringify({root,second,stored},null,2));await page.screenshot({path:path.join(__dirname,'../../../evidence/explicit-reply-after.png'),fullPage:true});
+    > 47 |  expect(second.parent_id).toBe(root);
+         |                           ^
+      48 | });
+      49 |
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09954/source/tests/browser/codex-explicit-reply-09954.spec.cjs:47:27
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/explicit-reply-results/codex-explicit-reply-09954-b9f01-s-pending-keeps-that-target/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/explicit-reply-results/codex-explicit-reply-09954-b9f01-s-pending-keeps-that-target/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/explicit-reply-results/codex-explicit-reply-09954-b9f01-s-pending-keeps-that-target/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/explicit-reply-results/codex-explicit-reply-09954-b9f01-s-pending-keeps-that-target/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/codex-explicit-reply-09954.spec.cjs:37:1 › R-83: explicitly choosing Reply again while its prior save is pending keeps that target 
