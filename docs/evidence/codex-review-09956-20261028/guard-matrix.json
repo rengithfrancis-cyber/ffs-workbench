@@ -1,0 +1,452 @@
+[
+  {
+    "request": {
+      "unit_system": "US",
+      "asme_xi": {
+        "curve": "A",
+        "specified_yield": 36
+      },
+      "temperature": 40,
+      "crack_length": 2
+    },
+    "endpoint": "/api/toughness-estimation",
+    "status": 422,
+    "expected": 422,
+    "detail": "{\"detail\":\"Specified minimum yield strength 36 psi is below any structural steel; the field takes psi (a 36 ksi steel is 36000 psi).\"}"
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "master_curve": {
+        "t0_method": "exemption_curve",
+        "exemption_curve": "A",
+        "sulfur": "low",
+        "specified_yield": 36,
+        "reference_source": "probe",
+        "applicability_note": "software verification"
+      },
+      "temperature": 40,
+      "crack_length": 2
+    },
+    "endpoint": "/api/toughness-estimation",
+    "status": 422,
+    "expected": 422,
+    "detail": "{\"detail\":\"Specified minimum yield strength 36 psi is below any structural steel; the field takes psi (a 36 ksi steel is 36000 psi).\"}"
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "master_curve": {
+        "t0_method": "cvn_single",
+        "cv": 25,
+        "cv_temperature": 30,
+        "sulfur": "low",
+        "specified_yield": 36,
+        "reference_source": "probe",
+        "applicability_note": "software verification"
+      },
+      "temperature": 40,
+      "crack_length": 2
+    },
+    "endpoint": "/api/toughness-estimation",
+    "status": 422,
+    "expected": 422,
+    "detail": "{\"detail\":\"Specified minimum yield strength 36 psi is below any structural steel; the field takes psi (a 36 ksi steel is 36000 psi).\"}"
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "master_curve": {
+        "t0_method": "cvn_t28",
+        "t_reference": 10,
+        "cv_upper_shelf": 60,
+        "specified_yield": 36,
+        "reference_source": "probe",
+        "applicability_note": "software verification"
+      },
+      "temperature": 40,
+      "crack_length": 2
+    },
+    "endpoint": "/api/toughness-estimation",
+    "status": 422,
+    "expected": 422,
+    "detail": "{\"detail\":\"Specified minimum yield strength 36 psi is below any structural steel; the field takes psi (a 36 ksi steel is 36000 psi).\"}"
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "electroslag": {
+        "fatt": 150,
+        "cv_upper_shelf": 60,
+        "specified_yield": 36
+      },
+      "temperature": 40,
+      "crack_length": 2
+    },
+    "endpoint": "/api/toughness-estimation",
+    "status": 422,
+    "expected": 422,
+    "detail": "{\"detail\":\"Specified minimum yield strength 36 psi is below any structural steel; the field takes psi (a 36 ksi steel is 36000 psi).\"}"
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "exemption": {
+        "curve": "A",
+        "specified_yield": 36
+      }
+    },
+    "endpoint": "/api/charpy-toughness",
+    "status": 422,
+    "expected": 422,
+    "detail": "{\"detail\":\"Specified minimum yield strength 36 psi is below any structural steel; the field takes psi (a 36 ksi steel is 36000 psi).\"}"
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "viii": {
+        "curve": "A",
+        "temperature": 0,
+        "specified_yield": 36
+      }
+    },
+    "endpoint": "/api/charpy-toughness",
+    "status": 422,
+    "expected": 422,
+    "detail": "{\"detail\":\"Specified minimum yield strength 36 psi is below any structural steel; the field takes psi (a 36 ksi steel is 36000 psi).\"}"
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "asme_xi": {
+        "curve": "A",
+        "specified_yield": 36000
+      },
+      "temperature": 40,
+      "crack_length": 2
+    },
+    "endpoint": "/api/toughness-estimation",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "master_curve": {
+        "t0_method": "exemption_curve",
+        "exemption_curve": "A",
+        "sulfur": "low",
+        "specified_yield": 36000,
+        "reference_source": "probe",
+        "applicability_note": "software verification"
+      },
+      "temperature": 40,
+      "crack_length": 2
+    },
+    "endpoint": "/api/toughness-estimation",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "master_curve": {
+        "t0_method": "cvn_single",
+        "cv": 25,
+        "cv_temperature": 30,
+        "sulfur": "low",
+        "specified_yield": 36000,
+        "reference_source": "probe",
+        "applicability_note": "software verification"
+      },
+      "temperature": 40,
+      "crack_length": 2
+    },
+    "endpoint": "/api/toughness-estimation",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "master_curve": {
+        "t0_method": "cvn_t28",
+        "t_reference": 10,
+        "cv_upper_shelf": 60,
+        "specified_yield": 36000,
+        "reference_source": "probe",
+        "applicability_note": "software verification"
+      },
+      "temperature": 40,
+      "crack_length": 2
+    },
+    "endpoint": "/api/toughness-estimation",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "electroslag": {
+        "fatt": 150,
+        "cv_upper_shelf": 60,
+        "specified_yield": 36000
+      },
+      "temperature": 40,
+      "crack_length": 2
+    },
+    "endpoint": "/api/toughness-estimation",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "exemption": {
+        "curve": "A",
+        "specified_yield": 36000
+      }
+    },
+    "endpoint": "/api/charpy-toughness",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "request": {
+      "unit_system": "US",
+      "viii": {
+        "curve": "A",
+        "temperature": 0,
+        "specified_yield": 36000
+      }
+    },
+    "endpoint": "/api/charpy-toughness",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "request": {
+      "unit_system": "SI",
+      "asme_xi": {
+        "curve": "A",
+        "specified_yield": 36
+      },
+      "temperature": 40,
+      "crack_length": 2
+    },
+    "endpoint": "/api/toughness-estimation",
+    "status": 422,
+    "expected": 422,
+    "detail": "{\"detail\":\"Specified minimum yield strength 36 MPa is below any structural steel; the field takes MPa (a 250 MPa steel is 250 MPa).\"}"
+  },
+  {
+    "request": {
+      "unit_system": "SI",
+      "master_curve": {
+        "t0_method": "exemption_curve",
+        "exemption_curve": "A",
+        "sulfur": "low",
+        "specified_yield": 36,
+        "reference_source": "probe",
+        "applicability_note": "software verification"
+      },
+      "temperature": 40,
+      "crack_length": 2
+    },
+    "endpoint": "/api/toughness-estimation",
+    "status": 422,
+    "expected": 422,
+    "detail": "{\"detail\":\"Specified minimum yield strength 36 MPa is below any structural steel; the field takes MPa (a 250 MPa steel is 250 MPa).\"}"
+  },
+  {
+    "request": {
+      "unit_system": "SI",
+      "master_curve": {
+        "t0_method": "cvn_single",
+        "cv": 25,
+        "cv_temperature": 30,
+        "sulfur": "low",
+        "specified_yield": 36,
+        "reference_source": "probe",
+        "applicability_note": "software verification"
+      },
+      "temperature": 40,
+      "crack_length": 2
+    },
+    "endpoint": "/api/toughness-estimation",
+    "status": 422,
+    "expected": 422,
+    "detail": "{\"detail\":\"Specified minimum yield strength 36 MPa is below any structural steel; the field takes MPa (a 250 MPa steel is 250 MPa).\"}"
+  },
+  {
+    "request": {
+      "unit_system": "SI",
+      "master_curve": {
+        "t0_method": "cvn_t28",
+        "t_reference": 10,
+        "cv_upper_shelf": 60,
+        "specified_yield": 36,
+        "reference_source": "probe",
+        "applicability_note": "software verification"
+      },
+      "temperature": 40,
+      "crack_length": 2
+    },
+    "endpoint": "/api/toughness-estimation",
+    "status": 422,
+    "expected": 422,
+    "detail": "{\"detail\":\"Specified minimum yield strength 36 MPa is below any structural steel; the field takes MPa (a 250 MPa steel is 250 MPa).\"}"
+  },
+  {
+    "request": {
+      "unit_system": "SI",
+      "electroslag": {
+        "fatt": 150,
+        "cv_upper_shelf": 60,
+        "specified_yield": 36
+      },
+      "temperature": 40,
+      "crack_length": 2
+    },
+    "endpoint": "/api/toughness-estimation",
+    "status": 422,
+    "expected": 422,
+    "detail": "{\"detail\":\"Specified minimum yield strength 36 MPa is below any structural steel; the field takes MPa (a 250 MPa steel is 250 MPa).\"}"
+  },
+  {
+    "request": {
+      "unit_system": "SI",
+      "exemption": {
+        "curve": "A",
+        "specified_yield": 36
+      }
+    },
+    "endpoint": "/api/charpy-toughness",
+    "status": 422,
+    "expected": 422,
+    "detail": "{\"detail\":\"Specified minimum yield strength 36 MPa is below any structural steel; the field takes MPa (a 250 MPa steel is 250 MPa).\"}"
+  },
+  {
+    "request": {
+      "unit_system": "SI",
+      "viii": {
+        "curve": "A",
+        "temperature": 0,
+        "specified_yield": 36
+      }
+    },
+    "endpoint": "/api/charpy-toughness",
+    "status": 422,
+    "expected": 422,
+    "detail": "{\"detail\":\"Specified minimum yield strength 36 MPa is below any structural steel; the field takes MPa (a 250 MPa steel is 250 MPa).\"}"
+  },
+  {
+    "request": {
+      "unit_system": "SI",
+      "asme_xi": {
+        "curve": "A",
+        "specified_yield": 250
+      },
+      "temperature": 40,
+      "crack_length": 2
+    },
+    "endpoint": "/api/toughness-estimation",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "request": {
+      "unit_system": "SI",
+      "master_curve": {
+        "t0_method": "exemption_curve",
+        "exemption_curve": "A",
+        "sulfur": "low",
+        "specified_yield": 250,
+        "reference_source": "probe",
+        "applicability_note": "software verification"
+      },
+      "temperature": 40,
+      "crack_length": 2
+    },
+    "endpoint": "/api/toughness-estimation",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "request": {
+      "unit_system": "SI",
+      "master_curve": {
+        "t0_method": "cvn_single",
+        "cv": 25,
+        "cv_temperature": 30,
+        "sulfur": "low",
+        "specified_yield": 250,
+        "reference_source": "probe",
+        "applicability_note": "software verification"
+      },
+      "temperature": 40,
+      "crack_length": 2
+    },
+    "endpoint": "/api/toughness-estimation",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "request": {
+      "unit_system": "SI",
+      "master_curve": {
+        "t0_method": "cvn_t28",
+        "t_reference": 10,
+        "cv_upper_shelf": 60,
+        "specified_yield": 250,
+        "reference_source": "probe",
+        "applicability_note": "software verification"
+      },
+      "temperature": 40,
+      "crack_length": 2
+    },
+    "endpoint": "/api/toughness-estimation",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "request": {
+      "unit_system": "SI",
+      "electroslag": {
+        "fatt": 150,
+        "cv_upper_shelf": 60,
+        "specified_yield": 250
+      },
+      "temperature": 40,
+      "crack_length": 2
+    },
+    "endpoint": "/api/toughness-estimation",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "request": {
+      "unit_system": "SI",
+      "exemption": {
+        "curve": "A",
+        "specified_yield": 250
+      }
+    },
+    "endpoint": "/api/charpy-toughness",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "request": {
+      "unit_system": "SI",
+      "viii": {
+        "curve": "A",
+        "temperature": 0,
+        "specified_yield": 250
+      }
+    },
+    "endpoint": "/api/charpy-toughness",
+    "status": 200,
+    "expected": 200
+  }
+]

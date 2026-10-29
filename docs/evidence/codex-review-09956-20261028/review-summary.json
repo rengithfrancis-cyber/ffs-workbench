@@ -1,0 +1,40 @@
+{
+  "application_commit": "1fb51cf4d919d63d85ca00330c195e7452db8c63",
+  "review_request_commit": "c562678967c22dc6c5f694d36be38a85518adbff",
+  "date": "2026-10-28",
+  "closed": [
+    "R-84"
+  ],
+  "new_findings": [],
+  "python_sqlite": {
+    "run": 1227,
+    "skipped": 8,
+    "exit_code": 0
+  },
+  "python_postgresql": {
+    "run": 1227,
+    "skipped": 10,
+    "exit_code": 0
+  },
+  "javascript_passed": 69,
+  "contracts": "passed",
+  "browser_original": {
+    "startTime": "2026-10-29T04:27:14.689Z",
+    "duration": 679430.948,
+    "expected": 255,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "instrumented_sample_batches_passed": 10,
+  "instrumented_samples_passed": 55,
+  "maximum_loop_passes": 6,
+  "forced_stale_count_recovered": true,
+  "negative_controls_expected_failures": 2,
+  "preflight_clearance": [
+    "0.99.55 unchanged checked kit",
+    "0.99.56 checked kit"
+  ],
+  "deployed": false,
+  "implementation_modified": false
+}

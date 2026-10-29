@@ -1,0 +1,305 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e2]:
+  - complementary [ref=e3]:
+    - link "FFS Workbench home" [ref=e4] [cursor=pointer]:
+      - /url: /
+      - generic [ref=e5]: ƒ
+      - generic [ref=e6]:
+        - text: FFS Workbench
+        - generic [ref=e7]: ENGINEERING WORKSPACE
+    - generic [ref=e10]: Local workspace
+    - generic [ref=e11]:
+      - generic [ref=e12]: Open workspace
+      - button "Create the first account" [ref=e13] [cursor=pointer]
+    - button "Home" [ref=e14] [cursor=pointer]:
+      - generic [ref=e15]: ⌂
+      - text: Home
+    - generic [ref=e16]:
+      - paragraph [ref=e17]: MY PROJECTS
+      - button "Create project" [ref=e18] [cursor=pointer]: +
+    - navigation "Projects and assessment drafts" [ref=e19]:
+      - generic [ref=e20]:
+        - generic [ref=e21]:
+          - generic [ref=e22]: ▱
+          - generic [ref=e23]: "Starter cases: one per remaining route (illustrative, for PE review)"
+          - group [ref=e24]:
+            - 'generic "Actions for Starter cases: one per remaining route (illustrative, for PE review)" [ref=e25] [cursor=pointer]': ⋯
+        - paragraph [ref=e26]: No assessments yet.
+    - button "+ New assessment" [ref=e27] [cursor=pointer]
+    - paragraph [ref=e28]: LEARN, REFERENCE AND TOOLS
+    - navigation "Example projects" [ref=e29]:
+      - button "Learn 55 worked samples to practise on" [ref=e30] [cursor=pointer]:
+        - generic [ref=e31]:
+          - text: Learn
+          - generic [ref=e32]: 55 worked samples to practise on
+      - button "Reference 9 exact source reproductions" [ref=e33] [cursor=pointer]:
+        - generic [ref=e34]:
+          - text: Reference
+          - generic [ref=e35]: 9 exact source reproductions
+      - button "Tools 21 standalone calculators" [ref=e36] [cursor=pointer]:
+        - generic [ref=e37]:
+          - text: Tools
+          - generic [ref=e38]: 21 standalone calculators
+    - paragraph [ref=e39]:
+      - text: SAVED RUNS
+      - generic [ref=e40]: "0"
+    - navigation "Saved assessments" [ref=e41]:
+      - paragraph [ref=e42]: Your saved runs appear here.
+    - button "Verification & administration" [ref=e43] [cursor=pointer]
+    - generic [ref=e44]:
+      - generic [ref=e45]: §
+      - generic [ref=e46]:
+        - text: API 579-1 / ASME FFS-1
+        - generic [ref=e47]: 2021 edition · Part 9
+    - generic [ref=e48]:
+      - generic [ref=e49]:
+        - text: Theme
+        - combobox "Colour theme" [ref=e50]:
+          - option "System" [selected]
+          - option "Light"
+          - option "Dark"
+      - button "About" [ref=e51] [cursor=pointer]
+  - generic [ref=e52]:
+    - banner [ref=e53]:
+      - generic [ref=e54]: "Workspace/Starter cases: one per remaining route (illustrative, for PE review)"
+      - button "↓ Export JSON" [disabled] [ref=e56]
+    - main [ref=e57]:
+      - generic [ref=e58]:
+        - generic [ref=e59]:
+          - generic [ref=e60]:
+            - generic [ref=e61]: PART 9 / CRACK-LIKE FLAWS
+            - heading "Infinite-length embedded longitudinal flaw in a cylinder" [level=1] [ref=e62]
+            - paragraph [ref=e63]: Component not described yet / Material not named yet / KCECLL / Cylinder, embedded longitudinal crack, infinite length / 360°
+            - paragraph [ref=e64]: "New assessment · not saved yet · Run & save result stores it in Starter cases: one per remaining route (illustrative, for PE review)"
+          - generic [ref=e65]:
+            - generic [ref=e66]: NOT SAVED YET
+            - button "Save draft" [ref=e67] [cursor=pointer]
+            - button "▶ Run & save result" [ref=e68] [cursor=pointer]
+        - generic [ref=e69]:
+          - generic [ref=e70]: API 579-1 Part 9
+          - generic [ref=e71]: Level 2 crack-like flaw calculations to API 579-1/ASME FFS-1:2021 Part 9, with every source and assumption recorded. The fitness-for-service decision remains with the assessing engineer.
+          - button "Verification v0.99" [ref=e72] [cursor=pointer]
+        - tablist "Workspace views" [ref=e73]:
+          - generic [ref=e74]: Assessment
+          - tab "Assessment" [selected] [ref=e75] [cursor=pointer]
+          - tab "Method & coefficients" [ref=e76] [cursor=pointer]
+          - tab "Material & stress" [ref=e77] [cursor=pointer]
+          - tab "Applicability" [ref=e78] [cursor=pointer]
+          - tab "Remaining life · 9.5.1" [ref=e79] [cursor=pointer]
+          - tab "Calculation trace" [ref=e80] [cursor=pointer]
+          - generic [ref=e81]: Records
+          - tab "Basis & revisions" [ref=e82] [cursor=pointer]
+          - tab "Compare runs" [ref=e83] [cursor=pointer]
+          - tab "Studies" [ref=e84] [cursor=pointer]
+          - tab "Tool runs" [ref=e85] [cursor=pointer]
+          - button "Tools ›" [ref=e86] [cursor=pointer]
+        - generic [ref=e87]:
+          - navigation "Assessment steps" [ref=e88]:
+            - list [ref=e89]:
+              - listitem [ref=e90]:
+                - button "done 1 · Flaw and solution Annex 9B / 9C" [ref=e91] [cursor=pointer]:
+                  - generic "done" [ref=e92]: ✓
+                  - generic [ref=e93]:
+                    - generic [ref=e94]: 1 · Flaw and solution
+                    - generic [ref=e95]: Annex 9B / 9C
+              - listitem [ref=e96]:
+                - button "done 2 · Geometry and flaw size 9.3" [ref=e97] [cursor=pointer]:
+                  - generic "done" [ref=e98]: ✓
+                  - generic [ref=e99]:
+                    - generic [ref=e100]: 2 · Geometry and flaw size
+                    - generic [ref=e101]: "9.3"
+              - listitem [ref=e102]:
+                - button "done 3 · Loads 9.4.3 STEP 1–2" [ref=e103] [cursor=pointer]:
+                  - generic "done" [ref=e104]: ✓
+                  - generic [ref=e105]:
+                    - generic [ref=e106]: 3 · Loads
+                    - generic [ref=e107]: 9.4.3 STEP 1–2
+              - listitem [ref=e108]:
+                - button "done 4 · Material and toughness Annex 9F" [ref=e109] [cursor=pointer]:
+                  - generic "done" [ref=e110]: ✓
+                  - generic [ref=e111]:
+                    - generic [ref=e112]: 4 · Material and toughness
+                    - generic [ref=e113]: Annex 9F
+              - listitem [ref=e114]:
+                - button "done 5 · Weld residual stress Annex 9D" [ref=e115] [cursor=pointer]:
+                  - generic "done" [ref=e116]: ✓
+                  - generic [ref=e117]:
+                    - generic [ref=e118]: 5 · Weld residual stress
+                    - generic [ref=e119]: Annex 9D
+              - listitem [ref=e120]:
+                - button "· 6 · Run and save 9.4.3 STEP 7–12" [ref=e121] [cursor=pointer]:
+                  - generic [ref=e122]: ·
+                  - generic [ref=e123]:
+                    - generic [ref=e124]: 6 · Run and save
+                    - generic [ref=e125]: 9.4.3 STEP 7–12
+              - listitem [ref=e126]:
+                - button "· 7 · Results and next steps Annex 9E / 9F, 9.5" [disabled] [ref=e127]:
+                  - generic [ref=e128]: ·
+                  - generic [ref=e129]:
+                    - generic [ref=e130]: 7 · Results and next steps
+                    - generic [ref=e131]: Annex 9E / 9F, 9.5
+            - generic [ref=e132]:
+              - generic [ref=e133]: A uniform value with its source, or the Annex 9D distribution for the weld at the flaw.
+              - button "▶ Run & save result" [ref=e134] [cursor=pointer]
+          - complementary [ref=e135]:
+            - generic [ref=e136]:
+              - 'heading "Sample: Infinite-length embedded longitudinal flaw in a cylinder · SC-16" [level=2] [ref=e137]'
+              - button "Hide the sample guide" [ref=e138] [cursor=pointer]
+            - generic [ref=e139]:
+              - paragraph [ref=e140]: Subsurface longitudinal flaw 2a = 0.2 in running the length of the shell (KCECLL).
+              - paragraph [ref=e141]: Weld residual stress · enter these values (Annex 9D)
+              - table [ref=e142]:
+                - rowgroup [ref=e143]:
+                  - row "Uniform residual stress 5000 psi Assessment" [ref=e144]:
+                    - cell "Uniform residual stress" [ref=e145]
+                    - cell "5000 psi" [ref=e146]
+                    - cell "Assessment" [ref=e147]
+                  - row "Residual stress method Supplied uniform stress Material & stress" [ref=e148]:
+                    - cell "Residual stress method" [ref=e149]
+                    - cell "Supplied uniform stress" [ref=e150]
+                    - cell "Material & stress" [ref=e151]
+                  - 'row "Residual stress: Source Illustrative uniform residual stress (5 ksi) stated as such (demo). Material & stress" [ref=e152]':
+                    - 'cell "Residual stress: Source" [ref=e153]'
+                    - cell "Illustrative uniform residual stress (5 ksi) stated as such (demo)." [ref=e154]
+                    - cell "Material & stress" [ref=e155]
+                  - row "Secondary stress method None Material & stress" [ref=e156]:
+                    - cell "Secondary stress method" [ref=e157]
+                    - cell "None" [ref=e158]
+                    - cell "Material & stress" [ref=e159]
+              - button "Fill these values for me" [ref=e161] [cursor=pointer]
+          - generic [ref=e163]: Ready to run. Every input this solution needs is entered; Run & save result stores the assessment in its project.
+          - status [ref=e164]:
+            - strong [ref=e165]: "Applicability: check required"
+            - generic [ref=e166]: Open Applicability to record conditions and review evidence.
+            - generic [ref=e167]: "Complete FFS assessment: not established"
+          - generic [ref=e168]:
+            - generic [ref=e169]:
+              - generic [ref=e170]:
+                - heading "Assessment inputs" [level=2] [ref=e171]
+                - generic [ref=e172]: Unit system
+                - combobox "Unit system" [ref=e173]:
+                  - option "US customary" [selected]
+                  - option "SI units"
+              - generic [ref=e174]:
+                - paragraph [ref=e175]: 3 inputs this solution does not use are hidden.
+                - generic [ref=e176]:
+                  - heading "1 Component & flaw geometry" [level=3] [ref=e177]:
+                    - generic [ref=e178]: "1"
+                    - text: Component & flaw geometry
+                  - generic [ref=e179]:
+                    - generic [ref=e180]:
+                      - generic [ref=e181]: Assessment inside radius, Ri
+                      - generic [ref=e182]:
+                        - spinbutton "Assessment inside radius, Ri" [ref=e183]: "20"
+                        - generic [ref=e184]: in
+                    - generic [ref=e185]:
+                      - generic [ref=e186]: Assessment thickness, t
+                      - generic [ref=e187]:
+                        - spinbutton "Assessment thickness, t" [ref=e188]: "1"
+                        - generic [ref=e189]: in
+                    - generic [ref=e190]:
+                      - generic [ref=e191]: Crack half-height, a (embedded crack height 2a)
+                      - generic [ref=e192]:
+                        - spinbutton "Crack half-height, a (embedded crack height 2a)" [ref=e193]: "0.1"
+                        - generic [ref=e194]: in
+                  - paragraph [ref=e195]: "Embedded crack in a cylinder (infinite length): thickness t, the half-height a and the inside radius are used. d1, stresses and the shape are set in Method & coefficients."
+                  - group [ref=e196]:
+                    - generic "Derive a and c from measured dimensions · Flaw characterization 9.3.6 NOT RECORDED" [ref=e197] [cursor=pointer]:
+                      - text: Derive a and c from measured dimensions · Flaw characterization 9.3.6
+                      - generic [ref=e198]: NOT RECORDED
+                    - option "Perpendicular to σ1 (c = cm)" [selected]
+                    - option "Option 1 (c = cm, any orientation)"
+                    - option "Option 2 (project onto a principal plane)"
+                    - option "Measured, normal to surface (a = am)" [selected]
+                    - option "Measured, oblique (a = W·am)"
+                    - option "Branched network, a = 1.2·a0 (9.3.6.4)"
+                    - option "Default surface depth a = min[t, c]"
+                - generic [ref=e199]:
+                  - heading "2 Loading conditions" [level=3] [ref=e200]:
+                    - generic [ref=e201]: "2"
+                    - text: Loading conditions
+                  - generic [ref=e203]:
+                    - generic [ref=e204]: Uniform residual stress
+                    - generic [ref=e205]:
+                      - spinbutton "Uniform residual stress" [ref=e206]: "5000"
+                      - generic [ref=e207]: psi
+                  - paragraph [ref=e208]: "Embedded crack: the primary stress is the membrane and bending stress or the stress polynomial entered in Method & coefficients, in the x coordinate from the reference surface, with optional crack-face pressure. The cylinder hoop-stress polynomial and the pressure above are not used."
+                - generic [ref=e209]:
+                  - heading "3 Material inputs" [level=3] [ref=e210]:
+                    - generic [ref=e211]: "3"
+                    - text: Material inputs
+                  - generic [ref=e213]:
+                    - text: Material designation (recorded in the basis)
+                    - textbox "Material designation (recorded in the basis)" [ref=e215]:
+                      - /placeholder: e.g. SA-516 Grade 70
+                  - generic [ref=e216]:
+                    - generic [ref=e217]:
+                      - generic [ref=e218]: Yield strength at assessment
+                      - generic [ref=e219]:
+                        - spinbutton "Yield strength at assessment" [ref=e220]: "38000"
+                        - generic [ref=e221]: psi
+                    - generic [ref=e222]:
+                      - generic [ref=e223]: Supplied fracture toughness
+                      - generic [ref=e224]:
+                        - spinbutton "Supplied fracture toughness" [ref=e225]: "53.5231"
+                        - generic [ref=e226]: ksi√in
+                  - paragraph [ref=e227]: Kmat = 53.52 ksi√in from the supplied value · Material & stress
+                  - paragraph [ref=e228]: Yield strength determines Lr and the plasticity correction. The active toughness method determines Kr. Temperature drives the selected KIC/KIR curve. Configure toughness and residual/secondary profiles in Material & stress.
+            - generic [ref=e229]:
+              - generic [ref=e230]:
+                - generic [ref=e231]:
+                  - heading "Flaw geometry" [level=2] [ref=e232]
+                  - generic [ref=e233]: KCECLL / RCECLL
+                - img "Embedded crack · infinite length · cylinder (plate solution, fw = 1); API 579-1 Figure 9B.17; KCECLL / RCECLL" [ref=e235]:
+                  - generic [ref=e238]: t = 1 in
+                  - generic [ref=e239]: d1 = 0.4 in
+                  - generic [ref=e240]: d2
+                  - generic [ref=e242]: crack runs the full length (c ≫ a)
+                  - generic [ref=e243]: 2a = 0.2 in
+                  - generic [ref=e245]: A
+                  - generic [ref=e247]: B
+                  - generic [ref=e248]: x
+                  - generic [ref=e249]: Infinitely Long Embedded Crack
+                - generic [ref=e251]: Workbench drawing of the API 579-1/ASME FFS-1:2021 Figure 9B.17 convention (Cylinder – Embedded Crack, Longitudinal Direction, Infinite Length; page 9B-237). Stress intensity KCECLL (9B.5.16 (→ 9B.3.7)), reference stress RCECLL (9C.5.16 (→ 9C.3.7)). Wall and crack are drawn enlarged for legibility; the labelled dimensions are the entered values.
+                - generic [ref=e252]:
+                  - generic [ref=e253]:
+                    - generic [ref=e254]: CONFIGURATION
+                    - text: Embedded crack · infinite length · cylinder (plate solution, fw = 1)
+                  - generic [ref=e255]:
+                    - generic [ref=e256]: CODE FIGURE
+                    - text: Figure 9B.17 · page 9B-237
+                  - generic [ref=e257]:
+                    - generic [ref=e258]: ASSESSMENT BASIS
+                    - text: Part 9 · 2021 · Level 2
+              - generic [ref=e259]:
+                - generic [ref=e260]:
+                  - heading "Primary stress intensity" [level=2] [ref=e261]
+                  - generic [ref=e262]: RUN REQUIRED
+                - generic [ref=e263]: Inputs changed. Run the calculation to update these results.
+              - generic [ref=e264]:
+                - generic [ref=e265]:
+                  - heading "Load cases · 9.4.3.2 STEP 1" [level=2] [ref=e266]
+                  - generic [ref=e267]: BASE ONLY
+                - generic [ref=e268]:
+                  - paragraph
+                  - paragraph [ref=e269]: The entered inputs are the base case. Add the other applicable load cases (operating, upset, start-up, hydrotest…); each runs with the same flaw, solution and material, and the governing case is reported with a table of all cases. Blank fields keep the base-case value; pressure and residual in psi, temperature in °F.
+                  - button "Add a load case" [ref=e271] [cursor=pointer]
+              - generic [ref=e272]:
+                - generic [ref=e273]:
+                  - heading "Limiting flaw size · 9.4.3.5" [level=2] [ref=e274]
+                  - generic [ref=e275]: "OFF"
+                - generic [ref=e276]:
+                  - paragraph [ref=e277]: Grows the flaw in proportion to its aspect ratio (c only for a through-wall flaw, a only for an unbounded one) and repeats the Level 2 steps until the assessment point reaches the FAD.
+                  - generic [ref=e278]:
+                    - checkbox "Find the limiting flaw size with the next run" [ref=e279]
+                    - text: Find the limiting flaw size with the next run
+              - generic [ref=e280]: Run current inputs to view resolved toughness and stress profiles.
+              - generic [ref=e281]:
+                - heading "Current failure assessment diagram" [level=2] [ref=e282]
+                - paragraph [ref=e283]: Enable the FAD calculation in Method & coefficients and run the current inputs. Archived runs without a FAD remain unchanged.
+    - contentinfo [ref=e284]:
+      - generic [ref=e285]: Sample values entered for Weld residual stress
+      - generic [ref=e286]: API 579-1/ASME FFS-1:2021 · Part 9, Annexes 9A–9F
+```

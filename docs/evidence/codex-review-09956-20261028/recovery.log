@@ -1,0 +1,15 @@
+
+Running 10 tests using 1 worker
+
+  ✓   1 tests/browser/codex-sample-recovery-09956.spec.cjs:10:3 › sample projects 1–6 are completed from a blank start and match their samples (10.1s)
+  ✓   2 tests/browser/codex-sample-recovery-09956.spec.cjs:10:3 › sample projects 7–12 are completed from a blank start and match their samples (9.3s)
+  ✓   3 tests/browser/codex-sample-recovery-09956.spec.cjs:10:3 › sample projects 13–18 are completed from a blank start and match their samples (10.0s)
+  ✓   4 tests/browser/codex-sample-recovery-09956.spec.cjs:10:3 › sample projects 19–24 are completed from a blank start and match their samples (9.0s)
+  ✓   5 tests/browser/codex-sample-recovery-09956.spec.cjs:10:3 › sample projects 25–30 are completed from a blank start and match their samples (7.7s)
+  ✓   6 tests/browser/codex-sample-recovery-09956.spec.cjs:10:3 › sample projects 31–36 are completed from a blank start and match their samples (7.8s)
+  ✓   7 tests/browser/codex-sample-recovery-09956.spec.cjs:10:3 › sample projects 37–42 are completed from a blank start and match their samples (17.9s)
+  ✓   8 tests/browser/codex-sample-recovery-09956.spec.cjs:10:3 › sample projects 43–48 are completed from a blank start and match their samples (8.3s)
+  ✓   9 tests/browser/codex-sample-recovery-09956.spec.cjs:10:3 › sample projects 49–54 are completed from a blank start and match their samples (7.8s)
+  ✓  10 tests/browser/codex-sample-recovery-09956.spec.cjs:10:3 › sample projects 55–55 are completed from a blank start and match their samples (2.6s)
+
+  10 passed (1.5m)

@@ -1,0 +1,89 @@
+
+Running 2 tests using 1 worker
+
+  ✘  1 tests/browser/codex-sample-blocked-09956.spec.cjs:10:3 › sample projects 1–1 are completed from a blank start and match their samples (14.0s)
+  ✘  2 tests/browser/codex-sample-old-09956.spec.cjs:10:3 › sample projects 1–1 are completed from a blank start and match their samples (40.4s)
+
+
+  1) tests/browser/codex-sample-blocked-09956.spec.cjs:10:3 › sample projects 1–1 are completed from a blank start and match their samples 
+
+    Error: Infinite-length embedded longitudinal flaw in a cylinder
+
+    [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('#sample-verdict')
+    Expected substring: [32m"Your result matches the sample"[39m
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+    [2m  - Infinite-length embedded longitudinal flaw in a cylinder with timeout 10000ms[22m
+    [2m  - waiting for locator('#sample-verdict')[22m
+
+
+      39 |       await busy(page);
+      40 |       fs.appendFileSync(path.resolve('../evidence/blocked-walks.jsonl'),JSON.stringify({sample:s.id,passes,misses,injected})+'\n');
+    > 41 |       await expect(page.locator('#sample-verdict'),s.name).toContainText('Your result matches the sample');
+         |                                                            ^
+      42 |       await expect(page.locator('#draft-status')).toContainText('Draft revision');
+      43 |     }
+      44 |   });
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09956/source/tests/browser/codex-sample-blocked-09956.spec.cjs:41:60
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/negative-results/codex-sample-blocked-09956-9fd4f-art-and-match-their-samples/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/negative-results/codex-sample-blocked-09956-9fd4f-art-and-match-their-samples/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/negative-results/codex-sample-blocked-09956-9fd4f-art-and-match-their-samples/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/negative-results/codex-sample-blocked-09956-9fd4f-art-and-match-their-samples/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/browser/codex-sample-old-09956.spec.cjs:10:3 › sample projects 1–1 are completed from a blank start and match their samples 
+
+    [31mTest timeout of 40000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 40000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('#journey .journey-help [data-step]')[22m
+
+
+      32 |         if(forceStale){injected=true;fs.writeFileSync(path.resolve('../evidence/old-injection.json'),JSON.stringify({sample:s.id,passes,actualRunCount,forcedRunCount:0}));}
+      33 |         if(actualRunCount&&!forceStale){await runButton.click();break;}
+    > 34 |         await nextStep.click();await busy(page);
+         |                        ^
+      35 |       }
+      36 |       await busy(page);
+      37 |       fs.appendFileSync(path.resolve('../evidence/old-walks.jsonl'),JSON.stringify({sample:s.id,passes,misses,injected})+'\n');
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09956/source/tests/browser/codex-sample-old-09956.spec.cjs:34:24
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/negative-results/codex-sample-old-09956-sam-7c031-art-and-match-their-samples/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/negative-results/codex-sample-old-09956-sam-7c031-art-and-match-their-samples/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/negative-results/codex-sample-old-09956-sam-7c031-art-and-match-their-samples/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/negative-results/codex-sample-old-09956-sam-7c031-art-and-match-their-samples/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests/browser/codex-sample-blocked-09956.spec.cjs:10:3 › sample projects 1–1 are completed from a blank start and match their samples 
+    tests/browser/codex-sample-old-09956.spec.cjs:10:3 › sample projects 1–1 are completed from a blank start and match their samples 
