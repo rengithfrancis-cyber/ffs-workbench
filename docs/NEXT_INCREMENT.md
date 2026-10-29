@@ -18,7 +18,9 @@
 
 **Review repair (owner request, 24 October 2026):** fix Codex's closure review of 0.99.33–0.99.40 (R-50–R-66) in bounded increments; status per finding in [CODEX_REVIEW_09933_09940_REPAIR_STATUS.md](CODEX_REVIEW_09933_09940_REPAIR_STATUS.md). The 0.99.33–0.99.36 review (R36-01–06) was committed unread inside 0.99.37; those findings are R-50–R-55.
 
-**Latest frozen implementation — 0.99.52:** repair of Codex's closure review of 0.99.51: R-79 card refreshes bound to the latest turn and the record, R-80 embedded 360° cracks read as rings in the crack plane for the Master Curve length ([REVIEW_REPAIR_09952_INCREMENT.md](REVIEW_REPAIR_09952_INCREMENT.md), EDR-H95). Engine 0.68.1, inventory 2.0.48. Closure review requested ([CODEX_REVIEW_REQUEST_09952.md](CODEX_REVIEW_REQUEST_09952.md)).
+**Latest frozen implementation — 0.99.53:** repair of Codex's closure review of 0.99.52: R-81 a write's completion bound to the record, draft and card that started it ([REVIEW_REPAIR_09953_INCREMENT.md](REVIEW_REPAIR_09953_INCREMENT.md); no new register entry). Engine 0.68.1, inventory 2.0.49. Closure review requested ([CODEX_REVIEW_REQUEST_09953.md](CODEX_REVIEW_REQUEST_09953.md)).
+
+**0.99.52:** repair of Codex's closure review of 0.99.51: R-79 card refreshes bound to the latest turn and the record, R-80 embedded 360° cracks read as rings in the crack plane for the Master Curve length ([REVIEW_REPAIR_09952_INCREMENT.md](REVIEW_REPAIR_09952_INCREMENT.md), EDR-H95). Engine 0.68.1, inventory 2.0.48. Closure review answered ([CODEX_REVIEW_09952.md](CODEX_REVIEW_09952.md): R-79, R-80 closed, R-72 software closure complete; R-81).
 
 **0.99.51:** repair of Codex's closure review of 0.99.50: R-77 Eq. 9F.83 read literally with bolts and nozzle corners refused, R-78 the yield link only while recorded ([REVIEW_REPAIR_09951_INCREMENT.md](REVIEW_REPAIR_09951_INCREMENT.md), EDR-H94). Engine 0.68.1, inventory 2.0.47. Closure review answered ([CODEX_REVIEW_09951.md](CODEX_REVIEW_09951.md): R-77, R-78 and R-73 closed; R-79, R-80).
 

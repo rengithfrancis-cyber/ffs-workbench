@@ -169,10 +169,20 @@ in [0.99.51](REVIEW_REPAIR_09951_INCREMENT.md); closure review answered ([CODEX_
 ## Codex's closure review of 0.99.51 (28 October 2026)
 
 [Codex's review](CODEX_REVIEW_09951.md) of `8133222` closed R-77, R-78 and R-73, kept R-74 to R-76 closed, and reported R-79 and R-80 (R-72's
-geometry closure partial). Repaired in [0.99.52](REVIEW_REPAIR_09952_INCREMENT.md); independent closure review pending.
+geometry closure partial). Repaired in [0.99.52](REVIEW_REPAIR_09952_INCREMENT.md); closure review answered ([CODEX_REVIEW_09952.md](CODEX_REVIEW_09952.md)).
 
 | ID | Pri | Issue (short) | Status | Increment / evidence |
 |---|---|---|---|---|
-| R-79 | P2 | A slower pre-save comments response replaced the saved reply on screen | **Fixed** | 0.99.52: card refreshes bound to the latest turn and the record; a write advances the turn (comments, review, issuance) |
-| R-80 | P2 | Embedded 360° cracks (KCECCL, KSECCL) read as infinite for the Master Curve length, cap asserted, no H94 warning | **Fixed** | 0.99.52: dispatched on component and orientation; the ring read in the crack plane at the farther radius, warned and recorded (EDR-H95) |
-| R-72 | P1 | Master Curve length by geometry | **Fixed (pending review)** | 0.99.50 to 0.99.52 |
+| R-79 | P2 | A slower pre-save comments response replaced the saved reply on screen | **Closed (Codex)** | 0.99.52: card refreshes bound to the latest turn and the record; a write advances the turn (comments, review, issuance) |
+| R-80 | P2 | Embedded 360° cracks (KCECCL, KSECCL) read as infinite for the Master Curve length, cap asserted, no H94 warning | **Closed (Codex)** | 0.99.52: dispatched on component and orientation; the ring read in the crack plane at the farther radius, warned and recorded (EDR-H95) |
+| R-72 | P1 | Master Curve length by geometry | **Closed (Codex, software); EDR-H94/H95 pending PE acceptance** | 0.99.50 to 0.99.52 |
+
+
+## Codex's closure review of 0.99.52 (28 October 2026)
+
+[Codex's review](CODEX_REVIEW_09952.md) of `48cad58` closed R-79 and R-80, completed R-72's software closure, and reported R-81. Repaired in
+[0.99.53](REVIEW_REPAIR_09953_INCREMENT.md); independent closure review pending.
+
+| ID | Pri | Issue (short) | Status | Increment / evidence |
+|---|---|---|---|---|
+| R-81 | P2 | A late comment-save response for record A erased the unsaved draft on record B | **Fixed** | 0.99.53: a write's completion is bound to its record, draft and card (comments, review, issuance); only what was sent is cleared |

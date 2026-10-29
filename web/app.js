@@ -1750,8 +1750,10 @@ async function refreshReviewCard() {
     $('#review-submit').onclick=async()=>{
       const dispositions=Object.entries(draft.dispositions).filter(([,d])=>d.disposition).map(([code,d])=>({code,disposition:d.disposition,note:d.note||''}));
       cardTurn('reviewTurn');                                                                      // a write invalidates every pending read
-      try{await api(`/api/reviews/${type}/${id}`,{method:'POST',body:JSON.stringify({state:draft.state,reviewer_name:draft.reviewer_name,reviewer_role:draft.reviewer_role,notes:draft.notes,dispositions})});state.reviewDraft=null;status('Review recorded');if(type==='assessment')await refreshWorkspace();refreshReviewCard();}
-      catch(e){if($('#review-error'))$('#review-error').textContent=e.message||String(e);}
+      try{await api(`/api/reviews/${type}/${id}`,{method:'POST',body:JSON.stringify({state:draft.state,reviewer_name:draft.reviewer_name,reviewer_role:draft.reviewer_role,notes:draft.notes,dispositions})});
+        if(state.reviewDraft===draft)state.reviewDraft=null;                                      // 0.99.53 (R-81): never another record's draft
+        status('Review recorded');if(cardShows(host,type,id)){if(type==='assessment')await refreshWorkspace();refreshReviewCard();}}
+      catch(e){const m=e.message||String(e);if(cardShows(host,type,id)&&$('#review-error'))$('#review-error').textContent=m;else status('Review not recorded: '+m);}
     };
   }catch(e){if(cardCurrent('reviewTurn',turn,host,type,id))host.innerHTML='';}
 }
@@ -1784,15 +1786,20 @@ async function refreshIssuanceBlock(){
     if($('#issuance-submit'))$('#issuance-submit').onclick=async()=>{
       const body={conclusion:draft.conclusion,conclusion_text:draft.conclusion_text,firm_reference:draft.firm_reference,...(actor?{}:{issuer_name:draft.issuer_name}),...(current?{supersedes:current.id,supersede_reason:draft.supersede_reason}:{})};
       cardTurn('issuanceTurn');                                                                    // a write invalidates every pending read
-      try{await api(`/api/issuances/${type}/${id}`,{method:'POST',body:JSON.stringify(body)});state.issuanceDraft=null;status('Package issued');refreshIssuanceBlock();}
-      catch(e){if($('#issuance-error'))$('#issuance-error').textContent=e.message||String(e);}
+      try{await api(`/api/issuances/${type}/${id}`,{method:'POST',body:JSON.stringify(body)});
+        if(state.issuanceDraft===draft)state.issuanceDraft=null;                                  // 0.99.53 (R-81): never another record's draft
+        status('Package issued');if(cardShows(host,type,id))refreshIssuanceBlock();}
+      catch(e){const m=e.message||String(e);if(cardShows(host,type,id)&&$('#issuance-error'))$('#issuance-error').textContent=m;else status('Package not issued: '+m);}
     };
   }catch(e){if(cardCurrent('issuanceTurn',turn,host,type,id))host.innerHTML='';}
 }
 // 0.99.52 (Codex R-79): a card refresh may write its host only if it is still the latest refresh of that card and the host still shows the
 // same record. Reply/Resolve start one read and a saved comment another; without this a slower pre-save response replaced the saved reply.
 function cardTurn(key){return state[key]=(state[key]||0)+1;}
-function cardCurrent(key,turn,host,type,id){return turn===state[key]&&host.isConnected&&host.dataset.type===type&&host.dataset.id===id;}
+function cardCurrent(key,turn,host,type,id){return turn===state[key]&&cardShows(host,type,id);}
+// 0.99.53 (Codex R-81): a write's completion is bound to the record that started it; its draft is the one it was given, and it refreshes
+// or reports into the card only while that card still shows the same record. A save on A never touches what is being typed on B.
+function cardShows(host,type,id){return host.isConnected&&host.dataset.type===type&&host.dataset.id===id;}
 async function refreshCommentsCard() {
   const host=$('#comments-card');if(!host||!host.dataset)return;
   const type=host.dataset.type,id=host.dataset.id,turn=cardTurn('commentsTurn');
@@ -1822,8 +1829,12 @@ async function refreshCommentsCard() {
     $('#comment-submit').onclick=async()=>{
       const body={body:draft.body,author_name:draft.author_name,author_role:draft.author_role,anchor_step:draft.anchor_step?Number(draft.anchor_step):null,anchor_label:draft.anchor_label||null,parent_id:draft.parent_id,resolves:draft.resolves};
       cardTurn('commentsTurn');                                                                    // a write invalidates every pending read
-      try{await api(`/api/comments/${type}/${id}`,{method:'POST',body:JSON.stringify(body)});state.commentDraft={...draft,body:'',parent_id:null,resolves:null};status('Comment added');refreshCommentsCard();}
-      catch(e){if($('#comment-error'))$('#comment-error').textContent=e.message||String(e);}
+      const sent={body:draft.body,parent_id:draft.parent_id,resolves:draft.resolves};             // 0.99.53 (R-81): what this write carried
+      try{await api(`/api/comments/${type}/${id}`,{method:'POST',body:JSON.stringify(body)});
+        // The save belongs to this record's draft: clear only what was sent and is unchanged since, never another record's draft or later edits.
+        if(draft.body===sent.body)draft.body='';if(draft.parent_id===sent.parent_id)draft.parent_id=null;if(draft.resolves===sent.resolves)draft.resolves=null;
+        status('Comment added');if(cardShows(host,type,id))refreshCommentsCard();}
+      catch(e){const m=e.message||String(e);if(cardShows(host,type,id)&&$('#comment-error'))$('#comment-error').textContent=m;else status('Comment not saved: '+m);}
     };
   }catch(e){if(cardCurrent('commentsTurn',turn,host,type,id))host.innerHTML='';}
 }

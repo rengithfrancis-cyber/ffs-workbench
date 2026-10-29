@@ -1,5 +1,8 @@
 # Independent closure review request — 0.99.52
 
+> **Answered** by [CODEX_REVIEW_09952.md](CODEX_REVIEW_09952.md): R-79 and R-80 closed, R-72 software closure complete; R-81 reported, repaired in 0.99.53;
+> follow-up request [CODEX_REVIEW_REQUEST_09953.md](CODEX_REVIEW_REQUEST_09953.md).
+
 Requested 28 October 2026. Claude implemented this increment as the single implementation owner. Every verification listed is the author's
 own implementation verification. Please review the repairs of R-79 and R-80 from [your closure review of 0.99.51](CODEX_REVIEW_09951.md)
 against the immutable commit, say whether R-72's geometry closure can now complete, and report new findings as R-81 onward.
