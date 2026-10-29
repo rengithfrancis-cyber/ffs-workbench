@@ -6,7 +6,7 @@ the immutable commit and report new findings as R-83 onward.
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.54 | _recorded after the commit_ | R-82 a completed review or issuance save resets only the fields it sent that are unchanged since (shared helpers with the comments card) | [REVIEW_REPAIR_09954_INCREMENT.md](REVIEW_REPAIR_09954_INCREMENT.md) | `docs/evidence/review-repair-09954.json` |
+| 0.99.54 | `5007f03` | R-82 a completed review or issuance save resets only the fields it sent that are unchanged since (shared helpers with the comments card) | [REVIEW_REPAIR_09954_INCREMENT.md](REVIEW_REPAIR_09954_INCREMENT.md) | `docs/evidence/review-repair-09954.json` |
 
 Your two late-edit probes are repeated in `tests/browser/repair-09954.spec.cjs` (without their screenshots), with the checks that the
 fields left as sent are still cleared, and a disposition entered during a pending review save; `constraint-request.json` is read unchanged
@@ -23,5 +23,7 @@ Points that most need an independent eye:
    without losing the refresh the same record needs?
 
 The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the strict suite is rerun on a
-clean archive of the final commit. Author's verification is recorded in the increment note and the frozen manifest. No AWS resource,
+clean archive of the final commit (`5007f03`: 1,227 run, no failures, 9 skipped; the extra skip needs a `.git` directory). Author's
+verification for this commit: Python 1,227 OK on SQLite (8 skipped) and on a disposable PostgreSQL (10 skipped), JavaScript 69, contracts
+passed, browser 252/252 at the first run (`.work/verification/ver120/`, untracked). No AWS resource,
 model, tag or release was created or changed.
