@@ -1,0 +1,29 @@
+{
+  "baseline": 55,
+  "baseline_failures": [],
+  "material_cases": 440,
+  "resolved": 431,
+  "preview_mismatches": [],
+  "api_statuses": [
+    [
+      "/api/toughness-estimation",
+      36,
+      422
+    ],
+    [
+      "/api/charpy-toughness",
+      36,
+      422
+    ],
+    [
+      "/api/toughness-estimation",
+      36000,
+      200
+    ],
+    [
+      "/api/charpy-toughness",
+      36000,
+      200
+    ]
+  ]
+}

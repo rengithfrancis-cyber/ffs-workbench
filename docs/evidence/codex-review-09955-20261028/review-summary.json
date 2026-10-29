@@ -1,0 +1,42 @@
+{
+  "application_commit": "d88a8a4ae11c3e66dac4c737b443ab91387bcf72",
+  "review_request_commit": "a5e8d1072c2fb7b60d6d17f83593ea64007f4fee",
+  "date": "2026-10-28",
+  "closed": [
+    "R-83"
+  ],
+  "new_findings": [
+    {
+      "id": "R-84",
+      "priority": "P3",
+      "category": "test reliability",
+      "title": "Starter journey test waits for detached Next after Run becomes available",
+      "blocks_pe_evaluation_preflight": false
+    }
+  ],
+  "new_application_blockers": [],
+  "python_sqlite": {
+    "run": 1227,
+    "skipped": 8,
+    "exit_code": 0
+  },
+  "python_postgresql": {
+    "run": 1227,
+    "skipped": 10,
+    "exit_code": 0
+  },
+  "javascript_passed": 69,
+  "contracts": "passed",
+  "browser_original": {
+    "startTime": "2026-10-29T03:48:50.979Z",
+    "duration": 909518.061,
+    "expected": 254,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "independent_browser_passed": 23,
+  "unchanged_failed_batch_reruns_passed": 5,
+  "deployed": false,
+  "implementation_modified": false
+}

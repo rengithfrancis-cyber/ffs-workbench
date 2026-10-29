@@ -1,0 +1,122 @@
+[
+  {
+    "type": "before",
+    "callId": "call@26167",
+    "startTime": 515936.715,
+    "title": "Expect \"toBeVisible\"",
+    "class": "Frame",
+    "method": "expect",
+    "params": {
+      "selector": "#journey [data-journey-run] >> internal:or=\"#journey .journey-help [data-step]\" >> nth=0",
+      "expression": "to.be.visible",
+      "expectedValue": {
+        "value": {
+          "v": "undefined"
+        },
+        "handles": []
+      },
+      "isNot": false,
+      "timeout": 10000
+    },
+    "stepId": "expect@203",
+    "pageId": "page@af46ab5d25aefdf2f1341f9df3bb39c7",
+    "beforeSnapshot": "before@call@26167"
+  },
+  {
+    "type": "log",
+    "callId": "call@26167",
+    "time": 515938.007,
+    "message": "Expect \"toBeVisible\" with timeout 10000ms"
+  },
+  {
+    "type": "log",
+    "callId": "call@26167",
+    "time": 515938.01,
+    "message": "waiting for locator('#journey [data-journey-run]').or(locator('#journey .journey-help [data-step]')).first()"
+  },
+  {
+    "type": "log",
+    "callId": "call@26167",
+    "time": 515938.988,
+    "message": "  locator resolved to <button type=\"button\" class=\"button\" data-step=\"residual\">Next: Weld residual stress \u2192</button>"
+  },
+  {
+    "type": "after",
+    "callId": "call@26167",
+    "endTime": 515939.005,
+    "result": {
+      "matches": true,
+      "received": {
+        "s": "visible"
+      }
+    },
+    "afterSnapshot": "after@call@26167"
+  },
+  {
+    "type": "before",
+    "callId": "call@26169",
+    "startTime": 515940.805,
+    "class": "Frame",
+    "method": "queryCount",
+    "params": {
+      "selector": "#journey [data-journey-run]"
+    },
+    "stepId": "pw:api@204",
+    "pageId": "page@af46ab5d25aefdf2f1341f9df3bb39c7",
+    "beforeSnapshot": "before@call@26169"
+  },
+  {
+    "type": "after",
+    "callId": "call@26169",
+    "endTime": 515942.836,
+    "result": {
+      "value": 0
+    },
+    "afterSnapshot": "after@call@26169"
+  },
+  {
+    "type": "before",
+    "callId": "call@26171",
+    "startTime": 515944.461,
+    "class": "Frame",
+    "method": "click",
+    "params": {
+      "selector": "#journey .journey-help [data-step]",
+      "strict": true,
+      "timeout": 0
+    },
+    "stepId": "pw:api@205",
+    "pageId": "page@af46ab5d25aefdf2f1341f9df3bb39c7",
+    "beforeSnapshot": "before@call@26171"
+  },
+  {
+    "type": "log",
+    "callId": "call@26171",
+    "time": 515945.664,
+    "message": "waiting for locator('#journey .journey-help [data-step]')"
+  },
+  {
+    "type": "log",
+    "callId": "call@26171",
+    "time": 515946.545,
+    "message": "  locator resolved to <button type=\"button\" class=\"button\" data-step=\"residual\">Next: Weld residual stress \u2192</button>"
+  },
+  {
+    "type": "log",
+    "callId": "call@26171",
+    "time": 515946.78,
+    "message": "attempting click action"
+  },
+  {
+    "type": "log",
+    "callId": "call@26171",
+    "time": 515946.794,
+    "message": "  waiting for element to be visible, enabled and stable"
+  },
+  {
+    "type": "log",
+    "callId": "call@26171",
+    "time": 515996.939,
+    "message": "element was detached from the DOM, retrying"
+  }
+]

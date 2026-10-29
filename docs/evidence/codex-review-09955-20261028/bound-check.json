@@ -1,0 +1,1402 @@
+[
+  {
+    "sample": "sample-11",
+    "unit": "US",
+    "scale": 0.02,
+    "d1_over_t": 0.1,
+    "radii": [
+      0.402,
+      0.41800000000000004
+    ],
+    "possible_lengths": [
+      2.5258404934861938,
+      2.626371458401067
+    ],
+    "selected_length": 2.626371458401067,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b70.418",
+    "possible_uncapped_toughness": [
+      76.34627238279145,
+      75.78167861229699
+    ],
+    "selected_uncapped_toughness": 75.78167861229699,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "US",
+    "scale": 0.02,
+    "d1_over_t": 0.25,
+    "radii": [
+      0.405,
+      0.41500000000000004
+    ],
+    "possible_lengths": [
+      2.5446900494077327,
+      2.6075219024795286
+    ],
+    "selected_length": 2.6075219024795286,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b70.415",
+    "possible_uncapped_toughness": [
+      76.23829369520826,
+      75.88546097135408
+    ],
+    "selected_uncapped_toughness": 75.88546097135408,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "US",
+    "scale": 0.02,
+    "d1_over_t": 0.4,
+    "radii": [
+      0.40800000000000003,
+      0.41200000000000003
+    ],
+    "possible_lengths": [
+      2.563539605329271,
+      2.5886723465579897
+    ],
+    "selected_length": 2.5886723465579897,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b70.412",
+    "possible_uncapped_toughness": [
+      76.1313102105461,
+      75.99018538601054
+    ],
+    "selected_uncapped_toughness": 75.99018538601054,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "US",
+    "scale": 0.02,
+    "d1_over_t": 0.5,
+    "radii": [
+      0.41000000000000003,
+      0.41000000000000003
+    ],
+    "possible_lengths": [
+      2.5761059759436304,
+      2.5761059759436304
+    ],
+    "selected_length": 2.5761059759436304,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b70.41",
+    "possible_uncapped_toughness": [
+      76.06053266825275,
+      76.06053266825275
+    ],
+    "selected_uncapped_toughness": 76.06053266825275,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "US",
+    "scale": 0.02,
+    "d1_over_t": 0.6,
+    "radii": [
+      0.41200000000000003,
+      0.40800000000000003
+    ],
+    "possible_lengths": [
+      2.5886723465579897,
+      2.563539605329271
+    ],
+    "selected_length": 2.5886723465579897,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b70.412",
+    "possible_uncapped_toughness": [
+      75.99018538601054,
+      76.1313102105461
+    ],
+    "selected_uncapped_toughness": 75.99018538601054,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "US",
+    "scale": 0.02,
+    "d1_over_t": 0.75,
+    "radii": [
+      0.41500000000000004,
+      0.405
+    ],
+    "possible_lengths": [
+      2.6075219024795286,
+      2.5446900494077327
+    ],
+    "selected_length": 2.6075219024795286,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b70.415",
+    "possible_uncapped_toughness": [
+      75.88546097135408,
+      76.23829369520826
+    ],
+    "selected_uncapped_toughness": 75.88546097135408,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "US",
+    "scale": 0.02,
+    "d1_over_t": 0.9,
+    "radii": [
+      0.41800000000000004,
+      0.402
+    ],
+    "possible_lengths": [
+      2.626371458401067,
+      2.5258404934861938
+    ],
+    "selected_length": 2.626371458401067,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b70.418",
+    "possible_uncapped_toughness": [
+      75.78167861229699,
+      76.34627238279145
+    ],
+    "selected_uncapped_toughness": 75.78167861229699,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "SI",
+    "scale": 0.02,
+    "d1_over_t": 0.1,
+    "radii": [
+      10.2108,
+      10.617199999999999
+    ],
+    "possible_lengths": [
+      64.15634853454932,
+      66.70983504338709
+    ],
+    "selected_length": 66.7098350433871,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b710.6172",
+    "possible_uncapped_toughness": [
+      66.47231982182483,
+      66.02107881880579
+    ],
+    "selected_uncapped_toughness": 66.02107881880579,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "SI",
+    "scale": 0.02,
+    "d1_over_t": 0.25,
+    "radii": [
+      10.287,
+      10.540999999999999
+    ],
+    "possible_lengths": [
+      64.63512725495642,
+      66.23105632298001
+    ],
+    "selected_length": 66.23105632298002,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b710.541",
+    "possible_uncapped_toughness": [
+      66.38601987691567,
+      66.10402492668719
+    ],
+    "selected_uncapped_toughness": 66.10402492668719,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "SI",
+    "scale": 0.02,
+    "d1_over_t": 0.4,
+    "radii": [
+      10.3632,
+      10.464799999999999
+    ],
+    "possible_lengths": [
+      65.1139059753635,
+      65.75227760257293
+    ],
+    "selected_length": 65.75227760257293,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b710.4648",
+    "possible_uncapped_toughness": [
+      66.30051532931299,
+      66.18772395487304
+    ],
+    "selected_uncapped_toughness": 66.18772395487304,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "SI",
+    "scale": 0.02,
+    "d1_over_t": 0.5,
+    "radii": [
+      10.414,
+      10.414
+    ],
+    "possible_lengths": [
+      65.43309178896821,
+      65.43309178896821
+    ],
+    "selected_length": 65.43309178896821,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b710.414",
+    "possible_uncapped_toughness": [
+      66.24394770344688,
+      66.24394770344688
+    ],
+    "selected_uncapped_toughness": 66.24394770344688,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "SI",
+    "scale": 0.02,
+    "d1_over_t": 0.6,
+    "radii": [
+      10.4648,
+      10.363199999999999
+    ],
+    "possible_lengths": [
+      65.75227760257293,
+      65.11390597536348
+    ],
+    "selected_length": 65.75227760257293,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b710.4648",
+    "possible_uncapped_toughness": [
+      66.18772395487304,
+      66.30051532931299
+    ],
+    "selected_uncapped_toughness": 66.18772395487304,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "SI",
+    "scale": 0.02,
+    "d1_over_t": 0.75,
+    "radii": [
+      10.541,
+      10.286999999999999
+    ],
+    "possible_lengths": [
+      66.23105632298002,
+      64.6351272549564
+    ],
+    "selected_length": 66.23105632298002,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b710.541",
+    "possible_uncapped_toughness": [
+      66.10402492668719,
+      66.38601987691567
+    ],
+    "selected_uncapped_toughness": 66.10402492668719,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "SI",
+    "scale": 0.02,
+    "d1_over_t": 0.9,
+    "radii": [
+      10.6172,
+      10.210799999999999
+    ],
+    "possible_lengths": [
+      66.7098350433871,
+      64.15634853454931
+    ],
+    "selected_length": 66.7098350433871,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b710.6172",
+    "possible_uncapped_toughness": [
+      66.02107881880579,
+      66.47231982182483
+    ],
+    "selected_uncapped_toughness": 66.02107881880579,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "US",
+    "scale": 1,
+    "d1_over_t": 0.1,
+    "radii": [
+      20.1,
+      20.9
+    ],
+    "possible_lengths": [
+      126.29202467430969,
+      131.31857292005336
+    ],
+    "selected_length": 131.31857292005336,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b720.9",
+    "possible_uncapped_toughness": [
+      70.03324051095707,
+      70.03324051095707
+    ],
+    "selected_uncapped_toughness": 70.03324051095707,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "US",
+    "scale": 1,
+    "d1_over_t": 0.25,
+    "radii": [
+      20.25,
+      20.75
+    ],
+    "possible_lengths": [
+      127.23450247038662,
+      130.37609512397643
+    ],
+    "selected_length": 130.37609512397643,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b720.75",
+    "possible_uncapped_toughness": [
+      70.03324051095707,
+      70.03324051095707
+    ],
+    "selected_uncapped_toughness": 70.03324051095707,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "US",
+    "scale": 1,
+    "d1_over_t": 0.4,
+    "radii": [
+      20.4,
+      20.6
+    ],
+    "possible_lengths": [
+      128.17698026646354,
+      129.4336173278995
+    ],
+    "selected_length": 129.4336173278995,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b720.6",
+    "possible_uncapped_toughness": [
+      70.03324051095707,
+      70.03324051095707
+    ],
+    "selected_uncapped_toughness": 70.03324051095707,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "US",
+    "scale": 1,
+    "d1_over_t": 0.5,
+    "radii": [
+      20.5,
+      20.5
+    ],
+    "possible_lengths": [
+      128.8052987971815,
+      128.8052987971815
+    ],
+    "selected_length": 128.8052987971815,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b720.5",
+    "possible_uncapped_toughness": [
+      70.03324051095707,
+      70.03324051095707
+    ],
+    "selected_uncapped_toughness": 70.03324051095707,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "US",
+    "scale": 1,
+    "d1_over_t": 0.6,
+    "radii": [
+      20.6,
+      20.4
+    ],
+    "possible_lengths": [
+      129.4336173278995,
+      128.17698026646354
+    ],
+    "selected_length": 129.4336173278995,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b720.6",
+    "possible_uncapped_toughness": [
+      70.03324051095707,
+      70.03324051095707
+    ],
+    "selected_uncapped_toughness": 70.03324051095707,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "US",
+    "scale": 1,
+    "d1_over_t": 0.75,
+    "radii": [
+      20.75,
+      20.25
+    ],
+    "possible_lengths": [
+      130.37609512397643,
+      127.23450247038662
+    ],
+    "selected_length": 130.37609512397643,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b720.75",
+    "possible_uncapped_toughness": [
+      70.03324051095707,
+      70.03324051095707
+    ],
+    "selected_uncapped_toughness": 70.03324051095707,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "US",
+    "scale": 1,
+    "d1_over_t": 0.9,
+    "radii": [
+      20.9,
+      20.1
+    ],
+    "possible_lengths": [
+      131.31857292005336,
+      126.29202467430969
+    ],
+    "selected_length": 131.31857292005336,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b720.9",
+    "possible_uncapped_toughness": [
+      70.03324051095707,
+      70.03324051095707
+    ],
+    "selected_uncapped_toughness": 70.03324051095707,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "SI",
+    "scale": 1,
+    "d1_over_t": 0.1,
+    "radii": [
+      510.54,
+      530.86
+    ],
+    "possible_lengths": [
+      3207.817426727466,
+      3335.491752169355
+    ],
+    "selected_length": 3335.491752169355,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b7530.86",
+    "possible_uncapped_toughness": [
+      61.59146919124846,
+      61.59146919124846
+    ],
+    "selected_uncapped_toughness": 61.59146919124846,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "SI",
+    "scale": 1,
+    "d1_over_t": 0.25,
+    "radii": [
+      514.35,
+      527.05
+    ],
+    "possible_lengths": [
+      3231.7563627478203,
+      3311.5528161490006
+    ],
+    "selected_length": 3311.5528161490006,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b7527.05",
+    "possible_uncapped_toughness": [
+      61.59146919124846,
+      61.59146919124846
+    ],
+    "selected_uncapped_toughness": 61.59146919124846,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "SI",
+    "scale": 1,
+    "d1_over_t": 0.4,
+    "radii": [
+      518.16,
+      523.24
+    ],
+    "possible_lengths": [
+      3255.6952987681743,
+      3287.6138801286465
+    ],
+    "selected_length": 3287.6138801286465,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b7523.24",
+    "possible_uncapped_toughness": [
+      61.59146919124846,
+      61.59146919124846
+    ],
+    "selected_uncapped_toughness": 61.59146919124846,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "SI",
+    "scale": 1,
+    "d1_over_t": 0.5,
+    "radii": [
+      520.7,
+      520.6999999999999
+    ],
+    "possible_lengths": [
+      3271.6545894484107,
+      3271.65458944841
+    ],
+    "selected_length": 3271.6545894484107,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b7520.7",
+    "possible_uncapped_toughness": [
+      61.59146919124846,
+      61.59146919124846
+    ],
+    "selected_uncapped_toughness": 61.59146919124846,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "SI",
+    "scale": 1,
+    "d1_over_t": 0.6,
+    "radii": [
+      523.24,
+      518.16
+    ],
+    "possible_lengths": [
+      3287.6138801286465,
+      3255.6952987681743
+    ],
+    "selected_length": 3287.6138801286465,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b7523.24",
+    "possible_uncapped_toughness": [
+      61.59146919124846,
+      61.59146919124846
+    ],
+    "selected_uncapped_toughness": 61.59146919124846,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "SI",
+    "scale": 1,
+    "d1_over_t": 0.75,
+    "radii": [
+      527.05,
+      514.35
+    ],
+    "possible_lengths": [
+      3311.5528161490006,
+      3231.7563627478203
+    ],
+    "selected_length": 3311.5528161490006,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b7527.05",
+    "possible_uncapped_toughness": [
+      61.59146919124846,
+      61.59146919124846
+    ],
+    "selected_uncapped_toughness": 61.59146919124846,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-11",
+    "unit": "SI",
+    "scale": 1,
+    "d1_over_t": 0.9,
+    "radii": [
+      530.86,
+      510.53999999999996
+    ],
+    "possible_lengths": [
+      3335.491752169355,
+      3207.8174267274658
+    ],
+    "selected_length": 3335.491752169355,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b7530.86",
+    "possible_uncapped_toughness": [
+      61.59146919124846,
+      61.59146919124846
+    ],
+    "selected_uncapped_toughness": 61.59146919124846,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "US",
+    "scale": 0.002,
+    "d1_over_t": 0.1,
+    "radii": [
+      0.2402,
+      0.2418
+    ],
+    "possible_lengths": [
+      1.5092211107845366,
+      1.519274207276024
+    ],
+    "selected_length": 1.519274207276024,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b70.2418",
+    "possible_uncapped_toughness": [
+      84.33557608451271,
+      84.22589813487293
+    ],
+    "selected_uncapped_toughness": 84.22589813487293,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "US",
+    "scale": 0.002,
+    "d1_over_t": 0.25,
+    "radii": [
+      0.2405,
+      0.2415
+    ],
+    "possible_lengths": [
+      1.5111060663766904,
+      1.51738925168387
+    ],
+    "selected_length": 1.51738925168387,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b70.2415",
+    "possible_uncapped_toughness": [
+      84.31494202987189,
+      84.2463935271083
+    ],
+    "selected_uncapped_toughness": 84.2463935271083,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "US",
+    "scale": 0.002,
+    "d1_over_t": 0.4,
+    "radii": [
+      0.2408,
+      0.2412
+    ],
+    "possible_lengths": [
+      1.5129910219688443,
+      1.5155042960917162
+    ],
+    "selected_length": 1.5155042960917162,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b70.2412",
+    "possible_uncapped_toughness": [
+      84.29434012385607,
+      84.26692076922195
+    ],
+    "selected_uncapped_toughness": 84.26692076922195,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "US",
+    "scale": 0.002,
+    "d1_over_t": 0.5,
+    "radii": [
+      0.241,
+      0.241
+    ],
+    "possible_lengths": [
+      1.5142476590302802,
+      1.5142476590302802
+    ],
+    "selected_length": 1.5142476590302802,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b70.241",
+    "possible_uncapped_toughness": [
+      84.28062333570985,
+      84.28062333570985
+    ],
+    "selected_uncapped_toughness": 84.28062333570985,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "US",
+    "scale": 0.002,
+    "d1_over_t": 0.6,
+    "radii": [
+      0.2412,
+      0.2408
+    ],
+    "possible_lengths": [
+      1.5155042960917162,
+      1.5129910219688443
+    ],
+    "selected_length": 1.5155042960917162,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b70.2412",
+    "possible_uncapped_toughness": [
+      84.26692076922195,
+      84.29434012385607
+    ],
+    "selected_uncapped_toughness": 84.26692076922195,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "US",
+    "scale": 0.002,
+    "d1_over_t": 0.75,
+    "radii": [
+      0.2415,
+      0.2405
+    ],
+    "possible_lengths": [
+      1.51738925168387,
+      1.5111060663766904
+    ],
+    "selected_length": 1.51738925168387,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b70.2415",
+    "possible_uncapped_toughness": [
+      84.2463935271083,
+      84.31494202987189
+    ],
+    "selected_uncapped_toughness": 84.2463935271083,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "US",
+    "scale": 0.002,
+    "d1_over_t": 0.9,
+    "radii": [
+      0.2418,
+      0.2402
+    ],
+    "possible_lengths": [
+      1.519274207276024,
+      1.5092211107845366
+    ],
+    "selected_length": 1.519274207276024,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b70.2418",
+    "possible_uncapped_toughness": [
+      84.22589813487293,
+      84.33557608451271
+    ],
+    "selected_uncapped_toughness": 84.22589813487293,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "SI",
+    "scale": 0.002,
+    "d1_over_t": 0.1,
+    "radii": [
+      6.1010800000000005,
+      6.141719999999999
+    ],
+    "possible_lengths": [
+      38.334216213927235,
+      38.589564864811
+    ],
+    "selected_length": 38.58956486481101,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b76.14172",
+    "possible_uncapped_toughness": [
+      72.85762126188689,
+      72.76996321358575
+    ],
+    "selected_uncapped_toughness": 72.76996321358575,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "SI",
+    "scale": 0.002,
+    "d1_over_t": 0.25,
+    "radii": [
+      6.1087,
+      6.1341
+    ],
+    "possible_lengths": [
+      38.382094085967935,
+      38.5416869927703
+    ],
+    "selected_length": 38.5416869927703,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b76.1341",
+    "possible_uncapped_toughness": [
+      72.8411298799428,
+      72.78634377219775
+    ],
+    "selected_uncapped_toughness": 72.78634377219775,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "SI",
+    "scale": 0.002,
+    "d1_over_t": 0.4,
+    "radii": [
+      6.11632,
+      6.12648
+    ],
+    "possible_lengths": [
+      38.42997195800864,
+      38.493809120729594
+    ],
+    "selected_length": 38.493809120729594,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b76.12648",
+    "possible_uncapped_toughness": [
+      72.8246641921855,
+      72.80274978622882
+    ],
+    "selected_uncapped_toughness": 72.80274978622882,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "SI",
+    "scale": 0.002,
+    "d1_over_t": 0.5,
+    "radii": [
+      6.1214,
+      6.1213999999999995
+    ],
+    "possible_lengths": [
+      38.46189053936912,
+      38.461890539369115
+    ],
+    "selected_length": 38.46189053936912,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b76.1214",
+    "possible_uncapped_toughness": [
+      72.81370130601005,
+      72.81370130601005
+    ],
+    "selected_uncapped_toughness": 72.81370130601005,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "SI",
+    "scale": 0.002,
+    "d1_over_t": 0.6,
+    "radii": [
+      6.12648,
+      6.11632
+    ],
+    "possible_lengths": [
+      38.493809120729594,
+      38.42997195800864
+    ],
+    "selected_length": 38.493809120729594,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b76.12648",
+    "possible_uncapped_toughness": [
+      72.80274978622882,
+      72.8246641921855
+    ],
+    "selected_uncapped_toughness": 72.80274978622882,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "SI",
+    "scale": 0.002,
+    "d1_over_t": 0.75,
+    "radii": [
+      6.1341,
+      6.1087
+    ],
+    "possible_lengths": [
+      38.5416869927703,
+      38.382094085967935
+    ],
+    "selected_length": 38.5416869927703,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b76.1341",
+    "possible_uncapped_toughness": [
+      72.78634377219775,
+      72.8411298799428
+    ],
+    "selected_uncapped_toughness": 72.78634377219775,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "SI",
+    "scale": 0.002,
+    "d1_over_t": 0.9,
+    "radii": [
+      6.14172,
+      6.10108
+    ],
+    "possible_lengths": [
+      38.58956486481101,
+      38.33421621392723
+    ],
+    "selected_length": 38.58956486481101,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b76.14172",
+    "possible_uncapped_toughness": [
+      72.76996321358575,
+      72.85762126188689
+    ],
+    "selected_uncapped_toughness": 72.76996321358575,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "US",
+    "scale": 1,
+    "d1_over_t": 0.1,
+    "radii": [
+      120.1,
+      120.9
+    ],
+    "possible_lengths": [
+      754.6105553922682,
+      759.637103638012
+    ],
+    "selected_length": 759.637103638012,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b7120.9",
+    "possible_uncapped_toughness": [
+      70.03324051095707,
+      70.03324051095707
+    ],
+    "selected_uncapped_toughness": 70.03324051095707,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "US",
+    "scale": 1,
+    "d1_over_t": 0.25,
+    "radii": [
+      120.25,
+      120.75
+    ],
+    "possible_lengths": [
+      755.5530331883452,
+      758.694625841935
+    ],
+    "selected_length": 758.694625841935,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b7120.75",
+    "possible_uncapped_toughness": [
+      70.03324051095707,
+      70.03324051095707
+    ],
+    "selected_uncapped_toughness": 70.03324051095707,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "US",
+    "scale": 1,
+    "d1_over_t": 0.4,
+    "radii": [
+      120.4,
+      120.6
+    ],
+    "possible_lengths": [
+      756.4955109844223,
+      757.752148045858
+    ],
+    "selected_length": 757.752148045858,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b7120.6",
+    "possible_uncapped_toughness": [
+      70.03324051095707,
+      70.03324051095707
+    ],
+    "selected_uncapped_toughness": 70.03324051095707,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "US",
+    "scale": 1,
+    "d1_over_t": 0.5,
+    "radii": [
+      120.5,
+      120.5
+    ],
+    "possible_lengths": [
+      757.1238295151402,
+      757.1238295151402
+    ],
+    "selected_length": 757.1238295151402,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b7120.5",
+    "possible_uncapped_toughness": [
+      70.03324051095707,
+      70.03324051095707
+    ],
+    "selected_uncapped_toughness": 70.03324051095707,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "US",
+    "scale": 1,
+    "d1_over_t": 0.6,
+    "radii": [
+      120.6,
+      120.4
+    ],
+    "possible_lengths": [
+      757.752148045858,
+      756.4955109844223
+    ],
+    "selected_length": 757.752148045858,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b7120.6",
+    "possible_uncapped_toughness": [
+      70.03324051095707,
+      70.03324051095707
+    ],
+    "selected_uncapped_toughness": 70.03324051095707,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "US",
+    "scale": 1,
+    "d1_over_t": 0.75,
+    "radii": [
+      120.75,
+      120.25
+    ],
+    "possible_lengths": [
+      758.694625841935,
+      755.5530331883452
+    ],
+    "selected_length": 758.694625841935,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b7120.75",
+    "possible_uncapped_toughness": [
+      70.03324051095707,
+      70.03324051095707
+    ],
+    "selected_uncapped_toughness": 70.03324051095707,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "US",
+    "scale": 1,
+    "d1_over_t": 0.9,
+    "radii": [
+      120.9,
+      120.1
+    ],
+    "possible_lengths": [
+      759.637103638012,
+      754.6105553922682
+    ],
+    "selected_length": 759.637103638012,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b7120.9",
+    "possible_uncapped_toughness": [
+      70.03324051095707,
+      70.03324051095707
+    ],
+    "selected_uncapped_toughness": 70.03324051095707,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "SI",
+    "scale": 1,
+    "d1_over_t": 0.1,
+    "radii": [
+      3050.54,
+      3070.86
+    ],
+    "possible_lengths": [
+      19167.108106963613,
+      19294.782432405504
+    ],
+    "selected_length": 19294.782432405504,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b73070.86",
+    "possible_uncapped_toughness": [
+      61.59146919124846,
+      61.59146919124846
+    ],
+    "selected_uncapped_toughness": 61.59146919124846,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "SI",
+    "scale": 1,
+    "d1_over_t": 0.25,
+    "radii": [
+      3054.35,
+      3067.05
+    ],
+    "possible_lengths": [
+      19191.04704298397,
+      19270.84349638515
+    ],
+    "selected_length": 19270.84349638515,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b73067.05",
+    "possible_uncapped_toughness": [
+      61.59146919124846,
+      61.59146919124846
+    ],
+    "selected_uncapped_toughness": 61.59146919124846,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "SI",
+    "scale": 1,
+    "d1_over_t": 0.4,
+    "radii": [
+      3058.16,
+      3063.2400000000002
+    ],
+    "possible_lengths": [
+      19214.985979004323,
+      19246.904560364797
+    ],
+    "selected_length": 19246.904560364794,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b73063.24",
+    "possible_uncapped_toughness": [
+      61.59146919124846,
+      61.59146919124846
+    ],
+    "selected_uncapped_toughness": 61.59146919124846,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "SI",
+    "scale": 1,
+    "d1_over_t": 0.5,
+    "radii": [
+      3060.7,
+      3060.7000000000003
+    ],
+    "possible_lengths": [
+      19230.94526968456,
+      19230.945269684562
+    ],
+    "selected_length": 19230.94526968456,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b73060.7",
+    "possible_uncapped_toughness": [
+      61.59146919124846,
+      61.59146919124846
+    ],
+    "selected_uncapped_toughness": 61.59146919124846,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "SI",
+    "scale": 1,
+    "d1_over_t": 0.6,
+    "radii": [
+      3063.24,
+      3058.1600000000003
+    ],
+    "possible_lengths": [
+      19246.904560364794,
+      19214.985979004327
+    ],
+    "selected_length": 19246.904560364794,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b73063.24",
+    "possible_uncapped_toughness": [
+      61.59146919124846,
+      61.59146919124846
+    ],
+    "selected_uncapped_toughness": 61.59146919124846,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "SI",
+    "scale": 1,
+    "d1_over_t": 0.75,
+    "radii": [
+      3067.05,
+      3054.35
+    ],
+    "possible_lengths": [
+      19270.84349638515,
+      19191.04704298397
+    ],
+    "selected_length": 19270.84349638515,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b73067.05",
+    "possible_uncapped_toughness": [
+      61.59146919124846,
+      61.59146919124846
+    ],
+    "selected_uncapped_toughness": 61.59146919124846,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  },
+  {
+    "sample": "sample-42",
+    "unit": "SI",
+    "scale": 1,
+    "d1_over_t": 0.9,
+    "radii": [
+      3070.86,
+      3050.54
+    ],
+    "possible_lengths": [
+      19294.782432405504,
+      19167.108106963613
+    ],
+    "selected_length": 19294.782432405504,
+    "literal": false,
+    "basis": "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b73070.86",
+    "possible_uncapped_toughness": [
+      61.59146919124846,
+      61.59146919124846
+    ],
+    "selected_uncapped_toughness": 61.59146919124846,
+    "inside_wall": true,
+    "lower_or_equal_toughness": true,
+    "selects_longer_length": true
+  }
+]

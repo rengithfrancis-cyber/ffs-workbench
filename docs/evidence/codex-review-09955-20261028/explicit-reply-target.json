@@ -1,0 +1,134 @@
+{
+  "root": "edba8967-92bf-4718-8c08-50b5719ba105",
+  "second": {
+    "id": "c7119197-0b2d-4fa7-85cc-cf32a86c4977",
+    "record_type": "assessment",
+    "record_id": "f93f8658-ce04-4d40-beac-dfb8dad9a86a",
+    "sequence": 3,
+    "created_at": "2026-10-29T03:50:26.906013+00:00",
+    "body": "Second reply typed while saving",
+    "author_name": "Reviewer",
+    "author_role": "reviewer",
+    "anchor_step": null,
+    "anchor_label": null,
+    "parent_id": "edba8967-92bf-4718-8c08-50b5719ba105",
+    "resolves": null,
+    "comment_version": "1.0.0"
+  },
+  "stored": {
+    "record_type": "assessment",
+    "record_id": "f93f8658-ce04-4d40-beac-dfb8dad9a86a",
+    "comments": [
+      {
+        "id": "edba8967-92bf-4718-8c08-50b5719ba105",
+        "record_type": "assessment",
+        "record_id": "f93f8658-ce04-4d40-beac-dfb8dad9a86a",
+        "sequence": 1,
+        "created_at": "2026-10-29T03:50:26.322778+00:00",
+        "body": "Root thread",
+        "author_name": "Reviewer",
+        "author_role": "reviewer",
+        "anchor_step": null,
+        "anchor_label": null,
+        "parent_id": null,
+        "resolves": null,
+        "comment_version": "1.0.0"
+      },
+      {
+        "id": "2d64fbce-882f-404d-9ea8-e7b8663d91e2",
+        "record_type": "assessment",
+        "record_id": "f93f8658-ce04-4d40-beac-dfb8dad9a86a",
+        "sequence": 2,
+        "created_at": "2026-10-29T03:50:26.604791+00:00",
+        "body": "First reply",
+        "author_name": "Reviewer",
+        "author_role": "reviewer",
+        "anchor_step": null,
+        "anchor_label": null,
+        "parent_id": "edba8967-92bf-4718-8c08-50b5719ba105",
+        "resolves": null,
+        "comment_version": "1.0.0"
+      },
+      {
+        "id": "c7119197-0b2d-4fa7-85cc-cf32a86c4977",
+        "record_type": "assessment",
+        "record_id": "f93f8658-ce04-4d40-beac-dfb8dad9a86a",
+        "sequence": 3,
+        "created_at": "2026-10-29T03:50:26.906013+00:00",
+        "body": "Second reply typed while saving",
+        "author_name": "Reviewer",
+        "author_role": "reviewer",
+        "anchor_step": null,
+        "anchor_label": null,
+        "parent_id": "edba8967-92bf-4718-8c08-50b5719ba105",
+        "resolves": null,
+        "comment_version": "1.0.0"
+      }
+    ],
+    "threads": [
+      {
+        "id": "edba8967-92bf-4718-8c08-50b5719ba105",
+        "record_type": "assessment",
+        "record_id": "f93f8658-ce04-4d40-beac-dfb8dad9a86a",
+        "sequence": 1,
+        "created_at": "2026-10-29T03:50:26.322778+00:00",
+        "body": "Root thread",
+        "author_name": "Reviewer",
+        "author_role": "reviewer",
+        "anchor_step": null,
+        "anchor_label": null,
+        "parent_id": null,
+        "resolves": null,
+        "comment_version": "1.0.0",
+        "replies": [
+          {
+            "id": "2d64fbce-882f-404d-9ea8-e7b8663d91e2",
+            "record_type": "assessment",
+            "record_id": "f93f8658-ce04-4d40-beac-dfb8dad9a86a",
+            "sequence": 2,
+            "created_at": "2026-10-29T03:50:26.604791+00:00",
+            "body": "First reply",
+            "author_name": "Reviewer",
+            "author_role": "reviewer",
+            "anchor_step": null,
+            "anchor_label": null,
+            "parent_id": "edba8967-92bf-4718-8c08-50b5719ba105",
+            "resolves": null,
+            "comment_version": "1.0.0",
+            "replies": [],
+            "resolved_by": null
+          },
+          {
+            "id": "c7119197-0b2d-4fa7-85cc-cf32a86c4977",
+            "record_type": "assessment",
+            "record_id": "f93f8658-ce04-4d40-beac-dfb8dad9a86a",
+            "sequence": 3,
+            "created_at": "2026-10-29T03:50:26.906013+00:00",
+            "body": "Second reply typed while saving",
+            "author_name": "Reviewer",
+            "author_role": "reviewer",
+            "anchor_step": null,
+            "anchor_label": null,
+            "parent_id": "edba8967-92bf-4718-8c08-50b5719ba105",
+            "resolves": null,
+            "comment_version": "1.0.0",
+            "replies": [],
+            "resolved_by": null
+          }
+        ],
+        "resolved_by": null
+      }
+    ],
+    "summary": {
+      "count": 3,
+      "threads": 1,
+      "open": 1
+    },
+    "roles": [
+      "author",
+      "reviewer",
+      "approver",
+      "other"
+    ]
+  }
+}

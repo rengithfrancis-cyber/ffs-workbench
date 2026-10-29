@@ -1,0 +1,74 @@
+{
+  "A": "0c551caa-3be5-4642-a519-acc872ce66d2",
+  "B": "7d6251af-d4dd-48be-a37e-fede0c2f858b",
+  "before": "Unsaved material review for B",
+  "after": "Unsaved material review for B",
+  "persistedA": {
+    "record_type": "assessment",
+    "record_id": "0c551caa-3be5-4642-a519-acc872ce66d2",
+    "comments": [
+      {
+        "id": "c9b59a01-388e-4ac6-9df0-bdf47a02d6ba",
+        "record_type": "assessment",
+        "record_id": "0c551caa-3be5-4642-a519-acc872ce66d2",
+        "sequence": 1,
+        "created_at": "2026-10-29T03:50:32.904494+00:00",
+        "body": "Saved comment on A",
+        "author_name": "Reviewer A",
+        "author_role": "reviewer",
+        "anchor_step": null,
+        "anchor_label": null,
+        "parent_id": null,
+        "resolves": null,
+        "comment_version": "1.0.0"
+      }
+    ],
+    "threads": [
+      {
+        "id": "c9b59a01-388e-4ac6-9df0-bdf47a02d6ba",
+        "record_type": "assessment",
+        "record_id": "0c551caa-3be5-4642-a519-acc872ce66d2",
+        "sequence": 1,
+        "created_at": "2026-10-29T03:50:32.904494+00:00",
+        "body": "Saved comment on A",
+        "author_name": "Reviewer A",
+        "author_role": "reviewer",
+        "anchor_step": null,
+        "anchor_label": null,
+        "parent_id": null,
+        "resolves": null,
+        "comment_version": "1.0.0",
+        "replies": [],
+        "resolved_by": null
+      }
+    ],
+    "summary": {
+      "count": 1,
+      "threads": 1,
+      "open": 1
+    },
+    "roles": [
+      "author",
+      "reviewer",
+      "approver",
+      "other"
+    ]
+  },
+  "persistedB": {
+    "record_type": "assessment",
+    "record_id": "7d6251af-d4dd-48be-a37e-fede0c2f858b",
+    "comments": [],
+    "threads": [],
+    "summary": {
+      "count": 0,
+      "threads": 0,
+      "open": 0
+    },
+    "roles": [
+      "author",
+      "reviewer",
+      "approver",
+      "other"
+    ]
+  }
+}

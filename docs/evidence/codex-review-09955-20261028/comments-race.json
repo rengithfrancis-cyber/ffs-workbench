@@ -1,0 +1,88 @@
+{
+  "before": "Comments\n1 OPEN OF 1\nGeneral · Reviewer (reviewer) · 2026-10-29 03:49 UTC · open\n\nCheck the material basis\n\n↳ Author (author), 2026-10-29 03:49 UTC: Basis checked and confirmed\n\nReply\nResolve\nNEW COMMENT\nAnchor STEP (1–12, optional)\nGeneral\nSTEP 1\nSTEP 2\nSTEP 3\nSTEP 4\nSTEP 5\nSTEP 6\nSTEP 7\nSTEP 8\nSTEP 9\nSTEP 10\nSTEP 11\nSTEP 12\nSection (optional)\nName\nRole\nauthor\nreviewer\napprover\nother\nComment\nAdd comment",
+  "after": "Comments\n1 OPEN OF 1\nGeneral · Reviewer (reviewer) · 2026-10-29 03:49 UTC · open\n\nCheck the material basis\n\n↳ Author (author), 2026-10-29 03:49 UTC: Basis checked and confirmed\n\nReply\nResolve\nNEW COMMENT\nAnchor STEP (1–12, optional)\nGeneral\nSTEP 1\nSTEP 2\nSTEP 3\nSTEP 4\nSTEP 5\nSTEP 6\nSTEP 7\nSTEP 8\nSTEP 9\nSTEP 10\nSTEP 11\nSTEP 12\nSection (optional)\nName\nRole\nauthor\nreviewer\napprover\nother\nComment\nAdd comment",
+  "persisted": {
+    "record_type": "assessment",
+    "record_id": "a0efea0d-8ff7-43bd-a259-d192f1cf9912",
+    "comments": [
+      {
+        "id": "4fccb7ab-2f2e-4af0-b456-5461568e9300",
+        "record_type": "assessment",
+        "record_id": "a0efea0d-8ff7-43bd-a259-d192f1cf9912",
+        "sequence": 1,
+        "created_at": "2026-10-29T03:49:58.696985+00:00",
+        "body": "Check the material basis",
+        "author_name": "Reviewer",
+        "author_role": "reviewer",
+        "anchor_step": null,
+        "anchor_label": null,
+        "parent_id": null,
+        "resolves": null,
+        "comment_version": "1.0.0"
+      },
+      {
+        "id": "f8022926-86b1-4dbd-b2ab-65307eadce88",
+        "record_type": "assessment",
+        "record_id": "a0efea0d-8ff7-43bd-a259-d192f1cf9912",
+        "sequence": 2,
+        "created_at": "2026-10-29T03:49:58.892481+00:00",
+        "body": "Basis checked and confirmed",
+        "author_name": "Author",
+        "author_role": "author",
+        "anchor_step": null,
+        "anchor_label": null,
+        "parent_id": "4fccb7ab-2f2e-4af0-b456-5461568e9300",
+        "resolves": null,
+        "comment_version": "1.0.0"
+      }
+    ],
+    "threads": [
+      {
+        "id": "4fccb7ab-2f2e-4af0-b456-5461568e9300",
+        "record_type": "assessment",
+        "record_id": "a0efea0d-8ff7-43bd-a259-d192f1cf9912",
+        "sequence": 1,
+        "created_at": "2026-10-29T03:49:58.696985+00:00",
+        "body": "Check the material basis",
+        "author_name": "Reviewer",
+        "author_role": "reviewer",
+        "anchor_step": null,
+        "anchor_label": null,
+        "parent_id": null,
+        "resolves": null,
+        "comment_version": "1.0.0",
+        "replies": [
+          {
+            "id": "f8022926-86b1-4dbd-b2ab-65307eadce88",
+            "record_type": "assessment",
+            "record_id": "a0efea0d-8ff7-43bd-a259-d192f1cf9912",
+            "sequence": 2,
+            "created_at": "2026-10-29T03:49:58.892481+00:00",
+            "body": "Basis checked and confirmed",
+            "author_name": "Author",
+            "author_role": "author",
+            "anchor_step": null,
+            "anchor_label": null,
+            "parent_id": "4fccb7ab-2f2e-4af0-b456-5461568e9300",
+            "resolves": null,
+            "comment_version": "1.0.0",
+            "replies": [],
+            "resolved_by": null
+          }
+        ],
+        "resolved_by": null
+      }
+    ],
+    "summary": {
+      "count": 2,
+      "threads": 1,
+      "open": 1
+    },
+    "roles": [
+      "author",
+      "reviewer",
+      "approver",
+      "other"
+    ]
+  }
+}

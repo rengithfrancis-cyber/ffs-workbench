@@ -1,0 +1,10 @@
+
+Running 5 tests using 1 worker
+
+  ✓  1 tests/browser/samples.spec.cjs:9:3 › sample projects 37–42 are completed from a blank start and match their samples (7.6s)
+  ✓  2 tests/browser/samples.spec.cjs:9:3 › sample projects 37–42 are completed from a blank start and match their samples (7.5s)
+  ✓  3 tests/browser/samples.spec.cjs:9:3 › sample projects 37–42 are completed from a blank start and match their samples (7.4s)
+  ✓  4 tests/browser/samples.spec.cjs:9:3 › sample projects 37–42 are completed from a blank start and match their samples (7.3s)
+  ✓  5 tests/browser/samples.spec.cjs:9:3 › sample projects 37–42 are completed from a blank start and match their samples (7.8s)
+
+  5 passed (39.8s)

@@ -1,0 +1,28 @@
+
+Running 23 tests using 1 worker
+
+  ✓   1 tests/browser/codex-card-matrix-09953.spec.cjs:39:2 › comments: successful held save A leaves B draft and errors untouched (2.1s)
+  ✓   2 tests/browser/codex-card-matrix-09953.spec.cjs:39:2 › comments: failed held save A leaves B draft and errors untouched (1.8s)
+  ✓   3 tests/browser/codex-card-matrix-09953.spec.cjs:39:2 › reviews: successful held save A leaves B draft and errors untouched (1.9s)
+  ✓   4 tests/browser/codex-card-matrix-09953.spec.cjs:39:2 › reviews: failed held save A leaves B draft and errors untouched (1.7s)
+  ✓   5 tests/browser/codex-card-matrix-09953.spec.cjs:39:2 › issuances: successful held save A leaves B draft and errors untouched (2.5s)
+  ✓   6 tests/browser/codex-card-matrix-09953.spec.cjs:39:2 › issuances: failed held save A leaves B draft and errors untouched (1.7s)
+  ✓   7 tests/browser/codex-comments-race-09951.spec.cjs:4:1 › a delayed pre-reply comments response must not erase the displayed saved reply (2.7s)
+  ✓   8 tests/browser/codex-completion-09954.spec.cjs:37:1 › all mutable review fields and the whole disposition set survive later edits (1.7s)
+  ✓   9 tests/browser/codex-completion-09954.spec.cjs:51:1 › all issuance fields including supersession reason survive later edits (3.4s)
+  ✓  10 tests/browser/codex-completion-09954.spec.cjs:63:1 › review completion rechecks its card after the awaited workspace refresh (1.6s)
+  ✓  11 tests/browser/codex-completion-09954.spec.cjs:74:1 › a second reply typed during a pending reply save keeps its thread target (2.0s)
+  ✓  12 tests/browser/codex-composition-09955.spec.cjs:51:33 › composition edge: same Reply without new text (2.0s)
+  ✓  13 tests/browser/codex-composition-09955.spec.cjs:51:33 › composition edge: switch thread without new text (2.1s)
+  ✓  14 tests/browser/codex-composition-09955.spec.cjs:51:33 › composition edge: switch thread with new text (2.0s)
+  ✓  15 tests/browser/codex-composition-09955.spec.cjs:51:33 › composition edge: choose Resolve then type during earlier reply save (2.4s)
+  ✓  16 tests/browser/codex-composition-09955.spec.cjs:51:33 › composition edge: cancel then compose a root comment (2.2s)
+  ✓  17 tests/browser/codex-composition-09955.spec.cjs:51:33 › composition edge: cancel and reselect the same thread without text (2.3s)
+  ✓  18 tests/browser/codex-composition-09955.spec.cjs:51:33 › composition edge: Resolve then Reply chooses the latest action (2.0s)
+  ✓  19 tests/browser/codex-composition-09955.spec.cjs:51:33 › composition edge: switch to another Resolve target (2.0s)
+  ✓  20 tests/browser/codex-explicit-reply-09954.spec.cjs:37:1 › R-83: explicitly choosing Reply again while its prior save is pending keeps that target (2.2s)
+  ✓  21 tests/browser/codex-late-edits-09953.spec.cjs:33:1 › R-82: review notes edited while a same-record save is pending survive completion (1.7s)
+  ✓  22 tests/browser/codex-late-edits-09953.spec.cjs:50:1 › R-82: issuance text edited while a same-record save is pending survives completion (2.5s)
+  ✓  23 tests/browser/codex-write-race-09952.spec.cjs:5:1 › late comment POST for record A must not clear the draft on record B (2.1s)
+
+  23 passed (49.7s)
