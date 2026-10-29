@@ -210,8 +210,9 @@ check correct) and reported R-83, adjacent to the shared reset rule. Repaired in
 
 [Codex's review](CODEX_REVIEW_09955.md) of `d88a8a4` closed R-83 (23/23 independent race probes), answered the three review questions and
 cleared 0.99.55 for a fresh PE-evaluation deployment preflight. One P3 test-maintenance finding, R-84, repaired in
-[0.99.56](REVIEW_REPAIR_09956_INCREMENT.md); independent closure review pending.
+[0.99.56](REVIEW_REPAIR_09956_INCREMENT.md); closure review answered ([CODEX_REVIEW_09956.md](CODEX_REVIEW_09956.md): R-84 closed, no new
+findings, 0.99.56 cleared for a fresh PE-evaluation deployment preflight with the 0.99.55 kit still valid).
 
 | ID | Pri | Issue (short) | Status | Increment / evidence |
 |---|---|---|---|---|
-| R-84 | P3 | The sample walk-through test waited for a detached Next control after a re-render had taken the page to Run (one four-minute timeout in Codex's full run; 5/5 isolated reruns passed) | **Fixed** | 0.99.56: the Next click is bounded and a failure re-evaluates the available action on the next pass; test only, no application change |
+| R-84 | P3 | The sample walk-through test waited for a detached Next control after a re-render had taken the page to Run (one four-minute timeout in Codex's full run; 5/5 isolated reruns passed) | **Closed (Codex)** | 0.99.56: the Next click is bounded and a failure re-evaluates the available action on the next pass; test only, no application change. Codex's fault injection: the old walker stalls, the repaired one recovers, a permanently blocked walk still fails its verdict |
