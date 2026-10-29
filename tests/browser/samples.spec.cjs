@@ -26,7 +26,10 @@ for(const [n,group] of groups.entries()){
         const runButton=page.locator('#journey [data-journey-run]'),nextStep=page.locator('#journey .journey-help [data-step]');
         await expect(runButton.or(nextStep).first()).toBeVisible();
         if(await runButton.count()){await runButton.click();break;}
-        await nextStep.click();await busy(page);
+        // 0.99.56 (Codex R-84): the journey can re-render between the count and the click (a late render of the previous step's effect
+        // took the page to Run while the test waited on a detached Next). A bounded click that fails re-evaluates the available action
+        // on the next pass instead of spending the test's whole budget on a control that no longer exists.
+        await nextStep.click({timeout:10000}).catch(()=>{});await busy(page);
       }
       await busy(page);
       await expect(page.locator('#sample-verdict'),s.name).toContainText('Your result matches the sample');

@@ -199,9 +199,19 @@ and reported R-82, adjacent to it. Repaired in [0.99.54](REVIEW_REPAIR_09954_INC
 ## Codex's closure review of 0.99.54 (28 October 2026)
 
 [Codex's review](CODEX_REVIEW_09954.md) of `5007f03` closed R-82 (field lists complete, whole-object dispositions acceptable, the second card
-check correct) and reported R-83, adjacent to the shared reset rule. Repaired in [0.99.55](REVIEW_REPAIR_09955_INCREMENT.md); independent
-closure review pending.
+check correct) and reported R-83, adjacent to the shared reset rule. Repaired in [0.99.55](REVIEW_REPAIR_09955_INCREMENT.md); closure review answered
+([CODEX_REVIEW_09955.md](CODEX_REVIEW_09955.md)).
 
 | ID | Pri | Issue (short) | Status | Increment / evidence |
 |---|---|---|---|---|
-| R-83 | P2 | A completed reply save cleared the thread target of a reply composed while it was pending, which was then saved as a new thread | **Fixed** | 0.99.55: text and thread target are one composition; the target is cleared only when the text is unchanged and no Reply/Resolve/cancel was chosen since (`targetTurn`) |
+| R-83 | P2 | A completed reply save cleared the thread target of a reply composed while it was pending, which was then saved as a new thread | **Closed (Codex)** | 0.99.55: text and thread target are one composition; the target is cleared only when the text is unchanged and no Reply/Resolve/cancel was chosen since (`targetTurn`) |
+
+## Codex's closure review of 0.99.55 (28 October 2026)
+
+[Codex's review](CODEX_REVIEW_09955.md) of `d88a8a4` closed R-83 (23/23 independent race probes), answered the three review questions and
+cleared 0.99.55 for a fresh PE-evaluation deployment preflight. One P3 test-maintenance finding, R-84, repaired in
+[0.99.56](REVIEW_REPAIR_09956_INCREMENT.md); independent closure review pending.
+
+| ID | Pri | Issue (short) | Status | Increment / evidence |
+|---|---|---|---|---|
+| R-84 | P3 | The sample walk-through test waited for a detached Next control after a re-render had taken the page to Run (one four-minute timeout in Codex's full run; 5/5 isolated reruns passed) | **Fixed** | 0.99.56: the Next click is bounded and a failure re-evaluates the available action on the next pass; test only, no application change |
