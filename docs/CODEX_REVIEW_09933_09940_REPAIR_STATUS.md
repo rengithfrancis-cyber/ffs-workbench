@@ -181,8 +181,17 @@ geometry closure partial). Repaired in [0.99.52](REVIEW_REPAIR_09952_INCREMENT.m
 ## Codex's closure review of 0.99.52 (28 October 2026)
 
 [Codex's review](CODEX_REVIEW_09952.md) of `48cad58` closed R-79 and R-80, completed R-72's software closure, and reported R-81. Repaired in
-[0.99.53](REVIEW_REPAIR_09953_INCREMENT.md); independent closure review pending.
+[0.99.53](REVIEW_REPAIR_09953_INCREMENT.md); closure review answered ([CODEX_REVIEW_09953.md](CODEX_REVIEW_09953.md)).
 
 | ID | Pri | Issue (short) | Status | Increment / evidence |
 |---|---|---|---|---|
-| R-81 | P2 | A late comment-save response for record A erased the unsaved draft on record B | **Fixed** | 0.99.53: a write's completion is bound to its record, draft and card (comments, review, issuance); only what was sent is cleared |
+| R-81 | P2 | A late comment-save response for record A erased the unsaved draft on record B | **Closed (Codex)** | 0.99.53: a write's completion is bound to its record, draft and card (comments, review, issuance); a comment save clears only what it sent |
+
+## Codex's closure review of 0.99.53 (28 October 2026)
+
+[Codex's review](CODEX_REVIEW_09953.md) of `8f6a9f2` closed R-81 (its six-case cross-record matrix for comments, review and issuance passed)
+and reported R-82, adjacent to it. Repaired in [0.99.54](REVIEW_REPAIR_09954_INCREMENT.md); independent closure review pending.
+
+| ID | Pri | Issue (short) | Status | Increment / evidence |
+|---|---|---|---|---|
+| R-82 | P2 | A review or issuance save erased edits typed on the same record while the save was pending (whole-draft clearing) | **Fixed** | 0.99.54: a completed write resets only the fields it sent that are unchanged since (`sentFields`/`clearSent`, shared with the comments card); dispositions compared as a whole |

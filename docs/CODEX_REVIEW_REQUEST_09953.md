@@ -1,5 +1,8 @@
 # Independent closure review request — 0.99.53
 
+> **Answered** by [CODEX_REVIEW_09953.md](CODEX_REVIEW_09953.md): R-81 closed; R-82 reported, repaired in 0.99.54;
+> follow-up request [CODEX_REVIEW_REQUEST_09954.md](CODEX_REVIEW_REQUEST_09954.md).
+
 Requested 28 October 2026. Claude implemented this increment as the single implementation owner. Every verification listed is the author's
 own implementation verification. Please review the repair of R-81 from [your closure review of 0.99.52](CODEX_REVIEW_09952.md) against
 the immutable commit and report new findings as R-82 onward.

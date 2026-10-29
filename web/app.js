@@ -1724,7 +1724,7 @@ async function refreshReviewCard() {
   try{
     const r=await api(`/api/reviews/${type}/${id}`);
     if(!cardCurrent('reviewTurn',turn,host,type,id))return;                                     // 0.99.52 (R-79): superseded or for another record
-    const cur=r.current,flags=r.open_flags||[],draft=state.reviewDraft&&state.reviewDraft.id===id?state.reviewDraft:{id,state:'reviewed',reviewer_name:'',reviewer_role:'reviewer',notes:'',dispositions:{}};
+    const cur=r.current,flags=r.open_flags||[],draft=state.reviewDraft&&state.reviewDraft.id===id?state.reviewDraft:freshReviewDraft(id);
     state.reviewDraft=draft;
     const history=(r.history||[]).slice().reverse().map(h=>`<li><b>${esc(REVIEW_STATE_LABEL[h.state]||h.state)}</b> · ${esc(h.reviewer_name)} (${esc(h.reviewer_role)}) · ${esc(String(h.created_at).slice(0,19).replace('T',' '))} UTC${h.notes?`<br>${esc(h.notes)}`:''}${(h.dispositions||[]).length?`<br><small>${h.dispositions.map(d=>`${esc(d.code)}: ${esc(d.disposition.replaceAll('_',' '))}${d.note?` — ${esc(d.note)}`:''}`).join('; ')}</small>`:''}</li>`).join('');
     const ind=r.independence||{};
@@ -1750,9 +1750,10 @@ async function refreshReviewCard() {
     $('#review-submit').onclick=async()=>{
       const dispositions=Object.entries(draft.dispositions).filter(([,d])=>d.disposition).map(([code,d])=>({code,disposition:d.disposition,note:d.note||''}));
       cardTurn('reviewTurn');                                                                      // a write invalidates every pending read
+      const sent=sentFields(draft,['state','reviewer_name','reviewer_role','notes','dispositions']); // 0.99.54 (R-82): what this write carried
       try{await api(`/api/reviews/${type}/${id}`,{method:'POST',body:JSON.stringify({state:draft.state,reviewer_name:draft.reviewer_name,reviewer_role:draft.reviewer_role,notes:draft.notes,dispositions})});
-        if(state.reviewDraft===draft)state.reviewDraft=null;                                      // 0.99.53 (R-81): never another record's draft
-        status('Review recorded');if(cardShows(host,type,id)){if(type==='assessment')await refreshWorkspace();refreshReviewCard();}}
+        clearSent(draft,sent,freshReviewDraft(id));                                              // only what was sent and is unchanged since; never another record's draft
+        status('Review recorded');if(cardShows(host,type,id)){if(type==='assessment')await refreshWorkspace();if(cardShows(host,type,id))refreshReviewCard();}}
       catch(e){const m=e.message||String(e);if(cardShows(host,type,id)&&$('#review-error'))$('#review-error').textContent=m;else status('Review not recorded: '+m);}
     };
   }catch(e){if(cardCurrent('reviewTurn',turn,host,type,id))host.innerHTML='';}
@@ -1766,7 +1767,7 @@ async function refreshIssuanceBlock(){
     const rows=(r.issuances||[]).slice().reverse();
     const list=rows.length?`<ul class="review-history" id="issuance-list">${rows.map(i=>`<li><b>${i.superseded_by?'SUPERSEDED':'ISSUED'} ${esc(i.id.slice(0,8).toUpperCase())}</b> · ${esc(i.conclusion_title)} · ${esc(i.issuer_name)} (${esc(i.issuer_role)}) · ${esc(String(i.created_at).slice(0,19).replace('T',' '))} UTC${i.firm_reference?` · ref ${esc(i.firm_reference)}`:''}${i.supersedes?`<br><small>supersedes ${esc(i.supersedes.slice(0,8).toUpperCase())}: ${esc(i.supersede_reason||'')}</small>`:''}<br><small>HTML SHA-256 ${esc(i.html_sha256.slice(0,16))}… ${i.pdf_sha256?`· PDF ${esc(i.pdf_sha256.slice(0,16))}…`:'· no PDF at issuance'}</small><br><a href="/api/issued/${encodeURIComponent(i.id)}/package.html" target="_blank" rel="noopener">Issued package ↗</a>${i.pdf_sha256?` · <a href="/api/issued/${encodeURIComponent(i.id)}/package.pdf" target="_blank" rel="noopener">PDF ↓</a>`:''}</li>`).join('')}</ul>`:'';
     const rend=r.rendition?`<p class="plain-note" id="issuance-rendition">${r.rendition.identical?'A re-render of the issued package today is byte-identical to the issued bytes (prints of the record are RENDITIONS of it).':'A re-render of the issued package today differs from the issued bytes (template, policy revision or data changed); the issued bytes are unchanged.'}</p>`:'';
-    const draft=state.issuanceDraft&&state.issuanceDraft.id===id?state.issuanceDraft:{id,conclusion:'fit_with_conditions',conclusion_text:'',firm_reference:'',issuer_name:'',supersede_reason:''};
+    const draft=state.issuanceDraft&&state.issuanceDraft.id===id?state.issuanceDraft:freshIssuanceDraft(id);
     state.issuanceDraft=draft;const current=r.current;const actor=state.session&&state.session.user;
     const form=accepted?`<h3 class="section-title">${current?'Issue again (supersedes the current package)':'Issue the package'}</h3><div class="field-grid">
       <div><label for="issuance-conclusion">Engineer's conclusion</label><select id="issuance-conclusion">${(r.conclusions||[]).map(c=>`<option value="${esc(c.code)}" ${draft.conclusion===c.code?'selected':''}>${esc(c.title)}</option>`).join('')}</select></div>
@@ -1786,8 +1787,9 @@ async function refreshIssuanceBlock(){
     if($('#issuance-submit'))$('#issuance-submit').onclick=async()=>{
       const body={conclusion:draft.conclusion,conclusion_text:draft.conclusion_text,firm_reference:draft.firm_reference,...(actor?{}:{issuer_name:draft.issuer_name}),...(current?{supersedes:current.id,supersede_reason:draft.supersede_reason}:{})};
       cardTurn('issuanceTurn');                                                                    // a write invalidates every pending read
+      const sent=sentFields(draft,['conclusion','conclusion_text','firm_reference','issuer_name','supersede_reason']); // 0.99.54 (R-82)
       try{await api(`/api/issuances/${type}/${id}`,{method:'POST',body:JSON.stringify(body)});
-        if(state.issuanceDraft===draft)state.issuanceDraft=null;                                  // 0.99.53 (R-81): never another record's draft
+        clearSent(draft,sent,freshIssuanceDraft(id));                                            // only what was sent and is unchanged since; never another record's draft
         status('Package issued');if(cardShows(host,type,id))refreshIssuanceBlock();}
       catch(e){const m=e.message||String(e);if(cardShows(host,type,id)&&$('#issuance-error'))$('#issuance-error').textContent=m;else status('Package not issued: '+m);}
     };
@@ -1800,6 +1802,13 @@ function cardCurrent(key,turn,host,type,id){return turn===state[key]&&cardShows(
 // 0.99.53 (Codex R-81): a write's completion is bound to the record that started it; its draft is the one it was given, and it refreshes
 // or reports into the card only while that card still shows the same record. A save on A never touches what is being typed on B.
 function cardShows(host,type,id){return host.isConnected&&host.dataset.type===type&&host.dataset.id===id;}
+// 0.99.54 (Codex R-82): the form edits its draft object in place, so a completed write cannot tell by identity whether the user typed
+// after Submit. The write snapshots the fields it carried and, on success, resets only those whose value is still what it sent; text
+// typed while the save was pending stays in the draft (comments since 0.99.53, review and issuance since 0.99.54).
+function sentFields(draft,keys){const s={};for(const k of keys)s[k]=JSON.stringify(draft[k]);return s;}
+function clearSent(draft,sent,fresh){for(const k in sent)if(JSON.stringify(draft[k])===sent[k])draft[k]=fresh[k];}
+function freshReviewDraft(id){return {id,state:'reviewed',reviewer_name:'',reviewer_role:'reviewer',notes:'',dispositions:{}};}
+function freshIssuanceDraft(id){return {id,conclusion:'fit_with_conditions',conclusion_text:'',firm_reference:'',issuer_name:'',supersede_reason:''};}
 async function refreshCommentsCard() {
   const host=$('#comments-card');if(!host||!host.dataset)return;
   const type=host.dataset.type,id=host.dataset.id,turn=cardTurn('commentsTurn');
@@ -1829,10 +1838,9 @@ async function refreshCommentsCard() {
     $('#comment-submit').onclick=async()=>{
       const body={body:draft.body,author_name:draft.author_name,author_role:draft.author_role,anchor_step:draft.anchor_step?Number(draft.anchor_step):null,anchor_label:draft.anchor_label||null,parent_id:draft.parent_id,resolves:draft.resolves};
       cardTurn('commentsTurn');                                                                    // a write invalidates every pending read
-      const sent={body:draft.body,parent_id:draft.parent_id,resolves:draft.resolves};             // 0.99.53 (R-81): what this write carried
+      const sent=sentFields(draft,['body','parent_id','resolves']);                              // 0.99.53 (R-81): what this write carried
       try{await api(`/api/comments/${type}/${id}`,{method:'POST',body:JSON.stringify(body)});
-        // The save belongs to this record's draft: clear only what was sent and is unchanged since, never another record's draft or later edits.
-        if(draft.body===sent.body)draft.body='';if(draft.parent_id===sent.parent_id)draft.parent_id=null;if(draft.resolves===sent.resolves)draft.resolves=null;
+        clearSent(draft,sent,{body:'',parent_id:null,resolves:null});                            // only what was sent and is unchanged since; never another record's draft
         status('Comment added');if(cardShows(host,type,id))refreshCommentsCard();}
       catch(e){const m=e.message||String(e);if(cardShows(host,type,id)&&$('#comment-error'))$('#comment-error').textContent=m;else status('Comment not saved: '+m);}
     };

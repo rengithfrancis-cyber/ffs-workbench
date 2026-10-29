@@ -18,7 +18,9 @@
 
 **Review repair (owner request, 24 October 2026):** fix Codex's closure review of 0.99.33–0.99.40 (R-50–R-66) in bounded increments; status per finding in [CODEX_REVIEW_09933_09940_REPAIR_STATUS.md](CODEX_REVIEW_09933_09940_REPAIR_STATUS.md). The 0.99.33–0.99.36 review (R36-01–06) was committed unread inside 0.99.37; those findings are R-50–R-55.
 
-**Latest frozen implementation — 0.99.53:** repair of Codex's closure review of 0.99.52: R-81 a write's completion bound to the record, draft and card that started it ([REVIEW_REPAIR_09953_INCREMENT.md](REVIEW_REPAIR_09953_INCREMENT.md); no new register entry). Engine 0.68.1, inventory 2.0.49. Closure review requested ([CODEX_REVIEW_REQUEST_09953.md](CODEX_REVIEW_REQUEST_09953.md)).
+**Latest frozen implementation — 0.99.54:** repair of Codex's closure review of 0.99.53: R-82 a completed review or issuance save resets only the fields it sent that are unchanged since ([REVIEW_REPAIR_09954_INCREMENT.md](REVIEW_REPAIR_09954_INCREMENT.md); no new register entry). Engine 0.68.1, inventory 2.0.50. Closure review requested ([CODEX_REVIEW_REQUEST_09954.md](CODEX_REVIEW_REQUEST_09954.md)).
+
+**0.99.53:** repair of Codex's closure review of 0.99.52: R-81 a write's completion bound to the record, draft and card that started it ([REVIEW_REPAIR_09953_INCREMENT.md](REVIEW_REPAIR_09953_INCREMENT.md); no new register entry). Engine 0.68.1, inventory 2.0.49. Closure review answered ([CODEX_REVIEW_09953.md](CODEX_REVIEW_09953.md): R-81 closed; R-82).
 
 **0.99.52:** repair of Codex's closure review of 0.99.51: R-79 card refreshes bound to the latest turn and the record, R-80 embedded 360° cracks read as rings in the crack plane for the Master Curve length ([REVIEW_REPAIR_09952_INCREMENT.md](REVIEW_REPAIR_09952_INCREMENT.md), EDR-H95). Engine 0.68.1, inventory 2.0.48. Closure review answered ([CODEX_REVIEW_09952.md](CODEX_REVIEW_09952.md): R-79, R-80 closed, R-72 software closure complete; R-81).
 
