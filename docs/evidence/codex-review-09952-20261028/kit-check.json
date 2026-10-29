@@ -1,0 +1,24 @@
+{
+  "archive_sha256": "2ba28b944a8defad861e97f7e004c63d054a071008cd84c4bb8ce04860b5c1b4",
+  "files": 834,
+  "changed_runtime_files": [
+    {
+      "path": "backend/app.py",
+      "matches_48cad58": true
+    },
+    {
+      "path": "backend/ffs/master_curve.py",
+      "matches_48cad58": true
+    },
+    {
+      "path": "backend/ffs/properties.py",
+      "matches_48cad58": true
+    },
+    {
+      "path": "web/app.js",
+      "matches_48cad58": true
+    }
+  ],
+  "operators_sha256": "69cc216723855ed1b37b461ba2fe89718f2008751b3424ae3e7a9b9b90646954",
+  "operators_hash_in_runbook": true
+}

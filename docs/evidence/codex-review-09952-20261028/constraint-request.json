@@ -1,0 +1,57 @@
+{
+  "example_id": "new-stress",
+  "inputs": {
+    "unit_system": "US",
+    "inside_radius": 60,
+    "thickness": 1,
+    "depth": 0.2,
+    "half_length": 1.6,
+    "pressure": 275,
+    "primary_stress": [
+      16500,
+      0,
+      0,
+      0,
+      0
+    ],
+    "residual_stress": 29520,
+    "yield_strength": 38000,
+    "toughness": 53523.1,
+    "temperature": 50
+  },
+  "fad": {
+    "base_constraint": "plane_strain",
+    "edge_constraint": "plane_stress",
+    "interaction_mode": "published_example",
+    "lr_max": 1
+  },
+  "coefficients": {
+    "mode": "table_9b"
+  },
+  "material": {
+    "mode": "master_curve",
+    "reference_temperature": 0,
+    "reference_source": "ASTM E1921 report 7",
+    "applicability_note": "Ferritic plate, no service degradation",
+    "constraint_9h": {
+      "material_note": "SA-516-70 in the transition region, no cladding (test)",
+      "linearity_note": "Hoop membrane stress, linear over the crack depth (test)"
+    }
+  },
+  "stress_profiles": {
+    "residual": {
+      "mode": "polynomial",
+      "coefficients": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "source": "independent zero residual"
+    },
+    "secondary": {
+      "mode": "none"
+    }
+  }
+}

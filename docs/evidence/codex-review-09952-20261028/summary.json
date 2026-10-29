@@ -1,0 +1,63 @@
+{
+  "application": "FFS Workbench",
+  "version": "0.99.52",
+  "review_date": "2026-10-28",
+  "application_commit": "48cad589f510fdf5e8e99959053b8a5d9acb50dd",
+  "review_request_commit": "13c936f201e97a33e04daf62acd325c9827f41b7",
+  "disposition": "requested findings repaired; repair R-81 before deployment recommended",
+  "closed": [
+    "R-79",
+    "R-80"
+  ],
+  "geometry_closure": {
+    "R-72": "software closure complete; H94/H95 PE acceptance remains separate"
+  },
+  "new_findings": {
+    "R-81": "P2: late comment POST completion for A erases unsaved draft on B"
+  },
+  "verification": {
+    "manifest_files": 1213,
+    "sqlite": {
+      "run": 1227,
+      "skipped": 8,
+      "passed": true
+    },
+    "postgres": {
+      "run": 1227,
+      "skipped": 10,
+      "passed": true
+    },
+    "javascript": 69,
+    "contracts": "passed",
+    "original_browser": {
+      "passed": 246,
+      "failed": 0,
+      "retries": 0,
+      "minutes": 10.8
+    },
+    "baseline_samples": 55,
+    "material_matrix": {
+      "cases": 440,
+      "resolved": 431,
+      "missing_supplied_toughness": 6,
+      "expected_master_refusals": 3
+    },
+    "master_api": {
+      "cases": 55,
+      "accepted": 52,
+      "expected_refusals": 3,
+      "check_500": 0
+    },
+    "guard_matrix": {
+      "cases": 28,
+      "mismatches": 0
+    },
+    "datum_bound_cases": 56,
+    "extra_browser": {
+      "original_read_race": "passed",
+      "cross_record_post": "failed as expected"
+    }
+  },
+  "deployment_performed": false,
+  "implementation_changed": false
+}

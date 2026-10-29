@@ -1,0 +1,48 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests/browser/codex-comments-race-09951.spec.cjs:4:1 › a delayed pre-reply comments response must not erase the displayed saved reply (2.5s)
+  ✘  2 tests/browser/codex-write-race-09952.spec.cjs:5:1 › late comment POST for record A must not clear the draft on record B (2.0s)
+
+
+  1) tests/browser/codex-write-race-09952.spec.cjs:5:1 › late comment POST for record A must not clear the draft on record B 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m"Unsaved material review for B"[39m
+    Received: [31m""[39m
+
+      37 |  await page.screenshot({path:path.join(out,'comment-write-race.png'),fullPage:true});
+      38 |  expect(persistedA.comments).toHaveLength(1);expect(persistedB.comments).toHaveLength(0);
+    > 39 |  expect(after).toBe(before);
+         |                ^
+      40 | });
+      41 |
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09952/source/tests/browser/codex-write-race-09952.spec.cjs:39:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/independent-final-results/codex-write-race-09952-lat-e9a89-clear-the-draft-on-record-B/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/independent-final-results/codex-write-race-09952-lat-e9a89-clear-the-draft-on-record-B/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/independent-final-results/codex-write-race-09952-lat-e9a89-clear-the-draft-on-record-B/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/independent-final-results/codex-write-race-09952-lat-e9a89-clear-the-draft-on-record-B/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/codex-write-race-09952.spec.cjs:5:1 › late comment POST for record A must not clear the draft on record B 
+  1 passed (5.0s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m
