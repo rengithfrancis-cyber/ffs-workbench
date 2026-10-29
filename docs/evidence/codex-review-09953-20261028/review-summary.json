@@ -1,0 +1,41 @@
+{
+  "application_commit": "8f6a9f24f5ca1306614c13ac69497f27e3012afb",
+  "review_request_commit": "d66cea34b53bfd233f382072571f2094a263af3b",
+  "date": "2026-10-28",
+  "closed": [
+    "R-81 reported cross-record draft loss"
+  ],
+  "new_findings": [
+    {
+      "id": "R-82",
+      "priority": "P2",
+      "title": "Same-record review and issuance saves erase edits typed after Submit",
+      "independent_reproductions": 2
+    }
+  ],
+  "python_sqlite": {
+    "run": 1227,
+    "skipped": 8,
+    "exit_code": 0
+  },
+  "python_postgresql": {
+    "run": 1227,
+    "skipped": 10,
+    "exit_code": 0
+  },
+  "javascript_passed": 69,
+  "contracts": "passed",
+  "browser_original": {
+    "startTime": "2026-10-29T01:29:31.486Z",
+    "duration": 660910.136,
+    "expected": 249,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "original_browser_probes_passed": 2,
+  "cross_record_matrix_passed": 6,
+  "same_record_probes_failed": 2,
+  "deployed": false,
+  "implementation_modified": false
+}

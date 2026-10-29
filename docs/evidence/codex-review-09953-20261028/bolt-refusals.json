@@ -1,0 +1,98 @@
+[
+  {
+    "ratio": 0.1,
+    "status": 422,
+    "error": "{\"detail\":\"Master Curve needs the flaw length 2c of Eq. 9F.83; the bolt solution (KBSC, 9B.11.4, Figure 9B.32) covers a semi-circular or straight-front crack at the thread root without stating which. Use the round-bar route with the crack front stated, or a supplied toughness.\"}",
+    "check": {
+      "complete": false,
+      "items": [
+        {
+          "label": "Toughness: cannot be calculated from these inputs",
+          "message": "Master Curve needs the flaw length 2c of Eq. 9F.83; the bolt solution (KBSC, 9B.11.4, Figure 9B.32) covers a semi-circular or straight-front crack at the thread root without stating which. Use the round-bar route with the crack front stated, or a supplied toughness.",
+          "tab": "properties",
+          "tab_name": "Material & stress",
+          "loc": [
+            "material"
+          ],
+          "step": "material"
+        }
+      ],
+      "material": null,
+      "material_error": "Master Curve needs the flaw length 2c of Eq. 9F.83; the bolt solution (KBSC, 9B.11.4, Figure 9B.32) covers a semi-circular or straight-front crack at the thread root without stating which. Use the round-bar route with the crack front stated, or a supplied toughness.",
+      "material_note": ""
+    },
+    "supplied_status": 200
+  },
+  {
+    "ratio": 0.4,
+    "status": 422,
+    "error": "{\"detail\":\"Master Curve needs the flaw length 2c of Eq. 9F.83; the bolt solution (KBSC, 9B.11.4, Figure 9B.32) covers a semi-circular or straight-front crack at the thread root without stating which. Use the round-bar route with the crack front stated, or a supplied toughness.\"}",
+    "check": {
+      "complete": false,
+      "items": [
+        {
+          "label": "Toughness: cannot be calculated from these inputs",
+          "message": "Master Curve needs the flaw length 2c of Eq. 9F.83; the bolt solution (KBSC, 9B.11.4, Figure 9B.32) covers a semi-circular or straight-front crack at the thread root without stating which. Use the round-bar route with the crack front stated, or a supplied toughness.",
+          "tab": "properties",
+          "tab_name": "Material & stress",
+          "loc": [
+            "material"
+          ],
+          "step": "material"
+        }
+      ],
+      "material": null,
+      "material_error": "Master Curve needs the flaw length 2c of Eq. 9F.83; the bolt solution (KBSC, 9B.11.4, Figure 9B.32) covers a semi-circular or straight-front crack at the thread root without stating which. Use the round-bar route with the crack front stated, or a supplied toughness.",
+      "material_note": ""
+    },
+    "supplied_status": 200
+  },
+  {
+    "ratio": 0.49,
+    "status": 422,
+    "error": "{\"detail\":\"Master Curve needs the flaw length 2c of Eq. 9F.83; the bolt solution (KBSC, 9B.11.4, Figure 9B.32) covers a semi-circular or straight-front crack at the thread root without stating which. Use the round-bar route with the crack front stated, or a supplied toughness.\"}",
+    "check": {
+      "complete": false,
+      "items": [
+        {
+          "label": "Toughness: cannot be calculated from these inputs",
+          "message": "Master Curve needs the flaw length 2c of Eq. 9F.83; the bolt solution (KBSC, 9B.11.4, Figure 9B.32) covers a semi-circular or straight-front crack at the thread root without stating which. Use the round-bar route with the crack front stated, or a supplied toughness.",
+          "tab": "properties",
+          "tab_name": "Material & stress",
+          "loc": [
+            "material"
+          ],
+          "step": "material"
+        }
+      ],
+      "material": null,
+      "material_error": "Master Curve needs the flaw length 2c of Eq. 9F.83; the bolt solution (KBSC, 9B.11.4, Figure 9B.32) covers a semi-circular or straight-front crack at the thread root without stating which. Use the round-bar route with the crack front stated, or a supplied toughness.",
+      "material_note": ""
+    },
+    "supplied_status": 200
+  },
+  {
+    "ratio": 0.5,
+    "status": 422,
+    "error": "{\"detail\":\"Master Curve needs the flaw length 2c of Eq. 9F.83; the bolt solution (KBSC, 9B.11.4, Figure 9B.32) covers a semi-circular or straight-front crack at the thread root without stating which. Use the round-bar route with the crack front stated, or a supplied toughness.\"}",
+    "check": {
+      "complete": false,
+      "items": [
+        {
+          "label": "Toughness: cannot be calculated from these inputs",
+          "message": "Master Curve needs the flaw length 2c of Eq. 9F.83; the bolt solution (KBSC, 9B.11.4, Figure 9B.32) covers a semi-circular or straight-front crack at the thread root without stating which. Use the round-bar route with the crack front stated, or a supplied toughness.",
+          "tab": "properties",
+          "tab_name": "Material & stress",
+          "loc": [
+            "material"
+          ],
+          "step": "material"
+        }
+      ],
+      "material": null,
+      "material_error": "Master Curve needs the flaw length 2c of Eq. 9F.83; the bolt solution (KBSC, 9B.11.4, Figure 9B.32) covers a semi-circular or straight-front crack at the thread root without stating which. Use the round-bar route with the crack front stated, or a supplied toughness.",
+      "material_note": ""
+    },
+    "supplied_status": 200
+  }
+]

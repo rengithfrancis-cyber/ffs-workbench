@@ -1,0 +1,41 @@
+[
+  {
+    "sample": "sample-11",
+    "scale": 1,
+    "length": [
+      129.4336173278995,
+      "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b720.6",
+      false
+    ],
+    "warnings": [
+      "Master Curve length L (Eq. 9F.83): 2c read as the flaw's length in the crack plane for this crack (embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b720.6); this reading is an interpretation pending PE confirmation (EDR-H94, EDR-H95)."
+    ],
+    "outer_circumference": 131.94689145077132
+  },
+  {
+    "sample": "sample-11",
+    "scale": 0.02,
+    "length": [
+      2.5886723465579897,
+      "embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b70.412",
+      false
+    ],
+    "warnings": [
+      "Master Curve length L (Eq. 9F.83): 2c read as the flaw's length in the crack plane for this crack (embedded 360\u00b0 crack (KCECCL, 9B.5.17, Figure 9B.18): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b70.412); this reading is an interpretation pending PE confirmation (EDR-H94, EDR-H95)."
+    ],
+    "outer_circumference": 2.6389378290154264
+  },
+  {
+    "sample": "sample-42",
+    "scale": 1,
+    "length": [
+      757.752148045858,
+      "embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b7120.6",
+      false
+    ],
+    "warnings": [
+      "Master Curve length L (Eq. 9F.83): 2c read as the flaw's length in the crack plane for this crack (embedded 360\u00b0 crack (KSECCL, 9B.6.8, Figure 9B.24): 2c = the circumference of the crack plane, read at the farther of its two possible radii Ri + d1 and Ri + t \u2212 d1 because the request does not record which surface x = 0 is (EDR-C48), 2\u03c0\u00b7120.6); this reading is an interpretation pending PE confirmation (EDR-H94, EDR-H95)."
+    ],
+    "outer_circumference": 760.26542216873
+  }
+]

@@ -1,0 +1,95 @@
+
+Running 2 tests using 1 worker
+
+  ✘  1 tests/browser/codex-late-edits-09953.spec.cjs:33:1 › R-82: review notes edited while a same-record save is pending survive completion (12.4s)
+  ✘  2 tests/browser/codex-late-edits-09953.spec.cjs:50:1 › R-82: issuance text edited while a same-record save is pending survives completion (12.9s)
+
+
+  1) tests/browser/codex-late-edits-09953.spec.cjs:33:1 › R-82: review notes edited while a same-record save is pending survive completion 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveValue[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  locator('#review-notes')
+    Expected: [32m"Second review typed during save"[39m
+    Received: [31m""[39m
+    Timeout:  10000ms
+
+    Call log:
+    [2m  - Expect "toHaveValue" with timeout 10000ms[22m
+    [2m  - waiting for locator('#review-notes')[22m
+    [2m    14 × locator resolved to <textarea rows="2" maxlength="4000" id="review-notes"></textarea>[22m
+    [2m       - unexpected value ""[22m
+
+
+      45 |  expect(r.current.notes).toBe('First submitted review');
+      46 |  await page.screenshot({path:path.join(__dirname,'../../../evidence/review-late-edit.png'),fullPage:true});
+    > 47 |  await expect(page.locator('#review-notes')).toHaveValue('Second review typed during save');
+         |                                              ^
+      48 | });
+      49 |
+      50 | test('R-82: issuance text edited while a same-record save is pending survives completion',async({page,request})=>{
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09953/source/tests/browser/codex-late-edits-09953.spec.cjs:47:46
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/late-edit-verified-results/codex-late-edits-09953-R-8-afc4b--pending-survive-completion/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/late-edit-verified-results/codex-late-edits-09953-R-8-afc4b--pending-survive-completion/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/late-edit-verified-results/codex-late-edits-09953-R-8-afc4b--pending-survive-completion/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/late-edit-verified-results/codex-late-edits-09953-R-8-afc4b--pending-survive-completion/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/browser/codex-late-edits-09953.spec.cjs:50:1 › R-82: issuance text edited while a same-record save is pending survives completion 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoHaveValue[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator:  locator('#issuance-text')
+    Expected: [32m"Second conclusion typed during save"[39m
+    Received: [31m""[39m
+    Timeout:  10000ms
+
+    Call log:
+    [2m  - Expect "toHaveValue" with timeout 10000ms[22m
+    [2m  - waiting for locator('#issuance-text')[22m
+    [2m    14 × locator resolved to <textarea rows="2" maxlength="4000" id="issuance-text"></textarea>[22m
+    [2m       - unexpected value ""[22m
+
+
+      66 |  await expect(page.locator('#issuance-list')).toContainText('ISSUED');
+      67 |  await page.screenshot({path:path.join(__dirname,'../../../evidence/issuance-late-edit.png'),fullPage:true});
+    > 68 |  await expect(page.locator('#issuance-text')).toHaveValue('Second conclusion typed during save');
+         |                                               ^
+      69 | });
+      70 |
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09953/source/tests/browser/codex-late-edits-09953.spec.cjs:68:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ../evidence/late-edit-verified-results/codex-late-edits-09953-R-8-022e6-pending-survives-completion/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ../evidence/late-edit-verified-results/codex-late-edits-09953-R-8-022e6-pending-survives-completion/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    ../evidence/late-edit-verified-results/codex-late-edits-09953-R-8-022e6-pending-survives-completion/trace.zip
+    Usage:
+
+        npx playwright show-trace ../evidence/late-edit-verified-results/codex-late-edits-09953-R-8-022e6-pending-survives-completion/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests/browser/codex-late-edits-09953.spec.cjs:33:1 › R-82: review notes edited while a same-record save is pending survive completion 
+    tests/browser/codex-late-edits-09953.spec.cjs:50:1 › R-82: issuance text edited while a same-record save is pending survives completion 
