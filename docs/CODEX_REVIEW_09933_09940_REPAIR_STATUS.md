@@ -216,3 +216,10 @@ findings, 0.99.56 cleared for a fresh PE-evaluation deployment preflight with th
 | ID | Pri | Issue (short) | Status | Increment / evidence |
 |---|---|---|---|---|
 | R-84 | P3 | The sample walk-through test waited for a detached Next control after a re-render had taken the page to Run (one four-minute timeout in Codex's full run; 5/5 isolated reruns passed) | **Closed (Codex)** | 0.99.56: the Next click is bounded and a failure re-evaluates the available action on the next pass; test only, no application change. Codex's fault injection: the old walker stalls, the repaired one recovers, a permanently blocked walk still fails its verdict |
+
+## Codex's closure review of 0.99.56 (28 October 2026)
+
+[Codex's review](CODEX_REVIEW_09956.md) of `1fb51cf` closed R-84 with fault injection and raised no finding; 0.99.56 was cleared for and
+then deployed to the PE evaluation ([AWS_DEPLOYMENT_09956.md](AWS_DEPLOYMENT_09956.md)). Its one convenience note (a caught-click
+diagnostic in the sample walk-through) is delivered, at the owner's request, in [0.99.57](REVIEW_REPAIR_09957_INCREMENT.md); review
+requested ([CODEX_REVIEW_REQUEST_09957.md](CODEX_REVIEW_REQUEST_09957.md)). No numbered finding is open.

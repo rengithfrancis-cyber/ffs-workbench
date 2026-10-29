@@ -18,6 +18,9 @@ for(const [n,group] of groups.entries()){
       await page.locator('#start-submit').click();await busy(page);
       await expect(page.locator('#journey')).toBeVisible();
       await expect(page.locator('#sample-panel')).toContainText(s.name);
+      // 0.99.57 (Codex's R-84 follow-up): every caught Next click is recorded as a test annotation, so a navigation defect is diagnosed
+      // at the click that failed rather than only at the final assertion, and a walk that never reaches Run fails with that history.
+      const caught=[];let ran=false;
       for(let guard=0;guard<12;guard++){
         if(await page.locator('#sample-fill').count()){await page.locator('#sample-fill').click();await busy(page);}
         await page.waitForLoadState('networkidle');await busy(page);
@@ -25,14 +28,19 @@ for(const [n,group] of groups.entries()){
         // "no run button" and leave the loop waiting for a next-step link that the run step does not have.
         const runButton=page.locator('#journey [data-journey-run]'),nextStep=page.locator('#journey .journey-help [data-step]');
         await expect(runButton.or(nextStep).first()).toBeVisible();
-        if(await runButton.count()){await runButton.click();break;}
+        if(await runButton.count()){await runButton.click();ran=true;break;}
         // 0.99.56 (Codex R-84): the journey can re-render between the count and the click (a late render of the previous step's effect
         // took the page to Run while the test waited on a detached Next). A bounded click that fails re-evaluates the available action
         // on the next pass instead of spending the test's whole budget on a control that no longer exists.
-        await nextStep.click({timeout:10000}).catch(()=>{});await busy(page);
+        await nextStep.click({timeout:10000}).catch(e=>{
+          const line=`${s.name}: pass ${guard+1}: Next click failed: ${String(e.message||e).split('\n')[0]}`;
+          caught.push(line);test.info().annotations.push({type:'caught-next-click',description:line});
+        });
+        await busy(page);
       }
+      expect(ran,`${s.name}: Run was not reached in 12 passes${caught.length?`; caught Next clicks: ${caught.join(' | ')}`:''}`).toBe(true);
       await busy(page);
-      await expect(page.locator('#sample-verdict'),s.name).toContainText('Your result matches the sample');
+      await expect(page.locator('#sample-verdict'),`${s.name}${caught.length?` (caught Next clicks: ${caught.join(' | ')})`:''}`).toContainText('Your result matches the sample');
       await expect(page.locator('#draft-status')).toContainText('Draft revision');
     }
   });

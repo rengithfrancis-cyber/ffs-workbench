@@ -111,6 +111,7 @@ register, full verification and a frozen manifest. Versions are targets; an incr
 | 0.99.54 | Repair from Codex's closure review of 0.99.53: R-82 | **Delivered** ([REVIEW_REPAIR_09954_INCREMENT.md](REVIEW_REPAIR_09954_INCREMENT.md)). |
 | 0.99.55 | Repair from Codex's closure review of 0.99.54: R-83 | **Delivered** ([REVIEW_REPAIR_09955_INCREMENT.md](REVIEW_REPAIR_09955_INCREMENT.md)). |
 | 0.99.56 | Test maintenance from Codex's closure review of 0.99.55: R-84 | **Delivered** ([REVIEW_REPAIR_09956_INCREMENT.md](REVIEW_REPAIR_09956_INCREMENT.md)). |
+| 0.99.57 | Test diagnostic from Codex's closure review of 0.99.56 (caught-click history) | **Delivered** ([REVIEW_REPAIR_09957_INCREMENT.md](REVIEW_REPAIR_09957_INCREMENT.md)). |
 | 0.98.13 | Annex 9D I: applicability, data, heat input, modifying factors, girth and seam welds | **Delivered** ([ANNEX9D1_09813_INCREMENT.md](ANNEX9D1_09813_INCREMENT.md)): eleventh increment of the annex coverage plan. |
 | 0.98.12 | Weight functions (9B.14) | **Delivered** ([WEIGHTFN_09812_INCREMENT.md](WEIGHTFN_09812_INCREMENT.md)): tenth increment of the annex coverage plan; 9B.14.4 partial pending source review (EDR-C123). |
 | 0.98.11 | Nozzles, rings, bars and bolts, fillet welds, elbows, sleeves, clad (9B.7–9B.13, 9C.7–9C.13) | **Delivered** ([ATTACHMENTS_09811_INCREMENT.md](ATTACHMENTS_09811_INCREMENT.md)): ninth increment of the annex coverage plan. |
