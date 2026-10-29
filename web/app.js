@@ -1804,7 +1804,8 @@ function cardCurrent(key,turn,host,type,id){return turn===state[key]&&cardShows(
 function cardShows(host,type,id){return host.isConnected&&host.dataset.type===type&&host.dataset.id===id;}
 // 0.99.54 (Codex R-82): the form edits its draft object in place, so a completed write cannot tell by identity whether the user typed
 // after Submit. The write snapshots the fields it carried and, on success, resets only those whose value is still what it sent; text
-// typed while the save was pending stays in the draft (comments since 0.99.53, review and issuance since 0.99.54).
+// typed while the save was pending stays in the draft (review and issuance since 0.99.54; the comments card keeps its text and thread
+// target as one composition, see its submit handler, R-81/R-83).
 function sentFields(draft,keys){const s={};for(const k of keys)s[k]=JSON.stringify(draft[k]);return s;}
 function clearSent(draft,sent,fresh){for(const k in sent)if(JSON.stringify(draft[k])===sent[k])draft[k]=fresh[k];}
 function freshReviewDraft(id){return {id,state:'reviewed',reviewer_name:'',reviewer_role:'reviewer',notes:'',dispositions:{}};}
@@ -1815,7 +1816,7 @@ async function refreshCommentsCard() {
   try{
     const r=await api(`/api/comments/${type}/${id}`);
     if(!cardCurrent('commentsTurn',turn,host,type,id))return;                                   // superseded or for another record
-    const draft=state.commentDraft&&state.commentDraft.id===id?state.commentDraft:{id,body:'',author_name:state.reviewDraft?.reviewer_name||'',author_role:'reviewer',anchor_step:'',anchor_label:'',parent_id:null,resolves:null};
+    const draft=state.commentDraft&&state.commentDraft.id===id?state.commentDraft:{id,body:'',author_name:state.reviewDraft?.reviewer_name||'',author_role:'reviewer',anchor_step:'',anchor_label:'',parent_id:null,resolves:null,targetTurn:0};
     state.commentDraft=draft;
     const anchor=c=>c.anchor_step?`STEP ${c.anchor_step}${c.anchor_label?' · '+esc(c.anchor_label):''}`:(c.anchor_label?esc(c.anchor_label):'General');
     const when=c=>esc(String(c.created_at).slice(0,16).replace('T',' '))+' UTC';
@@ -1832,15 +1833,20 @@ async function refreshCommentsCard() {
     $('#comment-step').onchange=e=>{draft.anchor_step=e.target.value;};$('#comment-label').oninput=e=>{draft.anchor_label=e.target.value;};
     const cactor=state.session&&state.session.user;if(cactor){draft.author_name=cactor.display_name;draft.author_role=cactor.engineering_role||'other';}
     if($('#comment-name'))$('#comment-name').oninput=e=>{draft.author_name=e.target.value;};if($('#comment-role'))$('#comment-role').onchange=e=>{draft.author_role=e.target.value;};$('#comment-body').oninput=e=>{draft.body=e.target.value;};
-    host.querySelectorAll('[data-reply]').forEach(b=>b.onclick=()=>{draft.parent_id=b.dataset.reply;draft.resolves=null;refreshCommentsCard();});
-    host.querySelectorAll('[data-resolve]').forEach(b=>b.onclick=()=>{draft.resolves=b.dataset.resolve;draft.parent_id=null;refreshCommentsCard();});
-    if($('#comment-cancel'))$('#comment-cancel').onclick=()=>{draft.parent_id=null;draft.resolves=null;refreshCommentsCard();};
+    // 0.99.55 (Codex R-83): every explicit choice of a thread target (Reply, Resolve, cancel) counts, even one that re-selects the same thread.
+    const chooseTarget=(parent_id,resolves)=>{draft.parent_id=parent_id;draft.resolves=resolves;draft.targetTurn=(draft.targetTurn||0)+1;refreshCommentsCard();};
+    host.querySelectorAll('[data-reply]').forEach(b=>b.onclick=()=>chooseTarget(b.dataset.reply,null));
+    host.querySelectorAll('[data-resolve]').forEach(b=>b.onclick=()=>chooseTarget(null,b.dataset.resolve));
+    if($('#comment-cancel'))$('#comment-cancel').onclick=()=>chooseTarget(null,null);
     $('#comment-submit').onclick=async()=>{
       const body={body:draft.body,author_name:draft.author_name,author_role:draft.author_role,anchor_step:draft.anchor_step?Number(draft.anchor_step):null,anchor_label:draft.anchor_label||null,parent_id:draft.parent_id,resolves:draft.resolves};
       cardTurn('commentsTurn');                                                                    // a write invalidates every pending read
-      const sent=sentFields(draft,['body','parent_id','resolves']);                              // 0.99.53 (R-81): what this write carried
+      const sent={body:draft.body,targetTurn:draft.targetTurn||0};                             // 0.99.53 (R-81) / 0.99.55 (R-83): the composition this write carried
       try{await api(`/api/comments/${type}/${id}`,{method:'POST',body:JSON.stringify(body)});
-        clearSent(draft,sent,{body:'',parent_id:null,resolves:null});                            // only what was sent and is unchanged since; never another record's draft
+        // The text and its thread target are one composition. The text is cleared only if unchanged since it was sent; the target only when
+        // the text was unchanged AND no Reply/Resolve/cancel was chosen since, so a reply typed while the save was pending stays a reply and
+        // a target chosen again (even the same thread) is kept. Never another record's draft.
+        if(draft.body===sent.body){draft.body='';if((draft.targetTurn||0)===sent.targetTurn){draft.parent_id=null;draft.resolves=null;}}
         status('Comment added');if(cardShows(host,type,id))refreshCommentsCard();}
       catch(e){const m=e.message||String(e);if(cardShows(host,type,id)&&$('#comment-error'))$('#comment-error').textContent=m;else status('Comment not saved: '+m);}
     };

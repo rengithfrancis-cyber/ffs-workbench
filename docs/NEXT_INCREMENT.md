@@ -18,7 +18,9 @@
 
 **Review repair (owner request, 24 October 2026):** fix Codex's closure review of 0.99.33–0.99.40 (R-50–R-66) in bounded increments; status per finding in [CODEX_REVIEW_09933_09940_REPAIR_STATUS.md](CODEX_REVIEW_09933_09940_REPAIR_STATUS.md). The 0.99.33–0.99.36 review (R36-01–06) was committed unread inside 0.99.37; those findings are R-50–R-55.
 
-**Latest frozen implementation — 0.99.54:** repair of Codex's closure review of 0.99.53: R-82 a completed review or issuance save resets only the fields it sent that are unchanged since ([REVIEW_REPAIR_09954_INCREMENT.md](REVIEW_REPAIR_09954_INCREMENT.md); no new register entry). Engine 0.68.1, inventory 2.0.50. Closure review requested ([CODEX_REVIEW_REQUEST_09954.md](CODEX_REVIEW_REQUEST_09954.md)).
+**Latest frozen implementation — 0.99.55:** repair of Codex's closure review of 0.99.54: R-83 a comment's text and thread target treated as one composition, so a reply composed during a pending save stays a reply ([REVIEW_REPAIR_09955_INCREMENT.md](REVIEW_REPAIR_09955_INCREMENT.md); no new register entry). Engine 0.68.1, inventory 2.0.51. Closure review requested ([CODEX_REVIEW_REQUEST_09955.md](CODEX_REVIEW_REQUEST_09955.md)).
+
+**0.99.54:** repair of Codex's closure review of 0.99.53: R-82 a completed review or issuance save resets only the fields it sent that are unchanged since ([REVIEW_REPAIR_09954_INCREMENT.md](REVIEW_REPAIR_09954_INCREMENT.md); no new register entry). Engine 0.68.1, inventory 2.0.50. Closure review answered ([CODEX_REVIEW_09954.md](CODEX_REVIEW_09954.md): R-82 closed; R-83).
 
 **0.99.53:** repair of Codex's closure review of 0.99.52: R-81 a write's completion bound to the record, draft and card that started it ([REVIEW_REPAIR_09953_INCREMENT.md](REVIEW_REPAIR_09953_INCREMENT.md); no new register entry). Engine 0.68.1, inventory 2.0.49. Closure review answered ([CODEX_REVIEW_09953.md](CODEX_REVIEW_09953.md): R-81 closed; R-82).
 

@@ -1,4 +1,4 @@
-# Session handoff — 25 October 2026 (updated after 0.99.54)
+# Session handoff — 25 October 2026 (updated after 0.99.55)
 
 Short handoff for continuing in a cloud session. The authoritative history is [docs/NEXT_INCREMENT.md](docs/NEXT_INCREMENT.md); read [CLAUDE.md](CLAUDE.md) and [AGENTS.md](AGENTS.md) first.
 

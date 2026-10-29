@@ -190,8 +190,18 @@ geometry closure partial). Repaired in [0.99.52](REVIEW_REPAIR_09952_INCREMENT.m
 ## Codex's closure review of 0.99.53 (28 October 2026)
 
 [Codex's review](CODEX_REVIEW_09953.md) of `8f6a9f2` closed R-81 (its six-case cross-record matrix for comments, review and issuance passed)
-and reported R-82, adjacent to it. Repaired in [0.99.54](REVIEW_REPAIR_09954_INCREMENT.md); independent closure review pending.
+and reported R-82, adjacent to it. Repaired in [0.99.54](REVIEW_REPAIR_09954_INCREMENT.md); closure review answered ([CODEX_REVIEW_09954.md](CODEX_REVIEW_09954.md)).
 
 | ID | Pri | Issue (short) | Status | Increment / evidence |
 |---|---|---|---|---|
-| R-82 | P2 | A review or issuance save erased edits typed on the same record while the save was pending (whole-draft clearing) | **Fixed** | 0.99.54: a completed write resets only the fields it sent that are unchanged since (`sentFields`/`clearSent`, shared with the comments card); dispositions compared as a whole |
+| R-82 | P2 | A review or issuance save erased edits typed on the same record while the save was pending (whole-draft clearing) | **Closed (Codex)** | 0.99.54: a completed write resets only the fields it sent that are unchanged since (`sentFields`/`clearSent`, shared with the comments card); dispositions compared as a whole |
+
+## Codex's closure review of 0.99.54 (28 October 2026)
+
+[Codex's review](CODEX_REVIEW_09954.md) of `5007f03` closed R-82 (field lists complete, whole-object dispositions acceptable, the second card
+check correct) and reported R-83, adjacent to the shared reset rule. Repaired in [0.99.55](REVIEW_REPAIR_09955_INCREMENT.md); independent
+closure review pending.
+
+| ID | Pri | Issue (short) | Status | Increment / evidence |
+|---|---|---|---|---|
+| R-83 | P2 | A completed reply save cleared the thread target of a reply composed while it was pending, which was then saved as a new thread | **Fixed** | 0.99.55: text and thread target are one composition; the target is cleared only when the text is unchanged and no Reply/Resolve/cancel was chosen since (`targetTurn`) |
