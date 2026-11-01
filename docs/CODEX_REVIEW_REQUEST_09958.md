@@ -6,7 +6,7 @@ own implementation verification. Please review the shared bounded walk in `tests
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.58 | _recorded after the commit_ | one bounded, recorded walk through the step guide shared by two specs: Run click bounded, call log and visible controls recorded, history on every loop failure, repeated-failure cut-off (test only) | [REVIEW_REPAIR_09958_INCREMENT.md](REVIEW_REPAIR_09958_INCREMENT.md) | `docs/evidence/review-repair-09958.json` |
+| 0.99.58 | `47ebc11` | one bounded, recorded walk through the step guide shared by two specs: Run click bounded, call log and visible controls recorded, history on every loop failure, repeated-failure cut-off (test only) | [REVIEW_REPAIR_09958_INCREMENT.md](REVIEW_REPAIR_09958_INCREMENT.md) | `docs/evidence/review-repair-09958.json` |
 
 Points that most need an independent eye:
 
@@ -20,5 +20,7 @@ Points that most need an independent eye:
 
 No deployment kit was built for this increment: nothing in the runtime changed except version strings, and 0.99.56 is the live
 PE-evaluation release. The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the
-strict suite is rerun on a clean archive of the final commit. Author's verification is recorded in the increment note and the frozen
-manifest. No AWS resource, model, tag or release was created or changed.
+strict suite is rerun on a clean archive of the final commit (`47ebc11`: 1,227 run, no failures, 9 skipped; the extra skip needs a `.git`
+directory). Author's verification for this commit: samples 10/10 batches and own-workflow 1/1, Python 1,227 OK on SQLite (8 skipped) and
+on a rebuilt disposable PostgreSQL venv (8 skipped: the pinned boto3 is now installed there, so the two guarded finder-interpretation tests
+ran), JavaScript 69, contracts passed, browser 255/255 at the first run (`.work/verification/ver124/`, untracked). No AWS resource, model, tag or release was created or changed.
