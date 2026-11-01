@@ -18,7 +18,9 @@
 
 **Review repair (owner request, 24 October 2026):** fix Codex's closure review of 0.99.33–0.99.40 (R-50–R-66) in bounded increments; status per finding in [CODEX_REVIEW_09933_09940_REPAIR_STATUS.md](CODEX_REVIEW_09933_09940_REPAIR_STATUS.md). The 0.99.33–0.99.36 review (R36-01–06) was committed unread inside 0.99.37; those findings are R-50–R-55.
 
-**Latest frozen implementation — 0.99.58:** one bounded, recorded walk through the step guide (`walkToRun` in the browser fixtures) shared by the sample and own-workflow tests, from a local code review of 0.99.57 ([REVIEW_REPAIR_09958_INCREMENT.md](REVIEW_REPAIR_09958_INCREMENT.md); test only, no new register entry, no kit). Engine 0.68.1, inventory 2.0.54. Review requested ([CODEX_REVIEW_REQUEST_09958.md](CODEX_REVIEW_REQUEST_09958.md)).
+**Latest frozen implementation — 0.99.59:** a page left open across a deployment: every reply names the server's version, the page knows its own, a differing reply raises a notice with a reload that keeps the work, page and scripts served no-cache ([STALE_FRONTEND_09959_INCREMENT.md](STALE_FRONTEND_09959_INCREMENT.md), EDR-H96; the first gap of Codex's UI coverage audit). Engine 0.68.1, inventory 2.0.55. Review requested ([CODEX_REVIEW_REQUEST_09959.md](CODEX_REVIEW_REQUEST_09959.md)).
+
+**0.99.58:** one bounded, recorded walk through the step guide (`walkToRun` in the browser fixtures) shared by the sample and own-workflow tests, from a local code review of 0.99.57 ([REVIEW_REPAIR_09958_INCREMENT.md](REVIEW_REPAIR_09958_INCREMENT.md); test only, no new register entry, no kit). Engine 0.68.1, inventory 2.0.54. Review requested ([CODEX_REVIEW_REQUEST_09958.md](CODEX_REVIEW_REQUEST_09958.md)).
 
 **0.99.57:** test diagnostic from Codex's closure review of 0.99.56: each caught Next click of the sample walk-through is annotated and a walk that never reaches Run fails with that history ([REVIEW_REPAIR_09957_INCREMENT.md](REVIEW_REPAIR_09957_INCREMENT.md); test only, no new register entry, no kit). Engine 0.68.1, inventory 2.0.53. Review answered ([CODEX_REVIEW_09957.md](CODEX_REVIEW_09957.md): accepted, no finding).
 

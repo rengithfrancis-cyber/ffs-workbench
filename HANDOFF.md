@@ -1,4 +1,4 @@
-# Session handoff — 25 October 2026 (updated after 0.99.58)
+# Session handoff — 25 October 2026 (updated after 0.99.59)
 
 Short handoff for continuing in a cloud session. The authoritative history is [docs/NEXT_INCREMENT.md](docs/NEXT_INCREMENT.md); read [CLAUDE.md](CLAUDE.md) and [AGENTS.md](AGENTS.md) first.
 
@@ -12,7 +12,7 @@ Short handoff for continuing in a cloud session. The authoritative history is [d
 
 - Claude is the temporary **single implementation owner** (AGENTS.md active exception). Codex does independent reviews and the AWS operations; it does not edit implementation files.
 - Validating your own changes is implementation verification, not independent review. Say which one it is in every record.
-- Every increment adds its assumptions to [docs/ENGINEERING_DECISIONS_REGISTER.md](docs/ENGINEERING_DECISIONS_REGISTER.md) (latest: EDR-H95).
+- Every increment adds its assumptions to [docs/ENGINEERING_DECISIONS_REGISTER.md](docs/ENGINEERING_DECISIONS_REGISTER.md) (latest: EDR-H96).
 
 ## Done
 

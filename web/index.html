@@ -28,6 +28,7 @@
     <div class="main-shell">
       <header class="topbar"><div><button id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="sidebar" title="Show or hide the navigation">☰</button><span class="muted">Workspace</span><span class="crumb">/</span><span id="breadcrumb">Demethanizer</span></div><div class="top-actions"><a id="report" class="button" target="_blank" rel="noopener" hidden>Calculation record ↗</a><a id="engineering-report" class="button primary" target="_blank" rel="noopener" hidden>Engineering report ↗</a><a id="engineering-report-pdf" class="button" target="_blank" rel="noopener" hidden title="Server-side PDF of the engineering report">PDF ↓</a><a id="rerun" class="button quiet" target="_blank" rel="noopener" hidden title="Calculate the stored request again on the current engine and compare; nothing is overwritten">Re-run ↗</a><button id="export" class="button quiet" disabled>↓ Export JSON</button></div></header>
       <main>
+        <div id="update-banner" class="update-banner" role="status" hidden></div>
         <div id="error" class="error-banner" role="alert" hidden></div>
         <section id="home" aria-label="Workspace home" hidden></section>
         <section id="development" aria-label="Development and verification" hidden></section>

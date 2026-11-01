@@ -231,3 +231,17 @@ raised. A local code review the owner ran on 0.99.57 raised test-only points (th
 `own-workflow.spec.cjs`, the error's call log dropped, history lost on loop failures, twelve identical timeouts before the early failure);
 delivered in [0.99.58](REVIEW_REPAIR_09958_INCREMENT.md); review requested ([CODEX_REVIEW_REQUEST_09958.md](CODEX_REVIEW_REQUEST_09958.md)).
 No numbered finding is open.
+
+## Codex's UI coverage audit (1 November 2026)
+
+[Codex's audit](CODEX_UI_COVERAGE_20261101.md) of 0.99.57 (runtime identical to the deployed 0.99.56) found no application defect and
+proposed six coverage gaps. Status:
+
+| Gap | Pri | Status | Increment / evidence |
+|---|---|---|---|
+| Deployment with an already-open browser tab | High | **Delivered** | [0.99.59](STALE_FRONTEND_09959_INCREMENT.md), EDR-H96: version on every reply, page knows its own, notice with a work-keeping reload, page and scripts no-cache; review requested ([CODEX_REVIEW_REQUEST_09959.md](CODEX_REVIEW_REQUEST_09959.md)) |
+| Interrupted saves and uncertain outcomes | High | Open | |
+| Session expiry while editing | High | Open | |
+| Two browser tabs editing the same record | Medium | Open | |
+| Safari and Firefox | Medium | Open | |
+| Complete keyboard/accessibility journeys | Medium | Open | |

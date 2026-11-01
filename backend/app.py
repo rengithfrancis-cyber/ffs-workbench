@@ -53,7 +53,7 @@ from .membership import MEMBERSHIP_VERSION, NEED_TITLES, ROLE_TITLES as PROJECT_
 from .workspace_models import ProjectMemberSet, ProjectVisibilitySet, TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate, IssuanceCreate, FinderSearch, FinderInterpret
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.99.58'
+APP_VERSION = '0.99.59'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
@@ -145,6 +145,11 @@ def create_app(db_path=None, access=None):
         response = await call_next(http)
         response.headers.setdefault('X-Content-Type-Options', 'nosniff')
         response.headers.setdefault('Referrer-Policy', 'same-origin')
+        # 0.99.59 (EDR-H96): every reply names the running application, so a page loaded before a deployment can tell it is stale;
+        # the page and its scripts are revalidated on every load (ETag, 304 when unchanged), so a plain reload is enough to update.
+        response.headers.setdefault('X-FFS-Version', APP_VERSION)
+        if not http.url.path.startswith('/api/'):
+            response.headers.setdefault('Cache-Control', 'no-cache')
         if settings['secure_cookies']:
             response.headers.setdefault('Strict-Transport-Security', 'max-age=31536000')
         return response

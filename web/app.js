@@ -23,6 +23,10 @@ function kmatNum(prefix, f, label = 'Fracture toughness, Kmat') {
   return `<div><label for="${prefix}-toughness">${esc(label)} (${si ? 'MPa√m' : 'ksi√in'})</label><input id="${prefix}-toughness" data-${prefix}="toughness" data-kfield="1" type="number" step="any" value="${v}"></div>`;
 }
 const clone = (v) => structuredClone(v);
+// 0.99.59 (EDR-H96): the version this page was built with. The release bump changes it with APP_VERSION (tests/test_frontend_version.py
+// holds them equal). Every server reply carries X-FFS-Version; a different value means the workbench was updated while this page was
+// open, and the page says so and offers a reload instead of showing the server's version as its own.
+const FRONTEND_VERSION='0.99.59';
 const state = {session:{mode:'open',user:null}, audit:null, users:null, policy:null, policyChecks:null, policyDraft:null, materialReference:null, library:null, libraryDraft:null, loadCases:null, solutionGuide:null, solutionSelection:null, level3:null, tearing:null, level3Studies:null, catalog:null, example:null, inputs:null, result:null, tab:'assessment', generation:0, busy:false, mode:'home', workspace:{}, dev:null, devTab:'overview', showArchived:false, allProjects:[],
   projects:[], drafts:[], runs:[], draft:null, title:'', basis:{}, revisions:[], dirty:false, snapshot:null, selectedRuns:[], comparison:null, coefficients:{mode:'example'}, fad:null, fadCurve:null, teeJunction:null, lookup:null, pressureReference:'automatic', pressureSif:'example_g0', crackLength:'finite', crackType:'surface', circumferential:null, sphere:null, plate:null, embedded:null, nozzle:null, bar:null, ring:null, fillet:null, remainingLife:null, lbbOptions:null, characterization:null, characterizationPreview:null, material:{mode:'supplied'}, profiles:{residual:{mode:'uniform'},secondary:{mode:'none'}}, applicability:{declarations:{},reviews:{}}, screening:null,
   study:null, studyResult:null, studyGeneration:0, studyBusy:false, studyError:null, studyStale:false, studyCase:null, studyVariable:'pressure', studyPlotOptions:{axis:'case',unitSystem:'US',caseId:null},
@@ -35,6 +39,7 @@ async function api(path, options = {}) {
   let response;
   try { response = await fetch(path, {headers:{'Content-Type':'application/json'}, ...options}); }
   catch { throw new Error('No response from the workbench server: the network connection was interrupted, the server is restarting, or the sign-in session has ended. Reload the page and try again.'); }
+  noteServerVersion(response.headers.get('X-FFS-Version'));                                   // 0.99.59 (EDR-H96)
   let data;
   try { data = await response.json(); }
   catch { throw new Error(`The workbench server returned an unreadable response (HTTP ${response.status}). Reload the page and try again.`); }
@@ -66,6 +71,32 @@ function showError(error) {
 }
 function clearError() { $('#error').hidden=true;document.querySelectorAll('.dialog-error').forEach(e=>e.hidden=true); }
 function status(message) { $('#status').textContent=(message); }
+// 0.99.59 (EDR-H96): a stale page. The server's version arrives on every reply (and on /api/health when the tab becomes visible again);
+// the first value that differs from this page's raises a non-blocking notice with a reload that keeps the work: an unsaved new
+// assessment is already kept in this browser (savePending), and unsaved edits to a saved draft are saved first.
+function versionLabel(){const short=v=>'v'+String(v||'').split('.').slice(0,2).join('.');return `<span title="This page runs ${esc(FRONTEND_VERSION)}">${short(FRONTEND_VERSION)}</span>${state.staleFrontend?` <span class="version-stale" title="The server runs ${esc(state.staleFrontend.server)}">· update available</span>`:''}`;}
+function noteServerVersion(server){
+  if(!server||server===FRONTEND_VERSION||(state.staleFrontend&&state.staleFrontend.server===server))return;
+  state.staleFrontend={server,seen_at:new Date().toISOString()};
+  document.querySelectorAll('.status-strip .version').forEach(v=>{v.innerHTML=versionLabel();});
+  renderUpdateBanner();
+}
+function renderUpdateBanner(){
+  const host=$('#update-banner');if(!host)return;
+  if(!state.staleFrontend){host.hidden=true;host.innerHTML='';return;}
+  const editing=!!(state.draft&&state.dirty);
+  host.innerHTML=`<b>The workbench was updated to ${esc(state.staleFrontend.server)} while this page was open.</b> This page is still running ${esc(FRONTEND_VERSION)}; reload it to use the new version.
+    <small>${state.pending?'Your unsaved new assessment is kept in this browser and offered again after the reload.':editing?'This draft has unsaved edits: the second button saves a revision first, then reloads.':'Nothing unsaved is open; reloading loses no work.'}</small>
+    <div class="method-actions"><button type="button" class="button primary" id="update-reload">Reload now</button>${editing?'<button type="button" class="button" id="update-save-reload">Save the draft and reload</button>':''}<button type="button" class="link-button" id="update-later">Later</button></div>`;
+  host.hidden=false;
+  $('#update-reload').onclick=()=>{if(state.pending)savePending();location.reload();};
+  if($('#update-save-reload'))$('#update-save-reload').onclick=async()=>{try{await saveDraft();location.reload();}catch(e){showError(e);}};
+  $('#update-later').onclick=()=>{host.hidden=true;};
+}
+if(typeof document!=='undefined'&&typeof document.addEventListener==='function')document.addEventListener('visibilitychange',()=>{   // the unit harness stubs document
+  if(document.visibilityState!=='visible'||state.staleFrontend)return;
+  fetch('/api/health',{cache:'no-store'}).then(r=>noteServerVersion(r.headers.get('X-FFS-Version'))).catch(()=>{});
+});
 function requestPayload() { return {example_id:state.example.id, inputs:clone(state.inputs),coefficients:clone(state.coefficients),fad:clone(state.fad),pressure_reference:state.pressureReference,pressure_sif:state.pressureSif,...(state.crackLength==='infinite'?{crack_length:'infinite'}:{}),...(state.crackType==='through_wall'?{crack_type:'through_wall'}:{}),...(state.circumferential?{circumferential:circPayload()}:{}),...(state.sphere?{sphere:sphPayload()}:{}),...(state.plate?{plate:pltPayload()}:{}),...(state.hole?{hole:holePayload()}:{}),...(state.arbitrary?{arbitrary:arbPayload()}:{}),...(state.embedded?{embedded:embPayload()}:{}),...(state.nozzle?{nozzle:nozPayload()}:{}),...(state.bar?{bar:barPayload()}:{}),...(state.ring?{ring:ringPayload()}:{}),...(state.fillet?{fillet:fwPayload()}:{}),...(state.teeJunction?{tee_junction:clone(state.teeJunction)}:{}),...(state.materialReference?{material_reference:clone(state.materialReference)}:{}),...(state.loadCases&&state.loadCases.cases.length?{load_cases:loadCasesPayload()}:{}),...(state.tearing?{ductile_tearing:tearingPayload()}:{}),...(state.limitingFlaw?{limiting_flaw:clone(state.limitingFlaw)}:{}),...(state.annex9i?{annex_9i:clone(state.annex9i)}:{}),...(state.level3?.method==='C'&&state.methodC?{method_c:methodCPayload()}:{}),...(state.level3?{level3:{...clone(state.level3),study_id:state.level3.study_id||null,tearing_fad:state.level3.method==='D'?(state.fadCurve?'B':'A'):null}}:{}),...(state.solutionSelection&&state.solutionSelection.chosen&&(state.solutionSelection.reason||'').trim()&&routeUnchanged()?{solution_selection:{declaration:clone(state.solutionSelection.declaration),chosen:state.solutionSelection.chosen,reason:state.solutionSelection.reason}}:{}),...(state.remainingLife?.enabled?{remaining_life:rlPayload()}:{}),...(state.lbbOptions?{lbb:clone(state.lbbOptions)}:{}),...(state.component?{component:clone(state.component)}:{}),...(state.primaryProfile?{primary_profile:clone(state.primaryProfile)}:{}),...(state.fadCurve?{fad_curve:fadCurvePayload()}:{}),characterization:clone(state.characterization),material:clone(state.material),stress_profiles:clone(state.profiles),applicability:clone(state.applicability)}; }
 
 function outsideExample() { return state.example?.surface==='outside'; }
@@ -1426,7 +1457,7 @@ function renderHome() {
   };
   const recent=state.runs.slice(0,6);
   $('#home').innerHTML=(`<div class="home-hero"><div><div class="eyebrow">${esc(state.workspace.demo?'DEMO WORKSPACE':'WORKSPACE')}</div><h1>${esc(state.workspace.name||'Local workspace')}</h1><p class="subtitle">Crack-like flaw assessments to API 579-1/ASME FFS-1:2021 Part 9: stress intensity, reference stress, failure assessment diagram, fatigue growth and leak-before-break, with every source and assumption recorded.</p></div><div class="heading-actions"><button type="button" class="button" id="home-new-project">+ New project</button><button type="button" class="button primary" id="home-new-assessment">+ New assessment</button></div></div>
-  <div class="status-strip"><span class="status-chip">API 579-1 Part 9</span><span>Level 2 crack-like flaw calculations to API 579-1/ASME FFS-1:2021 Part 9, with every source and assumption recorded. The fitness-for-service decision remains with the assessing engineer.</span><button type="button" class="link-button" data-open-development>Verification <span class="version">v${esc((state.workspace.application_version||'').split('.').slice(0,2).join('.'))}</span></button></div>
+  <div class="status-strip"><span class="status-chip">API 579-1 Part 9</span><span>Level 2 crack-like flaw calculations to API 579-1/ASME FFS-1:2021 Part 9, with every source and assumption recorded. The fitness-for-service decision remains with the assessing engineer.</span><button type="button" class="link-button" data-open-development>Verification <span class="version">${versionLabel()}</span></button></div>
   ${tourDismissed()?'':`<div class="card getting-started" id="getting-started"><div class="card-head"><h2>Getting started</h2><button type="button" class="link-button" id="tour-dismiss">Got it, hide this</button></div><div class="card-body"><ol><li><b>New assessment</b>Choose the project, describe the flaw (component, crack, surface, loading) and pick the solution the guide offers. No example needed.</li><li><b>Enter what the solution needs</b>Only its inputs are shown; the list at the top says what is still missing and where.</li><li><b>Run, check applicability, save</b>⌘/Ctrl+Enter runs; the Applicability tab lists what must be declared; a saved run is recalculated by the server and can no longer be changed.</li><li><b>Report and review</b>Print the engineering report, compare runs, build parametric studies, and read the engineering basis under Verification &amp; administration.</li></ol></div></div>`}
   ${(()=>{const p=storedPending();return p&&!state.pending?`<div class="card resume-card" id="pending-card"><div class="card-body"><b>Unsaved new assessment:</b> ${esc(p.title||'Untitled')} <small>${esc(projectName(p.pending?.project_id)||'')} · kept in this browser since ${esc(new Date(p.saved_at).toLocaleString())}</small><div class="method-actions"><button type="button" class="button primary" id="resume-pending">Resume</button><button type="button" class="link-button" id="discard-pending">Discard</button></div></div></div>`:'';})()}
   <div class="home-metrics">${[['Projects',totals.projects],['Assessments',totals.drafts],['Saved runs',totals.runs],['Saved studies',totals.studies]].map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join('')}</div>
@@ -1625,7 +1656,7 @@ async function refreshWorkspace() {
   const [projects,all,drafts,runs,workspace,session]=await Promise.all([api('/api/projects'),api('/api/projects?include_archived=true'),api('/api/drafts'),api('/api/assessments'),api('/api/workspace'),api('/api/auth/session')]);
   state.projects=projects;state.allProjects=all;state.drafts=drafts;state.runs=runs;state.workspace=workspace;state.session=session;renderIdentity();
   $('#workspace-name').textContent=workspace.name;$('#workspace-badge').textContent=workspace.demo?'DEMO':'';
-  document.querySelectorAll('.status-strip .version').forEach(v=>v.textContent='v'+workspace.application_version.split('.').slice(0,2).join('.'));
+  document.querySelectorAll('.status-strip .version').forEach(v=>{v.innerHTML=versionLabel();});   // 0.99.59: the page's version, not the server's
   renderWorkspaceNav();renderHistory();if(state.mode==='home')renderHome();syncControls();
 }
 function applyDraft(draft,revisions) {
@@ -4496,7 +4527,7 @@ if($('#account-form')){
 // P2-5 About dialog
 function openAbout(){
   const w=state.workspace||{},v=state.dev?.versions||{};
-  const rows=[['Application',w.application_version||v.application||''],['Calculation engine',v.engine||w.engine_version||'see Verification'],['Standard','API 579-1/ASME FFS-1 2021, Part 9 and Annexes 9A–9F'],['Workspace',w.name||'Local workspace']];
+  const rows=[['Application (server)',w.application_version||v.application||''],['This page (loaded)',FRONTEND_VERSION+(state.staleFrontend?` · the server now runs ${state.staleFrontend.server}: reload to update`:'')],['Calculation engine',v.engine||w.engine_version||'see Verification'],['Standard','API 579-1/ASME FFS-1 2021, Part 9 and Annexes 9A–9F'],['Workspace',w.name||'Local workspace']];
   const body=$('#about-versions')&&$('#about-versions').querySelector&&$('#about-versions').querySelector('tbody');
   if(body)body.innerHTML=rows.map(([k,x])=>`<tr><td>${esc(k)}</td><td>${esc(x)}</td></tr>`).join('');
   const d=$('#about-dialog');if(d&&d.showModal)d.showModal();
