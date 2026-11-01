@@ -6,7 +6,7 @@ the immutable commit and report new findings as R-87 onward.
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.61 | _recorded after the commit_ | R-85 the notice lists what is unsaved and refreshes as editing goes on; R-86 a save is bound to its record and edit generation, a save-and-reload to the place too; the study calls report the version | [REVIEW_REPAIR_09961_INCREMENT.md](REVIEW_REPAIR_09961_INCREMENT.md) | `docs/evidence/review-repair-09961.json` |
+| 0.99.61 | `aa20a80` | R-85 the notice lists what is unsaved and refreshes as editing goes on; R-86 a save is bound to its record and edit generation, a save-and-reload to the place too; the study calls report the version | [REVIEW_REPAIR_09961_INCREMENT.md](REVIEW_REPAIR_09961_INCREMENT.md) | `docs/evidence/review-repair-09961.json` |
 
 Your two probes are repeated in `tests/browser/repair-09961.spec.cjs` with the assertions inverted to the repaired behaviour.
 
@@ -23,5 +23,7 @@ Points that most need an independent eye:
    owed to the record that was saved (its revision count shown somewhere stale)?
 
 The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the strict suite is rerun on a
-clean archive of the final commit. Author's verification is recorded in the increment note and the frozen manifest. No AWS resource,
-model, tag or release was created or changed.
+clean archive of the final commit (`aa20a80`: 1,235 run, no failures, 9 skipped; the extra skip needs a `.git` directory). Author's
+verification for this commit: Python 1,235 OK on SQLite (8 skipped) and on a disposable PostgreSQL (8 skipped), JavaScript 69, contracts
+passed, browser 264/264 at the first run (`.work/verification/ver127/`, untracked). No AWS resource, model, tag or release was created
+or changed.
