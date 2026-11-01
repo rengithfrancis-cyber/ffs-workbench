@@ -1,0 +1,20 @@
+
+Running 10 tests using 1 worker
+
+  ✓   1 tests/browser/samples.spec.cjs:9:3 › sample projects 1–6 are completed from a blank start and match their samples (7.9s)
+  ✓   2 tests/browser/samples.spec.cjs:9:3 › sample projects 7–12 are completed from a blank start and match their samples (8.1s)
+  ✓   3 tests/browser/samples.spec.cjs:9:3 › sample projects 13–18 are completed from a blank start and match their samples (7.4s)
+  ✓   4 tests/browser/samples.spec.cjs:9:3 › sample projects 19–24 are completed from a blank start and match their samples (7.4s)
+  ✓   5 tests/browser/samples.spec.cjs:9:3 › sample projects 25–30 are completed from a blank start and match their samples (7.3s)
+  ✓   6 tests/browser/samples.spec.cjs:9:3 › sample projects 31–36 are completed from a blank start and match their samples (7.3s)
+  ✓   7 tests/browser/samples.spec.cjs:9:3 › sample projects 37–42 are completed from a blank start and match their samples (7.1s)
+  ✓   8 tests/browser/samples.spec.cjs:9:3 › sample projects 43–48 are completed from a blank start and match their samples (7.1s)
+  ✓   9 tests/browser/samples.spec.cjs:9:3 › sample projects 49–54 are completed from a blank start and match their samples (7.2s)
+  ✓  10 tests/browser/samples.spec.cjs:9:3 › sample projects 55–55 are completed from a blank start and match their samples (2.5s)
+
+  10 passed (1.2m)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

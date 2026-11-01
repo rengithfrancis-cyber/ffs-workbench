@@ -1,0 +1,29 @@
+{
+  "commit": "fdf01fed536216ea41e1e951037083477f6c43e4",
+  "review_request": "7c83aa6",
+  "manifest_hashes_verified": 1467,
+  "samples": {
+    "batches_passed": 10,
+    "samples": 55,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "stale_probe": {
+    "sample": "sample-39",
+    "passed": true,
+    "annotations": 1,
+    "timeout_pass": 5,
+    "run_pass": 6
+  },
+  "blocked_probe": {
+    "expected_failure": true,
+    "failure": "Run was not reached in 12 passes",
+    "annotations": 12
+  },
+  "setup_attempts": [
+    "Selected .venv lacks uvicorn; failed before app startup.",
+    "System Python available; sandbox blocked localhost binding.",
+    "Approved execution passed sample suite and produced expected probe outcomes."
+  ],
+  "scope": "Test change and runtime-metadata diff; no full Python, JS or 255-test browser rerun; no AWS changes."
+}

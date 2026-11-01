@@ -1,0 +1,331 @@
+{
+  "config": {
+    "configFile": "/Users/Jackie/Documents/ASME software/.work/codex-review-09957/codex-probes.config.cjs",
+    "rootDir": "/Users/Jackie/Documents/ASME software/.work/codex-review-09957/tests/browser",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "probe-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/Users/Jackie/Documents/ASME software/.work/codex-review-09957/probe-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/Jackie/Documents/ASME software/.work/codex-review-09957/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/codex-*.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "codex-blocked.spec.cjs",
+      "file": "codex-blocked.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "sample projects 1–1 are completed from a blank start and match their samples",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "caught-next-click",
+                  "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 1: Next click failed: Injected permanent Next blockage"
+                },
+                {
+                  "type": "caught-next-click",
+                  "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 2: Next click failed: Injected permanent Next blockage"
+                },
+                {
+                  "type": "caught-next-click",
+                  "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 3: Next click failed: Injected permanent Next blockage"
+                },
+                {
+                  "type": "caught-next-click",
+                  "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 4: Next click failed: Injected permanent Next blockage"
+                },
+                {
+                  "type": "caught-next-click",
+                  "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 5: Next click failed: Injected permanent Next blockage"
+                },
+                {
+                  "type": "caught-next-click",
+                  "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 6: Next click failed: Injected permanent Next blockage"
+                },
+                {
+                  "type": "caught-next-click",
+                  "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 7: Next click failed: Injected permanent Next blockage"
+                },
+                {
+                  "type": "caught-next-click",
+                  "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 8: Next click failed: Injected permanent Next blockage"
+                },
+                {
+                  "type": "caught-next-click",
+                  "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 9: Next click failed: Injected permanent Next blockage"
+                },
+                {
+                  "type": "caught-next-click",
+                  "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 10: Next click failed: Injected permanent Next blockage"
+                },
+                {
+                  "type": "caught-next-click",
+                  "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 11: Next click failed: Injected permanent Next blockage"
+                },
+                {
+                  "type": "caught-next-click",
+                  "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 12: Next click failed: Injected permanent Next blockage"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 2910,
+                  "error": {
+                    "message": "Error: Infinite-length embedded longitudinal flaw in a cylinder: Run was not reached in 12 passes; caught Next clicks: Infinite-length embedded longitudinal flaw in a cylinder: pass 1: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 2: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 3: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 4: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 5: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 6: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 7: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 8: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 9: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 10: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 11: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 12: Next click failed: Injected permanent Next blockage\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: Infinite-length embedded longitudinal flaw in a cylinder: Run was not reached in 12 passes; caught Next clicks: Infinite-length embedded longitudinal flaw in a cylinder: pass 1: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 2: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 3: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 4: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 5: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 6: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 7: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 8: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 9: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 10: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 11: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 12: Next click failed: Injected permanent Next blockage\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /Users/Jackie/Documents/ASME software/.work/codex-review-09957/tests/browser/codex-blocked.spec.cjs:41:130",
+                    "location": {
+                      "file": "/Users/Jackie/Documents/ASME software/.work/codex-review-09957/tests/browser/codex-blocked.spec.cjs",
+                      "column": 130,
+                      "line": 41
+                    },
+                    "snippet": "  39 |         await busy(page);\n  40 |       }\n> 41 |       expect(ran,`${s.name}: Run was not reached in 12 passes${caught.length?`; caught Next clicks: ${caught.join(' | ')}`:''}`).toBe(true);\n     |                                                                                                                                  ^\n  42 |       await busy(page);\n  43 |       await expect(page.locator('#sample-verdict'),`${s.name}${caught.length?` (caught Next clicks: ${caught.join(' | ')})`:''}`).toContainText('Your result matches the sample');\n  44 |       await expect(page.locator('#draft-status')).toContainText('Draft revision');"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/Jackie/Documents/ASME software/.work/codex-review-09957/tests/browser/codex-blocked.spec.cjs",
+                        "column": 130,
+                        "line": 41
+                      },
+                      "message": "Error: Infinite-length embedded longitudinal flaw in a cylinder: Run was not reached in 12 passes; caught Next clicks: Infinite-length embedded longitudinal flaw in a cylinder: pass 1: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 2: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 3: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 4: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 5: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 6: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 7: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 8: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 9: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 10: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 11: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 12: Next click failed: Injected permanent Next blockage\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  39 |         await busy(page);\n  40 |       }\n> 41 |       expect(ran,`${s.name}: Run was not reached in 12 passes${caught.length?`; caught Next clicks: ${caught.join(' | ')}`:''}`).toBe(true);\n     |                                                                                                                                  ^\n  42 |       await busy(page);\n  43 |       await expect(page.locator('#sample-verdict'),`${s.name}${caught.length?` (caught Next clicks: ${caught.join(' | ')})`:''}`).toContainText('Your result matches the sample');\n  44 |       await expect(page.locator('#draft-status')).toContainText('Draft revision');\n    at /Users/Jackie/Documents/ASME software/.work/codex-review-09957/tests/browser/codex-blocked.spec.cjs:41:130"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-29T05:55:12.739Z",
+                  "annotations": [
+                    {
+                      "type": "caught-next-click",
+                      "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 1: Next click failed: Injected permanent Next blockage"
+                    },
+                    {
+                      "type": "caught-next-click",
+                      "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 2: Next click failed: Injected permanent Next blockage"
+                    },
+                    {
+                      "type": "caught-next-click",
+                      "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 3: Next click failed: Injected permanent Next blockage"
+                    },
+                    {
+                      "type": "caught-next-click",
+                      "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 4: Next click failed: Injected permanent Next blockage"
+                    },
+                    {
+                      "type": "caught-next-click",
+                      "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 5: Next click failed: Injected permanent Next blockage"
+                    },
+                    {
+                      "type": "caught-next-click",
+                      "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 6: Next click failed: Injected permanent Next blockage"
+                    },
+                    {
+                      "type": "caught-next-click",
+                      "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 7: Next click failed: Injected permanent Next blockage"
+                    },
+                    {
+                      "type": "caught-next-click",
+                      "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 8: Next click failed: Injected permanent Next blockage"
+                    },
+                    {
+                      "type": "caught-next-click",
+                      "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 9: Next click failed: Injected permanent Next blockage"
+                    },
+                    {
+                      "type": "caught-next-click",
+                      "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 10: Next click failed: Injected permanent Next blockage"
+                    },
+                    {
+                      "type": "caught-next-click",
+                      "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 11: Next click failed: Injected permanent Next blockage"
+                    },
+                    {
+                      "type": "caught-next-click",
+                      "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 12: Next click failed: Injected permanent Next blockage"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/Jackie/Documents/ASME software/.work/codex-review-09957/probe-results/codex-blocked-sample-proje-5f3b5-art-and-match-their-samples/test-failed-1.png"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/Jackie/Documents/ASME software/.work/codex-review-09957/probe-results/codex-blocked-sample-proje-5f3b5-art-and-match-their-samples/error-context.md"
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/Jackie/Documents/ASME software/.work/codex-review-09957/probe-results/codex-blocked-sample-proje-5f3b5-art-and-match-their-samples/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/Jackie/Documents/ASME software/.work/codex-review-09957/tests/browser/codex-blocked.spec.cjs",
+                    "column": 130,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "fb77696d6d69b416d25c-b08fd41883d8c51d117b",
+          "file": "codex-blocked.spec.cjs",
+          "line": 9,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "codex-stale.spec.cjs",
+      "file": "codex-stale.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "sample projects 1–1 are completed from a blank start and match their samples",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [
+                {
+                  "type": "caught-next-click",
+                  "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 5: Next click failed: locator.click: Timeout 10000ms exceeded."
+                },
+                {
+                  "type": "walk-passes",
+                  "description": "{\"sample\":\"sample-39\",\"passes\":6,\"caught\":1}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 12861,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-29T05:55:16.313Z",
+                  "annotations": [
+                    {
+                      "type": "caught-next-click",
+                      "description": "Infinite-length embedded longitudinal flaw in a cylinder: pass 5: Next click failed: locator.click: Timeout 10000ms exceeded."
+                    },
+                    {
+                      "type": "walk-passes",
+                      "description": "{\"sample\":\"sample-39\",\"passes\":6,\"caught\":1}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3a273ec618d1f7fd8043-122e57ecd5669cf799f3",
+          "file": "codex-stale.spec.cjs",
+          "line": 9,
+          "column": 3
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-29T05:55:12.439Z",
+    "duration": 16918.633,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

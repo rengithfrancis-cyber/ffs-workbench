@@ -1,0 +1,46 @@
+
+Running 2 tests using 1 worker
+
+  ✘  1 tests/browser/codex-blocked.spec.cjs:9:3 › sample projects 1–1 are completed from a blank start and match their samples (2.9s)
+  ✓  2 tests/browser/codex-stale.spec.cjs:9:3 › sample projects 1–1 are completed from a blank start and match their samples (12.9s)
+
+
+  1) tests/browser/codex-blocked.spec.cjs:9:3 › sample projects 1–1 are completed from a blank start and match their samples 
+
+    Error: Infinite-length embedded longitudinal flaw in a cylinder: Run was not reached in 12 passes; caught Next clicks: Infinite-length embedded longitudinal flaw in a cylinder: pass 1: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 2: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 3: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 4: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 5: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 6: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 7: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 8: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 9: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 10: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 11: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 12: Next click failed: Injected permanent Next blockage
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      39 |         await busy(page);
+      40 |       }
+    > 41 |       expect(ran,`${s.name}: Run was not reached in 12 passes${caught.length?`; caught Next clicks: ${caught.join(' | ')}`:''}`).toBe(true);
+         |                                                                                                                                  ^
+      42 |       await busy(page);
+      43 |       await expect(page.locator('#sample-verdict'),`${s.name}${caught.length?` (caught Next clicks: ${caught.join(' | ')})`:''}`).toContainText('Your result matches the sample');
+      44 |       await expect(page.locator('#draft-status')).toContainText('Draft revision');
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09957/tests/browser/codex-blocked.spec.cjs:41:130
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    probe-results/codex-blocked-sample-proje-5f3b5-art-and-match-their-samples/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: probe-results/codex-blocked-sample-proje-5f3b5-art-and-match-their-samples/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    probe-results/codex-blocked-sample-proje-5f3b5-art-and-match-their-samples/trace.zip
+    Usage:
+
+        npx playwright show-trace probe-results/codex-blocked-sample-proje-5f3b5-art-and-match-their-samples/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/codex-blocked.spec.cjs:9:3 › sample projects 1–1 are completed from a blank start and match their samples 
+  1 passed (16.9s)
