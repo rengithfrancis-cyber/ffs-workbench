@@ -1,0 +1,178 @@
+{
+  "config": {
+    "configFile": "/Users/Jackie/Documents/ASME software/.work/codex-review-09957/ui-audit.config.cjs",
+    "rootDir": "/Users/Jackie/Documents/ASME software/.work/codex-review-09957/tests/browser",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "ui-probe-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/Users/Jackie/Documents/ASME software/.work/codex-review-09957/ui-probe-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/Jackie/Documents/ASME software/.work/codex-review-09957/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/ui-audit-tools.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "ui-audit-tools.spec.cjs",
+      "file": "ui-audit-tools.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "all tools 1440",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3321,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-01T18:16:10.679Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layouts",
+                      "contentType": "application/json",
+                      "body": "W3siaWQiOiJsZXZlbDEiLCJ3aWR0aCI6MTQ0MCwic2Nyb2xsIjoxNDQwfSx7ImlkIjoiZ3Jvd3RoIiwid2lkdGgiOjE0NDAsInNjcm9sbCI6MTQ0MH0seyJpZCI6ImNoYXJweSIsIndpZHRoIjoxNDQwLCJzY3JvbGwiOjE0NDB9LHsiaWQiOiJlc3RpbWF0aW9uIiwid2lkdGgiOjE0NDAsInNjcm9sbCI6MTQ0MH0seyJpZCI6Imxhd3MiLCJ3aWR0aCI6MTQ0MCwic2Nyb2xsIjoxNDQwfSx7ImlkIjoiY29hIiwid2lkdGgiOjE0NDAsInNjcm9sbCI6MTQ0MH0seyJpZCI6ImxiYiIsIndpZHRoIjoxNDQwLCJzY3JvbGwiOjE0NDB9LHsiaWQiOiJpbmZpbml0ZSIsIndpZHRoIjoxNDQwLCJzY3JvbGwiOjE0NDB9LHsiaWQiOiJsb25naXR1ZGluYWwiLCJ3aWR0aCI6MTQ0MCwic2Nyb2xsIjoxNDQwfSx7ImlkIjoidGhyb3VnaHdhbGwiLCJ3aWR0aCI6MTQ0MCwic2Nyb2xsIjoxNDQwfSx7ImlkIjoiY2lyY3VtZmVyZW50aWFsIiwid2lkdGgiOjE0NDAsInNjcm9sbCI6MTQ0MH0seyJpZCI6InJpbmciLCJ3aWR0aCI6MTQ0MCwic2Nyb2xsIjoxNDQwfSx7ImlkIjoicGxhdGUiLCJ3aWR0aCI6MTQ0MCwic2Nyb2xsIjoxNDQwfSx7ImlkIjoiaG9sZSIsIndpZHRoIjoxNDQwLCJzY3JvbGwiOjE0NDB9LHsiaWQiOiJlbWJlZGRlZCIsIndpZHRoIjoxNDQwLCJzY3JvbGwiOjE0NDB9LHsiaWQiOiJzcGhlcmUiLCJ3aWR0aCI6MTQ0MCwic2Nyb2xsIjoxNDQwfSx7ImlkIjoibm96emxlIiwid2lkdGgiOjE0NDAsInNjcm9sbCI6MTQ0MH0seyJpZCI6ImJhciIsIndpZHRoIjoxNDQwLCJzY3JvbGwiOjE0NDB9LHsiaWQiOiJmaWxsZXQiLCJ3aWR0aCI6MTQ0MCwic2Nyb2xsIjoxNDQwfSx7ImlkIjoid2VpZ2h0Zm4iLCJ3aWR0aCI6MTQ0MCwic2Nyb2xsIjoxNDQwfSx7ImlkIjoic3RyZXNzYW5hbHlzaXMiLCJ3aWR0aCI6MTQ0MCwic2Nyb2xsIjoxNDQwfV0="
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "552dc6bc18b840451cfc-462d015d7e7ee9307678",
+          "file": "ui-audit-tools.spec.cjs",
+          "line": 2,
+          "column": 31
+        },
+        {
+          "title": "all tools 390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3351,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-01T18:16:14.378Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "layouts",
+                      "contentType": "application/json",
+                      "body": "W3siaWQiOiJsZXZlbDEiLCJ3aWR0aCI6MzkwLCJzY3JvbGwiOjM5MH0seyJpZCI6Imdyb3d0aCIsIndpZHRoIjozOTAsInNjcm9sbCI6MzkwfSx7ImlkIjoiY2hhcnB5Iiwid2lkdGgiOjM5MCwic2Nyb2xsIjozOTB9LHsiaWQiOiJlc3RpbWF0aW9uIiwid2lkdGgiOjM5MCwic2Nyb2xsIjozOTB9LHsiaWQiOiJsYXdzIiwid2lkdGgiOjM5MCwic2Nyb2xsIjozOTB9LHsiaWQiOiJjb2EiLCJ3aWR0aCI6MzkwLCJzY3JvbGwiOjM5MH0seyJpZCI6ImxiYiIsIndpZHRoIjozOTAsInNjcm9sbCI6MzkwfSx7ImlkIjoiaW5maW5pdGUiLCJ3aWR0aCI6MzkwLCJzY3JvbGwiOjM5MH0seyJpZCI6ImxvbmdpdHVkaW5hbCIsIndpZHRoIjozOTAsInNjcm9sbCI6MzkwfSx7ImlkIjoidGhyb3VnaHdhbGwiLCJ3aWR0aCI6MzkwLCJzY3JvbGwiOjM5MH0seyJpZCI6ImNpcmN1bWZlcmVudGlhbCIsIndpZHRoIjozOTAsInNjcm9sbCI6MzkwfSx7ImlkIjoicmluZyIsIndpZHRoIjozOTAsInNjcm9sbCI6MzkwfSx7ImlkIjoicGxhdGUiLCJ3aWR0aCI6MzkwLCJzY3JvbGwiOjM5MH0seyJpZCI6ImhvbGUiLCJ3aWR0aCI6MzkwLCJzY3JvbGwiOjM5MH0seyJpZCI6ImVtYmVkZGVkIiwid2lkdGgiOjM5MCwic2Nyb2xsIjozOTB9LHsiaWQiOiJzcGhlcmUiLCJ3aWR0aCI6MzkwLCJzY3JvbGwiOjM5MH0seyJpZCI6Im5venpsZSIsIndpZHRoIjozOTAsInNjcm9sbCI6MzkwfSx7ImlkIjoiYmFyIiwid2lkdGgiOjM5MCwic2Nyb2xsIjozOTB9LHsiaWQiOiJmaWxsZXQiLCJ3aWR0aCI6MzkwLCJzY3JvbGwiOjM5MH0seyJpZCI6IndlaWdodGZuIiwid2lkdGgiOjM5MCwic2Nyb2xsIjozOTB9LHsiaWQiOiJzdHJlc3NhbmFseXNpcyIsIndpZHRoIjozOTAsInNjcm9sbCI6MzkwfV0="
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "552dc6bc18b840451cfc-4bda58ebd15c83d58e03",
+          "file": "ui-audit-tools.spec.cjs",
+          "line": 2,
+          "column": 31
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-01T18:16:10.405Z",
+    "duration": 7367.759,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

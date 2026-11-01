@@ -1,0 +1,125 @@
+
+Running 76 tests using 1 worker
+
+  ✓   1 tests/browser/access.spec.cjs:71:1 › review independence › the approver who saved a run cannot accept it, and evidence flags cannot be accepted as is (3.0s)
+  ✓   2 tests/browser/assessment-finder.spec.cjs:12:1 › words only suggest facts; one question at a time; an unconfirmed fact never makes a match (2.1s)
+  ✓   3 tests/browser/assessment-finder.spec.cjs:29:1 › a through-wall crack with a remaining-life objective is an unsupported combination with its alternatives (1.9s)
+  ✓   4 tests/browser/assessment-finder.spec.cjs:42:1 › a route opens the start dialog; facts the finder did not establish are checked before Start; provenance is recorded (2.3s)
+  ✓   5 tests/browser/assessment-finder.spec.cjs:68:1 › a calculator tool opens blank from Home, with nothing saved (2.1s)
+  ✓   6 tests/browser/assessment-finder.spec.cjs:82:1 › a blank tool session keeps nothing from an earlier assessment or tool use (R-46) (2.6s)
+  ✓   7 tests/browser/assessment-finder.spec.cjs:102:1 › a late search answer never overwrites a newer description (3.7s)
+  ✓   8 tests/browser/assessment-finder.spec.cjs:118:1 › an answer to the old words that arrives during the debounce is discarded, and old cards go at once (R-47) (3.5s)
+  ✓   9 tests/browser/characterization.spec.cjs:3:1 › 9.3.6 characterization previews, applies to a and c, is recorded and becomes stale after an edit (1.9s)
+  ✘  10 tests/browser/codex-blocked.spec.cjs:9:3 › sample projects 1–1 are completed from a blank start and match their samples (2.8s)
+  ✓  11 tests/browser/codex-stale.spec.cjs:9:3 › sample projects 1–1 are completed from a blank start and match their samples (12.7s)
+  ✓  12 tests/browser/comments.spec.cjs:3:1 › comments: a reviewer anchors a comment to a STEP, the author replies, the thread is resolved and the report prints the appendix (3.0s)
+  ✓  13 tests/browser/controls-09939.spec.cjs:53:1 › template fetch failure › a failed template fetch is not shown as an empty library (UI-023) (1.0s)
+  ✓  14 tests/browser/controls-09939.spec.cjs:64:1 › a draft copied from an outside-surface reproduction does not offer Save as template (UI-022) (1.5s)
+  ✓  15 tests/browser/figures-report.spec.cjs:43:1 › home project card opens the project engineering report with flaw and study sections (1.3s)
+  ✓  16 tests/browser/finder-generic-09948.spec.cjs:6:1 › “crack” lists the routes with a question, and a confirmed component narrows them (1.9s)
+  ✓  17 tests/browser/finder-reading.spec.cjs:21:1 › without a model there is no reading button and search works (1.8s)
+  ✓  18 tests/browser/finder-reading.spec.cjs:27:1 › model proposals show the user's words and count only when confirmed (2.0s)
+  ✓  19 tests/browser/finder-reading.spec.cjs:46:1 › conflicts are questions, and a refusal keeps search working (2.1s)
+  ✓  20 tests/browser/finder-reading.spec.cjs:60:1 › a reading that arrives after the description changed is discarded (2.6s)
+  ✓  21 tests/browser/finder-reading.spec.cjs:76:1 › a start from confirmed model proposals records the model and prompt in the selection reason (2.6s)
+  ✓  22 tests/browser/home-projects.spec.cjs:10:1 › home dashboard: create, rename, delete-if-empty, archive and restore projects; development area (3.8s)
+  ✓  23 tests/browser/identity.spec.cjs:6:1 › identity: an open workspace gets its first account, changes are stamped with the signed-in user, the audit log lists them, and signing out closes the workspace to changes (3.6s)
+  ✓  24 tests/browser/issuance.spec.cjs:3:1 › issuance: an accepted record is issued from the review card, the package prints ISSUED, a later print is a rendition and a second issuance supersedes (4.0s)
+  ✓  25 tests/browser/members.spec.cjs:9:1 › project lead adds a member and restricts the project; an outsider no longer sees it (1.9s)
+  ✓  26 tests/browser/navigation-09940.spec.cjs:6:3 › Home leads to new work and templates; Learn, Reference and Tools hold the rest (1440 px) (1.2s)
+  ✓  27 tests/browser/navigation-09940.spec.cjs:6:3 › Home leads to new work and templates; Learn, Reference and Tools hold the rest (390 px) (1.0s)
+  ✓  28 tests/browser/navigation-09940.spec.cjs:28:1 › deep links open a destination, and an assessment folds the calculators behind Tools (1.3s)
+  ✓  29 tests/browser/navigation-09940.spec.cjs:43:1 › templates show their units, revision and author (IA-02) (1.1s)
+  ✓  30 tests/browser/outside-family.spec.cjs:6:1 › an outside-surface longitudinal cylinder crack starts as a normal assessment and template (1.7s)
+  ✓  31 tests/browser/own-workflow.spec.cjs:21:1 › own workflow: company checklist gates the run, and an assessment becomes a template for the next one (3.9s)
+  ✓  32 tests/browser/pe-comments-09931.spec.cjs:7:1 › start dialog and geometry › getting started, start dialog and cylinder geometry follow the PE comments (1.6s)
+  ✓  33 tests/browser/pe-comments-09931.spec.cjs:62:1 › the flaw figure cites the printed page of the code (1.1s)
+  ✓  34 tests/browser/pe-feedback.spec.cjs:3:1 › PE review: the 9B.12.2 general solution route from the fillet form, the austenitic toughness estimate, and the Step 9/10 statements in the report (2.4s)
+  ✓  35 tests/browser/repair-09942.spec.cjs:31:1 › R-60: a template whose calculation contradicts its declaration is refused even when incomplete (952ms)
+  ✓  36 tests/browser/repair-09943.spec.cjs:20:1 › T42-1: a template with an empty circumferential block is checked as circumferential (961ms)
+  ✓  37 tests/browser/repair-09943.spec.cjs:26:1 › T42-2: a cylinder edited to a plate saves as a plate template with a derived declaration (1.8s)
+  ✓  38 tests/browser/repair-09943.spec.cjs:42:1 › T42-3: a consistent legacy template starts on its reconciled route with its values (1.8s)
+  ✓  39 tests/browser/repair-09944.spec.cjs:12:1 › F2: a template saved after a route edit carries the earlier declaration and is marked derived (1.8s)
+  ✓  40 tests/browser/repair-09945.spec.cjs:8:1 › R-67: a correctly declared template with an empty route block starts, opens every step and runs (2.3s)
+  ✓  41 tests/browser/repair-09945.spec.cjs:25:1 › R-68: a malformed template is refused with its reason and the library still lists (960ms)
+  ✓  42 tests/browser/repair-09946.spec.cjs:17:1 › R-70: Codex's four unusable templates are refused and never listed (1.1s)
+  ✓  43 tests/browser/repair-09946.spec.cjs:29:1 › R-70: every null or omitted member the server accepts gives a template that starts and opens (2.0m)
+  ✓  44 tests/browser/repair-09950.spec.cjs:27:1 › R-74: the Annex 9H preview on Material & stress equals the run (1.8s)
+  ✓  45 tests/browser/repair-09950.spec.cjs:49:1 › R-72: Master Curve on a round bar previews and runs without a half-length (1.6s)
+  ✓  46 tests/browser/repair-09952.spec.cjs:32:1 › R-79: a delayed pre-reply comments response does not erase the displayed saved reply (2.1s)
+  ✓  47 tests/browser/repair-09952.spec.cjs:48:1 › R-79: a delayed pre-resolve comments response does not reopen the displayed resolved thread (2.2s)
+  ✓  48 tests/browser/repair-09953.spec.cjs:32:1 › R-81: a late comment save on record A leaves the draft being typed on record B alone (1.9s)
+  ✓  49 tests/browser/repair-09953.spec.cjs:70:1 › R-81: a late review event on record A leaves the review notes being typed on record B alone (2.0s)
+  ✓  50 tests/browser/repair-09954.spec.cjs:36:1 › R-82: review notes typed while a same-record save is pending survive it; the fields left unchanged are cleared (1.2s)
+  ✓  51 tests/browser/repair-09954.spec.cjs:54:1 › R-82: a disposition entered while a same-record review save is pending survives it and is cleared by its own save (1.5s)
+  ✓  52 tests/browser/repair-09954.spec.cjs:73:1 › R-82: issuance text typed while a same-record issuance save is pending survives it; the issuer sent is cleared (2.3s)
+  ✓  53 tests/browser/review-fixes-09924.spec.cjs:5:1 › unit changes convert Method C, Annex 9I and the sizing allowance; load-case removal keeps other inputs (2.6s)
+  ✓  54 tests/browser/review-fixes-09925.spec.cjs:18:1 › a failing Method C governs the diagram heading; the Part 9 FAD is comparison only (1.5s)
+  ✓  55 tests/browser/review-fixes-09925.spec.cjs:31:1 › Method E is shown as governing and not evaluated; without Level 3 the heading is unchanged (1.6s)
+  ✓  56 tests/browser/review-flags.spec.cjs:3:1 › review flags: the Basis tab lists the STEP inputs without a recorded basis, a sourced uniform residual clears its flag, saved runs show a badge (2.1s)
+  ✓  57 tests/browser/review.spec.cjs:3:1 › engineering review: a saved run is UNREVIEWED until a reviewer dispositions its flags and accepts it; the report and the sidebar show the state (2.5s)
+  ✓  58 tests/browser/samples.spec.cjs:9:3 › sample projects 1–6 are completed from a blank start and match their samples (7.3s)
+  ✓  59 tests/browser/samples.spec.cjs:9:3 › sample projects 7–12 are completed from a blank start and match their samples (7.5s)
+  ✓  60 tests/browser/samples.spec.cjs:9:3 › sample projects 13–18 are completed from a blank start and match their samples (17.5s)
+  ✓  61 tests/browser/samples.spec.cjs:9:3 › sample projects 19–24 are completed from a blank start and match their samples (7.5s)
+  ✓  62 tests/browser/samples.spec.cjs:9:3 › sample projects 25–30 are completed from a blank start and match their samples (7.3s)
+  ✓  63 tests/browser/samples.spec.cjs:9:3 › sample projects 31–36 are completed from a blank start and match their samples (7.2s)
+  ✓  64 tests/browser/samples.spec.cjs:9:3 › sample projects 37–42 are completed from a blank start and match their samples (7.3s)
+  ✓  65 tests/browser/samples.spec.cjs:9:3 › sample projects 43–48 are completed from a blank start and match their samples (7.3s)
+  ✓  66 tests/browser/samples.spec.cjs:9:3 › sample projects 49–54 are completed from a blank start and match their samples (7.3s)
+  ✓  67 tests/browser/samples.spec.cjs:9:3 › sample projects 55–55 are completed from a blank start and match their samples (2.6s)
+  ✓  68 tests/browser/saved-studies.spec.cjs:54:1 › a saved preview reopens after reload with identical results and no calculation (2.3s)
+  ✓  69 tests/browser/saved-studies.spec.cjs:85:1 › standalone and project records filter and paginate without touching the working study (2.2s)
+  ✓  70 tests/browser/saved-studies.spec.cjs:217:1 › changing the save destination preserves the preview and requires a new archive (1.8s)
+  ✓  71 tests/browser/studies.spec.cjs:139:1 › exported JSON is the unsaved preview with snapshots and fingerprints (1.6s)
+  ✓  72 tests/browser/study-data.spec.cjs:164:1 › applying case rows during a delayed preview discards the obsolete response (1.5s)
+  ✓  73 tests/browser/study-plots.spec.cjs:52:1 › plot inspection and units leave current preview, export and save identity unchanged (1.5s)
+  ✓  74 tests/browser/tool-runs.spec.cjs:6:1 › tool results save to a project as immutable records and reopen without recalculation (2.3s)
+  ✓  75 tests/browser/transitions-09939.spec.cjs:5:1 › a template is detached when its flaw description changes (UI-007) (1.2s)
+  ✓  76 tests/browser/workflows.spec.cjs:119:1 › project revisions, immutable runs, reports, JSON export and comparison (3.1s)
+
+
+  1) tests/browser/codex-blocked.spec.cjs:9:3 › sample projects 1–1 are completed from a blank start and match their samples 
+
+    Error: Infinite-length embedded longitudinal flaw in a cylinder: Run was not reached in 12 passes; caught Next clicks: Infinite-length embedded longitudinal flaw in a cylinder: pass 1: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 2: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 3: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 4: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 5: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 6: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 7: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 8: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 9: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 10: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 11: Next click failed: Injected permanent Next blockage | Infinite-length embedded longitudinal flaw in a cylinder: pass 12: Next click failed: Injected permanent Next blockage
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      39 |         await busy(page);
+      40 |       }
+    > 41 |       expect(ran,`${s.name}: Run was not reached in 12 passes${caught.length?`; caught Next clicks: ${caught.join(' | ')}`:''}`).toBe(true);
+         |                                                                                                                                  ^
+      42 |       await busy(page);
+      43 |       await expect(page.locator('#sample-verdict'),`${s.name}${caught.length?` (caught Next clicks: ${caught.join(' | ')})`:''}`).toContainText('Your result matches the sample');
+      44 |       await expect(page.locator('#draft-status')).toContainText('Draft revision');
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09957/tests/browser/codex-blocked.spec.cjs:41:130
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/codex-blocked-sample-proje-5f3b5-art-and-match-their-samples/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/codex-blocked-sample-proje-5f3b5-art-and-match-their-samples/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/codex-blocked-sample-proje-5f3b5-art-and-match-their-samples/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/codex-blocked-sample-proje-5f3b5-art-and-match-their-samples/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/codex-blocked.spec.cjs:9:3 › sample projects 1–1 are completed from a blank start and match their samples 
+  75 passed (5.8m)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

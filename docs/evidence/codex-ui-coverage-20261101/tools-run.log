@@ -1,0 +1,7 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests/browser/ui-audit-tools.spec.cjs:2:31 › all tools 1440 (3.3s)
+  ✓  2 tests/browser/ui-audit-tools.spec.cjs:2:31 › all tools 390 (3.4s)
+
+  2 passed (7.4s)
