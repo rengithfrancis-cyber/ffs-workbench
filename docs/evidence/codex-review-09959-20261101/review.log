@@ -1,0 +1,25 @@
+
+Running 15 tests using 1 worker
+
+  ✓   1 tests/browser/codex-update.spec.cjs:2:1 › unsaved tool falsely advertised safe to reload (2.2s)
+  ✓   2 tests/browser/own-workflow.spec.cjs:14:1 › own workflow: company checklist gates the run, and an assessment becomes a template for the next one (4.0s)
+  ✓   3 tests/browser/samples.spec.cjs:9:3 › sample projects 1–6 are completed from a blank start and match their samples (7.4s)
+  ✓   4 tests/browser/samples.spec.cjs:9:3 › sample projects 7–12 are completed from a blank start and match their samples (7.7s)
+  ✓   5 tests/browser/samples.spec.cjs:9:3 › sample projects 13–18 are completed from a blank start and match their samples (7.4s)
+  ✓   6 tests/browser/samples.spec.cjs:9:3 › sample projects 19–24 are completed from a blank start and match their samples (7.4s)
+  ✓   7 tests/browser/samples.spec.cjs:9:3 › sample projects 25–30 are completed from a blank start and match their samples (7.2s)
+  ✓   8 tests/browser/samples.spec.cjs:9:3 › sample projects 31–36 are completed from a blank start and match their samples (7.2s)
+  ✓   9 tests/browser/samples.spec.cjs:9:3 › sample projects 37–42 are completed from a blank start and match their samples (7.2s)
+  ✓  10 tests/browser/samples.spec.cjs:9:3 › sample projects 43–48 are completed from a blank start and match their samples (7.3s)
+  ✓  11 tests/browser/samples.spec.cjs:9:3 › sample projects 49–54 are completed from a blank start and match their samples (7.3s)
+  ✓  12 tests/browser/samples.spec.cjs:9:3 › sample projects 55–55 are completed from a blank start and match their samples (2.5s)
+  ✓  13 tests/browser/stale-frontend-09959.spec.cjs:17:1 › an open tab learns of a newer server; Reload now keeps the unsaved new assessment (1.5s)
+  ✓  14 tests/browser/stale-frontend-09959.spec.cjs:40:1 › a draft with unsaved edits is saved as a revision before the reload (2.2s)
+  ✓  15 tests/browser/stale-frontend-09959.spec.cjs:61:1 › with no newer server there is no notice; replies name the version and the page revalidates (1.6s)
+
+  15 passed (1.4m)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m
