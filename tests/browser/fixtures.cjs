@@ -144,4 +144,38 @@ async function fillInputs(page,pairs){
     await el.fill(v);
   }
 }
-module.exports={test,expect,openExample,reloadToExample,runCurrent,tab,saveSnapshot,expectedResourceError,fillInputs};
+// 0.99.58: one bounded walk through the step guide, shared by samples.spec.cjs and own-workflow.spec.cjs (Codex R-84 and the 0.99.56/0.99.57
+// follow-ups). Each pass fills the sample panel if it is offered, waits for the step's own control, then clicks Run (default) or stops when
+// the next step is one of `stopAt`. Every click is bounded; a failed click is recorded (the first lines of Playwright's error and the
+// controls visible afterwards) and the next pass re-evaluates the page; the same click failure on two consecutive passes ends the walk,
+// since nothing is changing. Any failure inside the loop rethrows with the caught history appended, and a walk that never reaches its
+// goal fails with that history. Returns {reached, caught, history()}.
+async function walkToRun(page,name,{stopAt=null,passes=12,clickTimeout=10000}={}){
+  const settled=()=>expect(page.locator('body')).toHaveAttribute('aria-busy','false');
+  const caught=[];const history=()=>caught.length?`; caught clicks: ${caught.join(' | ')}`:'';
+  const visible=()=>page.locator('#journey [data-journey-run], #journey .journey-help [data-step]').evaluateAll(els=>els.map(e=>e.dataset.step||'run').join(',')).catch(()=>'?');
+  const record=async(what,guard,e)=>{
+    const why=String(e.message||e).replace(/\x1b\[[0-9;]*m/g,'').split('\n').map(l=>l.trim()).filter(Boolean).slice(0,5).join(' / ');
+    const line=`pass ${guard+1}: ${what} click failed: ${why}; now visible: ${(await visible())||'nothing'}`;
+    caught.push(line);test.info().annotations.push({type:'caught-click',description:`${name}: ${line}`});return line.replace(/^pass \d+: /,'');
+  };
+  let reached=null,previous=null;
+  try{
+    for(let guard=0;guard<passes;guard++){
+      if(await page.locator('#sample-fill').count())await page.locator('#sample-fill').click({timeout:clickTimeout}).catch(e=>record('sample-fill',guard,e));
+      await settled();await page.waitForLoadState('networkidle');await settled();
+      const runButton=page.locator('#journey [data-journey-run]'),nextStep=page.locator('#journey .journey-help [data-step]');
+      await expect(runButton.or(nextStep).first()).toBeVisible();
+      let failed=null;
+      if(stopAt){const target=await nextStep.count()?await nextStep.getAttribute('data-step'):null;if(!target||stopAt.includes(target)){reached=target||'run';break;}}
+      else if(await runButton.count()){try{await runButton.click({timeout:clickTimeout});reached='run';break;}catch(e){failed=await record('Run',guard,e);}}
+      if(!failed)failed=await nextStep.click({timeout:clickTimeout}).then(()=>null,e=>record('Next',guard,e));
+      await settled();
+      if(failed&&failed===previous)break;                                   // the same failure twice running: the page is not changing
+      previous=failed;
+    }
+  }catch(e){e.message=`${name}: ${e.message}${history()}`;throw e;}
+  expect(reached,`${name}: ${stopAt?`no step among ${stopAt.join('/')} reached`:'Run was not reached'} within ${passes} passes${history()}`).not.toBeNull();
+  return {reached,caught,history};
+}
+module.exports={test,expect,openExample,reloadToExample,runCurrent,tab,saveSnapshot,expectedResourceError,fillInputs,walkToRun};

@@ -223,3 +223,11 @@ findings, 0.99.56 cleared for a fresh PE-evaluation deployment preflight with th
 then deployed to the PE evaluation ([AWS_DEPLOYMENT_09956.md](AWS_DEPLOYMENT_09956.md)). Its one convenience note (a caught-click
 diagnostic in the sample walk-through) is delivered, at the owner's request, in [0.99.57](REVIEW_REPAIR_09957_INCREMENT.md); review
 requested ([CODEX_REVIEW_REQUEST_09957.md](CODEX_REVIEW_REQUEST_09957.md)). No numbered finding is open.
+
+## Codex's review of 0.99.57 (28 October 2026)
+
+[Codex's review](CODEX_REVIEW_09957.md) of `fdf01fe` accepted the caught-click diagnostic with no finding; R-84 stays closed and no R-85 was
+raised. A local code review the owner ran on 0.99.57 raised test-only points (the Run click still unbounded, a duplicate walk in
+`own-workflow.spec.cjs`, the error's call log dropped, history lost on loop failures, twelve identical timeouts before the early failure);
+delivered in [0.99.58](REVIEW_REPAIR_09958_INCREMENT.md); review requested ([CODEX_REVIEW_REQUEST_09958.md](CODEX_REVIEW_REQUEST_09958.md)).
+No numbered finding is open.

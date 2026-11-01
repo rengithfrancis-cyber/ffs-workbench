@@ -1,4 +1,4 @@
-const {test,expect}=require('./fixtures.cjs');
+const {test,expect,walkToRun}=require('./fixtures.cjs');
 const samples=require('../../backend/ffs/data/samples.json').samples;
 const busy=page=>expect(page.locator('body')).toHaveAttribute('aria-busy','false');
 const FW1=samples.find(s=>s.code==='FW-1');
@@ -6,14 +6,7 @@ const FW1=samples.find(s=>s.code==='FW-1');
 async function completeSample(page,id){
   await page.locator('#go-home').click().catch(()=>{});await busy(page);
   await page.locator('#nav-learn').click();await page.locator(`[data-sample="${id}"]`).click();await page.locator('#start-submit').click();await busy(page);   // 0.99.40 (U6): samples are in Learn
-  for(let guard=0;guard<12;guard++){
-    if(await page.locator('#sample-fill').count()){await page.locator('#sample-fill').click();await busy(page);}
-    await page.waitForLoadState('networkidle');await busy(page);
-    const next=page.locator('#journey .journey-help [data-step]');
-    const target=await next.count()?await next.getAttribute('data-step'):null;
-    if(!target||target==='company'||target==='run')break;
-    await next.click();await busy(page);
-  }
+  await walkToRun(page,`own workflow ${id}`,{stopAt:['company','run']});   // 0.99.58: the shared bounded walk (R-84); stops before the company step or Run
 }
 
 // 0.95.0 (EDR-H32): a company checklist set in the policy gates the run until confirmed; an assessment saved as a template starts a

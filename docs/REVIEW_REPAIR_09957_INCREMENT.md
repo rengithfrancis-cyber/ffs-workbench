@@ -3,7 +3,7 @@
 [Codex's closure review](CODEX_REVIEW_09956.md) of `1fb51cf` closed R-84 and raised no finding. It noted one convenience: the 0.99.56
 repair swallows a failed Next click broadly, so a real navigation defect would be diagnosed at the final verdict assertion rather than at
 the click that failed, and suggested preserving a caught-error diagnostic. The owner asked for it as a test-only increment on 28 October
-2026. This increment changes one browser test and no application file; this is the author's own implementation verification, not
+2026. This increment changes one browser test and no application logic (version strings and the inventory hash only); this is the author's own implementation verification, not
 independent review ([CODEX_REVIEW_REQUEST_09957.md](CODEX_REVIEW_REQUEST_09957.md)). Engine 0.68.1 unchanged; inventory 2.0.53
 (versions only). No engineering assumption is added, so there is no new register entry.
 
