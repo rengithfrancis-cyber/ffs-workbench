@@ -6,7 +6,7 @@ own implementation verification. Please review the stale-page notice that answer
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.59 | _recorded after the commit_ | every reply names the server's version; the page knows its own; a differing reply raises a non-blocking notice with a reload that keeps the work; page and scripts served no-cache (EDR-H96) | [STALE_FRONTEND_09959_INCREMENT.md](STALE_FRONTEND_09959_INCREMENT.md) | `docs/evidence/review-repair-09959.json` |
+| 0.99.59 | `c28a71b` | every reply names the server's version; the page knows its own; a differing reply raises a non-blocking notice with a reload that keeps the work; page and scripts served no-cache (EDR-H96) | [STALE_FRONTEND_09959_INCREMENT.md](STALE_FRONTEND_09959_INCREMENT.md) | `docs/evidence/review-repair-09959.json` |
 
 Points that most need an independent eye:
 
@@ -21,5 +21,7 @@ Points that most need an independent eye:
    observable case is the deployment after 0.99.59. Is there a better pre-deployment check than the browser test's injected header?
 
 The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the strict suite is rerun on a
-clean archive of the final commit. Author's verification is recorded in the increment note and the frozen manifest. No AWS resource,
-model, tag or release was created or changed.
+clean archive of the final commit (`c28a71b`: 1,230 run, no failures, 9 skipped; the extra skip needs a `.git` directory). Author's
+verification for this commit: Python 1,230 OK on SQLite (8 skipped) and on a disposable PostgreSQL (8 skipped), JavaScript 69, contracts
+passed, browser 258/258 at the first run (`.work/verification/ver125/`, untracked). No AWS resource, model, tag or release was created
+or changed.
