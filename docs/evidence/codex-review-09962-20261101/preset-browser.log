@@ -1,0 +1,11 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/browser/codex-presets.spec.cjs:34:1 › independent R-85 preset is omitted from the unsaved inventory (1.6s)
+
+  1 passed (2.1s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

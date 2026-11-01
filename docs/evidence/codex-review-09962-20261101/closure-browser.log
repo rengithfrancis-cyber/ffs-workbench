@@ -1,0 +1,20 @@
+
+Running 10 tests using 1 worker
+
+  ✓   1 tests/browser/repair-09961.spec.cjs:35:1 › R-85: typed input in a standalone tool is named by the notice, never covered by a blanket assurance (2.0s)
+  ✓   2 tests/browser/repair-09961.spec.cjs:46:1 › R-85: the notice follows editing: no unsaved work, then a dirty draft offers the save, then a comment being written is named (2.1s)
+  ✓   3 tests/browser/repair-09961.spec.cjs:63:1 › R-86: edits typed during the save keep the page; a second save carries them; then the reload happens (2.3s)
+  ✓   4 tests/browser/repair-09961.spec.cjs:84:1 › R-86: moving away during the save keeps the page (no reload) and the save is reported (1.9s)
+  ✓   5 tests/browser/repair-09961.spec.cjs:101:1 › a study reply names the newer server too (the study calls bypass the API wrapper) (1.3s)
+  ✓   6 tests/browser/repair-09962.spec.cjs:34:1 › R-86: a button-applied change during the save keeps the page; the second save carries it; then the reload happens (2.5s)
+  ✓   7 tests/browser/repair-09962.spec.cjs:56:1 › R-86: leaving a tab and returning during the save, with no change, still keeps the page (1.8s)
+  ✓   8 tests/browser/stale-frontend-09959.spec.cjs:17:1 › an open tab learns of a newer server; Reload now keeps the unsaved new assessment (1.4s)
+  ✓   9 tests/browser/stale-frontend-09959.spec.cjs:40:1 › a draft with unsaved edits is saved as a revision before the reload (2.0s)
+  ✓  10 tests/browser/stale-frontend-09959.spec.cjs:61:1 › with no newer server there is no notice; replies name the version and the page revalidates (1.5s)
+
+  10 passed (19.8s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

@@ -1,0 +1,13 @@
+{
+  "reviewed_commit": "63341f0",
+  "request_commit": "32a0719",
+  "supplied_browser_tests_passed": 10,
+  "independent_defect_reproductions_passed": 1,
+  "finding": "R-85 remains open: button-loaded calculator inputs omitted from notice",
+  "files": {
+    "closure-browser.log": "14a740820e0de701c3acf64498f85e1f27285db088c8439548eca04444661a45",
+    "preset-banner.png": "d0df0b6f17880156d103964e1f5929a47b614fac917588dd83db15ab162b5f3d",
+    "preset-browser.log": "e3486325e8eb18519720a35e78a3d64b3dfc7c0bc46481955eab09484792104b",
+    "preset-loss.spec.cjs": "3f41c46c18c6c94fe954d128e2ae77296d0fa0380e598ec3e5ba59800b736282"
+  }
+}
