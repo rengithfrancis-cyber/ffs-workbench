@@ -250,9 +250,11 @@ proposed six coverage gaps. Status:
 
 [Codex's review](CODEX_REVIEW_09959.md) of `c28a71b` (the stale-page notice, EDR-H96) holds 0.99.59 for repair with two P2 findings. Both are
 repaired in [0.99.61](REVIEW_REPAIR_09961_INCREMENT.md); Codex's repair review ([CODEX_REVIEW_09961.md](CODEX_REVIEW_09961.md)) found R-86 still open on a button-driven change,
-repaired again in [0.99.62](REVIEW_REPAIR_09962_INCREMENT.md); independent closure review pending. Until it closes, no kit built from 0.99.59 or later is offered for deployment; 0.99.56 stays live.
+repaired again in [0.99.62](REVIEW_REPAIR_09962_INCREMENT.md) and closed by Codex ([CODEX_REVIEW_09962.md](CODEX_REVIEW_09962.md)), which found R-85 still open on a
+calculator preset, repaired in [0.99.63](REVIEW_REPAIR_09963_INCREMENT.md); independent closure review pending. Until it closes, no kit built from 0.99.59 or later is offered for
+deployment; 0.99.56 stays live.
 
 | ID | Pri | Issue (short) | Status | Increment / evidence |
 |---|---|---|---|---|
-| R-85 | P2 | The notice says "Nothing unsaved is open" while a standalone tool holds typed input (lost on reload); the notice is rendered once and goes stale as editing state changes | **Fixed** | 0.99.61: the notice lists what is unsaved (named states and a page-wide typed-field catch-all) and refreshes as editing goes on; the study calls report the version |
-| R-86 | P2 | "Save the draft and reload" saves, then reloads unconditionally, so edits typed during the save are discarded | **Fixed (second repair)** | 0.99.61: the save bound to its record and edit generation; 0.99.62: every assessment change advances the generation (`invalidate`) and every render a monotonic navigation epoch, so a button-driven change or a leave-and-return during the save keeps the page |
+| R-85 | P2 | The notice says "Nothing unsaved is open" while a standalone tool holds typed input (lost on reload); the notice is rendered once and goes stale as editing state changes | **Fixed (second repair)** | 0.99.61: the notice lists what is unsaved (named states and a page-wide input catch-all) and refreshes as editing goes on; 0.99.63: every calculator's form state compared with its baseline, so presets, imports, resets and unit switches are inventoried |
+| R-86 | P2 | "Save the draft and reload" saves, then reloads unconditionally, so edits typed during the save are discarded | **Closed (Codex)** | 0.99.61: the save bound to its record and edit generation; 0.99.62: every assessment change advances the generation (`invalidate`) and every render a monotonic navigation epoch, so a button-driven change or a leave-and-return during the save keeps the page |

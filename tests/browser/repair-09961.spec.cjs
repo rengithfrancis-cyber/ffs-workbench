@@ -39,8 +39,8 @@ test('R-85: typed input in a standalone tool is named by the notice, never cover
   const banner=page.locator('#update-banner');
   await expect(banner).toBeVisible();
   await expect(banner).not.toContainText('No unsaved work');                                                     // 0.99.59: "Nothing unsaved is open; reloading loses no work."
-  await expect(banner).toContainText('what you typed into the Level 1');
-  await expect(banner).toContainText('lost on reload');
+  await expect(banner).toContainText('inputs changed or selected in the Level 1');                             // 0.99.63 wording: tool forms by baseline
+  await expect(banner).toContainText('not kept across a reload');
 });
 
 test('R-85: the notice follows editing: no unsaved work, then a dirty draft offers the save, then a comment being written is named',async({page,request})=>{

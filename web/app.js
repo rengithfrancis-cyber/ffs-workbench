@@ -26,7 +26,7 @@ const clone = (v) => structuredClone(v);
 // 0.99.59 (EDR-H96): the version this page was built with. The release bump changes it with APP_VERSION (tests/test_frontend_version.py
 // holds them equal). Every server reply carries X-FFS-Version; a different value means the workbench was updated while this page was
 // open, and the page says so and offers a reload instead of showing the server's version as its own.
-const FRONTEND_VERSION='0.99.62';
+const FRONTEND_VERSION='0.99.63';
 const state = {session:{mode:'open',user:null}, audit:null, users:null, policy:null, policyChecks:null, policyDraft:null, materialReference:null, library:null, libraryDraft:null, loadCases:null, solutionGuide:null, solutionSelection:null, level3:null, tearing:null, level3Studies:null, catalog:null, example:null, inputs:null, result:null, tab:'assessment', generation:0, busy:false, mode:'home', workspace:{}, dev:null, devTab:'overview', showArchived:false, allProjects:[],
   projects:[], drafts:[], runs:[], draft:null, title:'', basis:{}, revisions:[], dirty:false, snapshot:null, selectedRuns:[], comparison:null, coefficients:{mode:'example'}, fad:null, fadCurve:null, teeJunction:null, lookup:null, pressureReference:'automatic', pressureSif:'example_g0', crackLength:'finite', crackType:'surface', circumferential:null, sphere:null, plate:null, embedded:null, nozzle:null, bar:null, ring:null, fillet:null, remainingLife:null, lbbOptions:null, characterization:null, characterizationPreview:null, material:{mode:'supplied'}, profiles:{residual:{mode:'uniform'},secondary:{mode:'none'}}, applicability:{declarations:{},reviews:{}}, screening:null,
   study:null, studyResult:null, studyGeneration:0, studyBusy:false, studyError:null, studyStale:false, studyCase:null, studyVariable:'pressure', studyPlotOptions:{axis:'case',unitSystem:'US',caseId:null},
@@ -96,11 +96,13 @@ function unsavedWork(){
   const idr=state.issuanceDraft;
   if(idr&&((idr.conclusion_text||'').trim()||(idr.firm_reference||'').trim()||(idr.supersede_reason||'').trim()))items.push({what:'an issuance being entered',fate:'lost on reload unless it is issued first'});
   if(typeof document!=='undefined')document.querySelectorAll('dialog[open]').forEach(d=>{if(!['about-dialog','confirm-dialog','signin-dialog'].includes(d.id))items.push({what:dialogLabel(d),fate:'closed and its entries lost on reload'});});
+  const toolTabs=changedToolForms(),toolSurfaces=new Set(toolTabs.map(t=>`the ${toolLabel(t)} tab`));
+  for(const tab of toolTabs)items.push({what:`inputs changed or selected in the ${toolLabel(tab)} calculator`,fate:'not kept across a reload (a saved tool run is kept on the server)'});
   const named=new Set(items.map(i=>i.what));
   for(const where of Object.keys(state.touched||{})){
-    if(named.has(where))continue;                                                                   // an open dialog already listed
-    if(/ tab$/.test(where)&&(state.pending||(state.draft&&state.dirty)))continue;                   // workspace typing covered above
-    items.push({what:`what you typed into ${where}`,fate:'not on the server unless you saved it; lost on reload'});
+    if(named.has(where)||toolSurfaces.has(where))continue;                                          // an open dialog or a calculator already listed
+    if(/ tab$/.test(where)&&(state.pending||(state.draft&&state.dirty)))continue;                   // workspace entries covered above
+    items.push({what:`inputs typed or selected in ${where}`,fate:'not on the server unless you saved them; lost on reload'});
   }
   return items;
 }
@@ -126,8 +128,13 @@ function renderUpdateBanner(){
   };
   $('#update-later').onclick=()=>{state.staleFrontendDismissed=true;host.hidden=true;};
 }
-// where the user is: mode, view, tab and the record loaded; a save-and-reload compares it before and after the save
-function navigationStamp(){return [state.mode,state.homeView,state.tab,state.draft&&state.draft.id,state.snapshot&&state.snapshot.id,state.savedRecord&&state.savedRecord.id].join('|');}   // not state.generation: typing invalidates results and advances it
+// 0.99.63 (Codex R-85): calculator inputs changed by any means (typed, a preset, an import, a reset) are inventoried by comparing each
+// tool's form state with the baseline recorded when the form first appeared (after the render that created it); a preset handler
+// replaces the form object without an input event, so the edit listener alone cannot see it.
+const TOOL_FORMS={level1Form:'level1',growthForm:'growth',chForm:'charpy',teForm:'estimation',glForm:'laws',coaForm:'coa',lbbForm:'lbb',infiniteForm:'infinite',lcForm:'longitudinal',throughWallForm:'throughwall',circForm:'circumferential',rgForm:'ring',plForm:'plate',phForm:'hole',emForm:'embedded',sphForm:'sphere',nzForm:'nozzle',brForm:'bar',fwForm:'fillet',wfForm:'weightfn',saForm:'stressanalysis'};
+function toolLabel(tab){const b=typeof document!=='undefined'&&document.querySelector(`[data-tab="${tab}"]`);return b?b.textContent.trim():tab;}
+function noteToolBaselines(){const base=state.toolBaselines||(state.toolBaselines={});for(const key of Object.keys(TOOL_FORMS)){const f=state[key];if(f&&typeof f==='object'&&!(key in base))base[key]=JSON.stringify(f);}}
+function changedToolForms(){const base=state.toolBaselines||{};return Object.entries(TOOL_FORMS).filter(([key])=>state[key]&&typeof state[key]==='object'&&key in base&&JSON.stringify(state[key])!==base[key]).map(([,tab])=>tab);}
 function dialogLabel(d){const h=d.querySelector('h2');return `the “${(h?h.textContent:d.id).trim()}” dialog`;}
 function editSurface(el){
   const d=el.closest('dialog');if(d)return dialogLabel(d);
@@ -1259,7 +1266,7 @@ const loadFlawFigure=(delay=0)=>loadFigure('flaw-figure',delay);
 function render() {
   state.navigationEpoch=(state.navigationEpoch||0)+1;                   // 0.99.62 (Codex R-86): a monotonic epoch; leaving and returning is still a move
   queueBannerRefresh();                                                 // 0.99.61: the notice follows navigation
-  queueMicrotask(()=>{if(typeof document!=='undefined'){if($('#review-card'))refreshReviewCard();if($('#comments-card'))refreshCommentsCard();if($('#library-card'))bindLibraryCard();if($('#toughness-helpers'))bindToughnessHelpers();if(document.querySelector('[data-linear-apply]'))bindLinearHelpers();if($('#load-cases-card'))bindLoadCases();if($('#limiting-flaw-card'))bindLimitingFlaw();if($('#annex-9i-card'))bindAnnex9i();if($('#solution-guide-card'))bindSolutionGuide();if(state.mode==='workspace'&&state.example){applyRelevanceDom();refreshRelevance();refreshInputCheck();}if($('#input-check'))bindInputCheck();if($('#journey'))bindJourney();if($('#sample-panel'))bindSamplePanel();if($('#next-steps'))bindNextSteps();if(state.scrollToResult&&$('#current-fad')){state.scrollToResult=false;$('#current-fad').scrollIntoView({block:'start'});}if($('#level3-card'))bindLevel3();if(document.querySelector('[data-lever]'))bindLevers();if(document.querySelector('[data-wps-apply]'))bindWpsApply();}});
+  queueMicrotask(()=>{noteToolBaselines();if(typeof document!=='undefined'){if($('#review-card'))refreshReviewCard();if($('#comments-card'))refreshCommentsCard();if($('#library-card'))bindLibraryCard();if($('#toughness-helpers'))bindToughnessHelpers();if(document.querySelector('[data-linear-apply]'))bindLinearHelpers();if($('#load-cases-card'))bindLoadCases();if($('#limiting-flaw-card'))bindLimitingFlaw();if($('#annex-9i-card'))bindAnnex9i();if($('#solution-guide-card'))bindSolutionGuide();if(state.mode==='workspace'&&state.example){applyRelevanceDom();refreshRelevance();refreshInputCheck();}if($('#input-check'))bindInputCheck();if($('#journey'))bindJourney();if($('#sample-panel'))bindSamplePanel();if($('#next-steps'))bindNextSteps();if(state.scrollToResult&&$('#current-fad')){state.scrollToResult=false;$('#current-fad').scrollIntoView({block:'start'});}if($('#level3-card'))bindLevel3();if(document.querySelector('[data-lever]'))bindLevers();if(document.querySelector('[data-wps-apply]'))bindWpsApply();}});
   setMode(state.mode);
   if(state.mode==='home'){renderHome();syncControls();return;}
   if(state.mode==='dev'){renderDevelopment();syncControls();return;}
@@ -2216,7 +2223,7 @@ async function openTool(tab){
   state.result=null;state.draft=null;state.snapshot=null;state.pending=null;state.routeTitle=null;state.solutionRouteKey=null;detachSample();state.journeyStep=null;
   state.basis={};state.title='Calculator tools';state.dirty=false;state.revisions=[];
   clearRouteState();state.coefficients={mode:'table_9b'};state.hole=null;state.arbitrary=null;state.teeJunction=null;state.fadCurve=null;
-  for(const k of TOOL_STATE)state[k]=null;state.multipleFlaws=null;state.multipleFlawResult=null;state.toolPreviews={};state.toolSession='blank';
+  for(const k of TOOL_STATE)state[k]=null;state.multipleFlaws=null;state.multipleFlawResult=null;state.toolPreviews={};state.toolSession='blank';state.toolBaselines={};
   state.tab=tab;state.mode='workspace';clearError();renderNav();renderWorkspaceNav();render();
   status(`Calculator tools · ${tab} · inputs are entered here; nothing is saved unless you save the tool run`);
 }

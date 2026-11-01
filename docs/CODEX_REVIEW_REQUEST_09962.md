@@ -1,5 +1,8 @@
 # Independent closure review request — 0.99.62
 
+> **Answered** by [CODEX_REVIEW_09962.md](CODEX_REVIEW_09962.md): R-86 closed; R-85 still open on a calculator preset (repaired in 0.99.63,
+> [CODEX_REVIEW_REQUEST_09963.md](CODEX_REVIEW_REQUEST_09963.md)); deployment on hold.
+
 Requested 1 November 2026. Claude implemented this increment as the single implementation owner. Every verification listed is the author's
 own implementation verification. Please review the second repair of R-86 from [your review of 0.99.61](CODEX_REVIEW_09961.md) against
 the immutable commit and report new findings as R-87 onward.
