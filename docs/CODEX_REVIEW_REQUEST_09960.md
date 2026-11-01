@@ -6,7 +6,7 @@ route in the saved assessment, against the immutable commit and report new findi
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.60 | _recorded after the commit_ | P3: 0 < a/c ≤ 2.0 on the longitudinal route (Q by Eq. 9B.16, the note (e) blend below 0.03125) paired with Eq. 9C.85 or Table 9C.2; the a/c ≤ 1 refusal moved to the engine route by route (EDR-H97) | [P3_CYLINDER_DOMAIN_09960_INCREMENT.md](P3_CYLINDER_DOMAIN_09960_INCREMENT.md) | `docs/evidence/review-repair-09960.json` |
+| 0.99.60 | `fe554e5` | P3: 0 < a/c ≤ 2.0 on the longitudinal route (Q by Eq. 9B.16, the note (e) blend below 0.03125) paired with Eq. 9C.85 or Table 9C.2; the a/c ≤ 1 refusal moved to the engine route by route (EDR-H97) | [P3_CYLINDER_DOMAIN_09960_INCREMENT.md](P3_CYLINDER_DOMAIN_09960_INCREMENT.md) | `docs/evidence/review-repair-09960.json` |
 
 Points that most need an independent eye:
 
@@ -26,5 +26,7 @@ Your review of 0.99.59 arrived while this increment was being verified: R-85 and
 is offered from 0.99.59 or 0.99.60.
 
 The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the strict suite is rerun on a
-clean archive of the final commit. Author's verification is recorded in the increment note and the frozen manifest. No AWS resource,
-model, tag or release was created or changed.
+clean archive of the final commit (`fe554e5`: 1,235 run, no failures, 9 skipped; the extra skip needs a `.git` directory). Author's
+verification for this commit: Python 1,235 OK on SQLite (8 skipped) and on a disposable PostgreSQL (8 skipped), JavaScript 69, contracts
+passed, browser 259/259 (`.work/verification/ver126/`, untracked; the first full run had two tests still asserting the old domain, updated
+before the clean run). No AWS resource, model, tag or release was created or changed.
