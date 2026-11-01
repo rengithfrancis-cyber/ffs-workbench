@@ -26,7 +26,7 @@ const clone = (v) => structuredClone(v);
 // 0.99.59 (EDR-H96): the version this page was built with. The release bump changes it with APP_VERSION (tests/test_frontend_version.py
 // holds them equal). Every server reply carries X-FFS-Version; a different value means the workbench was updated while this page was
 // open, and the page says so and offers a reload instead of showing the server's version as its own.
-const FRONTEND_VERSION='0.99.63';
+const FRONTEND_VERSION='0.99.64';
 const state = {session:{mode:'open',user:null}, audit:null, users:null, policy:null, policyChecks:null, policyDraft:null, materialReference:null, library:null, libraryDraft:null, loadCases:null, solutionGuide:null, solutionSelection:null, level3:null, tearing:null, level3Studies:null, catalog:null, example:null, inputs:null, result:null, tab:'assessment', generation:0, busy:false, mode:'home', workspace:{}, dev:null, devTab:'overview', showArchived:false, allProjects:[],
   projects:[], drafts:[], runs:[], draft:null, title:'', basis:{}, revisions:[], dirty:false, snapshot:null, selectedRuns:[], comparison:null, coefficients:{mode:'example'}, fad:null, fadCurve:null, teeJunction:null, lookup:null, pressureReference:'automatic', pressureSif:'example_g0', crackLength:'finite', crackType:'surface', circumferential:null, sphere:null, plate:null, embedded:null, nozzle:null, bar:null, ring:null, fillet:null, remainingLife:null, lbbOptions:null, characterization:null, characterizationPreview:null, material:{mode:'supplied'}, profiles:{residual:{mode:'uniform'},secondary:{mode:'none'}}, applicability:{declarations:{},reviews:{}}, screening:null,
   study:null, studyResult:null, studyGeneration:0, studyBusy:false, studyError:null, studyStale:false, studyCase:null, studyVariable:'pressure', studyPlotOptions:{axis:'case',unitSystem:'US',caseId:null},
@@ -96,12 +96,18 @@ function unsavedWork(){
   const idr=state.issuanceDraft;
   if(idr&&((idr.conclusion_text||'').trim()||(idr.firm_reference||'').trim()||(idr.supersede_reason||'').trim()))items.push({what:'an issuance being entered',fate:'lost on reload unless it is issued first'});
   if(typeof document!=='undefined')document.querySelectorAll('dialog[open]').forEach(d=>{if(!['about-dialog','confirm-dialog','signin-dialog'].includes(d.id))items.push({what:dialogLabel(d),fate:'closed and its entries lost on reload'});});
+  items.push(...unappliedHelpers());                                                                // 0.99.64 (R-85): staged, unapplied helper work
   const toolTabs=changedToolForms(),toolSurfaces=new Set(toolTabs.map(t=>`the ${toolLabel(t)} tab`));
   for(const tab of toolTabs)items.push({what:`inputs changed or selected in the ${toolLabel(tab)} calculator`,fate:'not kept across a reload (a saved tool run is kept on the server)'});
   const named=new Set(items.map(i=>i.what));
-  for(const where of Object.keys(state.touched||{})){
+  const helperNamed=items.some(i=>/not yet applied|not yet grouped|policy edits|library entry/.test(i.what));
+  for(const [where,t] of Object.entries(state.touched||{})){
     if(named.has(where)||toolSurfaces.has(where))continue;                                          // an open dialog or a calculator already listed
-    if(/ tab$/.test(where)&&(state.pending||(state.draft&&state.dirty)))continue;                   // workspace entries covered above
+    if(/ tab$/.test(where)&&(state.pending||(state.draft&&state.dirty))){                           // assessment fields are covered above…
+      if(t.helper&&!helperNamed)items.push({what:`helper entries typed in ${where} and not yet applied`,fate:'not part of the draft; lost on reload unless applied first'});
+      continue;                                                                                     // …a whole tab is never assumed covered (0.99.64)
+    }
+    if(where==='the verification pages'&&helperNamed)continue;
     items.push({what:`inputs typed or selected in ${where}`,fate:'not on the server unless you saved them; lost on reload'});
   }
   return items;
@@ -151,7 +157,9 @@ if(typeof document!=='undefined'&&typeof document.addEventListener==='function')
   for(const kind of ['input','change'])document.addEventListener(kind,e=>{
     const el=e.target;if(!el||!el.matches||!el.matches('input, textarea, select')||el.closest('#update-banner'))return;
     state.editGeneration=(state.editGeneration||0)+1;
-    (state.touched||(state.touched={}))[editSurface(el)]={generation:state.editGeneration,at:new Date().toISOString()};
+    const helper=!!(el.matches('[data-char]')||el.closest('#multiple-flaws')||el.closest('#characterization-details'));   // 0.99.64: a staged helper, not an assessment field
+    const key=editSurface(el),prev=(state.touched||(state.touched={}))[key];
+    state.touched[key]={generation:state.editGeneration,at:new Date().toISOString(),helper:helper||!!(prev&&prev.helper)};
     queueBannerRefresh();
   },true);
   document.addEventListener('close',e=>{if(e.target&&e.target.tagName==='DIALOG'&&state.touched){delete state.touched[dialogLabel(e.target)];queueBannerRefresh();}},true);
@@ -436,8 +444,24 @@ function crackFrontNote(){
 function metrics() {
   return `<div class="card"><div class="card-head"><h2>Primary stress intensity</h2><span class="chip">${state.result?'CALCULATED · PARTIAL':'RUN REQUIRED'}</span></div>${state.result?`<div class="results-row${state.result.points.length===1?' single':''}">${state.result.points.map(p=>`<div class="metric"><small>${p.location==='deepest_point'?'Deepest point':p.location?p.location.replace('_',' '):pointLabel(p,'Crack '+p.position)}${p.angle!=null?` <span class="muted">· φ = ${p.angle}°</span>`:''}</small><strong class="exact" title="${p.kp} ${state.result.sif_unit}">${sig(p.kp)}</strong><span class="unit">${state.result.sif_unit}</span></div>`).join('')}</div><div class="result-note">Load ratio Lr = <b class="mono">${fmt(state.result.lr)}</b> &nbsp; · &nbsp; Full FFS disposition: <b>not evaluated</b></div>`:'<div class="empty-result">Inputs changed. Run the calculation to update these results.</div>'}</div>`;
 }
+function characterizationDefaults(){return {measured_length:null,length_method:'principal',alpha:null,sigma1:null,sigma2:null,projection_plane:'sigma1',depth_method:'measured',measured_depth:null,theta:null,source:''};}
 function characterizationDraft() {
-  return state.characterizationDraft??=clone(state.characterization)||{measured_length:null,length_method:'principal',alpha:null,sigma1:null,sigma2:null,projection_plane:'sigma1',depth_method:'measured',measured_depth:null,theta:null,source:''};
+  return state.characterizationDraft??=clone(state.characterization)||characterizationDefaults();
+}
+// 0.99.64 (Codex R-85): helper entries that are staged but not applied are not part of the assessment the draft saves: the 9.3.6
+// measured-flaw derivation until Apply, the multiple-flaw rows until they are grouped and used, and, on the verification pages, policy
+// edits and a library entry until saved. The update notice lists each with its real fate.
+function unappliedHelpers(){
+  const items=[];
+  const d=state.characterizationDraft,applied=state.characterization;
+  if(d&&JSON.stringify(d)!==JSON.stringify(applied||characterizationDefaults()))items.push({what:'measured-flaw entries (9.3.6) not yet applied to a and c',fate:'not part of the draft; lost on reload unless applied first'});
+  const rows=state.multipleFlaws||[],grouped=(applied&&applied.flaw_group&&applied.flaw_group.flaws)||[];
+  if(rows.length&&JSON.stringify(rows)!==JSON.stringify(grouped))items.push({what:'multiple-flaw rows (9.3.6.5) not yet grouped and used',fate:'not part of the draft; lost on reload unless grouped and applied first'});
+  const pd=state.policyDraft,pp=state.policy&&state.policy.policy;
+  if(pd&&(!pp||JSON.stringify(pd)!==JSON.stringify({...pp,required_basis_fields:[...(pp.required_basis_fields||[])],procedure_steps:pp.procedure_steps||[]})))items.push({what:'policy edits not yet saved as a revision',fate:'lost on reload unless saved first'});
+  const ld=state.libraryDraft;
+  if(ld&&JSON.stringify(ld).replace(/"[a-z_]+":("[^"]*"|null|\[\]|\{\})/g,'').includes('"'))items.push({what:'a reference-library entry being entered',fate:'lost on reload unless added first'});
+  return items;
 }
 function characterizationView() {
   if(outsideReproduction())return '';
