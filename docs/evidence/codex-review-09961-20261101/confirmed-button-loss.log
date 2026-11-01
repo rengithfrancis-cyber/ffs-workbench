@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/browser/codex-button-save.spec.cjs:35:1 › button-applied properties during save can be lost (2.7s)
+
+  1 passed (3.4s)

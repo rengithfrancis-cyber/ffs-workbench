@@ -1,0 +1,58 @@
+
+Running 9 tests using 1 worker
+
+  ✘  1 tests/browser/codex-button-save.spec.cjs:35:1 › button-applied properties during save can be lost (1.0m)
+  ✓  2 tests/browser/repair-09961.spec.cjs:35:1 › R-85: typed input in a standalone tool is named by the notice, never covered by a blanket assurance (1.3s)
+  ✓  3 tests/browser/repair-09961.spec.cjs:46:1 › R-85: the notice follows editing: no unsaved work, then a dirty draft offers the save, then a comment being written is named (2.2s)
+  ✓  4 tests/browser/repair-09961.spec.cjs:63:1 › R-86: edits typed during the save keep the page; a second save carries them; then the reload happens (2.4s)
+  ✓  5 tests/browser/repair-09961.spec.cjs:84:1 › R-86: moving away during the save keeps the page (no reload) and the save is reported (2.0s)
+  ✓  6 tests/browser/repair-09961.spec.cjs:101:1 › a study reply names the newer server too (the study calls bypass the API wrapper) (1.2s)
+  ✓  7 tests/browser/stale-frontend-09959.spec.cjs:17:1 › an open tab learns of a newer server; Reload now keeps the unsaved new assessment (1.4s)
+  ✓  8 tests/browser/stale-frontend-09959.spec.cjs:40:1 › a draft with unsaved edits is saved as a revision before the reload (2.1s)
+  ✓  9 tests/browser/stale-frontend-09959.spec.cjs:61:1 › with no newer server there is no notice; replies name the version and the page revalidates (1.6s)
+
+
+  1) tests/browser/codex-button-save.spec.cjs:35:1 › button-applied properties during save can be lost 
+
+    [31mTest timeout of 60000ms exceeded.[39m
+
+    Error: locator.fill: Test timeout of 60000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('#yield-strength')[22m
+
+
+      34 |
+      35 | test('button-applied properties during save can be lost',async({page,request})=>{
+    > 36 |  const draft=await draftWithEdit(page,request);await tab(page,'Material & stress');await page.locator('#material-mode').selectOption('supplied');await tab(page,'Basis & revisions');
+         |                                                                                                                   ^
+      37 |  await upgradeServer(page);await tabVisible(page);const held=await holdDraftPut(page,draft.id);await marker(page);
+      38 |  await page.locator('#update-save-reload').click();await held.arrived;
+      39 |  await tab(page,'Material & stress');await page.locator('#example-properties').click();await expect(page.locator('#material-mode')).not.toHaveValue('supplied');await tab(page,'Basis & revisions');held.release();
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09961/tests/browser/codex-button-save.spec.cjs:36:115
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/codex-button-save-button-a-6ad5b-ies-during-save-can-be-lost/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/codex-button-save-button-a-6ad5b-ies-during-save-can-be-lost/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/codex-button-save-button-a-6ad5b-ies-during-save-can-be-lost/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/codex-button-save-button-a-6ad5b-ies-during-save-can-be-lost/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/codex-button-save.spec.cjs:35:1 › button-applied properties during save can be lost 
+  8 passed (1.3m)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m
