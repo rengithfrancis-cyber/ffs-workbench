@@ -26,7 +26,7 @@ const clone = (v) => structuredClone(v);
 // 0.99.59 (EDR-H96): the version this page was built with. The release bump changes it with APP_VERSION (tests/test_frontend_version.py
 // holds them equal). Every server reply carries X-FFS-Version; a different value means the workbench was updated while this page was
 // open, and the page says so and offers a reload instead of showing the server's version as its own.
-const FRONTEND_VERSION='0.99.61';
+const FRONTEND_VERSION='0.99.62';
 const state = {session:{mode:'open',user:null}, audit:null, users:null, policy:null, policyChecks:null, policyDraft:null, materialReference:null, library:null, libraryDraft:null, loadCases:null, solutionGuide:null, solutionSelection:null, level3:null, tearing:null, level3Studies:null, catalog:null, example:null, inputs:null, result:null, tab:'assessment', generation:0, busy:false, mode:'home', workspace:{}, dev:null, devTab:'overview', showArchived:false, allProjects:[],
   projects:[], drafts:[], runs:[], draft:null, title:'', basis:{}, revisions:[], dirty:false, snapshot:null, selectedRuns:[], comparison:null, coefficients:{mode:'example'}, fad:null, fadCurve:null, teeJunction:null, lookup:null, pressureReference:'automatic', pressureSif:'example_g0', crackLength:'finite', crackType:'surface', circumferential:null, sphere:null, plate:null, embedded:null, nozzle:null, bar:null, ring:null, fillet:null, remainingLife:null, lbbOptions:null, characterization:null, characterizationPreview:null, material:{mode:'supplied'}, profiles:{residual:{mode:'uniform'},secondary:{mode:'none'}}, applicability:{declarations:{},reviews:{}}, screening:null,
   study:null, studyResult:null, studyGeneration:0, studyBusy:false, studyError:null, studyStale:false, studyCase:null, studyVariable:'pressure', studyPlotOptions:{axis:'case',unitSystem:'US',caseId:null},
@@ -116,10 +116,13 @@ function renderUpdateBanner(){
   host.hidden=false;
   $('#update-reload').onclick=()=>{if(state.pending)savePending();location.reload();};
   if($('#update-save-reload'))$('#update-save-reload').onclick=async()=>{
-    const generation=state.editGeneration||0,place=navigationStamp();
+    const generation=state.editGeneration||0,epoch=state.navigationEpoch||0;
     try{await saveDraft();}catch(e){showError(e);return;}
-    if((state.editGeneration||0)===generation&&navigationStamp()===place&&!state.dirty)location.reload();   // R-86: nothing typed and no move meanwhile
-    else{if(navigationStamp()!==place)status('Draft saved; you moved on during the save, so the page was not reloaded — reload when ready');renderUpdateBanner();}
+    // R-86 (0.99.61, 0.99.62): reload only if nothing changed the assessment (typed or button-driven: editGeneration, advanced by every
+    // input event and by invalidate()) and no view was rendered meanwhile (navigationEpoch, advanced by every render, so leaving and
+    // returning counts); a later dirty state is never cleared by this completion.
+    if((state.editGeneration||0)===generation&&(state.navigationEpoch||0)===epoch&&!state.dirty)location.reload();
+    else{if((state.navigationEpoch||0)!==epoch&&!state.dirty)status('Draft saved; you moved on during the save, so the page was not reloaded — reload when ready');renderUpdateBanner();}
   };
   $('#update-later').onclick=()=>{state.staleFrontendDismissed=true;host.hidden=true;};
 }
@@ -1254,6 +1257,7 @@ function loadFigure(id,delay=0){
 }
 const loadFlawFigure=(delay=0)=>loadFigure('flaw-figure',delay);
 function render() {
+  state.navigationEpoch=(state.navigationEpoch||0)+1;                   // 0.99.62 (Codex R-86): a monotonic epoch; leaving and returning is still a move
   queueBannerRefresh();                                                 // 0.99.61: the notice follows navigation
   queueMicrotask(()=>{if(typeof document!=='undefined'){if($('#review-card'))refreshReviewCard();if($('#comments-card'))refreshCommentsCard();if($('#library-card'))bindLibraryCard();if($('#toughness-helpers'))bindToughnessHelpers();if(document.querySelector('[data-linear-apply]'))bindLinearHelpers();if($('#load-cases-card'))bindLoadCases();if($('#limiting-flaw-card'))bindLimitingFlaw();if($('#annex-9i-card'))bindAnnex9i();if($('#solution-guide-card'))bindSolutionGuide();if(state.mode==='workspace'&&state.example){applyRelevanceDom();refreshRelevance();refreshInputCheck();}if($('#input-check'))bindInputCheck();if($('#journey'))bindJourney();if($('#sample-panel'))bindSamplePanel();if($('#next-steps'))bindNextSteps();if(state.scrollToResult&&$('#current-fad')){state.scrollToResult=false;$('#current-fad').scrollIntoView({block:'start'});}if($('#level3-card'))bindLevel3();if(document.querySelector('[data-lever]'))bindLevers();if(document.querySelector('[data-wps-apply]'))bindWpsApply();}});
   setMode(state.mode);
@@ -1302,6 +1306,7 @@ function render() {
 function invalidate() {
   state.growthResult=null;
   state.generation++;state.result=null;state.snapshot=null;state.screening=null;
+  state.editGeneration=(state.editGeneration||0)+1;                    // 0.99.62 (Codex R-86): every assessment change, button-driven or typed, is an edit
   if(state.draft)state.dirty=true;
   updateHeader();status('Inputs changed · run required');
   if(state.pending){savePending();scheduleInputCheck();}else if(state.example?.generic)scheduleInputCheck();

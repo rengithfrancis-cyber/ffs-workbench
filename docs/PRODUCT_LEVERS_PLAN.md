@@ -116,6 +116,7 @@ register, full verification and a frozen manifest. Versions are targets; an incr
 | 0.99.59 | A page left open across a deployment (Codex UI audit gap 1) | **Delivered** ([STALE_FRONTEND_09959_INCREMENT.md](STALE_FRONTEND_09959_INCREMENT.md)) (EDR-H96). |
 | 0.99.60 | Plan P3: the printed a/c domain of the longitudinal route in the saved assessment | **Delivered** ([P3_CYLINDER_DOMAIN_09960_INCREMENT.md](P3_CYLINDER_DOMAIN_09960_INCREMENT.md)) (EDR-H97). |
 | 0.99.61 | Repair from Codex's review of 0.99.59: R-85, R-86 | **Delivered** ([REVIEW_REPAIR_09961_INCREMENT.md](REVIEW_REPAIR_09961_INCREMENT.md)). |
+| 0.99.62 | Second repair of R-86 (button-driven changes, leave-and-return) | **Delivered** ([REVIEW_REPAIR_09962_INCREMENT.md](REVIEW_REPAIR_09962_INCREMENT.md)). |
 | 0.98.13 | Annex 9D I: applicability, data, heat input, modifying factors, girth and seam welds | **Delivered** ([ANNEX9D1_09813_INCREMENT.md](ANNEX9D1_09813_INCREMENT.md)): eleventh increment of the annex coverage plan. |
 | 0.98.12 | Weight functions (9B.14) | **Delivered** ([WEIGHTFN_09812_INCREMENT.md](WEIGHTFN_09812_INCREMENT.md)): tenth increment of the annex coverage plan; 9B.14.4 partial pending source review (EDR-C123). |
 | 0.98.11 | Nozzles, rings, bars and bolts, fillet welds, elbows, sleeves, clad (9B.7–9B.13, 9C.7–9C.13) | **Delivered** ([ATTACHMENTS_09811_INCREMENT.md](ATTACHMENTS_09811_INCREMENT.md)): ninth increment of the annex coverage plan. |
