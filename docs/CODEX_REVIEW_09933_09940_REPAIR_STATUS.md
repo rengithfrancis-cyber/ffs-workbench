@@ -245,3 +245,13 @@ proposed six coverage gaps. Status:
 | Two browser tabs editing the same record | Medium | Open | |
 | Safari and Firefox | Medium | Open | |
 | Complete keyboard/accessibility journeys | Medium | Open | |
+
+## Codex's review of 0.99.59 (1 November 2026)
+
+[Codex's review](CODEX_REVIEW_09959.md) of `c28a71b` (the stale-page notice, EDR-H96) holds 0.99.59 for repair with two P2 findings. Both are
+open; repair follows plan P3 (0.99.60) as 0.99.61. Until then no kit built from 0.99.59 or later is offered for deployment; 0.99.56 stays live.
+
+| ID | Pri | Issue (short) | Status | Increment / evidence |
+|---|---|---|---|---|
+| R-85 | P2 | The notice says "Nothing unsaved is open" while a standalone tool holds typed input (lost on reload); the notice is rendered once and goes stale as editing state changes | **Open** | repair planned for 0.99.61 |
+| R-86 | P2 | "Save the draft and reload" saves, then reloads unconditionally, so edits typed during the save are discarded | **Open** | repair planned for 0.99.61 |

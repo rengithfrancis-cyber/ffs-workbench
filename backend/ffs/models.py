@@ -13,7 +13,7 @@ SourceNote = Annotated[str, StringConstraints(strip_whitespace=True, min_length=
 class GeometryRatios(BaseModel):
     model_config = ConfigDict(extra="forbid")
     t_over_ri: Positive
-    a_over_c: Annotated[float, Field(gt=0, le=1, allow_inf_nan=False)]
+    a_over_c: Annotated[float, Field(gt=0, le=2, allow_inf_nan=False)]   # 0.99.60 (EDR-H97): the Table 9B.12/9B.13 rows are tabulated to a/c = 2.0
     a_over_t: Annotated[float, Field(gt=0, lt=1, allow_inf_nan=False)]
 
 
@@ -614,8 +614,8 @@ class Inputs(BaseModel):
     def check_geometry(self):
         if self.depth is not None and self.depth >= self.thickness:
             raise ValueError("Surface crack depth must be less than the assessment wall thickness.")
-        if self.depth is not None and self.half_length is not None and self.depth > self.half_length:
-            raise ValueError("This prototype supports a/c <= 1 only.")
+        # 0.99.60 (EDR-H97): the a/c ≤ 1 refusal that lived here is applied by the engine route by route (engine.aspect_guard): the
+        # longitudinal semi-elliptical cylinder route takes a/c to 2.0 with Tables 9B.12/9B.13 and 9C.2; every other route keeps a/c ≤ 1.
         if self.temperature is not None and self.temperature < (-459.67 if self.unit_system == "US" else -273.15):
             raise ValueError("Temperature cannot be below absolute zero.")
         return self

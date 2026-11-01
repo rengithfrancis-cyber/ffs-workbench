@@ -446,7 +446,7 @@ declare('clause', ['9B.5.10', '9B.5.10.1', '9B.5.11', '9B.5.11.1'], 'calculation
          _OF + 'test_pressure_family_equals_the_tool_eq_9b_188_thin_and_heavy_wall', _OF + 'test_polynomial_family_equals_the_tool_eq_9b_193_with_x_from_the_outside_surface'],
         'KCSCLE1 inside (Eq. 9B.187, the same route as the main assessment, checked against independent weight-function integrals) and outside (Eq. 9B.188), '
         'KCSCLE2 (Eq. 9B.193) on both surfaces with Tables 9B.12/9B.13, G2–G4 by 9B.14.3, Q by 9B.15/9B.16, a/c to 2.0 (EDR-C118); the assessment workflow reaches the outside surface '
-        'through the new-pressure-outside / new-stress-outside families, which reproduce the tool (0.99.5, EDR-C132). ' + _LC_REVIEW)
+        'through the new-pressure-outside / new-stress-outside families, which reproduce the tool (0.99.5, EDR-C132), and since 0.99.60 (EDR-H97, plan P3) takes the printed a/c domain to 2.0 with the note (e) long-crack blend, paired with Eq. 9C.85 or Table 9C.2 and checked against the tool cell by cell. ' + _LC_REVIEW)
 declare('clause', ['9B.5.10.2', '9B.5.11.2', '9B.5.12.2'], 'rule_check', _LC,
         [_T2B + 'LimitsAndApiTests::test_limits_listed_ms_local_option_and_api', _T2B + 'PolynomialAndLongCrackTests::test_a_over_c_to_2_with_eq_9b_16_and_the_printed_refusals',
          _T2B + 'PolynomialAndLongCrackTests::test_long_crack_blend_with_table_9b_10_and_continuity'],

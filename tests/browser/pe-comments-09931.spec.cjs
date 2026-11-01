@@ -48,7 +48,10 @@ test('getting started, start dialog and cylinder geometry follow the PE comments
   await expect(limits).toContainText('9B.5.10.2(d)');
   await expect(limits).not.toHaveClass(/warn/);
   await expect(limits).toContainText('φ = 90°');
-  await page.locator('#half_length').fill('0.05');   // a/c = 2: within the code's tables, beyond the implemented a/c ≤ 1
+  await page.locator('#half_length').fill('0.05');   // a/c = 2: the printed limit, taken since 0.99.60 (EDR-H97) with Q by Eq. 9B.16
+  await expect(limits).not.toHaveClass(/warn/);
+  await expect(limits).toContainText('Q by Eq. 9B.16');
+  await page.locator('#half_length').fill('0.04');   // a/c = 2.5: beyond Tables 9B.12/9B.13
   await expect(limits).toHaveClass(/warn/);
   await expect(limits).toContainText('Outside the limits: a/c');
   await page.locator('#depth').fill('0.22');await page.locator('#half_length').fill('1');   // a/t = 0.88

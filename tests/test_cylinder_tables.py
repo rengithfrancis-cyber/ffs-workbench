@@ -143,18 +143,21 @@ class CylinderEngineTests(unittest.TestCase):
                 for a,b in zip(us['coefficient_provenance'][key],si['coefficient_provenance'][key]):self.assertAlmostEqual(a,b,places=12)
             for a,b in zip(us['fad']['points'],si['fad']['points']):self.assertAlmostEqual(a['kr'],b['kr'],places=12)
 
-    def test_full_table_data_does_not_expand_engine_aspect_ratio_domain(self):
+    def test_engine_aspect_ratio_domain_is_the_printed_one(self):
+        # 0.99.60 (EDR-H97, plan P3): a/c to 2.0 (Q by Eq. 9B.16 above 1) on the longitudinal route; beyond 2.0 refused; the blend below 0.03125.
         self.assertEqual(len(lookup('inside',[.1,2,.4])[0]),7)
         request=automatic();request['inputs']['half_length']=request['inputs']['depth']/1.1
-        with self.assertRaises(ValidationError):run(request)
+        self.assertEqual(next(r for r in run(request)['trace'] if r['symbol']=='Q')['reference'],'Eq. 9B.16 (a > c)')
+        request['inputs']['half_length']=request['inputs']['depth']/2.0001
+        with self.assertRaisesRegex(ValueError,'tabulated to a/c = 2.0'):run(request)
 
     def test_domain_boundaries_and_long_flaw_rejection(self):
         request=automatic();request['inputs']['depth']=.8
         self.assertTrue(run(request)['fad']['complete'])
         request['inputs']['depth']=.81
         with self.assertRaisesRegex(ValueError,'2021 cylinder domain'):run(request)
-        request=automatic();request['inputs']['half_length']=10
-        with self.assertRaisesRegex(ValueError,'2021 cylinder domain'):run(request)
+        request=automatic();request['inputs']['half_length']=10                                 # a/c = 0.02: the note (e) long-crack blend (0.99.60)
+        self.assertIn('long_crack',run(request)['coefficient_provenance'])
 
     def test_outside_table_is_selected_by_solution_and_restrictions_stay(self):
         request=automatic('demethanizer-cd1-2');first=run(request)

@@ -599,8 +599,8 @@ def evaluate_applicability(request, result=None):
                 'Supplied 2021 9B.5.4.2 and Table 9B.10')
     else:
         add('geometry', 'Implemented surface-flaw geometry bounds', 'satisfied',
-            'Input schema checks 0 < a < t and 0 < a/c ≤ 1. The coefficient-provider check below also enforces '
-            'a/t ≤ 0.8, a/c ≥ 0.03125 and t/Ri ≤ 3; full assessment eligibility remains open.',
+            'Input schema checks 0 < a < t. The coefficient-provider check below enforces a/t ≤ 0.8, a/c ≤ 2.0 (Q by Eq. 9B.16 above 1; the '
+            '9B.5.10.2(e) long-crack blend below 0.03125) and t/Ri ≤ 3 (0.99.60, EDR-H97); full assessment eligibility remains open.',
             'Supplied 2021 PDF 550, 9B.5.10.2(d)-(e), inherited by 9B.5.11.2(a)')
         try:
             values = to_us(request.inputs)

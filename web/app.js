@@ -26,7 +26,7 @@ const clone = (v) => structuredClone(v);
 // 0.99.59 (EDR-H96): the version this page was built with. The release bump changes it with APP_VERSION (tests/test_frontend_version.py
 // holds them equal). Every server reply carries X-FFS-Version; a different value means the workbench was updated while this page was
 // open, and the page says so and offers a reload instead of showing the server's version as its own.
-const FRONTEND_VERSION='0.99.59';
+const FRONTEND_VERSION='0.99.60';
 const state = {session:{mode:'open',user:null}, audit:null, users:null, policy:null, policyChecks:null, policyDraft:null, materialReference:null, library:null, libraryDraft:null, loadCases:null, solutionGuide:null, solutionSelection:null, level3:null, tearing:null, level3Studies:null, catalog:null, example:null, inputs:null, result:null, tab:'assessment', generation:0, busy:false, mode:'home', workspace:{}, dev:null, devTab:'overview', showArchived:false, allProjects:[],
   projects:[], drafts:[], runs:[], draft:null, title:'', basis:{}, revisions:[], dirty:false, snapshot:null, selectedRuns:[], comparison:null, coefficients:{mode:'example'}, fad:null, fadCurve:null, teeJunction:null, lookup:null, pressureReference:'automatic', pressureSif:'example_g0', crackLength:'finite', crackType:'surface', circumferential:null, sphere:null, plate:null, embedded:null, nozzle:null, bar:null, ring:null, fillet:null, remainingLife:null, lbbOptions:null, characterization:null, characterizationPreview:null, material:{mode:'supplied'}, profiles:{residual:{mode:'uniform'},secondary:{mode:'none'}}, applicability:{declarations:{},reviews:{}}, screening:null,
   study:null, studyResult:null, studyGeneration:0, studyBusy:false, studyError:null, studyStale:false, studyCase:null, studyVariable:'pressure', studyPlotOptions:{axis:'case',unitSystem:'US',caseId:null},
@@ -307,18 +307,19 @@ function pointLabel(p,fallback){
   return p.position==='base'?'Deepest point (a)':p.position==='edge'?'Surface point (c)':fallback;
 }
 // The dimensional limits of KCSCLE1/KCSCLE2 (9B.5.10.2(d)) and KCSCCE1/KCSCCE2 (9B.5.14.2(d)) as implemented, checked while the
-// geometry is typed; the server refuses a run outside them. The code's tables reach a/c = 2.0, the workbench implements a/c ≤ 1.
+// geometry is typed; the server refuses a run outside them. 0.99.60 (EDR-H97): the longitudinal route takes the printed a/c domain to 2.0
+// (Q by Eq. 9B.16 above 1) with the note (e) long-crack blend below 0.03125; the circumferential route keeps a/c ≤ 1.
 function cylinderLimitsNote(){
   if(!cylSurfaceRoute())return '';
   const v=state.inputs,clause=isCirc()?'9B.5.14.2(d)':'9B.5.10.2(d)',ratio=(n,d)=>n!=null&&d!=null&&d>0?n/d:null,tol=1e-12;
   const rows=[['a/t',ratio(v.depth,v.thickness),'0 < a/t ≤ 0.8',x=>x>0&&x<=0.8+tol],
-    ['a/c',ratio(v.depth,v.half_length),'0.03125 ≤ a/c ≤ 1.0',x=>x>=0.03125-tol&&x<=1+tol],
+    ['a/c',ratio(v.depth,v.half_length),isCirc()?'0.03125 ≤ a/c ≤ 1.0':'0 < a/c ≤ 2.0',x=>isCirc()?x>=0.03125-tol&&x<=1+tol:x>0&&x<=2+tol],
     ['t/Ri',ratio(v.thickness,v.inside_radius),'t/Ri ≤ 3.0',x=>x>=0&&x<=3+tol]];
   const out=rows.filter(([,x,,ok])=>x!=null&&!ok(x));
   const shown=rows.map(([k,x,lim,ok])=>`${k} = ${x==null?'—':fmt(x,4)}${x==null?'':ok(x)?' ✓':' ✗'} <span class="muted">(${lim})</span>`).join(' · ');
   return `<p class="field-help${out.length?' warn':''}" id="cyl-limits" role="${out.length?'alert':'status'}"><b>Solution limits, ${clause}:</b> ${shown}.${out.length
-    ?` <b>Outside the limits: ${out.map(([k])=>k).join(', ')}.</b> The run is refused until the geometry is within them.${out.some(([k])=>k==='a/c')?' The code’s tables reach a/c = 2.0; this workbench implements a/c ≤ 1.0, and the long-crack interpolation below a/c = 0.03125 is not offered in the assessment.':''}`
-    :' K is evaluated at the deepest point (φ = 90°) and the surface point (φ = 0°).'}</p>`;
+    ?` <b>Outside the limits: ${out.map(([k])=>k).join(', ')}.</b> The run is refused until the geometry is within them.${out.some(([k])=>k==='a/c')&&isCirc()?' The code’s tables reach a/c = 2.0; the circumferential assessment implements a/c ≤ 1.0.':''}`
+    :` K is evaluated at the deepest point (φ = 90°) and the surface point (φ = 0°).${!isCirc()&&rows[1][1]!=null&&rows[1][1]>1?' a/c > 1: Q by Eq. 9B.16; Tables 9B.12/9B.13 and 9C.2 are tabulated to 2.0.':''}${!isCirc()&&rows[1][1]!=null&&rows[1][1]<0.03125?' a/c < 0.03125: the 9B.5.10.2(e) long-crack blend applies to G0/G1 (automatic tables; no heavy-wall Table 9C.2 node).':''}`}</p>`;
 }
 function field(key,label,unit,readonly=false,value=null) {
   let v=value??state.inputs[key]??'',kfield='';

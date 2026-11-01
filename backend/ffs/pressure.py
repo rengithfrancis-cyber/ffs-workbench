@@ -66,7 +66,7 @@ def source_evidence(heavy=False, surface='inside'):
                 'branch': ('Outside pressure, heavy wall; Eq. 9C.124 σref = F_ref·p with Table 9C.2 (external crack). No crack-face pressure.' if outside else
                            'Inside pressure, heavy wall; Eq. 9C.124 σref = F_ref·p with Table 9C.2 (internal crack). '
                            'F_ref includes crack-face pressure.'),
-                'scope': 'Base and edge only; 1 ≤ t/Ri ≤ 3, 0.2 ≤ a/t ≤ 0.8, 0.03125 ≤ a/c ≤ 1 (Table 9C.2 nodes). '
+                'scope': 'Base and edge only; 1 ≤ t/Ri ≤ 3, 0.2 ≤ a/t ≤ 0.8, 0.03125 ≤ a/c ≤ 2 (Table 9C.2 nodes; no node below 0.03125, so a long crack in a heavy wall is refused). '
                          'Trilinear interpolation of F_ref is a project choice pending approval; general crack-front '
                          'positions and complete eligibility remain open.'}
     return {**common, 'reference_branch': 'shell_9c85',
@@ -74,6 +74,6 @@ def source_evidence(heavy=False, surface='inside'):
             'reference_pdf_pages': [776, 777, 778, 782, 785, 790],
             'branch': f"{'Outside' if outside else 'Inside'} pressure; Eq. 9C.85 with recommended net-section rectangular-area Ms (9C.18)"
                       + (' and Pb = -p/2 (9C.50).' if outside else '.'),
-            'scope': 'Base and edge only; 0 < a/t ≤ 0.8, 0.03125 ≤ a/c ≤ 1, 0 < t/Ri < 1. '
+            'scope': 'Base and edge only; 0 < a/t ≤ 0.8, 0 < a/c ≤ 2 (Q by Eq. 9B.16 above 1; the 9B.5.10.2(e) long-crack blend of G0/G1 below 0.03125), 0 < t/Ri < 1. '
                      'For 1 ≤ t/Ri ≤ 3 the heavy-wall Eq. 9C.124 branch is used instead. '
                      'General crack-front positions and complete eligibility remain open.'}

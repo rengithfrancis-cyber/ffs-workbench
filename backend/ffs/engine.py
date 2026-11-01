@@ -5,6 +5,7 @@ import math
 
 from . import EDITION, ENGINE_VERSION, STANDARD
 from .examples import ROUTES
+from .circumferential import q_factor
 from .coefficients import UnsupportedGeometry, resolve_coefficients
 from .fad import evaluate_fad, fad_ordinate, fad_ordinate_923
 from .models import CalculationRequest
@@ -44,6 +45,34 @@ from .ring_engine import spec as ring_spec, validate_ring_selection
 from . import fillet as fillet_solution
 from .fillet_engine import spec as fillet_spec, validate_fillet_selection
 from types import SimpleNamespace
+
+
+def longitudinal_surface_route(request):
+    """The longitudinal semi-elliptical surface crack in a cylinder (KCSCLE1/KCSCLE2 with RCSCLE1/RCSCLE2, inside or outside): the route
+    calculate() falls through to after every dedicated family."""
+    return (request.fillet is None and request.ring is None and request.bar is None and request.nozzle is None and request.embedded is None
+            and request.arbitrary is None and request.hole is None and request.plate is None and request.sphere is None
+            and request.circumferential is None and request.crack_type != 'through_wall' and request.crack_length != 'infinite')
+
+
+ASPECT_LIMIT = {'longitudinal': 2.0, 'other': 1.0}
+
+
+def aspect_limit(request):
+    """0.99.60 (EDR-H97): the largest a/c a saved assessment takes on this route. The longitudinal semi-elliptical cylinder route takes the printed
+    9B.5.10.2(d)(2) domain to 2.0 (Tables 9B.12/9B.13 and 9C.2 are tabulated to 2.0, Q by Eq. 9B.16 above 1); every other route keeps the
+    a/c ≤ 1 it was validated with, the refusal the input schema applied to all routes before 0.99.60."""
+    return ASPECT_LIMIT['longitudinal' if longitudinal_surface_route(request) else 'other']
+
+
+def aspect_guard(request):
+    i = request.inputs
+    if i.depth is None or i.half_length is None:
+        return
+    limit = aspect_limit(request)
+    if i.depth > limit*i.half_length*(1 + 1e-12):
+        raise ValueError('This prototype supports a/c <= 1 only.' if limit == 1.0 else
+                         f'Tables 9B.12/9B.13 and Table 9C.2 are tabulated to a/c = 2.0 (9B.5.10.2(d)(2)); a/c = {i.depth/i.half_length:.4g} is outside them.')
 
 
 def influence_coefficients(a0, a1, q, base):
@@ -482,6 +511,7 @@ def _calculate(request: CalculationRequest):
         annex_9i_eligible(request, example)
         if request.fad is None:
             raise ValueError('Annex 9I modifies the K values of the FAD assessment (9.4.3.4); enable the FAD evaluation.')
+    aspect_guard(request)                                              # 0.99.60 (EDR-H97): a/c > 1 only where the route is validated for it
     values = to_us(request.inputs)
     material, profiles, property_warnings = resolve_properties(request, values, example['method'])
     validate_through_wall_selection(request, example)
@@ -526,7 +556,7 @@ def _calculate(request: CalculationRequest):
         return _calculate_infinite(request, example, values, material, profiles, property_warnings)
     coefficients = resolve_coefficients(request, example, values)
     r, t, a, c, pressure = (values[k] for k in ("inside_radius", "thickness", "depth", "half_length", "pressure"))
-    q = 1 + 1.464 * (a/c)**1.65
+    q = q_factor(a, c)                                                   # 0.99.60 (EDR-H97): Eq. 9B.15 for a ≤ c, Eq. 9B.16 for a > c
     root = math.sqrt(math.pi*a/q)
     stress = values["primary_stress"]
     outside = example['surface'] == 'outside'
@@ -623,7 +653,7 @@ def _calculate(request: CalculationRequest):
         {"name": "Thickness / inside radius", "symbol": "t/Ri", "value": t/r, "unit": "ratio", "reference": "Geometry"},
         {"name": "Crack aspect ratio", "symbol": "a/c", "value": a/c, "unit": "ratio", "reference": "Geometry"},
         {"name": "Relative crack depth", "symbol": "a/t", "value": a/t, "unit": "ratio", "reference": "Geometry"},
-        {"name": "Shape parameter", "symbol": "Q", "value": q, "unit": "ratio", "reference": "9B.15, as reproduced in source"},
+        {"name": "Shape parameter", "symbol": "Q", "value": q, "unit": "ratio", "reference": "Eq. 9B.16 (a > c)" if a > c else "9B.15, as reproduced in source"},
         {"name": "Primary crack-face pressure", "symbol": "pc", "value": loading['crack_face_pressure'],
          "unit": loading['pressure_unit'], "reference": example['source']},
         {"name": "Primary membrane stress", "symbol": "Pm", "value": pm*stress_factor, "unit": "MPa" if factor != .001 else "ksi", "reference": "9C.4 / example pressure branch"},
@@ -706,6 +736,15 @@ def _calculate(request: CalculationRequest):
     characterization = characterization_record(request)
     if characterization is not None:
         result['characterization'] = characterization
+    # 0.99.60 (EDR-H97, plan P3): the printed a/c domain of 9B.5.10.2(d)(2) and note (e), paired with Eq. 9C.85 or Table 9C.2.
+    if a > c:
+        result['limitations'].append('a/c > 1 (a deep, short crack, to a/c = 2.0): Q by Eq. 9B.16 with Tables 9B.12/9B.13 and, in a heavy wall, Table 9C.2, '
+                                    'all tabulated to a/c = 2.0; the reference stress Eq. 9C.85 takes c as entered. Validated against the longitudinal '
+                                    'crack calculator (0.99.60, EDR-H97); independent review and engineering qualification remain.')
+    if coefficients.provenance.get('long_crack'):
+        result['limitations'].append('a/c < 0.03125 (a very long crack): G0 and G1 are the 9B.5.10.2(e) blend of the Table 9B.12/9B.13 rows with the Table 9B.10 '
+                                    'long-flaw values (linear in a/c, EDR-C116), G2–G4 by 9B.14.3 from them; the reference stress is Eq. 9C.85 '
+                                    '(Table 9C.2 has no node below 0.03125). Validated against the longitudinal crack calculator (0.99.60, EDR-H97).')
     if generic_outside:
         result['limitations'].append('Outside-surface family (0.99.5, EDR-C132): Table 9B.13 G0/G1 rows at the entered ratios; pressure by the full printed Eq. 9B.188 '
                                     '(no crack-face pressure) or the entered hoop-stress polynomial with x from the outside surface; Pb = -p/2 (Eq. 9C.50) or the polynomial\'s '

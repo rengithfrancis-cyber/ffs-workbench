@@ -212,7 +212,7 @@ def tip_rate(spec, unit, steps, kp, ksr, warnings=None):
 
 def crack_growth(request):
     """Engine-coupled growth for a calculation request (see module docstring)."""
-    from .engine import calculate
+    from .engine import calculate, aspect_limit
     from .fad_points import governing_kr
     from .models import CalculationRequest
     base = request.calculation
@@ -255,11 +255,13 @@ def crack_growth(request):
             raise StopIteration('fad_outside_envelope')
         return rows['base'][2], edge[2], info
 
+    cap = aspect_limit(base)                                           # 0.99.60 (EDR-H97): 2.0 on the longitudinal cylinder route, 1.0 elsewhere
+
     def limits(a, c):
         if a/t > 0.8:
             return 'depth_limit_a_over_t_0.8'
-        if not infinite and a/c > 1:
-            return 'aspect_limit_a_over_c_1'
+        if not infinite and a/c > cap:
+            return f'aspect_limit_a_over_c_{cap:g}'
         return None
 
     result = integrate((base.inputs.depth, base.inputs.half_length), evaluate, target_cycles=request.growth.target_cycles,

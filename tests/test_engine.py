@@ -77,9 +77,14 @@ class EngineeringBenchmarks(unittest.TestCase):
                 calculate(request(**{field:value}))
 
     def test_invalid_surface_crack_rejected(self):
-        for changes in [{"depth":1},{"depth":0},{"depth":-.1},{"half_length":.1},{"yield_strength":0},{"pressure":-1}]:
+        for changes in [{"depth":1},{"depth":0},{"depth":-.1},{"yield_strength":0},{"pressure":-1}]:
             with self.subTest(changes=changes), self.assertRaises(ValidationError):
                 request(**changes)
+        # 0.99.60 (EDR-H97): a/c is a route domain, applied by the engine: 2.0 is the longitudinal route's printed limit (a/c = 2 is taken)
+        with self.assertRaisesRegex(ValueError, 'tabulated to a/c = 2.0'):
+            calculate(request(half_length=.09))
+        deep = CalculationRequest(example_id='sample-9-5', inputs={**EXAMPLES['sample-9-5']['inputs'], 'half_length': .1}, coefficients={'mode': 'table_9b'})
+        self.assertEqual(next(r for r in calculate(deep)['trace'] if r['symbol'] == 'Q')['reference'], 'Eq. 9B.16 (a > c)')
 
     def test_nonfinite_and_invalid_profiles_rejected(self):
         for changes in [{"pressure":float('nan')},{"temperature":float('inf')},

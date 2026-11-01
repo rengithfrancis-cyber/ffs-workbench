@@ -1,6 +1,6 @@
 # API 579-1/ASME FFS-1:2021 Part 9 – coverage and gap analysis
 
-Generated from coverage inventory **2.0.55** (application 0.99.59, engine 0.68.1) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
+Generated from coverage inventory **2.0.56** (application 0.99.60, engine 0.68.1) by `scripts/build_gap_analysis.py`. Regenerate it after each increment; the inventory, not this page, is the record.
 
 **Short answer: the workbench does not cover all of Part 9.** Annex 9E (crack opening areas) is covered completely pending review (0.98.3); the other annexes follow the [Annex 9A–9F coverage plan](ANNEX_COVERAGE_PLAN.md). It implements a source-checked Level 2 path for longitudinal cracks in cylinders, circumferential surface cracks in cylinders (KCSCCE1/2, KCSCCL1/2, as a tool and in saved assessments), the 9.5.1 remaining-life steps, cracks in spheres (tool and saved assessments), cracks in flat plates (tool and saved assessments), embedded cracks in plates, cylinders and spheres (tool and saved assessments), nozzle corner cracks (tool and saved assessments), round bars and bolts (tool and saved assessments), ring-stiffened cylinders (tool and saved assessments), fillet-weld tee-joint cracks (tool and saved assessments), the eight 9B.14 weight-function arbitrary-stress solutions (tool), cracks at holes in plates (tool), the external ring under vacuum and the sleeve/clad/tee pointer-clause guides, the Level 1 screening procedure, and selected Annex 9D/9E/9F methods. No assessment method is qualified: every implemented item is pending independent review, and the disposition is always "not evaluated".
 
@@ -34,12 +34,12 @@ A covered item also carries a **coverage mode** saying how the code reproduces i
 |---|---|---|---|---|---|---|---|
 | Part 9 body | 455–520 | 157 | 137 | 0 | 0 | 0 | 20 |
 | Annex 9A – Technical basis and validation | 521–524 | 2 | 0 | 0 | 0 | 0 | 2 |
-| Annex 9B – Stress intensity factor solutions | 525–772 | 600 | 593 | 2 | 0 | 0 | 5 |
-| Annex 9C – Reference stress solutions | 773–818 | 379 | 373 | 2 | 0 | 0 | 4 |
+| Annex 9B – Stress intensity factor solutions | 525–772 | 600 | 595 | 0 | 0 | 0 | 5 |
+| Annex 9C – Reference stress solutions | 773–818 | 379 | 375 | 0 | 0 | 0 | 4 |
 | Annex 9D – Weld residual stress | 819–858 | 153 | 140 | 0 | 0 | 0 | 13 |
 | Annex 9E – Crack opening areas | 859–870 | 60 | 58 | 0 | 0 | 0 | 2 |
 | Annex 9F – Material properties and crack growth | 871–936 | 301 | 297 | 0 | 0 | 0 | 4 |
-| **All** | | **1652** | **1598** | **4** | **0** | **0** | **50** |
+| **All** | | **1652** | **1602** | **0** | **0** | **0** | **50** |
 
 ## Part 9 body: procedures
 
@@ -156,8 +156,8 @@ Each crack geometry needs a K solution (9B) and its paired reference-stress solu
 | Cylinders | KCSCCL1 | Cylinder – Surface Crack, Circumferential Direction – 360 Degrees, Pressure with A Net Section Axial Force and Bending Moment | Implemented, review pending | RCSCCL1 | Implemented, review pending |
 | Cylinders | KCSCCL2 | Cylinder – Surface Crack, Circumferential Direction – 360 Degrees, Through-Wall Fourth Order Polynomial Stress Distribution | Implemented, review pending | RCSCCL2 | Implemented, review pending |
 | Cylinders | KCSCCL3 | Cylinder – Surface Crack, Circumferential Direction – 360 Degrees, Through-Wall Arbitrary Stress Distribution | Implemented, review pending | RCSCCL3 | Implemented, review pending |
-| Cylinders | KCSCLE1 | Cylinder – Surface Crack, Longitudinal Direction – Semi-Elliptical Shape, Internal Pressure | Partial | RCSCLE1 | Partial |
-| Cylinders | KCSCLE2 | Cylinder – Surface Crack, Longitudinal Direction – Semi-Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Partial | RCSCLE2 | Partial |
+| Cylinders | KCSCLE1 | Cylinder – Surface Crack, Longitudinal Direction – Semi-Elliptical Shape, Internal Pressure | Implemented, review pending | RCSCLE1 | Implemented, review pending |
+| Cylinders | KCSCLE2 | Cylinder – Surface Crack, Longitudinal Direction – Semi-Elliptical Shape, Through-Wall Fourth Order Polynomial Stress Distribution | Implemented, review pending | RCSCLE2 | Implemented, review pending |
 | Cylinders | KCSCLE3 | Cylinder – Surface Crack, Longitudinal Direction – Semi-Elliptical Shape, Through-Wall Arbitrary Stress Distribution | Implemented, review pending | RCSCLE3 | Implemented, review pending |
 | Cylinders | KCSCLL1 | Cylinder – Surface Crack, Longitudinal Direction – Infinite Length, Internal Pressure | Implemented, review pending | RCSCLL1 | Implemented, review pending |
 | Cylinders | KCSCLL2 | Cylinder – Surface Crack, Longitudinal Direction – Infinite Length, Through-Wall Fourth Order Polynomial Stress Distribution | Implemented, review pending | RCSCLL2 | Implemented, review pending |

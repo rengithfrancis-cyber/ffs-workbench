@@ -1,7 +1,7 @@
 {
   "id": "api-579-2021-part9-af-coverage",
-  "version": "2.0.55",
-  "application_version": "0.99.59",
+  "version": "2.0.56",
+  "application_version": "0.99.60",
   "engine_version": "0.68.1",
   "source": {
     "filename": "API 579-ASME-FFS-1_2021.pdf",
@@ -91,8 +91,7 @@
         "figure": 33
       },
       "statuses": {
-        "implemented_pending_review": 593,
-        "partial": 2,
+        "implemented_pending_review": 595,
         "reference_only": 5
       },
       "coverage_modes": {
@@ -118,8 +117,7 @@
         "figure": 1
       },
       "statuses": {
-        "implemented_pending_review": 373,
-        "partial": 2,
+        "implemented_pending_review": 375,
         "reference_only": 4
       },
       "coverage_modes": {
@@ -17867,7 +17865,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KCSCLE1 inside (Eq. 9B.187, the same route as the main assessment, checked against independent weight-function integrals) and outside (Eq. 9B.188), KCSCLE2 (Eq. 9B.193) on both surfaces with Tables 9B.12/9B.13, G2–G4 by 9B.14.3, Q by 9B.15/9B.16, a/c to 2.0 (EDR-C118); the assessment workflow reaches the outside surface through the new-pressure-outside / new-stress-outside families, which reproduce the tool (0.99.5, EDR-C132). Independent review of the implementation remains.",
+      "remaining": "KCSCLE1 inside (Eq. 9B.187, the same route as the main assessment, checked against independent weight-function integrals) and outside (Eq. 9B.188), KCSCLE2 (Eq. 9B.193) on both surfaces with Tables 9B.12/9B.13, G2–G4 by 9B.14.3, Q by 9B.15/9B.16, a/c to 2.0 (EDR-C118); the assessment workflow reaches the outside surface through the new-pressure-outside / new-stress-outside families, which reproduce the tool (0.99.5, EDR-C132), and since 0.99.60 (EDR-H97, plan P3) takes the printed a/c domain to 2.0 with the note (e) long-crack blend, paired with Eq. 9C.85 or Table 9C.2 and checked against the tool cell by cell. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/longitudinal.py",
         "backend/ffs/cylinder_tables.py",
@@ -17912,7 +17910,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KCSCLE1 inside (Eq. 9B.187, the same route as the main assessment, checked against independent weight-function integrals) and outside (Eq. 9B.188), KCSCLE2 (Eq. 9B.193) on both surfaces with Tables 9B.12/9B.13, G2–G4 by 9B.14.3, Q by 9B.15/9B.16, a/c to 2.0 (EDR-C118); the assessment workflow reaches the outside surface through the new-pressure-outside / new-stress-outside families, which reproduce the tool (0.99.5, EDR-C132). Independent review of the implementation remains.",
+      "remaining": "KCSCLE1 inside (Eq. 9B.187, the same route as the main assessment, checked against independent weight-function integrals) and outside (Eq. 9B.188), KCSCLE2 (Eq. 9B.193) on both surfaces with Tables 9B.12/9B.13, G2–G4 by 9B.14.3, Q by 9B.15/9B.16, a/c to 2.0 (EDR-C118); the assessment workflow reaches the outside surface through the new-pressure-outside / new-stress-outside families, which reproduce the tool (0.99.5, EDR-C132), and since 0.99.60 (EDR-H97, plan P3) takes the printed a/c domain to 2.0 with the note (e) long-crack blend, paired with Eq. 9C.85 or Table 9C.2 and checked against the tool cell by cell. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/longitudinal.py",
         "backend/ffs/cylinder_tables.py",
@@ -18244,9 +18242,9 @@
       "parent_clause": "9B.5.10",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implemented: inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, heavy-wall 9C.124, the STEPs 8/9 rule, and the whole crack front (0.99.36, EDR-H75; search repaired 0.99.41, EDR-H82): endpoints by 9B.14.3, interior by the 9B.14.4 kernel as adopted by owner decision (EDR-H74), a 1-degree scan with both endpoint neighbourhoods to 1e-4 degrees and every local maximum refined, for automatic Table 9B.12/9B.13 and manual A0/A1 coefficients; every consumer (load cases, studies, reruns, comparisons, limiting flaw, tearing, Annex 9I, reports, the FAD chart) takes the governing point over the whole front (docs/CRACK_FRONT_ROUTE_MATRIX.md). Open (partial, plan P3): the saved assessment takes 0.03125 <= a/c <= 1.0 only - the a/c > 1 branch up to 2.0 and the long-crack blend below 0.03125 are offered by the longitudinal calculator only and need paired K/reference-stress validation before the assessment validator is widened; the published-example reproductions stay endpoint-only by design. Independent review and engineering qualification remain.",
+      "remaining": "Implemented: inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, heavy-wall 9C.124, the STEPs 8/9 rule, and the whole crack front. Crack front (whole front; 0.99.36, EDR-H75; search repaired 0.99.41, EDR-H82): endpoints by 9B.14.3, interior by the 9B.14.4 kernel as adopted by owner decision (EDR-H74), a 1-degree scan with both endpoint neighbourhoods to 1e-4 degrees and every local maximum refined, for automatic Table 9B.12/9B.13 and manual A0/A1 coefficients; every consumer (load cases, studies, reruns, comparisons, limiting flaw, tearing, Annex 9I, reports, the FAD chart) takes the governing point over the whole front (docs/CRACK_FRONT_ROUTE_MATRIX.md). 0.99.60 (EDR-H97, plan P3 delivered): the saved assessment takes the printed a/c domain, 0 < a/c <= 2.0, with Q by Eq. 9B.16 above 1 and the 9B.5.10.2(e) long-crack blend of the table rows with Table 9B.10 below 0.03125, paired with Eq. 9C.85 or, in a heavy wall, Table 9C.2 (tabulated to 2.0; a heavy-wall long crack is refused for want of a node), on both surfaces, with growth to a/c = 2.0; validated against the longitudinal calculator at a/c = 1 and the two blend/table boundaries from both sides; the published-example reproductions stay endpoint-only by design. Independent review and engineering qualification remain.",
       "implementation_files": [
         "backend/ffs/engine.py",
         "backend/ffs/crack_front.py",
@@ -18289,7 +18287,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KCSCLE1 inside (Eq. 9B.187, the same route as the main assessment, checked against independent weight-function integrals) and outside (Eq. 9B.188), KCSCLE2 (Eq. 9B.193) on both surfaces with Tables 9B.12/9B.13, G2–G4 by 9B.14.3, Q by 9B.15/9B.16, a/c to 2.0 (EDR-C118); the assessment workflow reaches the outside surface through the new-pressure-outside / new-stress-outside families, which reproduce the tool (0.99.5, EDR-C132). Independent review of the implementation remains.",
+      "remaining": "KCSCLE1 inside (Eq. 9B.187, the same route as the main assessment, checked against independent weight-function integrals) and outside (Eq. 9B.188), KCSCLE2 (Eq. 9B.193) on both surfaces with Tables 9B.12/9B.13, G2–G4 by 9B.14.3, Q by 9B.15/9B.16, a/c to 2.0 (EDR-C118); the assessment workflow reaches the outside surface through the new-pressure-outside / new-stress-outside families, which reproduce the tool (0.99.5, EDR-C132), and since 0.99.60 (EDR-H97, plan P3) takes the printed a/c domain to 2.0 with the note (e) long-crack blend, paired with Eq. 9C.85 or Table 9C.2 and checked against the tool cell by cell. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/longitudinal.py",
         "backend/ffs/cylinder_tables.py",
@@ -18334,7 +18332,7 @@
       "work_package": "9BC-CYLINDERS",
       "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "KCSCLE1 inside (Eq. 9B.187, the same route as the main assessment, checked against independent weight-function integrals) and outside (Eq. 9B.188), KCSCLE2 (Eq. 9B.193) on both surfaces with Tables 9B.12/9B.13, G2–G4 by 9B.14.3, Q by 9B.15/9B.16, a/c to 2.0 (EDR-C118); the assessment workflow reaches the outside surface through the new-pressure-outside / new-stress-outside families, which reproduce the tool (0.99.5, EDR-C132). Independent review of the implementation remains.",
+      "remaining": "KCSCLE1 inside (Eq. 9B.187, the same route as the main assessment, checked against independent weight-function integrals) and outside (Eq. 9B.188), KCSCLE2 (Eq. 9B.193) on both surfaces with Tables 9B.12/9B.13, G2–G4 by 9B.14.3, Q by 9B.15/9B.16, a/c to 2.0 (EDR-C118); the assessment workflow reaches the outside surface through the new-pressure-outside / new-stress-outside families, which reproduce the tool (0.99.5, EDR-C132), and since 0.99.60 (EDR-H97, plan P3) takes the printed a/c domain to 2.0 with the note (e) long-crack blend, paired with Eq. 9C.85 or Table 9C.2 and checked against the tool cell by cell. Independent review of the implementation remains.",
       "implementation_files": [
         "backend/ffs/longitudinal.py",
         "backend/ffs/cylinder_tables.py",
@@ -18813,9 +18811,9 @@
       "parent_clause": "9B.5.11",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implemented: inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, heavy-wall 9C.124, the STEPs 8/9 rule, and the whole crack front (0.99.36, EDR-H75; search repaired 0.99.41, EDR-H82): endpoints by 9B.14.3, interior by the 9B.14.4 kernel as adopted by owner decision (EDR-H74), a 1-degree scan with both endpoint neighbourhoods to 1e-4 degrees and every local maximum refined, for automatic Table 9B.12/9B.13 and manual A0/A1 coefficients; every consumer (load cases, studies, reruns, comparisons, limiting flaw, tearing, Annex 9I, reports, the FAD chart) takes the governing point over the whole front (docs/CRACK_FRONT_ROUTE_MATRIX.md). Open (partial, plan P3): the saved assessment takes 0.03125 <= a/c <= 1.0 only - the a/c > 1 branch up to 2.0 and the long-crack blend below 0.03125 are offered by the longitudinal calculator only and need paired K/reference-stress validation before the assessment validator is widened; the published-example reproductions stay endpoint-only by design. Independent review and engineering qualification remain.",
+      "remaining": "Implemented: inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, heavy-wall 9C.124, the STEPs 8/9 rule, and the whole crack front. Crack front (whole front; 0.99.36, EDR-H75; search repaired 0.99.41, EDR-H82): endpoints by 9B.14.3, interior by the 9B.14.4 kernel as adopted by owner decision (EDR-H74), a 1-degree scan with both endpoint neighbourhoods to 1e-4 degrees and every local maximum refined, for automatic Table 9B.12/9B.13 and manual A0/A1 coefficients; every consumer (load cases, studies, reruns, comparisons, limiting flaw, tearing, Annex 9I, reports, the FAD chart) takes the governing point over the whole front (docs/CRACK_FRONT_ROUTE_MATRIX.md). 0.99.60 (EDR-H97, plan P3 delivered): the saved assessment takes the printed a/c domain, 0 < a/c <= 2.0, with Q by Eq. 9B.16 above 1 and the 9B.5.10.2(e) long-crack blend of the table rows with Table 9B.10 below 0.03125, paired with Eq. 9C.85 or, in a heavy wall, Table 9C.2 (tabulated to 2.0; a heavy-wall long crack is refused for want of a node), on both surfaces, with growth to a/c = 2.0; validated against the longitudinal calculator at a/c = 1 and the two blend/table boundaries from both sides; the published-example reproductions stay endpoint-only by design. Independent review and engineering qualification remain.",
       "implementation_files": [
         "backend/ffs/engine.py",
         "backend/ffs/crack_front.py",
@@ -37970,9 +37968,9 @@
       "parent_clause": "9C.5.10",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implemented: inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, heavy-wall 9C.124, the STEPs 8/9 rule, and the whole crack front (0.99.36, EDR-H75; search repaired 0.99.41, EDR-H82): endpoints by 9B.14.3, interior by the 9B.14.4 kernel as adopted by owner decision (EDR-H74), a 1-degree scan with both endpoint neighbourhoods to 1e-4 degrees and every local maximum refined, for automatic Table 9B.12/9B.13 and manual A0/A1 coefficients; every consumer (load cases, studies, reruns, comparisons, limiting flaw, tearing, Annex 9I, reports, the FAD chart) takes the governing point over the whole front (docs/CRACK_FRONT_ROUTE_MATRIX.md). Open (partial, plan P3): the saved assessment takes 0.03125 <= a/c <= 1.0 only - the a/c > 1 branch up to 2.0 and the long-crack blend below 0.03125 are offered by the longitudinal calculator only and need paired K/reference-stress validation before the assessment validator is widened; the published-example reproductions stay endpoint-only by design. Independent review and engineering qualification remain.",
+      "remaining": "Implemented: inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, heavy-wall 9C.124, the STEPs 8/9 rule, and the whole crack front. Crack front (whole front; 0.99.36, EDR-H75; search repaired 0.99.41, EDR-H82): endpoints by 9B.14.3, interior by the 9B.14.4 kernel as adopted by owner decision (EDR-H74), a 1-degree scan with both endpoint neighbourhoods to 1e-4 degrees and every local maximum refined, for automatic Table 9B.12/9B.13 and manual A0/A1 coefficients; every consumer (load cases, studies, reruns, comparisons, limiting flaw, tearing, Annex 9I, reports, the FAD chart) takes the governing point over the whole front (docs/CRACK_FRONT_ROUTE_MATRIX.md). 0.99.60 (EDR-H97, plan P3 delivered): the saved assessment takes the printed a/c domain, 0 < a/c <= 2.0, with Q by Eq. 9B.16 above 1 and the 9B.5.10.2(e) long-crack blend of the table rows with Table 9B.10 below 0.03125, paired with Eq. 9C.85 or, in a heavy wall, Table 9C.2 (tabulated to 2.0; a heavy-wall long crack is refused for want of a node), on both surfaces, with growth to a/c = 2.0; validated against the longitudinal calculator at a/c = 1 and the two blend/table boundaries from both sides; the published-example reproductions stay endpoint-only by design. Independent review and engineering qualification remain.",
       "implementation_files": [
         "backend/ffs/engine.py",
         "backend/ffs/crack_front.py",
@@ -38012,9 +38010,9 @@
       "parent_clause": "9C.5.11",
       "located_by": "body",
       "work_package": "9BC-CYLINDERS",
-      "implementation_status": "partial",
+      "implementation_status": "implemented_pending_review",
       "qualification_status": "not_qualified",
-      "remaining": "Implemented: inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, heavy-wall 9C.124, the STEPs 8/9 rule, and the whole crack front (0.99.36, EDR-H75; search repaired 0.99.41, EDR-H82): endpoints by 9B.14.3, interior by the 9B.14.4 kernel as adopted by owner decision (EDR-H74), a 1-degree scan with both endpoint neighbourhoods to 1e-4 degrees and every local maximum refined, for automatic Table 9B.12/9B.13 and manual A0/A1 coefficients; every consumer (load cases, studies, reruns, comparisons, limiting flaw, tearing, Annex 9I, reports, the FAD chart) takes the governing point over the whole front (docs/CRACK_FRONT_ROUTE_MATRIX.md). Open (partial, plan P3): the saved assessment takes 0.03125 <= a/c <= 1.0 only - the a/c > 1 branch up to 2.0 and the long-crack blend below 0.03125 are offered by the longitudinal calculator only and need paired K/reference-stress validation before the assessment validator is widened; the published-example reproductions stay endpoint-only by design. Independent review and engineering qualification remain.",
+      "remaining": "Implemented: inside and outside surfaces (Tables 9B.12/9B.13), pressure by the full Eqs. 9B.187/9B.188 or the G0 Example 9.5 form, polynomial loading, heavy-wall 9C.124, the STEPs 8/9 rule, and the whole crack front. Crack front (whole front; 0.99.36, EDR-H75; search repaired 0.99.41, EDR-H82): endpoints by 9B.14.3, interior by the 9B.14.4 kernel as adopted by owner decision (EDR-H74), a 1-degree scan with both endpoint neighbourhoods to 1e-4 degrees and every local maximum refined, for automatic Table 9B.12/9B.13 and manual A0/A1 coefficients; every consumer (load cases, studies, reruns, comparisons, limiting flaw, tearing, Annex 9I, reports, the FAD chart) takes the governing point over the whole front (docs/CRACK_FRONT_ROUTE_MATRIX.md). 0.99.60 (EDR-H97, plan P3 delivered): the saved assessment takes the printed a/c domain, 0 < a/c <= 2.0, with Q by Eq. 9B.16 above 1 and the 9B.5.10.2(e) long-crack blend of the table rows with Table 9B.10 below 0.03125, paired with Eq. 9C.85 or, in a heavy wall, Table 9C.2 (tabulated to 2.0; a heavy-wall long crack is refused for want of a node), on both surfaces, with growth to a/c = 2.0; validated against the longitudinal calculator at a/c = 1 and the two blend/table boundaries from both sides; the published-example reproductions stay endpoint-only by design. Independent review and engineering qualification remain.",
       "implementation_files": [
         "backend/ffs/engine.py",
         "backend/ffs/crack_front.py",

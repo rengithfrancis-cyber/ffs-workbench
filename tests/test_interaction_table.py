@@ -179,10 +179,12 @@ class AutomaticInteractionTests(unittest.TestCase):
             self.assertNotEqual(run(data)['input_hash'], us['input_hash'])
 
     def test_manual_geometry_cannot_bypass_verified_solution_bounds(self):
-        for changes in [{'depth': .80001}, {'half_length': 7}, {'inside_radius': .3}]:
+        # 0.99.60 (EDR-H97): a/c < 0.03125 needs the note (e) blend of the table rows, so manual rows are refused there with their own message
+        for changes, message in [({'depth': .80001}, '2021 cylinder domain'), ({'half_length': 7}, 'select automatic Table 9B coefficients'),
+                                 ({'inside_radius': .3}, '2021 cylinder domain'), ({'half_length': .09}, 'less than or equal to 2|tabulated to a/c = 2.0')]:
             data = automatic(manual=True); data['inputs'].update(changes)
             data['coefficients']['geometry'] = geometry_ratios(data['inputs'])
-            with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, '2021 cylinder domain'):
+            with self.subTest(changes=changes), self.assertRaisesRegex(ValueError, message):
                 run(data)
         for depth, c in [(.8, 1.6), (.2, 6.4)]:
             data = automatic(manual=True); data['inputs'].update(depth=depth, half_length=c)

@@ -22,6 +22,8 @@ MECHANISMS = {'fatigue': ('Fatigue', '9F.5.1.1, 9F.5.2'), 'corrosion_fatigue': (
               'scc': ('Stress corrosion cracking', '9F.5.1.2, 9F.5.5'), 'hac': ('Hydrogen assisted cracking', '9F.5.1.3, 9F.5.5')}
 
 
+
+
 def validate(request):
     from .engine import through_wall_selected
     if through_wall_selected(request):                                # 0.99.12 (Codex R-22): every through-wall representation
@@ -151,11 +153,14 @@ def remaining_life_block(request, result, calculate):
             out[position] = rate
         return out['base'], (0.0 if single else out.get('edge', 0.0)), info
 
+    from .engine import aspect_limit                                   # lazy: engine imports this module
+    cap = aspect_limit(request)                                        # 0.99.60 (EDR-H97): 2.0 on the longitudinal cylinder route, 1.0 elsewhere
+
     def limits(a, c):
         if a/t > 0.8:
             return 'depth_limit_a_over_t_0.8'
-        if not single and a/c > 1:
-            return 'aspect_limit_a_over_c_1'
+        if not single and a/c > cap:
+            return f'aspect_limit_a_over_c_{cap:g}'
         return None
 
     grown = integrate((request.inputs.depth, request.inputs.half_length), rates, target_cycles=target, thickness=t,

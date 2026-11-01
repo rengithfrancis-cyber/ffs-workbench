@@ -84,7 +84,8 @@ class LedgerTests(unittest.TestCase):
         self.assertGreaterEqual(len(rows), 48)
         for e in rows:
             with self.subTest(solution=e['source_id']):
-                self.assertTrue('Crack front (plan P4' in e['remaining'] or e['implementation_status'] == 'partial', e['source_id'])
+                # a route states either the open P4 work or (0.99.60, the longitudinal rows) that the whole front is evaluated
+                self.assertTrue('Crack front (plan P4' in e['remaining'] or 'Crack front (whole front' in e['remaining'], e['source_id'])
         for sid in ('KPHSC1', 'KPHSC2', 'RPHSC1', 'RPHSC2'):
             self.assertIn('Crack front (plan P4', next(e for e in rows if e['source_id'] == sid)['remaining'])
 

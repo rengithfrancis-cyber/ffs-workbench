@@ -6,7 +6,7 @@ The inventory rows carry the same statement.
 
 | Route (solution / reference stress) | Coefficients | Crack front evaluated | Open work |
 |---|---|---|---|
-| Longitudinal cylinder template, inside/outside — KCSCLE1/RCSCLE1, KCSCLE2/RCSCLE2 | Automatic Table 9B.12/9B.13 | **Whole front** (endpoints 9B.14.3; interior by the adopted 9B.14.4 kernel, EDR-H74/H75/H82) | P3: saved-assessment domain a/c ≤ 1.0 and ≥ 0.03125. The a/c > 1 branch to 2.0 and the long-crack blend are calculator-only and need paired K/reference-stress validation first. Inventory status **partial** |
+| Longitudinal cylinder template, inside/outside — KCSCLE1/RCSCLE1, KCSCLE2/RCSCLE2 | Automatic Table 9B.12/9B.13 | **Whole front** (endpoints 9B.14.3; interior by the adopted 9B.14.4 kernel, EDR-H74/H75/H82) | P3 delivered in 0.99.60 (EDR-H97): the assessment takes the printed domain 0 < a/c ≤ 2.0 (Q by Eq. 9B.16 above 1; the note (e) long-crack blend below 0.03125), paired with Eq. 9C.85 or Table 9C.2, checked against the calculator cell by cell on both surfaces. Independent review and engineering qualification remain. Inventory status **implemented pending review** |
 | Same | Manual A0/A1 rows (0.99.41, R-51) | **Whole front**; a G0-only row uses [G0, 0, 0, 0, 0] | Manual ξ is endpoint-bound. With a residual or secondary K the front, and so the FAD, is incomplete. Use Table 9.3 |
 | Same | Published example (mode `example`) | Endpoints only, by design | None: an exact reproduction of the published example |
 | Plate surface — KPSCE1/2/3 (RPSCE1/2/3) | As implemented for the route | Endpoints only | P4 |

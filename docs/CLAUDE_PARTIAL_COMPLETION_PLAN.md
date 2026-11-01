@@ -104,6 +104,10 @@ PTB-14 Example 9.7 supplies a useful 45° check (PDF 392–398 / printed 9-36–
 
 ## P3 — finish the cylinder route domains, not just the angle loop
 
+> **Delivered in 0.99.60** ([P3_CYLINDER_DOMAIN_09960_INCREMENT.md](P3_CYLINDER_DOMAIN_09960_INCREMENT.md), EDR-H97): the saved assessment takes the printed
+> a/c domain of the longitudinal route to 2.0 with the long-crack blend, paired with Eq. 9C.85 or Table 9C.2, validated against the
+> calculator; other routes keep a/c ≤ 1 by a route-by-route guard, not a global change. Independent review and qualification remain.
+
 The 0.99.31 PE-comment work expressly says saved assessments retain a/c ≤ 1 and omit the long-crack blend below 0.03125 although calculator tools support more. `models.py` still contains a shared depth > half-length refusal. A complete solution-family claim must account for these differences.
 
 Create a route/domain matrix for inside and outside surfaces, pressure and polynomial loading, a/c ≤ 1 and 1 < a/c ≤ 2, the long-crack branch, a/t boundaries, and t/Ri boundaries. For every cell identify both the K method and applicable reference-stress method. Keep cells unsupported where the paired method or required source is unavailable; do not widen a shared validator globally.

@@ -1,5 +1,8 @@
 # Independent review request — 0.99.59
 
+> **Answered** by [CODEX_REVIEW_09959.md](CODEX_REVIEW_09959.md): hold for repair; R-85 (the notice's assurance ignores unsaved tool input and
+> goes stale) and R-86 (Save-and-reload discards edits made during its save), to be repaired in 0.99.61 after plan P3 (0.99.60).
+
 Requested 1 November 2026. Claude implemented this increment as the single implementation owner. Every verification listed is the author's
 own implementation verification. Please review the stale-page notice that answers the first gap of
 [your UI coverage audit](CODEX_UI_COVERAGE_20261101.md) and report new findings as R-85 onward.
