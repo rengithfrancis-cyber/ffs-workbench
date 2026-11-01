@@ -26,7 +26,7 @@ const clone = (v) => structuredClone(v);
 // 0.99.59 (EDR-H96): the version this page was built with. The release bump changes it with APP_VERSION (tests/test_frontend_version.py
 // holds them equal). Every server reply carries X-FFS-Version; a different value means the workbench was updated while this page was
 // open, and the page says so and offers a reload instead of showing the server's version as its own.
-const FRONTEND_VERSION='0.99.60';
+const FRONTEND_VERSION='0.99.61';
 const state = {session:{mode:'open',user:null}, audit:null, users:null, policy:null, policyChecks:null, policyDraft:null, materialReference:null, library:null, libraryDraft:null, loadCases:null, solutionGuide:null, solutionSelection:null, level3:null, tearing:null, level3Studies:null, catalog:null, example:null, inputs:null, result:null, tab:'assessment', generation:0, busy:false, mode:'home', workspace:{}, dev:null, devTab:'overview', showArchived:false, allProjects:[],
   projects:[], drafts:[], runs:[], draft:null, title:'', basis:{}, revisions:[], dirty:false, snapshot:null, selectedRuns:[], comparison:null, coefficients:{mode:'example'}, fad:null, fadCurve:null, teeJunction:null, lookup:null, pressureReference:'automatic', pressureSif:'example_g0', crackLength:'finite', crackType:'surface', circumferential:null, sphere:null, plate:null, embedded:null, nozzle:null, bar:null, ring:null, fillet:null, remainingLife:null, lbbOptions:null, characterization:null, characterizationPreview:null, material:{mode:'supplied'}, profiles:{residual:{mode:'uniform'},secondary:{mode:'none'}}, applicability:{declarations:{},reviews:{}}, screening:null,
   study:null, studyResult:null, studyGeneration:0, studyBusy:false, studyError:null, studyStale:false, studyCase:null, studyVariable:'pressure', studyPlotOptions:{axis:'case',unitSystem:'US',caseId:null},
@@ -39,7 +39,7 @@ async function api(path, options = {}) {
   let response;
   try { response = await fetch(path, {headers:{'Content-Type':'application/json'}, ...options}); }
   catch { throw new Error('No response from the workbench server: the network connection was interrupted, the server is restarting, or the sign-in session has ended. Reload the page and try again.'); }
-  noteServerVersion(response.headers.get('X-FFS-Version'));                                   // 0.99.59 (EDR-H96)
+  noteServerVersion(headerVersion(response));                                                   // 0.99.59 (EDR-H96)
   let data;
   try { data = await response.json(); }
   catch { throw new Error(`The workbench server returned an unreadable response (HTTP ${response.status}). Reload the page and try again.`); }
@@ -70,32 +70,85 @@ function showError(error) {
   }
 }
 function clearError() { $('#error').hidden=true;document.querySelectorAll('.dialog-error').forEach(e=>e.hidden=true); }
-function status(message) { $('#status').textContent=(message); }
+function status(message) { $('#status').textContent=(message); queueBannerRefresh(); }
 // 0.99.59 (EDR-H96): a stale page. The server's version arrives on every reply (and on /api/health when the tab becomes visible again);
 // the first value that differs from this page's raises a non-blocking notice with a reload that keeps the work: an unsaved new
 // assessment is already kept in this browser (savePending), and unsaved edits to a saved draft are saved first.
 function versionLabel(){const short=v=>'v'+String(v||'').split('.').slice(0,2).join('.');return `<span title="This page runs ${esc(FRONTEND_VERSION)}">${short(FRONTEND_VERSION)}</span>${state.staleFrontend?` <span class="version-stale" title="The server runs ${esc(state.staleFrontend.server)}">· update available</span>`:''}`;}
+function headerVersion(response){try{return response&&response.headers&&typeof response.headers.get==='function'?response.headers.get('X-FFS-Version'):null;}catch(e){return null;}}
 function noteServerVersion(server){
   if(!server||server===FRONTEND_VERSION||(state.staleFrontend&&state.staleFrontend.server===server))return;
-  state.staleFrontend={server,seen_at:new Date().toISOString()};
+  state.staleFrontend={server,seen_at:new Date().toISOString()};state.staleFrontendDismissed=false;
   document.querySelectorAll('.status-strip .version').forEach(v=>{v.innerHTML=versionLabel();});
   renderUpdateBanner();
 }
+// 0.99.61 (Codex R-85/R-86): the notice lists what is unsaved on this page and what the reload does to each item, never a blanket
+// assurance; it is refreshed as editing goes on (queueBannerRefresh from the edit listener, status() and render()). A save-and-reload is
+// bound to the edit generation and the record it started from: anything typed or opened during the save keeps the page.
+function unsavedWork(){
+  const items=[];
+  if(state.pending)items.push({what:'the unsaved new assessment',fate:'kept in this browser and offered again after the reload',kept:true});
+  if(state.draft&&state.dirty)items.push({what:'unsaved edits to the saved draft',fate:'saved as a revision first by “Save the draft and reload”; lost by “Reload now”',save:true});
+  if(state.study&&!studySavedCurrent())items.push({what:'the working study',fate:'lost on reload unless it is saved first'});
+  if(state.commentDraft&&(state.commentDraft.body||'').trim())items.push({what:'a comment being written',fate:'lost on reload unless it is added first'});
+  const rd=state.reviewDraft;
+  if(rd&&((rd.notes||'').trim()||Object.values(rd.dispositions||{}).some(d=>d&&(d.disposition||d.note))))items.push({what:'a review event being entered',fate:'lost on reload unless it is recorded first'});
+  const idr=state.issuanceDraft;
+  if(idr&&((idr.conclusion_text||'').trim()||(idr.firm_reference||'').trim()||(idr.supersede_reason||'').trim()))items.push({what:'an issuance being entered',fate:'lost on reload unless it is issued first'});
+  if(typeof document!=='undefined')document.querySelectorAll('dialog[open]').forEach(d=>{if(!['about-dialog','confirm-dialog','signin-dialog'].includes(d.id))items.push({what:dialogLabel(d),fate:'closed and its entries lost on reload'});});
+  const named=new Set(items.map(i=>i.what));
+  for(const where of Object.keys(state.touched||{})){
+    if(named.has(where))continue;                                                                   // an open dialog already listed
+    if(/ tab$/.test(where)&&(state.pending||(state.draft&&state.dirty)))continue;                   // workspace typing covered above
+    items.push({what:`what you typed into ${where}`,fate:'not on the server unless you saved it; lost on reload'});
+  }
+  return items;
+}
 function renderUpdateBanner(){
   const host=$('#update-banner');if(!host)return;
-  if(!state.staleFrontend){host.hidden=true;host.innerHTML='';return;}
-  const editing=!!(state.draft&&state.dirty);
+  if(!state.staleFrontend||state.staleFrontendDismissed){host.hidden=true;host.innerHTML='';return;}
+  const items=unsavedWork(),canSave=items.some(i=>i.save);
+  const list=items.length?`<small>Unsaved on this page:</small><ul class="update-unsaved">${items.map(i=>`<li>${esc(i.what)} <span class="muted">· ${esc(i.fate)}</span></li>`).join('')}</ul>`
+    :'<small>No unsaved work was found on this page (a new assessment, draft edits, the working study, a comment, review or issuance being written, open dialogs and typed fields are checked).</small>';
   host.innerHTML=`<b>The workbench was updated to ${esc(state.staleFrontend.server)} while this page was open.</b> This page is still running ${esc(FRONTEND_VERSION)}; reload it to use the new version.
-    <small>${state.pending?'Your unsaved new assessment is kept in this browser and offered again after the reload.':editing?'This draft has unsaved edits: the second button saves a revision first, then reloads.':'Nothing unsaved is open; reloading loses no work.'}</small>
-    <div class="method-actions"><button type="button" class="button primary" id="update-reload">Reload now</button>${editing?'<button type="button" class="button" id="update-save-reload">Save the draft and reload</button>':''}<button type="button" class="link-button" id="update-later">Later</button></div>`;
+    ${list}
+    <div class="method-actions"><button type="button" class="button primary" id="update-reload">Reload now</button>${canSave?'<button type="button" class="button" id="update-save-reload">Save the draft and reload</button>':''}<button type="button" class="link-button" id="update-later">Later</button></div>`;
   host.hidden=false;
   $('#update-reload').onclick=()=>{if(state.pending)savePending();location.reload();};
-  if($('#update-save-reload'))$('#update-save-reload').onclick=async()=>{try{await saveDraft();location.reload();}catch(e){showError(e);}};
-  $('#update-later').onclick=()=>{host.hidden=true;};
+  if($('#update-save-reload'))$('#update-save-reload').onclick=async()=>{
+    const generation=state.editGeneration||0,place=navigationStamp();
+    try{await saveDraft();}catch(e){showError(e);return;}
+    if((state.editGeneration||0)===generation&&navigationStamp()===place&&!state.dirty)location.reload();   // R-86: nothing typed and no move meanwhile
+    else{if(navigationStamp()!==place)status('Draft saved; you moved on during the save, so the page was not reloaded — reload when ready');renderUpdateBanner();}
+  };
+  $('#update-later').onclick=()=>{state.staleFrontendDismissed=true;host.hidden=true;};
+}
+// where the user is: mode, view, tab and the record loaded; a save-and-reload compares it before and after the save
+function navigationStamp(){return [state.mode,state.homeView,state.tab,state.draft&&state.draft.id,state.snapshot&&state.snapshot.id,state.savedRecord&&state.savedRecord.id].join('|');}   // not state.generation: typing invalidates results and advances it
+function dialogLabel(d){const h=d.querySelector('h2');return `the “${(h?h.textContent:d.id).trim()}” dialog`;}
+function editSurface(el){
+  const d=el.closest('dialog');if(d)return dialogLabel(d);
+  if(el.closest('#comments-card'))return 'the comments card';if(el.closest('#review-card'))return 'the review card';
+  if(el.closest('#view')){const t=document.querySelector('.tabs [role="tab"][aria-selected="true"]');return t?`the ${t.textContent.trim()} tab`:'the workspace';}
+  if(el.closest('#home'))return 'the home page';if(el.closest('#development'))return 'the verification pages';return 'this page';
+}
+let bannerRefreshQueued=false;
+function queueBannerRefresh(){
+  if(bannerRefreshQueued||!state.staleFrontend)return;bannerRefreshQueued=true;
+  (typeof requestAnimationFrame==='function'?requestAnimationFrame:setTimeout)(()=>{bannerRefreshQueued=false;renderUpdateBanner();});
+}
+if(typeof document!=='undefined'&&typeof document.addEventListener==='function'){
+  for(const kind of ['input','change'])document.addEventListener(kind,e=>{
+    const el=e.target;if(!el||!el.matches||!el.matches('input, textarea, select')||el.closest('#update-banner'))return;
+    state.editGeneration=(state.editGeneration||0)+1;
+    (state.touched||(state.touched={}))[editSurface(el)]={generation:state.editGeneration,at:new Date().toISOString()};
+    queueBannerRefresh();
+  },true);
+  document.addEventListener('close',e=>{if(e.target&&e.target.tagName==='DIALOG'&&state.touched){delete state.touched[dialogLabel(e.target)];queueBannerRefresh();}},true);
 }
 if(typeof document!=='undefined'&&typeof document.addEventListener==='function')document.addEventListener('visibilitychange',()=>{   // the unit harness stubs document
   if(document.visibilityState!=='visible'||state.staleFrontend)return;
-  fetch('/api/health',{cache:'no-store'}).then(r=>noteServerVersion(r.headers.get('X-FFS-Version'))).catch(()=>{});
+  fetch('/api/health',{cache:'no-store'}).then(r=>noteServerVersion(headerVersion(r))).catch(()=>{});
 });
 function requestPayload() { return {example_id:state.example.id, inputs:clone(state.inputs),coefficients:clone(state.coefficients),fad:clone(state.fad),pressure_reference:state.pressureReference,pressure_sif:state.pressureSif,...(state.crackLength==='infinite'?{crack_length:'infinite'}:{}),...(state.crackType==='through_wall'?{crack_type:'through_wall'}:{}),...(state.circumferential?{circumferential:circPayload()}:{}),...(state.sphere?{sphere:sphPayload()}:{}),...(state.plate?{plate:pltPayload()}:{}),...(state.hole?{hole:holePayload()}:{}),...(state.arbitrary?{arbitrary:arbPayload()}:{}),...(state.embedded?{embedded:embPayload()}:{}),...(state.nozzle?{nozzle:nozPayload()}:{}),...(state.bar?{bar:barPayload()}:{}),...(state.ring?{ring:ringPayload()}:{}),...(state.fillet?{fillet:fwPayload()}:{}),...(state.teeJunction?{tee_junction:clone(state.teeJunction)}:{}),...(state.materialReference?{material_reference:clone(state.materialReference)}:{}),...(state.loadCases&&state.loadCases.cases.length?{load_cases:loadCasesPayload()}:{}),...(state.tearing?{ductile_tearing:tearingPayload()}:{}),...(state.limitingFlaw?{limiting_flaw:clone(state.limitingFlaw)}:{}),...(state.annex9i?{annex_9i:clone(state.annex9i)}:{}),...(state.level3?.method==='C'&&state.methodC?{method_c:methodCPayload()}:{}),...(state.level3?{level3:{...clone(state.level3),study_id:state.level3.study_id||null,tearing_fad:state.level3.method==='D'?(state.fadCurve?'B':'A'):null}}:{}),...(state.solutionSelection&&state.solutionSelection.chosen&&(state.solutionSelection.reason||'').trim()&&routeUnchanged()?{solution_selection:{declaration:clone(state.solutionSelection.declaration),chosen:state.solutionSelection.chosen,reason:state.solutionSelection.reason}}:{}),...(state.remainingLife?.enabled?{remaining_life:rlPayload()}:{}),...(state.lbbOptions?{lbb:clone(state.lbbOptions)}:{}),...(state.component?{component:clone(state.component)}:{}),...(state.primaryProfile?{primary_profile:clone(state.primaryProfile)}:{}),...(state.fadCurve?{fad_curve:fadCurvePayload()}:{}),characterization:clone(state.characterization),material:clone(state.material),stress_profiles:clone(state.profiles),applicability:clone(state.applicability)}; }
 
@@ -1201,6 +1254,7 @@ function loadFigure(id,delay=0){
 }
 const loadFlawFigure=(delay=0)=>loadFigure('flaw-figure',delay);
 function render() {
+  queueBannerRefresh();                                                 // 0.99.61: the notice follows navigation
   queueMicrotask(()=>{if(typeof document!=='undefined'){if($('#review-card'))refreshReviewCard();if($('#comments-card'))refreshCommentsCard();if($('#library-card'))bindLibraryCard();if($('#toughness-helpers'))bindToughnessHelpers();if(document.querySelector('[data-linear-apply]'))bindLinearHelpers();if($('#load-cases-card'))bindLoadCases();if($('#limiting-flaw-card'))bindLimitingFlaw();if($('#annex-9i-card'))bindAnnex9i();if($('#solution-guide-card'))bindSolutionGuide();if(state.mode==='workspace'&&state.example){applyRelevanceDom();refreshRelevance();refreshInputCheck();}if($('#input-check'))bindInputCheck();if($('#journey'))bindJourney();if($('#sample-panel'))bindSamplePanel();if($('#next-steps'))bindNextSteps();if(state.scrollToResult&&$('#current-fad')){state.scrollToResult=false;$('#current-fad').scrollIntoView({block:'start'});}if($('#level3-card'))bindLevel3();if(document.querySelector('[data-lever]'))bindLevers();if(document.querySelector('[data-wps-apply]'))bindWpsApply();}});
   setMode(state.mode);
   if(state.mode==='home'){renderHome();syncControls();return;}
@@ -1677,11 +1731,17 @@ async function openDraft(id) {
 }
 function draftContent() {assertLoadCases();return {title:state.title,basis:clone(state.basis),calculation:requestPayload()};}
 async function saveDraft() {
-  const draft=await api(`/api/drafts/${state.draft.id}`,{method:'PUT',body:JSON.stringify({...draftContent(),expected_revision:state.draft.revision})});
-  state.draft=draft;state.title=draft.title;state.basis=clone(draft.basis);state.dirty=false;
-  state.revisions=[draft,...state.revisions];
+  // 0.99.61 (Codex R-86): the save is bound to the record and the edit generation it started from. Edits typed while the save was in
+  // flight stay in the form, unsaved (dirty); a record opened meanwhile is left alone.
+  const id=state.draft.id,generation=state.editGeneration||0;
+  const draft=await api(`/api/drafts/${id}`,{method:'PUT',body:JSON.stringify({...draftContent(),expected_revision:state.draft.revision})});
+  if(!state.draft||state.draft.id!==id){await refreshWorkspace();status(`Draft revision ${draft.revision} saved; another record is open now`);return draft;}
+  const edited=(state.editGeneration||0)!==generation;
+  state.draft=draft;state.revisions=[draft,...state.revisions];
+  if(!edited){state.title=draft.title;state.basis=clone(draft.basis);state.dirty=false;}
   await refreshWorkspace();updateHeader();
-  status(`Draft revision ${draft.revision} saved`);
+  status(edited?`Draft revision ${draft.revision} saved; the edits made during the save are kept here and not yet saved`:`Draft revision ${draft.revision} saved`);
+  return draft;
 }
 const basisFields=[['equipment_tag','Equipment tag',120],['component','Component description',120],['material','Material designation',160],['author','Prepared by',120],['purpose','Assessment purpose',4000],['load_source','Loading evidence and stress coordinate basis',4000],['material_source','Material / toughness evidence',4000],['inspection_source','Inspection and flaw sizing evidence',4000],['applicability_notes','Applicability checks and open questions',4000]];
 // 0.99.16 (EDR-H55): the Table 9.1 datasheet and the 9.3 data requirements, recorded with the basis; values the calculation carries are not re-entered.
@@ -4290,7 +4350,7 @@ async function runStudyPreview() {
   state.studyBusy=true;state.studyError=null;state.studyResult=null;refreshStudyResults();
   status(`Calculating ${request.cases.length} study cases…`);
   try {
-    const response=await fetch('/api/studies/preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request)});
+    const response=await fetch('/api/studies/preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request)});noteServerVersion(headerVersion(response));
     const data=await response.json().catch(()=>({}));
     if(generation!==state.studyGeneration)return;
     if(!response.ok)throw new Error(describeValidationError(data.detail,request)||'The calculation service could not preview this study.');
@@ -4381,7 +4441,7 @@ async function saveStudy() {
   state.studySaveBusy=true;state.studySaveError=null;refreshStudyResults();status('Saving study…');
   try {
     let response;
-    try {response=await fetch('/api/studies',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...command,idempotency_key:key})});}
+    try {response=await fetch('/api/studies',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...command,idempotency_key:key})});noteServerVersion(headerVersion(response));}
     catch {throw new Error(uncertain);}
     let data;
     try {data=await response.json();} catch {throw new Error(uncertain);}
@@ -4417,7 +4477,7 @@ async function loadSavedList(notice=null) {
   if(state.savedFilter)params.set('project_id',state.savedFilter);
   state.savedListBusy=true;state.savedListError=notice;refreshSavedList();
   try {
-    const response=await fetch(`/api/studies?${params}`);
+    const response=await fetch(`/api/studies?${params}`);noteServerVersion(headerVersion(response));
     const data=await response.json().catch(()=>({}));
     if(generation!==state.savedListGeneration)return;
     if(response.status===404&&state.savedFilter){
@@ -4449,7 +4509,7 @@ async function openSavedStudy(id) {
   const generation=++state.savedOpenGeneration;
   state.savedOpenBusy=true;clearError();syncStudyControls();status('Opening saved study…');
   try {
-    const response=await fetch(`/api/studies/${encodeURIComponent(id)}`);
+    const response=await fetch(`/api/studies/${encodeURIComponent(id)}`);noteServerVersion(headerVersion(response));
     const data=await response.json().catch(()=>({}));
     if(generation!==state.savedOpenGeneration)return;
     if(!response.ok)throw new Error(response.status===404?'That saved study was not found. Your current work is unchanged.':describeValidationError(data.detail)||'The saved study could not be opened.');

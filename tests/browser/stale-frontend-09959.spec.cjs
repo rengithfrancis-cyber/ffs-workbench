@@ -28,7 +28,7 @@ test('an open tab learns of a newer server; Reload now keeps the unsaved new ass
   const banner=page.locator('#update-banner');
   await expect(banner).toBeVisible();                                                                            // 0.99.58: no notice at all
   await expect(banner).toContainText(`updated to ${NEWER}`);await expect(banner).toContainText(`still running ${own}`);
-  await expect(banner).toContainText('unsaved new assessment is kept');
+  await expect(banner).toContainText('the unsaved new assessment');await expect(banner).toContainText('kept in this browser');   // 0.99.61 wording: an itemised list
   await expect(page.locator('.status-strip .version').first()).toContainText('update available');
   await expect(page.locator('.status-strip .version').first()).not.toContainText('v9.9');                      // the page never claims the server's version
   await page.locator('#update-reload').click();await busy(page);
