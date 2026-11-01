@@ -1,0 +1,14 @@
+{
+  "reviewed_commit": "328f62412d98a3354a4ffca121ff6653a2b8605c",
+  "request_commit": "32f8918",
+  "supplied_notice_tests_passed": 12,
+  "independent_calculator_inventory_checks_passed": 21,
+  "confirmed_defect_probes": 1,
+  "finding": "R-85: unapplied characterization work suppressed by dirty-draft inventory",
+  "files": {
+    "closure-browser.log": "2ce687d3459e8e39882b9b02707808f1a657e5f9a3ee59dd5f7621651afaaa69",
+    "helper-banner.png": "c9e66040802d140f0c1eb7cf457c79a3083d24eb05ebd9b226d38fd4b6a94ce0",
+    "independent-browser.log": "8847f341cd24ff36cc78ee3a52a349971e387478b5ea9f21c34575938c542236",
+    "inventory-probes.spec.cjs": "c5b37ec94f61876980fd15f71c5a004eff514923ac4f67548e769fb3ada75da2"
+  }
+}
