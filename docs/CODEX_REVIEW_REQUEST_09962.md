@@ -6,7 +6,7 @@ the immutable commit and report new findings as R-87 onward.
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.62 | _recorded after the commit_ | R-86: every assessment change advances the edit generation (`invalidate`), every render a monotonic navigation epoch; the save-and-reload is bound to both | [REVIEW_REPAIR_09962_INCREMENT.md](REVIEW_REPAIR_09962_INCREMENT.md) | `docs/evidence/review-repair-09962.json` |
+| 0.99.62 | `63341f0` | R-86: every assessment change advances the edit generation (`invalidate`), every render a monotonic navigation epoch; the save-and-reload is bound to both | [REVIEW_REPAIR_09962_INCREMENT.md](REVIEW_REPAIR_09962_INCREMENT.md) | `docs/evidence/review-repair-09962.json` |
 
 Your button-applied-properties probe is repeated in `tests/browser/repair-09962.spec.cjs` with inverted assertions, with a
 leave-and-return case.
@@ -22,5 +22,7 @@ Points that most need an independent eye:
    calculator's preset or reset button changes tool state without a draft. Should the catch-all also record `invalidate()` on a tool view?
 
 The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the strict suite is rerun on a
-clean archive of the final commit. Author's verification is recorded in the increment note and the frozen manifest. No AWS resource,
-model, tag or release was created or changed.
+clean archive of the final commit (`63341f0`: 1,235 run, no failures, 9 skipped; the extra skip needs a `.git` directory). Author's
+verification for this commit: Python 1,235 OK on SQLite (8 skipped) and on a disposable PostgreSQL (8 skipped), JavaScript 69, contracts
+passed, browser 266/266 at the first run (`.work/verification/ver128/`, untracked). No AWS resource, model, tag or release was created
+or changed.
