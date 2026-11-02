@@ -120,6 +120,7 @@ register, full verification and a frozen manifest. Versions are targets; an incr
 | 0.99.63 | Second repair of R-85 (calculator forms inventoried by baseline) | **Delivered** ([REVIEW_REPAIR_09963_INCREMENT.md](REVIEW_REPAIR_09963_INCREMENT.md)). |
 | 0.99.64 | Third repair of R-85 (staged helper work inventoried by state) | **Delivered** ([REVIEW_REPAIR_09964_INCREMENT.md](REVIEW_REPAIR_09964_INCREMENT.md)). |
 | 0.99.65 | Fourth repair of R-85 (every edited control classified by what its edit changed, never by its tab) | **Delivered** ([REVIEW_REPAIR_09965_INCREMENT.md](REVIEW_REPAIR_09965_INCREMENT.md)). |
+| 0.99.66 | Fifth repair of R-85 (in-place drafts compared with their baselines; staged suppresses nothing by itself) | **Delivered** ([REVIEW_REPAIR_09966_INCREMENT.md](REVIEW_REPAIR_09966_INCREMENT.md)). |
 | 0.98.13 | Annex 9D I: applicability, data, heat input, modifying factors, girth and seam welds | **Delivered** ([ANNEX9D1_09813_INCREMENT.md](ANNEX9D1_09813_INCREMENT.md)): eleventh increment of the annex coverage plan. |
 | 0.98.12 | Weight functions (9B.14) | **Delivered** ([WEIGHTFN_09812_INCREMENT.md](WEIGHTFN_09812_INCREMENT.md)): tenth increment of the annex coverage plan; 9B.14.4 partial pending source review (EDR-C123). |
 | 0.98.11 | Nozzles, rings, bars and bolts, fillet welds, elbows, sleeves, clad (9B.7–9B.13, 9C.7–9C.13) | **Delivered** ([ATTACHMENTS_09811_INCREMENT.md](ATTACHMENTS_09811_INCREMENT.md)): ninth increment of the annex coverage plan. |

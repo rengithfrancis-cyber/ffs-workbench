@@ -26,7 +26,7 @@ const clone = (v) => structuredClone(v);
 // 0.99.59 (EDR-H96): the version this page was built with. The release bump changes it with APP_VERSION (tests/test_frontend_version.py
 // holds them equal). Every server reply carries X-FFS-Version; a different value means the workbench was updated while this page was
 // open, and the page says so and offers a reload instead of showing the server's version as its own.
-const FRONTEND_VERSION='0.99.65';
+const FRONTEND_VERSION='0.99.66';
 const state = {session:{mode:'open',user:null}, audit:null, users:null, policy:null, policyChecks:null, policyDraft:null, materialReference:null, library:null, libraryDraft:null, loadCases:null, solutionGuide:null, solutionSelection:null, level3:null, tearing:null, level3Studies:null, catalog:null, example:null, inputs:null, result:null, tab:'assessment', generation:0, busy:false, mode:'home', workspace:{}, dev:null, devTab:'overview', showArchived:false, allProjects:[],
   projects:[], drafts:[], runs:[], draft:null, title:'', basis:{}, revisions:[], dirty:false, snapshot:null, selectedRuns:[], comparison:null, coefficients:{mode:'example'}, fad:null, fadCurve:null, teeJunction:null, lookup:null, pressureReference:'automatic', pressureSif:'example_g0', crackLength:'finite', crackType:'surface', circumferential:null, sphere:null, plate:null, embedded:null, nozzle:null, bar:null, ring:null, fillet:null, remainingLife:null, lbbOptions:null, characterization:null, characterizationPreview:null, material:{mode:'supplied'}, profiles:{residual:{mode:'uniform'},secondary:{mode:'none'}}, applicability:{declarations:{},reviews:{}}, screening:null,
   study:null, studyResult:null, studyGeneration:0, studyBusy:false, studyError:null, studyStale:false, studyCase:null, studyVariable:'pressure', studyPlotOptions:{axis:'case',unitSystem:'US',caseId:null},
@@ -90,12 +90,6 @@ function unsavedWork(){
   if(state.pending)items.push({what:'the unsaved new assessment',fate:'kept in this browser and offered again after the reload',kept:true});
   if(state.draft&&state.dirty)items.push({what:'unsaved edits to the saved draft',fate:'saved as a revision first by “Save the draft and reload”; lost by “Reload now”',save:true});
   if(state.study&&!studySavedCurrent())items.push({what:'the working study',fate:'lost on reload unless it is saved first'});
-  const cd=state.commentDraft;
-  if(cd&&((cd.body||'').trim()||(cd.anchor_label||'').trim()||String(cd.anchor_step||'').trim()))items.push({what:'a comment being written',fate:'lost on reload unless it is added first'});
-  const rd=state.reviewDraft;
-  if(rd&&((rd.notes||'').trim()||Object.values(rd.dispositions||{}).some(d=>d&&(d.disposition||d.note))))items.push({what:'a review event being entered',fate:'lost on reload unless it is recorded first'});
-  const idr=state.issuanceDraft;
-  if(idr&&((idr.conclusion_text||'').trim()||(idr.firm_reference||'').trim()||(idr.supersede_reason||'').trim()||(idr.issuer_name||'').trim()))items.push({what:'an issuance being entered',fate:'lost on reload unless it is issued first'});
   if(typeof document!=='undefined')document.querySelectorAll('dialog[open]').forEach(d=>{if(!['about-dialog','confirm-dialog','signin-dialog'].includes(d.id))items.push({what:dialogLabel(d),fate:'closed and its entries lost on reload'});});
   items.push(...stagedByState());                                                                   // 0.99.64/0.99.65 (R-85): staged helper work, by its owner's state
   for(const tab of changedToolForms())items.push({what:`inputs changed or selected in the ${toolLabel(tab)} calculator`,fate:'not kept across a reload (a saved tool run is kept on the server)'});
@@ -118,18 +112,36 @@ const STAGED={
     staged:()=>{const d=state.characterizationDraft;return !!d&&JSON.stringify(d)!==JSON.stringify(state.characterization||characterizationDefaults());},snapshot:()=>JSON.stringify(state.characterizationDraft||null)},
   flaws:{what:'multiple-flaw rows (9.3.6.5) not yet grouped and used',fate:'not part of the draft; lost on reload unless grouped and applied first',
     staged:()=>{const rows=state.multipleFlaws||[],g=(state.characterization&&state.characterization.flaw_group&&state.characterization.flaw_group.flaws)||[];return !!rows.length&&JSON.stringify(rows)!==JSON.stringify(g);},snapshot:()=>JSON.stringify(state.multipleFlaws||null)},
-  profile:{what:'primary-stress profile points and source (9B.2.2.3) not yet applied to σ0–σ4',fate:'not part of the draft; lost on reload unless fitted and applied first',
-    staged:()=>{const b=state.profileBuilder;return !!b&&!!((b.text||'').trim()||(b.source||'').trim()||b.result);},snapshot:()=>{const b=state.profileBuilder;return b?JSON.stringify([b.method,b.x_basis,b.text,b.source]):'';}},
+  // 0.99.66 (Codex R-85): owners edited in place compare their complete editable state (fields) with the baseline taken when the object
+  // was first seen (ownerChanged), so every field counts, a revert clears the item, and a recorded submit (clearSent) clears it too.
+  profile:{what:'primary-stress profile points, source or choices (9B.2.2.3) not yet applied to σ0–σ4',fate:'not part of the draft; lost on reload unless fitted and applied first',
+    object:()=>state.profileBuilder,fields:['method','x_basis','text','source'],staged:()=>ownerChanged('profile')||!!(state.profileBuilder&&state.profileBuilder.result)},
   toughness:{what:'Charpy and temperature helper entries (9F.1–9F.4, T_local) not in the assessment',fate:'not part of the draft; lost on reload — note the converted values or set the temperature first',
-    staged:()=>{const h=state.toughnessHelper;return !!h&&[h.cv,h.tt,h.t,h.tlocal].some(v=>String(v??'').trim()!=='');},snapshot:()=>{const h=state.toughnessHelper;return h?JSON.stringify([h.cv,h.tt,h.t,h.tlocal]):'';}},
+    object:()=>state.toughnessHelper,fields:['cv','tt','t','tlocal'],staged:()=>{const h=state.toughnessHelper;return ownerChanged('toughness')||(!!h&&[h.cv,h.tt,h.t,h.tlocal].some(v=>String(v??'').trim()!==''));}},
+  review:{what:'a review event being entered',fate:'lost on reload unless it is recorded first',object:()=>state.reviewDraft,fields:['state','reviewer_name','reviewer_role','notes','dispositions'],
+    staged:()=>{const rd=state.reviewDraft;return ownerChanged('review')||(!!rd&&!!((rd.notes||'').trim()||Object.values(rd.dispositions||{}).some(d=>d&&(d.disposition||d.note))));}},
+  comment:{what:'a comment being written',fate:'lost on reload unless it is added first',object:()=>state.commentDraft,fields:['body','author_name','author_role','anchor_step','anchor_label','parent_id','resolves'],
+    staged:()=>{const cd=state.commentDraft;return ownerChanged('comment')||(!!cd&&!!((cd.body||'').trim()||(cd.anchor_label||'').trim()||String(cd.anchor_step||'').trim()));}},
+  issuance:{what:'an issuance being entered',fate:'lost on reload unless it is issued first',object:()=>state.issuanceDraft,fields:['conclusion','conclusion_text','firm_reference','issuer_name','supersede_reason'],
+    staged:()=>{const d=state.issuanceDraft;return ownerChanged('issuance')||(!!d&&!!((d.conclusion_text||'').trim()||(d.firm_reference||'').trim()||(d.supersede_reason||'').trim()||(d.issuer_name||'').trim()));}},
   linear:{what:'first-order stress entries (σ0, σ1) not yet used',fate:'not part of the inputs; lost on reload unless “Use σ0 + σ1·x/t” is clicked first',staged:()=>false,snapshot:()=>null},   // held by the controls only
   policy:{what:'policy edits not yet saved as a revision',fate:'lost on reload unless saved first',
     staged:()=>{const pd=state.policyDraft,pp=state.policy&&state.policy.policy;return !!pd&&(!pp||JSON.stringify(pd)!==JSON.stringify({...pp,required_basis_fields:[...(pp.required_basis_fields||[])],procedure_steps:pp.procedure_steps||[]}));},snapshot:()=>JSON.stringify(state.policyDraft||null)},
   library:{what:'a reference-library entry being entered',fate:'lost on reload unless added first',
     staged:()=>!!state.libraryDraft&&JSON.stringify(state.libraryDraft)!==JSON.stringify(libraryDefaults()),snapshot:()=>JSON.stringify(state.libraryDraft||null)},   // 0.99.65: an untouched form equals the defaults
-  study:{snapshot:()=>JSON.stringify(state.study||null)},comment:{snapshot:()=>JSON.stringify(state.commentDraft||null)},review:{snapshot:()=>JSON.stringify(state.reviewDraft||null)},issuance:{snapshot:()=>JSON.stringify(state.issuanceDraft||null)},
+  study:{snapshot:()=>JSON.stringify(state.study||null)},                                           // complete by studySavedCurrent(), listed by unsavedWork
 };
+for(const s of Object.values(STAGED))if(s.fields&&!s.snapshot)s.snapshot=()=>{const o=s.object();return o?JSON.stringify(s.fields.map(k=>o[k]===undefined?null:o[k])):'';};
 function stagedByState(){return Object.values(STAGED).filter(s=>s.staged&&s.staged()).map(s=>({what:s.what,fate:s.fate}));}
+// The owner's editable state against the baseline taken when its object was first seen (a fresh object is pristine by construction:
+// freshReviewDraft, freshIssuanceDraft, the comment literal, the profile builder's literal, the empty helpers; the actor prefill runs
+// in the same render that creates it). recordEdit takes the baseline before the first edit's handlers run.
+function ownerChanged(owner){
+  const s=STAGED[owner];if(!s||!s.object)return false;const obj=s.object();if(!obj)return false;
+  const snap=s.snapshot(),base=state.ownerBase||(state.ownerBase={}),b=base[owner];
+  if(!b||b.obj!==obj){base[owner]={obj,snap};return false;}
+  return snap!==b.snap;
+}
 function ownerOf(el){
   const d=el.closest('dialog');if(d)return 'dialog:'+dialogLabel(d);
   if(el.matches('[data-linear]'))return 'linear';
@@ -161,6 +173,7 @@ let pendingEdits=[];
 function recordEdit(el){
   const owner=ownerOf(el),ref=controlRef(el);
   const key=controlKey(ref),prev=(state.edits||(state.edits={}))[key];
+  ownerChanged(owner);                                                                              // 0.99.66: the owner's baseline is taken before this edit's handlers run
   const rec={owner,surface:editSurface(el),ref,value:controlValue(el),kind:'dom',settled:false,generation:state.editGeneration,at:new Date().toISOString()};
   state.edits[key]=rec;
   pendingEdits.push({rec,key,prev,before:persistedSnapshot(),ownerBefore:ownerSnapshot(owner),epoch:state.navigationEpoch||0});
@@ -186,7 +199,11 @@ function editLedgerItems(items){
   const covered=!!state.pending||!!(state.draft&&state.dirty),persistedAt=state.persistedAt||0,tools=new Set(changedToolForms());
   for(const [key,r] of Object.entries(state.edits)){
     if(r.kind==='carried'){if(r.generation<=persistedAt)delete state.edits[key];else if(!covered)push(`inputs typed or selected in ${r.surface}`,'not on the server unless you saved them; lost on reload');continue;}
-    if(r.kind==='staged')continue;                                                                  // the owner's state decides: listed above when staged
+    if(r.kind==='staged'){                                                                          // 0.99.66 (R-85): staged alone suppresses nothing
+      const spec=STAGED[r.owner];                                                                   // listed above by the owner's predicate, or here when the
+      if(spec&&spec.what&&!named.has(spec.what)&&ownerChanged(r.owner))push(spec.what,spec.fate);  // owner's state still differs from its baseline
+      continue;
+    }
     const el=findControl(r.ref);
     if(!el||controlValue(el)!==r.value){delete state.edits[key];continue;}                         // the entry is no longer on the page
     if(r.owner.startsWith('dialog:'))continue;                                                      // the open dialog is listed above

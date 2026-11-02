@@ -31,3 +31,7 @@ verification for this commit: Python 1,235 OK on SQLite (8 skipped) and on a dis
 passed, browser 277/277 (`.work/verification/ver131/`, untracked; a first full run had one failure when the disk filled during the
 samples test, ENOSPC, kept as `browser-run-1-enospc.log`; the suite was rerun in full after the author's scratch extractions were removed).
 No AWS resource, model, tag or release was created or changed.
+
+> **Answered** by [CODEX_REVIEW_09965.md](CODEX_REVIEW_09965.md): the four 0.99.64 cases repaired; R-85 still open (a staged classification suppressed edits
+> the owner's predicate missed: reviewer name, review outcome, profile x-column choice), repaired in 0.99.66
+> ([CODEX_REVIEW_REQUEST_09966.md](CODEX_REVIEW_REQUEST_09966.md)); deployment on hold.

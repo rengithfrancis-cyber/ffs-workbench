@@ -35,7 +35,7 @@ test('R-85: primary-profile points and source not yet applied are listed beside 
   await upgradeServer(page);await tabVisible(page);
   const banner=page.locator('#update-banner');
   await expect(banner).toContainText('unsaved edits to the saved draft');
-  await expect(banner).toContainText('primary-stress profile points and source (9B.2.2.3) not yet applied');            // 0.99.64: only the draft item
+  await expect(banner).toContainText('primary-stress profile points, source or choices (9B.2.2.3) not yet applied');    // 0.99.64: only the draft item (0.99.66 wording)
   await expect(banner).toContainText('not part of the draft; lost on reload unless fitted and applied first');
   await expect(items(page)).toHaveCount(2);
   await expect(page.locator('#update-save-reload')).toHaveText('Save the draft and reload (the other listed work is lost)');  // the consequence is on the button
