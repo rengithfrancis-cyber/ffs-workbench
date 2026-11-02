@@ -7,7 +7,7 @@ test('Annex 9D seam and girth profiles calculate in full pressure mode, convert 
   await tab(page,'Material & stress');
   await page.locator('#residual-mode').selectOption('annex_9d');
   await expect(page.locator('#residual-pressure-note')).toContainText('set when this profile was chosen');   // 0.99.49: full Eq. 9B.187 adopted with the profile
-  await page.locator('#property-yield_strength').fill('38000');
+  await (async()=>{const b=page.locator('[data-reveal-field="residual-yield_strength"]');if(await b.count())await b.click();})();await page.locator('#property-yield_strength').fill('38000');
   await page.locator('#property-residual-source').fill('WPS-12');
   await page.locator('#property-residual-applicability_note').fill('As-welded longitudinal seam; last pass outside');
   await tab(page,'Method & coefficients');await expect(page.locator('#pressure-sif')).toHaveValue('equation_9b_187');
@@ -29,7 +29,7 @@ test('Annex 9D seam and girth profiles calculate in full pressure mode, convert 
   const poly=await runCurrent(page);
   expect(poly.stress_profiles.residual.basis).toBe('welding_simulation');expect(poly.stress_profiles.residual.basis_clause).toBe('9D.2.8');
   await page.locator('#residual-mode').selectOption('annex_9d');
-  await page.locator('#property-yield_strength').fill('38000');await page.locator('#property-residual-source').fill('WPS-12');
+  await (async()=>{const b=page.locator('[data-reveal-field="residual-yield_strength"]');if(await b.count())await b.click();})();await page.locator('#property-yield_strength').fill('38000');await page.locator('#property-residual-source').fill('WPS-12');
   await page.locator('#property-residual-applicability_note').fill('As-welded longitudinal seam; last pass outside');
   await tab(page,'Material & stress');
   await page.locator('#property-residual-weld').selectOption('circumferential_girth');
@@ -57,7 +57,7 @@ test('Annex 9D.12 repair weld profile: uniform within the repair, fitted beyond 
   await page.locator('#property-residual-weld').selectOption('repair');
   await expect(page.locator('#property-residual-condition')).toHaveCount(0);
   await expect(page.locator('#repair-note')).toContainText('Eq. 9D.64');
-  await page.locator('#property-yield_strength').fill('38000');
+  await (async()=>{const b=page.locator('[data-reveal-field="residual-yield_strength"]');if(await b.count())await b.click();})();await page.locator('#property-yield_strength').fill('38000');
   await page.locator('#property-repair_depth').fill('0.3');
   await page.locator('#property-residual-source').fill('Repair WPS-7');
   await page.locator('#property-residual-applicability_note').fill('Repair from inside; last pass inside');
@@ -99,7 +99,7 @@ test('Annex 9D.10 corner-joint profile: Eq. 9D.28 shape, attenuation with Ls, br
   await tab(page,'Material & stress');
   await page.locator('#residual-mode').selectOption('annex_9d');
   await page.locator('#property-residual-weld').selectOption('corner_joint');
-  await page.locator('#property-yield_strength').fill('38000');
+  await (async()=>{const b=page.locator('[data-reveal-field="residual-yield_strength"]');if(await b.count())await b.click();})();await page.locator('#property-yield_strength').fill('38000');
   await page.locator('#property-residual-source').fill('Nozzle N3 corner weld');
   await page.locator('#property-residual-applicability_note').fill('Set-in corner joint; flaw in the shell at the weld');
   const corner=await runCurrent(page);
@@ -140,7 +140,7 @@ test('Annex 9D.11 tee-joint profile at a fillet-weld toe crack: main-plate distr
   await expect(page.locator('#property-residual-tee_member')).toHaveValue('main_plate');
   await expect(page.locator('#property-residual-profile_fit')).toHaveValue('full_thickness');
   await expect(page.locator('#property-weld_width')).toHaveCount(0);
-  await page.locator('#property-yield_strength').fill('38000');
+  await (async()=>{const b=page.locator('[data-reveal-field="residual-yield_strength"]');if(await b.count())await b.click();})();await page.locator('#property-yield_strength').fill('38000');
   await page.locator('#property-residual-source').fill('Annex 9D.11.1 for the 1 in main plate');
   await page.locator('#property-residual-applicability_note').fill('As-welded attachment; no PWHT');
   const tee=await runCurrent(page);

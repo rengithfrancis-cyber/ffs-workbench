@@ -10,7 +10,7 @@ const num=async(p,s,v)=>{await p.locator(s).fill(String(v));await p.locator(s).d
 test('R-73: an explicitly entered ambient yield equal to the Assessment yield stays independent of it',async({page})=>{
   await openExample(page);await tab(page,'Material & stress');
   await page.locator('#material-mode').selectOption('asme_viii');
-  const initial=await page.locator('#property-specified_yield').inputValue();
+  await page.locator('[data-reveal-field="specified_yield"]').click();const initial=await page.locator('#property-specified_yield').inputValue();   // 0.99.69: derived until revealed
   await expect(page.locator('#property-specified_yield-note')).toContainText('Prefilled from the Assessment yield strength');
   await page.locator('#property-specified_yield').fill(initial);await page.locator('#property-specified_yield').dispatchEvent('input');   // the same number, entered
   await expect(page.locator('#property-specified_yield-note')).toContainText('Entered');

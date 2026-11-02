@@ -20,8 +20,9 @@ test('material in one place: the 9F yield is prefilled from the Assessment, Kmat
   await tab(page,'Material & stress');
   await page.locator('#material-mode').selectOption('indexed_curve');
   await page.locator('[data-material-select="tref_method"]').selectOption('charpy_exemption');
-  await expect(page.locator('#property-specified_yield')).toHaveValue('36000');                      // Figure 2: typed again, as 36
-  await expect(page.locator('#property-specified_yield-note')).toContainText('from the Assessment');
+  await expect(page.locator('#derived-specified_yield')).toContainText('36,000');                     // Figure 2: typed again, as 36; 0.99.69: shown as derived, not asked
+  await expect(page.locator('#property-specified_yield')).toHaveValue('36000');
+  await page.locator('[data-reveal-field="specified_yield"]').click();await expect(page.locator('#property-specified_yield-note')).toContainText('from the Assessment');
   await expect(page.locator('#material-preview')).toContainText('once its inputs are entered');      // the assessment temperature is still blank
   await tab(page,'Assessment');await setNumber(page,'#temperature',0);                                 // shown once the toughness method uses it (Figure 1)
   await expect(page.locator('#toughness-line')).toContainText('Kmat');

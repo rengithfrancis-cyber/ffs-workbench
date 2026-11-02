@@ -14,7 +14,7 @@ test('Master Curve toughness with supplied and Option A T0 drives Kmat and conve
   await expect(page.locator('#master-curve-result')).toContainText('Pf = 0.05');
   await page.locator('#material-t0_method').selectOption('exemption_curve');
   await page.locator('#material-exemption_curve').selectOption('B');
-  await page.locator('#property-specified_yield').fill('38000');
+  await page.locator('[data-reveal-field="specified_yield"]').click();await page.locator('#property-specified_yield').fill('38000');   // 0.99.69: derived until revealed
   const optionA=await runCurrent(page);
   expect(optionA.material.reference_temperature).toBeCloseTo(-40.2+1.1899*38,10);
   expect(optionA.material.t0_equations).toEqual(['9F.55','9F.56']);

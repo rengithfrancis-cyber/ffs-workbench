@@ -12,7 +12,7 @@ test('indexed toughness uses the recorded default cap and retains explicit overr
   await tab(page,'Material & stress');await expect(page.locator('#property-results')).toContainText('Unknown-chemistry default');
   await expect(page.locator('#property-results')).toContainText('Recorded cap 100 ksi√in');
   await testInfo.attach('indexed-default-cap',{body:await page.locator('#property-results').screenshot(),contentType:'image/png'});
-  await page.locator('#property-upper_shelf_toughness').fill('150');
+  await page.locator('[data-reveal-field="upper_shelf_toughness"]').click();await page.locator('#property-upper_shelf_toughness').fill('150');   // 0.99.69: the default cap is shown, the override revealed
   const override=await runCurrent(page);expect(override.material.toughness).toBe(150000);
   expect(override.disposition).toBe('not_evaluated');
   await expect(page.locator('#property-results')).toContainText('User-supplied override');

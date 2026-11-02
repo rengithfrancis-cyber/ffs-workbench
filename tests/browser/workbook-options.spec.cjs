@@ -19,7 +19,7 @@ test('workbook options: ASME XI toughness with Tref from the exemption curve and
   await page.locator('#material-hydrogen').selectOption('unknown');
   await expect(page.locator('#material-curve')).toHaveValue('KIR');
   await page.locator('#material-tref_method').selectOption('charpy_exemption');
-  await page.locator('#property-specified_yield').fill('36000');
+  await page.locator('[data-reveal-field="specified_yield"]').click();await page.locator('#property-specified_yield').fill('36000');   // 0.99.69: derived until revealed
   await page.locator('#property-material-reference_source').fill('Exemption curve A per Part 3 Table 3.2 (test)');
   await page.locator('#property-material-applicability_note').fill('Carbon steel shell (test)');
   // sub-size Charpy helper

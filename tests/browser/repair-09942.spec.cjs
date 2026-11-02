@@ -86,7 +86,7 @@ test('R-62: temperature stays a load-case field when the toughness is at its cap
   await page.locator('#interaction-mode').selectOption('table_9_3');
   await tab(page,'Material & stress');await page.locator('#material-mode').selectOption('indexed_curve');
   await page.locator('#material-curve').selectOption('KIC');await page.locator('#property-reference_temperature').fill('0');
-  await page.locator('#property-upper_shelf_toughness').fill('100');await page.locator('#property-material-reference_source').fill('Repair test');await page.locator('#property-material-applicability_note').fill('Temperature-indexed curve');
+  await page.locator('[data-reveal-field="upper_shelf_toughness"]').click();await page.locator('#property-upper_shelf_toughness').fill('100');await page.locator('#property-material-reference_source').fill('Repair test');await page.locator('#property-material-applicability_note').fill('Temperature-indexed curve');
   await tab(page,'Assessment');await fillInputs(page,[['thickness','1'],['depth','0.3'],['half_length','1.2'],['yield_strength','40000'],['residual_stress','0'],['temperature','300']]);
   await runCurrent(page);
   await page.locator('#load-case-add').click();
