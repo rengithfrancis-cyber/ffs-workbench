@@ -6,7 +6,7 @@ Reference-example preview (F2-3d) against the immutable commit, and report new f
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.70 | recorded below | R-87: every Assessment-yield change (typed, library) through one transition; linked consumers follow, entered ones stay; displays read the flags alone. R-88: the SI cap display from the engine's conversion. F2-3d: the input check and live toughness preview for Reference examples | [REVIEW_REPAIR_09970_INCREMENT.md](REVIEW_REPAIR_09970_INCREMENT.md) | `docs/evidence/review-repair-09970.json` |
+| 0.99.70 | `381e13a` | R-87: every Assessment-yield change (typed, library) through one transition; linked consumers follow, entered ones stay; displays read the flags alone. R-88: the SI cap display from the engine's conversion. F2-3d: the input check and live toughness preview for Reference examples | [REVIEW_REPAIR_09970_INCREMENT.md](REVIEW_REPAIR_09970_INCREMENT.md) | `docs/evidence/review-repair-09970.json` |
 
 Your library probe and its independent-override control are repeated in `tests/browser/repair-09970.spec.cjs` with inverted assertions,
 with the SI cap and the Reference preview.
@@ -24,6 +24,9 @@ Points that most need an independent eye:
    form), or slow the page on the Demethanizer cases?
 
 The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the strict suite is rerun on a
-clean archive of the final commit. Author's verification and the commit are recorded below once frozen. No deployment kit is built for
+clean archive of the final commit (`381e13a`: 1,235 run, no failures, 9 skipped; the extra skip needs a `.git` directory). Author's
+verification for this commit: Python 1,235 OK on SQLite (8 skipped) and on a disposable PostgreSQL (8 skipped), JavaScript 69, contracts
+passed, browser 304/304 at the first run (`.work/verification/ver137/`, untracked). The three repair tests of `repair-09970.spec.cjs` fail on
+a clean archive of 0.99.69 (`1343b6f`); the independent-override control passes there, as you found. No deployment kit is built for
 0.99.70 while the 0.99.68 kit is in your pre-deploy checks. The single material editor you recommend is before the owner (action plan,
 question 5); this increment does not start it. No AWS resource, model, tag or release was created or changed.
