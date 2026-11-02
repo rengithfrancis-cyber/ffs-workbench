@@ -5,7 +5,7 @@ own implementation verification. Please review it against the immutable commit a
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.69 | recorded below | Owner feedback round 2, F2-1 and F2-3c: the Annex 9F specified minimum yield, the Annex 9D base-material yield and the upper-shelf cap are shown as derived while linked, with explicit override and relink; the 9D link is an explicit flag | [FEEDBACK2_09969_INCREMENT.md](FEEDBACK2_09969_INCREMENT.md) | `docs/evidence/feedback2-09969.json` |
+| 0.99.69 | `502d092` | Owner feedback round 2, F2-1 and F2-3c: the Annex 9F specified minimum yield, the Annex 9D base-material yield and the upper-shelf cap are shown as derived while linked, with explicit override and relink; the 9D link is an explicit flag | [FEEDBACK2_09969_INCREMENT.md](FEEDBACK2_09969_INCREMENT.md) | `docs/evidence/feedback2-09969.json` |
 
 This increment follows the reuse and override rules of your [implementation plan](CODEX_FEEDBACK_2_IMPLEMENTATION_PLAN.md) for the three
 fields; it does not move fields between tabs (your first increment's single material editor is put to the owner as question 5 of the
@@ -27,5 +27,9 @@ Points that most need an independent eye:
    view offers an editor, or both do?
 
 The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the strict suite is rerun on a
-clean archive of the final commit. Author's verification and the commit are recorded below once frozen. No deployment kit is built for
-0.99.69 while the 0.99.68 kit is in your pre-deploy checks. No AWS resource, model, tag or release was created or changed.
+clean archive of the final commit (`502d092`: 1,235 run, no failures, 9 skipped; the extra skip needs a `.git` directory). Author's
+verification for this commit: Python 1,235 OK on SQLite (8 skipped) and on a disposable PostgreSQL (8 skipped), JavaScript 69, contracts
+passed, browser 300/300 at the first run on the final tree (`.work/verification/ver136/`, untracked; `ver135`, 298/298 on the tree before the
+designation reference and the two audit tests were added, is superseded). All ten tests of `feedback2-09969.spec.cjs` fail on a clean archive
+of 0.99.68 (`b0625f9`). No deployment kit is built for 0.99.69 while the 0.99.68 kit is in your pre-deploy checks. No AWS resource, model,
+tag or release was created or changed.
