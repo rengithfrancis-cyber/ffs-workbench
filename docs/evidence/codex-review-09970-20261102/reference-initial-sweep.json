@@ -1,0 +1,47 @@
+[
+  {
+    "id": "sample-9-5",
+    "check": "Ready: every Material & stress input this solution needs is entered.",
+    "preview": "Kmat = 53.52 ksi√in from the supplied value"
+  },
+  {
+    "id": "demethanizer-cd1-1",
+    "check": "Ready: every Material & stress input this solution needs is entered.",
+    "preview": "Kmat = 27.63 ksi√in from the supplied value"
+  },
+  {
+    "id": "demethanizer-cd2-1",
+    "check": "Ready: every Material & stress input this solution needs is entered.",
+    "preview": "Kmat = 28.51 ksi√in from the supplied value"
+  },
+  {
+    "id": "demethanizer-ab1-1",
+    "check": "Ready: every Material & stress input this solution needs is entered.",
+    "preview": "Kmat = 27.63 ksi√in from the supplied value"
+  },
+  {
+    "id": "demethanizer-ab2-1",
+    "check": "Ready: every Material & stress input this solution needs is entered.",
+    "preview": "Kmat = 27.63 ksi√in from the supplied value"
+  },
+  {
+    "id": "demethanizer-cd1-2",
+    "check": "Ready: every Material & stress input this solution needs is entered.",
+    "preview": "Kmat = 27.63 ksi√in from the supplied value"
+  },
+  {
+    "id": "demethanizer-cd2-2",
+    "check": "Ready: every Material & stress input this solution needs is entered.",
+    "preview": "Kmat = 27.63 ksi√in from the supplied value"
+  },
+  {
+    "id": "demethanizer-ab1-2",
+    "check": "Ready: every Material & stress input this solution needs is entered.",
+    "preview": "Kmat = 28.5 ksi√in from the supplied value"
+  },
+  {
+    "id": "demethanizer-ab2-2",
+    "check": "Ready: every Material & stress input this solution needs is entered.",
+    "preview": "Kmat = 27.63 ksi√in from the supplied value"
+  }
+]

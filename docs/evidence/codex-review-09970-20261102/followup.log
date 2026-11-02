@@ -1,0 +1,12 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests/browser/codex-independent-09970.spec.cjs:13:1 › Reference preview agrees with run and SI cap uses converted default (2.2s)
+  ✓  2 tests/browser/codex-independent-09970.spec.cjs:18:1 › sample profile replacement retains an earlier link flag (3.1s)
+
+  2 passed (5.7s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

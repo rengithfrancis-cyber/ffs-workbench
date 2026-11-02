@@ -1,0 +1,904 @@
+{
+  "config": {
+    "configFile": "/Users/Jackie/Documents/ASME software/.work/codex-review-09970/playwright.config.cjs",
+    "rootDir": "/Users/Jackie/Documents/ASME software/.work/codex-review-09970/tests/browser",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/Users/Jackie/Documents/ASME software/.work/codex-review-09970/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/Jackie/Documents/ASME software/.work/codex-review-09970/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "codex-independent-09970.spec.cjs",
+      "file": "codex-independent-09970.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "sample fill bypasses Assessment yield transition for linked residual",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3908,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T05:36:46.979Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e2dc5e6e05abbd27abf6-6fba6e0cad7eb7e6bb4a",
+          "file": "codex-independent-09970.spec.cjs",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "all nine Reference examples show populated initial material checks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4513,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T05:36:51.316Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e2dc5e6e05abbd27abf6-fc13199c701e49404f8e",
+          "file": "codex-independent-09970.spec.cjs",
+          "line": 12,
+          "column": 1
+        },
+        {
+          "title": "Reference preview agrees with run and SI cap uses converted default",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 12511,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#material-preview')\nExpected substring: \u001b[32m\"109.88\"\u001b[39m\nReceived string:    \u001b[31m\"Kmat = 109.9 MPa√m from the indexed KIC curve (T = 148.89 °C, Tref = -17.78 °C) · at the upper-shelf cap\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('#material-preview')\u001b[22m\n\u001b[2m    14 × locator resolved to <p class=\"plain-note\" id=\"material-preview\">…</p>\u001b[22m\n\u001b[2m       - unexpected value \"Kmat = 109.9 MPa√m from the indexed KIC curve (T = 148.89 °C, Tref = -17.78 °C) · at the upper-shelf cap\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#material-preview')\nExpected substring: \u001b[32m\"109.88\"\u001b[39m\nReceived string:    \u001b[31m\"Kmat = 109.9 MPa√m from the indexed KIC curve (T = 148.89 °C, Tref = -17.78 °C) · at the upper-shelf cap\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('#material-preview')\u001b[22m\n\u001b[2m    14 × locator resolved to <p class=\"plain-note\" id=\"material-preview\">…</p>\u001b[22m\n\u001b[2m       - unexpected value \"Kmat = 109.9 MPa√m from the indexed KIC curve (T = 148.89 °C, Tref = -17.78 °C) · at the upper-shelf cap\"\u001b[22m\n\n    at /Users/Jackie/Documents/ASME software/.work/codex-review-09970/tests/browser/codex-independent-09970.spec.cjs:15:210",
+                    "location": {
+                      "file": "/Users/Jackie/Documents/ASME software/.work/codex-review-09970/tests/browser/codex-independent-09970.spec.cjs",
+                      "column": 210,
+                      "line": 15
+                    },
+                    "snippet": "  13 | test('Reference preview agrees with run and SI cap uses converted default',async({page})=>{\n  14 |  await openExample(page);await tab(page,'Material & stress');await page.locator('#material-mode').selectOption('indexed_curve');await page.locator('#material-hydrogen').selectOption('no');await page.locator('#property-reference_temperature').fill('0');await page.locator('#property-material-reference_source').fill('Synthetic source');await page.locator('#property-material-applicability_note').fill('Synthetic material');await expect(page.locator('#material-preview')).toContainText('89.56');const us=await runCurrent(page);expect(us.material.toughness/1000).toBeCloseTo(89.5600,3);\n> 15 |  await tab(page,'Assessment');await page.locator('#temperature').fill('300');await page.locator('#units').selectOption('SI');await tab(page,'Material & stress');await expect(page.locator('#material-preview')).toContainText('109.88');await expect(page.locator('#derived-upper_shelf_toughness')).toContainText('109.88');const si=await runCurrent(page);expect(si.material.toughness).toBeCloseTo(109.88434941087547,9);await tab(page,'Material & stress');await record(page,'preview-and-cap',{us:us.material,si:si.material,preview:await page.locator('#material-preview').innerText()});\n     |                                                                                                                                                                                                                  ^\n  16 | });\n  17 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/Jackie/Documents/ASME software/.work/codex-review-09970/tests/browser/codex-independent-09970.spec.cjs",
+                        "column": 210,
+                        "line": 15
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('#material-preview')\nExpected substring: \u001b[32m\"109.88\"\u001b[39m\nReceived string:    \u001b[31m\"Kmat = 109.9 MPa√m from the indexed KIC curve (T = 148.89 °C, Tref = -17.78 °C) · at the upper-shelf cap\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('#material-preview')\u001b[22m\n\u001b[2m    14 × locator resolved to <p class=\"plain-note\" id=\"material-preview\">…</p>\u001b[22m\n\u001b[2m       - unexpected value \"Kmat = 109.9 MPa√m from the indexed KIC curve (T = 148.89 °C, Tref = -17.78 °C) · at the upper-shelf cap\"\u001b[22m\n\n\n  13 | test('Reference preview agrees with run and SI cap uses converted default',async({page})=>{\n  14 |  await openExample(page);await tab(page,'Material & stress');await page.locator('#material-mode').selectOption('indexed_curve');await page.locator('#material-hydrogen').selectOption('no');await page.locator('#property-reference_temperature').fill('0');await page.locator('#property-material-reference_source').fill('Synthetic source');await page.locator('#property-material-applicability_note').fill('Synthetic material');await expect(page.locator('#material-preview')).toContainText('89.56');const us=await runCurrent(page);expect(us.material.toughness/1000).toBeCloseTo(89.5600,3);\n> 15 |  await tab(page,'Assessment');await page.locator('#temperature').fill('300');await page.locator('#units').selectOption('SI');await tab(page,'Material & stress');await expect(page.locator('#material-preview')).toContainText('109.88');await expect(page.locator('#derived-upper_shelf_toughness')).toContainText('109.88');const si=await runCurrent(page);expect(si.material.toughness).toBeCloseTo(109.88434941087547,9);await tab(page,'Material & stress');await record(page,'preview-and-cap',{us:us.material,si:si.material,preview:await page.locator('#material-preview').innerText()});\n     |                                                                                                                                                                                                                  ^\n  16 | });\n  17 |\n    at /Users/Jackie/Documents/ASME software/.work/codex-review-09970/tests/browser/codex-independent-09970.spec.cjs:15:210"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T05:36:55.839Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "/Users/Jackie/Documents/ASME software/.work/codex-review-09970/test-results/codex-independent-09970-Re-6c1b9--cap-uses-converted-default/test-failed-1.png"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/Jackie/Documents/ASME software/.work/codex-review-09970/test-results/codex-independent-09970-Re-6c1b9--cap-uses-converted-default/error-context.md"
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "/Users/Jackie/Documents/ASME software/.work/codex-review-09970/test-results/codex-independent-09970-Re-6c1b9--cap-uses-converted-default/trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/Jackie/Documents/ASME software/.work/codex-review-09970/tests/browser/codex-independent-09970.spec.cjs",
+                    "column": 210,
+                    "line": 15
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "e2dc5e6e05abbd27abf6-ab6708439d74efdceb8d",
+          "file": "codex-independent-09970.spec.cjs",
+          "line": 13,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "feedback2-09969.spec.cjs",
+      "file": "feedback2-09969.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "F2-1: the 9F specified minimum yield is shown as the Assessment yield, not asked again; the override reveals the input and entering unlinks it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1450,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T05:37:08.829Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2ee33339d138ce188ef9-999fd96633ecf66f8f0c",
+          "file": "feedback2-09969.spec.cjs",
+          "line": 20,
+          "column": 1
+        },
+        {
+          "title": "F2-1: the ASME VIII and Master Curve methods derive the same yield; a new method starts derived again",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1267,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T05:37:10.387Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2ee33339d138ce188ef9-680c30423c36fc8a6c81",
+          "file": "feedback2-09969.spec.cjs",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "F2-1: the Annex 9D base-material yield is shown as the Assessment yield, with an override",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1254,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T05:37:11.662Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2ee33339d138ce188ef9-2028f30c160ff6351c5f",
+          "file": "feedback2-09969.spec.cjs",
+          "line": 50,
+          "column": 1
+        },
+        {
+          "title": "F2-3c: the upper-shelf cap that applies is shown, not a blank field; the override reveals the input",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1361,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T05:37:12.925Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2ee33339d138ce188ef9-c2b5d71e41c7d003c762",
+          "file": "feedback2-09969.spec.cjs",
+          "line": 60,
+          "column": 1
+        },
+        {
+          "title": "F2-1: \"Use the Assessment yield strength\" relinks an entered σmsys; entering the same number keeps it independent",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1338,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T05:37:14.295Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2ee33339d138ce188ef9-f45edb402500d6fb96b3",
+          "file": "feedback2-09969.spec.cjs",
+          "line": 73,
+          "column": 1
+        },
+        {
+          "title": "F2-1: the 9D yield link is explicit: entering the same number keeps it independent; \"Use the Assessment yield strength\" relinks",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1251,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T05:37:15.640Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2ee33339d138ce188ef9-84db1e843e45cfcaaa20",
+          "file": "feedback2-09969.spec.cjs",
+          "line": 87,
+          "column": 1
+        },
+        {
+          "title": "F2-3c: \"Use the default cap\" is distinct from clearing the override",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1453,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T05:37:16.897Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2ee33339d138ce188ef9-7d66eef9d663d7ef0191",
+          "file": "feedback2-09969.spec.cjs",
+          "line": 101,
+          "column": 1
+        },
+        {
+          "title": "F2-1 (Codex audit): Basis & revisions refers to the designation entered on the Assessment tab instead of asking for it again",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2560,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T05:37:18.357Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2ee33339d138ce188ef9-87032a8839dadc7eca1b",
+          "file": "feedback2-09969.spec.cjs",
+          "line": 113,
+          "column": 1
+        },
+        {
+          "title": "F2-1 (Codex audit): an assessment yield, an entered ambient minimum and an entered 9D base yield stay distinct through save and reopen",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3295,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T05:37:20.925Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2ee33339d138ce188ef9-fa356d96a3721c5e6fca",
+          "file": "feedback2-09969.spec.cjs",
+          "line": 127,
+          "column": 1
+        },
+        {
+          "title": "F2-1: the Assessment tab says which Material & stress values follow its yield strength",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1165,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T05:37:24.227Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2ee33339d138ce188ef9-5fdf5cc04b1451233f93",
+          "file": "feedback2-09969.spec.cjs",
+          "line": 154,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "repair-09970.spec.cjs",
+      "file": "repair-09970.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "R-87: applying a library material moves the linked 9F and 9D yields with the Assessment yield; a later typed edit still follows",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1550,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T05:37:25.406Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be7f1d3eeb06298121d0-7aa7221b70fb3c6adcbe",
+          "file": "repair-09970.spec.cjs",
+          "line": 25,
+          "column": 1
+        },
+        {
+          "title": "R-87 control: entered 9F and 9D yields survive a library application and a later Assessment edit, and offer the way back",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1569,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T05:37:26.964Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be7f1d3eeb06298121d0-96b69a528c65c0526e2d",
+          "file": "repair-09970.spec.cjs",
+          "line": 41,
+          "column": 1
+        },
+        {
+          "title": "R-88: the SI default cap shown is the converted 100 ksi√in the engine uses, not a rounded 110 MPa√m",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1251,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T05:37:28.542Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be7f1d3eeb06298121d0-387b532cf30621abc3ec",
+          "file": "repair-09970.spec.cjs",
+          "line": 57,
+          "column": 1
+        },
+        {
+          "title": "F2-3d: a Reference example shows the live toughness preview and the completeness strip once its inputs are complete",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2270,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-02T05:37:29.802Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "be7f1d3eeb06298121d0-7e092a2e43280ac80580",
+          "file": "repair-09970.spec.cjs",
+          "line": 65,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-02T05:36:46.656Z",
+    "duration": 45521.946,
+    "expected": 16,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

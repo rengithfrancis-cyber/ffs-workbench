@@ -1,0 +1,10 @@
+{
+  "commit": "381e13a",
+  "request": "ec8a138",
+  "R-87": "Open P2: library repaired; sample input and profile replacement paths remain",
+  "R-88": "Closed",
+  "F2-3d": "Closed on tested Reference workflows",
+  "supplied_passed": 14,
+  "independent_scenarios": 4,
+  "initial_harness_failure": "Kmat significant-figure expectation corrected"
+}

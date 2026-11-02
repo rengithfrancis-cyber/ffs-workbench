@@ -1,0 +1,39 @@
+{
+  "us": {
+    "mode": "indexed_curve",
+    "curve": "KIC",
+    "reference_temperature": 0,
+    "assessment_temperature": 50,
+    "temperature_unit": "°F",
+    "source": "Synthetic source",
+    "applicability_note": "Synthetic material",
+    "equation": "9F.45 (US); PTB-14:2023 pp. 9-17 and 9-85",
+    "uncapped_toughness": 89560.0166064646,
+    "upper_shelf_toughness": 100000,
+    "cap_basis": "Unknown-chemistry default: 100 ksi√in, converted consistently to display units; supplied 2021 9F.4.2.1(e)(1), PDF 882 / printed 9F-12. Publication status unverified.",
+    "cap_applied": false,
+    "hydrogen": "no",
+    "hydrogen_rule": "No hydrogen embrittlement → KIC",
+    "toughness": 89560.0166064646,
+    "unit": "psi√in"
+  },
+  "si": {
+    "mode": "indexed_curve",
+    "curve": "KIC",
+    "reference_temperature": -17.77777777777778,
+    "assessment_temperature": 148.88888888888889,
+    "temperature_unit": "°C",
+    "source": "Synthetic source",
+    "applicability_note": "Synthetic material",
+    "equation": "9F.45 (US); PTB-14:2023 pp. 9-17 and 9-85",
+    "uncapped_toughness": 9227.832854508577,
+    "upper_shelf_toughness": 109.88434941087547,
+    "cap_basis": "Unknown-chemistry default: 100 ksi√in, converted consistently to display units; supplied 2021 9F.4.2.1(e)(1), PDF 882 / printed 9F-12. Publication status unverified.",
+    "cap_applied": true,
+    "hydrogen": "no",
+    "hydrogen_rule": "No hydrogen embrittlement → KIC",
+    "toughness": 109.88434941087547,
+    "unit": "MPa√m"
+  },
+  "preview": "Kmat = 109.9 MPa√m from the indexed KIC curve (T = 148.89 °C, Tref = -17.78 °C) · at the upper-shelf cap"
+}
