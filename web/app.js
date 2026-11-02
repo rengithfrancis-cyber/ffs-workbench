@@ -26,7 +26,7 @@ const clone = (v) => structuredClone(v);
 // 0.99.59 (EDR-H96): the version this page was built with. The release bump changes it with APP_VERSION (tests/test_frontend_version.py
 // holds them equal). Every server reply carries X-FFS-Version; a different value means the workbench was updated while this page was
 // open, and the page says so and offers a reload instead of showing the server's version as its own.
-const FRONTEND_VERSION='0.99.69';
+const FRONTEND_VERSION='0.99.70';
 const state = {session:{mode:'open',user:null}, audit:null, users:null, policy:null, policyChecks:null, policyDraft:null, materialReference:null, library:null, libraryDraft:null, loadCases:null, solutionGuide:null, solutionSelection:null, level3:null, tearing:null, level3Studies:null, catalog:null, example:null, inputs:null, result:null, tab:'assessment', generation:0, busy:false, mode:'home', workspace:{}, dev:null, devTab:'overview', showArchived:false, allProjects:[],
   projects:[], drafts:[], runs:[], draft:null, title:'', basis:{}, revisions:[], dirty:false, snapshot:null, selectedRuns:[], comparison:null, coefficients:{mode:'example'}, fad:null, fadCurve:null, teeJunction:null, lookup:null, pressureReference:'automatic', pressureSif:'example_g0', crackLength:'finite', crackType:'surface', circumferential:null, sphere:null, plate:null, embedded:null, nozzle:null, bar:null, ring:null, fillet:null, remainingLife:null, lbbOptions:null, characterization:null, characterizationPreview:null, material:{mode:'supplied'}, profiles:{residual:{mode:'uniform'},secondary:{mode:'none'}}, applicability:{declarations:{},reviews:{}}, screening:null,
   study:null, studyResult:null, studyGeneration:0, studyBusy:false, studyError:null, studyStale:false, studyCase:null, studyVariable:'pressure', studyPlotOptions:{axis:'case',unitSystem:'US',caseId:null},
@@ -1382,6 +1382,7 @@ const loadFlawFigure=(delay=0)=>loadFigure('flaw-figure',delay);
 function render() {
   state.navigationEpoch=(state.navigationEpoch||0)+1;                   // 0.99.62 (Codex R-86): a monotonic epoch; leaving and returning is still a move
   dropRenderedEntries();                                                // 0.99.65 (R-85): entries held only by controls do not survive the rebuild
+  if(state.mode==='workspace'&&state.example&&!state.inputCheck)scheduleInputCheck();   // 0.99.70 (F2-3d): the first preview without waiting for an edit
   queueBannerRefresh();                                                 // 0.99.61: the notice follows navigation
   queueMicrotask(()=>{noteToolBaselines();if(typeof document!=='undefined'){if($('#review-card'))refreshReviewCard();if($('#comments-card'))refreshCommentsCard();if($('#library-card'))bindLibraryCard();if($('#toughness-helpers'))bindToughnessHelpers();if(document.querySelector('[data-linear-apply]'))bindLinearHelpers();if($('#load-cases-card'))bindLoadCases();if($('#limiting-flaw-card'))bindLimitingFlaw();if($('#annex-9i-card'))bindAnnex9i();if($('#solution-guide-card'))bindSolutionGuide();if(state.mode==='workspace'&&state.example){applyRelevanceDom();refreshRelevance();refreshInputCheck();}if($('#input-check'))bindInputCheck();if($('#journey'))bindJourney();if($('#sample-panel'))bindSamplePanel();if($('#next-steps'))bindNextSteps();if(state.scrollToResult&&$('#current-fad')){state.scrollToResult=false;$('#current-fad').scrollIntoView({block:'start'});}if($('#level3-card'))bindLevel3();if(document.querySelector('[data-lever]'))bindLevers();if(document.querySelector('[data-wps-apply]'))bindWpsApply();}});
   setMode(state.mode);
@@ -1433,7 +1434,7 @@ function invalidate() {
   state.editGeneration=(state.editGeneration||0)+1;                    // 0.99.62 (Codex R-86): every assessment change, button-driven or typed, is an edit
   if(state.draft)state.dirty=true;
   updateHeader();status('Inputs changed · run required');
-  if(state.pending){savePending();scheduleInputCheck();}else if(state.example?.generic)scheduleInputCheck();
+  if(state.pending){savePending();scheduleInputCheck();}else if(state.example)scheduleInputCheck();   // 0.99.70 (F2-3d): every editable assessment
   const screen=$('#screening-results');if(screen)screen.outerHTML=screeningResults();
   const summary=$('#applicability-summary');if(summary)summary.outerHTML=applicabilitySummary();
   const chart=$('#current-fad');if(chart)chart.outerHTML=referenceChart();
@@ -1453,11 +1454,7 @@ function bindForm() {
     else{
       const previous=state.inputs[e.target.name];
       state.inputs[e.target.name]=value;
-      const r=state.profiles?.residual;
-      if(e.target.name==='yield_strength'&&r&&r.mode==='annex_9d'&&state.residualYieldLinked)r.yield_strength=value;   // 0.99.69: follows while linked (0.99.49 followed while equal)
-      // 0.99.50 (Codex R-73): σmsys follows the Assessment yield only while it is the prefilled value (state.yieldLinked); an explicit entry, even of
-      // the same number, is the engineer's own value and is never overwritten
-      const m=state.material;if(e.target.name==='yield_strength'&&m&&'specified_yield' in m&&state.yieldLinked)m.specified_yield=value;   // 0.99.51 (Codex R-78): a cleared field is an entry too
+      if(e.target.name==='yield_strength')assessmentYieldChanged(value);                                 // 0.99.70 (Codex R-87): one transition for every path
     }
     invalidate();loadFlawFigure(250);
     if($('#cyl-limits'))$('#cyl-limits').outerHTML=cylinderLimitsNote();
@@ -2545,7 +2542,7 @@ function resumePending(){
 let inputCheckTimer=null;
 function scheduleInputCheck(){if(typeof window==='undefined')return;clearTimeout(inputCheckTimer);inputCheckTimer=setTimeout(refreshInputCheck,350);}
 async function refreshInputCheck(){
-  if(state.mode!=='workspace'||!state.example||!(state.pending||state.example.generic))return;
+  if(state.mode!=='workspace'||!state.example)return;                                              // 0.99.70 (F2-3d, Codex): Reference examples too
   const body=JSON.stringify(requestPayload());if(body===state.inputCheckKey)return;
   state.inputCheckKey=body;
   try{const r=await api('/api/request-check',{method:'POST',body});if(state.inputCheckKey===body){state.inputCheck=r;const host=$('#input-check');if(host){host.outerHTML=inputCheckCard();}
@@ -2574,7 +2571,7 @@ function toughnessText(where){
 function toughnessLineHtml(){return `<p class="field-help" id="toughness-line">${toughnessText('assessment')}</p>`;}
 function materialPreviewHtml(){return `<p class="plain-note" id="material-preview">${toughnessText('properties')}</p>`;}
 function propertiesCheckHtml(){
-  if(!state.example||!(state.pending||state.example.generic))return '';
+  if(!state.example)return '';                                                                      // 0.99.70 (F2-3d): Reference examples too
   const c=state.inputCheck;if(!c)return '<div id="properties-check" class="card input-check"><div class="card-body plain-note">Checking what this solution needs…</div></div>';
   const items=c.items.filter(i=>i.tab==='properties');
   if(!items.length)return `<div id="properties-check" class="card input-check ready"><div class="card-body"><b>Ready:</b> every Material & stress input this solution needs is entered${c.complete?'':'; the rest is listed at the top of Assessment'}.</div></div>`;
@@ -2938,11 +2935,11 @@ function propertyNumber(key,label,value,unit,group) {
   const input=`<div><label for="property-${key}">${esc(label)} (${esc(unit)})</label><input id="property-${key}" data-property="${group}" data-key="${key}"${kfield} type="number" step="any" value="${esc(value??'')}">${note}${relink?`<small class="field-help">${relink}</small>`:''}</div>`;
   // 0.99.69 (owner feedback round 2, F2-1): a value the workbench already holds is shown as derived, not asked for a second time
   const ay=state.inputs&&state.inputs.yield_strength;
-  if(key==='specified_yield'&&group==='material'&&state.yieldLinked&&value!=null&&value===ay)
+  if(key==='specified_yield'&&group==='material'&&state.yieldLinked&&value!=null)
     return derivedField(key,`${label} (${unit})`,`σmsys = <b>${fmt(value,0)} ${esc(unit)}</b>, the Assessment yield strength. The 9F method reads the specified minimum at ambient; enter it only if it differs.`,input,'Enter a different value');
   if(key==='upper_shelf_toughness'&&group==='material'&&value==null)
-    return derivedField(key,`${label} (${unit})`,`Cap <b>${unit==='ksi√in'?'100 ksi√in':'110 MPa√m'}</b> applies: the unknown-chemistry limit of 9F.4.2.1(e)(1). A higher cap needs qualifying chemistry or test evidence recorded below.`,input,'Enter an override');
-  if(key==='yield_strength'&&group==='residual'&&state.residualYieldLinked&&value!=null&&value===ay)
+    return derivedField(key,`${label} (${unit})`,`Cap <b>${unit==='ksi√in'?'100 ksi√in':`${fmt(100000*sifFactor,2)} MPa√m`}</b> applies${unit==='ksi√in'?'':' (100 ksi√in converted, the value the engine uses)'}: the unknown-chemistry limit of 9F.4.2.1(e)(1). A higher cap needs qualifying chemistry or test evidence recorded below.`,input,'Enter an override');
+  if(key==='yield_strength'&&group==='residual'&&state.residualYieldLinked&&value!=null)
     return derivedField('residual-yield_strength',`${label} (${unit})`,`Base-material yield = <b>${fmt(value,0)} ${esc(unit)}</b>, the Assessment yield strength; the yield-basis rule above is applied to it.`,input,'Enter a different value');
   return input;
 }
@@ -2952,8 +2949,15 @@ function derivedField(key,caption,text,input,action){
 }
 function specifiedYieldNote(value){
   const u=units().stress;
-  if(state.yieldLinked&&value!=null&&value===state.inputs.yield_strength)return 'Prefilled from the Assessment yield strength and following it; an entry here makes it independent.';
+  if(state.yieldLinked)return 'Prefilled from the Assessment yield strength and following it; an entry here makes it independent.';   // 0.99.70: the flag alone (R-87)
   return `Entered: the specified minimum at ambient, in ${u} (the Assessment yield strength is ${state.inputs.yield_strength??'blank'}).`;
+}
+// 0.99.70 (Codex R-87): every change of the Assessment yield strength, typed or applied from the materials library, passes through here:
+// a consumer that is linked (the prefilled σmsys, 0.99.50 R-73; the Annex 9D base yield, 0.99.69) follows it, an entered one stays.
+// The flags are the only link contract; equality is never inferred and the displays read the flags alone.
+function assessmentYieldChanged(value){
+  const r=state.profiles&&state.profiles.residual;if(r&&r.mode==='annex_9d'&&state.residualYieldLinked)r.yield_strength=value;
+  const m=state.material;if(m&&'specified_yield' in m&&state.yieldLinked)m.specified_yield=value;
 }
 // 0.99.69: the override buttons of the derived fields (bound by bindProperties)
 function bindDerivedFields(){
@@ -3099,7 +3103,7 @@ function bindLibraryCard(){
     try{
       const r=await api(`/api/library/materials/${id}/strength`,{method:'POST',body:JSON.stringify({temperature:state.inputs.temperature,unit_system:state.inputs.unit_system})});
       state.materialReference={library_id:r.library_id,revision:r.revision,name:r.name,specification:r.specification,material_group:r.material_group,material_class:r.material_class,temperature:r.temperature,unit_system:r.unit_system,yield_strength:r.yield_strength,tensile_strength:r.tensile_strength,modulus:r.modulus,provenance:r.provenance};
-      state.inputs.yield_strength=r.yield_strength;
+      state.inputs.yield_strength=r.yield_strength;assessmentYieldChanged(r.yield_strength);   // 0.99.70 (Codex R-87): linked consumers follow the library value too
       if(r.tensile_strength){state.fad=state.fad||defaultFad();state.fad.tensile_strength=r.tensile_strength;}
       if(r.modulus)for(const [,obj,key] of assessmentModulusTargets())obj[key]=r.modulus;      // 0.99.37 (UI-021)
       if(state.fad&&r.material_class&&r.material_class!=='unknown'){state.fad.lr_max_basis=r.material_class;state.fad.cutoff_source=`Library material ${r.name}${r.specification?' ('+r.specification+')':''}, revision ${r.revision}: Figure 9.19 note 2 class ${r.material_class}`;}
@@ -3547,7 +3551,7 @@ function bindProperties() {
   if($('#residual-use-full'))$('#residual-use-full').onclick=()=>{adoptFullPressure();invalidate();render();};
   if($('#example-properties'))$('#example-properties').onclick=()=>{
     const options=examplePropertyOptions(state.example.id,state.inputs.unit_system);
-    state.material=options.material;state.profiles=options.profiles;invalidate();render();
+    state.material=options.material;state.profiles=options.profiles;state.yieldLinked=false;state.residualYieldLinked=false;state.fieldOverride={};invalidate();render();   // 0.99.70: the example's own values
     status('Source-example property methods loaded · review inputs and run');
   };
   document.querySelectorAll('[data-profile-mode]').forEach(el=>el.onchange=()=>{

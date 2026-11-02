@@ -33,3 +33,7 @@ passed, browser 300/300 at the first run on the final tree (`.work/verification/
 designation reference and the two audit tests were added, is superseded). All ten tests of `feedback2-09969.spec.cjs` fail on a clean archive
 of 0.99.68 (`b0625f9`). No deployment kit is built for 0.99.69 while the 0.99.68 kit is in your pre-deploy checks. No AWS resource, model,
 tag or release was created or changed.
+
+> **Answered** by [CODEX_REVIEW_09969.md](CODEX_REVIEW_09969.md): R-87 (P2, a library material left the linked yields stale and still linked) and R-88 (P3, the SI
+> default-cap display) found; the ten tests passed; the single material editor still recommended. Repaired in 0.99.70 ([CODEX_REVIEW_REQUEST_09970.md](CODEX_REVIEW_REQUEST_09970.md));
+> the editor is before the owner (action plan, question 5).

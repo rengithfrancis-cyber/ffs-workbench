@@ -24,7 +24,9 @@ test('F2-1: the 9F specified minimum yield is shown as the Assessment yield, not
   await expect(derived(page,'specified_yield')).toContainText('the Assessment yield strength');                   // 0.99.68: a second yield input
   await expect(derived(page,'specified_yield')).toContainText('enter it only if it differs');
   await expect(page.locator('#property-specified_yield')).toBeHidden();
-  await expect(page.locator('#material-preview')).toContainText('Kmat');                                        // the toughness resolves from the derived value
+  await page.locator('#property-material-reference_source').fill('Curve A plate (test)');await page.locator('#property-material-reference_source').dispatchEvent('input');
+  await page.locator('#property-material-applicability_note').fill('Ferritic (test)');await page.locator('#property-material-applicability_note').dispatchEvent('input');
+  await expect(page.locator('#material-preview')).toContainText(/Kmat = \d/);                                    // 0.99.70: the toughness resolves from the derived value (Codex: a numeric assertion)
   await page.locator('[data-reveal-field="specified_yield"]').click();
   await expect(page.locator('#property-specified_yield')).toBeVisible();
   await expect(page.locator('#property-specified_yield-note')).toContainText('Prefilled from the Assessment yield strength');
