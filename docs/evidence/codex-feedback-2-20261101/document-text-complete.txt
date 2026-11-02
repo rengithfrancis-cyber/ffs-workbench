@@ -1,0 +1,30 @@
+
+Multiple location same input being asked for: 
+Material properties: It requires input in the fracture toughness 9F and material inputs. Consolidate at one place, see Figure 1 and Figure 2
+Flaw size: It also requires input at two location seems like one in Assessment inputs and other in Flaw characterization 9.3.6/ Consolidate and keep one, see Figure 3 and Figure 4.
+
+Figure 1
+
+Figure 2
+
+Figure 3
+
+Figure 4
+
+
+Fracture toughness Annex 9F section:
+-I selected Indexed ferritic-material curve, filled all the information needed but not able to run gives error. One the input are given Kmat should be auto calculated and shown.  
+-Under the indexation option: Prefill the upper-shelf value (allow to override); Add liner interpolation for table 9.2, the value should get autopopulated after selection, show me Tref and Kmat
+
+
+
+
+Loading option: This needs to be looked at, I see the option in the drop down but it says not offered. 
+
+
+
+Residual stress: Uniform works, Annex 9D option does not seem to work gives as expected, it gives multiple other inputs to file which I have no clue why. This should also be very similar to the initial selection of flaw. 
+-Show the equation selected for residual stress distribution and also assoicated figure
+-The only case it seems to work is uniform residula case. Other cases it des not run.
+
+

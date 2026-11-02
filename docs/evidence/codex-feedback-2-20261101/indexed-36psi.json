@@ -1,0 +1,4 @@
+{
+  "preview": "Toughness cannot be calculated yet (indexed KIC curve): Specified minimum yield strength 36 psi is below any structural steel; the field takes psi (a 36 ksi steel is 36000 psi).",
+  "needed": "Still needed on this tab\n3 TO ENTER\nToughness: Source of Tref required\nToughness: Applicability note required\nToughness: cannot be calculated from these inputs Specified minimum yield strength 36 psi is below any structural steel; the field takes psi (a 36 ksi steel is 36000 psi)."
+}

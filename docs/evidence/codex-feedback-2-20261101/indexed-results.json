@@ -1,0 +1,37 @@
+{
+  "mode": "indexed_curve",
+  "curve": "KIC",
+  "reference_temperature": 73.73637587964583,
+  "assessment_temperature": 0,
+  "temperature_unit": "°F",
+  "source": "Independent reproduction: Curve A, synthetic carbon steel",
+  "applicability_note": "Synthetic verification only",
+  "equation": "9F.45 (US); PTB-14:2023 pp. 9-17 and 9-85",
+  "uncapped_toughness": 37944.72020521037,
+  "upper_shelf_toughness": 100000,
+  "cap_basis": "Unknown-chemistry default: 100 ksi√in, converted consistently to display units; supplied 2021 9F.4.2.1(e)(1), PDF 882 / printed 9F-12. Publication status unverified.",
+  "cap_applied": false,
+  "tref_derivation": {
+    "exemption_curve": "A",
+    "D": 114,
+    "C": 66,
+    "cv": 15,
+    "cv_basis": "9F.2.4.3 default for carbon steel",
+    "cv_upper": 54.837702556512234,
+    "cv_lower": 3.24,
+    "k_id_lower_shelf": 27,
+    "tref": 73.73637587964583,
+    "equations": [
+      "9F.23",
+      "9F.25",
+      "9F.26",
+      "9F.27",
+      "9F.28",
+      "9F.29"
+    ]
+  },
+  "hydrogen": "no",
+  "hydrogen_rule": "No hydrogen embrittlement → KIC",
+  "toughness": 37944.72020521037,
+  "unit": "psi√in"
+}

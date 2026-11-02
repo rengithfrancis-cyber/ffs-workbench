@@ -1,0 +1,21 @@
+{
+  "preview": "Toughness from the indexed KIC curve: Kmat appears here once its inputs are entered.",
+  "resolved": {
+    "mode": "indexed_curve",
+    "curve": "KIC",
+    "reference_temperature": 0,
+    "assessment_temperature": 50,
+    "temperature_unit": "°F",
+    "source": "Synthetic supplied Tref",
+    "applicability_note": "Synthetic ferritic steel",
+    "equation": "9F.45 (US); PTB-14:2023 pp. 9-17 and 9-85",
+    "uncapped_toughness": 89560.0166064646,
+    "upper_shelf_toughness": 100000,
+    "cap_basis": "Unknown-chemistry default: 100 ksi√in, converted consistently to display units; supplied 2021 9F.4.2.1(e)(1), PDF 882 / printed 9F-12. Publication status unverified.",
+    "cap_applied": false,
+    "hydrogen": "no",
+    "hydrogen_rule": "No hydrogen embrittlement → KIC",
+    "toughness": 89560.0166064646,
+    "unit": "psi√in"
+  }
+}

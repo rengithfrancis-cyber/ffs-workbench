@@ -1,0 +1,42 @@
+{
+  "mode": "annex_9d",
+  "coordinate": "x = 0 at the cracked surface (the inside surface of the cylinder templates; for an embedded crack the surface from which d1 is measured); σ(x) = Σ σi (x/t)^i",
+  "unit": "psi",
+  "source": "Synthetic WPS",
+  "applicability_note": "As welded, inside datum",
+  "equation": "9D.22 (supplied 2021 Annex 9D, PDF 822–826)",
+  "annex_9d": {
+    "weld": "longitudinal_seam",
+    "condition": "as_welded",
+    "yield_basis": "specified_minimum",
+    "yield_equation": "Eq. 9D.2: σys_r = σys + 10 ksi.",
+    "reference_surface": "inside",
+    "source_pdf_pages": [
+      822,
+      823,
+      824,
+      825,
+      826
+    ],
+    "direction": "perpendicular",
+    "shell": "cylinder",
+    "flaw_orientation": "longitudinal",
+    "equations": [
+      "9D.22"
+    ],
+    "clause": "9D.6.1",
+    "attenuation": 1,
+    "attenuation_note": "No distance recorded: full distribution used (no attenuation).",
+    "residual_yield_strength": 48000,
+    "weld_width": null,
+    "distance": null,
+    "length_unit": "in"
+  },
+  "coefficients": [
+    59040,
+    -444912,
+    846767.9999999999,
+    -415680,
+    0
+  ]
+}

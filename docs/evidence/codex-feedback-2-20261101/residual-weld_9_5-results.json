@@ -1,0 +1,23 @@
+{
+  "mode": "weld_9_5",
+  "coordinate": "x = 0 at the cracked surface (the inside surface of the cylinder templates; for an embedded crack the surface from which d1 is measured); σ(x) = Σ σi (x/t)^i",
+  "unit": "psi",
+  "source": "Synthetic WPS",
+  "applicability_note": "As welded longitudinal seam",
+  "equation": "9D.3.3 / 9D.22 / 9D.24; PTB-14:2023 pp. 9-16–9-17",
+  "weld_yield_strength": 36000,
+  "residual_yield_strength": 46000,
+  "weld_width": 1,
+  "distance": 1.5,
+  "length_unit": "in",
+  "distance_over_width": 1.5,
+  "attenuation": 0.5,
+  "maximum_stress": 56580,
+  "coefficients": [
+    28290,
+    0,
+    0,
+    0,
+    0
+  ]
+}

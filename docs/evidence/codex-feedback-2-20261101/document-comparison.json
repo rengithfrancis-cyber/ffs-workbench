@@ -1,0 +1,21 @@
+{
+  "document_sha256": "a79704f5bbe30d726bd3ed81d76838c80632aef4283ca24f5809750e9ce3841a",
+  "runtime": "0.99.68",
+  "repository_head": "b50087fa718378629000a985968641d24e5c7157",
+  "runtime_source_commit": "08e9895",
+  "added_paragraphs": [
+    "-Under the indexation option: Prefill the upper-shelf value (allow to override); Add liner interpolation for table 9.2, the value should get autopopulated after selection, show me Tref and Kmat",
+    "-Show the equation selected for residual stress distribution and also assoicated figure",
+    "-The only case it seems to work is uniform residula case. Other cases it des not run."
+  ],
+  "image_comparison": {
+    "word/media/image1.png": true,
+    "word/media/image2.png": true,
+    "word/media/image3.png": true,
+    "word/media/image4.png": true,
+    "word/media/image5.png": true,
+    "word/media/image6.png": true,
+    "word/media/image7.png": true,
+    "word/media/image8.png": true
+  }
+}

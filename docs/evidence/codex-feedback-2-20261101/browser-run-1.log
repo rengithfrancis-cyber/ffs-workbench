@@ -1,0 +1,102 @@
+
+Running 8 tests using 1 worker
+
+  ✘  1 tests/browser/codex-feedback2.spec.cjs:6:1 › independent indexed curve screenshot numbers and requested UI features (12.3s)
+  ✓  2 tests/browser/codex-feedback2.spec.cjs:27:56 › independent nonuniform residual annex_9d runs (1.8s)
+  ✓  3 tests/browser/codex-feedback2.spec.cjs:27:56 › independent nonuniform residual polynomial runs (1.9s)
+  ✘  4 tests/browser/codex-feedback2.spec.cjs:27:56 › independent nonuniform residual weld_9_5 runs (1.0m)
+  ✓  5 tests/browser/owner-feedback-09949.spec.cjs:16:1 › material in one place: the 9F yield is prefilled from the Assessment, Kmat is shown before a run and a wrong-unit yield is refused where it is typed (3.9s)
+  ✓  6 tests/browser/owner-feedback-09949.spec.cjs:45:1 › flaw size in one place: the 9.3.6 derivation sits under a and c, closed until it is used, and records what it applied (1.6s)
+  ✓  7 tests/browser/owner-feedback-09949.spec.cjs:62:1 › loading: the guide marks the loadings the flaw cannot take and offers the ones it can (2.1s)
+  ✓  8 tests/browser/owner-feedback-09949.spec.cjs:82:1 › residual stress: Annex 9D follows the declared weld, the pressure method follows the profile, and the optional inputs are folded away (1.7s)
+
+
+  1) tests/browser/codex-feedback2.spec.cjs:6:1 › independent indexed curve screenshot numbers and requested UI features 
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('#material-preview')
+    Expected substring: [32m"below any structural steel"[39m
+    Received string:    [31m"Toughness from the indexed KIC curve: Kmat appears here once its inputs are entered."[39m
+    Timeout: 10000ms
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 10000ms[22m
+    [2m  - waiting for locator('#material-preview')[22m
+    [2m    14 × locator resolved to <p class="plain-note" id="material-preview">Toughness from the indexed KIC curve: Kmat appear…</p>[22m
+    [2m       - unexpected value "Toughness from the indexed KIC curve: Kmat appears here once its inputs are entered."[22m
+
+
+      10 |  await expect(page.locator('#property-specified_yield')).toHaveValue('36000');
+      11 |  await tab(page,'Assessment');await number(page,'#temperature',0);await tab(page,'Material & stress');
+    > 12 |  await number(page,'#property-specified_yield',36);await expect(page.locator('#material-preview')).toContainText('below any structural steel');
+         |                                                                                                    ^
+      13 |  await evidence(page,'indexed-36psi',{preview:await page.locator('#material-preview').innerText(),needed:await page.locator('#properties-check').innerText()});
+      14 |  await number(page,'#property-specified_yield',36000);
+      15 |  await page.locator('#property-material-reference_source').fill('Independent reproduction: Curve A, synthetic carbon steel');
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09968/tests/browser/codex-feedback2.spec.cjs:12:100
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/codex-feedback2-independen-3d0b0-s-and-requested-UI-features/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/codex-feedback2-independen-3d0b0-s-and-requested-UI-features/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/codex-feedback2-independen-3d0b0-s-and-requested-UI-features/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/codex-feedback2-independen-3d0b0-s-and-requested-UI-features/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/browser/codex-feedback2.spec.cjs:27:56 › independent nonuniform residual weld_9_5 runs ──
+
+    [31mTest timeout of 60000ms exceeded.[39m
+
+    Error: locator.fill: Test timeout of 60000ms exceeded.
+    Call log:
+    [2m  - waiting for locator('#property-residual-weld_width')[22m
+
+
+      3 | const out=require('node:path').resolve('../codex-feedback-2');
+      4 | async function evidence(page,name,data){fs.writeFileSync(`${out}/${name}.json`,JSON.stringify(data,null,2));await page.screenshot({path:`${out}/${name}.png`,fullPage:true});}
+    > 5 | async function number(page,id,v){await page.locator(id).fill(String(v));await page.locator(id).dispatchEvent('change');}
+        |                                                         ^
+      6 | test('independent indexed curve screenshot numbers and requested UI features',async({page})=>{
+      7 |  await openExample(page);await number(page,'#yield_strength',36000);
+      8 |  await tab(page,'Material & stress');await page.locator('#material-mode').selectOption('indexed_curve');await page.locator('#material-hydrogen').selectOption('no');
+        at number (/Users/Jackie/Documents/ASME software/.work/codex-review-09968/tests/browser/codex-feedback2.spec.cjs:5:57)
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09968/tests/browser/codex-feedback2.spec.cjs:40:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/codex-feedback2-independen-d4356-form-residual-weld-9-5-runs/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/codex-feedback2-independen-d4356-form-residual-weld-9-5-runs/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/codex-feedback2-independen-d4356-form-residual-weld-9-5-runs/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/codex-feedback2-independen-d4356-form-residual-weld-9-5-runs/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests/browser/codex-feedback2.spec.cjs:6:1 › independent indexed curve screenshot numbers and requested UI features 
+    tests/browser/codex-feedback2.spec.cjs:27:56 › independent nonuniform residual weld_9_5 runs ───
+  6 passed (1.5m)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

@@ -1,0 +1,3 @@
+{
+  "text": "RESIDUAL STRESS\nProfile method\nSupplied uniform stress\nImported fourth-order polynomial\nExample 9.5 · as-welded longitudinal seam\nAnnex 9D · weld residual distribution\n\nSelected 9D.6 example branch: full-penetration longitudinal seam, parallel flaw, no PWHT. Uniform through-thickness maximum 1.230 × (weld yield + 10,000 psi), attenuated linearly over distance/w = 1…2 only. Supply the weld yield basis separately from assessment-temperature yield.\n\nWeld yield basis (psi)\nWeld width, w (in)\nFlaw distance from weld centerline (in)\nWeld/property source\nWeld condition and applicability evidence"
+}

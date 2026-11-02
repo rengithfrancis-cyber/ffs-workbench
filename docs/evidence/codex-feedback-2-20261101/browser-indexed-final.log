@@ -1,0 +1,47 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 tests/browser/codex-feedback2.spec.cjs:6:1 › independent indexed curve screenshot numbers and requested UI features (5.2s)
+
+
+  1) tests/browser/codex-feedback2.spec.cjs:6:1 › independent indexed curve screenshot numbers and requested UI features 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      23 |  await tab(page,'Material & stress');await evidence(page,'indexed-results',run.material);
+      24 |  await number(page,'#property-upper_shelf_toughness',40);
+    > 25 |  const capSaved=await runCurrent(page),capped=capSaved.result||capSaved;expect(capped.material.cap_applied).toBe(true);
+         |                                                                                                             ^
+      26 |  fs.writeFileSync(`${out}/indexed-override.json`,JSON.stringify(capped.material,null,2));
+      27 | });
+      28 | for(const mode of ['annex_9d','polynomial','weld_9_5'])test(`independent nonuniform residual ${mode} runs`,async({page})=>{
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09968/tests/browser/codex-feedback2.spec.cjs:25:109
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/codex-feedback2-independen-3d0b0-s-and-requested-UI-features/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/codex-feedback2-independen-3d0b0-s-and-requested-UI-features/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/codex-feedback2-independen-3d0b0-s-and-requested-UI-features/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/codex-feedback2-independen-3d0b0-s-and-requested-UI-features/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/codex-feedback2.spec.cjs:6:1 › independent indexed curve screenshot numbers and requested UI features 
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

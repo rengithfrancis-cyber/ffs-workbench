@@ -1,0 +1,4 @@
+{
+  "note": "A through-wall profile needs full Eq. 9B.187 with G0–G4; the G0 approximation selected in Method & coefficients cannot carry it and the run is refused. Select automatic Table 9B.12 or enter the A1 row in Method & coefficients, then choose full Eq. 9B.187.",
+  "check": null
+}

@@ -1,0 +1,3355 @@
+{
+  "id": "9c4c9b7d-b817-48ba-8a34-f32f9255bab1",
+  "name": "Independent feedback2",
+  "created_at": "2026-11-02T03:47:26.461330+00:00",
+  "request": {
+    "example_id": "new-pressure",
+    "inputs": {
+      "unit_system": "US",
+      "inside_radius": 162,
+      "thickness": 0.5,
+      "depth": 0.0625,
+      "half_length": 0.0625,
+      "pressure": 5000,
+      "primary_stress": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual_stress": 0,
+      "yield_strength": 36000,
+      "toughness": null,
+      "temperature": 0
+    },
+    "coefficients": {
+      "mode": "table_9b"
+    },
+    "fad": {
+      "base_constraint": "plane_strain",
+      "edge_constraint": "plane_stress",
+      "lr_max": 1,
+      "interaction_mode": "table_9_3",
+      "base": null,
+      "edge": null
+    },
+    "fad_curve": null,
+    "pressure_reference": "automatic",
+    "pressure_sif": "example_g0",
+    "crack_length": "finite",
+    "crack_type": "surface",
+    "lbb": null,
+    "circumferential": null,
+    "remaining_life": null,
+    "sphere": null,
+    "plate": null,
+    "hole": null,
+    "arbitrary": null,
+    "embedded": null,
+    "nozzle": null,
+    "bar": null,
+    "ring": null,
+    "fillet": null,
+    "tee_junction": null,
+    "material_reference": null,
+    "load_cases": null,
+    "solution_selection": {
+      "declaration": {
+        "component": "cylinder",
+        "crack": "surface",
+        "orientation": "longitudinal",
+        "extent": "finite",
+        "surface": "inside",
+        "loading": "pressure",
+        "joint": "none",
+        "attachment": null,
+        "shell": null,
+        "nozzle_position": "G"
+      },
+      "chosen": "cyl_long_surface",
+      "reason": "Recommended by the solution guide for the declared component, crack, orientation, surface and loading."
+    },
+    "ductile_tearing": null,
+    "level3": null,
+    "limiting_flaw": null,
+    "annex_9i": null,
+    "method_c": null,
+    "component": null,
+    "primary_profile": null,
+    "characterization": null,
+    "material": {
+      "mode": "indexed_curve",
+      "curve": "KIC",
+      "reference_temperature": null,
+      "reference_source": "Independent reproduction: Curve A, synthetic carbon steel",
+      "applicability_note": "Synthetic verification only",
+      "upper_shelf_toughness": null,
+      "tref_method": "charpy_exemption",
+      "exemption_curve": "A",
+      "specified_yield": 36000,
+      "steel_type": "carbon",
+      "charpy_energy": null,
+      "hydrogen": "no"
+    },
+    "stress_profiles": {
+      "residual": {
+        "mode": "uniform"
+      },
+      "secondary": {
+        "mode": "none"
+      }
+    },
+    "applicability": {
+      "declarations": {
+        "assessment_level": "level_2",
+        "component": "cylinder",
+        "crack_surface": "inside",
+        "orientation": "longitudinal",
+        "crack_shape": "semi_elliptical",
+        "stress_coordinate": "unknown",
+        "material_family": "unknown",
+        "weld_condition": "unknown",
+        "design_basis": "unknown",
+        "creep_range": "unknown",
+        "dynamic_loading": "unknown",
+        "crack_growth": "unknown",
+        "discontinuity_distance": null
+      },
+      "reviews": {}
+    }
+  },
+  "result": {
+    "status": "partial",
+    "disposition": "not_evaluated",
+    "engine_version": "0.68.1",
+    "standard": "API 579-1 / ASME FFS-1",
+    "edition": "2021",
+    "points": [
+      {
+        "position": "base",
+        "angle": 90,
+        "gi": [
+          1.0506521506172817,
+          0.7348215824074078,
+          0.6000911346481356,
+          0.5211979503276867,
+          0.4679457001971441
+        ],
+        "kp": 482.69808100456765,
+        "k_residual": 0,
+        "k_secondary": 0,
+        "k_sr": 0
+      },
+      {
+        "position": "edge",
+        "angle": 0,
+        "gi": [
+          1.2126518929012344,
+          0.20443366296296298,
+          0.0784405393915047,
+          0.04040785872278006,
+          0.024345338722383765
+        ],
+        "kp": 557.1251543967994,
+        "k_residual": 0,
+        "k_secondary": 0,
+        "k_sr": 0
+      }
+    ],
+    "trace": [
+      {
+        "name": "Thickness / inside radius",
+        "symbol": "t/Ri",
+        "value": 0.0030864197530864196,
+        "unit": "ratio",
+        "reference": "Geometry"
+      },
+      {
+        "name": "Crack aspect ratio",
+        "symbol": "a/c",
+        "value": 1,
+        "unit": "ratio",
+        "reference": "Geometry"
+      },
+      {
+        "name": "Relative crack depth",
+        "symbol": "a/t",
+        "value": 0.125,
+        "unit": "ratio",
+        "reference": "Geometry"
+      },
+      {
+        "name": "Shape parameter",
+        "symbol": "Q",
+        "value": 2.464,
+        "unit": "ratio",
+        "reference": "9B.15, as reproduced in source"
+      },
+      {
+        "name": "Primary crack-face pressure",
+        "symbol": "pc",
+        "value": 5000,
+        "unit": "psi",
+        "reference": "New assessment: every input entered by the user (no template)"
+      },
+      {
+        "name": "Primary membrane stress",
+        "symbol": "Pm",
+        "value": 1620,
+        "unit": "ksi",
+        "reference": "9C.4 / example pressure branch"
+      },
+      {
+        "name": "Primary bending stress",
+        "symbol": "Pb",
+        "value": 2.5,
+        "unit": "ksi",
+        "reference": "9C.5 / 9C.49; see reference-stress basis"
+      },
+      {
+        "name": "Surface correction factor",
+        "symbol": "Ms",
+        "value": 1.0012651828344785,
+        "unit": "ratio",
+        "reference": "9C.18, net section branch"
+      },
+      {
+        "name": "Reference stress",
+        "symbol": "σref",
+        "value": 1622.9067680772175,
+        "unit": "ksi",
+        "reference": "9C.85, selected example branch"
+      },
+      {
+        "name": "Load ratio",
+        "symbol": "Lr",
+        "value": 45.08074355770049,
+        "unit": "ratio",
+        "reference": "σref / σys"
+      },
+      {
+        "name": "Resolved fracture toughness",
+        "symbol": "Kmat",
+        "value": 37.944720205210366,
+        "unit": "ksi√in",
+        "reference": "9F.45 (US); PTB-14:2023 pp. 9-17 and 9-85"
+      }
+    ],
+    "lr": 45.08074355770049,
+    "sif_unit": "ksi√in",
+    "source": "New assessment: every input entered by the user (no template)",
+    "coefficient_source": "Supplied API 579-1/ASME FFS-1:2021, Table 9B.12; publication status unverified; trilinear interpolation and fraction axes pending independent review.",
+    "coefficient_provenance": {
+      "mode": "table_9b",
+      "method": "KCSCLE1",
+      "geometry": {
+        "t_over_ri": 0.0030864197530864196,
+        "a_over_c": 1,
+        "a_over_t": 0.125
+      },
+      "source": "Supplied API 579-1/ASME FFS-1:2021, Table 9B.12; publication status unverified; trilinear interpolation and fraction axes pending independent review.",
+      "verification": "spatial_transcription_checked_independent_review_pending",
+      "lookup": {
+        "dataset_id": "api-579-2021-table-9b.12",
+        "dataset_version": "1.0.0",
+        "dataset_sha256": "0bf08caaa113854f49d8349e6fbebfee029383d4114e8ddc2aa9397a5b1a4b4c",
+        "table": "9B.12",
+        "surface": "inside",
+        "source": {
+          "id": "api-579-2021-user-copy",
+          "filename": "API 579-ASME-FFS-1_2021.pdf",
+          "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
+          "edition_label": "December 2021",
+          "pdf_pages": [
+            599,
+            615
+          ],
+          "publication_status": "unverified",
+          "publication_note": "Supplied PDF carries FOR ASME COMMITTEE USE ONLY. Owner confirmed publication status is unknown.",
+          "errata_status": "not_verified",
+          "procedure_review": "partial_mapping_only",
+          "printed_pages": [
+            "9B-75",
+            "9B-91"
+          ],
+          "clause": "9B.5.10.2(b), (d); 9B.5.11.2(a)",
+          "table_notes_page": 615
+        },
+        "axis_order": [
+          "t_over_ri",
+          "a_over_c",
+          "a_over_t"
+        ],
+        "axis_convention": "Use the printed rational t/Ri label where supplied (including 1/60 and 1/3); retain rounded decimal labels for audit.",
+        "interpolation": "Trilinear interpolation of each A0j/A1j over adjacent geometry nodes. At a fixed crack-front angle this commutes with interpolation of Gi. Table end note 1 permits interpolation of Gi; linear order and exact-fraction axis convention are project choices pending independent review.",
+        "requested": {
+          "t_over_ri": 0.0030864197530864196,
+          "a_over_c": 1,
+          "a_over_t": 0.125
+        },
+        "evaluated": {
+          "t_over_ri": 0.0030864197530864196,
+          "a_over_c": 1,
+          "a_over_t": 0.125
+        },
+        "snapped_axes": [],
+        "snap_tolerance": {
+          "relative": 1e-12,
+          "absolute": 1e-14
+        },
+        "corners": [
+          {
+            "ratios": [
+              0,
+              1,
+              0
+            ],
+            "a0": [
+              1.1977992,
+              -0.524487,
+              0.1498299,
+              2.3284866,
+              -5.1058499,
+              4.3469049,
+              -1.348798
+            ],
+            "a1": [
+              0.1870117,
+              0.6987352,
+              0.13169,
+              0.7269255,
+              -2.5259384,
+              2.1756251,
+              -0.6540458
+            ],
+            "pdf_page": 600,
+            "t_over_ri_decimal": "0.0",
+            "t_over_ri_fraction": null,
+            "t_over_ri_labels": [
+              "0.0"
+            ],
+            "weight": 0.25925925925925924
+          },
+          {
+            "ratios": [
+              0,
+              1,
+              0.2
+            ],
+            "a0": [
+              1.2263282,
+              -1.1608467,
+              4.4744783,
+              -11.584231,
+              17.811241,
+              -14.40825,
+              4.6998279
+            ],
+            "a1": [
+              0.2154786,
+              0.2441623,
+              2.810782,
+              -7.657458,
+              11.171413,
+              -9.0053693,
+              2.9542871
+            ],
+            "pdf_page": 600,
+            "t_over_ri_decimal": "0.0",
+            "t_over_ri_fraction": null,
+            "t_over_ri_labels": [
+              "0.0"
+            ],
+            "weight": 0.43209876543209874
+          },
+          {
+            "ratios": [
+              0.01,
+              1,
+              0
+            ],
+            "a0": [
+              1.1977992,
+              -0.524487,
+              0.1498299,
+              2.3284866,
+              -5.1058499,
+              4.3469049,
+              -1.348798
+            ],
+            "a1": [
+              0.1870117,
+              0.6987352,
+              0.13169,
+              0.7269255,
+              -2.5259384,
+              2.1756251,
+              -0.6540458
+            ],
+            "pdf_page": 601,
+            "t_over_ri_decimal": "0.01",
+            "t_over_ri_fraction": "1/100",
+            "t_over_ri_labels": [
+              "0.01",
+              "(1/100)"
+            ],
+            "weight": 0.11574074074074073
+          },
+          {
+            "ratios": [
+              0.01,
+              1,
+              0.2
+            ],
+            "a0": [
+              1.2108906,
+              -1.211825,
+              5.0003862,
+              -13.525257,
+              21.096357,
+              -16.993711,
+              5.4692793
+            ],
+            "a1": [
+              0.2135613,
+              0.1822719,
+              3.2508209,
+              -9.1159303,
+              13.526088,
+              -10.816272,
+              3.4876265
+            ],
+            "pdf_page": 601,
+            "t_over_ri_decimal": "0.01",
+            "t_over_ri_fraction": "1/100",
+            "t_over_ri_labels": [
+              "0.01",
+              "(1/100)"
+            ],
+            "weight": 0.19290123456790123
+          }
+        ],
+        "source_header_notes": [
+          "PDF 615, t/Ri header at a/c=1 prints duplicated 3.03.0; its explicit (3/1) is used.",
+          "Some parenthetical t/Ri labels are incomplete or repeat the decimal. The explicit decimal is retained when no rational label exists."
+        ],
+        "verification": "spatial_transcription_checked_independent_review_pending"
+      },
+      "surface": "inside",
+      "table": "9B.12",
+      "a0": [
+        1.2126518929012344,
+        -0.9320455895061728,
+        2.954183433179012,
+        -6.741388211728395,
+        9.851034844598765,
+        -7.873805531327161,
+        2.5800213124999996
+      ],
+      "a1": [
+        0.20443366296296298,
+        0.40268840293209873,
+        1.8910065470679012,
+        -4.7946552947530865,
+        6.489125939506172,
+        -5.161821766512345,
+        1.7040440912037038
+      ]
+    },
+    "method": "KCSCLE1",
+    "reference_stress_basis": "Pressure membrane P·Ri/t and bending P/2, reproduced in PTB-14:2023 p. 9-16, Eqs. 9C.48/49.",
+    "primary_loading": {
+      "surface": "inside",
+      "stress_coordinate": "inside_x_over_t",
+      "crack_face_pressure": 5000,
+      "pressure_unit": "psi",
+      "description": "Inside surface x = 0; σ(x) = Σ σi (x/t)^i. Pressure acts on the primary crack face. The pressure-only branch derives its primary load from pressure; its stored polynomial is unused."
+    },
+    "material": {
+      "mode": "indexed_curve",
+      "curve": "KIC",
+      "reference_temperature": 73.73637587964583,
+      "assessment_temperature": 0,
+      "temperature_unit": "°F",
+      "source": "Independent reproduction: Curve A, synthetic carbon steel",
+      "applicability_note": "Synthetic verification only",
+      "equation": "9F.45 (US); PTB-14:2023 pp. 9-17 and 9-85",
+      "uncapped_toughness": 37944.72020521037,
+      "upper_shelf_toughness": 100000,
+      "cap_basis": "Unknown-chemistry default: 100 ksi√in, converted consistently to display units; supplied 2021 9F.4.2.1(e)(1), PDF 882 / printed 9F-12. Publication status unverified.",
+      "cap_applied": false,
+      "tref_derivation": {
+        "exemption_curve": "A",
+        "D": 114,
+        "C": 66,
+        "cv": 15,
+        "cv_basis": "9F.2.4.3 default for carbon steel",
+        "cv_upper": 54.837702556512234,
+        "cv_lower": 3.24,
+        "k_id_lower_shelf": 27,
+        "tref": 73.73637587964583,
+        "equations": [
+          "9F.23",
+          "9F.25",
+          "9F.26",
+          "9F.27",
+          "9F.28",
+          "9F.29"
+        ]
+      },
+      "hydrogen": "no",
+      "hydrogen_rule": "No hydrogen embrittlement → KIC",
+      "toughness": 37944.72020521037,
+      "unit": "psi√in"
+    },
+    "stress_profiles": {
+      "residual": {
+        "mode": "uniform",
+        "coordinate": "x = 0 at the cracked surface (the inside surface of the cylinder templates; for an embedded crack the surface from which d1 is measured); σ(x) = Σ σi (x/t)^i",
+        "unit": "psi",
+        "source": "Supplied uniform residual stress input.",
+        "coefficients": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "secondary": {
+        "mode": "none",
+        "coordinate": "x = 0 at the cracked surface (the inside surface of the cylinder templates; for an embedded crack the surface from which d1 is measured); σ(x) = Σ σi (x/t)^i",
+        "unit": "psi",
+        "source": "No secondary stress supplied.",
+        "coefficients": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "resolved_inputs_us": {
+      "toughness": 37944.72020521037,
+      "residual_profile": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "secondary_profile": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "limitations": [
+      "Automatic cylinder coefficients use the supplied tables with unverified publication status. Trilinear interpolation, exact-fraction axes and source transcription require independent review; general code applicability remains open.",
+      "Selected longitudinal inside-surface cylinder branch only; code applicability and final FFS acceptance are not established.",
+      "Reference stress uses the selected positive-bending, net-section branch; confirm this branch's applicability for the component.",
+      "Inside surface x = 0; σ(x) = Σ σi (x/t)^i. Pressure acts on the primary crack face. The pressure-only branch derives its primary load from pressure; its stored polynomial is unused.",
+      "Secondary and residual profiles add no crack-face pressure. Negative secondary/residual SIF branches are not implemented.",
+      "Yield strength remains supplied at assessment temperature. General weld families, material databases and reference-temperature derivation are not implemented.",
+      "Indexed toughness is a numerical ferritic-material curve estimate. Tref selection, material applicability and any upper-shelf limit require review; they are not derived from Table 9.2.",
+      "No chemistry qualification or cap override was supplied. Indexed toughness is capped at 100 ksi√in using the supplied 2021 unknown-chemistry rule; Tref and material eligibility still require review.",
+      "Pressure SIF retains the worked-example G0-only approximation. Full 2021 Eq. 9B.187 also includes G1–G4 terms; this is not a general pressure-solution implementation.",
+      "Automatic ξ uses Table 9.3 from the supplied copy with unverified publication status. Bilinear interpolation is an explicit implementation choice pending independent review. Manual ξ remains available; overall FFS acceptance is not evaluated.",
+      "Crack front: K, STEPs 8/9 and the FAD are evaluated along the whole front (endpoints by 9B.14.3, interior by the 9B.14.4 kernel as adopted by owner decision, EDR-H74); FAD length √(c²cos²φ + a²sin²φ) and the deepest-point constraint at interior points (EDR-H75)."
+    ],
+    "fad": {
+      "status": "outside_envelope",
+      "complete": true,
+      "lr": 45.08074355770049,
+      "lr_max": 1,
+      "kr_limit": null,
+      "points": [
+        {
+          "position": "base",
+          "constraint": "plane_strain",
+          "effective_length": 0.0625,
+          "length_unit": "in",
+          "phi0": 1,
+          "kj": 0,
+          "x": 0,
+          "xi": 1,
+          "xi_source": "No secondary/residual driving force: interaction contribution is zero.",
+          "phi": 1,
+          "kr": 12.721086844073923,
+          "missing": null,
+          "within_envelope": false
+        },
+        {
+          "position": "edge",
+          "constraint": "plane_stress",
+          "effective_length": 0.0625,
+          "length_unit": "in",
+          "phi0": 1,
+          "kj": 0,
+          "x": 0,
+          "xi": 1,
+          "xi_source": "No secondary/residual driving force: interaction contribution is zero.",
+          "phi": 1,
+          "kr": 14.682547437002787,
+          "missing": null,
+          "within_envelope": false
+        }
+      ],
+      "governing_position": "edge",
+      "cutoff_basis": "Entered Lr cut-off 1 (STEP 12.1; the conservative value 1.0 of PTB-14:2023 p. 9-21 unless a material basis is recorded).",
+      "lr_max_basis": "entered",
+      "lr_max_assessment": 1,
+      "curve_reference": "Part 9 Eq. 9.22, reproduced in PTB-14:2023 p. 9-21.",
+      "scope": "Numerical envelope check only. Method applicability, material selection and engineering review remain outstanding.",
+      "crack_front": {
+        "complete": true,
+        "governing": {
+          "location": "edge",
+          "angle": 0,
+          "kr": 14.682547437002787
+        },
+        "policy": "EDR-H75",
+        "interior_maximum": {
+          "angle": 0.0001,
+          "kr": 14.682534898133342
+        }
+      }
+    },
+    "crack_front": {
+      "method": "API 579-1:2021 9B.14.4 interior kernel as adopted (EDR-H74); endpoints by 9B.14.3",
+      "policy": "EDR-H75",
+      "grid_degrees": [
+        0.0001,
+        0.001,
+        0.01,
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        89.5,
+        89.75,
+        89.9,
+        89.95,
+        89.99,
+        89.999,
+        89.9999
+      ],
+      "tolerance_degrees": 0.0001,
+      "points": [
+        {
+          "angle": 0.0001,
+          "kp": 557.1246786129066,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.212650857298671,
+            0.20443411039685636,
+            0.09100446312044573,
+            0.051499708237682566,
+            0.033132091154589545
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 14.682534898133342,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 0.001,
+          "kp": 557.120396708672,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.2126415372038335,
+            0.20443813751200213,
+            0.09100381692759495,
+            0.05149913908450212,
+            0.03313166323343577
+          ],
+          "fad_length": 0.0625,
+          "kr": 14.682422052282552,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 0.01,
+          "kp": 557.0775925916765,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.2125483687423326,
+            0.20447842945802816,
+            0.09099722568428248,
+            0.05149336810397715,
+            0.03312733169053711
+          ],
+          "fad_length": 0.0625,
+          "kr": 14.68129398711923,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 0.05,
+          "kp": 556.8876799807912,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.2121350004259706,
+            0.20465796156485477,
+            0.0909670848268597,
+            0.05146713575921379,
+            0.03310769114451663
+          ],
+          "fad_length": 0.0625,
+          "kr": 14.67628900592927,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 0.1,
+          "kp": 556.6510401819216,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.211619924598268,
+            0.20488342253061156,
+            0.09092879376609266,
+            0.05143377713596938,
+            0.03308275150352554
+          ],
+          "fad_length": 0.0625,
+          "kr": 14.670052570462367,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 0.25,
+          "kp": 555.9460968305922,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.210085528093943,
+            0.20556673057928684,
+            0.09081427814815868,
+            0.05133248780264466,
+            0.03300701917191936
+          ],
+          "fad_length": 0.0625,
+          "kr": 14.65147440339414,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 0.5,
+          "kp": 554.7875896570155,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.2075638937611721,
+            0.2067283691820737,
+            0.09063234914022969,
+            0.05116407314911835,
+            0.032880628123804614
+          ],
+          "fad_length": 0.0625,
+          "kr": 14.620942957456174,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 1,
+          "kp": 552.5306780581246,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.2026514461703448,
+            0.20913495715249145,
+            0.09032069852445947,
+            0.05083957575101911,
+            0.03263401909947919
+          ],
+          "fad_length": 0.0625,
+          "kr": 14.561464021080171,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 2,
+          "kp": 548.2467770479134,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.193327005103492,
+            0.21426506299272147,
+            0.08995153037617881,
+            0.05026788214466526,
+            0.03218167082301808
+          ],
+          "fad_length": 0.0625,
+          "kr": 14.448565547009386,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 3,
+          "kp": 544.2503528234654,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.1846282928619667,
+            0.21978794947071786,
+            0.0899499822547734,
+            0.04982149909333277,
+            0.03179450481244159
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 14.34324327284753,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 4,
+          "kp": 540.5198188335365,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.176508323643708,
+            0.22566975448607046,
+            0.09032612661075777,
+            0.049514705861510765,
+            0.03147766127355029
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 14.24492830386756,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 5,
+          "kp": 537.0350310190865,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.1689232514095753,
+            0.23187868572343562,
+            0.09108038763837913,
+            0.04935732874290032,
+            0.031233965974216626
+          ],
+          "fad_length": 0.0625,
+          "kr": 14.153089760966104,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 6,
+          "kp": 533.7772199199233,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.1618322221050517,
+            0.2383849238337287,
+            0.09220917614875776,
+            0.04935757786187356,
+            0.031065851225664676
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 14.0672329913933,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 7,
+          "kp": 530.7289243872425,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.1551972293773767,
+            0.24516052792396706,
+            0.09370688248271895,
+            0.049522973587693725,
+            0.030976001337045027
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 13.986897821804616,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 8,
+          "kp": 527.873926902064,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.1489829737881123,
+            0.25217934335576436,
+            0.09556677169183299,
+            0.049860716884578576,
+            0.030967619232765833
+          ],
+          "fad_length": 0.0625,
+          "kr": 13.91165685363465,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 9,
+          "kp": 525.1971904995617,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.1431567255211381,
+            0.25941691185247545,
+            0.09778144148259414,
+            0.05037784492144728,
+            0.031044541824960015
+          ],
+          "fad_length": 0.0625,
+          "kr": 13.84111380079288,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 10,
+          "kp": 522.6847972992912,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.1376881905860772,
+            0.26685038391499266,
+            0.10034307622221364,
+            0.05108128960769924,
+            0.031211283200369557
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 13.774901869681434,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 11,
+          "kp": 520.3238886413138,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.1325493805171565,
+            0.274458433546192,
+            0.10324359558350549,
+            0.051977887841384976,
+            0.031473038706948946
+          ],
+          "fad_length": 0.0625,
+          "kr": 13.712682181534856,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 12,
+          "kp": 518.1026068282131,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.127714485567493,
+            0.28222117528403184,
+            0.10647474474310344,
+            0.05307436638355529,
+            0.03183566569086489
+          ],
+          "fad_length": 0.0625,
+          "kr": 13.654142237081775,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 13,
+          "kp": 516.0100384730109,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.123159751398815,
+            0.2901200835433006,
+            0.11002815041988119,
+            0.05437731312965514,
+            0.03230564915497199
+          ],
+          "fad_length": 0.0625,
+          "kr": 13.598994423528657,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 14,
+          "kp": 514.0361594529767,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.1188633592666124,
+            0.29813791426601693,
+            0.11389535612536103,
+            0.0558931412355477,
+            0.032890057045108806
+          ],
+          "fad_length": 0.0625,
+          "kr": 13.546974563865462,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 15,
+          "kp": 512.1717814693336,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.1148053097007191,
+            0.3062586288804803,
+            0.11806784433464952,
+            0.05762804981299361,
+            0.033596488035052524
+          ],
+          "fad_length": 0.0625,
+          "kr": 13.497840508493324,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 16,
+          "kp": 510.4085002128599,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.1109673096813244,
+            0.31446732056897153,
+            0.12253705017879525,
+            0.05958798340082624,
+            0.034433013674678326
+          ],
+          "fad_length": 0.0625,
+          "kr": 13.451370769174186,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 17,
+          "kp": 508.7386451353866,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.1073326633104186,
+            0.32275014284410625,
+            0.1272943694788294,
+            0.0617785915448865,
+            0.035408116184318814
+          ],
+          "fad_length": 0.0625,
+          "kr": 13.407363195302448,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 18,
+          "kp": 507.15523082719085,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.1038861659786665,
+            0.331094240433837,
+            0.13233116288729377,
+            0.06420518929365615,
+            0.036530622826606574
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 13.365633692498568,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 19,
+          "kp": 505.6519100002842,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.1006140020277138,
+            0.33948768247510835,
+            0.1376387572633465,
+            0.06687271908994506,
+            0.03780963756581328
+          ],
+          "fad_length": 0.0625,
+          "kr": 13.326014983524658,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 20,
+          "kp": 504.2229280775978,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0975036459079233,
+            0.34791939801616073,
+            0.1432084450130635,
+            0.06978571433241106,
+            0.03925447058073132
+          ],
+          "fad_length": 0.0625,
+          "kr": 13.288355411522064,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 21,
+          "kp": 502.8630793880629,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0945437668315439,
+            0.35637911382748755,
+            0.14903148188121368,
+            0.07294826474923609,
+            0.0408745661009403
+          ],
+          "fad_length": 0.0625,
+          "kr": 13.252517785570927,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 22,
+          "kp": 501.56766496758684,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0917241369213082,
+            0.36485729452144094,
+            0.15509908352811078,
+            0.07636398364348329,
+            0.04267942897084243
+          ],
+          "fad_length": 0.0625,
+          "kr": 13.218378268571715,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 23,
+          "kp": 500.3324519659245,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.089035542854462,
+            0.37334508498049035,
+            0.1614024211309857,
+            0.08003597701932998,
+            0.044678550301049225
+          ],
+          "fad_length": 0.0625,
+          "kr": 13.185825307448743,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 24,
+          "kp": 499.15363465944756,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0864697010022273,
+            0.3818342550941305,
+            0.1679326161924516,
+            0.08396681457017686,
+            0.046881332536347554
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 13.154758605675696,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 25,
+          "kp": 498.027797069806,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.084019176064691,
+            0.3903171468044412,
+            0.17468073470562165,
+            0.08815850249679087,
+            0.04929701424964756
+          ],
+          "fad_length": 0.0625,
+          "kr": 13.125088138123086,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 26,
+          "kp": 496.9518771884892,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0816773032011302,
+            0.39878662346029803,
+            0.18163778080758253,
+            0.09261245812148115,
+            0.05193459495940289
+          ],
+          "fad_length": 0.0625,
+          "kr": 13.096733208227752,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 27,
+          "kp": 495.9231328072794,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0794381136557645,
+            0.40723602148023286,
+            0.18879469004456267,
+            0.09732948626956722,
+            0.0548027602621922
+          ],
+          "fad_length": 0.0625,
+          "kr": 13.069621547484275,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 28,
+          "kp": 494.93910895460374,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0772962638789418,
+            0.4156591043239472,
+            0.19614232236950593,
+            0.10230975739968767,
+            0.05790980757111459
+          ],
+          "fad_length": 0.0625,
+          "kr": 13.043688457258444,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 29,
+          "kp": 493.99760693778006,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0752469681437533,
+            0.42405001877247456,
+            0.2036714549933684,
+            0.10755278747802814,
+            0.061263572753324176
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 13.018875992922645,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 30,
+          "kp": 493.0966549911593,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0732859346580805,
+            0.43240325351699443,
+            0.21137277521364936,
+            0.11305741960696841,
+            0.06487135796552487
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.995132190313262,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 31,
+          "kp": 492.2344805301636,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.071409305172073,
+            0.4407136000562978,
+            0.21923687334636446,
+            0.11882180743490739,
+            0.06873986099378909
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.972410334510057,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 32,
+          "kp": 491.40948401122006,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0696135980810568,
+            0.44897611590290276,
+            0.2272542358901294,
+            0.1248434003902781,
+            0.07287510641292655
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.950668270937529,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 33,
+          "kp": 490.6202143975911,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0678956550238763,
+            0.4571860900978214,
+            0.2354152390528461,
+            0.13111893079839074,
+            0.0772823788901643
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.929867758788262,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 34,
+          "kp": 489.8653462310979,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0662525909766607,
+            0.46533901103397657,
+            0.24371014277237055,
+            0.13764440295420322,
+            0.08196615896746069
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.909973866768219,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 35,
+          "kp": 489.14365830974396,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.064681747842031,
+            0.4734305365882722,
+            0.252129085362377,
+            0.14441508423703742,
+            0.08693006166578413
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 12.890954411164095,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 36,
+          "kp": 488.4540139712301,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0631806515337283,
+            0.48145646656231117,
+            0.26066207891335574,
+            0.15142549836432512,
+            0.09217677826257821
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.872779436232559,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 37,
+          "kp": 487.7953429823673,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.06174697255668,
+            0.4894127174317662,
+            0.2692990055763227,
+            0.15866942089047698,
+            0.09770802159990881
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.85542073691153,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 38,
+          "kp": 487.16662503438624,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.060378490082494,
+            0.497295299404402,
+            0.27802961485340955,
+            0.16613987706375713,
+            0.10352447528496575
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.838851423853459,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 39,
+          "kp": 486.56687484414044,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0590730595203846,
+            0.5051002957867459,
+            0.28684352201513746,
+            0.17382914215854123,
+            0.10962574714626441
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.82304553078053,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 40,
+          "kp": 485.99512886120596,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0578285835835284,
+            0.5128238446594121,
+            0.29573020775895636,
+            0.18172874440251113,
+            0.11601032730771264
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 12.807977664161868,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 41,
+          "kp": 485.4504335808782,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0566429868508533,
+            0.5204621228610754,
+            0.30467901921764623,
+            0.18982947061818725,
+            0.12267555123835498
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.793622695212777,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 42,
+          "kp": 484.93183546306216,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.055514193824257,
+            0.528011332281096,
+            0.3136791724195652,
+            0.1981213746958087,
+            0.12961756812787648
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.77995549421587,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 43,
+          "kp": 484.43837245706015,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0544401104812549,
+            0.5354676884607955,
+            0.32271975629558014,
+            0.2065937890100075,
+            0.13683131492664782
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 12.76695070716425,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 44,
+          "kp": 483.96906713225525,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0534186093230644,
+            0.5428274115033833,
+            0.3317897383199574,
+            0.21523533888611962,
+            0.14431049637414048
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.754582574726673,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 45,
+          "kp": 483.5229214146886,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.052447517918113,
+            0.5500867192925346,
+            0.3408779718646309,
+            0.22403396021348373,
+            0.15204757132089355
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.742824793534616,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 46,
+          "kp": 483.0989129295356,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0515246109409837,
+            0.5572418230196186,
+            0.34997320533819015,
+            0.2329769202928509,
+            0.16003374562689904
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 12.731650419791446,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 47,
+          "kp": 482.6959929494745,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0506476057067868,
+            0.5642889250195782,
+            0.35906409317275145,
+            0.24205084199326155,
+            0.16825897189339362
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 12.721031815203455,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 48,
+          "kp": 482.3130859489535,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0498141612009655,
+            0.57122421891546,
+            0.36813920871368894,
+            0.2512417312806352,
+            0.17671195625574826
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.710940635232959,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 49,
+          "kp": 481.9490907643529,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0490218806045333,
+            0.5780438920715959,
+            0.37718705905904537,
+            0.2605350081660472,
+            0.18538017243263563
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.701347859673351,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 50,
+          "kp": 481.60288336004066,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0482683173147367,
+            0.5847441303554356,
+            0.38619610188744635,
+            0.2699155411064681,
+            0.19424988319119701
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.692223865546108,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 51,
+          "kp": 481.27332120032764,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0475509844611568,
+            0.5913211252080289,
+            0.3951547643055173,
+            0.27936768487479297,
+            0.2033061693498048
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.683538542319829,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 52,
+          "kp": 480.95924922731575,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.046867367917236,
+            0.5977710830231592,
+            0.40405146373823564,
+            0.2888753218995191,
+            0.2125329663995832
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.67526144945122,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 53,
+          "kp": 480.65950744464317,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.046214942807239,
+            0.60409023683513,
+            0.4128746308783714,
+            0.2984219070576146,
+            0.221913108783452
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.667362016248088,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 54,
+          "kp": 480.3729401071244,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0455911935086417,
+            0.6102748603152002,
+            0.4216127347042173,
+            0.30799051588715187,
+            0.23142838182749115
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.659809784054282,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 55,
+          "kp": 480.09840651628656,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0449936371499544,
+            0.6163212840766684,
+            0.4302543095682056,
+            0.3175638961693343,
+            0.24105958127428695
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 12.652574690756634,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 56,
+          "kp": 479.8347934218026,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.044419850603975,
+            0.6222259142886151,
+            0.4387879843528106,
+            0.3271245228128063,
+            0.25078658032204376
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.645627397613916,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 57,
+          "kp": 479.5810290288176,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.043867500976471,
+            0.6279852535982872,
+            0.4472025136842585,
+            0.3366546559566642,
+            0.2605884040269726
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.63893965840771,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 58,
+          "kp": 479.33609861117327,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0433343795902952,
+            0.6335959243621376,
+            0.4554868111891567,
+            0.3461364021926483,
+            0.27044331088030055
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.632484730915301,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 59,
+          "kp": 479.0990617305269,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0428184394649307,
+            0.6390546941855189,
+            0.46362998477406675,
+            0.3555517787915626,
+            0.28032888132547773
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.626237830704563,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 60,
+          "kp": 478.8690710613673,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0423178362914696,
+            0.6443585037710208,
+            0.4716213739033447,
+            0.36488278080419273,
+            0.2902221129361985
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.620176627250807,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 61,
+          "kp": 478.6453928219244,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.041830972903018,
+            0.6495044970754641,
+            0.4794505888462486,
+            0.3741114508929735,
+            0.30009952193207096
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.614281782375599,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 62,
+          "kp": 478.42742881097695,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0413565472405364,
+            0.6544900537755437,
+            0.4871075518602815,
+            0.383219951737346,
+            0.30993725066640904
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.60853753100759,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 63,
+          "kp": 478.21474005055484,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0408936038141103,
+            0.6593128240421219,
+            0.49458254027402454,
+            0.3921906408432778,
+            0.31971118068003385
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.602932304265321,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 64,
+          "kp": 478.0070720345359,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0404415886596463,
+            0.663970765623173,
+            0.5018662314292529,
+            0.40100614757571057,
+            0.32939705087634596
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 12.597459394861962,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 65,
+          "kp": 477.8043815831427,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0400004077910117,
+            0.6684621832353805,
+            0.5089497494388879,
+            0.40964945222179944,
+            0.33897058033650246
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.592117664832145,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 66,
+          "kp": 477.60686530332913,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0395704891475894,
+            0.6727857702643832,
+            0.5158247137142634,
+            0.41810396688265106,
+            0.3484075952594471
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 12.58691229558063,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 67,
+          "kp": 477.4149896550676,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0391528480372756,
+            0.6769406527736699,
+            0.5224832892122332,
+            0.4263536179818086,
+            0.3576841594799329
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.581855580253071,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 68,
+          "kp": 477.2295226235293,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.038749156074903,
+            0.6809264358221323,
+            0.528918238349781,
+            0.43438293016993523,
+            0.36677670798863393
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.576967758428712,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 69,
+          "kp": 477.0515669971636,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0383618136161004,
+            0.6847432520902633,
+            0.5351229745308979,
+            0.4421771113968722,
+            0.3756621828519768
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.572277893135114,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 70,
+          "kp": 476.8825952516657,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.03799402568657,
+            0.6883918128150022,
+            0.5410916172275978,
+            0.4497221389144833,
+            0.3843181709054986
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 12.567824790184714,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 71,
+          "kp": 476.724486039852,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0376498814068191,
+            0.6918734610332438,
+            0.5468190485539236,
+            0.45700484596629215,
+            0.3927230425733093
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 12.563657959833652,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 72,
+          "kp": 476.57956228741836,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0373344369122957,
+            0.6951902271339849,
+            0.5523009712685765,
+            0.4640130089127562,
+            0.4008560911475229
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 12.559838620762237,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 73,
+          "kp": 476.4506308946028,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.037053801768974,
+            0.69834488671913,
+            0.5575339681384172,
+            0.4707354345340579,
+            0.4086976718453225
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.556440746377652,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 74,
+          "kp": 476.3410240437411,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0368152288843655,
+            0.7013410207729421,
+            0.5625155625913623,
+            0.47716204724534017,
+            0.4162293399475109
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.55355215343853,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 75,
+          "kp": 476.2546421127183,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0366272079139596,
+            0.7041830781401518,
+            0.5672442805831421,
+            0.4832839759523225,
+            0.42343398731086673
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.551275633001545,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 76,
+          "kp": 476.19599819431664,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.036499562163098,
+            0.7068764403127099,
+            0.5717197135979288,
+            0.4890936402680441,
+            0.4302959765373047
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.549730123689987,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 77,
+          "kp": 476.17026422145705,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.036443548984275,
+            0.7094274885251934,
+            0.575942582697898,
+            0.4945848358040559,
+            0.4368012720756116
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.549051927284255,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 78,
+          "kp": 476.18331869833895,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0364719636698743,
+            0.7118436731588673,
+            0.5799148035313684,
+            0.49975281824159246,
+            0.44293756752633184
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.54939596663443,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 79,
+          "kp": 476.2417960374728,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0365992468403304,
+            0.7141335854543861,
+            0.5836395522031111,
+            0.5045943858800137,
+            0.448694408417071
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.5509370858947,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 80,
+          "kp": 476.35313750261656,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0368415953277383,
+            0.7163070315331618,
+            0.5871213319038336,
+            0.5091079603511319,
+            0.4540633097141415
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 12.553871393080039,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 81,
+          "kp": 476.52564375759476,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.037217076554866,
+            0.7183751087273642,
+            0.5903660401885239,
+            0.513293665178786,
+            0.4590378673369264
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.558417644944468,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 82,
+          "kp": 476.76852902102235,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0377457464096174,
+            0.7203502842185923,
+            0.5933810367854255,
+            0.5171534018532924,
+            0.4636138629437497
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.564818674181579,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 83,
+          "kp": 477.09197682692565,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0384497706149292,
+            0.7222464759851766,
+            0.5961752118086436,
+            0.5206909230800376,
+            0.46778936126227316
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.57334285894705,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 84,
+          "kp": 477.5071973912517,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0393535495940827,
+            0.7240791360581509,
+            0.5987590542380703,
+            0.5239119028507916,
+            0.4715647992438931
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 12.584285634702953,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 85,
+          "kp": 478.0264865842796,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0404838468314606,
+            0.7258653360858593,
+            0.6011447205200171,
+            0.5268240029749592,
+            0.4749430663299947
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.597971048384212,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 86,
+          "kp": 478.6632865089237,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0418699207287254,
+            0.7276238552072236,
+            0.6033461031310986,
+            0.5294369356965305,
+            0.4779295751289134
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 12.614753354886938,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 87,
+          "kp": 479.4322476849377,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0435436599564407,
+            0.7293752702336589,
+            0.6053788989361453,
+            0.5317625220106241,
+            0.4805323218158798
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 12.63501865587889,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 88,
+          "kp": 480.34929283900624,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0455397223011058,
+            0.7311420481396425,
+            0.6072606771585072,
+            0.5338147452817016,
+            0.48276193558465474
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.65918658093168,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 89,
+          "kp": 481.4316823007413,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0478956770076393,
+            0.7329486408619259,
+            0.6090109467678811,
+            0.5356097997537665,
+            0.4846317164991527
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.687712010975208,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 89.5,
+          "kp": 482.0406572065995,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0492211863056675,
+            0.7338750756228329,
+            0.6098434092039233,
+            0.5364165646265134,
+            0.48543656278835884
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.703761013380939,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 89.75,
+          "kp": 482.3631549885302,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.049923142666152,
+            0.7343455946695929,
+            0.6102502119629504,
+            0.5367983354509063,
+            0.4858074329831493
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.712260161093365,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 89.9,
+          "kp": 482.56259864402386,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.050357256481428,
+            0.7346305017203945,
+            0.610491489441653,
+            0.537020669628462,
+            0.48602002742482786
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.717516324649587,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 89.95,
+          "kp": 482.6300861037573,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0505041512951823,
+            0.7347259253316121,
+            0.6105714660255163,
+            0.5370936756631338,
+            0.4860892522151126
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.719294897778298,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 89.99,
+          "kp": 482.68444130413656,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0506224621201534,
+            0.7348024321366418,
+            0.610635289081956,
+            0.5371516856803678,
+            0.48614404448775606
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.720727381667631,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 89.999,
+          "kp": 482.696716116785,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.0506491797699953,
+            0.7348196669538891,
+            0.6106496300675116,
+            0.5371646897285797,
+            0.4861563009182363
+          ],
+          "fad_length": 0.0625,
+          "kr": 12.721050873647071,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        },
+        {
+          "angle": 89.9999,
+          "kp": 482.69794450660913,
+          "k_residual": 0,
+          "k_secondary": 0,
+          "k_sr": 0,
+          "gi": [
+            1.050651853512571,
+            0.7348213908577872,
+            0.6106510637799303,
+            0.5371659891610708,
+            0.48615752511149274
+          ],
+          "fad_length": 0.06249999999999999,
+          "kr": 12.721083246789302,
+          "phi": 1,
+          "x": 0,
+          "xi": 1,
+          "missing": null
+        }
+      ],
+      "fad_length_rule": "l = sqrt(c^2 cos^2 phi + a^2 sin^2 phi) (PTB-14:2023 Example 9.7, PDF 398)",
+      "complete": true,
+      "governing": {
+        "location": "edge",
+        "angle": 0,
+        "kr": 14.682547437002787
+      },
+      "interior_maximum": {
+        "angle": 0.0001,
+        "kp": 557.1246786129066,
+        "k_residual": 0,
+        "k_secondary": 0,
+        "k_sr": 0,
+        "gi": [
+          1.212650857298671,
+          0.20443411039685636,
+          0.09100446312044573,
+          0.051499708237682566,
+          0.033132091154589545
+        ],
+        "fad_length": 0.06249999999999999,
+        "kr": 14.682534898133342,
+        "phi": 1,
+        "x": 0,
+        "xi": 1,
+        "missing": null
+      },
+      "local_maxima": [
+        {
+          "scan_angle": 0.0001,
+          "scan_kr": 14.682534898133342,
+          "iterations": 5,
+          "bracket_degrees": [
+            0.0001,
+            0.00018115294937452682
+          ],
+          "converged": true
+        },
+        {
+          "scan_angle": 89.9999,
+          "scan_kr": 12.721083246789302,
+          "iterations": 5,
+          "bracket_degrees": [
+            89.99981884705062,
+            89.9999
+          ],
+          "converged": true
+        }
+      ],
+      "edge_trend": {
+        "surface": 0.00011284585078996656,
+        "deepest": 0.00003237314223092369
+      },
+      "refinement": {
+        "iterations": 10,
+        "maxima_refined": 2,
+        "converged": true,
+        "bracket_degrees": [
+          0.0001,
+          0.00018115294937452682
+        ],
+        "kr_change_from_grid": 0
+      }
+    },
+    "applicability": {
+      "register_version": "0.22.0",
+      "scope_fingerprint": "f8f8a47abb24e11ddc6f79648f7e294541ebb42e0027cdd96cc56b3d292e033c",
+      "status": "not_satisfied",
+      "calculation_allowed": true,
+      "blocking_checks": [],
+      "assessment_complete": false,
+      "disposition": "not_evaluated",
+      "counts": {
+        "satisfied": 15,
+        "not_satisfied": 1,
+        "requires_review": 21
+      },
+      "checks": [
+        {
+          "id": "scope_assessment_level",
+          "title": "Assessment level",
+          "status": "satisfied",
+          "reason": "Declared level 2; the implemented branch requires level 2.",
+          "reference": "Implemented solution scope; declaration is user supplied.",
+          "kind": "declaration"
+        },
+        {
+          "id": "scope_component",
+          "title": "Component geometry",
+          "status": "satisfied",
+          "reason": "Declared cylinder; the implemented branch requires cylinder.",
+          "reference": "Implemented solution scope; declaration is user supplied.",
+          "kind": "declaration"
+        },
+        {
+          "id": "scope_crack_surface",
+          "title": "Crack surface",
+          "status": "satisfied",
+          "reason": "Declared inside; the implemented branch requires inside.",
+          "reference": "Implemented solution scope; declaration is user supplied.",
+          "kind": "declaration"
+        },
+        {
+          "id": "scope_orientation",
+          "title": "Crack orientation",
+          "status": "satisfied",
+          "reason": "Declared longitudinal; the implemented branch requires longitudinal.",
+          "reference": "Implemented solution scope; declaration is user supplied.",
+          "kind": "declaration"
+        },
+        {
+          "id": "scope_crack_shape",
+          "title": "Crack shape",
+          "status": "satisfied",
+          "reason": "Declared semi elliptical; the implemented branch requires semi elliptical.",
+          "reference": "Implemented solution scope; declaration is user supplied.",
+          "kind": "declaration"
+        },
+        {
+          "id": "scope_material_family",
+          "title": "Ferritic material family for the toughness curve",
+          "status": "requires_review",
+          "reason": "No condition has been declared.",
+          "reference": "Implemented solution scope; declaration is user supplied.",
+          "kind": "declaration"
+        },
+        {
+          "id": "part9_design_basis",
+          "title": "Original design criteria",
+          "status": "requires_review",
+          "reason": "Not declared. 9.2.2(a) applies to both Level 1 and Level 2.",
+          "reference": "Supplied 2021 Part 9, 9.2.2(a) (PDF 457); declaration is user supplied",
+          "kind": "declaration"
+        },
+        {
+          "id": "part9_creep_range",
+          "title": "Not operating in the creep range",
+          "status": "requires_review",
+          "reason": "Not declared. 9.2.2(b) applies to both Level 1 and Level 2.",
+          "reference": "Supplied 2021 Part 9, 9.2.2(b) (PDF 457); declaration is user supplied",
+          "kind": "declaration"
+        },
+        {
+          "id": "part9_dynamic_loading",
+          "title": "Dynamic loading effects not significant",
+          "status": "requires_review",
+          "reason": "Not declared. 9.2.2(c) applies to both Level 1 and Level 2.",
+          "reference": "Supplied 2021 Part 9, 9.2.2(c) (PDF 457); declaration is user supplied",
+          "kind": "declaration"
+        },
+        {
+          "id": "part9_crack_growth",
+          "title": "No crack growth in service",
+          "status": "requires_review",
+          "reason": "Not declared. 9.2.2(d) applies to both Level 1 and Level 2.",
+          "reference": "Supplied 2021 Part 9, 9.2.2(d) (PDF 457); declaration is user supplied",
+          "kind": "declaration"
+        },
+        {
+          "id": "part9_scope_flaw_type",
+          "title": "Crack-like flaw type",
+          "status": "requires_review",
+          "reason": "Not declared. Part 9 covers planar flaws with a sharp root: cracks, lack of fusion or penetration, sharp groove-like corrosion and branched environmental cracks (9.1.3).",
+          "reference": "Supplied 2021 Part 9, 9.1.3 (PDF 456); declaration is user supplied",
+          "kind": "declaration"
+        },
+        {
+          "id": "part9_scope_damage_mechanism",
+          "title": "Damage mechanism",
+          "status": "requires_review",
+          "reason": "Not declared. Knowledge of the mechanism (Annex 2B) affects the material properties used in the assessment; an appropriate crack growth rate; the permissible crack extension before final fracture or the time between inspections; the mode of final failure (unstable fracture, ligament yielding, leak); interactions between mechanisms (corrosion and fatigue, creep and fatigue, hydrogen and temper embrittlement, environmental cracking) (9.1.6(b)).",
+          "reference": "Supplied 2021 Part 9, 9.1.6(a)–(b) (PDF 456); declaration is user supplied",
+          "kind": "declaration"
+        },
+        {
+          "id": "part9_scope_predominant_crack",
+          "title": "Predominant crack",
+          "status": "satisfied",
+          "reason": "Not declared; required when the cracking is multiple or branched (9.1.6(c)).",
+          "reference": "Supplied 2021 Part 9, 9.1.6(c) (PDF 457); declaration is user supplied",
+          "kind": "declaration"
+        },
+        {
+          "id": "part9_scope_design_code",
+          "title": "Pressurized component to a recognized code",
+          "status": "requires_review",
+          "reason": "Not declared. Part 9 covers pressure vessels, piping and tanks designed to a recognized code or industry standard (9.2.1).",
+          "reference": "Supplied 2021 Part 9, 9.2.1 (PDF 457); declaration is user supplied",
+          "kind": "declaration"
+        },
+        {
+          "id": "part9_scope_level3_indicated",
+          "title": "Level 3 indication",
+          "status": "satisfied",
+          "reason": "No 9.2.3 condition is declared; Level 1 or Level 2 may apply.",
+          "reference": "Supplied 2021 Part 9, 9.2.3 (PDF 458); declaration is user supplied",
+          "kind": "automatic"
+        },
+        {
+          "id": "level2_component",
+          "title": "Component type · 9.2.2(e)(1)(i)",
+          "status": "satisfied",
+          "reason": "The route assesses a cylinder; (i) limits Level 1 and, by 9.4.3.1, Level 2 to a flat plate, cylinder or sphere (an attachment, hole or nozzle is a structural discontinuity assessed under (v)). Meets the literal cross-referenced limit.",
+          "reference": "Supplied 2021 9.4.3.1 (PDF 469) → 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+          "kind": "level_2_eligibility"
+        },
+        {
+          "id": "level2_flaw_form",
+          "title": "Flaw type · 9.2.2(e)(1)(iv)",
+          "status": "satisfied",
+          "reason": "The route assesses a surface crack; (iv) permits the surface or through-thickness type. Meets the literal cross-referenced limit.",
+          "reference": "Supplied 2021 9.4.3.1 (PDF 469) → 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+          "kind": "level_2_eligibility"
+        },
+        {
+          "id": "level2_radius_thickness",
+          "title": "Radius-to-thickness ratio · 9.2.2(e)(1)(ii)",
+          "status": "satisfied",
+          "reason": "R/t = 324 (R inside radius, t current thickness); limit R/t ≥ 5. Meets the literal cross-referenced limit.",
+          "reference": "Supplied 2021 9.4.3.1 (PDF 469) → 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+          "kind": "level_2_eligibility"
+        },
+        {
+          "id": "level2_wall_thickness",
+          "title": "Wall thickness at the flaw · 9.2.2(e)(1)(iii)",
+          "status": "satisfied",
+          "reason": "t = 0.5 in; limit t < 1.5 in. Meets the literal cross-referenced limit.",
+          "reference": "Supplied 2021 9.4.3.1 (PDF 469) → 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+          "kind": "level_2_eligibility"
+        },
+        {
+          "id": "level2_crack_length",
+          "title": "Crack length · 9.2.2(e)(1)(iv)",
+          "status": "satisfied",
+          "reason": "2c = 0.125 in; limit 2c ≤ 8 in. Meets the literal cross-referenced limit.",
+          "reference": "Supplied 2021 9.4.3.1 (PDF 469) → 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+          "kind": "level_2_eligibility"
+        },
+        {
+          "id": "level2_discontinuity_distance",
+          "title": "Distance to major structural discontinuity · 9.2.2(e)(1)(v)",
+          "status": "requires_review",
+          "reason": "Lmsd not recorded. Limit Lmsd ≥ 1.8√(Dt) = 22.9103 in with D = 2R.",
+          "reference": "Supplied 2021 9.4.3.1 (PDF 469) → 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+          "kind": "level_2_eligibility"
+        },
+        {
+          "id": "level2_eligibility",
+          "title": "Level 2 eligibility · 9.4.3.1 → 9.2.2(e)(1)",
+          "status": "requires_review",
+          "reason": "A 9.2.2(e)(1) limit is not established (for example Lmsd not recorded): Level 2 eligibility is indeterminate until it is (9.4.3.1, literal policy EDR-H73).",
+          "reference": "Supplied 2021 9.4.3.1 (PDF 469) → 9.2.2(e)(1) (PDF 457); applied literally by owner policy (EDR-H73)",
+          "kind": "level_2_eligibility"
+        },
+        {
+          "id": "characterization",
+          "title": "Flaw characterization · 9.3.6",
+          "status": "requires_review",
+          "reason": "No 9.3.6 characterization is recorded; the entered a and c are used as the assessment dimensions without a recorded derivation.",
+          "reference": "Supplied 2021 Part 9, 9.3.6.2–9.3.6.6 (PDF 462–466, 488–498)",
+          "kind": "automatic"
+        },
+        {
+          "id": "geometry",
+          "title": "Implemented surface-flaw geometry bounds",
+          "status": "satisfied",
+          "reason": "Input schema checks 0 < a < t. The coefficient-provider check below enforces a/t ≤ 0.8, a/c ≤ 2.0 (Q by Eq. 9B.16 above 1; the 9B.5.10.2(e) long-crack blend below 0.03125) and t/Ri ≤ 3 (0.99.60, EDR-H97); full assessment eligibility remains open.",
+          "reference": "Supplied 2021 PDF 550, 9B.5.10.2(d)-(e), inherited by 9B.5.11.2(a)",
+          "kind": "automatic"
+        },
+        {
+          "id": "coefficient_binding",
+          "title": "Coefficient binding and endpoint checks",
+          "status": "satisfied",
+          "reason": "The provider matches the selected method and geometry; endpoint G0/G1 are finite and positive. Independent data review remains separate.",
+          "reference": "Supplied API 579-1/ASME FFS-1:2021, Table 9B.12; publication status unverified; trilinear interpolation and fraction axes pending independent review.",
+          "kind": "automatic"
+        },
+        {
+          "id": "property_inputs",
+          "title": "Material/profile numerical prerequisites",
+          "status": "satisfied",
+          "reason": "Selected provider inputs are numerically valid. This does not verify material or weld eligibility.",
+          "reference": "Selected provider limits; MATERIAL_STRESS_METHODS.md",
+          "kind": "automatic"
+        },
+        {
+          "id": "inspection",
+          "title": "Inspection, flaw sizing and thickness basis",
+          "status": "requires_review",
+          "reason": "No completed review recorded.",
+          "reference": "Supplied 2021 Part 9, 9.3.6–9.3.7; full mapping and publication status under review",
+          "kind": "engineering_review",
+          "requirement": "Record inspection method, sizing uncertainty, assessment thickness and treatment of corrosion allowances.",
+          "evidence": "",
+          "reviewer": "",
+          "bound_scope": null,
+          "stale": false
+        },
+        {
+          "id": "flaw_interaction",
+          "title": "Flaw interaction and characterization",
+          "status": "requires_review",
+          "reason": "No completed review recorded.",
+          "reference": "Supplied 2021 Part 9, 9.3.6; full characterization mapping under review",
+          "kind": "engineering_review",
+          "requirement": "Review nearby flaws, interaction/grouping and the represented semi-elliptical dimensions.",
+          "evidence": "",
+          "reviewer": "",
+          "bound_scope": null,
+          "stale": false
+        },
+        {
+          "id": "discontinuities",
+          "title": "Structural discontinuities",
+          "status": "requires_review",
+          "reason": "No completed review recorded.",
+          "reference": "Supplied 2021, 9.2.2(e)(1)(v) (PDF 457) and 9.4.3.1 (PDF 469); Lmsd distance checked separately",
+          "kind": "engineering_review",
+          "requirement": "Establish whether the selected cylinder solution represents the flaw location and any nearby nozzle, junction or other discontinuity. The recorded Lmsd distance check does not establish this.",
+          "evidence": "",
+          "reviewer": "",
+          "bound_scope": null,
+          "stale": false
+        },
+        {
+          "id": "load_classification",
+          "title": "Loading and stress-coordinate evidence",
+          "status": "requires_review",
+          "reason": "No completed review recorded.",
+          "reference": "PTB-14:2023 p. 9-16; Demethanizer printed pp. 18–22",
+          "kind": "engineering_review",
+          "requirement": "Review load cases, primary/secondary/residual classification, polynomial origin and crack-face pressure. The pressure branch uses pressure as its primary load.",
+          "evidence": "",
+          "reviewer": "",
+          "bound_scope": null,
+          "stale": false
+        },
+        {
+          "id": "material_basis",
+          "title": "Strength and toughness applicability",
+          "status": "requires_review",
+          "reason": "No completed review recorded.",
+          "reference": "9F.4.2 as reproduced in PTB-14:2023 p. 9-17; full conditions pending",
+          "kind": "engineering_review",
+          "requirement": "Record material condition, temperature-dependent strength evidence, toughness/curve choice, Tref and any required upper-shelf limit.",
+          "evidence": "",
+          "reviewer": "",
+          "bound_scope": null,
+          "stale": false
+        },
+        {
+          "id": "coefficient_evidence",
+          "title": "Coefficient and interaction data review",
+          "status": "requires_review",
+          "reason": "No completed review recorded.",
+          "reference": "Supplied 2021 Tables 9B.12 / 9B.13 / 9.3; table transcription and independent review are separate",
+          "kind": "engineering_review",
+          "requirement": "Independently check coefficient provenance, geometry/domain, interpolation and the base/edge interaction lookups.",
+          "evidence": "",
+          "reviewer": "",
+          "bound_scope": null,
+          "stale": false
+        },
+        {
+          "id": "reference_stress",
+          "title": "Reference-stress branch and FAD choices",
+          "status": "requires_review",
+          "reason": "No completed review recorded.",
+          "reference": "Supplied 2021 9C.2.3, 9C.5.10–11, 9C.14; PDF 776–778, 785, 790, 799–800",
+          "kind": "engineering_review",
+          "requirement": "Review net-section/collapse branch, rectangular-area correction, bending treatment, shell versus heavy-wall method, crack-tip constraints and the FAD cut-off. Full 9B.187 mode uses 9C.85 with Pb = p/2 for t/Ri < 1 and Eq. 9C.124 / Table 9C.2 (interpolated F_ref) for 1 ≤ t/Ri ≤ 3; the change of method at t/Ri = 1 is discontinuous.",
+          "evidence": "",
+          "reviewer": "",
+          "bound_scope": null,
+          "stale": false
+        },
+        {
+          "id": "service_conditions",
+          "title": "Service conditions and assessment interval",
+          "status": "requires_review",
+          "reason": "No completed review recorded.",
+          "reference": "Supplied 2021, 9.2.3 and 9.5; 9.2.2(a)-(d) are separate declarations; referenced dependencies under review",
+          "kind": "engineering_review",
+          "requirement": "Review temperature regime, damage mechanism, operating envelope, crack-growth requirements and intended assessment interval, including the evidence behind the 9.2.2(a)-(d) declarations.",
+          "evidence": "",
+          "reviewer": "",
+          "bound_scope": null,
+          "stale": false
+        },
+        {
+          "id": "independent_review",
+          "title": "Independent engineering review",
+          "status": "requires_review",
+          "reason": "No completed review recorded.",
+          "reference": "Project release requirement; not an authenticated approval signature",
+          "kind": "engineering_review",
+          "requirement": "Record the independent reviewer and the calculation/evidence package reviewed. This record does not confer equipment acceptance.",
+          "evidence": "",
+          "reviewer": "",
+          "bound_scope": null,
+          "stale": false
+        },
+        {
+          "id": "governing_source",
+          "title": "Governing clauses and complete method domain",
+          "status": "requires_review",
+          "reason": "The supplied December 2021 PDF is registered, but its FOR ASME COMMITTEE USE ONLY footer leaves publication status unverified. The official 2023 errata (record 23-879) is applied; the 9.4.3.1 cross-reference is applied literally by owner policy (EDR-H73) pending PE confirmation. Complete clause mapping and independent engineering review remain open. User attestations cannot close this source requirement.",
+          "reference": "API 579-1 / ASME FFS-1:2021, Part 9 and dependencies; supplied source registered, qualification pending",
+          "kind": "source_requirement",
+          "source_record": {
+            "id": "api-579-2021-user-copy",
+            "filename": "API 579-ASME-FFS-1_2021.pdf",
+            "sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
+            "edition_label": "December 2021",
+            "pdf_pages": 1478,
+            "publication_status": "unverified",
+            "publication_note": "Supplied PDF carries FOR ASME COMMITTEE USE ONLY. Owner confirmed publication status is unknown.",
+            "errata_status": "errata_1_2023_applied",
+            "errata": "errata-23-879",
+            "procedure_review": "partial_mapping_only"
+          }
+        },
+        {
+          "id": "numerical_fad",
+          "title": "Numerical FAD completion and envelope",
+          "status": "not_satisfied",
+          "reason": "The calculated point is outside the selected numerical envelope/cut-off.",
+          "reference": "Selected Eq. 9.22 / cut-off workflow reproduced from PTB-14:2023 p. 9-21",
+          "kind": "result_check"
+        }
+      ],
+      "level_2_eligibility": {
+        "part_9_2_2_a_to_d": "incomplete",
+        "literal_9_4_3_1_cross_reference": "incomplete",
+        "state": "indeterminate",
+        "required_level": null,
+        "interpretation": "owner_policy_literal",
+        "policy": "EDR-H73",
+        "note": "9.4.3.1 (PDF 469) states that the Level 2 Assessment applies to components and loading conditions satisfying 9.2.2(e)(1), which 9.2.2(e) introduces as Level 1 limits (PDF 457). Owner policy of 24 October 2026 (EDR-H73): the cross-reference is applied literally, so a component outside any 9.2.2(e)(1) limit is not eligible for a Level 2 Assessment and needs a Level 3 Assessment (9.4.4). This is a recorded project policy pending PE confirmation, not an issued interpretation; the official 2023 errata does not address it. The numerical calculation still runs, so source reproductions (for example the Demethanizer Level 2 cases, t > 1.5 in, Lmsd = 0) remain available, labelled as outside the Level 2 limits."
+      },
+      "part9_basis": [
+        {
+          "clause": "9.1.1",
+          "statement": "The assessment procedures of Part 9 are based on the Failure Assessment Diagram (FAD) method; Annex 9A gives the background."
+        },
+        {
+          "clause": "9.1.2",
+          "statement": "The stress analysis concepts and methods are those of ASME Section VIII, Division 2, Part 5."
+        },
+        {
+          "clause": "9.1.5",
+          "statement": "Brittle fracture of an existing component may be assessed by postulating a reference flaw and solving for the MAT (Part 3) with the Level 2 or Level 3 procedure; the Annex 9J Level 2 MAT procedure is not implemented here."
+        },
+        {
+          "clause": "9.4.1.2",
+          "statement": "The assessment levels follow Part 2 and differ from those of BS PD6493, BS 7910 and R-6."
+        }
+      ],
+      "scope": "Selected cylinder screening register. Full governing applicability and final FFS acceptance remain unestablished."
+    },
+    "input_hash": "e6c621b50699d11fdd933d28c82eda9dcdfe68c4e6dc6cc766e09289b43d94e6",
+    "level_outcome": {
+      "level": 2,
+      "criterion": "not_met",
+      "points": [
+        {
+          "position": "base",
+          "lr": 45.08074355770049,
+          "kr": 12.721086844073923,
+          "within": false
+        },
+        {
+          "position": "edge",
+          "lr": 45.08074355770049,
+          "kr": 14.682547437002787,
+          "within": false
+        }
+      ],
+      "text": "An assessment point is outside the FAD: the Level 2 numerical criterion is not met; 9.4.3.6 lists the actions. Level 2 eligibility is not established: a 9.2.2(e)(1) limit is not yet recorded (9.4.3.1).",
+      "crack_front": "K and Kr are evaluated along the whole crack front; the governing location is listed (9.4.3.2 STEP 12.2, EDR-H75).",
+      "actions_clause": "9.4.3.6",
+      "actions": [
+        "Refine the data (additional NDE, equipment documentation to justify other than lower-bound properties, future operating conditions and stresses) and repeat Level 2",
+        "Rerate, repair, replace or retire the component",
+        "Perform a Level 3 Assessment"
+      ],
+      "disposition": "not_evaluated",
+      "level_2_eligibility": "indeterminate"
+    },
+    "solution_selection": {
+      "declaration": {
+        "component": "cylinder",
+        "crack": "surface",
+        "orientation": "longitudinal",
+        "extent": "finite",
+        "surface": "inside",
+        "loading": "pressure",
+        "joint": "none",
+        "attachment": null,
+        "shell": null,
+        "nozzle_position": "G"
+      },
+      "chosen": {
+        "id": "cyl_long_surface",
+        "title": "Cylinder, longitudinal surface crack, semi-elliptical",
+        "solutions": [
+          {
+            "code": "KCSCLE1",
+            "title": "Cylinder – Surface Crack, Longitudinal Direction – Semi-Elliptical Shape, Internal Pressure (KCSCLE1)",
+            "clause": "9B.5.10",
+            "pdf_pages": [
+              550
+            ],
+            "reference_stress": {
+              "code": "RCSCLE1",
+              "clause": "9C.5.10"
+            }
+          }
+        ]
+      },
+      "solution_used": "KCSCLE1",
+      "solution_consistent": true,
+      "reason": "Recommended by the solution guide for the declared component, crack, orientation, surface and loading.",
+      "alternatives": [
+        {
+          "id": "cyl_long_surface_arbitrary",
+          "title": "Cylinder, longitudinal surface crack, arbitrary stress (weight function)",
+          "status": "loading_not_supported",
+          "solutions": [
+            "KCSCLE3"
+          ],
+          "note": "The stress normal to the crack plane, σ(x), from a stress analysis of the uncracked component, entered as points (x/t, σ) and integrated through the 9B.14 weight function; Pm and Pb for the reference stress are its Eqs. 9C.1/9C.2 integrals. Declared loading pressure is not offered; supported: membrane bending, polynomial."
+        }
+      ],
+      "residual": {
+        "clause": null,
+        "settings": null,
+        "text": "No weld at the flaw: residual stress is zero or a sourced uniform value with its basis (9.3.4.3); a zero value at a weld carries a review flag."
+      },
+      "residual_matches": null,
+      "comparison": null,
+      "guide_version": "1.5.0"
+    }
+  },
+  "context": {
+    "project_id": "cd7c4942-38fd-4c72-acb8-75fe347df7d4",
+    "project_name": "Feedback2",
+    "draft_id": "17cc6f69-eedb-46e3-a810-c54fd08dee38",
+    "draft_revision": 1,
+    "basis": {
+      "equipment_tag": "",
+      "component": "",
+      "material": "",
+      "author": "",
+      "purpose": "",
+      "load_source": "",
+      "material_source": "",
+      "inspection_source": "",
+      "applicability_notes": ""
+    }
+  }
+}

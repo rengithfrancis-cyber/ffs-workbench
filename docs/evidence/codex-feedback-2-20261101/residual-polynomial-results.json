@@ -1,0 +1,16 @@
+{
+  "mode": "polynomial",
+  "coordinate": "x = 0 at the cracked surface (the inside surface of the cylinder templates; for an embedded crack the surface from which d1 is measured); σ(x) = Σ σi (x/t)^i",
+  "unit": "psi",
+  "source": "Synthetic measured polynomial",
+  "basis": "measurement",
+  "basis_clause": "9D.2.7",
+  "basis_note": "9D.2.7: every assumption behind the alternative residual stress distribution is to be documented with the assessment; a distribution from a single literature source needs specific information confirming its accuracy.",
+  "coefficients": [
+    10000,
+    -5000,
+    0,
+    0,
+    0
+  ]
+}

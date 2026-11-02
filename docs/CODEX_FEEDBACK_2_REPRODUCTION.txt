@@ -1,0 +1,48 @@
+FFS_Feedback-2 — independent reproduction on 0.99.68
+Reviewed 1 November 2026 (America/Los_Angeles; run timestamps extend into 2 November UTC).
+
+Scope and provenance
+Read every paragraph, including table captions, and inspected all eight images. Project and Downloads copies match SHA256 a79704f5bbe30d726bd3ed81d76838c80632aef4283ca24f5809750e9ce3841a. All eight images are byte-identical to the first FFS_Feedback document. The second document adds three paragraphs: upper-shelf default/Table 9.2, residual equation/figure, and the claim that only uniform residual stress runs.
+
+Tests used an isolated 0.99.68 archive (08e9895), disposable FastAPI servers and SQLite databases, Chromium. Its web/backend files match current HEAD b50087f except an irrelevant .DS_Store file. No live AWS or user database was changed. No implementation changed. These checks establish behavior, not engineering qualification, an exhaustive route sweep or deployment approval.
+
+Point-by-point results
+
+1. Material properties in two places — PARTLY ADDRESSED, not literally consolidated.
+   The assessment yield and Annex 9F specified minimum yield remain separate fields with different meanings (assessment temperature vs ambient minimum). The existing regression passes: choosing the exemption/Charpy method prefills the latter from Assessment. It follows until explicitly edited. Independent new-assessment check also saw 36000 prefilled. The requested single-place presentation is not literally implemented, but repeated entry is avoided while linked. Do not merge the two engineering quantities silently.
+
+2. Flaw size in two places — OLD LAYOUT NO LONGER REPRODUCES.
+   The 9.3.6 helper is folded under assessment a/c, labelled as a derivation. Existing browser regression passed: measured length 4 becomes c=2 when explicitly applied, with the characterization recorded. The helper still has measured dimensions because these are its inputs; it is not a second independent assessment a/c. Figure 4's exact flat-plate layout was inspected in the document, not separately exercised on a plate in this check; the shared UI implementation was inspected.
+
+3. Indexed curve cannot run / Kmat should appear — WORKS FOR A NEW ASSESSMENT WITH COMPLETE VALID INPUTS; REFERENCE-PAGE GAP REMAINS.
+   Recreated Figure 1–3 numeric setup: US units, Ri=162, t=0.5, a=c=0.0625, P=5000, yield=36000 psi, T=0 F, curve A, carbon steel, KIC/no hydrogen. Screenshot's 36 psi is refused with the wrong-unit guidance. At 36000 psi, after supplying the two required source/applicability texts, preview and successful saved run give Tref=73.7364 F and Kmat=37.9447 ksi sqrt(in). This is a synthetic execution check, not a passing FFS disposition. The 46 ksi figure in the older release narrative was at a different assessment temperature; it is not this T=0 case.
+
+   Confirmed adjacent defect, suggested P2: Reference > Example 9.5 > Material & stress > indexed curve, choose no hydrogen, supply Tref=0 and both evidence texts. Run succeeds with Kmat=89.5600 ksi sqrt(in) at the example's T=50 F, yet the live preview still says 'Kmat appears here once its inputs are entered.' No Material & stress completeness strip is present. web/app.js refreshInputCheck (around line 2545) and propertiesCheckHtml (around 2573) exclude non-generic Reference examples even though their material fields are editable. The completed result panel does show Kmat; the defect is the promised live preview/check, not failure of the calculation. Evidence: reference-preview-gap.json/png. The independent regression explicitly asserts this observed defect; a passing probe does not mean the defect is fixed.
+
+4. Prefill upper-shelf value and allow override — PREFILL MISSING, DEFAULT AND OVERRIDE WORK.
+   Override input remains empty. Help text explains the default 100 ksi sqrt(in), and the resolved result records that cap. A 30 ksi sqrt(in) override produced Kmat=30 with cap_applied=true. Show the effective default next to/in the field while preserving its provenance as default versus user override. Evidence: indexed-ready.json/png, indexed-results.png, indexed-override.json.
+
+5. Table 9.2 interpolation/autopopulation — MISSING FROM THIS ASSESSMENT FORM, NOT FROM THE WHOLE PRODUCT.
+   Indexed-curve Tref choices are only supplied Tref and exemption/Charpy Eq. 9F.29. No Table 9.2 selection exists; help explicitly says it is not automated. backend/ffs/level1.py reference_temperature already interpolates Table 9.2/9.2M for the separate Level 1 calculator. Independent function calls at 35, 36, 37.5 and 40 ksi recorded the bounding rows and weights (37.5 gives weight .75 between 36 and 38). This does not qualify using that table in every Annex 9F context. For example, the current code returns 89.4 F for Table 9.2 carbon/A/36 ksi, versus 73.7364 F for this 9F.29 case. Add an explicit supported basis and provenance, rather than silently replacing 9F.29. Evidence: table92-existing-interpolation.json and indexed-ready.json.
+
+6. Loading dropdown says not offered — REPRODUCES BY ROUTE; GUIDANCE NOW EXISTS.
+   Existing browser regression passed: cylinder/longitudinal/surface + membrane-and-bending is offered by the arbitrary-stress route, not by the selected semi-elliptical pressure/polynomial route. The guide names which route accepts it, and 'Use pressure' restores an available loading on the selected route. Force-and-moment is labelled not offered for this flaw. Thus selectable does not imply compatible with the currently chosen route. This remains a UX distinction, not evidence all displayed loadings should run through the same solution. This test checked the guide and switching, not a full arbitrary-route assessment execution.
+
+7. Annex 9D choices/optional inputs — IMPROVED, WITH PREREQUISITES.
+   Regression passed: declared weld is reflected, optional attenuation fields are folded, and a compatible through-wall profile selects full Eq. 9B.187 when automatic coefficients are available. Independent seam run recorded Eq. 9D.22; supplied regression also ran a circumferential girth case.
+
+8. Show selected residual equation and associated figure — PARTIAL/MISSING.
+   The seam editor names Eq. 9D.22 and attenuation equation references. It does not render the selected equation algebra or its associated weld/distribution source figure. After a successful run, a computed through-wall stress chart is displayed; that is not the requested associated standard figure. The run JSON records the actual equation list. A labelled preview tying weld, direction, coordinate, equation and figure together would address the request. This observation concerns the tested seam editor; other joints have some figure-number labels but were not all visually exercised.
+
+9. Only uniform residual stress runs — NOT TRUE GENERALLY; THE SCREENSHOT'S PREREQUISITE FAILURE STILL REPRODUCES.
+   Reference > Example 9.5 > Annex 9D, with source/evidence completed but original example coefficients/G0 method retained: Run is refused with 'Applicability check not satisfied'. The editor now explains that full Eq. 9B.187 and A1/automatic Table 9B.12 are needed. Evidence: original-example-annex9d.json and original-example-blocked.json/png.
+   With automatic Table 9B coefficients, Table 9.3 interaction and full Eq. 9B.187: independent longitudinal-seam Annex 9D and a nonuniform polynomial [10000,-5000,0,0,0] both run. The separate Example 9.5 weld method also runs with yield 36000, width 1, distance 1.5 and evidence. That last method is uniform through thickness but attenuated with distance; it is not proof of a nonuniform-through-thickness profile. Its domain is distance/width 1–2; an attempted zero distance was correctly blocked in an exploratory probe. No claim that every weld/route combination is valid or has now been covered.
+
+Verification accounting and limitations
+Four supplied owner-feedback browser tests passed in browser-run-1.log. Six independent scenarios eventually passed their observed-behavior assertions: five in browser-run-3.log, the indexed scenario in browser-indexed-complete.log. No clean combined ten-test rerun is claimed. Earlier runs are preserved: the first used two incorrect numeric selectors and omitted a hydrogen choice; investigation then established Reference examples never run the preview checker. Later exploratory failures included the deliberately incompatible zero-distance weld input, a nonexistent Reference completeness-strip selector, the saved-draft API response wrapper, and an override of 40 above the actual 37.94 Kmat (correctly not active). Final probe uses a 30 override. These harness/setup corrections are not application fixes. No new server 500 or browser JavaScript error was reported by successful probes.
+
+Recommended follow-up for Claude
+Address the Reference live-preview inconsistency; expose the effective upper-shelf default; assess and implement explicit Table 9.2 integration with source-qualified applicability; add selected residual equation/figure guidance. Retain the meaningful distinction between measured and applied dimensions and between temperature-dependent yield and ambient specified minimum. Keep prerequisites visible near Run, especially in editable Reference examples. No finding is added to or closed in the shared ledger by this reproduction report.
+
+Evidence directory: docs/evidence/codex-feedback-2-20261101/
+Original Word document and images preserved unchanged; scripts, screenshot evidence, run responses, logs and hashes included. Re-run the probe by placing codex-feedback2.spec.cjs beside tests/browser/fixtures.cjs in an isolated archive and creating sibling ../codex-feedback-2/ for its output.

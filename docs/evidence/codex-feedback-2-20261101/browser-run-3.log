@@ -1,0 +1,51 @@
+
+Running 6 tests using 1 worker
+
+  ✘  1 tests/browser/codex-feedback2.spec.cjs:6:1 › independent indexed curve screenshot numbers and requested UI features (4.1s)
+  ✓  2 tests/browser/codex-feedback2.spec.cjs:28:56 › independent nonuniform residual annex_9d runs (1.8s)
+  ✓  3 tests/browser/codex-feedback2.spec.cjs:28:56 › independent nonuniform residual polynomial runs (1.9s)
+  ✓  4 tests/browser/codex-feedback2.spec.cjs:28:56 › independent nonuniform residual weld_9_5 runs (1.7s)
+  ✓  5 tests/browser/codex-feedback2.spec.cjs:49:1 › unchanged source example with Annex9D explains missing coefficient prerequisite (1.9s)
+  ✓  6 tests/browser/codex-feedback2.spec.cjs:58:1 › reference example never supplies advertised live toughness preview (1.4s)
+
+
+  1) tests/browser/codex-feedback2.spec.cjs:6:1 › independent indexed curve screenshot numbers and requested UI features 
+
+    TypeError: The "data" argument must be of type string or an instance of Buffer, TypedArray, or DataView. Received undefined
+
+      2 | const fs=require('node:fs');
+      3 | const out=require('node:path').resolve('../codex-feedback-2');
+    > 4 | async function evidence(page,name,data){fs.writeFileSync(`${out}/${name}.json`,JSON.stringify(data,null,2));await page.screenshot({path:`${out}/${name}.png`,fullPage:true});}
+        |                                            ^
+      5 | async function number(page,id,v){await page.locator(id).fill(String(v));await page.locator(id).dispatchEvent('change');}
+      6 | test('independent indexed curve screenshot numbers and requested UI features',async({page})=>{
+      7 |  await page.goto('/');await expect(page.locator('body')).toHaveAttribute('aria-busy','false');await page.locator('#home-new-assessment').click();await page.waitForLoadState('networkidle');await page.locator('#start-project').selectOption('__new');await page.locator('#start-new-project').fill('Feedback2');await page.locator('#start-title-input').fill('Independent feedback2');await page.locator('#start-submit').click();await expect(page.locator('body')).toHaveAttribute('aria-busy','false');
+        at evidence (/Users/Jackie/Documents/ASME software/.work/codex-review-09968/tests/browser/codex-feedback2.spec.cjs:4:44)
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09968/tests/browser/codex-feedback2.spec.cjs:23:44
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/codex-feedback2-independen-3d0b0-s-and-requested-UI-features/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/codex-feedback2-independen-3d0b0-s-and-requested-UI-features/error-context.md
+
+    attachment #4: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/codex-feedback2-independen-3d0b0-s-and-requested-UI-features/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/codex-feedback2-independen-3d0b0-s-and-requested-UI-features/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/codex-feedback2.spec.cjs:6:1 › independent indexed curve screenshot numbers and requested UI features 
+  5 passed (14.0s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

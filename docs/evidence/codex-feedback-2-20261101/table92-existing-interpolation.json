@@ -1,0 +1,86 @@
+{
+  "35": [
+    89.55000000000001,
+    {
+      "table": "9.2",
+      "material_class": "carbon",
+      "curve": "A",
+      "smys": 35,
+      "rows": [
+        [
+          34.0,
+          89.7
+        ],
+        [
+          36.0,
+          89.4
+        ]
+      ],
+      "weight": 0.5,
+      "pdf_page": 485
+    }
+  ],
+  "36": [
+    89.4,
+    {
+      "table": "9.2",
+      "material_class": "carbon",
+      "curve": "A",
+      "smys": 36,
+      "rows": [
+        [
+          34.0,
+          89.7
+        ],
+        [
+          36.0,
+          89.4
+        ]
+      ],
+      "weight": 1.0,
+      "pdf_page": 485
+    }
+  ],
+  "37.5": [
+    89.175,
+    {
+      "table": "9.2",
+      "material_class": "carbon",
+      "curve": "A",
+      "smys": 37.5,
+      "rows": [
+        [
+          36.0,
+          89.4
+        ],
+        [
+          38.0,
+          89.1
+        ]
+      ],
+      "weight": 0.75,
+      "pdf_page": 485
+    }
+  ],
+  "40": [
+    88.7,
+    {
+      "table": "9.2",
+      "material_class": "carbon",
+      "curve": "A",
+      "smys": 40,
+      "rows": [
+        [
+          38.0,
+          89.1
+        ],
+        [
+          40.0,
+          88.7
+        ]
+      ],
+      "weight": 1.0,
+      "pdf_page": 485
+    }
+  ]
+}
