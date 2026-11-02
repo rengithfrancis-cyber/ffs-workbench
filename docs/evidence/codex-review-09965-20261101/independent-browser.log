@@ -1,0 +1,14 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 tests/browser/codex-classification.spec.cjs:32:37 › independent review name edit silently classified as staged (2.0s)
+  ✓  2 tests/browser/codex-classification.spec.cjs:32:37 › independent review state edit silently classified as staged (1.7s)
+  ✓  3 tests/browser/codex-classification.spec.cjs:47:1 › independent profile choice omitted when only x basis changes (1.5s)
+  ✓  4 tests/browser/codex-classification.spec.cjs:55:1 › independent control: mixed DOM-only and calculator-state edits remain separately warned (1.0s)
+
+  4 passed (7.0s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m
