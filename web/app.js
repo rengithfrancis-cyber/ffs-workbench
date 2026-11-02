@@ -26,7 +26,7 @@ const clone = (v) => structuredClone(v);
 // 0.99.59 (EDR-H96): the version this page was built with. The release bump changes it with APP_VERSION (tests/test_frontend_version.py
 // holds them equal). Every server reply carries X-FFS-Version; a different value means the workbench was updated while this page was
 // open, and the page says so and offers a reload instead of showing the server's version as its own.
-const FRONTEND_VERSION='0.99.66';
+const FRONTEND_VERSION='0.99.67';
 const state = {session:{mode:'open',user:null}, audit:null, users:null, policy:null, policyChecks:null, policyDraft:null, materialReference:null, library:null, libraryDraft:null, loadCases:null, solutionGuide:null, solutionSelection:null, level3:null, tearing:null, level3Studies:null, catalog:null, example:null, inputs:null, result:null, tab:'assessment', generation:0, busy:false, mode:'home', workspace:{}, dev:null, devTab:'overview', showArchived:false, allProjects:[],
   projects:[], drafts:[], runs:[], draft:null, title:'', basis:{}, revisions:[], dirty:false, snapshot:null, selectedRuns:[], comparison:null, coefficients:{mode:'example'}, fad:null, fadCurve:null, teeJunction:null, lookup:null, pressureReference:'automatic', pressureSif:'example_g0', crackLength:'finite', crackType:'surface', circumferential:null, sphere:null, plate:null, embedded:null, nozzle:null, bar:null, ring:null, fillet:null, remainingLife:null, lbbOptions:null, characterization:null, characterizationPreview:null, material:{mode:'supplied'}, profiles:{residual:{mode:'uniform'},secondary:{mode:'none'}}, applicability:{declarations:{},reviews:{}}, screening:null,
   study:null, studyResult:null, studyGeneration:0, studyBusy:false, studyError:null, studyStale:false, studyCase:null, studyVariable:'pressure', studyPlotOptions:{axis:'case',unitSystem:'US',caseId:null},
@@ -133,15 +133,18 @@ const STAGED={
 };
 for(const s of Object.values(STAGED))if(s.fields&&!s.snapshot)s.snapshot=()=>{const o=s.object();return o?JSON.stringify(s.fields.map(k=>o[k]===undefined?null:o[k])):'';};
 function stagedByState(){return Object.values(STAGED).filter(s=>s.staged&&s.staged()).map(s=>({what:s.what,fate:s.fate}));}
-// The owner's editable state against the baseline taken when its object was first seen (a fresh object is pristine by construction:
-// freshReviewDraft, freshIssuanceDraft, the comment literal, the profile builder's literal, the empty helpers; the actor prefill runs
-// in the same render that creates it). recordEdit takes the baseline before the first edit's handlers run.
+// The owner's editable state against its baseline. 0.99.67 (Codex R-85): the baseline is taken where the clean object is created, after
+// the actor prefill and before any command (Reply, Resolve, cancel) or edit can mutate it (refreshReviewCard, refreshCommentsCard, the
+// issuance card, #profile-open, bindToughnessHelpers); first observation remains the fallback, and recordEdit observes before handlers run.
 function ownerChanged(owner){
   const s=STAGED[owner];if(!s||!s.object)return false;const obj=s.object();if(!obj)return false;
   const snap=s.snapshot(),base=state.ownerBase||(state.ownerBase={}),b=base[owner];
   if(!b||b.obj!==obj){base[owner]={obj,snap};return false;}
   return snap!==b.snap;
 }
+// After a successful submit the retained fields (an author name kept for the next comment) are on the server: the clean state is the
+// given values, so only what was typed or chosen during the save stays listed.
+function setOwnerBaseline(owner,values){const s=STAGED[owner];const obj=s&&s.object&&s.object();if(!obj)return;(state.ownerBase||(state.ownerBase={}))[owner]={obj,snap:JSON.stringify(s.fields.map(k=>values[k]===undefined?null:values[k]))};}
 function ownerOf(el){
   const d=el.closest('dialog');if(d)return 'dialog:'+dialogLabel(d);
   if(el.matches('[data-linear]'))return 'linear';
@@ -1956,7 +1959,7 @@ async function refreshReviewCard() {
         ${flags.length?`<div class="wide"><label>Open review flags — each needs a disposition before acceptance</label><div class="flag-dispositions">${flags.map(f=>`<div class="flag-row"><b>STEP ${f.step} · ${esc(f.title)}</b>${f.kind==='evidence'?' <small class="muted">missing mandatory basis: state the evidence or return the record</small>':''}<div class="field-grid"><div><select data-dispo="${esc(f.code)}"><option value="">— not dispositioned —</option>${(f.kind==='evidence'?['justified','needs_change']:['accepted_as_is','justified','needs_change']).map(v=>`<option value="${v}" ${(draft.dispositions[f.code]?.disposition||'')===v?'selected':''}>${esc(v.replaceAll('_',' '))}</option>`).join('')}</select></div><div class="wide"><input data-dispo-note="${esc(f.code)}" maxlength="2000" placeholder="${f.kind==='evidence'?'Note (required): the evidence for this input, or what must change':'Note (required for justified / needs change)'}" value="${esc(draft.dispositions[f.code]?.note||'')}"></div></div></div>`).join('')}</div></div>`:'<p class="field-help wide">No open review flags on this record.</p>'}
         <div class="wide method-actions"><button type="button" class="button primary" id="review-submit">Record review</button><span id="review-error" class="field-help"></span></div>
       </div></div></div>`;
-    const actor=state.session&&state.session.user;if(actor){draft.reviewer_name=actor.display_name;draft.reviewer_role=actor.engineering_role||'other';}
+    const actor=state.session&&state.session.user;if(actor){draft.reviewer_name=actor.display_name;draft.reviewer_role=actor.engineering_role||'other';}ownerChanged('review');   // 0.99.67: baseline at creation, after the prefill
     $('#review-state').onchange=e=>{draft.state=e.target.value;};if($('#review-role'))$('#review-role').onchange=e=>{draft.reviewer_role=e.target.value;};
     if($('#review-name'))$('#review-name').oninput=e=>{draft.reviewer_name=e.target.value;};$('#review-notes').oninput=e=>{draft.notes=e.target.value;};
     host.querySelectorAll('[data-dispo]').forEach(el=>el.onchange=()=>{draft.dispositions[el.dataset.dispo]={...(draft.dispositions[el.dataset.dispo]||{}),disposition:el.value};});
@@ -1983,7 +1986,7 @@ async function refreshIssuanceBlock(){
     const list=rows.length?`<ul class="review-history" id="issuance-list">${rows.map(i=>`<li><b>${i.superseded_by?'SUPERSEDED':'ISSUED'} ${esc(i.id.slice(0,8).toUpperCase())}</b> · ${esc(i.conclusion_title)} · ${esc(i.issuer_name)} (${esc(i.issuer_role)}) · ${esc(String(i.created_at).slice(0,19).replace('T',' '))} UTC${i.firm_reference?` · ref ${esc(i.firm_reference)}`:''}${i.supersedes?`<br><small>supersedes ${esc(i.supersedes.slice(0,8).toUpperCase())}: ${esc(i.supersede_reason||'')}</small>`:''}<br><small>HTML SHA-256 ${esc(i.html_sha256.slice(0,16))}… ${i.pdf_sha256?`· PDF ${esc(i.pdf_sha256.slice(0,16))}…`:'· no PDF at issuance'}</small><br><a href="/api/issued/${encodeURIComponent(i.id)}/package.html" target="_blank" rel="noopener">Issued package ↗</a>${i.pdf_sha256?` · <a href="/api/issued/${encodeURIComponent(i.id)}/package.pdf" target="_blank" rel="noopener">PDF ↓</a>`:''}</li>`).join('')}</ul>`:'';
     const rend=r.rendition?`<p class="plain-note" id="issuance-rendition">${r.rendition.identical?'A re-render of the issued package today is byte-identical to the issued bytes (prints of the record are RENDITIONS of it).':'A re-render of the issued package today differs from the issued bytes (template, policy revision or data changed); the issued bytes are unchanged.'}</p>`:'';
     const draft=state.issuanceDraft&&state.issuanceDraft.id===id?state.issuanceDraft:freshIssuanceDraft(id);
-    state.issuanceDraft=draft;const current=r.current;const actor=state.session&&state.session.user;
+    state.issuanceDraft=draft;ownerChanged('issuance');const current=r.current;const actor=state.session&&state.session.user;
     const form=accepted?`<h3 class="section-title">${current?'Issue again (supersedes the current package)':'Issue the package'}</h3><div class="field-grid">
       <div><label for="issuance-conclusion">Engineer's conclusion</label><select id="issuance-conclusion">${(r.conclusions||[]).map(c=>`<option value="${esc(c.code)}" ${draft.conclusion===c.code?'selected':''}>${esc(c.title)}</option>`).join('')}</select></div>
       <div><label for="issuance-ref">Firm reference</label><input id="issuance-ref" maxlength="200" value="${esc(draft.firm_reference)}"></div>
@@ -2046,10 +2049,10 @@ async function refreshCommentsCard() {
         <div class="wide"><label for="comment-body">Comment</label><textarea id="comment-body" rows="3" maxlength="4000">${esc(draft.body||'')}</textarea></div>
         <div class="wide method-actions"><button type="button" class="button primary" id="comment-submit">Add comment</button><span id="comment-error" class="field-help"></span></div></div></div></div>`;
     $('#comment-step').onchange=e=>{draft.anchor_step=e.target.value;};$('#comment-label').oninput=e=>{draft.anchor_label=e.target.value;};
-    const cactor=state.session&&state.session.user;if(cactor){draft.author_name=cactor.display_name;draft.author_role=cactor.engineering_role||'other';}
+    const cactor=state.session&&state.session.user;if(cactor){draft.author_name=cactor.display_name;draft.author_role=cactor.engineering_role||'other';}ownerChanged('comment');   // 0.99.67 (Codex R-85): before Reply/Resolve can mutate it
     if($('#comment-name'))$('#comment-name').oninput=e=>{draft.author_name=e.target.value;};if($('#comment-role'))$('#comment-role').onchange=e=>{draft.author_role=e.target.value;};$('#comment-body').oninput=e=>{draft.body=e.target.value;};
     // 0.99.55 (Codex R-83): every explicit choice of a thread target (Reply, Resolve, cancel) counts, even one that re-selects the same thread.
-    const chooseTarget=(parent_id,resolves)=>{draft.parent_id=parent_id;draft.resolves=resolves;draft.targetTurn=(draft.targetTurn||0)+1;refreshCommentsCard();};
+    const chooseTarget=(parent_id,resolves)=>{draft.parent_id=parent_id;draft.resolves=resolves;draft.targetTurn=(draft.targetTurn||0)+1;refreshCommentsCard();queueBannerRefresh();};   // 0.99.67: a target command is an edit the notice must follow
     host.querySelectorAll('[data-reply]').forEach(b=>b.onclick=()=>chooseTarget(b.dataset.reply,null));
     host.querySelectorAll('[data-resolve]').forEach(b=>b.onclick=()=>chooseTarget(null,b.dataset.resolve));
     if($('#comment-cancel'))$('#comment-cancel').onclick=()=>chooseTarget(null,null);
@@ -2062,6 +2065,7 @@ async function refreshCommentsCard() {
         // the text was unchanged AND no Reply/Resolve/cancel was chosen since, so a reply typed while the save was pending stays a reply and
         // a target chosen again (even the same thread) is kept. Never another record's draft.
         if(draft.body===sent.body){draft.body='';if((draft.targetTurn||0)===sent.targetTurn){draft.parent_id=null;draft.resolves=null;}}
+        setOwnerBaseline('comment',{...draft,body:'',parent_id:null,resolves:null});                 // 0.99.67: what was added is clean; late edits stay listed
         status('Comment added');if(cardShows(host,type,id))refreshCommentsCard();}
       catch(e){const m=e.message||String(e);if(cardShows(host,type,id)&&$('#comment-error'))$('#comment-error').textContent=m;else status('Comment not saved: '+m);}
     };
@@ -3453,7 +3457,7 @@ function toughnessHelpers(){
     <p class="field-help">The design metal temperature rule is from API 650 practice, not from API 579; record its basis on the assessment.</p></div></div>`;
 }
 function bindToughnessHelpers(){
-  const h=state.toughnessHelper;if(!h||!$('#toughness-helpers'))return;
+  const h=state.toughnessHelper;if(!h||!$('#toughness-helpers'))return;ownerChanged('toughness');
   for(const [id,k] of [['#ss-cv','cv'],['#ss-tt','tt'],['#ss-t','t'],['#tdmt-local','tlocal']])if($(id))$(id).oninput=e=>{h[k]=e.target.value;};
   $('#ss-run').onclick=async()=>{try{h.result=await api('/api/charpy-subsize',{method:'POST',body:JSON.stringify({unit_system:state.inputs.unit_system,cv_ss:Number(h.cv),tt_ss:Number(h.tt),t_ss:Number(h.t)})});h.error='';}catch(e){h.result=null;h.error=e.message;}render();};
   $('#tdmt-apply').onclick=()=>{if(h.tlocal===''){return;}state.inputs.temperature=Number(h.tlocal)+(state.inputs.unit_system==='SI'?15/1.8:15);invalidate();status(`Assessment temperature set to ${fmt(state.inputs.temperature,4)} (T_local + ${state.inputs.unit_system==='SI'?'8.3 °C':'15 °F'})`);render();};
@@ -3852,7 +3856,7 @@ function parseProfilePoints(text){
   return text.split(/\n+/).map(l=>l.trim()).filter(l=>l&&!/^[#a-z]/i.test(l)).map(l=>l.split(/[\s,;\t]+/).filter(Boolean).slice(0,2).map(Number));
 }
 function bindPrimaryProfile(){
-  if($('#profile-open'))$('#profile-open').onclick=()=>{state.profileBuilder={method:'points',x_basis:'x_over_t',text:'',source:'',result:null,error:null};render();};
+  if($('#profile-open'))$('#profile-open').onclick=()=>{state.profileBuilder={method:'points',x_basis:'x_over_t',text:'',source:'',result:null,error:null};ownerChanged('profile');render();};
   const b=state.profileBuilder;if(!b)return;
   $('#profile-close').onclick=()=>{state.profileBuilder=null;render();};
   $('#profile-method').onchange=e=>{b.method=e.target.value;b.result=null;b.error=null;render();};

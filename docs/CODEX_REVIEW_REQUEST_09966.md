@@ -30,3 +30,7 @@ clean archive of the final commit (`0fe5584`: 1,235 run, no failures, 9 skipped;
 verification for this commit: Python 1,235 OK on SQLite (8 skipped) and on a disposable PostgreSQL (8 skipped), JavaScript 69, contracts
 passed, browser 280/280 at the first run (`.work/verification/ver132/`, untracked). No AWS resource, model, tag or release was created or
 changed.
+
+> **Answered** by [CODEX_REVIEW_09966.md](CODEX_REVIEW_09966.md): the reviewer-field and profile-choice cases repaired; R-85 narrowed to the comment
+> thread target (a Reply/Resolve chosen before the first notice taken as the clean baseline; no refresh on the target buttons), repaired in 0.99.67
+> ([CODEX_REVIEW_REQUEST_09967.md](CODEX_REVIEW_REQUEST_09967.md)); deployment on hold.
