@@ -6,7 +6,7 @@ against the immutable commit and report new findings as R-87 onward.
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.65 | recorded below | R-85: every edited control classified by what its edit changed (carried by the draft save, held by a staging owner's state, or held only by the control), never by its tab; profile builder, Charpy helper and first-order stress entries added to the staging owners; the library check compares with the form's defaults; the save button names the loss | [REVIEW_REPAIR_09965_INCREMENT.md](REVIEW_REPAIR_09965_INCREMENT.md) | `docs/evidence/review-repair-09965.json` |
+| 0.99.65 | `12e3e05` | R-85: every edited control classified by what its edit changed (carried by the draft save, held by a staging owner's state, or held only by the control), never by its tab; profile builder, Charpy helper and first-order stress entries added to the staging owners; the library check compares with the form's defaults; the save button names the loss | [REVIEW_REPAIR_09965_INCREMENT.md](REVIEW_REPAIR_09965_INCREMENT.md) | `docs/evidence/review-repair-09965.json` |
 
 Your three probes (`docs/evidence/codex-review-09964-20261101/staging-probes.spec.cjs`) are repeated in `tests/browser/repair-09965.spec.cjs`
 with inverted assertions, with the first-order stress helper you inspected statically and a clean-draft control.
@@ -26,5 +26,8 @@ Points that most need an independent eye:
    classification. Does any of these drop an entry that is still on the page and still unsaved?
 
 The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the strict suite is rerun on a
-clean archive of the final commit. Author's verification and the commit are recorded below once frozen. No AWS resource, model, tag or
-release was created or changed.
+clean archive of the final commit (`12e3e05`: 1,235 run, no failures, 9 skipped; the extra skip needs a `.git` directory). Author's
+verification for this commit: Python 1,235 OK on SQLite (8 skipped) and on a disposable PostgreSQL (8 skipped), JavaScript 69, contracts
+passed, browser 277/277 (`.work/verification/ver131/`, untracked; a first full run had one failure when the disk filled during the
+samples test, ENOSPC, kept as `browser-run-1-enospc.log`; the suite was rerun in full after the author's scratch extractions were removed).
+No AWS resource, model, tag or release was created or changed.
