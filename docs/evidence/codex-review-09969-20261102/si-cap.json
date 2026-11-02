@@ -1,0 +1,39 @@
+{
+  "line": "Upper-shelf toughness cap override (MPa√m)\n\nCap 110 MPa√m applies: the unknown-chemistry limit of 9F.4.2.1(e)(1). A higher cap needs qualifying chemistry or test evidence recorded below. Enter an override",
+  "default": {
+    "mode": "indexed_curve",
+    "curve": "KIC",
+    "reference_temperature": -17.77777777777778,
+    "assessment_temperature": 148.88888888888889,
+    "temperature_unit": "°C",
+    "source": "Synthetic reference",
+    "applicability_note": "Synthetic applicability",
+    "equation": "9F.45 (US); PTB-14:2023 pp. 9-17 and 9-85",
+    "uncapped_toughness": 9227.832854508577,
+    "upper_shelf_toughness": 109.88434941087547,
+    "cap_basis": "Unknown-chemistry default: 100 ksi√in, converted consistently to display units; supplied 2021 9F.4.2.1(e)(1), PDF 882 / printed 9F-12. Publication status unverified.",
+    "cap_applied": true,
+    "hydrogen": "no",
+    "hydrogen_rule": "No hydrogen embrittlement → KIC",
+    "toughness": 109.88434941087547,
+    "unit": "MPa√m"
+  },
+  "override": {
+    "mode": "indexed_curve",
+    "curve": "KIC",
+    "reference_temperature": -17.77777777777778,
+    "assessment_temperature": 148.88888888888889,
+    "temperature_unit": "°C",
+    "source": "Synthetic reference",
+    "applicability_note": "Synthetic applicability",
+    "equation": "9F.45 (US); PTB-14:2023 pp. 9-17 and 9-85",
+    "uncapped_toughness": 9227.832854508577,
+    "upper_shelf_toughness": 110,
+    "cap_basis": "User-supplied override; chemistry/test basis requires engineering review.",
+    "cap_applied": true,
+    "hydrogen": "no",
+    "hydrogen_rule": "No hydrogen embrittlement → KIC",
+    "toughness": 110,
+    "unit": "MPa√m"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "before": "38000",
+  "reference": "Independent library steel · Synthetic · revision 1 at 50 °F: yield 45,422 psi, tensile 73,441 psi.\nLibrary material Independent library steel (revision 1 · Synthetic) · Table 2E.7 group Medium Carbon Steel at 50.0 degF: yield ratio 1.0094, tensile ratio 1.0492; room-temperature basis: specification minimum (library) · source: Independent test, Synthetic fixture\nThe inputs match the library values; edit them freely — the record keeps both.\nFAD tensile strength matches",
+  "ambient": "38000",
+  "residual": "38000",
+  "note": "Entered: the specified minimum at ambient, in psi (the Assessment yield strength is 45422.44197873947).",
+  "ambientVisible": true,
+  "residualVisible": true,
+  "relinkButtons": 0,
+  "assessment": "45422.44197873947",
+  "material": {
+    "mode": "asme_viii",
+    "exemption_curve": "A",
+    "specified_yield": 38000,
+    "rate": "static",
+    "assessment_temperature": 50,
+    "temperature_unit": "°F",
+    "D": 114,
+    "C": 66,
+    "shift": 75,
+    "equation": "9F.3.5, Eq. 9F.43: K_IC = σmsys(√3 + (√3 − 27/σmsys)·tanh[(T − (D − 75.0))/C]), D = 114, C = 66 (9F.27/9F.28)",
+    "source": "Synthetic curve A",
+    "applicability_note": "Synthetic ferritic plate",
+    "toughness": 72228.3397902501,
+    "unit": "psi√in"
+  },
+  "profile": {
+    "mode": "annex_9d",
+    "coordinate": "x = 0 at the cracked surface (the inside surface of the cylinder templates; for an embedded crack the surface from which d1 is measured); σ(x) = Σ σi (x/t)^i",
+    "unit": "psi",
+    "source": "Synthetic weld",
+    "applicability_note": "As welded inside datum",
+    "equation": "9D.22 (supplied 2021 Annex 9D, PDF 822–826)",
+    "annex_9d": {
+      "weld": "longitudinal_seam",
+      "condition": "as_welded",
+      "yield_basis": "specified_minimum",
+      "yield_equation": "Eq. 9D.2: σys_r = σys + 10 ksi.",
+      "reference_surface": "inside",
+      "source_pdf_pages": [
+        822,
+        823,
+        824,
+        825,
+        826
+      ],
+      "direction": "perpendicular",
+      "shell": "cylinder",
+      "flaw_orientation": "longitudinal",
+      "equations": [
+        "9D.22"
+      ],
+      "clause": "9D.6.1",
+      "attenuation": 1,
+      "attenuation_note": "No distance recorded: full distribution used (no attenuation).",
+      "residual_yield_strength": 48000,
+      "weld_width": null,
+      "distance": null,
+      "length_unit": "in"
+    },
+    "coefficients": [
+      59040,
+      -444912,
+      846767.9999999999,
+      -415680,
+      0
+    ]
+  }
+}

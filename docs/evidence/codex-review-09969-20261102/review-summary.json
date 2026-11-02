@@ -1,0 +1,23 @@
+{
+  "application_commit": "502d092",
+  "review_request": "1343b6f",
+  "runtime_version": "0.99.69",
+  "old_countercheck": "08e9895 (0.99.68 archive)",
+  "results": {
+    "supplied": 10,
+    "independent": 4,
+    "old_countercheck": 1
+  },
+  "findings": [
+    {
+      "id": "R-87",
+      "priority": "P2",
+      "title": "Library application leaves live yield links inconsistent with displayed independence"
+    },
+    {
+      "id": "R-88",
+      "priority": "P3",
+      "title": "SI cap display differs from effective converted default"
+    }
+  ]
+}

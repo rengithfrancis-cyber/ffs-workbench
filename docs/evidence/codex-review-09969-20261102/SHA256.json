@@ -1,0 +1,18 @@
+{
+  "browser.log": "335e65af94fe2c29f785e1e271439815d8015a387a50d76cfd5d611e5d01cbc8",
+  "codex-independent-09969.spec.cjs": "99027c908ced81b290a02e6cff94d6d8ff54093cdd71d535b9ffed1848e043f6",
+  "si-cap.png": "65c69eeaea7e67274b32cb0a9687b5d08e2df29eb9f6a9f010ee0019d2e43b29",
+  "library-overwrite.json": "90c251b80eaaf4a452e1479c41a1e08409cf763b13a68029c143d5d7f0c3810e",
+  "playwright-results.json": "1fa18f7230fcd6b7f46668cc9660e08be8af24d5c3e6ac9eff888ce1171f1cd2",
+  "library-overwrite.png": "4b29b5f017dd7e8c1770d7093067ccfaf01a26fd9a29d941044ed001165f7b39",
+  "si-cap.json": "f8339721ab6f2a3edcda6f019763b7008d245fa5f746bea8c19f6913d311e02d",
+  "review-summary.json": "6d8b7a4eb37b24ca3519bad2bae11ae25bf1d4dce1d8f4b2d62ebe052f1a7d0b",
+  "library-stale.json": "52d45be2e70ddb1e39431ff277a842e1748f363f5741758caef8634cb0027fac",
+  "library-stale.png": "02032c1f618c3c54a8d2dfef554c05f0e04ab75c81a67cd8c076f0367e90070f",
+  "old-09968/browser.log": "6fc8543d345e0b5851f59050ab48c79ad76e4eaddd57b2a5bca827f8a553e657",
+  "old-09968/library-overwrite.json": "eb54500fb3d99b378333fe545f7174b0639a06a6f0476d13c3d857215f9d06de",
+  "old-09968/library-overwrite.png": "7c23414df4ae8454be0823a0af31ed4ddf362eb0dc9612f83bdcd1f80039a950",
+  "old-09968/library-stale.json": "52d45be2e70ddb1e39431ff277a842e1748f363f5741758caef8634cb0027fac",
+  "old-09968/countercheck.spec.cjs": "0292722310b4ff334dbae2405346349b56a8610b962234b530c65b8d7d6c50ad",
+  "old-09968/library-stale.png": "02032c1f618c3c54a8d2dfef554c05f0e04ab75c81a67cd8c076f0367e90070f"
+}

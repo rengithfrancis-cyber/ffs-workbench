@@ -1,0 +1,24 @@
+
+Running 14 tests using 1 worker
+
+  ✓   1 tests/browser/codex-independent-09969.spec.cjs:8:1 › library apply leaves linked consumers stale and subsequent typed yield overwrites them (3.5s)
+  ✓   2 tests/browser/codex-independent-09969.spec.cjs:19:1 › explicit independent yields survive library apply (2.2s)
+  ✓   3 tests/browser/codex-independent-09969.spec.cjs:20:1 › linked residual and ambient survive unit roundtrip and clearing stays blank (1.8s)
+  ✓   4 tests/browser/codex-independent-09969.spec.cjs:23:1 › SI displayed cap differs from exact default and entering displayed value changes run (1.9s)
+  ✓   5 tests/browser/feedback2-09969.spec.cjs:20:1 › F2-1: the 9F specified minimum yield is shown as the Assessment yield, not asked again; the override reveals the input and entering unlinks it (1.3s)
+  ✓   6 tests/browser/feedback2-09969.spec.cjs:38:1 › F2-1: the ASME VIII and Master Curve methods derive the same yield; a new method starts derived again (1.0s)
+  ✓   7 tests/browser/feedback2-09969.spec.cjs:48:1 › F2-1: the Annex 9D base-material yield is shown as the Assessment yield, with an override (1.2s)
+  ✓   8 tests/browser/feedback2-09969.spec.cjs:58:1 › F2-3c: the upper-shelf cap that applies is shown, not a blank field; the override reveals the input (1.4s)
+  ✓   9 tests/browser/feedback2-09969.spec.cjs:71:1 › F2-1: "Use the Assessment yield strength" relinks an entered σmsys; entering the same number keeps it independent (1.4s)
+  ✓  10 tests/browser/feedback2-09969.spec.cjs:85:1 › F2-1: the 9D yield link is explicit: entering the same number keeps it independent; "Use the Assessment yield strength" relinks (1.4s)
+  ✓  11 tests/browser/feedback2-09969.spec.cjs:99:1 › F2-3c: "Use the default cap" is distinct from clearing the override (1.3s)
+  ✓  12 tests/browser/feedback2-09969.spec.cjs:111:1 › F2-1 (Codex audit): Basis & revisions refers to the designation entered on the Assessment tab instead of asking for it again (2.6s)
+  ✓  13 tests/browser/feedback2-09969.spec.cjs:125:1 › F2-1 (Codex audit): an assessment yield, an entered ambient minimum and an entered 9D base yield stay distinct through save and reopen (3.4s)
+  ✓  14 tests/browser/feedback2-09969.spec.cjs:152:1 › F2-1: the Assessment tab says which Material & stress values follow its yield strength (1.1s)
+
+  14 passed (26.4s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

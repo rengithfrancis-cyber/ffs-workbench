@@ -1,0 +1,11 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/browser/codex-069-library-countercheck.spec.cjs:8:1 › library apply leaves linked consumers stale and subsequent typed yield overwrites them (2.9s)
+
+  1 passed (3.4s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m
