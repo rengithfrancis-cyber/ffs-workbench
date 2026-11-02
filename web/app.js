@@ -26,7 +26,7 @@ const clone = (v) => structuredClone(v);
 // 0.99.59 (EDR-H96): the version this page was built with. The release bump changes it with APP_VERSION (tests/test_frontend_version.py
 // holds them equal). Every server reply carries X-FFS-Version; a different value means the workbench was updated while this page was
 // open, and the page says so and offers a reload instead of showing the server's version as its own.
-const FRONTEND_VERSION='0.99.64';
+const FRONTEND_VERSION='0.99.65';
 const state = {session:{mode:'open',user:null}, audit:null, users:null, policy:null, policyChecks:null, policyDraft:null, materialReference:null, library:null, libraryDraft:null, loadCases:null, solutionGuide:null, solutionSelection:null, level3:null, tearing:null, level3Studies:null, catalog:null, example:null, inputs:null, result:null, tab:'assessment', generation:0, busy:false, mode:'home', workspace:{}, dev:null, devTab:'overview', showArchived:false, allProjects:[],
   projects:[], drafts:[], runs:[], draft:null, title:'', basis:{}, revisions:[], dirty:false, snapshot:null, selectedRuns:[], comparison:null, coefficients:{mode:'example'}, fad:null, fadCurve:null, teeJunction:null, lookup:null, pressureReference:'automatic', pressureSif:'example_g0', crackLength:'finite', crackType:'surface', circumferential:null, sphere:null, plate:null, embedded:null, nozzle:null, bar:null, ring:null, fillet:null, remainingLife:null, lbbOptions:null, characterization:null, characterizationPreview:null, material:{mode:'supplied'}, profiles:{residual:{mode:'uniform'},secondary:{mode:'none'}}, applicability:{declarations:{},reviews:{}}, screening:null,
   study:null, studyResult:null, studyGeneration:0, studyBusy:false, studyError:null, studyStale:false, studyCase:null, studyVariable:'pressure', studyPlotOptions:{axis:'case',unitSystem:'US',caseId:null},
@@ -90,37 +90,122 @@ function unsavedWork(){
   if(state.pending)items.push({what:'the unsaved new assessment',fate:'kept in this browser and offered again after the reload',kept:true});
   if(state.draft&&state.dirty)items.push({what:'unsaved edits to the saved draft',fate:'saved as a revision first by “Save the draft and reload”; lost by “Reload now”',save:true});
   if(state.study&&!studySavedCurrent())items.push({what:'the working study',fate:'lost on reload unless it is saved first'});
-  if(state.commentDraft&&(state.commentDraft.body||'').trim())items.push({what:'a comment being written',fate:'lost on reload unless it is added first'});
+  const cd=state.commentDraft;
+  if(cd&&((cd.body||'').trim()||(cd.anchor_label||'').trim()||String(cd.anchor_step||'').trim()))items.push({what:'a comment being written',fate:'lost on reload unless it is added first'});
   const rd=state.reviewDraft;
   if(rd&&((rd.notes||'').trim()||Object.values(rd.dispositions||{}).some(d=>d&&(d.disposition||d.note))))items.push({what:'a review event being entered',fate:'lost on reload unless it is recorded first'});
   const idr=state.issuanceDraft;
-  if(idr&&((idr.conclusion_text||'').trim()||(idr.firm_reference||'').trim()||(idr.supersede_reason||'').trim()))items.push({what:'an issuance being entered',fate:'lost on reload unless it is issued first'});
+  if(idr&&((idr.conclusion_text||'').trim()||(idr.firm_reference||'').trim()||(idr.supersede_reason||'').trim()||(idr.issuer_name||'').trim()))items.push({what:'an issuance being entered',fate:'lost on reload unless it is issued first'});
   if(typeof document!=='undefined')document.querySelectorAll('dialog[open]').forEach(d=>{if(!['about-dialog','confirm-dialog','signin-dialog'].includes(d.id))items.push({what:dialogLabel(d),fate:'closed and its entries lost on reload'});});
-  items.push(...unappliedHelpers());                                                                // 0.99.64 (R-85): staged, unapplied helper work
-  const toolTabs=changedToolForms(),toolSurfaces=new Set(toolTabs.map(t=>`the ${toolLabel(t)} tab`));
-  for(const tab of toolTabs)items.push({what:`inputs changed or selected in the ${toolLabel(tab)} calculator`,fate:'not kept across a reload (a saved tool run is kept on the server)'});
-  const named=new Set(items.map(i=>i.what));
-  const helperNamed=items.some(i=>/not yet applied|not yet grouped|policy edits|library entry/.test(i.what));
-  for(const [where,t] of Object.entries(state.touched||{})){
-    if(named.has(where)||toolSurfaces.has(where))continue;                                          // an open dialog or a calculator already listed
-    if(/ tab$/.test(where)&&(state.pending||(state.draft&&state.dirty))){                           // assessment fields are covered above…
-      if(t.helper&&!helperNamed)items.push({what:`helper entries typed in ${where} and not yet applied`,fate:'not part of the draft; lost on reload unless applied first'});
-      continue;                                                                                     // …a whole tab is never assumed covered (0.99.64)
-    }
-    if(where==='the verification pages'&&helperNamed)continue;
-    items.push({what:`inputs typed or selected in ${where}`,fate:'not on the server unless you saved them; lost on reload'});
-  }
+  items.push(...stagedByState());                                                                   // 0.99.64/0.99.65 (R-85): staged helper work, by its owner's state
+  for(const tab of changedToolForms())items.push({what:`inputs changed or selected in the ${toolLabel(tab)} calculator`,fate:'not kept across a reload (a saved tool run is kept on the server)'});
+  items.push(...editLedgerItems(items));                                                            // 0.99.65 (R-85): every other edited control, by what its edit changed
   return items;
+}
+// 0.99.65 (Codex R-85, fourth repair): a touched tab is never taken as covered by a dirty draft or a kept new assessment. Each edited
+// control is recorded (recordEdit) with its owner (ownerOf: a staging helper, a card, a calculator, a dialog, or the assessment itself)
+// and, once its handlers have run (settleEdits), with what the edit changed: the content a draft save or the kept assessment carries
+// ("carried"), the owner's staging state ("staged": that state decides what the notice says), or nothing in state ("dom": the entry
+// lives only in the control and is listed while the control still holds it). Nothing is inferred from the tab the control sits in.
+function libraryDefaults(){
+  return {material:{name:'',specification:'',product_form:'',material_group:'',material_class:'unknown',unit_system:'US',yield_rt:'',tensile_rt:'',modulus:'',modulus_note:'',provenance:{source:'',edition:'',reference:'',note:''},notes:''},
+    procedure:{name:'',process:'SMAW',heat_input_bound:'average',arc_current:'',arc_voltage:'',travel_speed:'',unit_system:'US',pwht:false,pwht_note:'',weld_yield_strength:'',weld_yield_basis:'',provenance:{source:'',edition:'',reference:'',note:''},notes:''}};
+}
+// The staging owners the draft never saves: what the notice says, the fate, whether the owner's state holds staged work, and the owner's
+// state snapshot used to classify an edit. Owners without `what` (study, comment, review, issuance) are listed by unsavedWork itself.
+const STAGED={
+  characterization:{what:'measured-flaw entries (9.3.6) not yet applied to a and c',fate:'not part of the draft; lost on reload unless applied first',
+    staged:()=>{const d=state.characterizationDraft;return !!d&&JSON.stringify(d)!==JSON.stringify(state.characterization||characterizationDefaults());},snapshot:()=>JSON.stringify(state.characterizationDraft||null)},
+  flaws:{what:'multiple-flaw rows (9.3.6.5) not yet grouped and used',fate:'not part of the draft; lost on reload unless grouped and applied first',
+    staged:()=>{const rows=state.multipleFlaws||[],g=(state.characterization&&state.characterization.flaw_group&&state.characterization.flaw_group.flaws)||[];return !!rows.length&&JSON.stringify(rows)!==JSON.stringify(g);},snapshot:()=>JSON.stringify(state.multipleFlaws||null)},
+  profile:{what:'primary-stress profile points and source (9B.2.2.3) not yet applied to σ0–σ4',fate:'not part of the draft; lost on reload unless fitted and applied first',
+    staged:()=>{const b=state.profileBuilder;return !!b&&!!((b.text||'').trim()||(b.source||'').trim()||b.result);},snapshot:()=>{const b=state.profileBuilder;return b?JSON.stringify([b.method,b.x_basis,b.text,b.source]):'';}},
+  toughness:{what:'Charpy and temperature helper entries (9F.1–9F.4, T_local) not in the assessment',fate:'not part of the draft; lost on reload — note the converted values or set the temperature first',
+    staged:()=>{const h=state.toughnessHelper;return !!h&&[h.cv,h.tt,h.t,h.tlocal].some(v=>String(v??'').trim()!=='');},snapshot:()=>{const h=state.toughnessHelper;return h?JSON.stringify([h.cv,h.tt,h.t,h.tlocal]):'';}},
+  linear:{what:'first-order stress entries (σ0, σ1) not yet used',fate:'not part of the inputs; lost on reload unless “Use σ0 + σ1·x/t” is clicked first',staged:()=>false,snapshot:()=>null},   // held by the controls only
+  policy:{what:'policy edits not yet saved as a revision',fate:'lost on reload unless saved first',
+    staged:()=>{const pd=state.policyDraft,pp=state.policy&&state.policy.policy;return !!pd&&(!pp||JSON.stringify(pd)!==JSON.stringify({...pp,required_basis_fields:[...(pp.required_basis_fields||[])],procedure_steps:pp.procedure_steps||[]}));},snapshot:()=>JSON.stringify(state.policyDraft||null)},
+  library:{what:'a reference-library entry being entered',fate:'lost on reload unless added first',
+    staged:()=>!!state.libraryDraft&&JSON.stringify(state.libraryDraft)!==JSON.stringify(libraryDefaults()),snapshot:()=>JSON.stringify(state.libraryDraft||null)},   // 0.99.65: an untouched form equals the defaults
+  study:{snapshot:()=>JSON.stringify(state.study||null)},comment:{snapshot:()=>JSON.stringify(state.commentDraft||null)},review:{snapshot:()=>JSON.stringify(state.reviewDraft||null)},issuance:{snapshot:()=>JSON.stringify(state.issuanceDraft||null)},
+};
+function stagedByState(){return Object.values(STAGED).filter(s=>s.staged&&s.staged()).map(s=>({what:s.what,fate:s.fate}));}
+function ownerOf(el){
+  const d=el.closest('dialog');if(d)return 'dialog:'+dialogLabel(d);
+  if(el.matches('[data-linear]'))return 'linear';
+  if(el.closest('#multiple-flaws'))return 'flaws';
+  if(el.matches('[data-char]')||el.closest('#characterization-details'))return 'characterization';
+  if(el.closest('#profile-builder'))return 'profile';
+  if(el.closest('#toughness-helpers'))return 'toughness';
+  if(el.closest('#issuance-block'))return 'issuance';if(el.closest('#comments-card'))return 'comment';if(el.closest('#review-card'))return 'review';
+  if(el.closest('#dev-materials, #dev-procedures'))return 'library';if(el.closest('#dev-policy'))return 'policy';
+  if(el.closest('#view'))return TOOL_TABS.includes(state.tab)?'tool:'+state.tab:state.tab==='studies'?'study':'assessment';
+  return el.closest('#development')?'development':el.closest('#home')?'home':'page';
+}
+// What a draft save (draftContent) or the kept new assessment (savePending) carries. null: not computable now, so nothing is inferred.
+function persistedSnapshot(){if(!state.example)return '';try{return JSON.stringify([state.title,state.basis,requestPayload()]);}catch(e){return null;}}
+function ownerSnapshot(owner){try{if(owner.startsWith('tool:')){const key=Object.keys(TOOL_FORMS).find(k=>TOOL_FORMS[k]===owner.slice(5));return key&&state[key]?JSON.stringify(state[key]):'';}const s=STAGED[owner];return s&&s.snapshot?s.snapshot():null;}catch(e){return null;}}
+const cssEsc=s=>typeof CSS!=='undefined'&&CSS.escape?CSS.escape(s):String(s).replace(/[^a-zA-Z0-9_-]/g,c=>'\\'+c);
+function controlRef(el){
+  if(el.id)return {sel:'#'+cssEsc(el.id)};
+  const ds=Object.entries(el.dataset||{});
+  if(ds.length)return {sel:el.tagName.toLowerCase()+ds.map(([k,v])=>`[data-${k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase())}="${String(v).replace(/["\\]/g,'\\$&')}"]`).join('')};
+  if(el.name)return {sel:`${el.tagName.toLowerCase()}[name="${String(el.name).replace(/["\\]/g,'\\$&')}"]`};
+  const root=el.parentElement&&el.parentElement.closest('[id]');
+  return {root:root?'#'+cssEsc(root.id):'',index:Array.prototype.indexOf.call((root||document).querySelectorAll('input, textarea, select'),el)};
+}
+function findControl(ref){try{if(ref.sel)return document.querySelector(ref.sel);const root=ref.root?document.querySelector(ref.root):document;return root?root.querySelectorAll('input, textarea, select')[ref.index]||null:null;}catch(e){return null;}}
+const controlKey=ref=>ref.sel||`${ref.root}@${ref.index}`;
+const controlValue=el=>el.type==='checkbox'||el.type==='radio'?String(!!el.checked):String(el.value);
+let pendingEdits=[];
+function recordEdit(el){
+  const owner=ownerOf(el),ref=controlRef(el);
+  const key=controlKey(ref),prev=(state.edits||(state.edits={}))[key];
+  const rec={owner,surface:editSurface(el),ref,value:controlValue(el),kind:'dom',settled:false,generation:state.editGeneration,at:new Date().toISOString()};
+  state.edits[key]=rec;
+  pendingEdits.push({rec,key,prev,before:persistedSnapshot(),ownerBefore:ownerSnapshot(owner),epoch:state.navigationEpoch||0});
+  setTimeout(settleEdits,0);                                                                        // after the control's own handlers have run
+}
+function settleEdits(){
+  if(!pendingEdits.length)return;const batch=pendingEdits;pendingEdits=[];
+  const after=persistedSnapshot();
+  for(const {rec,key,prev,before,ownerBefore,epoch} of batch){
+    let kind=before!==null&&after!==null&&after!==before?'carried':ownerBefore!==null&&ownerSnapshot(rec.owner)!==ownerBefore?'staged':'dom';
+    if(kind==='dom'&&prev&&prev.settled&&prev.value===rec.value&&prev.kind!=='dom')kind=prev.kind;    // a change event after the input that carried it
+    rec.kind=kind;rec.settled=true;
+    if(kind==='dom'&&(state.navigationEpoch||0)!==epoch&&state.edits[key]===rec)delete state.edits[key];   // the view was rebuilt meanwhile: see dropRenderedEntries
+  }
+}
+// A render rebuilds the view from state: an entry held only by a control is gone unless its owner's state now holds it (then it is
+// staged or carried and listed by state). Dialogs are not rebuilt by render().
+function dropRenderedEntries(){for(const [k,r] of Object.entries(state.edits||{}))if(r.kind==='dom'&&r.settled&&!r.owner.startsWith('dialog:'))delete state.edits[k];}
+function editLedgerItems(items){
+  if(typeof document==='undefined'||!state.edits)return [];
+  settleEdits();
+  const named=new Set(items.map(i=>i.what)),out=[],push=(what,fate)=>{if(!named.has(what)){named.add(what);out.push({what,fate});}};
+  const covered=!!state.pending||!!(state.draft&&state.dirty),persistedAt=state.persistedAt||0,tools=new Set(changedToolForms());
+  for(const [key,r] of Object.entries(state.edits)){
+    if(r.kind==='carried'){if(r.generation<=persistedAt)delete state.edits[key];else if(!covered)push(`inputs typed or selected in ${r.surface}`,'not on the server unless you saved them; lost on reload');continue;}
+    if(r.kind==='staged')continue;                                                                  // the owner's state decides: listed above when staged
+    const el=findControl(r.ref);
+    if(!el||controlValue(el)!==r.value){delete state.edits[key];continue;}                         // the entry is no longer on the page
+    if(r.owner.startsWith('dialog:'))continue;                                                      // the open dialog is listed above
+    const spec=STAGED[r.owner];
+    if(spec&&spec.what)push(spec.what,spec.fate);
+    else if(r.owner.startsWith('tool:')){if(!tools.has(r.owner.slice(5)))push(`inputs typed in ${r.surface} and not yet taken up by the calculator`,'not kept across a reload');}
+    else push(`entries typed or selected in ${r.surface} that no save carries`,'lost on reload');
+  }
+  return out;
 }
 function renderUpdateBanner(){
   const host=$('#update-banner');if(!host)return;
   if(!state.staleFrontend||state.staleFrontendDismissed){host.hidden=true;host.innerHTML='';return;}
-  const items=unsavedWork(),canSave=items.some(i=>i.save);
+  const items=unsavedWork(),canSave=items.some(i=>i.save),lossy=items.some(i=>!i.save&&!i.kept);   // 0.99.65: the button says what it does not save
   const list=items.length?`<small>Unsaved on this page:</small><ul class="update-unsaved">${items.map(i=>`<li>${esc(i.what)} <span class="muted">· ${esc(i.fate)}</span></li>`).join('')}</ul>`
-    :'<small>No unsaved work was found on this page (a new assessment, draft edits, the working study, a comment, review or issuance being written, open dialogs and typed fields are checked).</small>';
+    :'<small>No unsaved work was found on this page (a new assessment, draft edits, the working study, a comment, review or issuance being written, open dialogs, helper entries not yet applied and every edited field are checked).</small>';
   host.innerHTML=`<b>The workbench was updated to ${esc(state.staleFrontend.server)} while this page was open.</b> This page is still running ${esc(FRONTEND_VERSION)}; reload it to use the new version.
     ${list}
-    <div class="method-actions"><button type="button" class="button primary" id="update-reload">Reload now</button>${canSave?'<button type="button" class="button" id="update-save-reload">Save the draft and reload</button>':''}<button type="button" class="link-button" id="update-later">Later</button></div>`;
+    <div class="method-actions"><button type="button" class="button primary" id="update-reload">Reload now</button>${canSave?`<button type="button" class="button" id="update-save-reload">Save the draft and reload${lossy?' (the other listed work is lost)':''}</button>`:''}<button type="button" class="link-button" id="update-later">Later</button></div>`;
   host.hidden=false;
   $('#update-reload').onclick=()=>{if(state.pending)savePending();location.reload();};
   if($('#update-save-reload'))$('#update-save-reload').onclick=async()=>{
@@ -157,12 +242,10 @@ if(typeof document!=='undefined'&&typeof document.addEventListener==='function')
   for(const kind of ['input','change'])document.addEventListener(kind,e=>{
     const el=e.target;if(!el||!el.matches||!el.matches('input, textarea, select')||el.closest('#update-banner'))return;
     state.editGeneration=(state.editGeneration||0)+1;
-    const helper=!!(el.matches('[data-char]')||el.closest('#multiple-flaws')||el.closest('#characterization-details'));   // 0.99.64: a staged helper, not an assessment field
-    const key=editSurface(el),prev=(state.touched||(state.touched={}))[key];
-    state.touched[key]={generation:state.editGeneration,at:new Date().toISOString(),helper:helper||!!(prev&&prev.helper)};
+    recordEdit(el);                                                                                 // 0.99.65 (R-85): classified once its handlers have run
     queueBannerRefresh();
   },true);
-  document.addEventListener('close',e=>{if(e.target&&e.target.tagName==='DIALOG'&&state.touched){delete state.touched[dialogLabel(e.target)];queueBannerRefresh();}},true);
+  document.addEventListener('close',e=>{if(e.target&&e.target.tagName==='DIALOG'&&state.edits){const owner='dialog:'+dialogLabel(e.target);for(const [k,r] of Object.entries(state.edits))if(r.owner===owner)delete state.edits[k];queueBannerRefresh();}},true);
 }
 if(typeof document!=='undefined'&&typeof document.addEventListener==='function')document.addEventListener('visibilitychange',()=>{   // the unit harness stubs document
   if(document.visibilityState!=='visible'||state.staleFrontend)return;
@@ -351,7 +434,7 @@ async function selectExample(id) {
   state.generation++;state.toolSession=null;
   state.example=exampleById(id);
   state.inputs=clone(state.example.inputs);state.result=null;state.draft=null;state.snapshot=null;state.pending=null;state.routeTitle=null;state.solutionRouteKey=null;detachSample();state.journeyStep=null;
-  state.basis={};state.title=state.example.name;state.dirty=false;state.revisions=[];
+  state.basis={};state.title=state.example.name;state.dirty=false;state.persistedAt=state.editGeneration||0;state.revisions=[];
   clearRouteState();
   state.tab='assessment';state.mode='workspace';clearError();renderNav();renderWorkspaceNav();render();
   await run();
@@ -448,21 +531,8 @@ function characterizationDefaults(){return {measured_length:null,length_method:'
 function characterizationDraft() {
   return state.characterizationDraft??=clone(state.characterization)||characterizationDefaults();
 }
-// 0.99.64 (Codex R-85): helper entries that are staged but not applied are not part of the assessment the draft saves: the 9.3.6
-// measured-flaw derivation until Apply, the multiple-flaw rows until they are grouped and used, and, on the verification pages, policy
-// edits and a library entry until saved. The update notice lists each with its real fate.
-function unappliedHelpers(){
-  const items=[];
-  const d=state.characterizationDraft,applied=state.characterization;
-  if(d&&JSON.stringify(d)!==JSON.stringify(applied||characterizationDefaults()))items.push({what:'measured-flaw entries (9.3.6) not yet applied to a and c',fate:'not part of the draft; lost on reload unless applied first'});
-  const rows=state.multipleFlaws||[],grouped=(applied&&applied.flaw_group&&applied.flaw_group.flaws)||[];
-  if(rows.length&&JSON.stringify(rows)!==JSON.stringify(grouped))items.push({what:'multiple-flaw rows (9.3.6.5) not yet grouped and used',fate:'not part of the draft; lost on reload unless grouped and applied first'});
-  const pd=state.policyDraft,pp=state.policy&&state.policy.policy;
-  if(pd&&(!pp||JSON.stringify(pd)!==JSON.stringify({...pp,required_basis_fields:[...(pp.required_basis_fields||[])],procedure_steps:pp.procedure_steps||[]})))items.push({what:'policy edits not yet saved as a revision',fate:'lost on reload unless saved first'});
-  const ld=state.libraryDraft;
-  if(ld&&JSON.stringify(ld).replace(/"[a-z_]+":("[^"]*"|null|\[\]|\{\})/g,'').includes('"'))items.push({what:'a reference-library entry being entered',fate:'lost on reload unless added first'});
-  return items;
-}
+// 0.99.64 (Codex R-85): helper entries that are staged but not applied are not part of the assessment the draft saves; since 0.99.65 the
+// staging owners and what the notice says of each are declared in STAGED (beside unsavedWork), with the edit ledger for typed entries.
 function characterizationView() {
   if(outsideReproduction())return '';
   const d=characterizationDraft(),u=unitLabels(state.inputs.unit_system),p=state.characterizationPreview,c=state.characterization;
@@ -1289,6 +1359,7 @@ function loadFigure(id,delay=0){
 const loadFlawFigure=(delay=0)=>loadFigure('flaw-figure',delay);
 function render() {
   state.navigationEpoch=(state.navigationEpoch||0)+1;                   // 0.99.62 (Codex R-86): a monotonic epoch; leaving and returning is still a move
+  dropRenderedEntries();                                                // 0.99.65 (R-85): entries held only by controls do not survive the rebuild
   queueBannerRefresh();                                                 // 0.99.61: the notice follows navigation
   queueMicrotask(()=>{noteToolBaselines();if(typeof document!=='undefined'){if($('#review-card'))refreshReviewCard();if($('#comments-card'))refreshCommentsCard();if($('#library-card'))bindLibraryCard();if($('#toughness-helpers'))bindToughnessHelpers();if(document.querySelector('[data-linear-apply]'))bindLinearHelpers();if($('#load-cases-card'))bindLoadCases();if($('#limiting-flaw-card'))bindLimitingFlaw();if($('#annex-9i-card'))bindAnnex9i();if($('#solution-guide-card'))bindSolutionGuide();if(state.mode==='workspace'&&state.example){applyRelevanceDom();refreshRelevance();refreshInputCheck();}if($('#input-check'))bindInputCheck();if($('#journey'))bindJourney();if($('#sample-panel'))bindSamplePanel();if($('#next-steps'))bindNextSteps();if(state.scrollToResult&&$('#current-fad')){state.scrollToResult=false;$('#current-fad').scrollIntoView({block:'start'});}if($('#level3-card'))bindLevel3();if(document.querySelector('[data-lever]'))bindLevers();if(document.querySelector('[data-wps-apply]'))bindWpsApply();}});
   setMode(state.mode);
@@ -1656,8 +1727,7 @@ function bindPolicyActions(){
 }
 function materialsView(){
   const L=state.library;if(!L){loadLibrary();return '<div class="card empty-result">Loading the materials library…</div>';}
-  const d=state.libraryDraft||(state.libraryDraft={material:{name:'',specification:'',product_form:'',material_group:'',material_class:'unknown',unit_system:'US',yield_rt:'',tensile_rt:'',modulus:'',modulus_note:'',provenance:{source:'',edition:'',reference:'',note:''},notes:''},
-    procedure:{name:'',process:'SMAW',heat_input_bound:'average',arc_current:'',arc_voltage:'',travel_speed:'',unit_system:'US',pwht:false,pwht_note:'',weld_yield_strength:'',weld_yield_basis:'',provenance:{source:'',edition:'',reference:'',note:''},notes:''}});
+  const d=state.libraryDraft||(state.libraryDraft=libraryDefaults());                                // 0.99.65: the same defaults the update notice compares with
   const groups=(L.groups&&L.groups.groups)||[];const m=d.material,w=d.procedure;
   const inp=(id,label,value,attrs='')=>`<div><label for="${id}">${esc(label)}</label><input id="${id}" value="${esc(value??'')}" ${attrs}></div>`;
   const matRows=(L.materials||[]).map(x=>`<tr><td><b>${esc(x.name)}</b><br><small>${esc(x.specification||'')}${x.product_form?' · '+esc(x.product_form):''}</small></td><td>${x.material_group?esc((groups.find(g=>g.key===x.material_group)||{}).material||x.material_group):'<span class="muted">specification minimums only</span>'}<br><small>Figure 9.19 class: ${esc(x.material_class)}</small></td><td>${x.yield_rt?fmt(x.yield_rt,0):'—'} / ${x.tensile_rt?fmt(x.tensile_rt,0):'—'} ${esc(x.unit_system==='US'?'psi':'MPa')}${x.modulus?`<br><small>E ${fmt(x.modulus,0)}</small>`:''}</td><td><small>${esc(x.provenance.source)}${x.provenance.edition?' '+esc(x.provenance.edition):''}${x.provenance.reference?' · '+esc(x.provenance.reference):''}</small></td><td>rev ${x.revision}<br><small>${esc(x.created_by||'')}</small></td><td><button type="button" class="link-button" data-retire-material="${esc(x.id)}">Retire</button></td></tr>`).join('');
@@ -1754,7 +1824,7 @@ function applyDraft(draft,revisions) {
   state.generation++;state.toolSession=null;state.draft=draft;state.pending=null;state.solutionRouteKey=null;state.routeTitle=null;state.title=draft.title;state.basis=clone(draft.basis);
   detachSample();state.journeyStep=null;   // 0.99.43 (Codex C1): a sample's guidance never follows into another draft
   state.inputs=clone(draft.calculation.inputs);state.example=exampleById(draft.calculation.example_id);
-  state.result=null;state.snapshot=null;state.dirty=false;state.revisions=revisions;state.tab='assessment';state.studyCase=null;state.mode='workspace';
+  state.result=null;state.snapshot=null;state.dirty=false;state.persistedAt=state.editGeneration||0;state.revisions=revisions;state.tab='assessment';state.studyCase=null;state.mode='workspace';
   loadOptions(draft.calculation);
   renderNav();renderWorkspaceNav();render();
 }
@@ -1774,7 +1844,7 @@ async function saveDraft() {
   if(!state.draft||state.draft.id!==id){await refreshWorkspace();status(`Draft revision ${draft.revision} saved; another record is open now`);return draft;}
   const edited=(state.editGeneration||0)!==generation;
   state.draft=draft;state.revisions=[draft,...state.revisions];
-  if(!edited){state.title=draft.title;state.basis=clone(draft.basis);state.dirty=false;}
+  if(!edited){state.title=draft.title;state.basis=clone(draft.basis);state.dirty=false;state.persistedAt=state.editGeneration||0;}
   await refreshWorkspace();updateHeader();
   status(edited?`Draft revision ${draft.revision} saved; the edits made during the save are kept here and not yet saved`:`Draft revision ${draft.revision} saved`);
   return draft;
@@ -2047,7 +2117,7 @@ async function openSnapshot(id) {
   await perform(async()=>{
     const record=await api(`/api/assessments/${id}`);
     state.generation++;state.toolSession=null;state.example=exampleById(record.request.example_id);
-    state.inputs=clone(record.request.inputs);state.result=record.result;state.snapshot=record;state.draft=null;state.dirty=false;detachSample();state.journeyStep=null;   // 0.99.43 (C1)
+    state.inputs=clone(record.request.inputs);state.result=record.result;state.snapshot=record;state.draft=null;state.dirty=false;state.persistedAt=state.editGeneration||0;detachSample();state.journeyStep=null;   // 0.99.43 (C1)
     state.title=record.name;state.basis=clone(record.context?.basis||{});state.revisions=[];state.tab='assessment';state.studyCase=null;
     loadOptions(record.request);captureLookup();state.mode='workspace';
     renderNav();renderWorkspaceNav();render();status(`Saved run · ${record.name} · ${new Date(record.created_at).toLocaleString()}`);
@@ -2245,7 +2315,7 @@ async function openTool(tab){
   state.generation++;state.example=exampleById('new-pressure');
   state.inputs={unit_system:'US',inside_radius:null,thickness:null,depth:null,half_length:null,pressure:null,primary_stress:[0,0,0,0,0],residual_stress:null,yield_strength:null,toughness:null,temperature:null};
   state.result=null;state.draft=null;state.snapshot=null;state.pending=null;state.routeTitle=null;state.solutionRouteKey=null;detachSample();state.journeyStep=null;
-  state.basis={};state.title='Calculator tools';state.dirty=false;state.revisions=[];
+  state.basis={};state.title='Calculator tools';state.dirty=false;state.persistedAt=state.editGeneration||0;state.revisions=[];
   clearRouteState();state.coefficients={mode:'table_9b'};state.hole=null;state.arbitrary=null;state.teeJunction=null;state.fadCurve=null;
   for(const k of TOOL_STATE)state[k]=null;state.multipleFlaws=null;state.multipleFlawResult=null;state.toolPreviews={};state.toolSession='blank';state.toolBaselines={};
   state.tab=tab;state.mode='workspace';clearError();renderNav();renderWorkspaceNav();render();
@@ -2398,7 +2468,7 @@ async function startNewAssessment(){
   state.generation++;state.toolSession=null;
   state.example=exampleById(familyFor(c,s.decl));
   state.inputs={unit_system:s.units,inside_radius:null,thickness:null,depth:null,half_length:null,pressure:null,primary_stress:[0,0,0,0,0],residual_stress:null,yield_strength:null,toughness:null,temperature:null};
-  state.result=null;state.draft=null;state.snapshot=null;state.revisions=[];state.dirty=false;state.studyCase=null;
+  state.result=null;state.draft=null;state.snapshot=null;state.revisions=[];state.dirty=false;state.persistedAt=state.editGeneration||0;state.studyCase=null;
   state.title=s.title.trim();state.basis={author:state.session?.user?.display_name||''};
   state.coefficients={mode:'table_9b'};state.fad={...defaultFad(),base_constraint:'plane_strain',interaction_mode:'table_9_3'};state.lookup=null;
   state.materialReference=null;state.loadCases=null;state.limitingFlaw=null;state.annex9i=null;state.methodC=null;state.level3=null;state.tearing=null;state.pressureReference='automatic';state.pressureSif=state.example?.surface==='outside'?'equation_9b_187':'example_g0';   // the outside family takes the full Eq. 9B.188
@@ -2426,7 +2496,7 @@ async function createPendingDraft(){
   state.inputCheck=check;
   if(!check.complete){state.tab='assessment';render();throw new Error(`Enter the ${check.items.length} missing input${check.items.length===1?'':'s'} listed at the top of Assessment, then run again.`);}
   const draft=await api('/api/drafts',{method:'POST',body:JSON.stringify({...draftContent(),project_id:state.pending.project_id})});
-  state.draft=draft;state.pending=null;clearPending();state.revisions=[draft];state.dirty=false;state.title=draft.title;
+  state.draft=draft;state.pending=null;clearPending();state.revisions=[draft];state.dirty=false;state.persistedAt=state.editGeneration||0;state.title=draft.title;
   await refreshWorkspace();updateHeader();status('Assessment saved to its project');
 }
 function savePending(){
@@ -2439,7 +2509,7 @@ function storedPending(){try{return JSON.parse(localStorage.getItem(PENDING_KEY)
 function resumePending(){
   const p=storedPending();if(!p)return;
   state.generation++;state.toolSession=null;state.example=exampleById(p.calculation.example_id);state.inputs=clone(p.calculation.inputs);
-  state.result=null;state.draft=null;state.snapshot=null;state.revisions=[];state.dirty=false;state.studyCase=null;
+  state.result=null;state.draft=null;state.snapshot=null;state.revisions=[];state.dirty=false;state.persistedAt=state.editGeneration||0;state.studyCase=null;
   state.title=p.title;state.basis=clone(p.basis||{});state.pending=p.pending;state.routeTitle=p.routeTitle;state.solutionGuideDecl=p.decl;state.solutionRouteKey=p.routeKey||null;
   loadOptions(p.calculation);state.relevance=null;state.relevanceKey=null;state.inputCheck=null;state.inputCheckKey=null;
   state.mode='workspace';state.tab='assessment';renderNav();renderWorkspaceNav();render();
@@ -4373,7 +4443,7 @@ function openStudyCase(id) {
   const entry=state.study.cases.find(c=>c.id===id),calculation=caseCalculation(state.study,id);
   state.generation++;state.toolSession=null;state.example=exampleById(calculation.example_id);
   state.inputs=clone(calculation.inputs);loadOptions(calculation);
-  state.result=null;state.snapshot=null;state.draft=null;state.dirty=false;state.revisions=[];state.basis={};
+  state.result=null;state.snapshot=null;state.draft=null;state.dirty=false;state.persistedAt=state.editGeneration||0;state.revisions=[];state.basis={};
   state.title=`Study case · ${entry.label}`;state.studyCase=id;state.tab='assessment';
   clearError();renderNav();renderWorkspaceNav();render();
   status(`Case “${entry.label}” opened in the editor · the captured case changes only when you replace it in Studies`);

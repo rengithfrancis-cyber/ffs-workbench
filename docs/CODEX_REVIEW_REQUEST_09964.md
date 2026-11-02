@@ -25,3 +25,7 @@ clean archive of the final commit (`add995c`: 1,235 run, no failures, 9 skipped;
 verification for this commit: Python 1,235 OK on SQLite (8 skipped) and on a disposable PostgreSQL (8 skipped), JavaScript 69, contracts
 passed, browser 272/272 at the first run (`.work/verification/ver130/`, untracked). No AWS resource, model, tag or release was created
 or changed.
+
+> **Answered** by [CODEX_REVIEW_09964.md](CODEX_REVIEW_09964.md): the measured-flaw repair complete; R-85 still open (primary-profile points and source and
+> Charpy helper entries omitted beside a dirty draft, an untouched library form warned; the tab still taken as covered), repaired in 0.99.65
+> ([CODEX_REVIEW_REQUEST_09965.md](CODEX_REVIEW_REQUEST_09965.md)); deployment on hold.
