@@ -30,3 +30,8 @@ clean archive of the final commit (`08e9895`: 1,235 run, no failures, 9 skipped;
 verification for this commit: Python 1,235 OK on SQLite (8 skipped) and on a disposable PostgreSQL (8 skipped), JavaScript 69, contracts
 passed, browser 290/290 at the first run (`.work/verification/ver134/`, untracked). No AWS resource, model, tag or release was created or
 changed.
+
+> **Answered** by [CODEX_REVIEW_09968.md](CODEX_REVIEW_09968.md): R-85 closed on the reproduced cases and the focused submitted-state/record-binding review;
+> 34 notice tests and five further independent probes passed; no new actionable finding. The software hold is removed; the kit, the release and its
+> qualification are not thereby approved. Codex notes the 0.99.68 role variant asserted on the banner before its queued refresh (hence not discriminating in
+> the author's runs); a role-only countercheck on 0.99.67 reproduced the defect.
