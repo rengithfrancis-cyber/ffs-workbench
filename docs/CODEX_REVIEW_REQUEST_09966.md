@@ -6,7 +6,7 @@ against the immutable commit and report new findings as R-87 onward.
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.66 | recorded below | R-85: owners edited in place (review, comment, issuance drafts; profile builder; Charpy helper) compare their complete editable state with the baseline taken when their object was first seen; a staged classification suppresses nothing by itself | [REVIEW_REPAIR_09966_INCREMENT.md](REVIEW_REPAIR_09966_INCREMENT.md) | `docs/evidence/review-repair-09966.json` |
+| 0.99.66 | `0fe5584` | R-85: owners edited in place (review, comment, issuance drafts; profile builder; Charpy helper) compare their complete editable state with the baseline taken when their object was first seen; a staged classification suppresses nothing by itself | [REVIEW_REPAIR_09966_INCREMENT.md](REVIEW_REPAIR_09966_INCREMENT.md) | `docs/evidence/review-repair-09966.json` |
 
 Your three probes (`docs/evidence/codex-review-09965-20261101/classification-probes.spec.cjs`) are repeated in `tests/browser/repair-09966.spec.cjs`
 with inverted assertions, each with its clearing path (a revert, a recorded acceptance), and the issuance conclusion you identified statically.
@@ -26,5 +26,7 @@ Points that most need an independent eye:
    in one task where the attribution would hide a loss?
 
 The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the strict suite is rerun on a
-clean archive of the final commit. Author's verification and the commit are recorded below once frozen. No AWS resource, model, tag or
-release was created or changed.
+clean archive of the final commit (`0fe5584`: 1,235 run, no failures, 9 skipped; the extra skip needs a `.git` directory). Author's
+verification for this commit: Python 1,235 OK on SQLite (8 skipped) and on a disposable PostgreSQL (8 skipped), JavaScript 69, contracts
+passed, browser 280/280 at the first run (`.work/verification/ver132/`, untracked). No AWS resource, model, tag or release was created or
+changed.
