@@ -6,7 +6,7 @@ immutable commit and report new findings as R-89 onward.
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.71 | recorded below | R-87: the Learn sample fill is one ordered transition; a replaced material or profile starts unlinked (the sample's own values) and a filled Assessment yield passes through `assessmentYieldChanged` | [REVIEW_REPAIR_09971_INCREMENT.md](REVIEW_REPAIR_09971_INCREMENT.md) | `docs/evidence/review-repair-09971.json` |
+| 0.99.71 | `f1567a1` | R-87: the Learn sample fill is one ordered transition; a replaced material or profile starts unlinked (the sample's own values) and a filled Assessment yield passes through `assessmentYieldChanged` | [REVIEW_REPAIR_09971_INCREMENT.md](REVIEW_REPAIR_09971_INCREMENT.md) | `docs/evidence/review-repair-09971.json` |
 
 Your two reproductions (sample-01 Material step; sample-06 Weld residual step) are repeated in `tests/browser/repair-09971.spec.cjs` with
 inverted assertions.
@@ -26,5 +26,7 @@ Points that most need an independent eye:
    the propagation. Is there a sample whose step mixes them where the result would differ from a user doing the same by hand?
 
 The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the strict suite is rerun on a
-clean archive of the final commit. Author's verification and the commit are recorded below once frozen. No deployment kit is built for
-0.99.71 while the 0.99.68 kit is in your pre-deploy checks. No AWS resource, model, tag or release was created or changed.
+clean archive of the final commit (`f1567a1`: 1,235 run, no failures, 9 skipped; the extra skip needs a `.git` directory). Author's
+verification for this commit: Python 1,235 OK on SQLite (8 skipped) and on a disposable PostgreSQL (8 skipped), JavaScript 69, contracts
+passed, browser 306/306 at the first run (`.work/verification/ver138/`, untracked). Both tests of `repair-09971.spec.cjs` fail on a clean
+archive of 0.99.70 (`ec8a138`). No deployment kit is built for 0.99.71 while the 0.99.68 kit is in your pre-deploy checks. No AWS resource, model, tag or release was created or changed.
