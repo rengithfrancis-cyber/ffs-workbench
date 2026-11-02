@@ -6,7 +6,7 @@ against the immutable commit and report new findings as R-87 onward.
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.68 | recorded below | R-85: the post-submit comment baseline is built from the values the write carried (captured before the await) and applied only to the draft that started it; the comment owner's baseline is its only predicate | [REVIEW_REPAIR_09968_INCREMENT.md](REVIEW_REPAIR_09968_INCREMENT.md) | `docs/evidence/review-repair-09968.json` |
+| 0.99.68 | `08e9895` | R-85: the post-submit comment baseline is built from the values the write carried (captured before the await) and applied only to the draft that started it; the comment owner's baseline is its only predicate | [REVIEW_REPAIR_09968_INCREMENT.md](REVIEW_REPAIR_09968_INCREMENT.md) | `docs/evidence/review-repair-09968.json` |
 
 Your four probes (`docs/evidence/codex-review-09967-20261101/submit-baseline-probes.spec.cjs`) are repeated in `tests/browser/repair-09968.spec.cjs`
 with inverted assertions, plus an unchanged-metadata control.
@@ -26,5 +26,7 @@ Points that most need an independent eye:
    refresh for the same record)?
 
 The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the strict suite is rerun on a
-clean archive of the final commit. Author's verification and the commit are recorded below once frozen. No AWS resource, model, tag or
-release was created or changed.
+clean archive of the final commit (`08e9895`: 1,235 run, no failures, 9 skipped; the extra skip needs a `.git` directory). Author's
+verification for this commit: Python 1,235 OK on SQLite (8 skipped) and on a disposable PostgreSQL (8 skipped), JavaScript 69, contracts
+passed, browser 290/290 at the first run (`.work/verification/ver134/`, untracked). No AWS resource, model, tag or release was created or
+changed.
