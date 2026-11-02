@@ -27,3 +27,7 @@ clean archive of the final commit (`86cb561`: 1,235 run, no failures, 9 skipped;
 verification for this commit: Python 1,235 OK on SQLite (8 skipped) and on a disposable PostgreSQL (8 skipped), JavaScript 69, contracts
 passed, browser 285/285 at the first run (`.work/verification/ver133/`, untracked). No AWS resource, model, tag or release was created or
 changed.
+
+> **Answered** by [CODEX_REVIEW_09967.md](CODEX_REVIEW_09967.md): the thread-target cases repaired; R-85 still open (the post-submit comment baseline
+> took post-await state and the open draft: a name or role edited during the save read as clean, a save on record A rebaselined record B), repaired
+> in 0.99.68 ([CODEX_REVIEW_REQUEST_09968.md](CODEX_REVIEW_REQUEST_09968.md)); deployment on hold.

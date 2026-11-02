@@ -26,7 +26,7 @@ const clone = (v) => structuredClone(v);
 // 0.99.59 (EDR-H96): the version this page was built with. The release bump changes it with APP_VERSION (tests/test_frontend_version.py
 // holds them equal). Every server reply carries X-FFS-Version; a different value means the workbench was updated while this page was
 // open, and the page says so and offers a reload instead of showing the server's version as its own.
-const FRONTEND_VERSION='0.99.67';
+const FRONTEND_VERSION='0.99.68';
 const state = {session:{mode:'open',user:null}, audit:null, users:null, policy:null, policyChecks:null, policyDraft:null, materialReference:null, library:null, libraryDraft:null, loadCases:null, solutionGuide:null, solutionSelection:null, level3:null, tearing:null, level3Studies:null, catalog:null, example:null, inputs:null, result:null, tab:'assessment', generation:0, busy:false, mode:'home', workspace:{}, dev:null, devTab:'overview', showArchived:false, allProjects:[],
   projects:[], drafts:[], runs:[], draft:null, title:'', basis:{}, revisions:[], dirty:false, snapshot:null, selectedRuns:[], comparison:null, coefficients:{mode:'example'}, fad:null, fadCurve:null, teeJunction:null, lookup:null, pressureReference:'automatic', pressureSif:'example_g0', crackLength:'finite', crackType:'surface', circumferential:null, sphere:null, plate:null, embedded:null, nozzle:null, bar:null, ring:null, fillet:null, remainingLife:null, lbbOptions:null, characterization:null, characterizationPreview:null, material:{mode:'supplied'}, profiles:{residual:{mode:'uniform'},secondary:{mode:'none'}}, applicability:{declarations:{},reviews:{}}, screening:null,
   study:null, studyResult:null, studyGeneration:0, studyBusy:false, studyError:null, studyStale:false, studyCase:null, studyVariable:'pressure', studyPlotOptions:{axis:'case',unitSystem:'US',caseId:null},
@@ -121,7 +121,7 @@ const STAGED={
   review:{what:'a review event being entered',fate:'lost on reload unless it is recorded first',object:()=>state.reviewDraft,fields:['state','reviewer_name','reviewer_role','notes','dispositions'],
     staged:()=>{const rd=state.reviewDraft;return ownerChanged('review')||(!!rd&&!!((rd.notes||'').trim()||Object.values(rd.dispositions||{}).some(d=>d&&(d.disposition||d.note))));}},
   comment:{what:'a comment being written',fate:'lost on reload unless it is added first',object:()=>state.commentDraft,fields:['body','author_name','author_role','anchor_step','anchor_label','parent_id','resolves'],
-    staged:()=>{const cd=state.commentDraft;return ownerChanged('comment')||(!!cd&&!!((cd.body||'').trim()||(cd.anchor_label||'').trim()||String(cd.anchor_step||'').trim()));}},
+    staged:()=>ownerChanged('comment')},                                                        // 0.99.68: the baseline alone; a retained anchor after an add is clean
   issuance:{what:'an issuance being entered',fate:'lost on reload unless it is issued first',object:()=>state.issuanceDraft,fields:['conclusion','conclusion_text','firm_reference','issuer_name','supersede_reason'],
     staged:()=>{const d=state.issuanceDraft;return ownerChanged('issuance')||(!!d&&!!((d.conclusion_text||'').trim()||(d.firm_reference||'').trim()||(d.supersede_reason||'').trim()||(d.issuer_name||'').trim()));}},
   linear:{what:'first-order stress entries (σ0, σ1) not yet used',fate:'not part of the inputs; lost on reload unless “Use σ0 + σ1·x/t” is clicked first',staged:()=>false,snapshot:()=>null},   // held by the controls only
@@ -144,7 +144,9 @@ function ownerChanged(owner){
 }
 // After a successful submit the retained fields (an author name kept for the next comment) are on the server: the clean state is the
 // given values, so only what was typed or chosen during the save stays listed.
-function setOwnerBaseline(owner,values){const s=STAGED[owner];const obj=s&&s.object&&s.object();if(!obj)return;(state.ownerBase||(state.ownerBase={}))[owner]={obj,snap:JSON.stringify(s.fields.map(k=>values[k]===undefined?null:values[k]))};}
+// 0.99.68 (Codex R-85): bound to the object that started the submit (another record's draft is never rebaselined), and fed the values that
+// were actually sent (captured before the await), so a name or role edited during the save stays listed.
+function setOwnerBaseline(owner,values,obj){const s=STAGED[owner];if(!s||!s.object||!obj||s.object()!==obj)return;(state.ownerBase||(state.ownerBase={}))[owner]={obj,snap:JSON.stringify(s.fields.map(k=>values[k]===undefined?null:values[k]))};}
 function ownerOf(el){
   const d=el.closest('dialog');if(d)return 'dialog:'+dialogLabel(d);
   if(el.matches('[data-linear]'))return 'linear';
@@ -2060,12 +2062,13 @@ async function refreshCommentsCard() {
       const body={body:draft.body,author_name:draft.author_name,author_role:draft.author_role,anchor_step:draft.anchor_step?Number(draft.anchor_step):null,anchor_label:draft.anchor_label||null,parent_id:draft.parent_id,resolves:draft.resolves};
       cardTurn('commentsTurn');                                                                    // a write invalidates every pending read
       const sent={body:draft.body,targetTurn:draft.targetTurn||0};                             // 0.99.53 (R-81) / 0.99.55 (R-83): the composition this write carried
+      const submitted={author_name:draft.author_name,author_role:draft.author_role,anchor_step:draft.anchor_step,anchor_label:draft.anchor_label};   // 0.99.68: the UI values this write carried
       try{await api(`/api/comments/${type}/${id}`,{method:'POST',body:JSON.stringify(body)});
         // The text and its thread target are one composition. The text is cleared only if unchanged since it was sent; the target only when
         // the text was unchanged AND no Reply/Resolve/cancel was chosen since, so a reply typed while the save was pending stays a reply and
         // a target chosen again (even the same thread) is kept. Never another record's draft.
         if(draft.body===sent.body){draft.body='';if((draft.targetTurn||0)===sent.targetTurn){draft.parent_id=null;draft.resolves=null;}}
-        setOwnerBaseline('comment',{...draft,body:'',parent_id:null,resolves:null});                 // 0.99.67: what was added is clean; late edits stay listed
+        setOwnerBaseline('comment',{...submitted,body:'',parent_id:null,resolves:null},draft);        // 0.99.67/0.99.68: what was sent is clean, for this draft only; late edits stay listed
         status('Comment added');if(cardShows(host,type,id))refreshCommentsCard();}
       catch(e){const m=e.message||String(e);if(cardShows(host,type,id)&&$('#comment-error'))$('#comment-error').textContent=m;else status('Comment not saved: '+m);}
     };
