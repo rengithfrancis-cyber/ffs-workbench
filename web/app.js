@@ -26,7 +26,7 @@ const clone = (v) => structuredClone(v);
 // 0.99.59 (EDR-H96): the version this page was built with. The release bump changes it with APP_VERSION (tests/test_frontend_version.py
 // holds them equal). Every server reply carries X-FFS-Version; a different value means the workbench was updated while this page was
 // open, and the page says so and offers a reload instead of showing the server's version as its own.
-const FRONTEND_VERSION='0.99.70';
+const FRONTEND_VERSION='0.99.71';
 const state = {session:{mode:'open',user:null}, audit:null, users:null, policy:null, policyChecks:null, policyDraft:null, materialReference:null, library:null, libraryDraft:null, loadCases:null, solutionGuide:null, solutionSelection:null, level3:null, tearing:null, level3Studies:null, catalog:null, example:null, inputs:null, result:null, tab:'assessment', generation:0, busy:false, mode:'home', workspace:{}, dev:null, devTab:'overview', showArchived:false, allProjects:[],
   projects:[], drafts:[], runs:[], draft:null, title:'', basis:{}, revisions:[], dirty:false, snapshot:null, selectedRuns:[], comparison:null, coefficients:{mode:'example'}, fad:null, fadCurve:null, teeJunction:null, lookup:null, pressureReference:'automatic', pressureSif:'example_g0', crackLength:'finite', crackType:'surface', circumferential:null, sphere:null, plate:null, embedded:null, nozzle:null, bar:null, ring:null, fillet:null, remainingLife:null, lbbOptions:null, characterization:null, characterizationPreview:null, material:{mode:'supplied'}, profiles:{residual:{mode:'uniform'},secondary:{mode:'none'}}, applicability:{declarations:{},reviews:{}}, screening:null,
   study:null, studyResult:null, studyGeneration:0, studyBusy:false, studyError:null, studyStale:false, studyCase:null, studyVariable:'pressure', studyPlotOptions:{axis:'case',unitSystem:'US',caseId:null},
@@ -2749,8 +2749,12 @@ function fillSampleStep(step){
     else if(head==='fad'){state.fad=state.fad||defaultFad();setPath(state.fad,v.path.slice(1),clone(raw));}
     else if(['fillet','ring','bar','nozzle','embedded','plate','sphere','circumferential','hole','arbitrary'].includes(head)){if(state[head])setPath(state[head],v.path.slice(1),clone(raw));}
   }
-  if(vals.some(v=>v.path[0]==='material'))state.material=clone(req.material);
-  if(vals.some(v=>v.path[0]==='stress_profiles'))state.profiles=clone(req.stress_profiles);
+  // 0.99.71 (Codex R-87): the sample step is one ordered transition. A replaced material or profile carries the sample's own values, so
+  // its link to the Assessment yield is reset (never inherited from the object it replaces); then a filled Assessment yield passes through
+  // the same transition as a typed or library value, so linked consumers follow and entered ones stay.
+  if(vals.some(v=>v.path[0]==='material')){state.material=clone(req.material);state.yieldLinked=false;if(state.fieldOverride)delete state.fieldOverride.specified_yield;}
+  if(vals.some(v=>v.path[0]==='stress_profiles')){state.profiles=clone(req.stress_profiles);state.residualYieldLinked=false;if(state.fieldOverride)delete state.fieldOverride['residual-yield_strength'];}
+  if(vals.some(v=>v.path[0]==='inputs'&&v.path[1]==='yield_strength'))assessmentYieldChanged(state.inputs.yield_strength);
   if(vals.some(v=>v.path[0]==='lbb'))state.lbbOptions=clone(req.lbb);
   if(vals.some(v=>v.path[0]==='component'))state.component=clone(req.component);
   if(vals.some(v=>v.path[0]==='remaining_life'))state.remainingLife=rlFromPayload(req.remaining_life);

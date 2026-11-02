@@ -30,3 +30,6 @@ passed, browser 304/304 at the first run (`.work/verification/ver137/`, untracke
 a clean archive of 0.99.69 (`1343b6f`); the independent-override control passes there, as you found. No deployment kit is built for
 0.99.70 while the 0.99.68 kit is in your pre-deploy checks. The single material editor you recommend is before the owner (action plan,
 question 5); this increment does not start it. No AWS resource, model, tag or release was created or changed.
+
+> **Answered** by [CODEX_REVIEW_09970.md](CODEX_REVIEW_09970.md): R-88 closed and the Reference-example preview gap closed; R-87 still open on the Learn
+> sample fill (the transition bypassed; a replaced sample profile inheriting the old link), repaired in 0.99.71 ([CODEX_REVIEW_REQUEST_09971.md](CODEX_REVIEW_REQUEST_09971.md)).
