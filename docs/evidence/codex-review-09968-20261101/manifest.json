@@ -1,0 +1,15 @@
+{
+  "reviewed_commit": "08e9895cb79025888d53418a2558243c93a7cc7a",
+  "request_commit": "b0625f9",
+  "supplied_notice_tests_passed": 34,
+  "independent_closure_probes_passed": 5,
+  "old_version_defect_counterchecks_passed": 1,
+  "decision": "R-85 closed in focused software review; R-86 remains closed; H97 source/pairing and kit certification not completed",
+  "files": {
+    "09967-role-countercheck.log": "bd660b45f7d46b129a39a7895a4174537431aaff0cbc18f5b482638a63c54752",
+    "09967-role-countercheck.spec.cjs": "843559648ee8e3920191862dd40598f1e2af09e1b015a911a296390d2663ee6d",
+    "closure-browser.log": "f0fb01aee42392456a2721e415f83996bc7f3d6f018100b2881ac40d33021edf",
+    "independent-browser.log": "d5bb2908eaf48a8399f83a8cabf2b922ccebc8d790ebc65ad76a6e3b1f33d731",
+    "metadata-probes.spec.cjs": "9c85fcbbebde06020cb0a5c2b789c0bbb02b960bf43209abf1a8b892c3f90f42"
+  }
+}

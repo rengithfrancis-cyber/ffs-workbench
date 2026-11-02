@@ -1,0 +1,15 @@
+
+Running 5 tests using 1 worker
+
+  ✓  1 tests/browser/codex-metadata.spec.cjs:31:44 › independent settled late metadata role (1.7s)
+  ✓  2 tests/browser/codex-metadata.spec.cjs:31:44 › independent settled late metadata step (1.7s)
+  ✓  3 tests/browser/codex-metadata.spec.cjs:31:44 › independent settled late metadata label (1.5s)
+  ✓  4 tests/browser/codex-metadata.spec.cjs:51:1 › independent late target survives success then cancel is clean (1.6s)
+  ✓  5 tests/browser/codex-metadata.spec.cjs:61:1 › independent failed submit does not rebaseline metadata (1.4s)
+
+  5 passed (8.9s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m
