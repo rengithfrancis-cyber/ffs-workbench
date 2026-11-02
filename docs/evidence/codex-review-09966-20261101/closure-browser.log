@@ -1,0 +1,34 @@
+
+Running 24 tests using 1 worker
+
+  ✓   1 tests/browser/repair-09961.spec.cjs:35:1 › R-85: typed input in a standalone tool is named by the notice, never covered by a blanket assurance (2.0s)
+  ✓   2 tests/browser/repair-09961.spec.cjs:46:1 › R-85: the notice follows editing: no unsaved work, then a dirty draft offers the save, then a comment being written is named (2.0s)
+  ✓   3 tests/browser/repair-09961.spec.cjs:63:1 › R-86: edits typed during the save keep the page; a second save carries them; then the reload happens (2.4s)
+  ✓   4 tests/browser/repair-09961.spec.cjs:84:1 › R-86: moving away during the save keeps the page (no reload) and the save is reported (2.0s)
+  ✓   5 tests/browser/repair-09961.spec.cjs:101:1 › a study reply names the newer server too (the study calls bypass the API wrapper) (1.2s)
+  ✓   6 tests/browser/repair-09962.spec.cjs:34:1 › R-86: a button-applied change during the save keeps the page; the second save carries it; then the reload happens (2.6s)
+  ✓   7 tests/browser/repair-09962.spec.cjs:56:1 › R-86: leaving a tab and returning during the save, with no change, still keeps the page (1.9s)
+  ✓   8 tests/browser/repair-09963.spec.cjs:14:1 › R-85: a calculator preset is inventoried as changed inputs; the notice never says no unsaved work (1.0s)
+  ✓   9 tests/browser/repair-09963.spec.cjs:28:1 › R-85 control: a calculator opened and left untouched reports no unsaved work; typing in it is then inventoried once (1.1s)
+  ✓  10 tests/browser/repair-09964.spec.cjs:24:1 › R-85: measured-flaw entries not yet applied are listed beside the dirty draft, with their fate (1.9s)
+  ✓  11 tests/browser/repair-09964.spec.cjs:36:1 › R-85: the same helper with a pending new assessment is listed beside the kept assessment (1.2s)
+  ✓  12 tests/browser/repair-09964.spec.cjs:49:1 › R-85: a multiple-flaw row added and not grouped is listed (1.7s)
+  ✓  13 tests/browser/repair-09964.spec.cjs:59:1 › R-85: policy edits on the verification pages are listed, and saving them clears the item (1.4s)
+  ✓  14 tests/browser/repair-09965.spec.cjs:30:1 › R-85: primary-profile points and source not yet applied are listed beside the dirty draft; the save button says they are lost (2.1s)
+  ✓  15 tests/browser/repair-09965.spec.cjs:49:1 › R-85: Charpy helper entries beside a dirty draft are listed, with their fate (1.7s)
+  ✓  16 tests/browser/repair-09965.spec.cjs:60:1 › R-85: an untouched library form is not a warning; an entry typed into it is (1.3s)
+  ✓  17 tests/browser/repair-09965.spec.cjs:72:1 › R-85: first-order stress entries held only by their controls are listed until the button uses them (1.2s)
+  ✓  18 tests/browser/repair-09965.spec.cjs:90:1 › R-85 control: a clean draft with helpers opened and left untouched reports no unsaved work (1.6s)
+  ✓  19 tests/browser/repair-09966.spec.cjs:26:1 › R-85: a reviewer name typed on a saved record is listed; clearing it back reports no unsaved work again (1.1s)
+  ✓  20 tests/browser/repair-09966.spec.cjs:39:1 › R-85: a review outcome chosen and not recorded is listed; recording it clears the item; an issuance choice is then listed (1.4s)
+  ✓  21 tests/browser/repair-09966.spec.cjs:59:1 › R-85: the profile x-column choice alone is listed beside the dirty draft, and the save button names the loss (1.7s)
+  ✓  22 tests/browser/stale-frontend-09959.spec.cjs:17:1 › an open tab learns of a newer server; Reload now keeps the unsaved new assessment (1.6s)
+  ✓  23 tests/browser/stale-frontend-09959.spec.cjs:40:1 › a draft with unsaved edits is saved as a revision before the reload (2.2s)
+  ✓  24 tests/browser/stale-frontend-09959.spec.cjs:61:1 › with no newer server there is no notice; replies name the version and the page revalidates (1.5s)
+
+  24 passed (40.8s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

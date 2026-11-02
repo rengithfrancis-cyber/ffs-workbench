@@ -1,0 +1,16 @@
+{
+  "reviewed_commit": "0fe5584226e01aed85962e7d9dabf6d8d5782a51",
+  "request_commit": "fdf9194",
+  "supplied_notice_tests_passed": 24,
+  "independent_defect_probes_passed": 4,
+  "scope": "Reply/Resolve target baseline and inventory refresh; no comment-body loss claimed",
+  "files": {
+    "baseline-probes.spec.cjs": "ef8155414e80e2ac93c4b59bddb46b2e0de18e8720bc8fb8c8b3bbfe354fe8ca",
+    "closure-browser.log": "2add97fc8f67f0d675260190633d3a8f3209ac71e8bcd2e4cbb7aa6191b6317f",
+    "independent-browser.log": "fd37ea2fc0e5b022bc17df8a17427716f585e24215a51165d8552d966681935f",
+    "reply-baseline-false.png": "00938d7c851b2412e84ed36b9c2e6a7681ff55273ecc69b74d7832a480daf559",
+    "reply-baseline-true.png": "371dd2b4097aa719d231d19e8def5bc70c0a80cadf99a3ed7ace2f58b0028a6d",
+    "resolve-baseline-false.png": "dbfcebcba52037e0fe5890dd2a5c9f42cbcc3d399824e7b0cb7c0c77c81500eb",
+    "resolve-baseline-true.png": "0745835c35875ee146811625ad96aa515548d07def8b2abfc0a1280aaa36e20e"
+  }
+}

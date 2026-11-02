@@ -1,0 +1,14 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 tests/browser/codex-baselines.spec.cjs:26:74 › independent reply baseline, notice before choice = false (2.5s)
+  ✓  2 tests/browser/codex-baselines.spec.cjs:26:74 › independent reply baseline, notice before choice = true (1.9s)
+  ✓  3 tests/browser/codex-baselines.spec.cjs:26:74 › independent resolve baseline, notice before choice = false (1.8s)
+  ✓  4 tests/browser/codex-baselines.spec.cjs:26:74 › independent resolve baseline, notice before choice = true (1.7s)
+
+  4 passed (8.5s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m
