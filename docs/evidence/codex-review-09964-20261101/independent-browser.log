@@ -1,0 +1,13 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 tests/browser/codex-staging.spec.cjs:34:1 › independent: primary-profile staging is omitted and lost by save-reload (3.8s)
+  ✓  2 tests/browser/codex-staging.spec.cjs:53:1 › independent: untouched library form triggers staged-entry warning (2.0s)
+  ✓  3 tests/browser/codex-staging.spec.cjs:60:1 › independent: Charpy helper inputs omitted beside a dirty draft (2.2s)
+
+  3 passed (9.1s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

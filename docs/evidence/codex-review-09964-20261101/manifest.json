@@ -1,0 +1,14 @@
+{
+  "reviewed_commit": "add995cbd7b6d6c236e81779320e14e51f66a108",
+  "request_commit": "e27d341",
+  "supplied_notice_tests_passed": 16,
+  "independent_probes_passed": 3,
+  "probe_meaning": "Assertions confirm remaining warning defects, not release acceptance",
+  "files": {
+    "charpy-banner.png": "a1022f277a8b284a2849bcda97a1fa2c40b3c89aea383a7818b8ce766a6e7a3e",
+    "closure-browser.log": "c6cda6323c1e8b49b1b50782b5b916d31e754a376d958ff2c20b823992b2c8ea",
+    "independent-browser.log": "735008a25f42538b831c985e2eae89221dbd15bff18ba44cc633aa894f4456ae",
+    "profile-banner.png": "c1b062ed69fe7ff92512310bd740a753a5b30c9bf6c0a258404edeb8446758ed",
+    "staging-probes.spec.cjs": "83b650c57572b61e153d8f5008c2b34cc4ec5cb40375cc7ddc81a18afcf36e11"
+  }
+}
