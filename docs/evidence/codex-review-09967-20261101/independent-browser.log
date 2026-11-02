@@ -1,0 +1,14 @@
+
+Running 4 tests using 1 worker
+
+  ✓  1 tests/browser/codex-submit-baseline.spec.cjs:30:43 › independent pending comment name baseline (2.6s)
+  ✓  2 tests/browser/codex-submit-baseline.spec.cjs:30:43 › independent pending comment role baseline (2.1s)
+  ✓  3 tests/browser/codex-submit-baseline.spec.cjs:30:43 › independent pending comment body baseline (1.5s)
+  ✓  4 tests/browser/codex-submit-baseline.spec.cjs:52:1 › independent old-record completion changes the new record baseline (2.4s)
+
+  4 passed (9.2s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

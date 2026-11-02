@@ -1,0 +1,16 @@
+{
+  "reviewed_commit": "86cb561842e5ae906725c98f33495079e497c11f",
+  "request_commit": "4a83181",
+  "supplied_notice_tests_passed": 29,
+  "independent_defect_probes_passed": 3,
+  "late_body_control_passed": 1,
+  "files": {
+    "closure-browser.log": "c523e8a4d67078db8f85ca7723f91605a1b8a501d899dac233f3b19349a34e92",
+    "cross-record-baseline.png": "5b0e104e8638f4cb6791f556f94c6fa9b8e34a7f760b72d0f9da0e54f3590b8f",
+    "independent-browser.log": "a4b1902b54c78a4187db5a35fa854287a42765ea887fdeccd024281eae19c581",
+    "pending-body.png": "03c0c53d5dea7291bd5e45724282a3809843d2e47028774a4fe5c003da7aeec0",
+    "pending-name.png": "d4563dd7f2864937a849ce772197e0b386bd62001c65a3e25111f6d6c81e2f35",
+    "pending-role.png": "3f02b42b3033124e0c3a1a877c644b1254a6045bb7bd0eedc59d13c019c0137b",
+    "submit-baseline-probes.spec.cjs": "9224b99018c478ba03183b6748c8b1835459ee86d9e682bb0c0073304bd97b93"
+  }
+}
