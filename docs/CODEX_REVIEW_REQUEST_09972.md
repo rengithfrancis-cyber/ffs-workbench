@@ -6,7 +6,7 @@ against the immutable commit and report findings as R-89 onward.
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.72 | recorded below | The single material editor: designation, yield at the assessment temperature and supplied Kmat entered in Material & stress (Material and Fracture toughness cards); the uniform residual value under its profile selector; the Assessment tab a summary with Edit, keeping the assessment temperature; input-check items retagged; the helpers folded | [MATERIAL_EDITOR_09972_INCREMENT.md](MATERIAL_EDITOR_09972_INCREMENT.md) | `docs/evidence/material-editor-09972.json` |
+| 0.99.72 | `e693adb` | The single material editor: designation, yield at the assessment temperature and supplied Kmat entered in Material & stress (Material and Fracture toughness cards); the uniform residual value under its profile selector; the Assessment tab a summary with Edit, keeping the assessment temperature; input-check items retagged; the helpers folded | [MATERIAL_EDITOR_09972_INCREMENT.md](MATERIAL_EDITOR_09972_INCREMENT.md) | `docs/evidence/material-editor-09972.json` |
 
 Points that most need an independent eye:
 
@@ -25,5 +25,9 @@ Points that most need an independent eye:
    property sharing for E and tensile consumers)?
 
 The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the strict suite is rerun on a
-clean archive of the final commit. Author's verification and the commit are recorded below once frozen. No deployment kit is built for
-0.99.72 while the 0.99.68 kit is in your pre-deploy checks. No AWS resource, model, tag or release was created or changed.
+clean archive of the final commit (`e693adb`: 1,235 run, no failures, 9 skipped; the extra skip needs a `.git` directory). Author's
+verification for this commit: Python 1,235 OK on SQLite (8 skipped) and on a disposable PostgreSQL (8 skipped), JavaScript 69, contracts
+passed, browser 311/311 on the final tree (`.work/verification/ver139/`, untracked; a first run failed seven specs that still filled the moved
+inputs on the Assessment tab or used the folded helpers, kept as `browser-run-1-spec-updates.log`, and the suite was rerun in full after those
+specs were updated). All five tests of `material-editor-09972.spec.cjs` fail on a clean archive of 0.99.71 (`a3d234b`). No deployment kit is
+built for 0.99.72 while the 0.99.68 kit is in your pre-deploy checks. No AWS resource, model, tag or release was created or changed.
