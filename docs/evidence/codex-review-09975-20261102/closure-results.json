@@ -1,0 +1,442 @@
+{
+  "config": {
+    "configFile": "/Users/Jackie/Documents/ASME software/.work/codex-review-09975/playwright.config.cjs",
+    "rootDir": "/Users/Jackie/Documents/ASME software/.work/codex-review-09975/tests/browser",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/Users/Jackie/Documents/ASME software/.work/codex-review-09975/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/Jackie/Documents/ASME software/.work/codex-review-09975/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "codex-09975.spec.cjs",
+      "file": "codex-09975.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "independent SI draft reload and both unit legs retain basis and Lr",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4518,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:02:05.328Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJoZWFsdGgiOnsic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC45OS43NSIsImVuZ2luZV92ZXJzaW9uIjoiMC42OC4xIiwibW9kZSI6ImxvY2FsLWRldmVsb3BtZW50IiwiZGF0YWJhc2UiOiJzcWxpdGUifSwiaGVhZGVyIjoiMC45OS43NSJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "482a65973a60ded5441a-f81d5f0f8bc4d665b7d1",
+          "file": "codex-09975.spec.cjs",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "independent point builder conversion distance",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2675,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:02:10.389Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJoZWFsdGgiOnsic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC45OS43NSIsImVuZ2luZV92ZXJzaW9uIjoiMC42OC4xIiwibW9kZSI6ImxvY2FsLWRldmVsb3BtZW50IiwiZGF0YWJhc2UiOiJzcWxpdGUifSwiaGVhZGVyIjoiMC45OS43NSJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "482a65973a60ded5441a-1f3cf5e6be4a9c2e94a1",
+          "file": "codex-09975.spec.cjs",
+          "line": 40,
+          "column": 43
+        },
+        {
+          "title": "independent point builder conversion x_over_t",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2624,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:02:13.078Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJoZWFsdGgiOnsic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC45OS43NSIsImVuZ2luZV92ZXJzaW9uIjoiMC42OC4xIiwibW9kZSI6ImxvY2FsLWRldmVsb3BtZW50IiwiZGF0YWJhc2UiOiJzcWxpdGUifSwiaGVhZGVyIjoiMC45OS43NSJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "482a65973a60ded5441a-fff3738a8cd23727479a",
+          "file": "codex-09975.spec.cjs",
+          "line": 40,
+          "column": 43
+        },
+        {
+          "title": "a delayed old-unit fit cannot restore Apply after switching units",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2378,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:02:15.714Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJoZWFsdGgiOnsic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC45OS43NSIsImVuZ2luZV92ZXJzaW9uIjoiMC42OC4xIiwibW9kZSI6ImxvY2FsLWRldmVsb3BtZW50IiwiZGF0YWJhc2UiOiJzcWxpdGUifSwiaGVhZGVyIjoiMC45OS43NSJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "482a65973a60ded5441a-b72bb19253fbbff0ca96",
+          "file": "codex-09975.spec.cjs",
+          "line": 50,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "repair-09975.spec.cjs",
+      "file": "repair-09975.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "R-89 (1): an applied basis converts with the unit switch; the run still reproduces it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2368,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:02:18.109Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJoZWFsdGgiOnsic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC45OS43NSIsImVuZ2luZV92ZXJzaW9uIjoiMC42OC4xIiwibW9kZSI6ImxvY2FsLWRldmVsb3BtZW50IiwiZGF0YWJhc2UiOiJzcWxpdGUifSwiaGVhZGVyIjoiMC45OS43NSJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "398a2f89f2cb5cc2d0cf-7a0e5bbd0e316cc88626",
+          "file": "repair-09975.spec.cjs",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "R-89 (2): entries staged in the builder convert before they are built; a fit made in the old units is dropped",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2353,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:02:20.486Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJoZWFsdGgiOnsic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC45OS43NSIsImVuZ2luZV92ZXJzaW9uIjoiMC42OC4xIiwibW9kZSI6ImxvY2FsLWRldmVsb3BtZW50IiwiZGF0YWJhc2UiOiJzcWxpdGUifSwiaGVhZGVyIjoiMC45OS43NSJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "398a2f89f2cb5cc2d0cf-f1cfda99374cd0b6afef",
+          "file": "repair-09975.spec.cjs",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "R-89 (3): SI entries switched to US before building give the physical loading, Lr 0.5997 not 0.0041",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2471,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:02:22.847Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJoZWFsdGgiOnsic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC45OS43NSIsImVuZ2luZV92ZXJzaW9uIjoiMC42OC4xIiwibW9kZSI6ImxvY2FsLWRldmVsb3BtZW50IiwiZGF0YWJhc2UiOiJzcWxpdGUifSwiaGVhZGVyIjoiMC45OS43NSJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "398a2f89f2cb5cc2d0cf-63b62009993932c17fbc",
+          "file": "repair-09975.spec.cjs",
+          "line": 55,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-03T05:02:05.011Z",
+    "duration": 20374.948,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,5 @@
+
+Running 1 test using 1 worker
+
+[1A[2K[1/1] tests/browser/codex-notice-reload-09975.spec.cjs:29:1 › R90 reload drops the converted helper omitted from the notice
+[1A[2K  1 passed (3.8s)

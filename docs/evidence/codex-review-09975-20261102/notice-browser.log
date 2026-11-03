@@ -1,0 +1,62 @@
+
+Running 1 test using 1 worker
+
+  ✘  1 tests/browser/codex-notice-09975.spec.cjs:29:1 › unit conversion retains staged-work warning (13.0s)
+
+
+  1) tests/browser/codex-notice-09975.spec.cjs:29:1 › unit conversion retains staged-work warning ──
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('#update-banner')
+    Timeout: 10000ms
+    [32m- Expected substring  - 1[39m
+    [31m+ Received string     + 3[39m
+
+    [32m- primary-stress profile[39m
+    [31m+ The workbench was updated to 9.9.9 while this page was open. This page is still running 0.99.75; reload it to use the new version.[39m
+    [31m+     Unsaved on this page:the unsaved new assessment · kept in this browser and offered again after the reload[39m
+    [31m+     Reload nowLater[39m
+
+    Call log:
+    [2m  - Expect "toContainText" with timeout 10000ms[22m
+    [2m  - waiting for locator('#update-banner')[22m
+    [2m    14 × locator resolved to <div role="status" id="update-banner" class="update-banner">…</div>[22m
+    [2m       - unexpected value "The workbench was updated to 9.9.9 while this page was open. This page is still running 0.99.75; reload it to use the new version.[22m
+    [2m    Unsaved on this page:the unsaved new assessment · kept in this browser and offered again after the reload[22m
+    [2m    Reload nowLater"[22m
+
+
+      36 |  const after=await banner.innerText(),m=await page.locator('#profile-membrane').inputValue();
+      37 |  fs.writeFileSync(path.join(out,'notice-'+version+'.json'),JSON.stringify({version,before,after,membrane:m},null,2));await page.screenshot({path:path.join(out,'notice-'+version+'.png'),fullPage:true});
+    > 38 |  await expect(banner).toContainText('primary-stress profile');
+         |                       ^
+      39 | });
+      40 |
+        at /Users/Jackie/Documents/ASME software/.work/codex-review-09975/tests/browser/codex-notice-09975.spec.cjs:38:23
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/codex-notice-09975-unit-co-b56c2-retains-staged-work-warning/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/codex-notice-09975-unit-co-b56c2-retains-staged-work-warning/error-context.md
+
+    attachment #5: server-log (text/plain) ─────────────────────────────────────────────────────────
+    
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #6: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/codex-notice-09975-unit-co-b56c2-retains-staged-work-warning/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/codex-notice-09975-unit-co-b56c2-retains-staged-work-warning/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/browser/codex-notice-09975.spec.cjs:29:1 › unit conversion retains staged-work warning ───
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

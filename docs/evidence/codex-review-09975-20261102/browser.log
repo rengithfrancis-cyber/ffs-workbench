@@ -1,0 +1,17 @@
+
+Running 7 tests using 1 worker
+
+  ✓  1 tests/browser/codex-09975.spec.cjs:30:1 › independent SI draft reload and both unit legs retain basis and Lr (4.5s)
+  ✓  2 tests/browser/codex-09975.spec.cjs:40:43 › independent point builder conversion distance (2.7s)
+  ✓  3 tests/browser/codex-09975.spec.cjs:40:43 › independent point builder conversion x_over_t (2.6s)
+  ✓  4 tests/browser/codex-09975.spec.cjs:50:1 › a delayed old-unit fit cannot restore Apply after switching units (2.4s)
+  ✓  5 tests/browser/repair-09975.spec.cjs:27:1 › R-89 (1): an applied basis converts with the unit switch; the run still reproduces it (2.4s)
+  ✓  6 tests/browser/repair-09975.spec.cjs:40:1 › R-89 (2): entries staged in the builder convert before they are built; a fit made in the old units is dropped (2.4s)
+  ✓  7 tests/browser/repair-09975.spec.cjs:55:1 › R-89 (3): SI entries switched to US before building give the physical loading, Lr 0.5997 not 0.0041 (2.5s)
+
+  7 passed (20.4s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

@@ -1,0 +1,31 @@
+{
+  "reviewed_commit": "eb2118b",
+  "comparison_commit": "1a09bd5",
+  "date": "2026-11-02",
+  "findings": {
+    "R-89": "Closed (Codex)",
+    "R-90": "P2: converted builder is rebaselined as clean and omitted from reload loss warning"
+  },
+  "tests": {
+    "closure_browser": {
+      "passed": 7,
+      "author": 3,
+      "independent": 4
+    },
+    "js_unit": {
+      "passed": 70,
+      "initial_attempt": "22 passed; 4 test files failed to load because the small archive omitted docs/fixtures. Added that directory from eb2118b; rerun clean."
+    },
+    "new_notice_requirement": {
+      "09975": "failed",
+      "09974": "passed"
+    },
+    "reload_loss_reproduction": "passed (asserts current defect)"
+  },
+  "scope": "Focused closure review, not full suite, kit certification, preflight or deployment",
+  "served_version": "Health response X-FFS-Version asserted in every browser test; closure tests also assert served app.js FRONTEND_VERSION.",
+  "reviewed_runtime_hashes": {
+    "web/app.js": "dd9a4b65d5fc4cf5b455e301d0c5d8b63fdfa653f54cddd962b625ec40e1b188",
+    "web/property-options.mjs": "e4076036b046c362cb7500778d683da2328fa8ee4db1917fd4427b153bd7a4d8"
+  }
+}

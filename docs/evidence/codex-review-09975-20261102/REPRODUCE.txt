@@ -1,0 +1,9 @@
+Use isolated git archives, not a running development server.
+
+Runtime: eb2118b for 0.99.75 and 1a09bd5 for the old-version notice control. Include backend, web, scripts, tests, playwright.config.cjs, package.json and docs/fixtures. Link the installed node_modules. The project fixtures start one temporary server/database per test.
+
+Copy the review specs to tests/browser. They write captures to a sibling codex-review-09975-evidence directory, which must exist. Run repair-09975.spec.cjs and codex-09975.spec.cjs for closure checks. The copied author repair spec has only an added beforeEach version/served-script guard.
+
+Run codex-notice-09975.spec.cjs on 0.99.75: it asserts the desired warning and fails. Run the identical file on 0.99.74 with EXPECT_FFS_VERSION=0.99.74: it passes. The follow-up codex-notice-reload-09975.spec.cjs asserts current faulty behavior and confirms the omitted entries are gone after Reload now / Resume pending. Invert its defect assertions when implementing a regression test.
+
+Browser JSON contains version attachments and fixture logs. Initial JS log is retained to show missing-fixture setup errors; js-unit-with-fixtures.log is the corrected 70/70 run. No application implementation was modified in these copies.
