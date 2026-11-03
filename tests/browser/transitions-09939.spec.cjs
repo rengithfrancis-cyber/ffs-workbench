@@ -1,4 +1,4 @@
-const {test,expect,openExample,tab}=require('./fixtures.cjs');
+const {test,expect,openExample,tab,fillInputs}=require('./fixtures.cjs');
 const busy=page=>expect(page.locator('body')).toHaveAttribute('aria-busy','false');
 
 // 0.99.39 (UI review U4, EDR-H79): context transitions are atomic and guarded.
@@ -27,7 +27,7 @@ test('New assessment asks before discarding unsaved edits of a saved draft (UI-0
   await page.locator('#ns-component').selectOption('cylinder');
   await page.locator('#start-submit').click();await busy(page);
   await page.getByRole('tab',{name:'Assessment',exact:true}).click();await busy(page);
-  for(const [k,v] of [['inside_radius','60'],['thickness','1'],['depth','0.2'],['half_length','1.6'],['pressure','275'],['yield_strength','38000'],['residual_stress','0'],['toughness','53.5231']])await page.locator('#'+k).fill(v);
+  await fillInputs(page,[['inside_radius','60'],['thickness','1'],['depth','0.2'],['half_length','1.6'],['pressure','275'],['yield_strength','38000'],['residual_stress','0'],['toughness','53.5231']]);   // 0.99.72: the material inputs are on Material & stress; the fixture goes there and back
   const run=page.waitForResponse(r=>/\/api\/drafts\/[^/]+\/runs$/.test(r.url()));
   if(await page.locator('#journey [data-journey-run]').count())await page.locator('#journey [data-journey-run]').click();else await page.locator('#run').click();
   await run;await busy(page);

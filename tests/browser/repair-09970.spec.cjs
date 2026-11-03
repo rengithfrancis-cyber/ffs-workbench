@@ -32,9 +32,9 @@ test('R-87: applying a library material moves the linked 9F and 9D yields with t
   await expect(derived(page,'residual-yield_strength')).toContainText('45,000');
   await expect(page.locator('#property-specified_yield')).toHaveValue('45000');
   await expect(page.locator('#property-yield_strength')).toHaveValue('45000');
-  await tab(page,'Assessment');await expect(page.locator('#yield_strength')).toHaveValue('45000');
+  await expect(page.locator('#yield_strength')).toHaveValue('45000');                                            // 0.99.72: the yield is on this tab
   await page.locator('#yield_strength').fill('46000');await page.locator('#yield_strength').dispatchEvent('input');
-  await tab(page,'Material & stress');
+  await tab(page,'Assessment');await tab(page,'Material & stress');
   await expect(derived(page,'specified_yield')).toContainText('46,000');await expect(derived(page,'residual-yield_strength')).toContainText('46,000');
 });
 
@@ -49,8 +49,8 @@ test('R-87 control: entered 9F and 9D yields survive a library application and a
   await expect(page.locator('#property-specified_yield')).toHaveValue('36000');await expect(page.locator('#property-yield_strength')).toHaveValue('38500');
   await expect(page.locator('#property-specified_yield-note')).toContainText('Entered');
   await expect(page.locator('[data-relink-field="specified_yield"]')).toContainText('45,000');                  // the way back names the shared value
-  await tab(page,'Assessment');await page.locator('#yield_strength').fill('46000');await page.locator('#yield_strength').dispatchEvent('input');
-  await tab(page,'Material & stress');
+  await page.locator('#yield_strength').fill('46000');await page.locator('#yield_strength').dispatchEvent('input');
+  await tab(page,'Assessment');await tab(page,'Material & stress');
   await expect(page.locator('#property-specified_yield')).toHaveValue('36000');await expect(page.locator('#property-yield_strength')).toHaveValue('38500');
 });
 

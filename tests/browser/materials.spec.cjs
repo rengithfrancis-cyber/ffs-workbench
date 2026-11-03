@@ -24,8 +24,7 @@ test('materials library: a material added under Development is applied on the Ma
   await page.locator('#library-apply').click();
   await expect(page.locator('#material-reference')).toContainText('SA-516 Grade 70');
   await expect(page.locator('#material-reference')).toContainText('Table 2E.7');
-  await tab(page,'Assessment');
-  const applied=Number(await page.locator('#yield_strength').inputValue());
+  const applied=Number(await page.locator('#yield_strength').inputValue());                           // 0.99.72: the yield is on this tab
   expect(applied).toBeGreaterThan(30000);expect(applied).toBeLessThan(45000);expect(applied).not.toBe(38000);
   await runCurrent(page);
   const saved=await saveSnapshot(page,'Library run');
@@ -41,9 +40,8 @@ test('materials library: a material added under Development is applied on the Ma
   await openExample(page);await tab(page,'Material & stress');
   await page.locator('#library-material').selectOption({index:1});await page.locator('#library-apply').click();
   await expect(page.locator('#material-reference')).toBeVisible();
-  await tab(page,'Assessment');
-  await page.locator('#yield_strength').fill('40000');await page.locator('#yield_strength').dispatchEvent('input');
-  await tab(page,'Material & stress');
+  await page.locator('#yield_strength').fill('40000');await page.locator('#yield_strength').dispatchEvent('input');   // 0.99.72
+  await tab(page,'Assessment');await tab(page,'Material & stress');
   await expect(page.locator('#material-reference')).toContainText('edited after applying');
   await page.setViewportSize({width:390,height:844});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);

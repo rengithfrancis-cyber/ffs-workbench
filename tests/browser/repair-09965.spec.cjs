@@ -48,7 +48,7 @@ test('R-85: primary-profile points and source not yet applied are listed beside 
 
 test('R-85: Charpy helper entries beside a dirty draft are listed, with their fate',async({page})=>{
   await draftWithEdit(page);
-  await tab(page,'Material & stress');await page.locator('#ss-cv').fill('23.456');
+  await tab(page,'Material & stress');await page.locator('#toughness-helper-details summary').click();await page.locator('#ss-cv').fill('23.456');   // 0.99.72: the helpers are folded
   await upgradeServer(page);await tabVisible(page);
   const banner=page.locator('#update-banner');
   await expect(banner).toContainText('unsaved edits to the saved draft');
@@ -95,7 +95,7 @@ test('R-85 control: a clean draft with helpers opened and left untouched reports
   await page.locator('#draft-form').getByRole('button',{name:'Create draft',exact:true}).click();
   await expect(page.locator('#draft-status')).toContainText('Draft revision 1');
   await tab(page,'Assessment');await page.locator('#profile-open').click();await expect(page.locator('#profile-points')).toBeVisible();
-  await tab(page,'Material & stress');await expect(page.locator('#ss-cv')).toBeVisible();
+  await tab(page,'Material & stress');await page.locator('#toughness-helper-details summary').click();await expect(page.locator('#ss-cv')).toBeVisible();   // 0.99.72: opened, left untouched
   await upgradeServer(page);await tabVisible(page);
   await expect(page.locator('#update-banner')).toContainText('No unsaved work was found');
 });

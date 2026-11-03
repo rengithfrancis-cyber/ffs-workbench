@@ -137,12 +137,18 @@ async function saveSnapshot(page,name) {
 
 // 0.92.1: fill Assessment inputs; an input the selected route does not use is greyed out (proven not to affect the result), so it is
 // checked to be greyed out with its reason and skipped rather than typed into.
+// 0.99.72 (the single material editor): yield_strength, toughness and residual_stress are entered on Material & stress; the fixture goes
+// there for them and returns to Assessment, so callers keep their field lists.
+const MATERIAL_INPUTS=new Set(['yield_strength','toughness','residual_stress']);
 async function fillInputs(page,pairs){
+  let moved=false;
   for(const [k,v] of pairs){
+    if(!(await page.locator(`#${k}`).count())){await tab(page,MATERIAL_INPUTS.has(k)?'Material & stress':'Assessment');moved=moved||MATERIAL_INPUTS.has(k);}
     const el=page.locator(`#${k}`);
     if(await el.isDisabled()&&await el.getAttribute('data-not-used')){await expect(page.locator(`#${k}-unused`)).toBeVisible();continue;}
     await el.fill(v);
   }
+  if(moved)await tab(page,'Assessment');
 }
 // 0.99.58: one bounded walk through the step guide, shared by samples.spec.cjs and own-workflow.spec.cjs (Codex R-84 and the 0.99.56/0.99.57
 // follow-ups). Each pass fills the sample panel if it is offered, waits for the step's own control, then clicks Run (default) or stops when

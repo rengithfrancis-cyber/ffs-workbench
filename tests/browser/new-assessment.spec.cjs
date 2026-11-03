@@ -1,4 +1,4 @@
-const {test,expect}=require('./fixtures.cjs');
+const {test,expect,fillInputs}=require('./fixtures.cjs');
 const busy=page=>expect(page.locator('body')).toHaveAttribute('aria-busy','false');
 
 // 0.94.0 (EDR-H31): a first-time user starts a fillet-weld assessment with no template, enters only what the solution needs, is told
@@ -23,7 +23,7 @@ test('a new assessment from scratch: describe the flaw, enter what the solution 
   await expect(page.locator('#subtitle')).not.toContainText('Template');
 
   // Unsaved work is kept in the browser.
-  for(const [k,v] of [['thickness','1'],['depth','0.05'],['half_length','0.3'],['yield_strength','38000'],['residual_stress','0'],['toughness','80']])await page.locator('#'+k).fill(v);
+  await fillInputs(page,[['thickness','1'],['depth','0.05'],['half_length','0.3'],['yield_strength','38000'],['residual_stress','0'],['toughness','80']]);   // 0.99.72: the material inputs are on Material & stress; the fixture goes there and back
   await page.reload();await busy(page);
   await expect(page.locator('#pending-card')).toContainText('FW-1 toe crack');
   await page.locator('#resume-pending').click();await busy(page);
@@ -64,7 +64,7 @@ test('a route changed after the start is no longer recorded as the guide choice,
   for(const [k,v] of [['membrane_stress','10000'],['bending_stress','0']])await page.locator(`#plt-opt-${k}`).fill(v);
   await page.locator('#plt-opt-stress_source').fill('Test');
   await page.getByRole('tab',{name:'Assessment',exact:true}).click();
-  for(const [k,v] of [['thickness','1'],['half_length','0.5'],['yield_strength','38000'],['residual_stress','0'],['toughness','80']])await page.locator('#'+k).fill(v);
+  await fillInputs(page,[['thickness','1'],['half_length','0.5'],['yield_strength','38000'],['residual_stress','0'],['toughness','80']]);
   const run=page.waitForResponse(r=>/\/api\/drafts\/[^/]+\/runs$/.test(r.url()));
   await page.locator('#run').click();
   const response=await run;expect(response.status()).toBe(201);

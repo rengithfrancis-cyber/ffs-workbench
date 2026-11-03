@@ -19,14 +19,13 @@ async function completedSample(page,id){
 test('R-87 (A): a sample fill of the Assessment yield moves the linked 9D yield with it, and the saved draft carries one value',async({page})=>{
   test.setTimeout(120000);
   await completedSample(page,'sample-01');
-  await tab(page,'Assessment');await page.locator('#yield_strength').fill('30000');await page.locator('#yield_strength').dispatchEvent('input');
-  await tab(page,'Material & stress');await page.locator('#residual-mode').selectOption('annex_9d');
+  await tab(page,'Material & stress');await page.locator('#yield_strength').fill('30000');await page.locator('#yield_strength').dispatchEvent('input');   // 0.99.72
+  await page.locator('#residual-mode').selectOption('annex_9d');
   await expect(derived(page,'residual-yield_strength')).toContainText('30,000');
   for(const [sel,text] of [['#property-residual-source','WPS-12 (test)'],['#property-residual-applicability_note','As-welded (test)']])
     if(await page.locator(sel).count()){await page.locator(sel).fill(text);await page.locator(sel).dispatchEvent('input');}
   await page.locator('#journey ol [data-step="material"]').click();await page.locator('#sample-fill').click();await busy(page);
-  await tab(page,'Assessment');await expect(page.locator('#yield_strength')).toHaveValue('38000');
-  await tab(page,'Material & stress');
+  await tab(page,'Material & stress');await expect(page.locator('#yield_strength')).toHaveValue('38000');
   await expect(derived(page,'residual-yield_strength')).toContainText('38,000');                                  // 0.99.70: "30,000 psi, the Assessment yield strength"
   await expect(page.locator('#property-yield_strength')).toHaveValue('38000');
   const saved=page.waitForResponse(r=>/\/api\/drafts\//.test(r.url())&&r.request().method()==='PUT');
@@ -38,8 +37,8 @@ test('R-87 (A): a sample fill of the Assessment yield moves the linked 9D yield 
 test('R-87 (B): a sample profile that replaces a linked one starts as the sample\'s own value, not a link, and does not follow a later edit',async({page})=>{
   test.setTimeout(120000);
   await completedSample(page,'sample-06');
-  await tab(page,'Assessment');await page.locator('#yield_strength').fill('30000');await page.locator('#yield_strength').dispatchEvent('input');
-  await tab(page,'Material & stress');
+  await tab(page,'Material & stress');await page.locator('#yield_strength').fill('30000');await page.locator('#yield_strength').dispatchEvent('input');   // 0.99.72
+  await tab(page,'Assessment');await tab(page,'Material & stress');
   if(await page.locator('[data-relink-field="residual-yield_strength"]').count())await page.locator('[data-relink-field="residual-yield_strength"]').click();
   await expect(derived(page,'residual-yield_strength')).toContainText('30,000');
   await page.locator('#journey ol [data-step="residual"]').click();await page.locator('#sample-fill').click();await busy(page);
@@ -48,7 +47,7 @@ test('R-87 (B): a sample profile that replaces a linked one starts as the sample
   await expect(page.locator('#property-yield_strength')).toHaveValue('38000');
   await expect(derived(page,'residual-yield_strength')).toHaveCount(0);
   await expect(page.locator('[data-relink-field="residual-yield_strength"]')).toContainText('30,000');            // the way back names the Assessment value
-  await tab(page,'Assessment');await page.locator('#yield_strength').fill('41000');await page.locator('#yield_strength').dispatchEvent('input');
-  await tab(page,'Material & stress');
+  await page.locator('#yield_strength').fill('41000');await page.locator('#yield_strength').dispatchEvent('input');
+  await tab(page,'Assessment');await tab(page,'Material & stress');
   await expect(page.locator('#property-yield_strength')).toHaveValue('38000');                                   // 0.99.70: 41000, inherited link
 });

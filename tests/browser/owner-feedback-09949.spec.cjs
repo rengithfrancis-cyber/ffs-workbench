@@ -15,7 +15,8 @@ async function setNumber(page,id,value){const el=page.locator(id);await el.fill(
 
 test('material in one place: the 9F yield is prefilled from the Assessment, Kmat is shown before a run and a wrong-unit yield is refused where it is typed',async({page})=>{
   await newCylinder(page,'Feedback material');
-  for(const [k,v] of [['#inside_radius',162],['#thickness',0.5],['#depth',0.0625],['#half_length',0.0625],['#pressure',5000],['#residual_stress',0],['#yield_strength',36000]])await setNumber(page,k,v);
+  for(const [k,v] of [['#inside_radius',162],['#thickness',0.5],['#depth',0.0625],['#half_length',0.0625],['#pressure',5000]])await setNumber(page,k,v);
+  await tab(page,'Material & stress');for(const [k,v] of [['#residual_stress',0],['#yield_strength',36000]])await setNumber(page,k,v);await tab(page,'Assessment');   // 0.99.72: entered in Material & stress
   await expect(page.locator('#toughness-line')).toContainText('Supplied');
   await tab(page,'Material & stress');
   await page.locator('#material-mode').selectOption('indexed_curve');

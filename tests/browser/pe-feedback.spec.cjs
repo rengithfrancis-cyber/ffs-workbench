@@ -1,4 +1,4 @@
-const {test,expect,openExample,runCurrent,tab,saveSnapshot}=require('./fixtures.cjs');
+const {test,expect,openExample,runCurrent,tab,saveSnapshot,fillInputs}=require('./fixtures.cjs');
 
 test('PE review: the 9B.12.2 general solution route from the fillet form, the austenitic toughness estimate, and the Step 9/10 statements in the report',async({page,context},testInfo)=>{
   await openExample(page);await tab(page,'Method & coefficients');
@@ -14,7 +14,7 @@ test('PE review: the 9B.12.2 general solution route from the fillet form, the au
   await page.locator('#plt-opt-membrane_stress').fill('15000');await page.locator('#plt-opt-bending_stress').fill('5000');
   await page.locator('#plt-opt-stress_source').fill('Uncracked tee-junction analysis');
   await tab(page,'Assessment');
-  for(const [k,v] of [['thickness','1'],['depth','0.2'],['half_length','0.8'],['residual_stress','0']])await page.locator(`#${k}`).fill(v);   // no residual recorded → STEP 9 states KI^SR = 0
+  await fillInputs(page,[['thickness','1'],['depth','0.2'],['half_length','0.8'],['residual_stress','0']]);   // 0.99.72: the material inputs are on Material & stress; the fixture goes there and back   // no residual recorded → STEP 9 states KI^SR = 0
   await tab(page,'Method & coefficients');
   const r=await runCurrent(page);
   expect(r.general_solution.clause).toBe('9B.12.2(a)');expect(r.general_solution.solutions_listed).toContain('KPSCE3');

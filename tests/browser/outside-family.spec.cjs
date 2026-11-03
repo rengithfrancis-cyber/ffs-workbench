@@ -1,4 +1,4 @@
-const {test,expect}=require('./fixtures.cjs');
+const {test,expect,fillInputs}=require('./fixtures.cjs');
 const busy=page=>expect(page.locator('body')).toHaveAttribute('aria-busy','false');
 
 // 0.99.5 (EDR-C132/H44): an outside-surface longitudinal cylinder crack starts from the solution guide like any other route — the
@@ -23,7 +23,7 @@ test('an outside-surface longitudinal cylinder crack starts as a normal assessme
   await expect(page.locator('#pressure-reference')).toContainText('−p/2 (9C.50)');
   await expect(page.locator('#crack-type')).toHaveCount(1);
   await page.getByRole('tab',{name:'Assessment',exact:true}).click();await busy(page);
-  for(const [k,v] of [['inside_radius','60'],['thickness','1'],['depth','0.2'],['half_length','1.6'],['pressure','275'],['yield_strength','38000'],['residual_stress','0'],['toughness','80']])await page.locator('#'+k).fill(v);
+  await fillInputs(page,[['inside_radius','60'],['thickness','1'],['depth','0.2'],['half_length','1.6'],['pressure','275'],['yield_strength','38000'],['residual_stress','0'],['toughness','80']]);   // 0.99.72: the material inputs are on Material & stress; the fixture goes there and back
   await page.locator('#journey [data-step="run"], #journey [data-journey-run]').first().click();await busy(page);
   const run=page.waitForResponse(r=>/\/api\/drafts\/[^/]+\/runs$/.test(r.url()));
   if(await page.locator('#journey [data-journey-run]').count())await page.locator('#journey [data-journey-run]').click();else await page.locator('#run').click();

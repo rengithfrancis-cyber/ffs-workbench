@@ -10,7 +10,7 @@ test('workbook options: ASME XI toughness with Tref from the exemption curve and
   await expect(page.locator('[data-candidate="nozzle_b_kcecle"]')).toContainText('KCECLE');
   await tab(page,'Material & stress');
   // design metal temperature helper: Tlocal −5 °F → T = 10 °F
-  await page.locator('#tdmt-local').fill('-5');
+  await page.locator('#toughness-helper-details summary').click();await page.locator('#tdmt-local').fill('-5');   // 0.99.72: the helpers are folded
   await page.locator('#tdmt-apply').click();
   await tab(page,'Assessment');
   await expect(page.locator('#temperature')).toHaveValue('10');
@@ -23,6 +23,7 @@ test('workbook options: ASME XI toughness with Tref from the exemption curve and
   await page.locator('#property-material-reference_source').fill('Exemption curve A per Part 3 Table 3.2 (test)');
   await page.locator('#property-material-applicability_note').fill('Carbon steel shell (test)');
   // sub-size Charpy helper
+  if(!(await page.locator('#toughness-helper-details').getAttribute('open')))await page.locator('#toughness-helper-details summary').click();
   await page.locator('#ss-cv').fill('30');await page.locator('#ss-tt').fill('60');await page.locator('#ss-t').fill('0.125');
   await page.locator('#ss-run').click();
   await expect(page.locator('#ss-result')).toContainText('Tshift 63.8907 °F');await expect(page.locator('#ss-result')).toContainText('EDR-D14');   // errata 23-879 item 16 sign (0.99.33)

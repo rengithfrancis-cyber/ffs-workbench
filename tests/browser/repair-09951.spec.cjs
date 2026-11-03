@@ -10,7 +10,7 @@ test('R-78: a cleared ambient yield stays blank when the Assessment yield change
   await page.locator('[data-reveal-field="specified_yield"]').click();await expect(page.locator('#property-specified_yield-note')).toContainText('Prefilled');   // 0.99.69: derived until revealed
   await page.locator('#property-specified_yield').fill('');await page.locator('#property-specified_yield').dispatchEvent('input');
   await expect(page.locator('#property-specified_yield-note')).toContainText('Entered');
-  await tab(page,'Assessment');await num(page,'#yield_strength',30400);
+  await num(page,'#yield_strength',30400);                                                             // 0.99.72: the yield is on this tab
   await tab(page,'Material & stress');
   await expect(page.locator('#property-specified_yield')).toHaveValue('');                            // 0.99.50: 30400, labelled "Entered"
   await expect(page.locator('#properties-check, #material-preview').first()).toBeVisible();
@@ -21,7 +21,7 @@ test('R-78: an explicitly entered ambient yield survives a unit round trip and a
   await page.locator('#material-mode').selectOption('asme_viii');
   await page.locator('[data-reveal-field="specified_yield"]').click();await page.locator('#property-specified_yield').fill('38000');await page.locator('#property-specified_yield').dispatchEvent('input');
   await tab(page,'Assessment');await page.locator('#units').selectOption('SI');
-  await page.locator('#units').selectOption('US');await num(page,'#yield_strength',30400);
+  await page.locator('#units').selectOption('US');await tab(page,'Material & stress');await num(page,'#yield_strength',30400);
   await tab(page,'Material & stress');
   expect(Number(await page.locator('#property-specified_yield').inputValue())).toBeCloseTo(38000,5);
 });

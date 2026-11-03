@@ -90,8 +90,8 @@ test('F2-1: the 9D yield link is explicit: entering the same number keeps it ind
   await page.locator('[data-reveal-field="residual-yield_strength"]').click();
   const initial=await page.locator('#property-yield_strength').inputValue();
   await page.locator('#property-yield_strength').fill(initial);await page.locator('#property-yield_strength').dispatchEvent('input');
-  await tab(page,'Assessment');await page.locator('#yield_strength').fill(String(Number(initial)*0.8));await page.locator('#yield_strength').dispatchEvent('input');
-  await tab(page,'Material & stress');
+  await page.locator('#yield_strength').fill(String(Number(initial)*0.8));await page.locator('#yield_strength').dispatchEvent('input');   // 0.99.72: the yield is on this tab
+  await tab(page,'Assessment');await tab(page,'Material & stress');
   await expect(page.locator('#property-yield_strength')).toHaveValue(initial);                                   // independent: did not follow
   await page.locator('[data-relink-field="residual-yield_strength"]').click();
   await expect(derived(page,'residual-yield_strength')).toBeVisible();
@@ -113,22 +113,21 @@ test('F2-3c: "Use the default cap" is distinct from clearing the override',async
 test('F2-1 (Codex audit): Basis & revisions refers to the designation entered on the Assessment tab instead of asking for it again',async({page})=>{
   test.setTimeout(120000);
   await genericDraft(page);
-  await page.locator('#material-designation').fill('SA-516 Grade 70, plate');await page.locator('#material-designation').dispatchEvent('input');
+  await tab(page,'Material & stress');await page.locator('#material-designation').fill('SA-516 Grade 70, plate');   // 0.99.72: entered in Material & stressawait page.locator('#material-designation').dispatchEvent('input');
   await tab(page,'Basis & revisions');
   await expect(page.locator('#derived-basis-material')).toContainText('SA-516 Grade 70, plate');                 // 0.99.68: a second designation input
-  await expect(page.locator('#derived-basis-material')).toContainText('entered on the Assessment tab');
+  await expect(page.locator('#derived-basis-material')).toContainText('entered in Material & stress');
   await expect(page.locator('#basis-material')).toHaveCount(0);
   await expect(page.locator('#basis-equipment_tag')).toBeVisible();                                              // the other basis fields are unchanged
   await page.locator('#basis-material-edit').click();await busy(page);
-  await expect(page.locator('.tabs [role="tab"][aria-selected="true"]')).toHaveText(/Assessment/);
+  await expect(page.locator('.tabs [role="tab"][aria-selected="true"]')).toHaveText(/Material & stress/);
   await expect(page.locator('#material-designation')).toBeFocused();
 });
 
 test('F2-1 (Codex audit): an assessment yield, an entered ambient minimum and an entered 9D base yield stay distinct through save and reopen',async({page,request})=>{
   test.setTimeout(120000);
   await genericDraft(page);
-  await page.locator('#yield_strength').fill('30000');await page.locator('#yield_strength').dispatchEvent('input');
-  await tab(page,'Material & stress');
+  await tab(page,'Material & stress');await page.locator('#yield_strength').fill('30000');await page.locator('#yield_strength').dispatchEvent('input');   // 0.99.72
   await page.locator('#material-mode').selectOption('asme_viii');
   await page.locator('[data-reveal-field="specified_yield"]').click();
   await page.locator('#property-specified_yield').fill('36000');await page.locator('#property-specified_yield').dispatchEvent('input');
@@ -142,8 +141,7 @@ test('F2-1 (Codex audit): an assessment yield, an entered ambient minimum and an
   const id=(await (await saved).json()).id;
   await page.reload();await busy(page);
   await page.locator(`[data-draft="${id}"]`).first().click();await busy(page);
-  await expect(page.locator('#yield_strength')).toHaveValue('30000');
-  await tab(page,'Material & stress');
+  await tab(page,'Material & stress');await expect(page.locator('#yield_strength')).toHaveValue('30000');
   await expect(page.locator('#property-specified_yield')).toBeVisible();await expect(page.locator('#property-specified_yield')).toHaveValue('36000');   // independent snapshots, shown as inputs
   await expect(page.locator('#property-yield_strength')).toBeVisible();await expect(page.locator('#property-yield_strength')).toHaveValue('38000');
   await expect(derived(page,'specified_yield')).toHaveCount(0);await expect(derived(page,'residual-yield_strength')).toHaveCount(0);
@@ -151,7 +149,7 @@ test('F2-1 (Codex audit): an assessment yield, an entered ambient minimum and an
   expect(stored.calculation.inputs.yield_strength).toBe(30000);expect(stored.calculation.material.specified_yield).toBe(36000);expect(stored.calculation.stress_profiles.residual.yield_strength).toBe(38000);
 });
 
-test('F2-1: the Assessment tab says which Material & stress values follow its yield strength',async({page})=>{
-  await openExample(page);
-  await expect(page.locator('#inputs-form')).toContainText('The Annex 9F specified minimum yield and the Annex 9D base-material yield take this value');
+test('F2-1: the Material card says which values follow its yield strength',async({page})=>{
+  await openExample(page);await tab(page,'Material & stress');
+  await expect(page.locator('#material-form')).toContainText('The Annex 9F specified minimum yield and the Annex 9D base-material yield take this value');   // 0.99.72: the sentence moved with the field
 });

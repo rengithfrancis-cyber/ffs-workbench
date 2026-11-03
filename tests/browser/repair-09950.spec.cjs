@@ -14,13 +14,13 @@ test('R-73: an explicitly entered ambient yield equal to the Assessment yield st
   await expect(page.locator('#property-specified_yield-note')).toContainText('Prefilled from the Assessment yield strength');
   await page.locator('#property-specified_yield').fill(initial);await page.locator('#property-specified_yield').dispatchEvent('input');   // the same number, entered
   await expect(page.locator('#property-specified_yield-note')).toContainText('Entered');
-  await tab(page,'Assessment');await num(page,'#yield_strength',Number(initial)*0.8);
+  await num(page,'#yield_strength',Number(initial)*0.8);                                              // 0.99.72: the yield is on this tab
   await tab(page,'Material & stress');
   await expect(page.locator('#property-specified_yield')).toHaveValue(initial);                      // 0.99.49: 30400
   // the prefilled value, never entered, still follows
   await page.locator('#material-mode').selectOption('supplied');await page.locator('#material-mode').selectOption('asme_viii');
   await expect(page.locator('#property-specified_yield')).toHaveValue(String(Number(initial)*0.8));
-  await tab(page,'Assessment');await num(page,'#yield_strength',Number(initial));
+  await num(page,'#yield_strength',Number(initial));
   await tab(page,'Material & stress');await expect(page.locator('#property-specified_yield')).toHaveValue(initial);
 });
 

@@ -4,7 +4,7 @@ const {test,expect,openExample,runCurrent,tab}=require('./fixtures.cjs');
 async function methodC(page,ratio){
   await openExample(page);await tab(page,'Method & coefficients');
   await page.locator('#coefficient-mode').selectOption('table_9b');await page.locator('#interaction-mode').selectOption('table_9_3');
-  await tab(page,'Assessment');const ys=Number(await page.locator('#yield_strength').inputValue());await tab(page,'Method & coefficients');
+  await tab(page,'Material & stress');const ys=Number(await page.locator('#yield_strength').inputValue());await tab(page,'Method & coefficients');   // 0.99.72: the yield is read on Material & stress
   const E=29e6,NU=0.3,FREF=1.4,SLOPE=1.9;
   const kr=lr=>{const s=lr*ys,eps=s/E+0.002*(s/ys)**8;return (E*eps/(lr*ys)+lr**3*ys/(2*E*eps))**-0.5;};
   const lines=[];for(let i=1;i<40;i++){const s=ys/FREF*i/25,k=SLOPE*s/kr(s*FREF/ys);lines.push(`${s} ${k*k*(1-NU*NU)/E}`);}

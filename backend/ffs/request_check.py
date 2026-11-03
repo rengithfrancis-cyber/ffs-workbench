@@ -10,6 +10,15 @@ from .relevance import OPTIONAL, input_relevance
 
 TABS = {'inputs': 'assessment', 'material': 'properties', 'stress_profiles': 'properties', 'component': 'properties',
         'applicability': 'applicability', 'remaining_life': 'remaining', 'load_cases': 'assessment'}
+# 0.99.72 (owner decision, the single material editor): these assessment inputs are entered on Material & stress.
+INPUT_TABS = {'yield_strength': 'properties', 'toughness': 'properties', 'residual_stress': 'properties'}
+
+
+def tab_of(loc):
+    keys = [k for k in loc if isinstance(k, str)]
+    if keys and keys[0] == 'inputs' and len(keys) > 1 and keys[1] in INPUT_TABS:
+        return INPUT_TABS[keys[1]]
+    return TABS.get(str(loc[0]), 'method') if loc else 'method'
 TAB_NAMES = {'assessment': 'Assessment', 'method': 'Method & coefficients', 'properties': 'Material & stress',
              'applicability': 'Applicability', 'remaining': 'Remaining life'}
 NAMES = {'inside_radius': 'Inside radius, Ri', 'thickness': 'Thickness, t', 'depth': 'Crack depth, a', 'half_length': 'Crack half-length, c',
@@ -129,7 +138,7 @@ def _request_check(body):
                 tab = 'assessment' if message.startswith('Enter ') else 'method'
                 items.append({'label': message, 'message': message, 'tab': tab, 'tab_name': TAB_NAMES[tab], 'loc': []})
                 continue
-            tab = TABS.get(str(loc[0]), 'method')
+            tab = tab_of(loc)
             blank = error['type'] in ('missing', 'float_type', 'string_type', 'string_too_short') and error.get('input') in (None, '')
             items.append({'label': _name(loc), 'message': 'required' if blank else message, 'tab': tab, 'tab_name': TAB_NAMES[tab],
                           'loc': [str(k) for k in loc]})
@@ -143,7 +152,7 @@ def _request_check(body):
             listed = {tuple(i['loc']) for i in items}
             for f in OPTIONAL:
                 if inputs.get(f) is None and used.get(f, {}).get('used') and ('inputs', f) not in listed:
-                    items.append({'label': NAMES[f], 'message': 'required', 'tab': 'assessment', 'tab_name': TAB_NAMES['assessment'], 'loc': ['inputs', f]})
+                    items.append({'label': NAMES[f], 'message': 'required', 'tab': tab_of(['inputs', f]), 'tab_name': TAB_NAMES[tab_of(['inputs', f])], 'loc': ['inputs', f]})
             items = [i for i in items if not (i['loc'] == [] and i['message'].startswith('Enter '))]
         for item in items:
             item['step'] = step_of(item['loc']) if item['loc'] else 'geometry'

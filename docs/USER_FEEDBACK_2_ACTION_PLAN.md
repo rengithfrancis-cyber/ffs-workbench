@@ -6,7 +6,9 @@ material fields to be minimised, and after Codex's independent reproduction on 0
 and its companion [implementation plan](CODEX_FEEDBACK_2_IMPLEMENTATION_PLAN.md). Each item below names what the workbench does today, what
 remains, the size, the acceptance test and the decision it needs. Nothing in it changes a calculation until the engineering decisions are
 taken and recorded in the register. **Delivered so far:** 0.99.69 ([FEEDBACK2_09969_INCREMENT.md](FEEDBACK2_09969_INCREMENT.md)), the derived
-material fields (F2-1) and the visible upper-shelf cap (F2-3c, display only).
+material fields (F2-1) and the visible upper-shelf cap (F2-3c, display only); 0.99.70 and 0.99.71, Codex's R-87/R-88 on those fields and the
+Reference-example preview (F2-3d), all closed by Codex; 0.99.72 ([MATERIAL_EDITOR_09972_INCREMENT.md](MATERIAL_EDITOR_09972_INCREMENT.md)), the
+single material editor on the owner's decision.
 
 ## 1. What the document contains, and what is already live
 
@@ -34,7 +36,7 @@ whether items 1, 2, 4 and the first half of 3 and 5 below are closed or reopened
 
 | # | Feedback | Status today (0.99.68, built; 0.99.56 live) | Remaining action | Size | Needs |
 |---|---|---|---|---|---|
-| F2-1 | Material properties asked for in two places (Fig. 1, 2); owner, 2 Nov: "check and optimize to minimize duplicate fields" | 0.99.49: σmsys prefilled from the Assessment yield when a method uses it; unit guard refuses 36 psi (EDR-H91); the Assessment tab shows the resolved Kmat. **0.99.69:** a value the workbench already holds is shown as derived, not asked again: the Annex 9F specified minimum yield (every method that reads it), the Annex 9D base-material yield (an explicit link, never inferred from equality) and the upper-shelf cap; each has "Enter a different value" and, once entered, "Use the Assessment yield strength" / "Use the default cap"; the inputs keep their ids, so the 0.99.49–0.99.51 follow-until-entered contracts hold | **Owner's decision (question 5):** stop here, or go on to Codex's single material editor (designation, assessment yield and supplied Kmat move to one editor on Material & stress; the Assessment tab shows a summary with an Edit link; the uniform residual value moves beside its profile selector). That step moves fields users and 34 browser specs know; it is the larger change | 0.99.69 S (done); editor M–L | Question 5 |
+| F2-1 | Material properties asked for in two places (Fig. 1, 2); owner, 2 Nov: "check and optimize to minimize duplicate fields" | 0.99.49: σmsys prefilled from the Assessment yield when a method uses it; unit guard refuses 36 psi (EDR-H91); the Assessment tab shows the resolved Kmat. **0.99.69:** a value the workbench already holds is shown as derived, not asked again: the Annex 9F specified minimum yield (every method that reads it), the Annex 9D base-material yield (an explicit link, never inferred from equality) and the upper-shelf cap; each has "Enter a different value" and, once entered, "Use the Assessment yield strength" / "Use the default cap"; the inputs keep their ids, so the 0.99.49–0.99.51 follow-until-entered contracts hold | **0.99.72 (owner's decision of 2 Nov):** the single material editor: designation, yield at the assessment temperature and supplied Kmat entered in Material & stress (Material and Fracture toughness cards); the uniform residual value under its profile selector; the Assessment tab a summary with Edit, keeping the assessment temperature; the helpers folded ([MATERIAL_EDITOR_09972_INCREMENT.md](MATERIAL_EDITOR_09972_INCREMENT.md)) | 0.99.69 S, 0.99.72 M (done) | Codex's review |
 | F2-2 | Flaw size asked for in two places (Fig. 3, 4) | 0.99.49: the 9.3.6 derivation sits folded under a and c, opens when used, states the recorded derivation above the fields | Verify on live. No further change proposed | — | Action 0 |
 | F2-3a | Indexed ferritic curve: cannot run, gives an error; Kmat should be calculated and shown (Fig. 2) | 0.99.49: Kmat and Tref shown before any run on both tabs; the two evidence texts marked "required to run"; the Material tab lists what is still needed. Codex's reproduction of the Figure 1–3 case on 0.99.68 (36,000 psi, T = 0 °F, curve A, carbon steel): the preview and a saved run give Tref = 73.74 °F and Kmat = 37.94 ksi√in once the two texts are supplied; 36 psi is refused with the unit guidance | Verify on live. If a run still fails, capture the "Still needed on this tab" list | — | Action 0 |
 | F2-3d | **Found by Codex (P2):** a Reference example (Example 9.5 and the Demethanizer cases) has editable material fields but no live toughness preview or completeness strip; the preview says "Kmat appears here once its inputs are entered" even when a run succeeds | **0.99.70:** the input check runs for every editable assessment in the workspace and the first preview is requested on render, so a Reference example shows the resolved Kmat and Tref and its "still needed" items before any run; the examples' recorded values are unchanged. **Closed by Codex** (all nine examples show numeric previews and material checks; the edited case's preview matches its run) | — | 0.99.70 S (done) | None |
@@ -65,21 +67,23 @@ Sizes: S under a day, M one to three days including tests, Codex's review and th
    browser test on the auto-fill.
 6. **0.99.74 — membrane + bending on the cylinder routes (F2-4):** after the PE decision on the mapping and sign convention: guide, model,
    UI, EDR entry, tests against the first-order polynomial route.
-7. **The single material editor (Codex's first increment), if the owner chooses it (question 5):** designation, assessment yield and supplied
-   Kmat in one editor, the Assessment tab a summary with an Edit link, the uniform residual value beside its profile; identical requests and
-   results before and after for unchanged inputs; the affected specs updated.
+7. **The single material editor — delivered 2 November as 0.99.72** on the owner's decision: designation, assessment yield and supplied
+   Kmat in one editor, the Assessment tab a summary with an Edit button, the uniform residual value beside its profile, the helpers folded;
+   identical requests for unchanged inputs; the fixture and nine specs updated. Codex's review requested. Decisions 2 and 3 (Table 9.2;
+   membrane + bending through the first-order polynomial) follow as items 5 and 6.
 
 Each increment follows the standing sequence (pre-freeze suites with the pending manifest, frozen evidence, clean-archive strict run,
 review request, kit baselined on the latest `AWS_DEPLOYMENT_*.md`). Nothing is deployed without Codex's pre-deploy checks and the owner.
 
 ## 4. Decisions and questions for the owner
 
-1. Which version did the reviewer use, and do the five original points stand after a refresh on the live service? (Action 0)
+**Answered by the owner on 2 November 2026:**
+
+1. Which version did the reviewer use, and do the five original points stand after a refresh on the live service? — **Proceed without it.**
 2. Tref for the Level 2 indexed curve: keep Eq. 9F.29 with the default Cv (as implemented), or adopt Table 9.2 / Eq. 9F.30 (the Level 1
-   reference temperature), or offer both with 9F.29 as the default? The two differ by about 16 °F at 36 ksi, curve A.
-3. Membrane + bending on the cylinder routes: approve the linear through-wall mapping and its sign convention, or keep the present
-   "not offered" with the switches?
-4. For F2-5c, the reviewer's exact inputs (component, route, coefficient source, residual method) when the run was refused.
-5. Material entry: is the 0.99.69 result (one owner per value, the consumers shown as derived with an explicit override) enough, or should
-   the single material editor Codex proposes follow (designation, assessment yield and supplied Kmat moved to Material & stress, the
-   Assessment tab a summary with an Edit link)?
+   reference temperature)? The two differ by about 16 °F at 36 ksi, curve A. — **Use Table 9.2** (next increment after 0.99.72; register
+   entry; the 9F.30 extraction confirmed against the PDF page first; 9F.29 stays selectable and the run records its basis).
+3. Membrane + bending on the cylinder routes: approve the linear through-wall mapping and its sign convention? — **Go with the first-order
+   polynomial** (σ0 = σm + σb, σ1 = −2σb, x from the cracked surface; register entry; the mapping shown and recorded).
+4. For F2-5c, the reviewer's exact inputs when the run was refused. — **Proceed without them.**
+5. Material entry: the 0.99.69 result, or the single material editor? — **Build the editor** (delivered as 0.99.72).
