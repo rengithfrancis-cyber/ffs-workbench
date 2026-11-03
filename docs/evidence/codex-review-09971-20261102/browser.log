@@ -1,0 +1,19 @@
+
+Running 9 tests using 1 worker
+
+  ✓  1 tests/browser/codex-independent-09971.spec.cjs:4:1 › independent residual survives sample material fill and draft reload (4.5s)
+  ✓  2 tests/browser/codex-independent-09971.spec.cjs:10:1 › sample profile reset survives unit roundtrip and relinks only deliberately (3.3s)
+  ✓  3 tests/browser/codex-independent-09971.spec.cjs:14:1 › pending assessment recovery restores snapshots without inheriting links (2.3s)
+  ✓  4 tests/browser/repair-09970.spec.cjs:25:1 › R-87: applying a library material moves the linked 9F and 9D yields with the Assessment yield; a later typed edit still follows (1.6s)
+  ✓  5 tests/browser/repair-09970.spec.cjs:41:1 › R-87 control: entered 9F and 9D yields survive a library application and a later Assessment edit, and offer the way back (1.7s)
+  ✓  6 tests/browser/repair-09970.spec.cjs:57:1 › R-88: the SI default cap shown is the converted 100 ksi√in the engine uses, not a rounded 110 MPa√m (1.3s)
+  ✓  7 tests/browser/repair-09970.spec.cjs:65:1 › F2-3d: a Reference example shows the live toughness preview and the completeness strip once its inputs are complete (1.7s)
+  ✓  8 tests/browser/repair-09971.spec.cjs:19:1 › R-87 (A): a sample fill of the Assessment yield moves the linked 9D yield with it, and the saved draft carries one value (3.0s)
+  ✓  9 tests/browser/repair-09971.spec.cjs:38:1 › R-87 (B): a sample profile that replaces a linked one starts as the sample's own value, not a link, and does not follow a later edit (2.9s)
+
+  9 passed (23.0s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

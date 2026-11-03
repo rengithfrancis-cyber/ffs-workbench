@@ -1,0 +1,14 @@
+{
+  "application_commit": "f1567a1",
+  "review_request": "a3d234b",
+  "disposition": "R-87 closed; no new actionable finding in focused review",
+  "browser_tests": {
+    "supplied": 6,
+    "independent": 3,
+    "passed": 9,
+    "failed": 0,
+    "duration_seconds": 23.0
+  },
+  "sample_yield_steps_audited": 55,
+  "deployment_checked": false
+}

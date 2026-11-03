@@ -1,0 +1,13 @@
+{
+  "sample-explicit-relink.json": "eb344ee271f6234f6abc69d372cb16458b926c098d67afeb1a8f31ec0cc74825",
+  "browser.log": "57839e44dc9ac399889bf9652b789a1354444ca77d5141330b208ad141c36a47",
+  "pending-recovery.png": "73c4f592bcec03c1d37257884f71909ce4d159cc13afe747a50055c687f13bc1",
+  "playwright-results.json": "d78bed338d595a15ac0d914b6a04414663c7e95984cf4966a8b7e3a7bd4547a6",
+  "sample-explicit-relink.png": "79fcb465d3e6e9f0efaa829d84ad78710f617131d39549cfba3bfd990189ff97",
+  "sample-order-audit.json": "e6dd25de0e496867e425b9e3e7b21d325d12da83151ad8b16e8d9023a9aba202",
+  "review-summary.json": "813d992f73d4783cb4b435efb6df1ce0924f62ac1ff7aecec35be66574a893fc",
+  "codex-independent-09971.spec.cjs": "bc25aedc0b00ef311d1701f040bdc37158811f1d52c4f286aa3f8e2d641724f5",
+  "independent-sample-reload.json": "b302c9675a0ca75fa6017f4577ebbe065fa1b7dd7ea0a9d61e534645e57c2496",
+  "independent-sample-reload.png": "cc660d9ecf2265d013a8e1c754ada39681edd388fafa52405c39174bc91c6d80",
+  "pending-recovery.json": "91b5133e4e7b0ebc6ab5a56c9748ced7f6ee1ef6f7be400595ee6c0f5b5e71a2"
+}

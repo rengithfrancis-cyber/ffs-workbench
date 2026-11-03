@@ -1,0 +1,582 @@
+[
+  {
+    "sample": "sample-01",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-02",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-03",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-04",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 240.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-05",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 240.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-06",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-07",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-08",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-09",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-10",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-11",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-12",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-13",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-14",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 105000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-15",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 105000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-16",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-17",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-18",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "indexed_curve",
+      "curve": "KIC",
+      "reference_temperature": 20.0,
+      "reference_source": "Illustrative Tref for SA-516-70 (Table 9.2 curve B class); confirm for the actual heat.",
+      "applicability_note": "Ferritic carbon steel plate, as-welded; lower-bound static initiation curve 9F.4.2.",
+      "upper_shelf_toughness": null
+    }
+  },
+  {
+    "sample": "sample-19",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "indexed_curve",
+      "curve": "KIC",
+      "reference_temperature": 20.0,
+      "reference_source": "Illustrative Tref for SA-516-70 (Table 9.2 curve B class); confirm for the actual heat.",
+      "applicability_note": "Ferritic carbon steel plate, as-welded; lower-bound static initiation curve 9F.4.2.",
+      "upper_shelf_toughness": null
+    }
+  },
+  {
+    "sample": "sample-20",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 40000.0,
+    "material": {
+      "mode": "indexed_curve",
+      "curve": "KIR",
+      "reference_temperature": -13.3,
+      "reference_source": "Demethanizer report: Tref = -13.3 \u00b0F from Table 9.2 (MYS 40 ksi)",
+      "applicability_note": "Lower-bound KIR (9F.4.2) as used by the source report; demo reproduction.",
+      "upper_shelf_toughness": null
+    }
+  },
+  {
+    "sample": "sample-21",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 40000.0,
+    "material": {
+      "mode": "indexed_curve",
+      "curve": "KIR",
+      "reference_temperature": -13.3,
+      "reference_source": "Demethanizer report: Tref = -13.3 \u00b0F from Table 9.2 (MYS 40 ksi)",
+      "applicability_note": "Lower-bound KIR (9F.4.2) as used by the source report; demo reproduction.",
+      "upper_shelf_toughness": null
+    }
+  },
+  {
+    "sample": "sample-22",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 40000.0,
+    "material": {
+      "mode": "indexed_curve",
+      "curve": "KIR",
+      "reference_temperature": -13.3,
+      "reference_source": "Demethanizer report: Tref = -13.3 \u00b0F from Table 9.2 (MYS 40 ksi)",
+      "applicability_note": "Lower-bound KIR (9F.4.2) as used by the source report; demo reproduction.",
+      "upper_shelf_toughness": null
+    }
+  },
+  {
+    "sample": "sample-23",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 37500.0,
+    "material": {
+      "mode": "indexed_curve",
+      "curve": "KIR",
+      "reference_temperature": -12.825,
+      "reference_source": "Demethanizer report: Tref = -12.825 \u00b0F from Table 9.2 (Table 9.2 Curve D, SMYS 37.5 ksi interpolated)",
+      "applicability_note": "Lower-bound KIR (9F.4.2) as used by the source report; demo reproduction.",
+      "upper_shelf_toughness": null
+    }
+  },
+  {
+    "sample": "sample-24",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-25",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 40000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-26",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-27",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-28",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-29",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-30",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-31",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-32",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-33",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-34",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-35",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-36",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-37",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-38",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-39",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-40",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-41",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-42",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-43",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-44",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-45",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-46",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 105000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-47",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 105000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-48",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-49",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-50",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-51",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-52",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-53",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-54",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  },
+  {
+    "sample": "sample-55",
+    "step": "material",
+    "replaces_material": true,
+    "replaces_profiles": false,
+    "assessment_yield": 38000.0,
+    "material": {
+      "mode": "supplied"
+    }
+  }
+]

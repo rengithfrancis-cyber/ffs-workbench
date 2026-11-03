@@ -1,0 +1,164 @@
+{
+  "saved": {
+    "id": "b2dfe174-79d3-4656-8228-7f369d152a8a",
+    "project_id": "e67b46e3-ff2f-4c7a-a726-c689dadcc2f9",
+    "revision": 2,
+    "created_at": "2026-11-03T01:08:39.715462+00:00",
+    "updated_at": "2026-11-03T01:08:40.268193+00:00",
+    "title": "Longitudinal surface crack in a cylindrical shell",
+    "basis": {
+      "equipment_tag": "",
+      "component": "",
+      "material": "",
+      "author": "",
+      "purpose": "",
+      "load_source": "",
+      "material_source": "",
+      "inspection_source": "",
+      "applicability_notes": ""
+    },
+    "calculation": {
+      "example_id": "new-pressure",
+      "inputs": {
+        "unit_system": "US",
+        "inside_radius": 60,
+        "thickness": 1,
+        "depth": 0.2,
+        "half_length": 1.6,
+        "pressure": 275,
+        "primary_stress": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "residual_stress": 29520,
+        "yield_strength": 38000,
+        "toughness": 53523.1,
+        "temperature": null
+      },
+      "coefficients": {
+        "mode": "table_9b"
+      },
+      "fad": {
+        "base_constraint": "plane_strain",
+        "edge_constraint": "plane_strain",
+        "lr_max": 1,
+        "interaction_mode": "table_9_3",
+        "base": null,
+        "edge": null,
+        "lr_max_basis": "unknown",
+        "tensile_strength": null,
+        "cutoff_source": null
+      },
+      "fad_curve": null,
+      "pressure_reference": "automatic",
+      "pressure_sif": "equation_9b_187",
+      "crack_length": "finite",
+      "crack_type": "surface",
+      "lbb": null,
+      "circumferential": null,
+      "remaining_life": null,
+      "sphere": null,
+      "plate": null,
+      "hole": null,
+      "arbitrary": null,
+      "embedded": null,
+      "nozzle": null,
+      "bar": null,
+      "ring": null,
+      "fillet": null,
+      "tee_junction": null,
+      "material_reference": null,
+      "load_cases": null,
+      "solution_selection": {
+        "declaration": {
+          "component": "cylinder",
+          "crack": "surface",
+          "orientation": "longitudinal",
+          "extent": "finite",
+          "surface": "inside",
+          "loading": "pressure",
+          "joint": "none",
+          "attachment": null,
+          "shell": null,
+          "nozzle_position": "G"
+        },
+        "chosen": "cyl_long_surface",
+        "reason": "Recommended by the solution guide for the declared component, crack, orientation, surface and loading."
+      },
+      "ductile_tearing": null,
+      "level3": null,
+      "limiting_flaw": null,
+      "annex_9i": null,
+      "method_c": null,
+      "component": null,
+      "primary_profile": null,
+      "characterization": null,
+      "material": {
+        "mode": "supplied"
+      },
+      "stress_profiles": {
+        "residual": {
+          "mode": "annex_9d",
+          "weld": "longitudinal_seam",
+          "condition": "as_welded",
+          "yield_basis": "specified_minimum",
+          "yield_strength": 32000,
+          "reference_surface": "inside",
+          "weld_width": null,
+          "distance": null,
+          "shell": "cylinder",
+          "direction": "perpendicular",
+          "heat_input": null,
+          "mean_radius": null,
+          "arc_current": null,
+          "arc_voltage": null,
+          "travel_speed": null,
+          "heat_input_rate": null,
+          "weld_material": null,
+          "welding_process": null,
+          "heat_input_bound": null,
+          "tee_member": null,
+          "profile_fit": null,
+          "repair_depth": null,
+          "original_weld": null,
+          "repair_fit": null,
+          "repair_basis": null,
+          "original_reference_surface": null,
+          "corner_direction": null,
+          "corner_joint": null,
+          "corner_member": null,
+          "corner_shell_thickness": null,
+          "corner_shell_radius": null,
+          "branch_material": null,
+          "source": "Independent WPS",
+          "applicability_note": "Synthetic as welded"
+        },
+        "secondary": {
+          "mode": "none"
+        }
+      },
+      "applicability": {
+        "declarations": {
+          "assessment_level": "level_2",
+          "component": "cylinder",
+          "crack_surface": "inside",
+          "orientation": "longitudinal",
+          "crack_shape": "semi_elliptical",
+          "stress_coordinate": "unknown",
+          "material_family": "unknown",
+          "weld_condition": "unknown",
+          "design_basis": "unknown",
+          "creep_range": "unknown",
+          "dynamic_loading": "unknown",
+          "crack_growth": "unknown",
+          "discontinuity_distance": null
+        },
+        "reviews": {}
+      }
+    }
+  },
+  "after": "Assessment 41000; residual 32000"
+}
