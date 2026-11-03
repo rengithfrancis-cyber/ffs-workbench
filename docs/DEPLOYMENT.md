@@ -63,11 +63,11 @@ is the pipeline that promotes one image through the stages:
 |---|---|---|
 | `deploy/aws/shared/` | The image repository (ECR, immutable tags, scanned on push), the GitHub Actions OIDC trust and the build role that only pipeline runs on `main` may assume | `ffs-workbench/shared.tfstate` |
 | `deploy/aws/modules/stage/` | One stage: network, database, ECS service, load balancer, optional Cognito sign-in, alarms and the stage's deploy role. Tested offline by `terraform test` (mock provider) | — |
-| `deploy/aws/stages/beta`, `gamma`, `prod` | Roots calling the module with each stage's sizing (`main.tf`); `versions.tf`, `variables.tf` and `outputs.tf` are identical in all three | `ffs-workbench/<stage>.tfstate` |
+| `deploy/aws/stages/alpha`, `beta`, `gamma`, `prod` | Roots calling the module with each stage's sizing (`main.tf`); `versions.tf`, `variables.tf` and `outputs.tf` are identical in all four | `ffs-workbench/<stage>.tfstate` |
 | `deploy/aws/cutover/` | Temporary, for [replacing ffs-pe-eval](#replacing-ffs-pe-eval): a private transfer bucket and two one-off tasks, a dump next to the source database and a verified restore next to the target. Tested offline by `terraform test` | `ffs-workbench/cutover.tfstate` |
 
 **Pipeline.** After CI succeeds on a push to `main`, the Deploy workflow builds the image **once** (tag `sha-<12 hex>`, pushed by
-the shared build role) and promotes that same image: **beta → gamma → prod**. Each stage job runs in the GitHub environment of the
+the shared build role) and promotes that same image: **alpha → beta → gamma → prod**. Each stage job runs in the GitHub environment of the
 same name; the stage's AWS role trusts only that environment, so beta's credentials cannot touch prod. A stage job registers a
 task definition revision with the image, rolls the service (the ECS circuit breaker rolls back tasks that fail `/api/ready`),
 confirms the service runs exactly that image, and checks the edge (`scripts/smoke_deployment.py`): the URL's listener rule must
@@ -75,30 +75,46 @@ forward to that service's target group, the host must resolve to its load balanc
 request must redirect to that stage's own Cognito domain and client with that stage's callback (0.99.28, review R-43). The stage
 jobs take this tooling (the action and the smoke script) from the pipeline's own revision, the head of `main` that started the
 run; the commit being deployed is used only to build its image, so rolling back to a commit older than the pipeline works
-(review R-41). Before any stage can run an image, the pipeline tags it `keep-<12 hex>` and gives the stages only that tag; the
-stage configuration (first image, admin task) accepts no other. The repository has no ECR lifecycle policy, because an ECR rule can
+(review R-41). Before any stage can run an image, the pipeline tags it `keep-<12 hex>` to protect retention and gives every stage the same
+`repository@sha256:<digest>` URI. The exact published image passes `scripts/check_release_image.py` against disposable PostgreSQL
+(production mode, version, anonymous denials, secure session, project save, PDF, logout and non-root user) before alpha can run.
+The stage configuration still accepts only a protected tag for bootstrap and the admin task. Reused images are smoke-tested too. The repository has no ECR lifecycle policy, because an ECR rule can
 only expire images (a "keep" rule still expires them past its count). Instead each run deletes old images itself
 (`scripts/ecr_cleanup.py`): only images whose tags are all `sha-*`, keeping the newest `IMAGE_RETENTION_COUNT` (60) and the run's own.
 A `keep-*` image is never deleted by the pipeline, however many there are, so an image a stage runs or may roll back to stays in
 ECR; remove one only by hand, after checking that no stage uses it (0.99.30, review R-42). A stage that is paused (`app_paused`) is refused. A stage runs only when it is
-listed in the repository variable `DEPLOY_STAGES`, and gamma and prod each need the previous stage to have succeeded in the same
-run. Configure the **prod** environment with required reviewers so a person approves every production deployment. Version tags
+listed in the repository variable `DEPLOY_STAGES`. This must be empty or an ordered prefix: `alpha`, `alpha,beta`,
+`alpha,beta,gamma`, or `alpha,beta,gamma,prod`; any other value fails before AWS authentication. Each cell needs its predecessor
+to have succeeded in the same run. A failed rollout or smoke check stops promotion.
+Configure the **prod** environment with required reviewers so a person approves every production deployment.
+The workflow reads the actual environment settings and refuses production if the reviewer rule is absent or unreadable, both
+before building and immediately before deployment. A manual workflow start does not substitute for that gate. Version tags
 (`v*`) still publish the image to GitHub Container Registry as release markers; they no longer deploy to AWS.
 
-| Stage | Shape | Rough cost (us-east-2, on-demand) |
+| Cell | Purpose | Planned shape |
 |---|---|---|
-| beta | 1 task (1 vCPU / 2 GB), no NAT gateway (tasks in public subnets, inbound only from the load balancer), `db.t4g.micro` single-zone, 1-day backups, Cognito sign-in with MFA in front. Mirrors the hand-built `ffs-pe-eval` environment it replaces | about $75–90 a month plus storage, logs and transfer |
-| gamma | Prod-shaped: 2 tasks across two zones (scaling to 4), NAT gateway, `db.t4g.small` single-zone, 7-day backups, Cognito sign-in | about $150 a month |
-| prod | 2 tasks (scaling to 4), NAT gateway, `db.t4g.small` **Multi-AZ**, 14-day backups, Cognito sign-in until the firm-access decisions P-1–P-4 settle how accounts work | about $190 a month |
+| alpha | Internal integration after CI | One task, no NAT gateway, single-zone micro database, Cognito/MFA, separate data |
+| beta | User acceptance and PE evaluation | One task, no NAT gateway, single-zone micro database, Cognito/MFA, separate data |
+| gamma | Production rehearsal | Two tasks, NAT gateway, single-zone small database, Cognito/MFA |
+| prod | Approved releases | Two tasks, NAT gateway, Multi-AZ small database, Cognito/MFA, 14-day backups |
+
+These are definitions, not running environments. Obtain a fresh cost estimate before activation; the existing $200/month
+hosting ceiling does not authorize provisioning all four cells.
 
 Common to every stage: HTTPS only (ACM certificate, TLS 1.2/1.3, HTTP redirected), only `domain_name` is forwarded (any other host
 gets 404); RDS PostgreSQL 16, private, encrypted, TLS required, deletion protection and a final snapshot; the database password
 is generated by RDS in Secrets Manager and reaches the tasks only as `FFS_DATABASE_PASSWORD` (nothing secret in Terraform, the
 image or GitHub); CloudWatch logs and alarms for unhealthy tasks, server errors, database CPU and free storage (email via SNS).
 
-**Current decision (owner, 22 October 2026):** build the whole pipeline but stand up **beta only**, replacing `ffs-pe-eval`;
-gamma and prod wait for PE qualification and the firm-access decisions. The Cognito sign-in is an outer gate: the application's own
-accounts still apply behind it.
+**Current decision (owner, 2 November 2026): build and test first; keep the current AWS service.**
+The existing `ffs-pe-eval` service now runs 0.99.76. The four cells remain unprovisioned, with no GitHub environments or
+activation variables configured. This change does not import, replace or migrate that service. The historical beta cutover
+procedure below is optional future work and requires a separate migration decision.
+
+Activation also needs a controlled domain, a hosting-budget decision, per-cell administrators and a supported production
+approval gate. GitHub documents that required reviewers for a **private** repository are unavailable on Free, Pro and Team;
+confirm plan support before activating prod. The workflow fails closed if the gate cannot be configured.
+See [GitHub environment requirements](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments).
 
 ### One-time setup
 
@@ -125,9 +141,9 @@ needs a certificate for a name you control; it cannot use AWS's own load-balance
    passed: a hand-started run adds the protected tag `keep-<12 hex>` to the same image. Note that tag from the run's "Build image
    once" job (step "Protect the image…"). The stage configuration accepts only a `keep-<12 hex>` tag (review R-42).
 
-### Standing up a stage (beta first)
+### Standing up a stage (alpha first)
 
-1. `cd deploy/aws/stages/beta`; copy and fill `terraform.tfvars.example` (`image_tag` = the `keep-` tag from step 4 above,
+1. `cd deploy/aws/stages/alpha`; copy and fill `terraform.tfvars.example` (`image_tag` = the `keep-` tag from step 4 above,
    `ecr_repository_url` = the shared output) and `backend.hcl.example`; `terraform init -backend-config=backend.hcl`.
 2. `terraform apply` (about 10–15 minutes). Without Route 53, point your DNS at the `load_balancer_dns_name` output.
 3. **Invite the people who may reach the stage** in the Cognito user pool (`cognito_user_pool_id` output; console → Cognito →
@@ -151,25 +167,25 @@ needs a certificate for a name you control; it cannot use AWS's own load-balance
       in and change it at once (Verification & administration → Accounts → Change your password).
    5. Set `admin_bootstrap = false` and `terraform apply`: the secret is deleted without a recovery window, with its permission and
       the task definition. Then add the other accounts and set the workspace policy.
-5. **Connect the pipeline:** create the GitHub environment `beta` (Settings → Environments) and set the stage's
+5. **Connect the pipeline:** create the GitHub environment `alpha` (Settings → Environments) and set the stage's
    `github_environment_variables` output as that environment's variables (`AWS_REGION`, `AWS_DEPLOY_ROLE_ARN`, `AWS_ECS_CLUSTER`,
    `AWS_ECS_SERVICE`, `AWS_TASK_FAMILY`, `APP_URL`, `EDGE_SIGN_IN`, `COGNITO_DOMAIN`, `COGNITO_CLIENT_ID`). Then set the
-   repository variable `DEPLOY_STAGES` to `beta`.
-   The next green `main` build deploys to beta automatically.
+   repository variable `DEPLOY_STAGES` to `alpha`.
+   The next green `main` build deploys to alpha automatically.
 
-Gamma and prod are stood up the same way, later, from their own directories. Before adding `prod` to `DEPLOY_STAGES` (for example
-`beta,gamma,prod`), give the `prod` GitHub environment **required reviewers** and restrict it to the `main` branch.
+Beta, gamma and prod are stood up the same way, later, from their own directories. Before adding `prod` to `DEPLOY_STAGES` (for example
+`alpha,beta,gamma,prod`), give the `prod` GitHub environment **required reviewers** and restrict it to the `main` branch.
 
 ### Replacing ffs-pe-eval
 
 `ffs-pe-eval` (us-east-2) was built by hand for the PE evaluation (docs/PE_EVALUATION_LAUNCH_PLAN.md): ECS Express mode, one task,
-`db.t4g.micro`, no NAT gateway, Cognito with MFA in front. On 22 October 2026 Codex upgraded it to application 0.99.25; its
-PostgreSQL database then held **nine saved assessments** (immutable records) and the evaluation accounts. Beta reproduces the shape
+`db.t4g.micro`, no NAT gateway, Cognito with MFA in front. The current deployment is 0.99.76 at schema 14; its deployment evidence fingerprints 13 assessments and six draft revisions.
+The following is a future cutover procedure, not the current rollout plan. Refresh the baseline and record counts before using it. Beta reproduces the shape
 from Terraform; the records must be carried across, not recreated. Nothing may write to either database while it is copied: the
 source is frozen, beta runs no task (its application would create or migrate tables at start) and the pipeline cannot deploy to it
 (0.99.28, review R-44). To switch over:
 
-1. **Stand up beta paused.** Follow [Standing up a stage](#standing-up-a-stage-beta-first) steps 1–3 with `app_paused = true` in
+1. **Stand up beta paused.** Follow [Standing up a stage](#standing-up-a-stage-alpha-first) steps 1–3 with `app_paused = true` in
    `terraform.tfvars` before the first `terraform apply`, and **skip steps 4 and 5**: the copied database brings its accounts
    (`create_admin.py` refuses a workspace that has one), and the pipeline is connected only at the end. A paused stage has zero
    tasks and a scaling range of 0–0, and the deploy action refuses it. Confirm that nothing has run against beta's database:
@@ -204,8 +220,8 @@ source is frozen, beta runs no task (its application would create or migrate tab
    `aws ecs update-service --cluster <cluster> --service app --desired-count 1` (Terraform sets the task count only when it creates
    the service) and `aws ecs wait services-stable --cluster <cluster> --services app`. Repeat the launch plan's hosted acceptance
    checks against beta, including the nine assessments and their fingerprints in the application.
-7. **Connect the pipeline** ([Standing up a stage](#standing-up-a-stage-beta-first) step 5, with `COGNITO_DOMAIN` and
-   `COGNITO_CLIENT_ID`) and add `beta` to `DEPLOY_STAGES`.
+7. **Connect the pipeline** ([Standing up a stage](#standing-up-a-stage-alpha-first) step 5, with `COGNITO_DOMAIN` and
+   `COGNITO_CLIENT_ID`) and use `alpha,beta` for `DEPLOY_STAGES` after alpha passes.
 8. Invite the evaluation users to beta's Cognito user pool (Cognito users and their authenticators cannot be copied; each person
    sets up MFA again) and send them beta's address, which replaces the Express address.
 9. Only after the owner confirms beta, `terraform destroy` in `deploy/aws/cutover` (the transfer bucket and its dump, the task
@@ -359,7 +375,7 @@ migrated by opening it once with this release (back it up first).
 | Publish image | on a version tag `v*` after every other job passes: pushes `ghcr.io/<owner>/<repo>:<version>` and `latest` |
 
 `.github/workflows/deploy.yml` (0.99.26) starts after CI succeeds on `main`: it builds the image once and promotes it through the
-stages listed in `DEPLOY_STAGES` (beta → gamma → prod, prod with a required approval). See [§ AWS](#aws). It does nothing until
+stages listed in `DEPLOY_STAGES` (alpha → beta → gamma → prod, prod with a required approval). See [§ AWS](#aws). It does nothing until
 the AWS variables are set.
 
 Dependabot (`.github/dependabot.yml`) proposes weekly updates for pip, npm, the actions and the base image.

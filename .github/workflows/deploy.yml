@@ -1,7 +1,7 @@
 # Deployment pipeline (0.99.26, EDR-H65, docs/DEPLOYMENT.md#aws). Builds one immutable image per commit and promotes that same image
-# through the stages: beta → gamma → prod. It starts after CI succeeds on a push to main (or by hand, for a commit CI passed).
+# through the stages: alpha → beta → gamma → prod. It starts after CI succeeds on a push to main (or by hand, for a commit CI passed).
 #
-# Stages run only when listed in the repository variable DEPLOY_STAGES (e.g. "beta" now; "beta,gamma,prod" later) and each stage
+# Stages run only when listed in the repository variable DEPLOY_STAGES (e.g. "alpha" first; "alpha,beta,gamma,prod" later) and each stage
 # needs the one before it, so gamma and prod can only receive an image the previous stage accepted. Each stage job runs in the
 # GitHub environment of the same name: its AWS role trusts only that environment, and "prod" must be configured with required
 # reviewers so a person approves every production deployment. Nothing here creates infrastructure; that is Terraform's job.
@@ -63,6 +63,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ steps.commit.outputs.sha }}
+      - name: Cleanup tooling from the pipeline revision (R-41)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: pipeline
+      - name: Validate the promotion order and environment gates
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOY_STAGES: ${{ vars.DEPLOY_STAGES }}
+        run: python3 pipeline/scripts/check_deploy_config.py --stages "$DEPLOY_STAGES" --check-environments
       - id: version
         name: Application version (and a buildable revision)
         run: |
@@ -99,7 +109,7 @@ jobs:
       - id: protect
         name: Protect the image from cleanup before any stage can run it
         # Codex review R-42: an image tagged keep-<12 hex> is never deleted (the cleanup step below and scripts/ecr_cleanup.py), so an
-        # image a stage runs, or may roll back to, stays pullable however many builds follow. Stages are given only the keep-* tag: the
+        # image a stage runs, or may roll back to, stays pullable however many builds follow. The keep-* tag protects retention; stages receive its digest: the
         # stage jobs deploy this step's output, and the stage module's image_tag (the first image, the admin task) accepts nothing else.
         # Hand-started runs (first image, rollback) are protected even while DEPLOY_STAGES is empty, for that reason.
         if: vars.DEPLOY_STAGES != '' || github.event_name == 'workflow_dispatch'
@@ -121,13 +131,14 @@ jobs:
           fi
           kept=$(aws ecr describe-images --repository-name "$REPOSITORY" --image-ids imageTag="$keep" --query 'imageDetails[0].imageDigest' --output text)
           [ "$kept" = "$digest" ] || { echo "::error::$keep points at $kept, not $digest."; exit 1; }
+          [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]] || exit 1
           echo "Protected $digest as $keep."
-          echo "image=$REGISTRY/$REPOSITORY:$keep" >> "$GITHUB_OUTPUT"
-      - name: Cleanup tooling from the pipeline revision (R-41)
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          path: pipeline
+          echo "image=$REGISTRY/$REPOSITORY@$digest" >> "$GITHUB_OUTPUT"
+      - name: Smoke test the exact image to promote
+        env:
+          IMAGE: ${{ steps.protect.outputs.image || steps.push.outputs.image }}
+          VERSION: ${{ steps.version.outputs.app_version }}
+        run: python3 pipeline/scripts/check_release_image.py "$IMAGE" --expect-version "$VERSION"
       - name: Delete old images that no stage can run
         # The repository has no lifecycle policy (ECR rules can only expire, never keep, R-42). Only build-tagged images without a
         # keep-* tag are candidates; the newest IMAGE_RETENTION_COUNT of them (default 60) and this run's image are kept.
@@ -143,9 +154,41 @@ jobs:
             [ "$failures" = "0" ] || echo "::warning::$failures image(s) could not be deleted; the next run tries again."
           done < delete.jsonl
 
+  alpha:
+    name: Deploy to alpha
+    needs: image
+    if: contains(format(',{0},', vars.DEPLOY_STAGES), ',alpha,')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    environment:
+      name: alpha
+      url: ${{ vars.APP_URL }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Deployment tooling from the pipeline revision, not the application revision (R-41)
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: pipeline
+      - uses: ./pipeline/.github/actions/deploy-stage
+        with:
+          image: ${{ needs.image.outputs.image }}
+          app-version: ${{ needs.image.outputs.app_version }}
+          role-arn: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          region: ${{ vars.AWS_REGION }}
+          cluster: ${{ vars.AWS_ECS_CLUSTER }}
+          service: ${{ vars.AWS_ECS_SERVICE }}
+          task-family: ${{ vars.AWS_TASK_FAMILY }}
+          url: ${{ vars.APP_URL }}
+          edge-sign-in: ${{ vars.EDGE_SIGN_IN }}
+          cognito-domain: ${{ vars.COGNITO_DOMAIN }}
+          cognito-client-id: ${{ vars.COGNITO_CLIENT_ID }}
+
   beta:
     name: Deploy to beta
-    needs: image
+    needs: [image, alpha]
     if: contains(format(',{0},', vars.DEPLOY_STAGES), ',beta,')
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -218,6 +261,7 @@ jobs:
       url: ${{ vars.APP_URL }}
     permissions:
       contents: read
+      actions: read
       id-token: write
     steps:
       - name: Deployment tooling from the pipeline revision, not the application revision (R-41)
@@ -225,6 +269,10 @@ jobs:
         with:
           ref: ${{ github.sha }}
           path: pipeline
+      - name: Production approval is configured
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 pipeline/scripts/check_deploy_config.py --stages alpha,beta,gamma,prod --check-environments
       - uses: ./pipeline/.github/actions/deploy-stage
         with:
           image: ${{ needs.image.outputs.image }}

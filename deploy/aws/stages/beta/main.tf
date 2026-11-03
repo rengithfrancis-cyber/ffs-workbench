@@ -1,6 +1,4 @@
-# beta: the first stage, deployed automatically from every green main build. Sized like the hand-built ffs-pe-eval evaluation
-# environment it replaces (docs/DEPLOYMENT.md#replacing-ffs-pe-eval): one task, no NAT gateway, a micro single-zone database and
-# the invitation-only Cognito/MFA sign-in in front. Roughly $75–90 a month in us-east-2 before storage, logs and transfer.
+# beta: user acceptance and PE evaluation after alpha. Kept separate from the current ffs-pe-eval service.
 locals {
   stage = {
     environment              = "beta"

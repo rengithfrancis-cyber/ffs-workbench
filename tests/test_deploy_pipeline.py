@@ -23,7 +23,7 @@ import smoke_deployment as smoke  # noqa: E402
 from backend.app import APP_VERSION, create_app  # noqa: E402
 
 AWS = ROOT/'deploy/aws'
-STAGES = ('beta', 'gamma', 'prod')
+STAGES = ('alpha', 'beta', 'gamma', 'prod')
 
 
 def stage_values(stage):
@@ -49,17 +49,20 @@ class TerraformLayoutTests(unittest.TestCase):
         for s in STAGES:
             self.assertEqual(values[s]['environment'], s)
             self.assertIn(f'key          = "ffs-workbench/{s}.tfstate"', (AWS/'stages'/s/'backend.hcl.example').read_text())
-        self.assertEqual(len({v['vpc_cidr'] for v in values.values()}), 3)      # stages can share an account
+        self.assertEqual(len({v['vpc_cidr'] for v in values.values()}), 4)      # stages can share an account
 
     def test_stage_shapes(self):
-        beta, gamma, prod = (stage_values(s) for s in STAGES)
-        # beta reproduces the hand-built ffs-pe-eval evaluation environment it replaces
+        alpha, beta, gamma, prod = (stage_values(s) for s in STAGES)
+        # alpha and beta are isolated, small non-production cells
         self.assertEqual((beta['nat_gateway'], beta['app_count'], beta['app_max_count'], beta['db_instance_class'], beta['db_multi_az'], beta['cognito_sign_in']),
                          ('false', '1', '1', 'db.t4g.micro', 'false', 'true'))
         self.assertEqual((prod['nat_gateway'], prod['app_count'], prod['db_multi_az'], prod['db_backup_retention_days'], prod['cognito_sign_in']),
                          ('true', '2', 'true', '14', 'true'))
         self.assertEqual((gamma['nat_gateway'], gamma['app_count'], gamma['db_instance_class']), (prod['nat_gateway'], prod['app_count'], prod['db_instance_class']))
         self.assertIn('not qualified', beta['workspace_name'])
+        self.assertEqual(alpha['app_count'], '1')
+        self.assertEqual(alpha['db_instance_class'], beta['db_instance_class'])
+        self.assertEqual(alpha['nat_gateway'], 'false')
 
     def test_role_trust(self):
         shared = (AWS/'shared/main.tf').read_text()
@@ -74,7 +77,7 @@ class TerraformLayoutTests(unittest.TestCase):
 
     def test_module_tests_cover_each_shape(self):
         tests = (AWS/'modules/stage/tests/stage.tftest.hcl').read_text()
-        for run in ('beta_shape', 'prod_shape', 'no_outer_sign_in', 'unknown_stage_refused', 'paused_restore_target'):
+        for run in ('alpha_shape', 'beta_shape', 'prod_shape', 'no_outer_sign_in', 'unknown_stage_refused', 'paused_restore_target'):
             self.assertIn(f'run "{run}"', tests)
         self.assertIn('mock_provider "aws"', tests)
         self.assertIn('run "copy_tasks"', (AWS/'cutover/tests/cutover.tftest.hcl').read_text())
@@ -93,7 +96,7 @@ class TerraformLayoutTests(unittest.TestCase):
         runs = ' '.join(str(s.get('run', '')) for s in ci)
         self.assertIn('bash tests/check_backends.sh', runs)                       # the backend settings are parsed, not skipped
         check = (AWS/'tests/check_backends.sh').read_text()
-        for root in ('shared', 'stages/beta', 'stages/gamma', 'stages/prod', 'cutover'):
+        for root in ('shared', 'stages/alpha', 'stages/beta', 'stages/gamma', 'stages/prod', 'cutover'):
             self.assertIn(root, check)
         self.assertIn('-backend-config="$work/backend.hcl"', check)
         self.assertNotIn('1.6 or later', (ROOT/'docs/DEPLOYMENT.md').read_text())
@@ -148,8 +151,8 @@ class TerraformLayoutTests(unittest.TestCase):
         protect = next(s for s in image['steps'] if s.get('id') == 'protect')
         self.assertIn('keep="keep-${SHA:0:12}"', protect['run'])
         self.assertIn('[ "$kept" = "$digest" ]', protect['run'])                # the keep tag names the very same bytes
-        self.assertIn('echo "image=$REGISTRY/$REPOSITORY:$keep"', protect['run'])
-        self.assertEqual(image['outputs']['image'], '${{ steps.protect.outputs.image }}')   # stages receive only the protected tag
+        self.assertIn('echo "image=$REGISTRY/$REPOSITORY@$digest"', protect['run'])
+        self.assertEqual(image['outputs']['image'], '${{ steps.protect.outputs.image }}')   # stages receive the digest protected by that tag
         self.assertIn("vars.DEPLOY_STAGES != ''", protect['if'])
         self.assertIn("github.event_name == 'workflow_dispatch'", protect['if'])
         self.assertEqual([s.get('id') for s in image['steps']].index('push') + 1, image['steps'].index(protect))
@@ -160,8 +163,8 @@ class TerraformLayoutTests(unittest.TestCase):
                          {'ref': '${{ github.sha }}', 'path': 'pipeline'})
         self.assertNotIn('if', clean)                                              # also while DEPLOY_STAGES is empty
         action = (ROOT/'.github/actions/deploy-stage/action.yml').read_text()
-        self.assertIn('[[ "$IMAGE" =~ :keep-[0-9a-f]{12}$ ]]', action)
-        self.assertLess(action.index(':keep-[0-9a-f]{12}$'), action.index('amazon-ecs-deploy-task-definition'))
+        self.assertIn('@sha256:[0-9a-f]{64}$ ]]', action)
+        self.assertLess(action.index('@sha256:[0-9a-f]{64}$'), action.index('amazon-ecs-deploy-task-definition'))
 
 
 class PipelineTests(unittest.TestCase):
@@ -170,7 +173,7 @@ class PipelineTests(unittest.TestCase):
         self.assertNotIn('deploy-aws', ci['jobs'])
         self.assertNotIn('configure-aws-credentials', (ROOT/'.github/workflows/ci.yml').read_text())
         steps = ' '.join(str(s.get('run', '')) for s in ci['jobs']['terraform']['steps'])
-        for d in ('shared', 'modules/stage', 'stages/beta', 'stages/gamma', 'stages/prod'):
+        for d in ('shared', 'modules/stage', 'stages/alpha', 'stages/beta', 'stages/gamma', 'stages/prod'):
             self.assertIn(d, steps)
         self.assertIn('terraform test', steps)
 
@@ -217,10 +220,11 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(d['on']['workflow_run'], {'workflows': ['CI'], 'types': ['completed'], 'branches': ['main']})
         self.assertIs(d['concurrency']['cancel-in-progress'], False)
         jobs = d['jobs']
-        self.assertEqual(list(jobs), ['image', 'beta', 'gamma', 'prod'])
+        self.assertEqual(list(jobs), ['image', 'alpha', 'beta', 'gamma', 'prod'])
         self.assertIn("vars.AWS_BUILD_ROLE_ARN != ''", jobs['image']['if'])     # inert until the shared layer exists
         self.assertIn("conclusion == 'success'", jobs['image']['if'])
-        self.assertEqual(jobs['beta']['needs'], 'image')
+        self.assertEqual(jobs['alpha']['needs'], 'image')
+        self.assertEqual(jobs['beta']['needs'], ['image', 'alpha'])
         self.assertEqual(jobs['gamma']['needs'], ['image', 'beta'])
         self.assertEqual(jobs['prod']['needs'], ['image', 'gamma'])
         for stage in STAGES:
