@@ -1,0 +1,17 @@
+{
+  "REPRODUCE.txt": "b545e0e20454094c13cfcb86a546faf07e45182c5d3a63708ec22263e51fbe79",
+  "browser.log": "3b48d1af242494babca16614d2520e434b3fd966d5e51cc6cc3d6f5c76bfa137",
+  "codex-baselines-09976.spec.cjs": "3a93d953a5fe79cf900213c62ff02c7c5bdce43d4ab2697ed673f7d5927c569c",
+  "codex-preservation-09976.spec.cjs": "0be83253c11c8e33b2721165d94205bbcd633d11e3ada28f5aa10bae1582b6d4",
+  "draft-roundtrip.json": "d50f28f07e7d7a9bb57b2fbaf1d202db0fb741bc81bfb4bdf6f92716f66bda96",
+  "js-unit.log": "880d637518c664daff403a0c8968ffc78a57112061eea1ec6d479af2237ad592",
+  "playwright-results.json": "9ab3bc7d5ad309e07eeab2af438b08e7791f9d0313744d3c6e978fbbb9dc0033",
+  "points-distance.json": "342d2813f4ea047a7dcf5a06ea8fb6aad08572927f666a9a938811a7c69e34ce",
+  "points-x_over_t.json": "9732de8ffcd6cd873ac468283edf8dfb849122715e8a3b46f85a54c2882eb44c",
+  "repair-09975.spec.cjs": "d3e3fca0d97c2099695638724309efe24171518b4c604ad06c07fd2df19ffb9a",
+  "repair-09976.spec.cjs": "f97efc62967512ac56159c1d7ade69b2f6e749d3adc3f9890fb638e729aaf4e7",
+  "review-summary.json": "0a447691cf3ae019443b7d43a38187a85ea427b90782b1ddcbd2daac5305d3a5",
+  "roundtrip.png": "f2d9b78016f1310472280d9c2b2c3b045a13c17f8cac69cedf70f6954c39c2d6",
+  "same-turn.json": "33e26e777bf4d51afe1fa8a51d277b1740274c494687e93498c6c3fa8c533b84",
+  "source-warning.png": "9180b8a4f45937c64cc854d9251bacc81765e9c43995371eee6bd58c6ded7e92"
+}

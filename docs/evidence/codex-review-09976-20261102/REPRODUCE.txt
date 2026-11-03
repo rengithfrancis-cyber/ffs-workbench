@@ -1,0 +1,9 @@
+Independent closure review of commit 5a605be.
+
+Extract backend, web, scripts, tests, docs/fixtures, playwright.config.cjs and package.json from that commit to an isolated directory. Link installed node_modules. Copy the four evidence specs into tests/browser. Author specs differ only by an added per-test served-version guard. The independent specs use the project's per-test temporary FastAPI/SQLite fixtures; no running development app is reused.
+
+Create a sibling directory codex-review-09976-evidence for captures. Run:
+node node_modules/@playwright/test/cli.js test tests/browser/repair-09975.spec.cjs tests/browser/repair-09976.spec.cjs tests/browser/codex-preservation-09976.spec.cjs tests/browser/codex-baselines-09976.spec.cjs --workers=1
+npm run test:unit
+
+All 15 browser cases and 71 JS tests passed. playwright-results.json includes served-version attachments and fixture logs. The source-only reload case deliberately exercises the documented loss after the restored warning; it does not claim helpers are now persisted.

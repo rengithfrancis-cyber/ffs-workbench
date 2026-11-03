@@ -1,0 +1,858 @@
+{
+  "config": {
+    "configFile": "/Users/Jackie/Documents/ASME software/.work/codex-review-09976/playwright.config.cjs",
+    "rootDir": "/Users/Jackie/Documents/ASME software/.work/codex-review-09976/tests/browser",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "html",
+        {
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "/Users/Jackie/Documents/ASME software/.work/codex-review-09976/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "/Users/Jackie/Documents/ASME software/.work/codex-review-09976/tests/browser",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.cjs"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.56.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "codex-baselines-09976.spec.cjs",
+      "file": "codex-baselines-09976.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "method choice survives repeated conversion and reverting choice clears warning",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3753,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:34:43.414Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjk5Ljc2IiwiZW5naW5lX3ZlcnNpb24iOiIwLjY4LjEiLCJtb2RlIjoibG9jYWwtZGV2ZWxvcG1lbnQiLCJkYXRhYmFzZSI6InNxbGl0ZSJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68b3c40bc1a9c710dd1b-24db480b89ab6c19e8d7",
+          "file": "codex-baselines-09976.spec.cjs",
+          "line": 32,
+          "column": 1
+        },
+        {
+          "title": "distance points comments and source survive conversion and explicit reset clears baseline",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2669,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:34:47.688Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjk5Ljc2IiwiZW5naW5lX3ZlcnNpb24iOiIwLjY4LjEiLCJtb2RlIjoibG9jYWwtZGV2ZWxvcG1lbnQiLCJkYXRhYmFzZSI6InNxbGl0ZSJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68b3c40bc1a9c710dd1b-4af7198848a4ae93de51",
+          "file": "codex-baselines-09976.spec.cjs",
+          "line": 38,
+          "column": 1
+        },
+        {
+          "title": "same-turn input then units retains warning before settleEdits",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2220,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:34:50.366Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjk5Ljc2IiwiZW5naW5lX3ZlcnNpb24iOiIwLjY4LjEiLCJtb2RlIjoibG9jYWwtZGV2ZWxvcG1lbnQiLCJkYXRhYmFzZSI6InNxbGl0ZSJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68b3c40bc1a9c710dd1b-94830fae39d5d324cad8",
+          "file": "codex-baselines-09976.spec.cjs",
+          "line": 44,
+          "column": 1
+        },
+        {
+          "title": "unapplied source-only work remains warned and no entries are silently persisted",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2572,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:34:52.593Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjk5Ljc2IiwiZW5naW5lX3ZlcnNpb24iOiIwLjY4LjEiLCJtb2RlIjoibG9jYWwtZGV2ZWxvcG1lbnQiLCJkYXRhYmFzZSI6InNxbGl0ZSJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "68b3c40bc1a9c710dd1b-16617f368253980b58f7",
+          "file": "codex-baselines-09976.spec.cjs",
+          "line": 50,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "codex-preservation-09976.spec.cjs",
+      "file": "codex-preservation-09976.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "independent SI draft reload and both unit legs retain basis and Lr",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3679,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:34:55.177Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJoZWFsdGgiOnsic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC45OS43NiIsImVuZ2luZV92ZXJzaW9uIjoiMC42OC4xIiwibW9kZSI6ImxvY2FsLWRldmVsb3BtZW50IiwiZGF0YWJhc2UiOiJzcWxpdGUifSwiaGVhZGVyIjoiMC45OS43NiJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "35ba2006c0adaa336b07-717c2e4b908e1f56df96",
+          "file": "codex-preservation-09976.spec.cjs",
+          "line": 30,
+          "column": 1
+        },
+        {
+          "title": "independent point builder conversion distance",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2596,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:34:58.864Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJoZWFsdGgiOnsic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC45OS43NiIsImVuZ2luZV92ZXJzaW9uIjoiMC42OC4xIiwibW9kZSI6ImxvY2FsLWRldmVsb3BtZW50IiwiZGF0YWJhc2UiOiJzcWxpdGUifSwiaGVhZGVyIjoiMC45OS43NiJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "35ba2006c0adaa336b07-992f2d099f865e9703a4",
+          "file": "codex-preservation-09976.spec.cjs",
+          "line": 40,
+          "column": 43
+        },
+        {
+          "title": "independent point builder conversion x_over_t",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2555,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:35:01.469Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJoZWFsdGgiOnsic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC45OS43NiIsImVuZ2luZV92ZXJzaW9uIjoiMC42OC4xIiwibW9kZSI6ImxvY2FsLWRldmVsb3BtZW50IiwiZGF0YWJhc2UiOiJzcWxpdGUifSwiaGVhZGVyIjoiMC45OS43NiJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "35ba2006c0adaa336b07-cc7685ca3ff903e839b3",
+          "file": "codex-preservation-09976.spec.cjs",
+          "line": 40,
+          "column": 43
+        },
+        {
+          "title": "a delayed old-unit fit cannot restore Apply after switching units",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2367,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:35:04.033Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJoZWFsdGgiOnsic3RhdHVzIjoib2siLCJ2ZXJzaW9uIjoiMC45OS43NiIsImVuZ2luZV92ZXJzaW9uIjoiMC42OC4xIiwibW9kZSI6ImxvY2FsLWRldmVsb3BtZW50IiwiZGF0YWJhc2UiOiJzcWxpdGUifSwiaGVhZGVyIjoiMC45OS43NiJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "35ba2006c0adaa336b07-6e59243bb1a4bdee2f20",
+          "file": "codex-preservation-09976.spec.cjs",
+          "line": 50,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "repair-09975.spec.cjs",
+      "file": "repair-09975.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "R-89 (1): an applied basis converts with the unit switch; the run still reproduces it",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2473,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:35:06.417Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjk5Ljc2IiwiZW5naW5lX3ZlcnNpb24iOiIwLjY4LjEiLCJtb2RlIjoibG9jYWwtZGV2ZWxvcG1lbnQiLCJkYXRhYmFzZSI6InNxbGl0ZSJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "398a2f89f2cb5cc2d0cf-7a0e5bbd0e316cc88626",
+          "file": "repair-09975.spec.cjs",
+          "line": 27,
+          "column": 1
+        },
+        {
+          "title": "R-89 (2): entries staged in the builder convert before they are built; a fit made in the old units is dropped",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2411,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:35:08.902Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjk5Ljc2IiwiZW5naW5lX3ZlcnNpb24iOiIwLjY4LjEiLCJtb2RlIjoibG9jYWwtZGV2ZWxvcG1lbnQiLCJkYXRhYmFzZSI6InNxbGl0ZSJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "398a2f89f2cb5cc2d0cf-f1cfda99374cd0b6afef",
+          "file": "repair-09975.spec.cjs",
+          "line": 40,
+          "column": 1
+        },
+        {
+          "title": "R-89 (3): SI entries switched to US before building give the physical loading, Lr 0.5997 not 0.0041",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2578,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:35:11.324Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjk5Ljc2IiwiZW5naW5lX3ZlcnNpb24iOiIwLjY4LjEiLCJtb2RlIjoibG9jYWwtZGV2ZWxvcG1lbnQiLCJkYXRhYmFzZSI6InNxbGl0ZSJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "398a2f89f2cb5cc2d0cf-63b62009993932c17fbc",
+          "file": "repair-09975.spec.cjs",
+          "line": 55,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "repair-09976.spec.cjs",
+      "file": "repair-09976.spec.cjs",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "an edited builder stays listed by the update notice across a unit switch, and the fate still names the reload",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2577,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:35:13.915Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjk5Ljc2IiwiZW5naW5lX3ZlcnNpb24iOiIwLjY4LjEiLCJtb2RlIjoibG9jYWwtZGV2ZWxvcG1lbnQiLCJkYXRhYmFzZSI6InNxbGl0ZSJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e223ff5a0ca663c17934-6e6a8ed03454b9234466",
+          "file": "repair-09976.spec.cjs",
+          "line": 28,
+          "column": 1
+        },
+        {
+          "title": "an untouched builder is not listed before or after a unit switch (no permanent false warning)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2275,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:35:16.502Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjk5Ljc2IiwiZW5naW5lX3ZlcnNpb24iOiIwLjY4LjEiLCJtb2RlIjoibG9jYWwtZGV2ZWxvcG1lbnQiLCJkYXRhYmFzZSI6InNxbGl0ZSJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e223ff5a0ca663c17934-820a01feeeaf4c5546d9",
+          "file": "repair-09976.spec.cjs",
+          "line": 42,
+          "column": 1
+        },
+        {
+          "title": "after a conversion, fitting and applying the converted entries clears the item",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2266,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:35:18.787Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjk5Ljc2IiwiZW5naW5lX3ZlcnNpb24iOiIwLjY4LjEiLCJtb2RlIjoibG9jYWwtZGV2ZWxvcG1lbnQiLCJkYXRhYmFzZSI6InNxbGl0ZSJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e223ff5a0ca663c17934-9914f7d027ec9f274d42",
+          "file": "repair-09976.spec.cjs",
+          "line": 52,
+          "column": 1
+        },
+        {
+          "title": "after a conversion, closing the builder clears the item and reopening starts clean",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2460,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-03T05:35:21.063Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "served-version",
+                      "contentType": "application/json",
+                      "body": "eyJzdGF0dXMiOiJvayIsInZlcnNpb24iOiIwLjk5Ljc2IiwiZW5naW5lX3ZlcnNpb24iOiIwLjY4LjEiLCJtb2RlIjoibG9jYWwtZGV2ZWxvcG1lbnQiLCJkYXRhYmFzZSI6InNxbGl0ZSJ9"
+                    },
+                    {
+                      "name": "browser-errors",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    },
+                    {
+                      "name": "server-log",
+                      "contentType": "text/plain",
+                      "body": ""
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e223ff5a0ca663c17934-aca65ab07c006f8e12cf",
+          "file": "repair-09976.spec.cjs",
+          "line": 63,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-03T05:34:43.087Z",
+    "duration": 40532.399,
+    "expected": 15,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

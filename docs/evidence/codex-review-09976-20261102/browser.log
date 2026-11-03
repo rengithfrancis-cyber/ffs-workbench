@@ -1,0 +1,25 @@
+
+Running 15 tests using 1 worker
+
+  ✓   1 tests/browser/codex-baselines-09976.spec.cjs:32:1 › method choice survives repeated conversion and reverting choice clears warning (3.8s)
+  ✓   2 tests/browser/codex-baselines-09976.spec.cjs:38:1 › distance points comments and source survive conversion and explicit reset clears baseline (2.7s)
+  ✓   3 tests/browser/codex-baselines-09976.spec.cjs:44:1 › same-turn input then units retains warning before settleEdits (2.2s)
+  ✓   4 tests/browser/codex-baselines-09976.spec.cjs:50:1 › unapplied source-only work remains warned and no entries are silently persisted (2.6s)
+  ✓   5 tests/browser/codex-preservation-09976.spec.cjs:30:1 › independent SI draft reload and both unit legs retain basis and Lr (3.7s)
+  ✓   6 tests/browser/codex-preservation-09976.spec.cjs:40:43 › independent point builder conversion distance (2.6s)
+  ✓   7 tests/browser/codex-preservation-09976.spec.cjs:40:43 › independent point builder conversion x_over_t (2.6s)
+  ✓   8 tests/browser/codex-preservation-09976.spec.cjs:50:1 › a delayed old-unit fit cannot restore Apply after switching units (2.4s)
+  ✓   9 tests/browser/repair-09975.spec.cjs:27:1 › R-89 (1): an applied basis converts with the unit switch; the run still reproduces it (2.5s)
+  ✓  10 tests/browser/repair-09975.spec.cjs:40:1 › R-89 (2): entries staged in the builder convert before they are built; a fit made in the old units is dropped (2.4s)
+  ✓  11 tests/browser/repair-09975.spec.cjs:55:1 › R-89 (3): SI entries switched to US before building give the physical loading, Lr 0.5997 not 0.0041 (2.6s)
+  ✓  12 tests/browser/repair-09976.spec.cjs:28:1 › an edited builder stays listed by the update notice across a unit switch, and the fate still names the reload (2.6s)
+  ✓  13 tests/browser/repair-09976.spec.cjs:42:1 › an untouched builder is not listed before or after a unit switch (no permanent false warning) (2.3s)
+  ✓  14 tests/browser/repair-09976.spec.cjs:52:1 › after a conversion, fitting and applying the converted entries clears the item (2.3s)
+  ✓  15 tests/browser/repair-09976.spec.cjs:63:1 › after a conversion, closing the builder clears the item and reopening starts clean (2.5s)
+
+  15 passed (40.5s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m
