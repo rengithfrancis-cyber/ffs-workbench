@@ -2,7 +2,7 @@
 # as a local release freeze: Python on SQLite and on PostgreSQL, the JavaScript units, the frontend/API contracts, the browser
 # suite, a production-image smoke test and a Terraform check of deploy/aws. A version tag (v*) also publishes the image to GitHub
 # Container Registry. Deployment to AWS is the separate Deploy workflow (deploy.yml), which starts after this one succeeds on main
-# and promotes one image through beta → gamma → prod (0.99.26, docs/DEPLOYMENT.md#aws).
+# and promotes one image through alpha → beta → gamma → prod (0.99.26, docs/DEPLOYMENT.md#aws).
 name: CI
 
 on:
@@ -139,31 +139,10 @@ jobs:
           tags: ffs-workbench:ci
           cache-from: type=gha
           cache-to: type=gha,mode=max
-      - name: Start PostgreSQL and the application
+      - name: Readiness, PostgreSQL, authentication, PDF and a saved record
         run: |
-          docker network create ffs
-          docker run -d --name db --network ffs -e POSTGRES_USER=ffs -e POSTGRES_PASSWORD=ffs -e POSTGRES_DB=ffs postgres:16.4-bookworm
-          for i in $(seq 1 30); do docker exec db pg_isready -U ffs -d ffs && break; sleep 2; done
-          docker run -d --name app --network ffs -p 8787:8787 -e FFS_DATABASE_URL=postgresql://ffs:ffs@db:5432/ffs ffs-workbench:ci
-      - name: Readiness, PostgreSQL, PDF and a saved record
-        run: |
-          for i in $(seq 1 30); do curl -fsS http://localhost:8787/api/ready && break; sleep 2; done
-          curl -fsS http://localhost:8787/api/health | tee health.json
-          python3 -c "import json; h=json.load(open('health.json')); assert h['database']=='postgres' and h['mode']=='production', h"
-          # 0.97.0 (E-01): the production image requires accounts; anonymous reads are refused until an administrator exists.
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8787/api/projects)" = 401
-          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8787/api/pdf/status)" = 401
-          docker exec -e FFS_ADMIN_PASSWORD=ci-smoke-admin-password app python scripts/create_admin.py --username ci.admin --display-name "CI admin"
-          curl -fsS -c jar -H 'Content-Type: application/json' -d '{"username":"ci.admin","password":"ci-smoke-admin-password"}' http://localhost:8787/api/auth/login > /dev/null
-          curl -fsS -b jar http://localhost:8787/api/pdf/status | python3 -c "import json,sys; s=json.load(sys.stdin); assert s['available'], s"
-          id=$(curl -fsS -b jar -X POST -H 'Content-Type: application/json' -d '{"name":"CI smoke"}' http://localhost:8787/api/projects | python3 -c "import json,sys; print(json.load(sys.stdin)['id'])")
-          curl -fsS -b jar -o report.pdf "http://localhost:8787/api/projects/$id/report.pdf"
-          test "$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:8787/api/projects/$id/report.pdf")" = 401
-          head -c 4 report.pdf | grep -q '%PDF'
-          docker exec app id -u | grep -qx 10001
-      - name: Container logs
-        if: always()
-        run: docker logs app
+          version=$(sed -n "s/^APP_VERSION = '\(.*\)'$/\1/p" backend/app.py)
+          python3 scripts/check_release_image.py ffs-workbench:ci --expect-version "$version"
 
   terraform:
     name: AWS infrastructure (Terraform fmt and validate)
@@ -182,7 +161,7 @@ jobs:
       - run: mkdir -p "$TF_PLUGIN_CACHE_DIR" && terraform fmt -check -recursive
       - name: Validate the shared layer, the stage module and every stage root
         run: |
-          for d in shared modules/stage stages/beta stages/gamma stages/prod cutover; do
+          for d in shared modules/stage stages/alpha stages/beta stages/gamma stages/prod cutover; do
             echo "::group::$d"
             (cd "$d" && terraform init -backend=false -input=false && terraform validate) || exit 1
             echo "::endgroup::"

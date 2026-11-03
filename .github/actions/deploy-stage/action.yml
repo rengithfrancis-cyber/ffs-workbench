@@ -6,7 +6,7 @@ name: Deploy one stage
 description: Roll an ECS service to an already-built image and verify it.
 inputs:
   image:
-    description: Image URI with its protected keep-<12 hex> tag (R-42).
+    description: Image URI pinned to the tested sha256 digest, retained by a keep-* tag (R-42).
     required: true
   app-version:
     description: APP_VERSION of the commit (checked through the edge when the stage has no outer sign-in).
@@ -49,7 +49,7 @@ runs:
       run: |
         [ -n "$ROLE" ] && [ -n "$URL" ] || { echo "::error::Set the Terraform github_environment_variables output as this environment's variables."; exit 1; }
         case "$EDGE" in cognito|none) ;; *) echo "::error::EDGE_SIGN_IN must be cognito or none."; exit 1;; esac
-        [[ "$IMAGE" =~ :keep-[0-9a-f]{12}$ ]] || { echo "::error::$IMAGE is not a protected keep-<12 hex> image (R-42)."; exit 1; }
+        [[ "$IMAGE" =~ ^[0-9]{12}\.dkr\.ecr\.[a-z0-9-]+\.amazonaws\.com/[a-z0-9._/-]+@sha256:[0-9a-f]{64}$ ]] || { echo "::error::$IMAGE must be an ECR image pinned to a sha256 digest."; exit 1; }
         if [ "$EDGE" = cognito ] && { [ -z "$COGNITO_DOMAIN" ] || [ -z "$COGNITO_CLIENT_ID" ]; }; then
           echo "::error::Set COGNITO_DOMAIN and COGNITO_CLIENT_ID from the Terraform github_environment_variables output."; exit 1
         fi

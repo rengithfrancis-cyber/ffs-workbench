@@ -10,7 +10,7 @@ python3 - <<'PY'
 import urllib.request
 urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:5000/ffs-ci-state', method='PUT'), timeout=10)
 PY
-for d in shared stages/beta stages/gamma stages/prod cutover; do
+for d in shared stages/alpha stages/beta stages/gamma stages/prod cutover; do
   echo "::group::backend init: $d"
   work=$(mktemp -d)
   had_lock=$([ -e "$aws_dir/$d/.terraform.lock.hcl" ] && echo yes || echo no)

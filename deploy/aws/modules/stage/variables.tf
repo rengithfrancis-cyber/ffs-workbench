@@ -1,9 +1,9 @@
 variable "environment" {
-  description = "Stage name (beta, gamma or prod); used in resource names and as the GitHub environment that may deploy here."
+  description = "Stage name (alpha, beta, gamma or prod); used in resource names and as the GitHub environment that may deploy here."
   type        = string
   validation {
-    condition     = contains(["beta", "gamma", "prod"], var.environment)
-    error_message = "environment must be beta, gamma or prod."
+    condition     = contains(["alpha", "beta", "gamma", "prod"], var.environment)
+    error_message = "environment must be alpha, beta, gamma or prod."
   }
 }
 

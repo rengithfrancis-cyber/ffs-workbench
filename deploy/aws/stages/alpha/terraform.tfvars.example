@@ -1,0 +1,19 @@
+# Copy to terraform.tfvars (ignored by git) and fill in.
+region             = "us-east-2"
+domain_name        = "alpha.ffs.example.com"
+route53_zone_id    = "Z0123456789ABCDEFGHIJ" # or leave empty and set certificate_arn
+# certificate_arn  = "arn:aws:acm:us-east-2:123456789012:certificate/..."
+ecr_repository_url = "123456789012.dkr.ecr.us-east-2.amazonaws.com/ffs-workbench" # deploy/aws/shared output
+image_tag          = "keep-0123456789ab"                                        # the protected tag of a hand-started Deploy run
+alarm_email        = "admin@example.com"
+# create_github_oidc_provider = true  # only when this stage is alone in its AWS account
+# First administrator (docs/DEPLOYMENT.md): turn on, run the task once, sign in, then set back to false and apply.
+# admin_bootstrap              = true
+# admin_bootstrap_username     = "admin.name"
+# admin_bootstrap_display_name = "A. Name"
+# Restore target (docs/DEPLOYMENT.md#replacing-ffs-pe-eval): create the stage with no task and no pipeline deployment until the copy is verified.
+# app_paused = true
+# Finder description reading (0.99.29; docs/DEPLOYMENT.md): off unless a model is named. Confirm availability, pricing and quotas first.
+# finder_model_id       = "us.anthropic.<model>"
+# finder_model_arns     = ["arn:aws:bedrock:us-east-2:123456789012:inference-profile/us.anthropic.<model>", "arn:aws:bedrock:us-east-1::foundation-model/anthropic.<model>", "arn:aws:bedrock:us-east-2::foundation-model/anthropic.<model>", "arn:aws:bedrock:us-west-2::foundation-model/anthropic.<model>"]
+# finder_monthly_tokens = 2000000
