@@ -127,6 +127,7 @@ register, full verification and a frozen manifest. Versions are targets; an incr
 | 0.99.70 | R-87/R-88 repairs (one transition for the Assessment yield; SI cap from the engine's conversion) and the Reference-example live preview (F2-3d) | **Delivered** ([REVIEW_REPAIR_09970_INCREMENT.md](REVIEW_REPAIR_09970_INCREMENT.md)); R-88 and F2-3d closed by Codex. |
 | 0.99.71 | Second repair of R-87 (the Learn sample fill as one ordered transition) | **Delivered** ([REVIEW_REPAIR_09971_INCREMENT.md](REVIEW_REPAIR_09971_INCREMENT.md)); R-87 closed by Codex. |
 | 0.99.72 | The single material editor (owner decision of 2 November 2026) | **Delivered** ([MATERIAL_EDITOR_09972_INCREMENT.md](MATERIAL_EDITOR_09972_INCREMENT.md)). |
+| 0.99.73 | Reference temperature from Part 9 Table 9.2 (owner decision 2; EDR-H98) | **Delivered** ([TABLE_9_2_TREF_09973_INCREMENT.md](TABLE_9_2_TREF_09973_INCREMENT.md)). |
 | 0.98.13 | Annex 9D I: applicability, data, heat input, modifying factors, girth and seam welds | **Delivered** ([ANNEX9D1_09813_INCREMENT.md](ANNEX9D1_09813_INCREMENT.md)): eleventh increment of the annex coverage plan. |
 | 0.98.12 | Weight functions (9B.14) | **Delivered** ([WEIGHTFN_09812_INCREMENT.md](WEIGHTFN_09812_INCREMENT.md)): tenth increment of the annex coverage plan; 9B.14.4 partial pending source review (EDR-C123). |
 | 0.98.11 | Nozzles, rings, bars and bolts, fillet welds, elbows, sleeves, clad (9B.7–9B.13, 9C.7–9C.13) | **Delivered** ([ATTACHMENTS_09811_INCREMENT.md](ATTACHMENTS_09811_INCREMENT.md)): ninth increment of the annex coverage plan. |

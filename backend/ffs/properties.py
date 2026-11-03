@@ -366,6 +366,18 @@ def resolve_properties(request, values, method):
             from .toughness_9f import charpy_tref
             tref_unit, tref_detail = charpy_tref(material.exemption_curve, _specified_yield(material, si)/(1.0 if si else 1000.0), material.steel_type,
                                                  material.charpy_energy, si)
+            tref_detail = {'basis': 'charpy_exemption', **tref_detail}
+            ref_input = tref_unit
+        elif material.tref_method == 'table_9_2':
+            # 0.99.73 (owner decision of 2 November 2026, EDR-H98): T_ref from Part 9 Table 9.2 / 9.2M, the Level 1 reference temperature
+            # (9F.2.4.4, Eqs. 9F.30–9F.33), by linear interpolation in σmsys within the printed rows; outside them the lookup refuses.
+            from .level1 import reference_temperature
+            smys = _specified_yield(material, si)/(1.0 if si else 1000.0)                         # MPa, or ksi for the printed US table
+            tref_unit, lookup = reference_temperature('SI' if si else 'US', material.steel_type, material.exemption_curve, smys)
+            tref_detail = {'basis': 'table_9_2', 'exemption_curve': material.exemption_curve, 'steel_type': material.steel_type,
+                           'cv_basis': '20 J / 15 ft·lb (carbon) or 27 J / 20 ft·lb (low alloy), fixed by Table 9.2 (9F.2.4.4)',
+                           'equation': {'carbon': '9F.30 (SI) / 9F.31 (US)', 'low_alloy': '9F.32 (SI) / 9F.33 (US)'}[material.steel_type],
+                           'tref': tref_unit, **lookup}
             ref_input = tref_unit
         else:
             ref_input = material.reference_temperature
@@ -398,13 +410,19 @@ def resolve_properties(request, values, method):
                            'cap_basis': ('User-supplied override; chemistry/test basis requires engineering review.' if supplied_cap else
                                          'Unknown-chemistry default: 100 ksi√in, converted consistently to display units; supplied 2021 9F.4.2.1(e)(1), PDF 882 / printed 9F-12. Publication status unverified.'),
                            'cap_applied': cap < raw}
+        material_record['tref_basis'] = material.tref_method
         if tref_detail is not None:
             material_record['tref_derivation'] = tref_detail
         if material.hydrogen is not None:
             material_record['hydrogen'] = material.hydrogen
             material_record['hydrogen_rule'] = ('Hydrogen embrittlement possible or unknown → KIR (crack-arrest lower bound, 9F.4.6.2)' if material.hydrogen != 'no'
                                                 else 'No hydrogen embrittlement → KIC')
-        warnings.append('Indexed toughness is a numerical ferritic-material curve estimate. Tref selection, material applicability and any upper-shelf limit require review; they are not derived from Table 9.2.')
+        if material.tref_method == 'table_9_2':
+            warnings.append('Indexed toughness is a numerical ferritic-material curve estimate. Tref is the Part 9 Table 9.2 Level 1 reference temperature '
+                            '(9F.2.4.4) for the selected exemption curve, steel group and σmsys, interpolated between the printed rows (owner decision, EDR-H98); '
+                            'material applicability and any upper-shelf limit require review.')
+        else:
+            warnings.append('Indexed toughness is a numerical ferritic-material curve estimate. Tref selection, material applicability and any upper-shelf limit require review; they are not derived from Table 9.2.')
         if not supplied_cap:
             warnings.append('No chemistry qualification or cap override was supplied. Indexed toughness is capped at 100 ksi√in using the supplied 2021 unknown-chemistry rule; Tref and material eligibility still require review.')
         elif cap > 100000:

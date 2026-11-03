@@ -302,7 +302,7 @@ PARTIAL = {
     '9.4.4.2': ('backend/ffs/tearing.py','The uncertainty treatment (sensitivity analysis, partial safety factors or probabilistic) is recorded with its reference and an optional saved study of the workspace; the product does not perform the probabilistic analysis (EDR-F05).'),
     '9.4.4.3': ('backend/ffs/tearing.py','The documentation reference is recorded; the Engineer remains responsible for the limitations of the selected method.'),
     '9F.2.2': ('backend/ffs/toughness_9f.py','Sub-size Charpy correction 9F.1-9F.4 as printed (plates); the printed shift sign conflicts with 9F.2.2(a)(2) and the owner workbook (EDR-D13); 9F.5-9F.10 pipeline procedure remains.'),
-    '9F.2.4': ('backend/ffs/toughness_9f.py','Charpy transition consistent with the ASME VIII exemption curves (9F.22-9F.28) and T_ref by 9F.29 for the indexed curves; 9F.30-9F.33 (Table 9.2 values) remain tabulated in Level 1.'),
+    '9F.2.4': ('backend/ffs/toughness_9f.py','Charpy transition consistent with the ASME VIII exemption curves (9F.22-9F.28) and T_ref by 9F.29 for the indexed curves, or from Part 9 Table 9.2 (9F.30-9F.33, interpolated in SMYS; 0.99.73, EDR-H98); the Table 9.2 values are tabulated in Level 1.'),
     '9F.2.4.2': ('backend/ffs/toughness_9f.py','C_V-US 9F.22/9F.23, C_V-LS 9F.24/9F.25 with K_Id-LS 9F.26, D 9F.27, C 9F.28.'),
     '9F.2.4.3': ('backend/ffs/toughness_9f.py','T_ref by 9F.29 with C_V defaulting to 20 J / 15 ft-lb (carbon) or 27 J / 20 ft-lb (low alloy).'),
     '9F.3.5': ('backend/ffs/toughness_9f.py','K_Id and K_IC consistent with the ASME VIII Div 1/2 exemption curves, Eqs. 9F.40-9F.43, as a toughness method.'),
@@ -630,7 +630,7 @@ def main():
                    'kinds':dict(Counter(r['kind'] for r in entries if r['area']==area)),
                    'statuses':dict(Counter(r['implementation_status'] for r in entries if r['area']==area)),
                    'coverage_modes':dict(Counter(r['coverage_mode'] for r in entries if r['area']==area and r['coverage_mode']))} for area,bounds in AREAS.items()}
-    document={'id':'api-579-2021-part9-af-coverage','version':'2.0.68','application_version':'0.99.72','engine_version':'0.68.1',
+    document={'id':'api-579-2021-part9-af-coverage','version':'2.0.69','application_version':'0.99.73','engine_version':'0.68.1',
               'source':{'filename':PDF.name,'sha256':SOURCE_HASH,'pdf_pages':1478,'publication_status':'unverified','owner_response':'Publication status unknown'},
               'scope':'All Part 9 and Annexes 9A–9F; mandatory dependencies are tracked, not silently excluded.',
               'inventory_status':'annexes_9a_to_9f_mapped_pending_independent_review_part_9_mapping_in_progress',

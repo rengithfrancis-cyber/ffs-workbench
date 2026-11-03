@@ -143,7 +143,7 @@ class IndexedToughness(BaseModel):
     applicability_note: SourceNote
     upper_shelf_toughness: Positive | None = None
     # 0.92.0 (owner's Kmat workbook, ASME XI sheet): T_ref from the exemption-curve Charpy transition (9F.29) and the hydrogen rule.
-    tref_method: Literal['supplied', 'charpy_exemption'] = 'supplied'
+    tref_method: Literal['supplied', 'charpy_exemption', 'table_9_2'] = 'supplied'   # 0.99.73 (owner decision 2026-11-02, EDR-H98): Part 9 Table 9.2
     exemption_curve: Literal['A', 'B', 'C', 'D'] | None = None
     specified_yield: Positive | None = None       # σmsys, input stress unit
     steel_type: Literal['carbon', 'low_alloy'] = 'carbon'
@@ -166,6 +166,8 @@ class IndexedToughness(BaseModel):
             raise ValueError('A supplied reference temperature T_ref is needed (or derive it from the exemption curve, 9F.29).')
         if self.tref_method == 'charpy_exemption' and None in (self.exemption_curve, self.specified_yield):
             raise ValueError('9F.29 needs the ASME exemption curve and the specified minimum yield strength.')
+        if self.tref_method == 'table_9_2' and None in (self.exemption_curve, self.specified_yield):
+            raise ValueError('Table 9.2 needs the ASME exemption curve and the specified minimum yield strength.')
         if self.hydrogen in ('yes', 'unknown') and self.curve == 'KIC':
             raise ValueError('Hydrogen embrittlement possible or unknown: use the crack-arrest curve KIR (9F.4.6.2; owner workbook rule).')
         return self

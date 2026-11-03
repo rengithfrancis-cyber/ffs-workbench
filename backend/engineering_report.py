@@ -351,10 +351,16 @@ def material_blocks(request, result, u, w, basis=None):
         rows = [(f'Assessment temperature, T = {fv(t_)} {u["temperature"]}' + (f' = {fv(round(tf, 4))} °F' if si else ''), ''),
                 (f'T<sub>ref</sub> = {fv(tref)} {u["temperature"]}' + (f' = {fv(round(treff, 4))} °F' if si else '')
                  + f' <span class="fineprint">({text(m.get("source", ""))})</span>', ''),
+                *([(f'T<sub>ref</sub> from Part 9 Table 9.2{"M" if si else ""} (the Level 1 reference temperature, 9F.2.4.4), curve {text(m["tref_derivation"]["exemption_curve"])}, '
+                    f'{text(m["tref_derivation"]["steel_type"]).replace("_", " ")} steel, σ<sub>msys</sub> = {fv(m["tref_derivation"]["smys"])} {text(m["tref_derivation"].get("smys_unit", "MPa" if si else "ksi"))}: '
+                    f'rows ({fv(m["tref_derivation"]["rows"][0][0])}, {fv(m["tref_derivation"]["rows"][0][1])}) and ({fv(m["tref_derivation"]["rows"][1][0])}, {fv(m["tref_derivation"]["rows"][1][1])}), '
+                    f'weight {fv(round(m["tref_derivation"]["weight"], 4))}; T<sub>ref</sub> = {fv(round(m["tref_derivation"]["tref"], 4))} {u["temperature"]}', 'Table 9.2, 9F.30–9F.33')]
+                  if m.get('tref_derivation', {}).get('basis') == 'table_9_2' else []),
                 *([(f'T<sub>ref</sub> from the ASME exemption curve {text(m["tref_derivation"]["exemption_curve"])} Charpy transition (9F.2.4.2–9F.2.4.3): '
                     f'D = {fv(m["tref_derivation"]["D"])}, C = {fv(m["tref_derivation"]["C"])}, C<sub>V-US</sub> = {fv(round(m["tref_derivation"]["cv_upper"], 4))}, '
                     f'C<sub>V-LS</sub> = {fv(round(m["tref_derivation"]["cv_lower"], 4))}, C<sub>V</sub> = {fv(m["tref_derivation"]["cv"])} ({text(m["tref_derivation"]["cv_basis"])}); '
-                    'T<sub>ref</sub> = D + (C/2)·ln[(C<sub>V</sub> − C<sub>V-LS</sub>)/(C<sub>V-US</sub> − C<sub>V</sub>)]', '9F.22–9F.29')] if m.get('tref_derivation') else []),
+                    'T<sub>ref</sub> = D + (C/2)·ln[(C<sub>V</sub> − C<sub>V-LS</sub>)/(C<sub>V-US</sub> − C<sub>V</sub>)]', '9F.22–9F.29')]
+                  if m.get('tref_derivation', {}).get('basis', 'charpy_exemption') == 'charpy_exemption' and m.get('tref_derivation') else []),
                 *([('Curve selection', text(m['hydrogen_rule']))] if m.get('hydrogen_rule') else []),
                 (form + (' psi√in (US form)' if si else ''), eq),
                 (f'{sym} = ({c0} + {c1}·exp({k}·({fi(round(tf, 6))} − {fi(round(treff, 6))} + {shift})))·10<sup>3</sup> =', f'{fk(raw)} psi√in'),
