@@ -192,3 +192,22 @@ test('a load-case polynomial is blank, five finite numbers, or an error that say
   }
   assert.match(parseCasePolynomial('1,2,,4,5').error,/σ2 is empty/);assert.match(parseCasePolynomial('100000,0,0,0,typo').error,/"typo"/);
 });
+
+// 0.99.75 (Codex R-89): the recorded membrane-and-bending basis and the builder's staged entries convert with the unit switch; a result
+// fitted in the old units is dropped; x/t stays a ratio while a distance x converts.
+test('a unit switch converts the membrane-and-bending basis and the builder entries, and drops a stale fit',()=>{
+  const blocks={primaryProfile:{method:'membrane_bending',membrane_stress:20000,bending_stress:5000,source:'FEA'},
+    profileBuilder:{method:'membrane_bending',x_basis:'x_over_t',text:'0 32712\n0.5 29954\n# note\n1 27000',source:'FEA',membrane_stress:20000,bending_stress:5000,result:{coefficients:[25000,-10000,0,0,0]},basisPoints:[[0,1]],error:null}};
+  const si=convertAssessmentExtras(blocks,'US','SI');
+  close(si.primaryProfile.membrane_stress,20000*pressureFactor);close(si.primaryProfile.bending_stress,5000*pressureFactor);assert.equal(si.primaryProfile.source,'FEA');
+  close(si.profileBuilder.membrane_stress,20000*pressureFactor);close(si.profileBuilder.bending_stress,5000*pressureFactor);
+  assert.equal(si.profileBuilder.result,null);assert.equal(si.profileBuilder.basisPoints,null);
+  const lines=si.profileBuilder.text.split('\n');
+  assert.equal(lines[2],'# note');assert.equal(lines[0].split(' ')[0],'0');close(Number(lines[0].split(' ')[1]),32712*pressureFactor);assert.equal(lines[1].split(' ')[0],'0.5');
+  const back=convertAssessmentExtras(si,'SI','US');
+  close(back.primaryProfile.membrane_stress,20000);close(back.profileBuilder.bending_stress,5000);close(Number(back.profileBuilder.text.split('\n')[3].split(' ')[1]),27000);
+  const distance=convertAssessmentExtras({profileBuilder:{method:'points',x_basis:'distance',text:'0.5 10000',source:'',result:null}},'US','SI');
+  close(Number(distance.profileBuilder.text.split(' ')[0]),12.7);close(Number(distance.profileBuilder.text.split(' ')[1]),10000*pressureFactor);   // a distance x converts, a ratio does not
+  const untouched={profileBuilder:{method:'points',x_basis:'x_over_t',text:'',source:'',result:null,membrane_stress:null,bending_stress:null}};
+  assert.deepEqual(convertAssessmentExtras(untouched,'US','SI').profileBuilder,{...untouched.profileBuilder,basisPoints:null,error:null});
+});

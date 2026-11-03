@@ -32,3 +32,6 @@ passed, browser 315/315 on the final tree (`.work/verification/ver141/`, untrack
 the new offer and the README changelog limit, and the first browser run, also 315/315, preceded the limit change; all kept as `-1` logs).
 `test_membrane_bending_09974.py` and `membrane-bending-09974.spec.cjs` both fail on a clean archive of 0.99.73 (`c0d6ac2`). No deployment
 kit is built for 0.99.74 while the 0.99.68 kit is in your pre-deploy checks. No AWS resource, model, tag or release was created or changed.
+
+> **Answered** by [CODEX_REVIEW_09974.md](CODEX_REVIEW_09974.md): held for R-89 (P1, the unit switch left the membrane-and-bending basis and the
+> builder's staged entries unconverted); repaired in 0.99.75 ([CODEX_REVIEW_REQUEST_09975.md](CODEX_REVIEW_REQUEST_09975.md)).

@@ -162,7 +162,7 @@ export function convertAssessmentExtras(blocks, from, target) {
   const scale = (v, k) => v == null || v === '' || !Number.isFinite(Number(v)) ? v : Number(v)*k;
   const scaleList = (v, k) => v == null || v === '' ? v : Array.isArray(v) ? v.map(x => scale(x, k))
     : String(v).split(',').map(x => x.trim() === '' ? x : String(scale(x.trim(), k))).join(', ');
-  const {fad, materialReference, loadCases, tearing, lbbOptions, primaryProfile} = result;
+  const {fad, materialReference, loadCases, tearing, lbbOptions, primaryProfile, profileBuilder} = result;
   if (fad) fad.tensile_strength = scale(fad.tensile_strength, stress);
   if (materialReference && materialReference.unit_system !== target) {
     for (const k of ['yield_strength','tensile_strength','modulus']) materialReference[k] = scale(materialReference[k], stress);
@@ -181,6 +181,19 @@ export function convertAssessmentExtras(blocks, from, target) {
   }
   if (lbbOptions) {lbbOptions.modulus = scale(lbbOptions.modulus, stress);lbbOptions.detectable_area = scale(lbbOptions.detectable_area, f(UNIT.area));}
   if (primaryProfile?.points) primaryProfile.points = primaryProfile.points.map(([x, v]) => [x, scale(v, stress)]);
+  // 0.99.75 (Codex R-89): the recorded membrane-and-bending basis and the builder's staged entries convert with everything else; a result
+  // fitted in the old units is dropped so it cannot be applied, and the x column converts only when it is a distance (x/t is a ratio).
+  if (primaryProfile) for (const k of ['membrane_stress','bending_stress']) if (k in primaryProfile) primaryProfile[k] = scale(primaryProfile[k], stress);
+  if (profileBuilder) {
+    for (const k of ['membrane_stress','bending_stress']) if (k in profileBuilder) profileBuilder[k] = scale(profileBuilder[k], stress);
+    if (profileBuilder.text) profileBuilder.text = String(profileBuilder.text).split('\n').map(line => {
+      const t = line.trim(); if (!t || /^[#a-z]/i.test(t)) return line;
+      const parts = t.split(/[\s,;\t]+/).filter(Boolean); if (parts.length < 2 || !Number.isFinite(Number(parts[0])) || !Number.isFinite(Number(parts[1]))) return line;
+      const x = profileBuilder.x_basis === 'distance' ? scale(parts[0], length) : Number(parts[0]);
+      return `${x} ${scale(parts[1], stress)}`;
+    }).join('\n');
+    profileBuilder.result = null; profileBuilder.basisPoints = null; profileBuilder.error = null;
+  }
   return result;
 }
 

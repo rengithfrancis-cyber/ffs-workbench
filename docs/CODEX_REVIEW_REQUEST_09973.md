@@ -31,3 +31,6 @@ verification for this commit: Python 1,241 OK on SQLite (8 skipped) and on a dis
 passed, browser 313/313 at the first run (`.work/verification/ver140/`, untracked). `test_table_9_2_tref_09973.py` and
 `table-9-2-09973.spec.cjs` both fail on a clean archive of 0.99.72 (`2485bd4`). No deployment kit is built for 0.99.73 while the 0.99.68 kit
 is in your pre-deploy checks. No AWS resource, model, tag or release was created or changed.
+
+> **Answered** by [CODEX_REVIEW_09973.md](CODEX_REVIEW_09973.md): the Table 9.2 values and interpolation verified against the rendered standard; no software
+> finding; the engineering applicability of EDR-H98 to the Level 2 indexed curve remains explicitly open for the PE.

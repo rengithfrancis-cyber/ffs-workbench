@@ -26,7 +26,7 @@ const clone = (v) => structuredClone(v);
 // 0.99.59 (EDR-H96): the version this page was built with. The release bump changes it with APP_VERSION (tests/test_frontend_version.py
 // holds them equal). Every server reply carries X-FFS-Version; a different value means the workbench was updated while this page was
 // open, and the page says so and offers a reload instead of showing the server's version as its own.
-const FRONTEND_VERSION='0.99.74';
+const FRONTEND_VERSION='0.99.75';
 const state = {session:{mode:'open',user:null}, audit:null, users:null, policy:null, policyChecks:null, policyDraft:null, materialReference:null, library:null, libraryDraft:null, loadCases:null, solutionGuide:null, solutionSelection:null, level3:null, tearing:null, level3Studies:null, catalog:null, example:null, inputs:null, result:null, tab:'assessment', generation:0, busy:false, mode:'home', workspace:{}, dev:null, devTab:'overview', showArchived:false, allProjects:[],
   projects:[], drafts:[], runs:[], draft:null, title:'', basis:{}, revisions:[], dirty:false, snapshot:null, selectedRuns:[], comparison:null, coefficients:{mode:'example'}, fad:null, fadCurve:null, teeJunction:null, lookup:null, pressureReference:'automatic', pressureSif:'example_g0', crackLength:'finite', crackType:'surface', circumferential:null, sphere:null, plate:null, embedded:null, nozzle:null, bar:null, ring:null, fillet:null, remainingLife:null, lbbOptions:null, characterization:null, characterizationPreview:null, material:{mode:'supplied'}, profiles:{residual:{mode:'uniform'},secondary:{mode:'none'}}, applicability:{declarations:{},reviews:{}}, screening:null,
   study:null, studyResult:null, studyGeneration:0, studyBusy:false, studyError:null, studyStale:false, studyCase:null, studyVariable:'pressure', studyPlotOptions:{axis:'case',unitSystem:'US',caseId:null},
@@ -1491,8 +1491,10 @@ function bindUnitsAndRest() {
     state.inputs=converted.inputs;state.material=converted.material;state.profiles=converted.profiles;
     // 0.99.37 (UI-001, EDR-H76): the FAD tensile strength, the library material record, load cases, Method D, LBB and the primary profile basis.
     const extras=convertAssessmentExtras({fad:state.fad,materialReference:state.materialReference,loadCases:state.loadCases,tearing:state.tearing,
-      lbbOptions:state.lbbOptions,primaryProfile:state.primaryProfile},from,e.target.value);
+      lbbOptions:state.lbbOptions,primaryProfile:state.primaryProfile,profileBuilder:state.profileBuilder},from,e.target.value);   // 0.99.75 (R-89): the builder too
+    const builderOpen=!!(state.profileBuilder&&(state.profileBuilder.result||state.profileBuilder.membrane_stress!=null||state.profileBuilder.bending_stress!=null||(state.profileBuilder.text||'').trim()));
     for(const [k,v] of Object.entries(extras))state[k]=v;
+    if(builderOpen&&state.profileBuilder)state.profileBuilder.notice=`Entries converted to ${e.target.value==='SI'?'SI':'US customary'} units; fit the profile again before applying it.`;   // shown in the builder (a later status would hide it)
     if(state.fadCurve){
       const sf=e.target.value==='SI'?pressureFactor:1/pressureFactor;
       for(const key of ['modulus','tensile_strength'])if(state.fadCurve[key]!=null)state.fadCurve[key]*=sf;
@@ -3929,6 +3931,7 @@ function primaryProfileView(){
     <div class="wide"><label for="profile-points">Points: x and σ (${esc(u.stress)}), one pair per line</label><textarea id="profile-points" rows="7" spellcheck="false" placeholder="0      32712&#10;0.25   29954&#10;0.5    ...">${esc(b.text||'')}</textarea></div>`:b.method==='membrane_bending'?`<div><label for="profile-membrane">Membrane stress, σm (${esc(u.stress)})</label><input id="profile-membrane" type="number" step="any" value="${esc(b.membrane_stress??'')}"></div><div><label for="profile-bending">Bending stress, σb (${esc(u.stress)}; tension at the cracked surface positive)</label><input id="profile-bending" type="number" step="any" value="${esc(b.bending_stress??'')}"></div><p class="field-help wide" id="profile-mb-note">σ(x) = σm + σb·(1 − 2x/t), x from the cracked surface: σ0 = σm + σb, σ1 = −2σb, σ2 = σ3 = σ4 = 0 (owner decision of 2 November 2026, EDR-H99). The polynomial route (KCSCLE2/KCSCLL2) then carries these as its primary stress.</p>`:`<p class="field-help wide">Uses p = ${sig7(state.inputs.pressure)} ${esc(u.stress)}, Ri = ${sig7(state.inputs.inside_radius)} ${esc(u.length)}, t = ${sig7(state.inputs.thickness)} ${esc(u.length)} from the inputs above.</p>`}
     <div class="wide"><label for="profile-source">Source of the stress data</label><input id="profile-source" maxlength="2000" value="${esc(b.source||'')}"></div></div>
     <div class="method-actions"><button type="button" class="button primary" id="profile-build">Fit profile</button>${r?'<button type="button" class="button" id="profile-apply">Apply to σ0–σ4</button>':''}</div>
+    ${b.notice?`<p class="field-help warn" id="profile-converted-note">${esc(b.notice)}</p>`:''}
     ${b.error?`<div class="error-banner" id="profile-error">${esc(b.error)}</div>`:''}
     ${r?`<div id="profile-result"><table class="trace-table"><tbody><tr><td>σ0 … σ4 (${esc(u.stress)})</td><td class="mono">${r.coefficients.map(c=>sig7(c)).join(' · ')}</td></tr>
       <tr><td>Fit error</td><td class="mono">rms ${sig7(r.rms_error,3)} · max ${sig7(r.max_abs_error,3)} ${esc(u.stress)} (${sig7(100*r.max_rel_error,2)} % of peak) · ${r.points} points</td></tr>
@@ -3960,7 +3963,7 @@ function bindPrimaryProfile(){
     const i=state.inputs,body=b.method==='lame'?{method:'lame',pressure:i.pressure,inside_radius:i.inside_radius,thickness:i.thickness}:
       b.method==='membrane_bending'?{method:'membrane_bending',membrane_stress:b.membrane_stress,bending_stress:b.bending_stress}:
       {method:'points',points:parseProfilePoints(b.text||''),x_basis:b.x_basis,thickness:i.thickness};
-    try{b.result=await api('/api/primary-profile',{method:'POST',body:JSON.stringify(body)});b.error=null;b.basisPoints=b.method==='points'?b.result.samples.map(s=>[s[0],s[1]]):null;}
+    try{b.result=await api('/api/primary-profile',{method:'POST',body:JSON.stringify(body)});b.error=null;b.notice=null;b.basisPoints=b.method==='points'?b.result.samples.map(s=>[s[0],s[1]]):null;}
     catch(err){b.result=null;b.error=err.message||String(err);}
     render();
   };
