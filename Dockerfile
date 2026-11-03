@@ -1,6 +1,6 @@
 # FFS Workbench production image (0.93.0, docs/DEPLOYMENT.md). Runs as an unprivileged user; the workspace lives in PostgreSQL
 # (FFS_DATABASE_URL) or, without it, in a SQLite file on the /app/data volume.
-FROM python:3.11-slim-bookworm
+FROM python:3.15-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 WORKDIR /app
 # Chromium prints the server-side PDFs (backend/pdf.py); the fonts keep report pagination stable.
