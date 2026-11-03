@@ -33,3 +33,6 @@ clean archive of the final commit. Author's verification (frozen in `docs/eviden
 reported the browser tests passing because a test server from the preceding 0.99.75 spec run still held the shared port and was
 reused, so the attempt was repeated with the archive's served version verified (`FRONTEND_VERSION` 0.99.74). No deployment kit is
 built for 0.99.75 while the 0.99.68 kit is in your pre-deploy checks. No AWS resource, model, tag or release was created or changed.
+
+> **Answered** by [CODEX_REVIEW_09975.md](CODEX_REVIEW_09975.md): R-89 closed; held for R-90 (P2, the converted builder was rebaselined as clean, so the update
+> notice forgot its unapplied entries); repaired in 0.99.76 ([CODEX_REVIEW_REQUEST_09976.md](CODEX_REVIEW_REQUEST_09976.md)). Dropping the old fit accepted.

@@ -26,7 +26,7 @@ const clone = (v) => structuredClone(v);
 // 0.99.59 (EDR-H96): the version this page was built with. The release bump changes it with APP_VERSION (tests/test_frontend_version.py
 // holds them equal). Every server reply carries X-FFS-Version; a different value means the workbench was updated while this page was
 // open, and the page says so and offers a reload instead of showing the server's version as its own.
-const FRONTEND_VERSION='0.99.75';
+const FRONTEND_VERSION='0.99.76';
 const state = {session:{mode:'open',user:null}, audit:null, users:null, policy:null, policyChecks:null, policyDraft:null, materialReference:null, library:null, libraryDraft:null, loadCases:null, solutionGuide:null, solutionSelection:null, level3:null, tearing:null, level3Studies:null, catalog:null, example:null, inputs:null, result:null, tab:'assessment', generation:0, busy:false, mode:'home', workspace:{}, dev:null, devTab:'overview', showArchived:false, allProjects:[],
   projects:[], drafts:[], runs:[], draft:null, title:'', basis:{}, revisions:[], dirty:false, snapshot:null, selectedRuns:[], comparison:null, coefficients:{mode:'example'}, fad:null, fadCurve:null, teeJunction:null, lookup:null, pressureReference:'automatic', pressureSif:'example_g0', crackLength:'finite', crackType:'surface', circumferential:null, sphere:null, plate:null, embedded:null, nozzle:null, bar:null, ring:null, fillet:null, remainingLife:null, lbbOptions:null, characterization:null, characterizationPreview:null, material:{mode:'supplied'}, profiles:{residual:{mode:'uniform'},secondary:{mode:'none'}}, applicability:{declarations:{},reviews:{}}, screening:null,
   study:null, studyResult:null, studyGeneration:0, studyBusy:false, studyError:null, studyStale:false, studyCase:null, studyVariable:'pressure', studyPlotOptions:{axis:'case',unitSystem:'US',caseId:null},
@@ -1493,7 +1493,15 @@ function bindUnitsAndRest() {
     const extras=convertAssessmentExtras({fad:state.fad,materialReference:state.materialReference,loadCases:state.loadCases,tearing:state.tearing,
       lbbOptions:state.lbbOptions,primaryProfile:state.primaryProfile,profileBuilder:state.profileBuilder},from,e.target.value);   // 0.99.75 (R-89): the builder too
     const builderOpen=!!(state.profileBuilder&&(state.profileBuilder.result||state.profileBuilder.membrane_stress!=null||state.profileBuilder.bending_stress!=null||(state.profileBuilder.text||'').trim()));
+    const prevBuilder=state.profileBuilder,prevBase=state.ownerBase&&state.ownerBase.profile;   // 0.99.76 (Codex R-90): the clean baseline, before the object is replaced
     for(const [k,v] of Object.entries(extras))state[k]=v;
+    // 0.99.76 (Codex R-90): the converted builder is a new object, and a fresh baseline would record its edited entries as clean, so the
+    // update notice forgot unapplied entries after a unit switch. The baseline converts with the builder: an edited builder stays listed,
+    // an untouched one stays clean, and Apply or Close still clears it. Nothing is applied or saved to achieve this.
+    if(prevBuilder&&state.profileBuilder&&prevBase&&prevBase.obj===prevBuilder){
+      const fields=STAGED.profile.fields,was=JSON.parse(prevBase.snap),values=Object.fromEntries(fields.map((k,i)=>[k,was[i]]));
+      setOwnerBaseline('profile',convertAssessmentExtras({profileBuilder:values},from,e.target.value).profileBuilder,state.profileBuilder);
+    }
     if(builderOpen&&state.profileBuilder)state.profileBuilder.notice=`Entries converted to ${e.target.value==='SI'?'SI':'US customary'} units; fit the profile again before applying it.`;   // shown in the builder (a later status would hide it)
     if(state.fadCurve){
       const sf=e.target.value==='SI'?pressureFactor:1/pressureFactor;

@@ -129,7 +129,8 @@ register, full verification and a frozen manifest. Versions are targets; an incr
 | 0.99.72 | The single material editor (owner decision of 2 November 2026) | **Delivered** ([MATERIAL_EDITOR_09972_INCREMENT.md](MATERIAL_EDITOR_09972_INCREMENT.md)). |
 | 0.99.73 | Reference temperature from Part 9 Table 9.2 (owner decision 2; EDR-H98) | **Delivered** ([TABLE_9_2_TREF_09973_INCREMENT.md](TABLE_9_2_TREF_09973_INCREMENT.md)). |
 | 0.99.74 | Membrane and bending on the longitudinal cylinder routes as the first-order profile (owner decision 3; EDR-H99) | **Delivered** ([MEMBRANE_BENDING_09974_INCREMENT.md](MEMBRANE_BENDING_09974_INCREMENT.md)); held by Codex for R-89. |
-| 0.99.75 | Repair of R-89 (the unit switch and the membrane-and-bending profile) | **Delivered** ([REVIEW_REPAIR_09975_INCREMENT.md](REVIEW_REPAIR_09975_INCREMENT.md)). |
+| 0.99.75 | Repair of R-89 (the unit switch and the membrane-and-bending profile) | **Delivered** ([REVIEW_REPAIR_09975_INCREMENT.md](REVIEW_REPAIR_09975_INCREMENT.md)); R-89 closed by Codex; held for R-90. |
+| 0.99.76 | Repair of R-90 (the update notice across a unit switch) | **Delivered** ([REVIEW_REPAIR_09976_INCREMENT.md](REVIEW_REPAIR_09976_INCREMENT.md)). |
 | 0.98.13 | Annex 9D I: applicability, data, heat input, modifying factors, girth and seam welds | **Delivered** ([ANNEX9D1_09813_INCREMENT.md](ANNEX9D1_09813_INCREMENT.md)): eleventh increment of the annex coverage plan. |
 | 0.98.12 | Weight functions (9B.14) | **Delivered** ([WEIGHTFN_09812_INCREMENT.md](WEIGHTFN_09812_INCREMENT.md)): tenth increment of the annex coverage plan; 9B.14.4 partial pending source review (EDR-C123). |
 | 0.98.11 | Nozzles, rings, bars and bolts, fillet welds, elbows, sleeves, clad (9B.7–9B.13, 9C.7–9C.13) | **Delivered** ([ATTACHMENTS_09811_INCREMENT.md](ATTACHMENTS_09811_INCREMENT.md)): ninth increment of the annex coverage plan. |

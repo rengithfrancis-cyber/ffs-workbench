@@ -211,3 +211,19 @@ test('a unit switch converts the membrane-and-bending basis and the builder entr
   const untouched={profileBuilder:{method:'points',x_basis:'x_over_t',text:'',source:'',result:null,membrane_stress:null,bending_stress:null}};
   assert.deepEqual(convertAssessmentExtras(untouched,'US','SI').profileBuilder,{...untouched.profileBuilder,basisPoints:null,error:null});
 });
+
+// 0.99.76 (Codex R-90): the update notice's clean baseline for the builder is converted with the same call, as a plain object of the
+// owner's fields. A clean baseline (nulls and blanks) converts to itself, an edited one converts field by field, and the conversion of a
+// builder and of its baseline agree, so "edited" and "untouched" survive the unit change.
+test('a builder baseline converts to itself when clean and tracks the builder when edited',()=>{
+  const fields=['method','x_basis','text','source','membrane_stress','bending_stress'];
+  const snap=o=>JSON.stringify(fields.map(k=>o[k]===undefined?null:o[k]));
+  const clean={method:'points',x_basis:'x_over_t',text:'',source:'',membrane_stress:null,bending_stress:null};
+  assert.equal(snap(convertAssessmentExtras({profileBuilder:clean},'US','SI').profileBuilder),snap(clean));
+  const edited={method:'membrane_bending',x_basis:'x_over_t',text:'',source:'',membrane_stress:20000,bending_stress:5000,result:{coefficients:[1]}};
+  const builder=convertAssessmentExtras({profileBuilder:edited},'US','SI').profileBuilder,base=convertAssessmentExtras({profileBuilder:clean},'US','SI').profileBuilder;
+  assert.notEqual(snap(builder),snap(base));                                                        // edited stays edited
+  assert.equal(snap(builder),snap(convertAssessmentExtras({profileBuilder:{...edited,result:null}},'US','SI').profileBuilder));   // the same entries convert alike
+  const sparse={method:'points',x_basis:'distance'};                                                // the fixed keys of #profile-open: absent fields stay absent
+  assert.equal(snap(convertAssessmentExtras({profileBuilder:sparse},'US','SI').profileBuilder),snap(sparse));
+});
