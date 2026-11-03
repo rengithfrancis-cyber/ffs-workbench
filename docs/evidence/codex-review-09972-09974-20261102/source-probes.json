@@ -1,0 +1,60 @@
+{
+  "table92": {
+    "printed_values": 296,
+    "midpoints": 280,
+    "outside_rejections": 32
+  },
+  "reference_stress_9c85": [
+    {
+      "route": "new-stress",
+      "sm": 20000,
+      "sb": 0,
+      "expected_lr": 0.5399421529201603,
+      "actual_lr": 0.5399421529201603
+    },
+    {
+      "route": "new-stress",
+      "sm": 20000,
+      "sb": 5000,
+      "expected_lr": 0.5996875551442056,
+      "actual_lr": 0.5996875551442056
+    },
+    {
+      "route": "new-stress",
+      "sm": 20000,
+      "sb": -5000,
+      "refused": "Compressive membrane or negative bending is outside this example reproduction branch."
+    },
+    {
+      "route": "new-stress-outside",
+      "sm": 20000,
+      "sb": 0,
+      "expected_lr": 0.5399421529201603,
+      "actual_lr": 0.5399421529201603
+    },
+    {
+      "route": "new-stress-outside",
+      "sm": 20000,
+      "sb": 5000,
+      "expected_lr": 0.5996875551442056,
+      "actual_lr": 0.5996875551442056
+    },
+    {
+      "route": "new-stress-outside",
+      "sm": 20000,
+      "sb": -5000,
+      "expected_lr": 0.4861490387772886,
+      "actual_lr": 0.4861490387772886
+    }
+  ],
+  "source_pages": [
+    485,
+    486,
+    527,
+    551,
+    775,
+    790,
+    877,
+    882
+  ]
+}

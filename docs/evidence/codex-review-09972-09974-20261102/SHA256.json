@@ -1,0 +1,16 @@
+{
+  "REPRODUCE.txt": "431e87ac61b781265acd6a5b0fa68d135f5fd71a20d4869bf8d0ab37ed457df2",
+  "applied-basis-si.json": "1c3522f2d15bfff449c4e4a9b8d6c8ade62acc6bd65ba7f0aa7df9d46aa89d7d",
+  "applied-basis-si.png": "fe22278499f54f43e49db90363d151d5a6bb4ceec1794632d6a73c2bb4c1742d",
+  "codex-09972.spec.cjs": "4d43dd35e34c0d64744d4d5302f3bc604e13d227a58b9c3866896768e7baa956",
+  "codex-09974.spec.cjs": "2a53a59b234b763271b77c7f1e49ba583440ec893aec7eb8e41c98df49aef082",
+  "editor-pending-restored.png": "1194e4869fd3974e28abe44f1a1769768cb3b7ce62f5458babe1538a701f36b3",
+  "editor-unit-roundtrip.json": "90c44873541aadf2aed6ebad01ab94cdd23a4cb10829c4f11afb7e80c3f6c090",
+  "render-source-pages.swift": "b2befd87d6efc9523d3438fe57341fc7353d7400ea12fde1e8f4c669c799ee6f",
+  "review-summary.json": "3ca07348ff77b8c8f52c9a8fe26723c04e7b7fb474162b364b36fc01ed9b17c0",
+  "si-to-us-run.json": "eed89f390d4aef7edeaec93541f69ea85712a15f8c563f223258eb27c908be32",
+  "source-probes.json": "97118f1e3cbd14b40af8b58515c85c65b5c90b53350c3ccc0f1d28d61594d14c",
+  "source-probes.py": "328795d6d431b8e5b8090a2405cc2bb1cdb4b5d6377670841c2220d36d242e07",
+  "staged-units-si.json": "7618faac0a9c2454b7a8bb9dde3ad1acdfac4b5a4f7d77ee54c6e7d66aa70ba3",
+  "staged-units-si.png": "7708b6856f0307a1e01e1d9ed80ced8d7634b3fe636fec5551eeec736c7a1cc3"
+}

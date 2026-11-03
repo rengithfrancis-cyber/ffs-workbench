@@ -1,0 +1,58 @@
+{
+  "reviewer": "Codex",
+  "date": "2026-11-02",
+  "commits": {
+    "0.99.72": "e693adb",
+    "0.99.73": "0ef53eb",
+    "0.99.74": "1a09bd5"
+  },
+  "executed": [
+    {
+      "archive": "09972",
+      "browser": "material-editor-09972",
+      "passed": 5
+    },
+    {
+      "archive": "09972",
+      "browser": [
+        "codex-09972",
+        "repair-09970",
+        "repair-09971"
+      ],
+      "passed": 8
+    },
+    {
+      "archive": "09973",
+      "browser": "table-9-2-09973",
+      "passed": 2
+    },
+    {
+      "archive": "09974",
+      "browser": [
+        "membrane-bending-09974",
+        "codex-09974 (initial two probes)"
+      ],
+      "passed": 4
+    },
+    {
+      "archive": "09974",
+      "browser": "codex-09974 (three probes, including completed SI to US run)",
+      "passed": 3
+    },
+    {
+      "archive": "09974",
+      "python": "unittest discover -s tests -p test_*0997[34].py",
+      "passed": 10
+    }
+  ],
+  "notes": [
+    "R89 reproduction assertions intentionally confirm the defect, not the desired repaired behavior.",
+    "CLI reporter=line used; summary records observed terminal outcomes, not a retained full-suite log.",
+    "No full suite, PostgreSQL suite, deployment kit, preflight or AWS changes in this review."
+  ],
+  "source_pdf_sha256": "1935bc585d0e1987a73e60b54d98e26b9c1a53c28dd43de99ff5ce16f8545a66",
+  "source_render": "Native macOS PDFKit, locally rendered; source pages retained in scratch, not redistributed in evidence.",
+  "findings": [
+    "R-89 P1: membrane/bending unit conversion missing for staged inputs and recorded basis"
+  ]
+}

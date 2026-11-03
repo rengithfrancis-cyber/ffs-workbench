@@ -1,0 +1,7 @@
+Review evidence, 2 November 2026
+
+The codex-09972/09974 browser specs use the project's tests/browser/fixtures.cjs. Copy them into tests/browser in an isolated git archive of e693adb / 1a09bd5 respectively, link installed node_modules, and run Playwright with one worker. The tests write evidence to a sibling codex-review-09974-evidence directory (create it first). Servers use disposable SQLite databases. The R89 tests assert the observed defect; invert these assertions for regression tests after repair.
+
+source-probes.py runs from the 1a09bd5 archive root, with tests on sys.path. It needs source page text in sibling codex-review-09974-source, and writes to sibling codex-review-09974-evidence. Generate physical pages 485 and 486 from the owner's supplied PDF using render-source-pages.swift with arguments: PDF path, output directory, page numbers. Other source pages listed in the reviews were rendered for visual reading. Source PDF and page images are intentionally not redistributed here.
+
+review-summary.json records observed terminal outcomes. No complete full-suite log is claimed. All app requests and records in these captures are synthetic reviewer data.

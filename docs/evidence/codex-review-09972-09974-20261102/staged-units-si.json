@@ -1,0 +1,6 @@
+{
+  "m": "20000",
+  "label": "Membrane stress, σm (MPa)",
+  "c0": "25000",
+  "expected_c0": 172.368932329209
+}

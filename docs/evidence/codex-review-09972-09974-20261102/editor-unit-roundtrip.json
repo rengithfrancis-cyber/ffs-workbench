@@ -1,0 +1,104 @@
+{
+  "before": {
+    "example_id": "sample-9-5",
+    "inputs": {
+      "unit_system": "US",
+      "inside_radius": 60,
+      "thickness": 1,
+      "depth": 0.2,
+      "half_length": 1.6,
+      "pressure": 275,
+      "primary_stress": [
+        16500,
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual_stress": 29520,
+      "yield_strength": 38000,
+      "toughness": 53523.1,
+      "temperature": 50
+    },
+    "coefficients": {
+      "mode": "example"
+    },
+    "fad": {
+      "base_constraint": "plane_strain",
+      "edge_constraint": "plane_stress",
+      "lr_max": 1,
+      "interaction_mode": "published_example",
+      "base": null,
+      "edge": null
+    },
+    "pressure_reference": "automatic",
+    "pressure_sif": "example_g0",
+    "characterization": null,
+    "material": {
+      "mode": "supplied"
+    },
+    "stress_profiles": {
+      "residual": {
+        "mode": "uniform"
+      },
+      "secondary": {
+        "mode": "none"
+      }
+    },
+    "applicability": {
+      "declarations": {},
+      "reviews": {}
+    }
+  },
+  "after": {
+    "example_id": "sample-9-5",
+    "inputs": {
+      "unit_system": "US",
+      "inside_radius": 60,
+      "thickness": 0.9999999999999999,
+      "depth": 0.2,
+      "half_length": 1.6,
+      "pressure": 275,
+      "primary_stress": [
+        16500,
+        0,
+        0,
+        0,
+        0
+      ],
+      "residual_stress": 29519.999999999996,
+      "yield_strength": 37999.99999999999,
+      "toughness": 53523.1,
+      "temperature": 50
+    },
+    "coefficients": {
+      "mode": "example"
+    },
+    "fad": {
+      "base_constraint": "plane_strain",
+      "edge_constraint": "plane_stress",
+      "lr_max": 1,
+      "interaction_mode": "published_example",
+      "base": null,
+      "edge": null
+    },
+    "pressure_reference": "automatic",
+    "pressure_sif": "example_g0",
+    "characterization": null,
+    "material": {
+      "mode": "supplied"
+    },
+    "stress_profiles": {
+      "residual": {
+        "mode": "uniform"
+      },
+      "secondary": {
+        "mode": "none"
+      }
+    },
+    "applicability": {
+      "declarations": {},
+      "reviews": {}
+    }
+  }
+}
