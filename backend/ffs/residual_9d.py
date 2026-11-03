@@ -15,6 +15,71 @@ from math import comb
 PSI_PER_KSI = 1000.0
 MPA_PER_PSI = 0.006894757293168361
 
+# 0.99.77 (owner feedback round 2, F2-5b): the figures the 2021 Annex 9D clauses cite, transcribed from the supplied PDF (captions on
+# PDF 843-858). The figures themselves are not reproduced; the record names them so the form and the report can refer the engineer to them.
+FIGURES = {
+    '9D.1': ('Weld Locations and Stress Directions in a Cylindrical Shell', 843),
+    '9D.2': ('Residual Stress Through-Wall Distributions for Full Penetration Circumferential Welds in Piping and Pressure Vessel Cylindrical Shells', 844),
+    '9D.3': ('Residual Stress Variation for Full Penetration Circumferential Welds in Piping and Pressure Vessel Cylindrical Shells with Distance from Weld Centerline', 845),
+    '9D.4': ('Residual Stress Through-Wall Distributions for Full Penetration Longitudinal Welds in Piping and Pressure Vessel Cylindrical Shells', 846),
+    '9D.5': ('Residual Stress Variation for Full Penetration Longitudinal Welds in Piping and Pressure Vessel Cylindrical Shells with Distance from Weld Centerline', 847),
+    '9D.6': ('Weld Locations and Stress Directions in a Spherical Shell or Formed Head', 848),
+    '9D.7': ('Corner Joint (Nozzle Attachment) Illustration and Stress Direction Definitions', 849),
+    '9D.8': ('Corner Joint (Nozzle Attachment) Weld Locations', 850),
+    '9D.9': ('Residual Stress Through-Wall Distributions for Corner Joint Weld Locations', 851),
+    '9D.10': ('Variation of Stress Distribution Perpendicular to the Weld for Corner Joint Weld Locations with Distance from Weld Centerline', 852),
+    '9D.11': ('Residual Stress Through-Wall Distributions for Piping Branch Connections', 853),
+    '9D.12': ('Weld Locations and Stress Directions in a Tee Joint', 854),
+    '9D.13': ('Residual Stress Through-Wall Distributions for Fillet Welds at a Tee Joint - Main Plate', 855),
+    '9D.14': ('Residual Stress Through-Wall Distributions for Fillet Welds at a Tee Joint - Stay Plate', 856),
+    '9D.15': ('Residual Stress Variation for Fillet Welds at a Tee Joint with Distance from Weld Centerline', 857),
+    '9D.16': ('Residual Stress Through-Wall Distributions for Repair Welds', 858),
+}
+
+
+def figure_references(record):
+    """The figures the clause of this Annex 9D record cites, each with its role: 9D.5.1 cites Figures 9D.1, 9D.2 and 9D.3; 9D.5.2 cites
+    9D.3 (no distribution figure); 9D.6.1 cites 9D.4 and 9D.5; 9D.6.2 cites none beyond the weld-location figure; 9D.7 and 9D.8 cite
+    Figure 9D.6 only; 9D.10.1-9D.10.3 cite 9D.7, 9D.8 (Weld Joints A, B, C), 9D.9 and, perpendicular to the weld, 9D.10; 9D.10.4 cites
+    9D.11; 9D.11.1 cites 9D.12, 9D.13 and 9D.15; 9D.11.2 cites 9D.12, 9D.14 and 9D.15; 9D.12 cites 9D.16. The uniform PWHT values of
+    9D.4.1 cite no distribution figure, so only the weld-location figure is kept for them."""
+    weld, clause = record.get('weld'), record.get('clause') or ''
+    pwht = record.get('condition') == 'pwht_uniform' or clause == '9D.4.1'
+    refs = []
+
+    def add(fid, role):
+        title, page = FIGURES[fid]
+        refs.append({'id': fid, 'title': title, 'pdf_page': page, 'role': role})
+    if weld in ('longitudinal_seam', 'circumferential_girth'):
+        shell = record.get('shell') or 'cylinder'
+        add('9D.6' if shell == 'sphere' else '9D.1', 'weld locations and stress directions')
+        if not pwht and shell != 'sphere':
+            seam, perpendicular = weld == 'longitudinal_seam' or shell == 'storage_tank', record.get('direction') == 'perpendicular'
+            if seam and perpendicular:
+                add('9D.4', 'through-wall distribution, Eq. 9D.22'); add('9D.5', 'attenuation with distance from the weld centerline')
+            elif not seam and perpendicular:
+                add('9D.2', 'through-wall distributions by heat input'); add('9D.3', 'attenuation with distance from the weld centerline')
+            elif not seam:
+                add('9D.3', 'attenuation with distance from the weld centerline')
+    elif weld == 'corner_joint':
+        joint = 'A' if clause.startswith('9D.10.1') else 'B' if clause.startswith('9D.10.2') else 'C' if clause.startswith('9D.10.3') else None
+        add('9D.7', 'corner joint illustration and stress directions'); add('9D.8', f'weld locations (Weld Joint {joint})' if joint else 'weld locations')
+        if not pwht:
+            add('9D.9', 'through-wall distributions for corner joint weld locations')
+            if record.get('corner_direction') == 'perpendicular':
+                add('9D.10', 'attenuation with distance from the weld centerline')
+    elif weld == 'branch_connection':
+        if not pwht:
+            add('9D.11', 'through-wall distributions for piping branch connections')
+    elif weld == 'tee_joint':
+        add('9D.12', 'weld locations and stress directions in a tee joint')
+        if not pwht:
+            add('9D.14' if record.get('tee_member') == 'stay_plate' else '9D.13', 'through-wall distributions')
+            add('9D.15', 'attenuation with distance from the weld centerline')
+    elif weld == 'repair':
+        add('9D.16', 'through-wall distributions for repair welds (repair depth tw)')
+    return refs
+
 
 def residual_yield(option, si):
     """9D.3.3: σys_r = σys + 69 MPa (SI) or + 10 ksi (US) unless actual yield is supplied; returns psi."""
@@ -439,6 +504,13 @@ def repair_profile(option, sigma_r, thickness_in, depth_in, repair_depth_in):
 
 
 def annex_9d_profile(option, thickness_in, si, depth_in=None, length_factor=1.0):
+    """The Annex 9D coefficients and record; 0.99.77 adds the figures the clause cites (figure_references)."""
+    vector, record = _annex_9d_profile(option, thickness_in, si, depth_in, length_factor)
+    record['figures'] = figure_references(record)
+    return vector, record
+
+
+def _annex_9d_profile(option, thickness_in, si, depth_in=None, length_factor=1.0):
     sigma_r, yield_equation = residual_yield(option, si)
     record = {'weld': option.weld, 'condition': option.condition, 'yield_basis': option.yield_basis,
               'yield_equation': yield_equation, 'reference_surface': option.reference_surface,

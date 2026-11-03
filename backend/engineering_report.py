@@ -2961,6 +2961,8 @@ def profile_basis_rows(key, p, u, *, welded=True):
         rows = [('Input type', 'Annex 9D through-thickness distribution (9.3.4.3(c))'),
                 (f'Clause {text(d.get("clause", ""))}', text(name)),
                 ('Equations', text(', '.join(d.get('equations', [])))),
+                *([('Figures cited by the clause (not reproduced)', text('; '.join(f"Figure {f['id']} - {f['title']} ({f['role']}; PDF {f['pdf_page']})" for f in d['figures'])))]
+                  if d.get('figures') else []),   # 0.99.77 (F2-5b)
                 ('Residual yield strength, σ<sub>ys</sub><sup>r</sup>', f'{fv(round(d.get("residual_yield_strength", 0), 4))} {S} · {text(d.get("yield_equation", ""))}'),
                 ('Weld condition', condition)]
         if 'sigma_i' in d:

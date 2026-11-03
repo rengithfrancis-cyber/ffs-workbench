@@ -53,7 +53,7 @@ from .membership import MEMBERSHIP_VERSION, NEED_TITLES, ROLE_TITLES as PROJECT_
 from .workspace_models import ProjectMemberSet, ProjectVisibilitySet, TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate, IssuanceCreate, FinderSearch, FinderInterpret
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.99.76'
+APP_VERSION = '0.99.77'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 

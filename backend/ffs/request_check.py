@@ -115,14 +115,63 @@ def toughness_preview(body):
     return record, error, ''
 
 
+RESIDUAL_KEYS = ('mode', 'coefficients', 'unit', 'equation', 'annex_9d', 'maximum_stress', 'attenuation', 'distance_over_width',
+                 'residual_yield_strength', 'basis', 'basis_clause')
+
+
+def residual_preview(body):
+    """0.99.77 (owner feedback round 2, F2-5b): the residual through-thickness distribution the entered profile gives, before a run, so the
+    form shows the selected equation, the figures it cites and the computed curve as soon as the profile's own inputs are in: (record,
+    error, note). The material and the evidence texts are stood in (the distribution does not read them), the pressure method is stood in
+    as full Eq. 9B.187 so the preview shows the distribution whether or not the route can carry it (that is checked, and said, at the run),
+    and the wall thickness, and the flaw depth for the 9D.11 and 9D.12 fits, must be entered. The run resolves everything again."""
+    if not isinstance(body, dict) or not isinstance(body.get('inputs'), dict) or not isinstance(body.get('stress_profiles'), dict):
+        return None, '', ''
+    option = body['stress_profiles'].get('residual')
+    if not isinstance(option, dict) or option.get('mode') in (None, 'uniform'):
+        return None, '', ''
+    inputs = body['inputs']
+    if not (isinstance(inputs.get('thickness'), (int, float)) and inputs['thickness'] > 0):
+        return None, '', 'The distribution is shown once the wall thickness is entered.'
+    if option.get('mode') == 'annex_9d' and option.get('weld') in ('repair', 'tee_joint') and not (isinstance(inputs.get('depth'), (int, float)) and inputs['depth'] > 0):
+        return None, '', 'The distribution is shown once the flaw depth is entered (the 9D.11 and 9D.12 fits are made over the crack depth).'
+    trial = _trial(body, {'mode': 'supplied'}, True)
+    trial['material'] = {'mode': 'supplied'}
+    for k in ('toughness', 'yield_strength'):
+        if trial['inputs'].get(k) is None:
+            trial['inputs'][k] = 1.0
+    option = dict(option)
+    for k in ('source', 'applicability_note'):
+        if (k in option and (option[k] is None or option[k] == '')) or (k not in option and option['mode'] in ('annex_9d', 'weld_9_5')):
+            option[k] = '(pending)'
+    trial['stress_profiles'] = {'residual': option, 'secondary': {'mode': 'none'}}
+    trial['pressure_sif'] = 'equation_9b_187'
+    try:
+        request = CalculationRequest.model_validate(trial)
+    except ValidationError as exc:
+        missing = sorted({str(e['loc'][-1]) for e in exc.errors() if e['loc'] and e['loc'][0] == 'stress_profiles'})
+        return None, '', 'The distribution is shown once the profile inputs are complete' + (f" ({', '.join(missing)})" if missing else '') + '.'
+    from .examples import ROUTES
+    from .properties import resolve_properties
+    from .units import to_us
+    try:
+        profiles = resolve_properties(request, to_us(request.inputs), ROUTES[request.example_id]['method'])[1]
+    except (ValueError, OverflowError, ZeroDivisionError) as exc:
+        return None, str(exc), ''
+    record = profiles['residual']
+    return {k: record[k] for k in RESIDUAL_KEYS if k in record}, '', ''
+
+
 def request_check(body):
     result = _request_check(body)
     material, error, note = toughness_preview(body)
+    residual, residual_error, residual_note = residual_preview(body)
     if error:
         result['items'].append({'label': 'Toughness: cannot be calculated from these inputs', 'message': error, 'tab': 'properties',
                                'tab_name': TAB_NAMES['properties'], 'loc': ['material'], 'step': 'material'})
         result['complete'] = False
-    return {**result, 'material': material, 'material_error': error, 'material_note': note}
+    return {**result, 'material': material, 'material_error': error, 'material_note': note,
+            'residual': residual, 'residual_error': residual_error, 'residual_note': residual_note}
 
 
 def _request_check(body):
