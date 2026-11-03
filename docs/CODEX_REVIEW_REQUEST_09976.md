@@ -33,3 +33,6 @@ clean archive of the final commit. Author's verification (frozen in `docs/eviden
 untouched-builder control passes; the 27 neighbouring tests (the R-85 repairs, repair-09975, the unit-switch and the 0.99.74 specs)
 pass on the current tree. No deployment kit is built for 0.99.76 while the 0.99.68 kit is in your pre-deploy checks. No AWS resource,
 model, tag or release was created or changed.
+
+> **Answered** by [CODEX_REVIEW_09976.md](CODEX_REVIEW_09976.md): R-90 closed, R-89 remains closed, no new actionable finding; the software hold is
+> removed for 0.99.76. Deployment-kit checks and PE acceptance remain separate.
