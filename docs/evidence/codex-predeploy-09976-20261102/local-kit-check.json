@@ -1,0 +1,41 @@
+{
+  "ffs-pe-eval-09976.tar.gz": {
+    "sha256": "81709dbb90fe42261a0d8b60a6039a07813560d7e139fed648befbde5ef03c4e",
+    "bytes": 64038026,
+    "regular_files": 1318,
+    "unsafe_paths": [],
+    "links": [],
+    "duplicate_regular_members": 0,
+    "not_in_source_commit": [],
+    "different_from_source_commit": [],
+    "screened_sensitive_filenames": [],
+    "version_checks": {
+      "backend/app.py": true,
+      "web/app.js": true
+    },
+    "source_commit": "c1c8f19f916bc7aabb3d935bc1a0f778e9375f10",
+    "dockerfile": "# FFS Workbench production image (0.93.0, docs/DEPLOYMENT.md). Runs as an unprivileged user; the workspace lives in PostgreSQL\n# (FFS_DATABASE_URL) or, without it, in a SQLite file on the /app/data volume.\nFROM python:3.11-slim-bookworm\nENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1\nWORKDIR /app\n# Chromium prints the server-side PDFs (backend/pdf.py); the fonts keep report pagination stable.\nRUN apt-get update \\\n && apt-get install -y --no-install-recommends chromium fonts-dejavu-core fonts-liberation \\\n && rm -rf /var/lib/apt/lists/*\nCOPY requirements.txt .\nRUN pip install -r requirements.txt && useradd --uid 10001 --create-home ffs\nCOPY backend ./backend\nCOPY web ./web\nCOPY scripts/migrate_sqlite_to_postgres.py scripts/create_admin.py ./scripts/\n# The in-app Development area reads the release manifests, the decisions register, the roadmap and the README.\nCOPY README.md ./\nCOPY docs/evidence ./docs/evidence\nCOPY docs/ENGINEERING_DECISIONS_REGISTER.md docs/roadmap.json ./docs/\nRUN mkdir /app/data && chown ffs:ffs /app/data\nUSER ffs\nENV FFS_DB_PATH=/app/data/workbench.sqlite \\\n    FFS_PDF_BROWSER=/usr/bin/chromium FFS_PDF_NO_SANDBOX=1 \\\n    FFS_MODE=production FFS_WORKERS=2 FFS_PORT=8787\nEXPOSE 8787\nHEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \\\n  CMD python -c \"import os, urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.environ[\\\"FFS_PORT\\\"]}/api/ready', timeout=4)\"\nCMD [\"sh\", \"-c\", \"exec python -m uvicorn backend.app:app --host 0.0.0.0 --port \\\"$FFS_PORT\\\" --workers \\\"$FFS_WORKERS\\\" --proxy-headers --forwarded-allow-ips '*' --no-server-header\"]\n"
+  },
+  "ffs-pe-eval-operators-09976.tar.gz": {
+    "sha256": "25ef4e164ec01dadb3791908ce379010f4c946311930195b85d859a19c7b9cab",
+    "bytes": 7928,
+    "regular_files": 6,
+    "unsafe_paths": [],
+    "links": [],
+    "duplicate_regular_members": 0,
+    "members": [
+      "preflight.py",
+      "release-operator.py",
+      "build-09976.sh",
+      "ffs-pe-eval-boundary-before-0994.json",
+      "ops-09976/records-check.py",
+      "ops-09976/image-check.py"
+    ],
+    "local_mismatches": [],
+    "python_syntax": "PASS"
+  },
+  "runtime_completeness": {
+    "missing_docker_runtime_sources": [],
+    "checked_required_files": 153
+  }
+}

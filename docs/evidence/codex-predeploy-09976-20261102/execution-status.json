@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-11-03T05:46:33.997196+00:00",
+  "phase": "local kit validation complete; cloud execution blocked",
+  "source_commit": "c1c8f19f916bc7aabb3d935bc1a0f778e9375f10",
+  "local_kit_integrity": "PASS",
+  "operator_syntax": "PASS",
+  "cloud_preflight": "NOT_RUN",
+  "build": "NOT_RUN",
+  "publish": "NOT_RUN",
+  "snapshot": "NOT_REQUESTED",
+  "image_check": "NOT_RUN",
+  "records_before": "NOT_RUN",
+  "deployment": "NOT_RUN",
+  "blocker": "CUA browser access host unavailable; native pipe startup failed. No aws executable or awscli module; no AWS environment variables or ~/.aws/config. Only ~/.aws/sso directory is present; token contents were not read.",
+  "pending_user_action": "Restore browser access and open CloudShell in us-east-2 for account 333033966533, or run only the first RUNBOOK-09976.md block and supply output.",
+  "limits": [
+    "No independently observed live version, running digest, schema or snapshot state in this task.",
+    "Author smoke and PostgreSQL rehearsal files were inspected, not independently rerun.",
+    "No artifact publication, AWS mutation or deployment."
+  ],
+  "notes": [
+    "Preflight asserts exact 0.99.56 running digest, matching AWS_DEPLOYMENT_09956.md.",
+    "records-before performs the schema 14 check; preflight merely prints expected schema.",
+    "Records comparison covers pre-existing rows in six append-only tables, not every mutable database row."
+  ]
+}
