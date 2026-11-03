@@ -7,7 +7,7 @@ R-89 onward.
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.73 | recorded below | A third Tref basis for the indexed curves, `table_9_2`: the Level 1 lookup of `level1.py` (Table 9.2 / 9.2M, interpolated in σmsys, refused outside the printed rows), the basis and the bounding rows recorded on the run and printed in the report; Eq. 9F.29 and a supplied Tref unchanged; EDR-H98 | [TABLE_9_2_TREF_09973_INCREMENT.md](TABLE_9_2_TREF_09973_INCREMENT.md) | `docs/evidence/table-9-2-tref-09973.json` |
+| 0.99.73 | `0ef53eb` | A third Tref basis for the indexed curves, `table_9_2`: the Level 1 lookup of `level1.py` (Table 9.2 / 9.2M, interpolated in σmsys, refused outside the printed rows), the basis and the bounding rows recorded on the run and printed in the report; Eq. 9F.29 and a supplied Tref unchanged; EDR-H98 | [TABLE_9_2_TREF_09973_INCREMENT.md](TABLE_9_2_TREF_09973_INCREMENT.md) | `docs/evidence/table-9-2-tref-09973.json` |
 
 Points that most need an independent eye:
 
@@ -26,5 +26,8 @@ Points that most need an independent eye:
    owner's choice make Table 9.2 the default derived basis when the engineer moves off "supplied", or is listing it first enough?
 
 The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the strict suite is rerun on a
-clean archive of the final commit. Author's verification and the commit are recorded below once frozen. No deployment kit is built for
-0.99.73 while the 0.99.68 kit is in your pre-deploy checks. No AWS resource, model, tag or release was created or changed.
+clean archive of the final commit (`0ef53eb`: 1,241 run, no failures, 9 skipped; the extra skip needs a `.git` directory). Author's
+verification for this commit: Python 1,241 OK on SQLite (8 skipped) and on a disposable PostgreSQL (8 skipped), JavaScript 69, contracts
+passed, browser 313/313 at the first run (`.work/verification/ver140/`, untracked). `test_table_9_2_tref_09973.py` and
+`table-9-2-09973.spec.cjs` both fail on a clean archive of 0.99.72 (`2485bd4`). No deployment kit is built for 0.99.73 while the 0.99.68 kit
+is in your pre-deploy checks. No AWS resource, model, tag or release was created or changed.
