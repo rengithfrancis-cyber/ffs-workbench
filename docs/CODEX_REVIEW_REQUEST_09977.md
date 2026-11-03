@@ -5,7 +5,7 @@ own implementation verification. Please review against the immutable commit and 
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.77 | recorded below | F2-5b: the Annex 9D equation, clause, cited figures and computed distribution shown before any run; F2-5c: the route stated and the switch to automatic Table 9B.12 coefficients with full Eq. 9B.187 offered where the refusal appears, manual rows kept (EDR-H100; no calculation change) | [FEEDBACK2_09977_INCREMENT.md](FEEDBACK2_09977_INCREMENT.md) | `docs/evidence/feedback2-09977.json` |
+| 0.99.77 | `69d755d` | F2-5b: the Annex 9D equation, clause, cited figures and computed distribution shown before any run; F2-5c: the route stated and the switch to automatic Table 9B.12 coefficients with full Eq. 9B.187 offered where the refusal appears, manual rows kept (EDR-H100; no calculation change) | [FEEDBACK2_09977_INCREMENT.md](FEEDBACK2_09977_INCREMENT.md) | `docs/evidence/feedback2-09977.json` |
 
 Points that most need an independent eye:
 
@@ -20,5 +20,11 @@ Points that most need an independent eye:
    assessment, for a stale or lost row; and confirm the Applicability-check button appears only on the KCSCLE1 + G0 refusal.
 
 The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the strict suite is rerun on a
-clean archive of the final commit. Author's verification and the commit are recorded below once frozen. No deployment kit is built for
-0.99.77; the 0.99.76 kit stays the one awaiting your CloudShell checks. No AWS resource, model, tag or release was created or changed.
+clean archive of the final commit. Author's verification (frozen in `docs/evidence/feedback2-09977.json`, verification folder
+`.work/verification/ver144`): Python 1256 tests OK (8 skipped) on SQLite and on a disposable local PostgreSQL, JavaScript unit tests
+71 passed, study-data contracts passed, browser suite 326 passed with 0 flaky (13.4 min, one worker); the strict suite on a clean
+`git archive` of commit `69d755d` ran 1256 tests OK (9 skipped). Negative check: on a clean archive of 0.99.76 (`0097a19`, served
+`FRONTEND_VERSION` verified 0.99.76) `tests/test_feedback2_09977.py` fails to import and all four tests of
+`tests/browser/feedback2-09977.spec.cjs` fail; `residual-9d.spec.cjs` and `owner-feedback-09949.spec.cjs` pass unchanged on the current
+tree. No deployment kit is built for 0.99.77; the 0.99.76 kit stays the one awaiting the CloudShell checks (your local pre-deployment
+check is recorded as `CODEX_PREDEPLOY_09976.md`). No AWS resource, model, tag or release was created or changed.
