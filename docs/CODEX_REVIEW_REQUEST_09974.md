@@ -7,7 +7,7 @@ onward.
 
 | Version | Commit | Scope | Increment note | Evidence |
 |---|---|---|---|---|
-| 0.99.74 | recorded below | The longitudinal surface-crack cylinder route takes a declared membrane-and-bending loading through the polynomial solution with σ0 = σm + σb, σ1 = −2σb (x from the cracked surface); the profile builder offers the basis, the run records and re-derives it, the report prints it; EDR-H99 | [MEMBRANE_BENDING_09974_INCREMENT.md](MEMBRANE_BENDING_09974_INCREMENT.md) | `docs/evidence/membrane-bending-09974.json` |
+| 0.99.74 | `1a09bd5` | The longitudinal surface-crack cylinder route takes a declared membrane-and-bending loading through the polynomial solution with σ0 = σm + σb, σ1 = −2σb (x from the cracked surface); the profile builder offers the basis, the run records and re-derives it, the report prints it; EDR-H99 | [MEMBRANE_BENDING_09974_INCREMENT.md](MEMBRANE_BENDING_09974_INCREMENT.md) | `docs/evidence/membrane-bending-09974.json` |
 
 Points that most need an independent eye:
 
@@ -26,5 +26,9 @@ Points that most need an independent eye:
    misleading in the guide?
 
 The release sequence is as you accepted for 0.99.45: the pre-freeze runs set `FFS_PENDING_MANIFEST`, and the strict suite is rerun on a
-clean archive of the final commit. Author's verification and the commit are recorded below once frozen. No deployment kit is built for
-0.99.74 while the 0.99.68 kit is in your pre-deploy checks. No AWS resource, model, tag or release was created or changed.
+clean archive of the final commit (`1a09bd5`: 1,245 run, no failures, 9 skipped; the extra skip needs a `.git` directory). Author's
+verification for this commit: Python 1,245 OK on SQLite (8 skipped) and on a disposable PostgreSQL (8 skipped), JavaScript 69, contracts
+passed, browser 315/315 on the final tree (`.work/verification/ver141/`, untracked; the first Python runs failed two tests since updated for
+the new offer and the README changelog limit, and the first browser run, also 315/315, preceded the limit change; all kept as `-1` logs).
+`test_membrane_bending_09974.py` and `membrane-bending-09974.spec.cjs` both fail on a clean archive of 0.99.73 (`c0d6ac2`). No deployment
+kit is built for 0.99.74 while the 0.99.68 kit is in your pre-deploy checks. No AWS resource, model, tag or release was created or changed.
