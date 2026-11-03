@@ -30,3 +30,7 @@ clean archive of the final commit (`f1567a1`: 1,235 run, no failures, 9 skipped;
 verification for this commit: Python 1,235 OK on SQLite (8 skipped) and on a disposable PostgreSQL (8 skipped), JavaScript 69, contracts
 passed, browser 306/306 at the first run (`.work/verification/ver138/`, untracked). Both tests of `repair-09971.spec.cjs` fail on a clean
 archive of 0.99.70 (`ec8a138`). No deployment kit is built for 0.99.71 while the 0.99.68 kit is in your pre-deploy checks. No AWS resource, model, tag or release was created or changed.
+
+> **Answered** by [CODEX_REVIEW_09971.md](CODEX_REVIEW_09971.md): R-87 closed on both sample-fill repairs and the additional controls (saved/reopened
+> overrides, unit changes, deliberate relinking, pending-assessment recovery); no new actionable finding. Not a certification of a deployment kit or of
+> engineering applicability; the single material editor remains the owner's decision.
