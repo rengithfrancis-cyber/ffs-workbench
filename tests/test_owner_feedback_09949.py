@@ -112,11 +112,12 @@ class ToughnessPreviewTests(unittest.TestCase):
 class OfferedLoadingsTests(unittest.TestCase):
     def test_the_guide_lists_the_loadings_the_declared_flaw_can_take(self):
         d = {'component': 'cylinder', 'crack': 'surface', 'orientation': 'longitudinal', 'extent': 'finite', 'surface': 'inside', 'joint': 'none'}
-        g = guide({**d, 'loading': 'membrane_bending'})                     # Figure 5: taken by the arbitrary-stress route only
+        g = guide({**d, 'loading': 'membrane_bending'})                     # Figure 5; 0.99.74 (EDR-H99): the Table 9B.12 route takes it as the first-order profile
         self.assertEqual(g['offered_loadings'], ['pressure', 'membrane_bending', 'polynomial'])
-        self.assertEqual(g['available'], ['cyl_long_surface_arbitrary'])
+        self.assertEqual(g['available'], ['cyl_long_surface', 'cyl_long_surface_arbitrary'])
         semi = next(c for c in g['candidates'] if c['id'] == 'cyl_long_surface')
-        self.assertEqual((semi['status'], semi['supported_loadings']), ('loading_not_supported', ['polynomial', 'pressure']))
+        self.assertEqual((semi['status'], [s['code'] for s in semi['solutions']]), ('available', ['KCSCLE2']))
+        self.assertEqual(semi['route']['template_method'], 'KCSCLE2')
         self.assertEqual(guide({**d, 'loading': 'force_moment'})['offered_loadings'], ['pressure', 'membrane_bending', 'polynomial'])
         self.assertEqual(guide({**d, 'loading': 'force_moment'})['available'], [])
         plate = guide({'component': 'plate', 'crack': 'surface', 'orientation': 'longitudinal', 'extent': 'finite', 'surface': 'inside', 'loading': 'pressure', 'joint': 'none'})

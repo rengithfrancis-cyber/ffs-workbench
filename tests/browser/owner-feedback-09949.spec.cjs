@@ -65,10 +65,9 @@ test('loading: the guide marks the loadings the flaw cannot take and offers the 
   await openExample(page);await tab(page,'Method & coefficients');
   await expect(page.locator('#sg-loading option[value="force_moment"]')).toHaveText(/not offered for this flaw/);   // no route takes it
   await expect(page.locator('#sg-loading option[value="membrane_bending"]')).not.toHaveText(/not offered/);         // the weight-function route does
-  await page.locator('#sg-loading').selectOption('membrane_bending');                                   // Figure 5
-  await expect(page.locator('#sg-loading-note')).toContainText('taken by Cylinder, longitudinal surface crack, arbitrary stress (weight function) only');
-  await expect(page.locator('#sg-loading-note')).toContainText('takes stress polynomial or pressure');
-  await expect(page.locator('[data-candidate="cyl_long_surface"]')).toContainText('LOADING NOT OFFERED');
+  await page.locator('#sg-loading').selectOption('membrane_bending');                                   // Figure 5; 0.99.74 (EDR-H99): taken by the Table 9B.12 route too
+  await expect(page.locator('[data-candidate="cyl_long_surface"]')).not.toContainText('LOADING NOT OFFERED');
+  await expect(page.locator('[data-candidate="cyl_long_surface"]')).toContainText('σ0 = σm + σb');
   await page.locator('#sg-loading').selectOption('force_moment');
   await expect(page.locator('#sg-loading-note')).toContainText('not offered for this flaw');
   await page.locator('[data-sg-loading="pressure"]').click();

@@ -3011,6 +3011,10 @@ def primary_profile_blocks(record, u):
         rows += [('σ<sub>θ</sub>(r) = pR<sub>i</sub><sup>2</sup>/(R<sub>o</sub><sup>2</sup> − R<sub>i</sub><sup>2</sup>)·(1 + R<sub>o</sub><sup>2</sup>/r<sup>2</sup>), r = R<sub>i</sub> + x '
                   '(elastic thick-wall hoop stress)', '9B.2.2.2'),
                  (f'σ<sub>θ</sub>(r) = {fi(p)}·{fi(ri)}<sup>2</sup>/({fi(ro)}<sup>2</sup> − {fi(ri)}<sup>2</sup>)·(1 + {fi(ro)}<sup>2</sup>/r<sup>2</sup>), sampled at {pp["points"]} points', '')]
+    elif pp['method'] == 'membrane_bending':
+        rows += [('σ(x) = σ<sub>m</sub> + σ<sub>b</sub>·(1 − 2x/t), x from the cracked surface, tension at the cracked surface positive: '
+                  'σ<sub>0</sub> = σ<sub>m</sub> + σ<sub>b</sub>, σ<sub>1</sub> = −2σ<sub>b</sub>, σ<sub>2</sub> = σ<sub>3</sub> = σ<sub>4</sub> = 0 (owner decision, EDR-H99)', '9B.2.2.3'),
+                 (f'σ<sub>m</sub> = {fv(pp["membrane_stress"])} {st}, σ<sub>b</sub> = {fv(pp["bending_stress"])} {st}', '')]
     else:
         lo, hi = pp['coverage']
         rows.append((f'{pp["points"]} through-wall stress points, x/t = {lo:.4g} to {hi:.4g} from the inside surface', '9B.2.2.2'))

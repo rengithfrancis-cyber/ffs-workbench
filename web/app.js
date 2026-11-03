@@ -26,7 +26,7 @@ const clone = (v) => structuredClone(v);
 // 0.99.59 (EDR-H96): the version this page was built with. The release bump changes it with APP_VERSION (tests/test_frontend_version.py
 // holds them equal). Every server reply carries X-FFS-Version; a different value means the workbench was updated while this page was
 // open, and the page says so and offers a reload instead of showing the server's version as its own.
-const FRONTEND_VERSION='0.99.73';
+const FRONTEND_VERSION='0.99.74';
 const state = {session:{mode:'open',user:null}, audit:null, users:null, policy:null, policyChecks:null, policyDraft:null, materialReference:null, library:null, libraryDraft:null, loadCases:null, solutionGuide:null, solutionSelection:null, level3:null, tearing:null, level3Studies:null, catalog:null, example:null, inputs:null, result:null, tab:'assessment', generation:0, busy:false, mode:'home', workspace:{}, dev:null, devTab:'overview', showArchived:false, allProjects:[],
   projects:[], drafts:[], runs:[], draft:null, title:'', basis:{}, revisions:[], dirty:false, snapshot:null, selectedRuns:[], comparison:null, coefficients:{mode:'example'}, fad:null, fadCurve:null, teeJunction:null, lookup:null, pressureReference:'automatic', pressureSif:'example_g0', crackLength:'finite', crackType:'surface', circumferential:null, sphere:null, plate:null, embedded:null, nozzle:null, bar:null, ring:null, fillet:null, remainingLife:null, lbbOptions:null, characterization:null, characterizationPreview:null, material:{mode:'supplied'}, profiles:{residual:{mode:'uniform'},secondary:{mode:'none'}}, applicability:{declarations:{},reviews:{}}, screening:null,
   study:null, studyResult:null, studyGeneration:0, studyBusy:false, studyError:null, studyStale:false, studyCase:null, studyVariable:'pressure', studyPlotOptions:{axis:'case',unitSystem:'US',caseId:null},
@@ -115,7 +115,7 @@ const STAGED={
   // 0.99.66 (Codex R-85): owners edited in place compare their complete editable state (fields) with the baseline taken when the object
   // was first seen (ownerChanged), so every field counts, a revert clears the item, and a recorded submit (clearSent) clears it too.
   profile:{what:'primary-stress profile points, source or choices (9B.2.2.3) not yet applied to σ0–σ4',fate:'not part of the draft; lost on reload unless fitted and applied first',
-    object:()=>state.profileBuilder,fields:['method','x_basis','text','source'],staged:()=>ownerChanged('profile')||!!(state.profileBuilder&&state.profileBuilder.result)},
+    object:()=>state.profileBuilder,fields:['method','x_basis','text','source','membrane_stress','bending_stress'],staged:()=>ownerChanged('profile')||!!(state.profileBuilder&&state.profileBuilder.result)},
   toughness:{what:'Charpy and temperature helper entries (9F.1–9F.4, T_local) not in the assessment',fate:'not part of the draft; lost on reload — note the converted values or set the temperature first',
     object:()=>state.toughnessHelper,fields:['cv','tt','t','tlocal'],staged:()=>{const h=state.toughnessHelper;return ownerChanged('toughness')||(!!h&&[h.cv,h.tt,h.t,h.tlocal].some(v=>String(v??'').trim()!==''));}},
   review:{what:'a review event being entered',fate:'lost on reload unless it is recorded first',object:()=>state.reviewDraft,fields:['state','reviewer_name','reviewer_role','notes','dispositions'],
@@ -3919,14 +3919,14 @@ function bindComponent(){
 const sig7=(v,n=7)=>Number(v).toLocaleString('en-US',{maximumSignificantDigits:n});
 function primaryProfileView(){
   const b=state.profileBuilder,p=state.primaryProfile,u=units();
-  const basis=p?`<p class="field-help" id="profile-basis">σ0–σ4 built ${p.method==='lame'?'from the Lamé hoop stress at the current p, Ri and t':`by least squares from ${p.points.length} through-wall points`}${p.source?' · '+esc(p.source):''}. Editing a coefficient clears this basis.</p>`:'<p class="field-help" id="profile-basis">σ0–σ4 entered directly (for example from the source report).</p>';
+  const basis=p?`<p class="field-help" id="profile-basis">σ0–σ4 built ${p.method==='lame'?'from the Lamé hoop stress at the current p, Ri and t':p.method==='membrane_bending'?`from σm = ${sig7(p.membrane_stress)} and σb = ${sig7(p.bending_stress)} ${esc(u.stress)} (σ0 = σm + σb, σ1 = −2σb; EDR-H99)`:`by least squares from ${p.points.length} through-wall points`}${p.source?' · '+esc(p.source):''}. Editing a coefficient clears this basis.</p>`:'<p class="field-help" id="profile-basis">σ0–σ4 entered directly (for example from the source report).</p>';
   if(!b)return `${basis}<div class="method-actions"><button type="button" class="button" id="profile-open">Build primary profile…</button></div>`;
   const r=b.result,chart=r?profileFitChart(r,u):'';
   return `${basis}<div class="card" id="profile-builder" style="margin-top:12px"><div class="card-head"><h2>Build primary stress profile · 9B.2.2.3</h2><button type="button" class="button quiet" id="profile-close">Close</button></div><div class="card-body basis-form">
     <p class="plain-note">Fits Eq. 9B.3, σ(x) = Σ σi (x/t)ⁱ with x from the inside surface, by least squares over the full wall. Use stress points normal to the crack face from a stress analysis (for example an FEA stress-classification line), or the elastic thick-wall (Lamé) hoop stress under the current pressure.</p>
-    <div class="field-grid"><div><label for="profile-method">Basis</label><select id="profile-method"><option value="points" ${b.method==='points'?'selected':''}>Through-wall stress points</option><option value="lame" ${b.method==='lame'?'selected':''}>Lamé hoop stress from p, Ri, t</option></select></div>
+    <div class="field-grid"><div><label for="profile-method">Basis</label><select id="profile-method"><option value="points" ${b.method==='points'?'selected':''}>Through-wall stress points</option><option value="lame" ${b.method==='lame'?'selected':''}>Lamé hoop stress from p, Ri, t</option><option value="membrane_bending" ${b.method==='membrane_bending'?'selected':''}>Membrane and bending stresses (first-order)</option></select></div>
     ${b.method==='points'?`<div><label for="profile-x-basis">x column</label><select id="profile-x-basis"><option value="x_over_t" ${b.x_basis==='x_over_t'?'selected':''}>x/t (0 to 1)</option><option value="distance" ${b.x_basis==='distance'?'selected':''}>Distance from the inside surface (${esc(u.length)})</option></select></div>
-    <div class="wide"><label for="profile-points">Points: x and σ (${esc(u.stress)}), one pair per line</label><textarea id="profile-points" rows="7" spellcheck="false" placeholder="0      32712&#10;0.25   29954&#10;0.5    ...">${esc(b.text||'')}</textarea></div>`:`<p class="field-help wide">Uses p = ${sig7(state.inputs.pressure)} ${esc(u.stress)}, Ri = ${sig7(state.inputs.inside_radius)} ${esc(u.length)}, t = ${sig7(state.inputs.thickness)} ${esc(u.length)} from the inputs above.</p>`}
+    <div class="wide"><label for="profile-points">Points: x and σ (${esc(u.stress)}), one pair per line</label><textarea id="profile-points" rows="7" spellcheck="false" placeholder="0      32712&#10;0.25   29954&#10;0.5    ...">${esc(b.text||'')}</textarea></div>`:b.method==='membrane_bending'?`<div><label for="profile-membrane">Membrane stress, σm (${esc(u.stress)})</label><input id="profile-membrane" type="number" step="any" value="${esc(b.membrane_stress??'')}"></div><div><label for="profile-bending">Bending stress, σb (${esc(u.stress)}; tension at the cracked surface positive)</label><input id="profile-bending" type="number" step="any" value="${esc(b.bending_stress??'')}"></div><p class="field-help wide" id="profile-mb-note">σ(x) = σm + σb·(1 − 2x/t), x from the cracked surface: σ0 = σm + σb, σ1 = −2σb, σ2 = σ3 = σ4 = 0 (owner decision of 2 November 2026, EDR-H99). The polynomial route (KCSCLE2/KCSCLL2) then carries these as its primary stress.</p>`:`<p class="field-help wide">Uses p = ${sig7(state.inputs.pressure)} ${esc(u.stress)}, Ri = ${sig7(state.inputs.inside_radius)} ${esc(u.length)}, t = ${sig7(state.inputs.thickness)} ${esc(u.length)} from the inputs above.</p>`}
     <div class="wide"><label for="profile-source">Source of the stress data</label><input id="profile-source" maxlength="2000" value="${esc(b.source||'')}"></div></div>
     <div class="method-actions"><button type="button" class="button primary" id="profile-build">Fit profile</button>${r?'<button type="button" class="button" id="profile-apply">Apply to σ0–σ4</button>':''}</div>
     ${b.error?`<div class="error-banner" id="profile-error">${esc(b.error)}</div>`:''}
@@ -3954,9 +3954,11 @@ function bindPrimaryProfile(){
   $('#profile-method').onchange=e=>{b.method=e.target.value;b.result=null;b.error=null;render();};
   if($('#profile-x-basis'))$('#profile-x-basis').onchange=e=>{b.x_basis=e.target.value;b.result=null;};
   if($('#profile-points'))$('#profile-points').oninput=e=>{b.text=e.target.value;b.result=null;};
+  for(const [id,k] of [['#profile-membrane','membrane_stress'],['#profile-bending','bending_stress']])if($(id))$(id).oninput=e=>{b[k]=e.target.value===''?null:Number(e.target.value);b.result=null;};   // 0.99.74
   $('#profile-source').oninput=e=>{b.source=e.target.value;};
   $('#profile-build').onclick=async()=>{
     const i=state.inputs,body=b.method==='lame'?{method:'lame',pressure:i.pressure,inside_radius:i.inside_radius,thickness:i.thickness}:
+      b.method==='membrane_bending'?{method:'membrane_bending',membrane_stress:b.membrane_stress,bending_stress:b.bending_stress}:
       {method:'points',points:parseProfilePoints(b.text||''),x_basis:b.x_basis,thickness:i.thickness};
     try{b.result=await api('/api/primary-profile',{method:'POST',body:JSON.stringify(body)});b.error=null;b.basisPoints=b.method==='points'?b.result.samples.map(s=>[s[0],s[1]]):null;}
     catch(err){b.result=null;b.error=err.message||String(err);}
@@ -3965,7 +3967,7 @@ function bindPrimaryProfile(){
   if($('#profile-apply'))$('#profile-apply').onclick=()=>{
     // Full-precision coefficients, so the engine's re-derivation of the recorded basis matches exactly.
     state.inputs.primary_stress=b.result.coefficients.slice();
-    state.primaryProfile={method:b.method,...(b.method==='points'?{points:b.basisPoints}:{}),source:b.source||''};
+    state.primaryProfile={method:b.method,...(b.method==='points'?{points:b.basisPoints}:{}),...(b.method==='membrane_bending'?{membrane_stress:b.result.membrane_stress,bending_stress:b.result.bending_stress}:{}),source:b.source||''};
     state.profileBuilder=null;invalidate();render();status('Primary stress σ0–σ4 replaced by the fitted profile; run to update the results');
   };
 }

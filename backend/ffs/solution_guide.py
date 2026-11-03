@@ -143,9 +143,10 @@ def candidates_for(d):
             p, q = ('KCSCLL1', 'KCSCLL2') if length == 'infinite' else ('KCSCLE1', 'KCSCLE2')
             out.append(_c('cyl_long_surface', f'Cylinder, longitudinal surface crack, {"infinite length" if length == "infinite" else "semi-elliptical"}', 'cylinder',
                           {'orientation': 'longitudinal', 'crack_type': 'surface', 'crack_length': length, 'surface': surface, 'tee_junction': None},
-                          {'pressure': ([p], {'template_method': 'KCSCLE1'}), 'polynomial': ([q], {'template_method': 'KCSCLE2'})},
+                          {'pressure': ([p], {'template_method': 'KCSCLE1'}), 'membrane_bending': ([q], {'template_method': 'KCSCLE2'}), 'polynomial': ([q], {'template_method': 'KCSCLE2'})},
                           note='The stress input decides the solution: internal pressure (KCSCLE1/KCSCLL1) or a through-wall hoop-stress polynomial (KCSCLE2/KCSCLL2) '
-                               f'for the {surface} surface.'))
+                               f'for the {surface} surface; membrane and bending stresses enter the polynomial solution as the first-order profile '
+                               'σ0 = σm + σb, σ1 = −2σb, x from the cracked surface (Build primary profile; owner decision, EDR-H99).'))
             out.append(_arbitrary('cyl_long_surface_arbitrary', 'Cylinder, longitudinal surface crack, arbitrary stress (weight function)',
                                   'cyl_long_infinite' if extent == 'full' else 'cyl_long_semi', surface))
         elif crack == 'surface' and orient == 'circumferential':

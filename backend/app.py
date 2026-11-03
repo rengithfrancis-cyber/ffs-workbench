@@ -53,7 +53,7 @@ from .membership import MEMBERSHIP_VERSION, NEED_TITLES, ROLE_TITLES as PROJECT_
 from .workspace_models import ProjectMemberSet, ProjectVisibilitySet, TemplateCreate, CommentCreate, CompareRequest, LoginRequest, MaterialCreate, PasswordChange, PolicyDocument, StrengthQuery, UserCreate, WeldProcedureCreate, DraftCreate, DraftUpdate, FlawFigureRequest, ProjectCreate, ProjectUpdate, RunDraft, ReviewFlagsRequest, ReviewCreate, IssuanceCreate, FinderSearch, FinderInterpret
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_VERSION = '0.99.73'
+APP_VERSION = '0.99.74'
 UNKNOWN_USER_HASH = hash_password('not-an-account')
 
 
@@ -1367,6 +1367,10 @@ def create_app(db_path=None, access=None):
                 if request.pressure is None or request.inside_radius is None or request.thickness is None:
                     raise ValueError('The Lamé profile needs the pressure, inside radius and thickness.')
                 return builder.from_lame(request.pressure, request.inside_radius, request.thickness)
+            if request.method == 'membrane_bending':                                                     # 0.99.74 (EDR-H99)
+                if request.membrane_stress is None or request.bending_stress is None:
+                    raise ValueError('The membrane-and-bending profile needs σm and σb.')
+                return builder.from_membrane_bending(request.membrane_stress, request.bending_stress)
             if not request.points:
                 raise ValueError('Paste the through-wall stress points (x, σ), one per line.')
             return builder.from_points([tuple(p) for p in request.points], request.thickness, request.x_basis)

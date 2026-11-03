@@ -86,6 +86,19 @@ def from_lame(pressure, inside_radius, thickness):
                       'The membrane value of the fit is compared with pRi/t, the exact Lamé mean (membrane_check). Crack-face pressure is added separately by the K solution.']}
 
 
+def from_membrane_bending(membrane_stress, bending_stress):
+    """0.99.74 (owner decision of 2 November 2026, EDR-H99): membrane and bending stresses as the first-order profile
+    σ(x) = σm + σb·(1 − 2x/t), x from the cracked surface, tension at the cracked surface positive: σ0 = σm + σb, σ1 = −2σb,
+    σ2 = σ3 = σ4 = 0. Exact, so the fit error is zero; the same convention as the sphere and through-wall forms' 'Use σ0 + σ1·x/t'."""
+    sm, sb = float(membrane_stress), float(bending_stress)
+    coefficients = [sm + sb, -2.0*sb, 0.0, 0.0, 0.0]
+    samples = [[x, sm + sb*(1 - 2*x), sm + sb*(1 - 2*x)] for x in (0.0, 0.5, 1.0)]
+    return {'version': PROFILE_VERSION, 'method': 'membrane_bending', 'coefficients': coefficients, 'points': 3, 'coverage': [0.0, 1.0],
+            'membrane_stress': sm, 'bending_stress': sb, 'rms_error': 0.0, 'max_abs_error': 0.0, 'max_rel_error': 0.0, 'samples': samples, 'equations': ['9B.3'],
+            'notes': ['σ(x) = σm + σb·(1 − 2x/t), x from the cracked surface, tension at the cracked surface positive: σ0 = σm + σb, σ1 = −2σb (EDR-H99). '
+                      'The reference stress of the polynomial route follows from these coefficients; crack-face pressure is added separately by the K solution.']}
+
+
 def check(record_spec, inputs):
     """Re-derive a recorded profile from its stored basis and compare with the coefficients actually used."""
     used = list(inputs['primary_stress'])
@@ -93,6 +106,8 @@ def check(record_spec, inputs):
         built = from_lame(inputs['pressure'], inputs['inside_radius'], inputs['thickness'])
     elif record_spec['method'] == 'points':
         built = from_points([tuple(p) for p in record_spec['points']], x_basis='x_over_t')
+    elif record_spec['method'] == 'membrane_bending':
+        built = from_membrane_bending(record_spec['membrane_stress'], record_spec['bending_stress'])
     else:
         return {'method': 'entered', 'matches_inputs': None}
     scale = max(abs(c) for c in built['coefficients']) or 1.0

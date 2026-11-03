@@ -34,8 +34,9 @@ class GuideTests(unittest.TestCase):
         self.assertEqual(g['candidates'][1]['status'], 'loading_not_supported')      # 0.99.9: the arbitrary-stress route takes σ(x), not a declared pressure
         self.assertEqual(g['residual']['clause'], '9D.6.1')
         poly = guide({**LONG, 'loading': 'membrane_bending'})
-        self.assertEqual(poly['candidates'][0]['status'], 'loading_not_supported')
-        self.assertEqual([c['id'] for c in poly['candidates'] if c['status'] == 'available'], ['cyl_long_surface_arbitrary'])   # 0.99.9 (EDR-H48)
+        self.assertEqual(poly['candidates'][0]['status'], 'available')                  # 0.99.74 (EDR-H99): the first-order profile on the Table 9B.12 route
+        self.assertEqual([s['code'] for s in poly['candidates'][0]['solutions']], ['KCSCLE2'])
+        self.assertEqual([c['id'] for c in poly['candidates'] if c['status'] == 'available'], ['cyl_long_surface', 'cyl_long_surface_arbitrary'])   # 0.99.9 (EDR-H48); 0.99.74
 
     def test_annex_9d_clause_by_joint_and_orientation(self):
         base = {'component': 'cylinder', 'crack': 'surface'}

@@ -1526,8 +1526,10 @@ class Level1Request(BaseModel):
 class PrimaryProfileBasis(BaseModel):
     """How σ0–σ4 were obtained (9B.2.2.3). Recorded with the run; the engine re-derives the fit and checks it matches."""
     model_config = ConfigDict(extra='forbid')
-    method: Literal['points', 'lame']
+    method: Literal['points', 'lame', 'membrane_bending']   # 0.99.74 (owner decision 2026-11-02, EDR-H99): σm + σb as the first-order profile
     points: list[Annotated[list[Number], Field(min_length=2, max_length=2)]] | None = Field(default=None, max_length=500)  # [x/t, σ]
+    membrane_stress: Number | None = None        # σm (input stress unit)
+    bending_stress: Number | None = None         # σb, tension at the cracked surface positive
     source: str = Field(default='', max_length=2000)
 
     @model_validator(mode='after')
@@ -1536,14 +1538,20 @@ class PrimaryProfileBasis(BaseModel):
             raise ValueError('A point-fit basis records its through-wall points as [x/t, σ].')
         if self.method == 'lame' and self.points:
             raise ValueError('A Lamé basis is generated from p, Ri and t; it records no points.')
+        if self.method == 'membrane_bending' and None in (self.membrane_stress, self.bending_stress):
+            raise ValueError('A membrane-and-bending basis records σm and σb.')
+        if self.method != 'membrane_bending' and (self.membrane_stress is not None or self.bending_stress is not None):
+            raise ValueError('σm and σb belong to the membrane-and-bending basis only.')
         return self
 
 
 class PrimaryProfileRequest(BaseModel):
-    """Build σ0–σ4 from through-wall points or the Lamé hoop stress (input units)."""
+    """Build σ0–σ4 from through-wall points, the Lamé hoop stress or membrane and bending stresses (input units)."""
     model_config = ConfigDict(extra='forbid')
-    method: Literal['points', 'lame']
+    method: Literal['points', 'lame', 'membrane_bending']
     points: list[Annotated[list[Number], Field(min_length=2, max_length=2)]] | None = Field(default=None, max_length=500)
+    membrane_stress: Number | None = None
+    bending_stress: Number | None = None
     x_basis: Literal['x_over_t', 'distance'] = 'x_over_t'
     thickness: Positive | None = None
     inside_radius: Positive | None = None
